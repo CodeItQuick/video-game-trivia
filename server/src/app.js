@@ -94,22 +94,33 @@ fastify.get('/api/take-turn-in', async function (request, reply) {
 });
 fastify.get('/api/ask-question', async function (request, reply) {
     let question = { category: '', question: '' };
+    let penaltyBox = undefined;
     if (!winner) {
-        question = await GameRunner.askQuestion(game, gameRunner);
+        [question, penaltyBoxMessage] = await GameRunner.askQuestion(game, gameRunner);
+        penaltyBox = penaltyBoxMessage;
     }
-    reply.send(question)
+    reply.send({ ...question, penaltyBox })
 
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
-    gameRunner.answers = [3];
+    let answerIdx = request.query?.answer_idx;
+    console.log(answerIdx)
+    if (!answerIdx || answerIdx < 1 || answerIdx > 4) {
+        reply.send({ error: 'Wrong Input' });
+    }
+
+    gameRunner.answers = [answerIdx];
+
     let currentPlayer = 'No Current Player';
+    let penaltyBox = undefined;
     if (!winner) {
-        const [gameWinner, gameCurrentPlayer] = await GameRunner.answerQuestion(game, gameRunner);
+        const [gameWinner, gameCurrentPlayer, penaltyBoxMessage] = await GameRunner.answerQuestion(game, gameRunner);
         winner = gameWinner;
         currentPlayer = gameCurrentPlayer?.name
+        penaltyBox = penaltyBoxMessage;
     }
-    reply.send({gameOver: winner, currentPlayer})
+    reply.send({gameOver: winner, currentPlayer, penaltyBox })
 
 });
 // Declare a route

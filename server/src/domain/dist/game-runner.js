@@ -97,8 +97,12 @@ class GameRunner {
         return winner;
     }
     static async askQuestion(game, runner) {
+        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        if (penaltyBoxResult) {
+            return [{}, 'currently in penalty box'];
+        }
         const [category, question] = game.askQuestion();
-        return { category, question };
+        return [{ category, question }, undefined];
     }
     static async answerQuestion(game, runner) {
         let winner = false;
@@ -108,6 +112,11 @@ class GameRunner {
             return winner;
         }
         console.log("ANSWER: ", answerIdx);
+        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        if (penaltyBoxResult) {
+            const currentPlayer = game.currentPlayer();
+            return [winner, currentPlayer, 'currently in penalty box'];
+        }
         if (+answerIdx === 3) {
             game.correctAnswer();
             winner = game.currentPlayerWon();

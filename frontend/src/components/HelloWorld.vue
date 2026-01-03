@@ -10,6 +10,7 @@ const gameOver = ref(false);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref('Default Question');
 const currentPlayer = ref('Jeff');
+const isInPenaltyBox = ref(undefined);
 
 const hostAddress = true ? 'http://localhost:3000': '';
 
@@ -32,11 +33,12 @@ const askQuestion = async () => {
   currentCategory.value =  askQuestionResponse?.category || '';
   currentQuestion.value =  askQuestionResponse?.question || '';
 }
-const answerQuestion = async () => {
-  const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question`).then(x => x.json())
+const answerQuestion = async (answerIdx: number) => {
+  const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=${answerIdx}`).then(x => x.json())
   console.log(answerQuestionResponse)
   gameOver.value =  answerQuestionResponse?.gameOver || false;
   currentPlayer.value =  answerQuestionResponse?.currentPlayer || false;
+  isInPenaltyBox.value =  answerQuestionResponse?.penaltyBox || false;
 }
 console.log(gameInstance)
 console.log(playersAdded)
@@ -56,16 +58,21 @@ console.log(currentCategory)
         gameInstance ? `3: Current Game - Player ${currentPlayer}` : ''
       }}</h1>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="askQuestion">Get Current Question</button>
-    <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category'">3:
+    <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category' && !isInPenaltyBox">3:
       {{ currentCategory }}</div>
-    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question'">3:
-      <h1>{{ currentQuestion[0] }}</h1>
+    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question' && !isInPenaltyBox">3:
+      <h3>{{ currentQuestion[0] }}</h3>
       <div>{{ currentQuestion[1] }}</div>
       <div>{{ currentQuestion[2] }}</div>
       <div>{{ currentQuestion[3] }}</div>
       <div>{{ currentQuestion[4] }}</div>
     </div>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="answerQuestion">3: Answer Correct</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox" @click="() => answerQuestion(3)">Attempt Escape!</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(1)">3: Answer a</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(2)">3: Answer b</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(3)">3: Answer c</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(4)">3: Answer d</button>
+    <div v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox">Error: You failed to get out of the penalty box! Answer not accepted!</div>
     <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
   </div>

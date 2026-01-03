@@ -141,9 +141,13 @@ export class GameRunner {
     }
 
     public static async askQuestion(game: Game, runner: RunnerType) {
+        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        if (penaltyBoxResult) {
+            return [{}, 'currently in penalty box'];
+        }
         const [category, question] = game.askQuestion();
 
-        return { category, question };
+        return [{ category, question }, undefined];
     }
 
     public static async answerQuestion(game: Game, runner: RunnerType) {
@@ -154,6 +158,13 @@ export class GameRunner {
             return winner;
         }
         console.log("ANSWER: ", answerIdx)
+
+        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        if (penaltyBoxResult) {
+            const currentPlayer = game.currentPlayer();
+            return [winner, currentPlayer, 'currently in penalty box'];
+        }
+
         if (+answerIdx === 3) {
             game.correctAnswer()
             winner = game.currentPlayerWon();
