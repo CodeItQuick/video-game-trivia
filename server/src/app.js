@@ -103,10 +103,13 @@ fastify.get('/api/ask-question', async function (request, reply) {
 
 fastify.get('/api/answer-question', async function (request, reply) {
     gameRunner.answers = [3];
+    let currentPlayer = 'No Current Player';
     if (!winner) {
-        winner = await GameRunner.answerQuestion(game, gameRunner);
+        const [gameWinner, gameCurrentPlayer] = await GameRunner.answerQuestion(game, gameRunner);
+        winner = gameWinner;
+        currentPlayer = gameCurrentPlayer?.name
     }
-    reply.send({gameOver: winner})
+    reply.send({gameOver: winner, currentPlayer})
 
 });
 // Declare a route

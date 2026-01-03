@@ -128,7 +128,8 @@ class GameRunner {
         if (!winner) {
             game.rotatePlayer();
         }
-        return winner;
+        const currentPlayer = game.currentPlayer();
+        return [winner, currentPlayer];
     }
 }
 exports.GameRunner = GameRunner;

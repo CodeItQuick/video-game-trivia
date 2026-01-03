@@ -88,5 +88,8 @@ class Game {
         }
         return currentPlayer.hasPlayerWon();
     }
+    currentPlayer() {
+        return this.turn.retrieveCurrentPlayer();
+    }
 }
 exports.Game = Game;

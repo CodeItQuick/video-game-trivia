@@ -172,11 +172,13 @@ export class GameRunner {
         }
 
         winner = game.currentPlayerWon();
+
         if (!winner) {
             game.rotatePlayer()
         }
+        const currentPlayer = game.currentPlayer();
 
-        return winner;
+        return [winner, currentPlayer];
     }
 }
 

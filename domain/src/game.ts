@@ -2,6 +2,7 @@ import {ConsoleWrapper} from "./consoleWrapper.js";
 import {Turn} from "./turn.js";
 import {Questioner} from "./questioner.js";
 import {DisplayMessages} from "./displayMessages.js";
+import {Player} from "./player";
 
 /**
  * Responsibility: Keeps track of the current game state
@@ -109,4 +110,7 @@ export class Game {
         return currentPlayer.hasPlayerWon();
     }
 
+    public currentPlayer(): Player | undefined {
+        return this.turn.retrieveCurrentPlayer();
+    }
 }
