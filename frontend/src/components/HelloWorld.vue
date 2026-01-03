@@ -7,8 +7,9 @@ defineProps<{ msg: string }>()
 const gameInstance = ref(false);
 const playersAdded = ref(false);
 const gameOver = ref(false);
-const currentQuestionCategory = ref('Default Category');
-const currentQuestionQuestion = ref('Default Question');
+const currentCategory = ref('Default Category');
+const currentQuestion = ref('Default Question');
+const currentPlayer = ref('Jeff');
 
 const hostAddress = true ? 'http://localhost:3000': '';
 
@@ -28,18 +29,19 @@ const addPlayers = async () => {
 const askQuestion = async () => {
   const askQuestionResponse = await fetch(`${hostAddress}/api/ask-question`).then(x => x.json())
   console.log(askQuestionResponse)
-  currentQuestionCategory.value =  askQuestionResponse?.category || '';
-  currentQuestionQuestion.value =  askQuestionResponse?.question || '';
+  currentCategory.value =  askQuestionResponse?.category || '';
+  currentQuestion.value =  askQuestionResponse?.question || '';
 }
 const answerQuestion = async () => {
   const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question`).then(x => x.json())
   console.log(answerQuestionResponse)
   gameOver.value =  answerQuestionResponse?.gameOver || false;
+  currentPlayer.value =  answerQuestionResponse?.currentPlayer || false;
 }
 console.log(gameInstance)
 console.log(playersAdded)
 console.log(gameOver)
-console.log(currentQuestionCategory)
+console.log(currentCategory)
 </script>
 
 <template>
@@ -50,12 +52,14 @@ console.log(currentQuestionCategory)
     <button type="button" v-if="!gameInstance && !playersAdded" @click="requestNewInstance">1: Create New Game</button>
     <h1 v-if="gameInstance && !playersAdded && !gameOver">{{ gameInstance ? '2: Game Lobby': '' }}</h1>
     <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">2: Add Players</button>
-    <h1 v-if="gameInstance && playersAdded && !gameOver">{{ gameInstance ? '3: Current Game': '' }}</h1>
+    <h1 v-if="gameInstance && playersAdded && !gameOver">{{
+        gameInstance ? `3: Current Game - Player ${currentPlayer}` : ''
+      }}</h1>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="askQuestion">Get Current Question</button>
-    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestionCategory !== 'Default Category'">3:
-      {{ currentQuestionCategory }}</div>
-    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestionQuestion !== 'Default Question'">3:
-      {{ currentQuestionQuestion }}</div>
+    <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category'">3:
+      {{ currentCategory }}</div>
+    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question'">3:
+      {{ currentQuestion }}</div>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="answerQuestion">3: Answer Correct</button>
     <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
