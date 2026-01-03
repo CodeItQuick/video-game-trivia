@@ -63,18 +63,18 @@ export class Game {
     }
 
 
-    public askQuestion(): [string, string] {
+    public askQuestion(): [string, [string | undefined, string | undefined, string | undefined, string | undefined, string | undefined] | undefined] {
         let currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
-            return ['', ''];
+            return ['', undefined];
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestion(playerBoardPosition);
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition);
         this.console.log(category);
-        this.console.log(question);
+        this.console.log(question?.[0] || '');
 
-        return [category, question || '']; // has to be moved
+        return [category, question]; // has to be moved
     }
 
     public checkPenaltyBox(roll: number): boolean {

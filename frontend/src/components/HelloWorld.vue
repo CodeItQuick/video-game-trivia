@@ -59,7 +59,12 @@ console.log(currentCategory)
     <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category'">3:
       {{ currentCategory }}</div>
     <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question'">3:
-      {{ currentQuestion }}</div>
+      <h1>{{ currentQuestion[0] }}</h1>
+      <div>{{ currentQuestion[1] }}</div>
+      <div>{{ currentQuestion[2] }}</div>
+      <div>{{ currentQuestion[3] }}</div>
+      <div>{{ currentQuestion[4] }}</div>
+    </div>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="answerQuestion">3: Answer Correct</button>
     <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>

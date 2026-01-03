@@ -33,29 +33,22 @@ const gamePrompter = {
         return numberPrompt;
     },
     async promptQuestion(category: string) {
-        let question: Question = new Question('');
+        let question: Question = new Question('', ['a', 'b', 'c', 'd']);
         if (category === 'pop') {
-            question = this.popQuestions.shift() || new Question('');
+            question = this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'science') {
-            question = this.scienceQuestions.shift() || new Question('');
+            question = this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'sports') {
-            question = this.sportsQuestions.shift() || new Question('');
+            question = this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'rock') {
-            question = this.rockQuestions.shift() || new Question('');
+            question = this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
 
         return question;
     }
-}
-
-for (let i = 0; i < 500; i++) {
-    gamePrompter.popQuestions.push(new Question("Pop Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-    gamePrompter.scienceQuestions.push(new Question("Science Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-    gamePrompter.sportsQuestions.push(new Question("Sports Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-    gamePrompter.rockQuestions.push(new Question("Rock Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
 }
 
 type RunnerType = {

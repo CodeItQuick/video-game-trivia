@@ -10,24 +10,28 @@ class Questioner {
     rock = new Array();
     constructor() {
         for (let i = 0; i < 500; i++) {
-            this.pop.push(new question_js_1.Question("Pop Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-            this.science.push(new question_js_1.Question("Science Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-            this.sports.push(new question_js_1.Question("Sports Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
-            this.rock.push(new question_js_1.Question("Rock Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.pop.push(new question_js_1.Question("Pop Question " + i, ['a', 'b', 'c', 'd']));
+            this.science.push(new question_js_1.Question("Science Question " + i, ['a', 'b', 'c', 'd']));
+            this.sports.push(new question_js_1.Question("Sports Question " + i, ['a', 'b', 'c', 'd']));
+            this.rock.push(new question_js_1.Question("Rock Question " + i, ['a', 'b', 'c', 'd']));
         }
     }
-    displayQuestion(playerBoardPosition) {
+    displayQuestionAndAnswers(playerBoardPosition) {
         if (playerBoardPosition % 4 === 0) {
-            return this.pop.shift()?.message();
+            const question = this.pop.shift();
+            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
         }
         if (playerBoardPosition % 4 === 1) {
-            return this.science.shift()?.message();
+            const question = this.science.shift();
+            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
         }
         if (playerBoardPosition % 4 === 2) {
-            return this.sports.shift()?.message();
+            const question = this.sports.shift();
+            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
         }
         if (playerBoardPosition % 4 === 3) {
-            return this.rock.shift()?.message();
+            const question = this.rock.shift();
+            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
         }
     }
     displayCategory(playerBoardPosition) {

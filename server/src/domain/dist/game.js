@@ -53,14 +53,14 @@ class Game {
     askQuestion() {
         let currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
-            return ['', ''];
+            return ['', undefined];
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestion(playerBoardPosition);
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition);
         this.console.log(category);
-        this.console.log(question);
-        return [category, question || '']; // has to be moved
+        this.console.log(question?.[0] || '');
+        return [category, question]; // has to be moved
     }
     checkPenaltyBox(roll) {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
