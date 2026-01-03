@@ -2,11 +2,16 @@ import {describe, expect, it} from 'vitest';
 import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/consoleWrapper.js";
+import {Question} from "../src/question";
 
 const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
+    rockQuestions: [] as Question[],
+    scienceQuestions: [] as Question[],
+    sportsQuestions: [] as Question[],
+    popQuestions: [] as Question[],
     promptNames(_numberOfPlayers: number){
         return this.names;
     },
@@ -15,6 +20,22 @@ const runner = {
     },
     promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string){
         return this.answers.shift() || 3;
+    },
+    promptQuestion(category: string) {
+        if (category === 'pop') {
+            return this.popQuestions.shift() || new Question('');
+        }
+        if (category === 'science') {
+            return this.scienceQuestions.shift() || new Question('');
+        }
+        if (category === 'sports') {
+            return this.sportsQuestions.shift() || new Question('');
+        }
+        if (category === 'rock') {
+            return this.rockQuestions.shift() || new Question('');
+        }
+
+        return new Question('');
     }
 };
 
@@ -32,6 +53,10 @@ describe('The test environment', () => {
         runner.names = ["Jeff", "Evan", "Chet"]
         runner.numPlayers = [3];
         runner.answers = [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3];
+        runner.rockQuestions = [] as Question[];
+        runner.scienceQuestions = [] as Question[];
+        runner.sportsQuestions = [] as Question[];
+        runner.popQuestions = [] as Question[];
 
         const [gameRunner, game] = await GameRunner.main(consoleWrapper, runner);
         await GameRunner.createNewGame(gameRunner, game);

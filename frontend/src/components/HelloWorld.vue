@@ -7,8 +7,10 @@ defineProps<{ msg: string }>()
 const gameInstance = ref(false);
 const playersAdded = ref(false);
 const gameOver = ref(false);
+const currentQuestionCategory = ref('Default Category');
+const currentQuestionQuestion = ref('Default Question');
 
-const hostAddress = process.env === 'dev' ? 'http://localhost:5187': '';
+const hostAddress = true ? 'http://localhost:3000': '';
 
 const requestNewInstance = async () => {
   const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json())
@@ -19,33 +21,44 @@ const requestNewInstance = async () => {
 }
 
 const addPlayers = async () => {
-  const playersAddedResponse = await fetch("/api/create-new-game").then(x => x.json())
+  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game`).then(x => x.json())
   console.log(playersAddedResponse)
   playersAdded.value =  playersAddedResponse?.newGameCreated || false;
 }
-const takeTurn = async () => {
-  const turnTakenResponse = await fetch("/api/take-turn-in").then(x => x.json())
-  console.log(turnTakenResponse)
-  gameOver.value =  turnTakenResponse?.gameOver || false;
+const askQuestion = async () => {
+  const askQuestionResponse = await fetch(`${hostAddress}/api/ask-question`).then(x => x.json())
+  console.log(askQuestionResponse)
+  currentQuestionCategory.value =  askQuestionResponse?.category || '';
+  currentQuestionQuestion.value =  askQuestionResponse?.question || '';
+}
+const answerQuestion = async () => {
+  const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question`).then(x => x.json())
+  console.log(answerQuestionResponse)
+  gameOver.value =  answerQuestionResponse?.gameOver || false;
 }
 console.log(gameInstance)
 console.log(playersAdded)
 console.log(gameOver)
+console.log(currentQuestionCategory)
 </script>
 
 <template>
   <h1>{{ msg }}</h1>
 
   <div class="card">
-    <h1 v-if="!gameInstance && !playersAdded && !gameOver">{{ gameInstance ? 'Games Lobby': '' }}</h1>
-    <h1 v-if="gameInstance && !playersAdded && !gameOver">{{ gameInstance ? 'Game Lobby': '' }}</h1>
-    <h1 v-if="gameInstance && playersAdded && !gameOver">{{ gameInstance ? 'Current Game': '' }}</h1>
-    <button type="button" v-if="!gameInstance && !playersAdded" @click="requestNewInstance">Create New Game</button>
-    <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">Add Players</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="takeTurn">Take Turn</button>
-    <div v-if="gameInstance && playersAdded && !gameOver">Currently playing, take another turn</div>
-    <div v-if="gameInstance && playersAdded && gameOver">Game is over!</div>
-    <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">Create New Game</button>
+    <h1 v-if="!gameInstance && !playersAdded && !gameOver">{{ gameInstance ? '1: Games Lobby': '' }}</h1>
+    <button type="button" v-if="!gameInstance && !playersAdded" @click="requestNewInstance">1: Create New Game</button>
+    <h1 v-if="gameInstance && !playersAdded && !gameOver">{{ gameInstance ? '2: Game Lobby': '' }}</h1>
+    <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">2: Add Players</button>
+    <h1 v-if="gameInstance && playersAdded && !gameOver">{{ gameInstance ? '3: Current Game': '' }}</h1>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="askQuestion">Get Current Question</button>
+    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestionCategory !== 'Default Category'">3:
+      {{ currentQuestionCategory }}</div>
+    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestionQuestion !== 'Default Question'">3:
+      {{ currentQuestionQuestion }}</div>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="answerQuestion">3: Answer Correct</button>
+    <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
+    <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
   </div>
 </template>
 

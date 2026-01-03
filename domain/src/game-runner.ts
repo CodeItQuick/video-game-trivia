@@ -2,9 +2,13 @@ import readline from 'node:readline';
 
 import {Game} from './game.js';
 import {ConsoleWrapper} from "./consoleWrapper.js";
-
+import {Question} from "./question";
 
 const gamePrompter = {
+    popQuestions: [] as Question[],
+    scienceQuestions: [] as Question[],
+    sportsQuestions: [] as Question[],
+    rockQuestions: [] as Question[],
     async promptNames(numberOfPlayers: number) {
         let playerNames: string[] = [];
         let playerIdx = 0;
@@ -27,21 +31,54 @@ const gamePrompter = {
             numberPrompt = await prompt(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `) as number;
         }
         return numberPrompt;
-    }
+    },
+    async promptQuestion(category: string) {
+        let question: Question = new Question('');
+        if (category === 'pop') {
+            question = this.popQuestions.shift() || new Question('');
+        }
+        if (category === 'science') {
+            question = this.scienceQuestions.shift() || new Question('');
+        }
+        if (category === 'sports') {
+            question = this.sportsQuestions.shift() || new Question('');
+        }
+        if (category === 'rock') {
+            question = this.rockQuestions.shift() || new Question('');
+        }
 
+        return question;
+    }
+}
+
+for (let i = 0; i < 500; i++) {
+    gamePrompter.popQuestions.push(new Question("Pop Question " + i));
+    gamePrompter.scienceQuestions.push(new Question("Science Question " + i));
+    gamePrompter.sportsQuestions.push(new Question("Sports Question " + i));
+    gamePrompter.rockQuestions.push(new Question("Rock Question " + i));
 }
 
 type RunnerType = {
     names: string[];
     numPlayers: number[];
     answers: number[];
+    popQuestions: Question[];
+    scienceQuestions: Question[];
+    sportsQuestions: Question[];
+    rockQuestions: Question[];
     promptNames(_numberOfPlayers: number): string[];
     promptNumber(_lowerBound: number, _upperBound: number, _queryName: string): number;
-    promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): number
+    promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): number;
+    promptQuestion(category: string): Promise<Question>;
 } | {
+    popQuestions: Question[];
+    scienceQuestions: Question[];
+    sportsQuestions: Question[];
+    rockQuestions: Question[];
     promptNames(numberOfPlayers: number): Promise<string[]>;
     promptNumber(lowerBound?: number, upperBound?: number, queryName?: string): Promise<number>;
-    promptAnswer(lowerBound?: number, upperBound?: number, queryName?: string): Promise<number>
+    promptAnswer(lowerBound?: number, upperBound?: number, queryName?: string): Promise<number>;
+    promptQuestion(category: string): Promise<Question>;
 };
 
 export class GameRunner {
@@ -51,10 +88,15 @@ export class GameRunner {
                                  names: string[];
                                  numPlayers: number[];
                                  answers: number[];
-                                 promptNames(_numberOfPlayers: number): string[];
-                                 promptNumber(_lowerBound: number, _upperBound: number, _queryName: string): number;
-                                 promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): number;
-                             } | typeof gamePrompter = gamePrompter ): Promise<([RunnerType, Game])>{
+                                 rockQuestions: Question[];
+                                 scienceQuestions: Question[];
+                                 sportsQuestions: Question[];
+                                 popQuestions: Question[];
+                                 promptNames(_numberOfPlayers: number): any;
+                                 promptNumber(_lowerBound: number, _upperBound: number, _queryName: string): any;
+                                 promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): any;
+                                 promptQuestion(category: string): Promise<Question>;
+                             } | typeof gamePrompter = gamePrompter): Promise<[RunnerType, Game]> {
         const game = new Game(consoleWrapper);
 
         return [runner, game];
@@ -74,7 +116,7 @@ export class GameRunner {
 
     public static async takeTurnsIn(game: Game, runner: RunnerType) {
         let winner: boolean = false;
-        while(!winner) {
+        while (!winner) {
             const answerIdx = await runner.promptAnswer(0, 4, "answer");
             // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
             if (!answerIdx) {
@@ -83,8 +125,7 @@ export class GameRunner {
             // checking to determine if they should or should not be removed from penalty box, more than just a bool check
             if (!game.checkPenaltyBox(Math.floor(Math.random() * 10))) {
                 // asking the question, and then also determining if they answered correctly or not; also violates SRP
-                game.askQuestion();
-
+                runner.promptQuestion(game.askQuestion()[0]);
 
                 console.log("ANSWER: ", answerIdx)
                 if (+answerIdx === 3) {
@@ -101,6 +142,38 @@ export class GameRunner {
             if (!winner) {
                 game.rotatePlayer()
             }
+        }
+
+        return winner;
+    }
+
+    public static async askQuestion(game: Game, runner: RunnerType) {
+        const [category, question] = game.askQuestion();
+
+        return { category, question };
+    }
+
+    public static async answerQuestion(game: Game, runner: RunnerType) {
+        let winner: boolean = false;
+        const answerIdx = await runner.promptAnswer(0, 4, "answer");
+        // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
+        if (!answerIdx) {
+            return winner;
+        }
+        console.log("ANSWER: ", answerIdx)
+        if (+answerIdx === 3) {
+            game.correctAnswer()
+            winner = game.currentPlayerWon();
+            if (!winner) {
+                game.movePlayer(Math.floor(Math.random() * 10))
+            }
+        } else {
+            game.wrongAnswer();
+        }
+
+        winner = game.currentPlayerWon();
+        if (!winner) {
+            game.rotatePlayer()
         }
 
         return winner;
