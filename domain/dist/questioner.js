@@ -10,10 +10,10 @@ class Questioner {
     rock = new Array();
     constructor() {
         for (let i = 0; i < 500; i++) {
-            this.pop.push(new question_js_1.Question("Pop Question " + i));
-            this.science.push(new question_js_1.Question("Science Question " + i));
-            this.sports.push(new question_js_1.Question("Sports Question " + i));
-            this.rock.push(new question_js_1.Question("Rock Question " + i));
+            this.pop.push(new question_js_1.Question("Pop Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.science.push(new question_js_1.Question("Science Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.sports.push(new question_js_1.Question("Sports Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.rock.push(new question_js_1.Question("Rock Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
         }
     }
     displayQuestion(playerBoardPosition) {

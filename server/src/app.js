@@ -62,10 +62,10 @@ fastify.get('/api/', async function (request, reply) {
     [gameRunner, game] = await GameRunner.main(console, runner());
 
     for (let i = 0; i < 500; i++) {
-        gameRunner.popQuestions.push(new question_1.Question("Pop Question " + i));
-        gameRunner.scienceQuestions.push(new question_1.Question("Science Question " + i));
-        gameRunner.sportsQuestions.push(new question_1.Question("Sports Question " + i));
-        gameRunner.rockQuestions.push(new question_1.Question("Rock Question " + i));
+        gameRunner.popQuestions.push(new question_1.Question("Pop Question \n(a) \n(b) \n(c) \n(d)" + i));
+        gameRunner.scienceQuestions.push(new question_1.Question("Science Question \n(a) \n(b) \n(c) \n(d) " + i));
+        gameRunner.sportsQuestions.push(new question_1.Question("Sports Question \n(a) \n(b) \n(c) \n(d) " + i));
+        gameRunner.rockQuestions.push(new question_1.Question("Rock Question \n(a) \n(b) \n(c) \n(d) " + i));
     }
 
     gameRunner.names = [];

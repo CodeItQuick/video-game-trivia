@@ -52,10 +52,10 @@ const gamePrompter = {
 }
 
 for (let i = 0; i < 500; i++) {
-    gamePrompter.popQuestions.push(new Question("Pop Question " + i));
-    gamePrompter.scienceQuestions.push(new Question("Science Question " + i));
-    gamePrompter.sportsQuestions.push(new Question("Sports Question " + i));
-    gamePrompter.rockQuestions.push(new Question("Rock Question " + i));
+    gamePrompter.popQuestions.push(new Question("Pop Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+    gamePrompter.scienceQuestions.push(new Question("Science Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+    gamePrompter.sportsQuestions.push(new Question("Sports Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+    gamePrompter.rockQuestions.push(new Question("Rock Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
 }
 
 type RunnerType = {

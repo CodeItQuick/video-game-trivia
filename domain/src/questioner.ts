@@ -9,10 +9,10 @@ export class Questioner {
 
     constructor() {
         for (let i = 0; i < 500; i++) {
-            this.pop.push(new Question("Pop Question " + i));
-            this.science.push(new Question("Science Question " + i));
-            this.sports.push(new Question("Sports Question " + i));
-            this.rock.push(new Question("Rock Question " + i));
+            this.pop.push(new Question("Pop Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.science.push(new Question("Science Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.sports.push(new Question("Sports Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
+            this.rock.push(new Question("Rock Question " + i + "\n (a) \n (b) \n (c) \n (d) \n"));
         }
     }
 
