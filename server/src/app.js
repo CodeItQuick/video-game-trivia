@@ -9,7 +9,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = true ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
+const originHost = false ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
 fastify.register(cors, {
     origin: originHost
 })
