@@ -63,21 +63,28 @@ export class Game {
     }
 
 
-    public askQuestion(): [string, [string | undefined, string | undefined, string | undefined, string | undefined, string | undefined] | undefined] {
+    public askQuestion(): [string, (string | undefined)[], boolean] {
         let currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
-            return ['', undefined];
+            return ['', [], false];
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition);
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition) || [];
+
+        const isPenaltyBox = this.isInPenaltyBox();
+        this.console.log(isPenaltyBox.toString());
         this.console.log(category);
         this.console.log(question?.[0] || '');
 
-        return [category, question]; // has to be moved
+        return [category, question, isPenaltyBox]; // has to be moved
     }
 
-    public checkPenaltyBox(roll: number): boolean {
+    public isInPenaltyBox(): boolean {
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
+        return currentPlayer?.inPenaltyBox || false;
+    }
+    public attemptPenaltyBoxEscape(roll: number): boolean {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return false;
@@ -89,8 +96,11 @@ export class Game {
             currentPlayer.attemptEscapePenaltyBox(roll)
             this.console.log(this._displayMessages.displayPenaltyBoxMessage(currentPlayer.name, currentPlayer.inPenaltyBox));
 
+            this.turn.rotatePlayer();
             return true;
         }
+
+        this.turn.rotatePlayer();
 
         return false;
     }

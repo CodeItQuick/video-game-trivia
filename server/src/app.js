@@ -4,6 +4,7 @@ const {GameRunner} = require('./domain/dist/game-runner.js');
 const FastifyStatic = require('@fastify/static');
 const { Question } = require('./domain/dist/question.js');
 const question_1 = require("./domain/dist/question");
+const {Game} = require("./domain/dist/game");
 
 const fastify = Fastify({
     logger: true
@@ -23,84 +24,37 @@ fastify.register(FastifyStatic, {
     prefix: '/dist', // serve the static files from the root URL
 });
 
-let gameRunner, game, winner = false, running;
-const runner = () => ({
-    names: [],
-    numPlayers: [],
-    answers: [],
-    rockQuestions: [],
-    scienceQuestions: [],
-    sportsQuestions: [],
-    popQuestions: [],
-    promptNames(_numberOfPlayers) {
-        return this.names;
-    },
-    promptNumber(_lowerBound, _upperBound, _queryName) {
-        return this.numPlayers.shift() || 1;
-    },
-    promptAnswer(_lowerBound, _upperBound, _queryName) {
-        return this.answers.shift();
-    },
-    promptQuestion(category) {
-        if (category === 'pop') {
-            return this.popQuestions.shift() || new Question('');
-        }
-        if (category === 'science') {
-            return this.scienceQuestions.shift() || new Question('');
-        }
-        if (category === 'sports') {
-            return this.sportsQuestions.shift() || new Question('');
-        }
-        if (category === 'rock') {
-            return this.rockQuestions.shift() || new Question('');
-        }
-
-        return new Question('');
-    }
-});
+let game, winner = false, running;
 fastify.get('/api/', async function (request, reply) {
-    [gameRunner, game] = await GameRunner.main(console, runner());
-
-    for (let i = 0; i < 500; i++) {
-        gameRunner.popQuestions.push(new question_1.Question("Pop Question \n(a) \n(b) \n(c) \n(d)" + i));
-        gameRunner.scienceQuestions.push(new question_1.Question("Science Question \n(a) \n(b) \n(c) \n(d) " + i));
-        gameRunner.sportsQuestions.push(new question_1.Question("Sports Question \n(a) \n(b) \n(c) \n(d) " + i));
-        gameRunner.rockQuestions.push(new question_1.Question("Rock Question \n(a) \n(b) \n(c) \n(d) " + i));
-    }
-
-    gameRunner.names = [];
-    gameRunner.numPlayers = 0;
-    gameRunner.answers = [];
+    game = new Game();
     winner = false;
-    reply.send({gameInstanceMade: !!(gameRunner && game)})
+    reply.send({gameInstanceMade: !!game})
 })
-// Declare a route
 fastify.get('/api/create-new-game', async function (request, reply) {
-
-    gameRunner.names = ["Jeff", "Evan", "Chet"]
-    gameRunner.numPlayers = [3];
-
-    const gameCreated = await GameRunner.createNewGame(gameRunner, game);
-    reply.send({newGameCreated: !!gameCreated})
-})
-// Declare a route
-fastify.get('/api/take-turn-in', async function (request, reply) {
-    gameRunner.answers = [3];
-    if (!winner) {
-        winner = await GameRunner.takeTurnsIn(game, gameRunner);
+    const playerNames = ["Jeff", "Evan", "Chet"]
+    for (const player of playerNames) {
+        game.add(player);
     }
-    reply.send({gameOver: winner})
-
+    reply.send({newGameCreated: !!game})
+})
+fastify.get('/api/is-current-player-in-penalty-box', async function (request, reply) {
+    reply.send({ answers: game.isInPenaltyBox() });
+});
+fastify.get('/api/attempt-escape-penalty-box', async function (request, reply) {
+    const answers = game.attemptPenaltyBoxEscape(Math.floor(Math.random() * 10));
+    const currentPlayer = game.currentPlayer()?.name;
+    reply.send({ answers, currentPlayer });
 });
 fastify.get('/api/ask-question', async function (request, reply) {
-    let question = { category: '', question: '' };
-    let penaltyBox = undefined;
+    let question = { category: '', question: '', inPenaltyBox: false };
     if (!winner) {
-        [question, penaltyBoxMessage] = await GameRunner.askQuestion(game, gameRunner);
-        penaltyBox = penaltyBoxMessage;
+        const [askCategory, askQuestion, inPenaltyBox] = game.askQuestion();
+        question.category = askCategory
+        question.question = askQuestion;
+        question.inPenaltyBox = inPenaltyBox;
     }
-    reply.send({ ...question, penaltyBox })
-
+    const currentPlayer = game.currentPlayer().name;
+    reply.send({ ...question, currentPlayer })
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
@@ -108,20 +62,31 @@ fastify.get('/api/answer-question', async function (request, reply) {
     console.log(answerIdx)
     if (!answerIdx || answerIdx < 1 || answerIdx > 4) {
         reply.send({ error: 'Wrong Input' });
+        return;
     }
-
-    gameRunner.answers = [answerIdx];
 
     let currentPlayer = 'No Current Player';
-    let penaltyBox = undefined;
     if (!winner) {
-        const [gameWinner, gameCurrentPlayer, penaltyBoxMessage] = await GameRunner.answerQuestion(game, gameRunner);
-        winner = gameWinner;
-        currentPlayer = gameCurrentPlayer?.name
-        penaltyBox = penaltyBoxMessage;
-    }
-    reply.send({gameOver: winner, currentPlayer, penaltyBox })
+        if (+answerIdx === 3) {
+            game.correctAnswer();
+            winner = game.currentPlayerWon();
+            if (!winner) {
+                game.movePlayer(Math.floor(Math.random() * 10))
+            }
+        } else {
+            game.wrongAnswer();
+        }
 
+        winner = game.currentPlayerWon();
+
+        if (!winner) {
+            game.rotatePlayer();
+        }
+        currentPlayer = game.currentPlayer()?.name
+    }
+    const isInPenaltyBox = game.isInPenaltyBox();
+
+    reply.send({gameOver: winner, currentPlayer, isInPenaltyBox })
 });
 // Declare a route
 // called directly i.e. "node app"

@@ -7,4 +7,4 @@
 6. add back penalty box
 7. use real questions
 8. Answer isn't always (c)
-9. fix penalty box - should be an if check not an attempt to get out of the penalty box
+9. [current]  fix penalty box - should be an if check not an attempt to get out of the penalty box

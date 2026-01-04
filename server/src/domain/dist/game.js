@@ -53,16 +53,22 @@ class Game {
     askQuestion() {
         let currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
-            return ['', undefined];
+            return ['', [], false];
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition);
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition) || [];
+        const isPenaltyBox = this.isInPenaltyBox();
+        this.console.log(isPenaltyBox.toString());
         this.console.log(category);
         this.console.log(question?.[0] || '');
-        return [category, question]; // has to be moved
+        return [category, question, isPenaltyBox]; // has to be moved
     }
-    checkPenaltyBox(roll) {
+    isInPenaltyBox() {
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
+        return currentPlayer?.inPenaltyBox || false;
+    }
+    attemptPenaltyBoxEscape(roll) {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return false;
@@ -72,8 +78,10 @@ class Game {
         if (startedInPenaltyBox) {
             currentPlayer.attemptEscapePenaltyBox(roll);
             this.console.log(this._displayMessages.displayPenaltyBoxMessage(currentPlayer.name, currentPlayer.inPenaltyBox));
+            this.turn.rotatePlayer();
             return true;
         }
+        this.turn.rotatePlayer();
         return false;
     }
     // Code Smell: middleman - but moving it would be worse

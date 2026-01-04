@@ -84,7 +84,7 @@ describe('The test environment', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet")
-            game.checkPenaltyBox(rollNumber);
+            game.attemptPenaltyBoxEscape(rollNumber);
             game.askQuestion()
             game.correctAnswer();
 
@@ -108,12 +108,12 @@ describe('The test environment', () => {
             const game = new Game(consoleWrapper);
             game.add("Chet");
             game.add("Pat");
-            game.checkPenaltyBox(rollNumber);
+            game.attemptPenaltyBoxEscape(rollNumber);
             game.askQuestion();
             game.correctAnswer();
             game.currentPlayerWon();
             game.rotatePlayer()
-            game.checkPenaltyBox(rollNumber);
+            game.attemptPenaltyBoxEscape(rollNumber);
             game.askQuestion();
 
             game.correctAnswer();
@@ -131,7 +131,7 @@ describe('The test environment', () => {
         const game = new Game(consoleWrapper);
         game.add("Chet");
         game.add("Pat");
-        game.checkPenaltyBox(1);
+        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         const winner = game.currentPlayerWon()
@@ -149,18 +149,18 @@ describe('The test environment', () => {
         const game = new Game(consoleWrapper);
         game.add("Chet")
         game.add("Pat")
-        game.checkPenaltyBox(1);
+        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         game.currentPlayerWon();
         game.rotatePlayer();
-        game.checkPenaltyBox(1);
+        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         const winner = game.currentPlayerWon()
         game.rotatePlayer();
 
-        game.checkPenaltyBox(1);
+        game.attemptPenaltyBoxEscape(1);
 
         expect(consoleWrapper.getMessages()[14]).to.be.eq("Chet is the current player");
         expect(consoleWrapper.getMessages()[15]).to.be.eq("Chet is not getting out of the penalty box");
@@ -171,7 +171,7 @@ describe('The test environment', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet")
-        game.checkPenaltyBox(1);
+        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.correctAnswer();
 
@@ -202,37 +202,37 @@ describe('The test environment', () => {
         const game = new Game(consoleWrapper);
         game.add("Chet")
         game.add("Pat")
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.checkPenaltyBox(7);
+        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
 

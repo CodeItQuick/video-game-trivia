@@ -116,7 +116,7 @@ export class GameRunner {
                 break;
             }
             // checking to determine if they should or should not be removed from penalty box, more than just a bool check
-            if (!game.checkPenaltyBox(Math.floor(Math.random() * 10))) {
+            if (!game.attemptPenaltyBoxEscape(Math.floor(Math.random() * 10))) {
                 // asking the question, and then also determining if they answered correctly or not; also violates SRP
                 runner.promptQuestion(game.askQuestion()[0]);
 
@@ -140,8 +140,12 @@ export class GameRunner {
         return winner;
     }
 
+    public static async isInPenaltyBox(game: Game, runner: RunnerType) {
+        return game.isInPenaltyBox();
+    }
+
     public static async askQuestion(game: Game, runner: RunnerType) {
-        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        let penaltyBoxResult = game.attemptPenaltyBoxEscape(Math.floor(Math.random() * 10));
         if (penaltyBoxResult) {
             return [{}, 'currently in penalty box'];
         }
@@ -159,7 +163,7 @@ export class GameRunner {
         }
         console.log("ANSWER: ", answerIdx)
 
-        let penaltyBoxResult = game.checkPenaltyBox(Math.floor(Math.random() * 10));
+        let penaltyBoxResult = game.attemptPenaltyBoxEscape(Math.floor(Math.random() * 10));
         if (penaltyBoxResult) {
             const currentPlayer = game.currentPlayer();
             return [winner, currentPlayer, 'currently in penalty box'];

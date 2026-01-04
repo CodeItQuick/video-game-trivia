@@ -1,6 +1,6 @@
 <script setup lang="ts">
 
-import {ref} from "vue";
+import {ref, watch, watchEffect} from "vue";
 
 defineProps<{ msg: string }>()
 
@@ -32,18 +32,26 @@ const askQuestion = async () => {
   console.log(askQuestionResponse)
   currentCategory.value =  askQuestionResponse?.category || '';
   currentQuestion.value =  askQuestionResponse?.question || '';
+  isInPenaltyBox.value = askQuestionResponse?.inPenaltyBox || false;
 }
 const answerQuestion = async (answerIdx: number) => {
   const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=${answerIdx}`).then(x => x.json())
   console.log(answerQuestionResponse)
   gameOver.value =  answerQuestionResponse?.gameOver || false;
-  currentPlayer.value =  answerQuestionResponse?.currentPlayer || false;
+  currentPlayer.value =  answerQuestionResponse?.currentPlayer;
   isInPenaltyBox.value =  answerQuestionResponse?.penaltyBox || false;
 }
-console.log(gameInstance)
-console.log(playersAdded)
-console.log(gameOver)
-console.log(currentCategory)
+const attemptEscape = async () => {
+  const attemptEscapeResponse = await fetch(`${hostAddress}/api/attempt-escape-penalty-box`).then(x => x.json())
+  gameOver.value =  attemptEscapeResponse?.gameOver || false;
+  currentPlayer.value =  attemptEscapeResponse?.currentPlayer;
+  isInPenaltyBox.value =  attemptEscapeResponse?.penaltyBox || false;
+}
+
+watch(currentPlayer, async () => {
+  await askQuestion();
+})
+
 </script>
 
 <template>
@@ -60,14 +68,14 @@ console.log(currentCategory)
     <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="askQuestion">Get Current Question</button>
     <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category' && !isInPenaltyBox">3:
       {{ currentCategory }}</div>
-    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question' && !isInPenaltyBox">3:
+    <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question' && !isInPenaltyBox">
       <h3>{{ currentQuestion[0] }}</h3>
       <div>{{ currentQuestion[1] }}</div>
       <div>{{ currentQuestion[2] }}</div>
       <div>{{ currentQuestion[3] }}</div>
       <div>{{ currentQuestion[4] }}</div>
     </div>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox" @click="() => answerQuestion(3)">Attempt Escape!</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox" @click="() => attemptEscape()">Attempt Escape!</button>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(1)">3: Answer a</button>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(2)">3: Answer b</button>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(3)">3: Answer c</button>
