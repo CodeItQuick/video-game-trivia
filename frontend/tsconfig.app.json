@@ -10,7 +10,8 @@
     "noUnusedParameters": true,
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true,
-    "noUncheckedSideEffectImports": true
+    "noUncheckedSideEffectImports": true,
+    "outDir": "../server/src/domain/dist"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue", "domain/*.ts", "tests/*.test.ts"]
 }

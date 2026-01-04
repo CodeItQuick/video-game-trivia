@@ -47,10 +47,7 @@ const attemptEscape = async () => {
   currentPlayer.value =  attemptEscapeResponse?.currentPlayer;
   isInPenaltyBox.value =  attemptEscapeResponse?.penaltyBox || false;
 }
-watch(currentPlayer, async () => {
-  await askQuestion();
-})
-watch(gameOver, async () => {
+watch(playersAdded, async () => {
   await askQuestion();
 })
 </script>
