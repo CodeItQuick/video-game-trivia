@@ -50,7 +50,7 @@ const attemptEscape = async () => {
 watch(currentPlayer, async () => {
   await askQuestion();
 })
-watch(playersAdded, async () => {
+watch(gameOver, async () => {
   await askQuestion();
 })
 </script>
