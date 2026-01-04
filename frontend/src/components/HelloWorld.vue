@@ -50,6 +50,11 @@ const attemptEscape = async () => {
 watch(playersAdded, async () => {
   await askQuestion();
 })
+watch(currentPlayer, async () => {
+  if (currentPlayer.value) {
+    await askQuestion();
+  }
+})
 </script>
 
 <template>
