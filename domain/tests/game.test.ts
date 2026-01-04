@@ -23,19 +23,19 @@ const runner = {
     },
     promptQuestion(category: string) {
         if (category === 'pop') {
-            return this.popQuestions.shift() || new Question('');
+            return this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'science') {
-            return this.scienceQuestions.shift() || new Question('');
+            return this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'sports') {
-            return this.sportsQuestions.shift() || new Question('');
+            return this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
         if (category === 'rock') {
-            return this.rockQuestions.shift() || new Question('');
+            return this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
         }
 
-        return new Question('');
+        return new Question('', ['a', 'b', 'c', 'd']);
     }
 };
 
@@ -93,12 +93,13 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
             expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
             expect(consoleWrapper.getMessages()[2]).to.be.eq("Chet is the current player");
-            expect(consoleWrapper.getMessages()[3]).to.be.eq(`The category is Pop`);
-            expect(consoleWrapper.getMessages()[4]).to.be.eq(`Pop Question 0`);
-            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 Gold Coins.`);
-            expect(consoleWrapper.getMessages()[7]).to.be.eq(`They have rolled a ${rollNumber}`);
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`Chet's new location is ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[3]).to.be.eq("false");
+            expect(consoleWrapper.getMessages()[4]).to.be.eq(`The category is Easy`);
+            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Easy Question 0`);
+            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Answer was correct!!!!`);
+            expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet now has 1 Gold Coins.`);
+            expect(consoleWrapper.getMessages()[8]).to.be.eq(`They have rolled a ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[9]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
     }
 
@@ -108,19 +109,17 @@ describe('The test environment', () => {
             const game = new Game(consoleWrapper);
             game.add("Chet");
             game.add("Pat");
-            game.attemptPenaltyBoxEscape(rollNumber);
             game.askQuestion();
             game.correctAnswer();
             game.currentPlayerWon();
             game.rotatePlayer()
-            game.attemptPenaltyBoxEscape(rollNumber);
             game.askQuestion();
 
             game.correctAnswer();
 
-            expect(consoleWrapper.getMessages()[9]).to.be.eq(`Pat is the current player`);
-            expect(consoleWrapper.getMessages()[10]).to.be.eq(`The category is Pop`);
-            expect(consoleWrapper.getMessages()[11]).to.be.eq(`Pop Question 1`);
+            expect(consoleWrapper.getMessages()[9]).to.be.eq(`false`);
+            expect(consoleWrapper.getMessages()[10]).to.be.eq(`The category is Easy`);
+            expect(consoleWrapper.getMessages()[11]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[12]).to.be.eq("Answer was correct!!!!");
             expect(consoleWrapper.getMessages()[13]).to.be.eq("Pat now has 1 Gold Coins.");
         });
@@ -131,7 +130,6 @@ describe('The test environment', () => {
         const game = new Game(consoleWrapper);
         game.add("Chet");
         game.add("Pat");
-        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         const winner = game.currentPlayerWon()
@@ -149,12 +147,10 @@ describe('The test environment', () => {
         const game = new Game(consoleWrapper);
         game.add("Chet")
         game.add("Pat")
-        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         game.currentPlayerWon();
         game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(1);
         game.askQuestion();
         game.wrongAnswer();
         const winner = game.currentPlayerWon()
@@ -177,8 +173,8 @@ describe('The test environment', () => {
 
         game.currentPlayerWon();
 
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 Gold Coins.");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[7]).to.be.eq("Chet now has 1 Gold Coins.");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {
@@ -197,42 +193,18 @@ describe('The test environment', () => {
         expect(winner).to.eq(false);
     });
 
-    it('when two player game after enough correct answers should end game', () => {
+    it('when one player game after enough correct answers should end game', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
-        game.add("Chet")
-        game.add("Pat")
-        game.attemptPenaltyBoxEscape(7);
+        game.add("Chet");
         game.correctAnswer();
         game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.attemptPenaltyBoxEscape(7);
         game.correctAnswer();
         game.rotatePlayer();
 
