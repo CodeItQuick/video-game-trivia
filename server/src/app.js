@@ -1,9 +1,6 @@
 ﻿const Fastify = require('fastify');
 const cors = require('@fastify/cors');
-const {GameRunner} = require('./domain/dist/game-runner.js');
 const FastifyStatic = require('@fastify/static');
-const { Question } = require('./domain/dist/question.js');
-const question_1 = require("./domain/dist/question");
 const {Game} = require("./domain/dist/game");
 
 const fastify = Fastify({
@@ -31,7 +28,7 @@ fastify.get('/api/', async function (request, reply) {
     reply.send({gameInstanceMade: !!game})
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
-    const playerNames = ["Jeff", "Evan", "Chet"]
+    const playerNames = ["Jeff"]
     for (const player of playerNames) {
         game.add(player);
     }
