@@ -24,7 +24,7 @@ fastify.register(FastifyStatic, {
     prefix: '/', // serve the static files from the root URL
 });
 
-let game, winner = false, running;
+let game, winner = false;
 fastify.get('/api/', async function (request, reply) {
     game = new Game();
     winner = false;
