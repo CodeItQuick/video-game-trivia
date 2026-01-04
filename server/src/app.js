@@ -21,7 +21,7 @@ const distPath = __dirname + '/dist';
 // Register the @fastify/static plugin
 fastify.register(FastifyStatic, {
     root: distPath,
-    prefix: '/', // serve the static files from the root URL
+    prefix: '/dist/', // serve the static files from the root URL
 });
 
 let game, winner = false;
