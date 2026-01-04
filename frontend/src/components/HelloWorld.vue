@@ -51,6 +51,9 @@ const attemptEscape = async () => {
 watch(currentPlayer, async () => {
   await askQuestion();
 })
+watch(playersAdded, async () => {
+  await askQuestion();
+})
 
 </script>
 
@@ -65,7 +68,6 @@ watch(currentPlayer, async () => {
     <h1 v-if="gameInstance && playersAdded && !gameOver">{{
         gameInstance ? `3: Current Game - Player ${currentPlayer}` : ''
       }}</h1>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver" @click="askQuestion">Get Current Question</button>
     <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category' && !isInPenaltyBox">3:
       {{ currentCategory }}</div>
     <div v-if="gameInstance && playersAdded && !gameOver && currentQuestion !== 'Default Question' && !isInPenaltyBox">
