@@ -10,5 +10,6 @@
 9. ~~fix penalty box - should be an if check not an attempt to get out of the penalty box~~
 10. Improve dev flow
 11. Build out frontend to be multiple components
-12. make answers randomized so they aren't always c
+12. ~~make answers randomized so they aren't always c~~
 13. build simple computer to play against
+14. get enough questions in there that it's a real game
