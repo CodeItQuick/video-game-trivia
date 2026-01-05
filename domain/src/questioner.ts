@@ -12,13 +12,13 @@ export class Questioner {
     private extreme: Array<Question> = new Array<Question>()
 
     constructor() {
-        for (let i = 0; i < 10; i++) {
+        for (let i = 0; i < 5; i++) {
             this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d]));
             this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d]));
             this.hard.push(new Question(hardQuestions[i].question, [hardQuestions[i].a, hardQuestions[i].b, hardQuestions[i].c, hardQuestions[i].d]));
             this.extreme.push(new Question(extremeQuestions[i].question, [extremeQuestions[i].a, extremeQuestions[i].b, extremeQuestions[i].c, extremeQuestions[i].d]));
         }
-        for (let i = 10; i < 500; i++) {
+        for (let i = 5; i < 500; i++) {
             this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
             this.medium.push(new Question("Medium Question " + i, ['a', 'b', 'c', 'd']));
             this.hard.push(new Question("Hard Question " + i, ['a', 'b', 'c', 'd']));
