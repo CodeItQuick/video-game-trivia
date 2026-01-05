@@ -17,10 +17,10 @@ class Questioner {
     extreme = new Array();
     constructor() {
         for (let i = 0; i < 10; i++) {
-            this.easy.push(new question_js_1.Question(easy_1.default[0].question, [easy_1.default[0].a, easy_1.default[0].b, easy_1.default[0].c, easy_1.default[0].d]));
-            this.medium.push(new question_js_1.Question(medium_1.default[0].question, [medium_1.default[0].a, medium_1.default[0].b, medium_1.default[0].c, medium_1.default[0].d]));
-            this.hard.push(new question_js_1.Question(hard_1.default[0].question, [hard_1.default[0].a, hard_1.default[0].b, hard_1.default[0].c, hard_1.default[0].d]));
-            this.extreme.push(new question_js_1.Question(extreme_1.default[0].question, [extreme_1.default[0].a, extreme_1.default[0].b, extreme_1.default[0].c, extreme_1.default[0].d]));
+            this.easy.push(new question_js_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
+            this.medium.push(new question_js_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d]));
+            this.hard.push(new question_js_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d]));
+            this.extreme.push(new question_js_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d]));
         }
         for (let i = 10; i < 500; i++) {
             this.easy.push(new question_js_1.Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
