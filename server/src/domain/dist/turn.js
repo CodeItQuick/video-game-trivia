@@ -15,7 +15,7 @@ class Turn {
     }
     rotatePlayer() {
         this.currentPlayer += 1;
-        if (this.currentPlayer == this.players.length) {
+        if (this.currentPlayer === this.players.length) {
             this.currentPlayer = 0;
         }
     }

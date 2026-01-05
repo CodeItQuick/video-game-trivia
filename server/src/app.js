@@ -6,7 +6,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = false ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
+const originHost = true ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
 fastify.register(cors, {
     origin: originHost
 })
@@ -28,7 +28,7 @@ fastify.get('/api/', async function (request, reply) {
     reply.send({gameInstanceMade: !!game})
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
-    const playerNames = ["Jeff"]
+    const playerNames = ["Jeff", "Bill"]
     for (const player of playerNames) {
         game.add(player);
     }
@@ -77,6 +77,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         winner = game.currentPlayerWon();
 
         if (!winner) {
+            console.log('rotated')
             game.rotatePlayer();
         }
         currentPlayer = game.currentPlayer()?.name
