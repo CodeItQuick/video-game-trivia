@@ -10,6 +10,7 @@ export class Questioner {
     private medium: Array<Question> = new Array<Question>()
     private hard: Array<Question> = new Array<Question>()
     private extreme: Array<Question> = new Array<Question>()
+    private currentQuestionIdxOrdering: number = 0;
 
     constructor() {
         for (let i = 0; i < 5; i++) {
@@ -26,11 +27,40 @@ export class Questioner {
         }
     }
 
-    public displayQuestionAndAnswers(playerBoardPosition: number):
+    private randIdx = [
+        [0,1,2,3],
+        [0,1,3,2],
+        [0,2,1,3],
+        [0,2,3,1],
+        [0,3,1,2],
+        [0,3,2,1],
+        [1,0,2,3],
+        [1,0,3,2],
+        [1,2,0,3],
+        [1,2,3,0],
+        [1,3,0,2],
+        [1,3,2,0],
+        [2,0,1,3],
+        [2,0,3,1],
+        [2,1,0,3],
+        [2,1,3,0],
+        [2,3,0,1],
+        [2,3,1,0],
+        [3,0,1,2],
+        [3,0,2,1],
+        [3,1,0,2],
+        [3,1,2,0],
+        [3,2,0,1],
+        [3,2,1,0]
+    ];
+
+    public displayQuestionAndAnswers(playerBoardPosition: number, randIdxOrdering = 0):
         [string | undefined, string | undefined, string | undefined, string | undefined, string | undefined] | undefined {
+        this.currentQuestionIdxOrdering = randIdxOrdering;
+        const randIdx = this.randIdx[this.currentQuestionIdxOrdering];
         if (playerBoardPosition % 4 === 0) {
             const question = this.easy.shift();
-            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
+            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 1) {
             const question = this.medium.shift();
@@ -60,5 +90,9 @@ export class Questioner {
             return "The category is Extreme";
         }
         return "";
+    }
+
+    answer(guess: number) {
+        return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
     }
 }

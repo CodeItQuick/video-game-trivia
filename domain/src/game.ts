@@ -38,6 +38,10 @@ export class Game {
         this.console.log(this._displayMessages.displayPlayerLocation(currentPlayer.name, currentPlayer.place));
     }
 
+    public answerQuestion(guess: number): boolean {
+        return this.questioner.answer(guess);
+    }
+
     public wrongAnswer(): void {
         this.console.log('Question was incorrectly answered');
         // it seems confusing to make this a method on Player class?
@@ -70,7 +74,11 @@ export class Game {
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition) || [];
+        let fourChoices = Math.random() * 24;
+        if (fourChoices === 24) {
+            fourChoices = 24;
+        }
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
 
         const isPenaltyBox = this.isInPenaltyBox();
         this.console.log(isPenaltyBox.toString());

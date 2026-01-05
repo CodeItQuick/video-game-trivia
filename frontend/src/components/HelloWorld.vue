@@ -12,7 +12,7 @@ const currentQuestion = ref('Default Question');
 const currentPlayer = ref('Jeff');
 const isInPenaltyBox = ref(undefined);
 
-const hostAddress = false ? 'http://localhost:3000': '';
+const hostAddress = true ? 'http://localhost:3000': '';
 
 const requestNewInstance = async () => {
   const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json())

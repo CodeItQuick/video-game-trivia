@@ -6,7 +6,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = false ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
+const originHost = true ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
 fastify.register(cors, {
     origin: originHost
 })
@@ -55,16 +55,16 @@ fastify.get('/api/ask-question', async function (request, reply) {
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
-    let answerIdx = request.query?.answer_idx;
+    let answerIdx = request.query?.answer_idx - 1;
     console.log(answerIdx)
-    if (!answerIdx || answerIdx < 1 || answerIdx > 4) {
+    if (!answerIdx || answerIdx < 0 || answerIdx > 3) {
         reply.send({ error: 'Wrong Input' });
         return;
     }
 
     let currentPlayer = 'No Current Player';
     if (!winner) {
-        if (+answerIdx === 3) {
+        if (game.answerQuestion(answerIdx)) {
             game.correctAnswer();
             winner = game.currentPlayerWon();
             if (!winner) {

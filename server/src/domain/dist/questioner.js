@@ -15,6 +15,7 @@ class Questioner {
     medium = new Array();
     hard = new Array();
     extreme = new Array();
+    currentQuestionIdxOrdering = 0;
     constructor() {
         for (let i = 0; i < 5; i++) {
             this.easy.push(new question_js_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
@@ -29,10 +30,38 @@ class Questioner {
             this.extreme.push(new question_js_1.Question("Extreme Question " + i, ['a', 'b', 'c', 'd']));
         }
     }
-    displayQuestionAndAnswers(playerBoardPosition) {
+    randIdx = [
+        [0, 1, 2, 3],
+        [0, 1, 3, 2],
+        [0, 2, 1, 3],
+        [0, 2, 3, 1],
+        [0, 3, 1, 2],
+        [0, 3, 2, 1],
+        [1, 0, 2, 3],
+        [1, 0, 3, 2],
+        [1, 2, 0, 3],
+        [1, 2, 3, 0],
+        [1, 3, 0, 2],
+        [1, 3, 2, 0],
+        [2, 0, 1, 3],
+        [2, 0, 3, 1],
+        [2, 1, 0, 3],
+        [2, 1, 3, 0],
+        [2, 3, 0, 1],
+        [2, 3, 1, 0],
+        [3, 0, 1, 2],
+        [3, 0, 2, 1],
+        [3, 1, 0, 2],
+        [3, 1, 2, 0],
+        [3, 2, 0, 1],
+        [3, 2, 1, 0]
+    ];
+    displayQuestionAndAnswers(playerBoardPosition, randIdxOrdering = 0) {
+        this.currentQuestionIdxOrdering = randIdxOrdering;
+        const randIdx = this.randIdx[this.currentQuestionIdxOrdering];
         if (playerBoardPosition % 4 === 0) {
             const question = this.easy.shift();
-            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
+            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 1) {
             const question = this.medium.shift();
@@ -61,6 +90,9 @@ class Questioner {
             return "The category is Extreme";
         }
         return "";
+    }
+    answer(guess) {
+        return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
     }
 }
 exports.Questioner = Questioner;

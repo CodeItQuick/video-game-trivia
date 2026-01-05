@@ -30,6 +30,9 @@ class Game {
         currentPlayer?.movePlayer(roll);
         this.console.log(this._displayMessages.displayPlayerLocation(currentPlayer.name, currentPlayer.place));
     }
+    answerQuestion(guess) {
+        return this.questioner.answer(guess);
+    }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
         // it seems confusing to make this a method on Player class?
@@ -57,7 +60,11 @@ class Game {
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition) || [];
+        let fourChoices = Math.random() * 24;
+        if (fourChoices === 24) {
+            fourChoices = 24;
+        }
+        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
         const isPenaltyBox = this.isInPenaltyBox();
         this.console.log(isPenaltyBox.toString());
         this.console.log(category);

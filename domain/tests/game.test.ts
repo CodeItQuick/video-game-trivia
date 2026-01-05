@@ -3,6 +3,8 @@ import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
+import {Turn} from "../src/turn";
+import {Questioner} from "../src/questioner";
 
 const runner = {
     names: [] as string[],
@@ -192,7 +194,6 @@ describe('The test environment', () => {
         expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 Gold Coins.");
         expect(winner).to.eq(false);
     });
-
     it('when one player game after enough correct answers should end game', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
@@ -213,4 +214,55 @@ describe('The test environment', () => {
 
         expect(winner).to.eq(true);
     });
+    it('should randomize the question answers when prompted for display', () => {
+        const questioner = new Questioner();
+
+        const question = questioner
+            .displayQuestionAndAnswers(0, 0);
+
+        expect(question[0]).to.eq("What’s the max team size in a standard Dota 2 match?");
+        expect(question[1]).to.eq("4");
+        expect(question[2]).to.eq("6");
+        expect(question[3]).to.eq("5");
+        expect(question[4]).to.eq("3");
+    })
+    it('should randomize the question answers when prompted for display', () => {
+        const questioner = new Questioner();
+
+        const question = questioner
+            .displayQuestionAndAnswers(0, 1);
+
+        expect(question[0]).to.eq("What’s the max team size in a standard Dota 2 match?");
+        expect(question[1]).to.eq("4");
+        expect(question[2]).to.eq("6");
+        expect(question[3]).to.eq("3");
+        expect(question[4]).to.eq("5");
+    })
+    it('when randomized the question answers when prompted for display should know the answer', () => {
+        const questioner = new Questioner();
+        questioner
+            .displayQuestionAndAnswers(0, 1);
+
+        const answer = questioner.answer(3);
+
+        expect(answer).to.eq(true);
+    })
+    it('when not randomized the question answers when prompted for display should know the answer', () => {
+        const questioner = new Questioner();
+        questioner
+            .displayQuestionAndAnswers(0, 0);
+
+        const answer = questioner.answer(2);
+
+        expect(answer).to.eq(true);
+    })
+    it('when not randomized the question answers when prompted for display should know when wrong', () => {
+        const questioner = new Questioner();
+        questioner
+            .displayQuestionAndAnswers(0, 0);
+
+        const answer = questioner.answer(0);
+
+        expect(answer).to.eq(false);
+    })
 });
