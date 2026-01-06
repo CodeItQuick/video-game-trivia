@@ -13,3 +13,5 @@
 12. ~~make answers randomized so they aren't always c~~
 13. build simple computer to play against
 14. get enough questions in there that it's a real game
+15. display how many coins the current player has
+16. Alert the player of the result of their answer (given coins or put in penalty box) before turn changes over
