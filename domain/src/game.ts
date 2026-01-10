@@ -76,12 +76,12 @@ export class Game {
         const category = this.questioner.displayCategory(playerBoardPosition);
         let fourChoices = Math.random() * 24;
         if (fourChoices === 24) {
-            fourChoices = 24;
+            fourChoices = 23;
         }
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
 
         const isPenaltyBox = this.isInPenaltyBox();
-        this.console.log(isPenaltyBox.toString());
+
         this.console.log(category);
         this.console.log(question?.[0] || '');
 
