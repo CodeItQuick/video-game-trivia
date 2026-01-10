@@ -13,6 +13,8 @@ const currentPlayer = ref('Jeff');
 const isInPenaltyBox = ref(undefined);
 const correctAnswer = ref(undefined);
 const turn = ref('start');
+const playerOne = ref('Enter Player One');
+const playerTwo = ref('Enter Player Two');
 
 const hostAddress = true ? 'http://localhost:3000': '';
 
@@ -25,9 +27,10 @@ const requestNewInstance = async () => {
 }
 
 const addPlayers = async () => {
-  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game`).then(x => x.json())
-  console.log(playersAddedResponse)
+  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerOne.value}&playerTwo=${playerTwo.value}`).then(x => x.json())
+
   playersAdded.value =  playersAddedResponse?.newGameCreated || false;
+  currentPlayer.value = playerOne.value;
 }
 const askQuestion = async () => {
   const askQuestionResponse = await fetch(`${hostAddress}/api/ask-question`).then(x => x.json())
@@ -75,7 +78,17 @@ watch(currentPlayer, async () => {
     <h1 v-if="!gameInstance && !playersAdded && !gameOver">{{ gameInstance ? '1: Games Lobby': '' }}</h1>
     <button type="button" v-if="!gameInstance && !playersAdded" @click="requestNewInstance">1: Create New Game</button>
     <h1 v-if="gameInstance && !playersAdded && !gameOver">{{ gameInstance ? '2: Game Lobby': '' }}</h1>
-    <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">2: Add Players</button>
+    <div>
+      <label for="playerOne" v-if="gameInstance && !playersAdded" >Player One</label>
+      <input name="playerOne" v-model="playerOne" type="text" v-if="gameInstance && !playersAdded" />
+    </div>
+    <div>
+      <label for="playerTwo" v-if="gameInstance && !playersAdded" >Player Two</label>
+      <input name="playerTwo" v-model="playerTwo" type="text" v-if="gameInstance && !playersAdded" />
+    </div>
+    <div>
+      <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">Two Player Game</button>
+    </div>
     <h1 v-if="gameInstance && playersAdded && !gameOver">{{
         gameInstance ? `3: Current Game - Player ${currentPlayer}` : ''
       }}</h1>

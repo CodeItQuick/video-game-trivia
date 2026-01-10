@@ -41,7 +41,9 @@ fastify.get('/api/end-turn', async function (request, reply) {
     reply.send({ currentPlayer, correctAnswer })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
-    const playerNames = ["Jeff", "Bill"]
+    const playerOne = request.query?.playerOne || "Jeff";
+    const playerTwo = request.query?.playerTwo || "Jeff";
+    const playerNames = [playerOne, playerTwo]
     for (const player of playerNames) {
         game.add(player);
     }
