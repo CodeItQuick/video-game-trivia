@@ -5,8 +5,8 @@
 4. ~~The answer is sent through the web UI~~
 5. ~~The current player is displayed~~
 6. ~~add back penalty box~~
-7. use real questions
-8. Answer isn't always (c)
+7. ~~use real questions~~
+8. ~~Answer isn't always (c)~~
 9. ~~fix penalty box - should be an if check not an attempt to get out of the penalty box~~
 10. Improve dev flow
 11. Build out frontend to be multiple components

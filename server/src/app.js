@@ -6,7 +6,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = false ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
+const originHost = true ? '*': 'https://video-game-trivia-codeitquicks-projects.vercel.app/'
 fastify.register(cors, {
     origin: originHost
 })
@@ -21,11 +21,24 @@ fastify.register(FastifyStatic, {
     prefix: '/', // serve the static files from the root URL
 });
 
-let game, winner = false;
+let game, winner = false, correctAnswer;
 fastify.get('/api/', async function (request, reply) {
     game = new Game();
     winner = false;
     reply.send({gameInstanceMade: !!game})
+})
+fastify.get('/api/end-turn', async function (request, reply) {
+
+    winner = game.currentPlayerWon();
+
+    if (!winner) {
+        console.log('rotated')
+        game.rotatePlayer();
+    }
+
+    const currentPlayer = game.currentPlayer()?.name;
+
+    reply.send({ currentPlayer, correctAnswer })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerNames = ["Jeff", "Bill"]
@@ -65,26 +78,22 @@ fastify.get('/api/answer-question', async function (request, reply) {
     let currentPlayer = 'No Current Player';
     if (!winner) {
         if (game.answerQuestion(answerIdx)) {
+            correctAnswer = true;
             game.correctAnswer();
             winner = game.currentPlayerWon();
             if (!winner) {
                 game.movePlayer(Math.floor(Math.random() * 10))
             }
         } else {
+            correctAnswer = false;
             game.wrongAnswer();
         }
 
-        winner = game.currentPlayerWon();
-
-        if (!winner) {
-            console.log('rotated')
-            game.rotatePlayer();
-        }
         currentPlayer = game.currentPlayer()?.name
     }
     const isInPenaltyBox = game.isInPenaltyBox();
 
-    reply.send({gameOver: winner, currentPlayer, isInPenaltyBox })
+    reply.send({gameOver: winner, currentPlayer, isInPenaltyBox, correctAnswer })
 });
 // Declare a route
 // called directly i.e. "node app"

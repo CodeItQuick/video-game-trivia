@@ -11,8 +11,10 @@ const currentCategory = ref('Default Category');
 const currentQuestion = ref('Default Question');
 const currentPlayer = ref('Jeff');
 const isInPenaltyBox = ref(undefined);
+const correctAnswer = ref(undefined);
+const turn = ref('start');
 
-const hostAddress = false ? 'http://localhost:3000': '';
+const hostAddress = true ? 'http://localhost:3000': '';
 
 const requestNewInstance = async () => {
   const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json())
@@ -40,12 +42,21 @@ const answerQuestion = async (answerIdx: number) => {
   gameOver.value =  answerQuestionResponse?.gameOver || false;
   currentPlayer.value =  answerQuestionResponse?.currentPlayer;
   isInPenaltyBox.value =  answerQuestionResponse?.penaltyBox || false;
+  turn.value = 'answered';
+  correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
 }
 const attemptEscape = async () => {
   const attemptEscapeResponse = await fetch(`${hostAddress}/api/attempt-escape-penalty-box`).then(x => x.json())
   gameOver.value =  attemptEscapeResponse?.gameOver || false;
   currentPlayer.value =  attemptEscapeResponse?.currentPlayer;
   isInPenaltyBox.value =  attemptEscapeResponse?.penaltyBox || false;
+}
+const endTurn = async () => {
+  const rotatedPlayer = await fetch(`${hostAddress}/api/end-turn`).then(x => x.json())
+
+  currentPlayer.value =  rotatedPlayer?.currentPlayer;
+  correctAnswer.value = rotatedPlayer.correctAnswer;
+  turn.value = 'start';
 }
 watch(playersAdded, async () => {
   await askQuestion();
@@ -77,12 +88,14 @@ watch(currentPlayer, async () => {
       <div>{{ currentQuestion[3] }}</div>
       <div>{{ currentQuestion[4] }}</div>
     </div>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox" @click="() => attemptEscape()">Attempt Escape!</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(1)">3: Answer a</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(2)">3: Answer b</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(3)">3: Answer c</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox" @click="() => answerQuestion(4)">3: Answer d</button>
-    <div v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox">Error: You failed to get out of the penalty box! Answer not accepted!</div>
+    <div v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox && turn === 'start'">You are in the penalty box!</div>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox && turn === 'start'" @click="() => attemptEscape()">Attempt Escape!</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(1)">3: Answer a</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(2)">3: Answer b</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(3)">3: Answer c</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(4)">3: Answer d</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" @click="endTurn">3: End Turn</button>
+    <div v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" >{{ correctAnswer ? 'You got the question right!': 'You got the question wrong and are in the penalty box!' }}</div>
     <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
   </div>
