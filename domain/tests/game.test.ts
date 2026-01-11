@@ -3,7 +3,6 @@ import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
-import {Turn} from "../src/turn";
 import {Questioner} from "../src/questioner";
 
 const runner = {
@@ -81,7 +80,7 @@ describe('The test environment', () => {
     });
 
     for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        const categories = ["Pop", "Science", "Sports", "Rock"]
+        const categories = ["Easy", "Medium", "Hard", "Extreme"]
         it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} with ${categories[rollNumber % 4]} Question`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
