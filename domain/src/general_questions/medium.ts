@@ -413,11 +413,354 @@
         "d": "It makes your hero slower"
     },
     {
-        "question": "What’s a key reason item components can improve farm efficiency before the full item is finished?",
+        "question": "What's a key reason item components can improve farm efficiency before the full item is finished?",
         "a": "Components always give more damage than full items",
         "b": "Components reduce your XP gain",
         "c": "Components can add survivability or clear speed now, reducing deaths/downtime and accelerating the rest of your farm",
         "d": "Components prevent enemies from using wards"
+    },
+    {
+        "question": "What information can you gather from seeing a ward placed on the minimap?",
+        "a": "Nothing useful",
+        "b": "Only enemy hero positions",
+        "c": "Enemy movement patterns, gank paths, and farming locations",
+        "d": "Roshan's exact health"
+    },
+    {
+        "question": "How does tracking enemy ward cooldowns help your team?",
+        "a": "It doesn't help at all",
+        "b": "It makes your wards last longer",
+        "c": "It tells you when enemies likely have limited vision for smoke ganks",
+        "d": "It increases your movement speed"
+    },
+    {
+        "question": "Why should you keep track of enemy item progressions?",
+        "a": "To copy their builds exactly",
+        "b": "For screenshot purposes",
+        "c": "To anticipate power spikes and adjust your play accordingly",
+        "d": "Items don't matter in Dota 2"
+    },
+    {
+        "question": "What does controlling the enemy jungle provide?",
+        "a": "Instant victory",
+        "b": "Extra hero abilities",
+        "c": "Map pressure, farm denial, and safer farming for your team",
+        "d": "Respawn time reduction"
+    },
+    {
+        "question": "When should you prioritize dewarding over placing your own wards?",
+        "a": "Never, always place wards first",
+        "b": "Only in the late game",
+        "c": "When enemy vision is limiting your team's movements or farming safety",
+        "d": "Every single time"
+    },
+    {
+        "question": "What is 'split pushing' and when is it effective?",
+        "a": "Pushing all lanes at once with your whole team",
+        "b": "Never pushing any lane",
+        "c": "One or more heroes pushing a different lane while enemies are occupied elsewhere",
+        "d": "Only pushing middle lane"
+    },
+    {
+        "question": "What does 'trading objectives' mean?",
+        "a": "Selling items to buy new ones",
+        "b": "Swapping heroes with teammates",
+        "c": "Taking a tower on one side of the map while the enemy takes one on the other",
+        "d": "Trading gold with enemy heroes"
+    },
+    {
+        "question": "When should your team consider taking Roshan?",
+        "a": "Only when all 10 heroes are level 25",
+        "b": "Randomly whenever you walk by the pit",
+        "c": "After winning a teamfight or when you have draft/item advantage to do it safely",
+        "d": "Never in any circumstance"
+    },
+    {
+        "question": "What is 'map pressure' and why is it important?",
+        "a": "The weight of the map file",
+        "b": "Having more heroes selected",
+        "c": "Threatening multiple objectives to force enemy reactions and create opportunities",
+        "d": "Standing still in one location"
+    },
+    {
+        "question": "How do you effectively control the tempo of the game?",
+        "a": "By never taking any objectives",
+        "b": "By letting the enemy dictate everything",
+        "c": "By timing your aggression with power spikes and forcing fights when ahead",
+        "d": "By picking only support heroes"
+    },
+    {
+        "question": "What should you prioritize when playing from behind?",
+        "a": "Taking risky fights constantly",
+        "b": "Diving tier 4 towers",
+        "c": "Safe farming, vision control, and catching out-of-position enemies",
+        "d": "Selling all your items"
+    },
+    {
+        "question": "When is it worth sacrificing a tower to gain other advantages?",
+        "a": "Never sacrifice any tower",
+        "b": "Always let towers fall without defending",
+        "c": "When defending would cost multiple hero deaths or you can trade for a better objective",
+        "d": "Only after 60 minutes"
+    },
+    {
+        "question": "What is 'kiting' in teamfights?",
+        "a": "Standing completely still",
+        "b": "Running directly at enemies",
+        "c": "Moving and attacking to maintain distance from melee enemies",
+        "d": "Disconnecting from the game"
+    },
+    {
+        "question": "Why is target selection important in teamfights?",
+        "a": "It's not important, hit anyone",
+        "b": "Always focus the tankiest hero",
+        "c": "Focusing the right targets maximizes damage output and fight impact",
+        "d": "You should never attack in teamfights"
+    },
+    {
+        "question": "What does 'saving' important abilities mean in teamfights?",
+        "a": "Never using your abilities",
+        "b": "Using all abilities immediately on cooldown",
+        "c": "Holding key disables or ultimates for high-priority targets or crucial moments",
+        "d": "Abilities don't matter"
+    },
+    {
+        "question": "When should you disengage from a teamfight?",
+        "a": "Never disengage, always fight to the death",
+        "b": "At the very start of every fight",
+        "c": "When the fight is clearly lost and retreating saves lives for defense",
+        "d": "Only after your entire team is dead"
+    },
+    {
+        "question": "What is 'zoning' in teamfights?",
+        "a": "Falling asleep during the fight",
+        "b": "Grouping all 5 heroes in one spot",
+        "c": "Positioning to threaten or control space and prevent enemies from engaging freely",
+        "d": "Running in circles"
+    },
+    {
+        "question": "How do you play around enemy Black King Bar (BKB) timings?",
+        "a": "Ignore it completely",
+        "b": "Use all magic damage on BKB targets",
+        "c": "Focus on physical damage sources or wait out BKB duration before using key spells",
+        "d": "Immediately surrender"
+    },
+    {
+        "question": "What does 'buying back' strategically mean?",
+        "a": "Always buyback on cooldown",
+        "b": "Never buyback under any circumstance",
+        "c": "Using buyback when it can save important objectives or win crucial fights",
+        "d": "Buyback only to farm jungle"
+    },
+    {
+        "question": "What makes a good team composition?",
+        "a": "5 hard carries",
+        "b": "5 supports with no damage",
+        "c": "A balance of damage types, disables, roles, and win conditions",
+        "d": "All melee or all ranged"
+    },
+    {
+        "question": "Why is it important to have both magic and physical damage?",
+        "a": "It's not important, one type is enough",
+        "b": "To look cooler",
+        "c": "To avoid being fully countered by one defensive item type like BKB or armor",
+        "d": "To reduce game file size"
+    },
+    {
+        "question": "What is a 'counter pick' in drafting?",
+        "a": "Picking the same hero as the enemy",
+        "b": "Random hero selection",
+        "c": "Choosing a hero that has advantages against an enemy hero's abilities or playstyle",
+        "d": "Always picking the newest hero"
+    },
+    {
+        "question": "When should you prioritize banning heroes?",
+        "a": "Ban random heroes",
+        "b": "Never use bans",
+        "c": "Ban heroes that counter your strategy or are very strong in the current patch",
+        "d": "Only ban heroes you personally don't like"
+    },
+    {
+        "question": "What does 'flex picking' mean in drafts?",
+        "a": "Picking weak heroes",
+        "b": "Not picking at all",
+        "c": "Picking heroes that can play multiple roles to hide your strategy",
+        "d": "Picking only strength heroes"
+    },
+    {
+        "question": "As a mid player, what should you prioritize after winning your lane?",
+        "a": "Continue farming mid for 40 minutes",
+        "b": "Go AFK in fountain",
+        "c": "Rotate to other lanes to create pressure and help teammates",
+        "d": "Feed the enemy carry"
+    },
+    {
+        "question": "What should an offlaner focus on in the early game?",
+        "a": "Stealing carry's farm",
+        "b": "Staying in fountain",
+        "c": "Getting levels, disrupting the enemy carry, and creating space",
+        "d": "Farming their own jungle non-stop"
+    },
+    {
+        "question": "How should you communicate when you want to initiate a fight?",
+        "a": "Say nothing and hope teammates follow",
+        "b": "Flame your team for not reading your mind",
+        "c": "Use pings and voice/chat to signal your intention before engaging",
+        "d": "Wait until after the fight to mention it"
+    },
+    {
+        "question": "What information is important to share about missing enemies?",
+        "a": "Their cosmetic items",
+        "b": "Nothing, keep it secret",
+        "c": "Which heroes are missing, when you last saw them, and their likely direction",
+        "d": "Only their hero name"
+    },
+    {
+        "question": "Why should you communicate your ultimate cooldown status?",
+        "a": "It's not important",
+        "b": "To brag about your hero",
+        "c": "So teammates know whether you're ready for fights or need time",
+        "d": "To confuse the enemy"
+    },
+    {
+        "question": "How can you help shot-call without being bossy?",
+        "a": "Scream at everyone",
+        "b": "Never make any suggestions",
+        "c": "Make suggestions and ask for input rather than demanding actions",
+        "d": "Mute all teammates"
+    },
+    {
+        "question": "What should you do when teammates disagree on strategy?",
+        "a": "Start arguing for 10 minutes",
+        "b": "Intentionally feed",
+        "c": "Quickly discuss and commit to one plan together",
+        "d": "Each do your own thing with no coordination"
+    },
+    {
+        "question": "How can you maintain focus in a long, difficult game?",
+        "a": "Give up and complain",
+        "b": "Start blaming teammates",
+        "c": "Take deep breaths, focus on your next objective, and stay positive",
+        "d": "Alt-tab and watch videos"
+    },
+    {
+        "question": "What's a good way to handle losing streaks?",
+        "a": "Play 20 more games while tilted",
+        "b": "Blame matchmaking and teammates for everything",
+        "c": "Take a break, review what went wrong, and come back with a clear mind",
+        "d": "Make a new account every loss"
+    },
+    {
+        "question": "How can watching your replays improve your play?",
+        "a": "Replays are useless",
+        "b": "They only show what you already know",
+        "c": "You can spot mistakes and missed opportunities you didn't notice during the game",
+        "d": "They make you worse by overthinking"
+    },
+    {
+        "question": "What should you focus on when trying to improve at one specific role?",
+        "a": "Play every role randomly",
+        "b": "Only focus on getting kills",
+        "c": "Study role-specific fundamentals, timings, and decision-making",
+        "d": "Copy professional players exactly without understanding why"
+    },
+    {
+        "question": "Why is staying calm after early game mistakes important?",
+        "a": "It's not important, flame yourself and team",
+        "b": "Early mistakes guarantee losses",
+        "c": "Many games are winnable with good mid and late game decisions",
+        "d": "So you can make the same mistakes again"
+    },
+    {
+        "question": "What does 'itemizing against the enemy' mean?",
+        "a": "Buying the same items as enemies",
+        "b": "Selling all your items",
+        "c": "Purchasing items that counter enemy heroes' abilities or damage types",
+        "d": "Only buying cosmetic items"
+    },
+    {
+        "question": "When should you consider getting a defensive item over a damage item?",
+        "a": "Never, always buy damage",
+        "b": "Only when you have 6 damage items already",
+        "c": "When you're dying too quickly to use your damage effectively in fights",
+        "d": "Only on support heroes"
+    },
+    {
+        "question": "How can you adapt your playstyle if your lane is going poorly?",
+        "a": "Keep doing the same thing and hope it works",
+        "b": "Give up and feed more",
+        "c": "Play safer, ask for rotations, or consider jungle/pulling to recover",
+        "d": "Blame your teammates in all chat"
+    },
+    {
+        "question": "What should you do if the enemy is grouping as 5 and your team isn't ready to fight?",
+        "a": "Fight 1v5 repeatedly",
+        "b": "Complain in chat",
+        "c": "Defend high ground safely, farm other lanes, and avoid being caught",
+        "d": "Disconnect"
+    },
+    {
+        "question": "Why is learning from better players helpful?",
+        "a": "It's not helpful at all",
+        "b": "You should only learn from worse players",
+        "c": "They can show you more efficient strategies and decision-making patterns",
+        "d": "To copy them without understanding"
+    },
+    {
+        "question": "What does 'understanding your win condition' mean?",
+        "a": "Randomly playing without a plan",
+        "b": "Always trying to get the most kills",
+        "c": "Knowing what your team needs to do to win based on draft and game state",
+        "d": "Hoping the enemy disconnects"
+    },
+    {
+        "question": "When should you prioritize farming over fighting?",
+        "a": "Always fight, never farm",
+        "b": "Always farm, never fight",
+        "c": "When your hero needs items to be effective and there's no important objective at stake",
+        "d": "Randomly decide each time"
+    },
+    {
+        "question": "What is 'wave manipulation' in laning?",
+        "a": "Making creeps dance",
+        "b": "Deleting creep waves",
+        "c": "Controlling where creeps meet by adjusting aggro and last hits",
+        "d": "Ignoring creeps completely"
+    },
+    {
+        "question": "Why might you want to push the wave before leaving lane?",
+        "a": "To grief your carry",
+        "b": "It's always bad to push",
+        "c": "So enemies miss CS and XP to their tower while you're gone",
+        "d": "To make the game harder"
+    },
+    {
+        "question": "What does 'efficiency' mean in Dota 2 farming?",
+        "a": "Farming as slowly as possible",
+        "b": "Only killing heroes",
+        "c": "Maximizing gold and experience gain per minute with minimal wasted time",
+        "d": "Standing AFK in jungle"
+    },
+    {
+        "question": "When is it worth TP-ing to defend a tower?",
+        "a": "Every single tower, always",
+        "b": "Never defend any tower",
+        "c": "When you can successfully defend without dying or you're trading for an equal objective",
+        "d": "Only tier 4 towers"
+    },
+    {
+        "question": "What makes smoked ganks more effective than regular ganks?",
+        "a": "They deal more damage",
+        "b": "They give bonus gold",
+        "c": "Smoke makes you invisible to wards, allowing unexpected positioning",
+        "d": "They make you immune to all damage"
+    },
+    {
+        "question": "How do you know when your team has a timing advantage?",
+        "a": "You never have timing advantages",
+        "b": "Only by guessing randomly",
+        "c": "When your key heroes have important items or levels before the enemy's counters come online",
+        "d": "When the in-game clock shows an even number"
     }
 
 ]

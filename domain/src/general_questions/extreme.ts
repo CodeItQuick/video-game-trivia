@@ -407,11 +407,368 @@
         "d": "Farming speed is predetermined by MMR"
     },
     {
-        "question": "Your team just won a fight. From a compounding economy viewpoint, what’s the most correct next action?",
+        "question": "Your team just won a fight. From a compounding economy viewpoint, what's the most correct next action?",
         "a": "Return to jungle instantly because waves are dangerous",
         "b": "Chase supports for 30 seconds for style points",
         "c": "Take an objective or steal safe resources (tower, Roshan, enemy camps/vision) to convert the win into map control and future income",
         "d": "Split up randomly and farm your own triangle"
+    },
+    {
+        "question": "How does understanding neutral camp spawn boxes enable advanced blocking techniques?",
+        "a": "Spawn boxes don't affect blocking",
+        "b": "Blocking is only done with wards",
+        "c": "Knowing exact spawn box boundaries allows hero body blocking, ability placement blocking, and ward optimization to deny enemy resources",
+        "d": "All blocking techniques are identical"
+    },
+    {
+        "question": "What is 'implicit vision' and how do high-level players use it?",
+        "a": "Implicit vision doesn't exist",
+        "b": "It means having wards everywhere",
+        "c": "Inferring enemy positions from creep movements, missing CS, ability sounds, and map pressure even without direct vision",
+        "d": "Guessing randomly"
+    },
+    {
+        "question": "How can tracking enemy courier movements reveal strategic information?",
+        "a": "Couriers provide no strategic information",
+        "b": "Courier tracking is impossible",
+        "c": "Courier paths indicate item deliveries, ward placements, and which areas cores are farming or planning to pressure",
+        "d": "Couriers move randomly"
+    },
+    {
+        "question": "What advanced technique involves intentionally showing on the map to manipulate enemy positioning?",
+        "a": "Showing on the map is always bad",
+        "b": "Invisibility is always better",
+        "c": "Strategic presence faking where you show in one area to draw rotations while your team acts elsewhere",
+        "d": "Map presence has no psychological impact"
+    },
+    {
+        "question": "How does 'vision pressure' differ from actual vision control?",
+        "a": "They are identical concepts",
+        "b": "Vision pressure doesn't exist",
+        "c": "Creating the threat of vision through positioning and dewarding patterns, making enemies play scared even when vision is limited",
+        "d": "Only actual wards provide any value"
+    },
+    {
+        "question": "What is 'dead zone' vision and when is it most valuable?",
+        "a": "Dead zones should never be warded",
+        "b": "All vision spots are equally valuable",
+        "c": "Placing vision in areas between lane and jungle to catch rotations and smokes, most valuable when contesting map control",
+        "d": "Dead zone vision only works at night"
+    },
+    {
+        "question": "How can you use creep aggro radius mechanics to farm dangerously contested waves?",
+        "a": "Aggro radius doesn't help farming",
+        "b": "You can't farm contested waves safely",
+        "c": "Pulling creeps toward you from outside enemy vision range to secure CS without fully showing position",
+        "d": "Creep aggro is random and uncontrollable"
+    },
+    {
+        "question": "What is 'wave timing manipulation' for macro strategic advantage?",
+        "a": "Wave timing can't be manipulated",
+        "b": "All waves spawn simultaneously always",
+        "c": "Engineering when waves crash into towers to create pressure or farming opportunities synchronized with team actions",
+        "d": "Wave timing is purely random"
+    },
+    {
+        "question": "How does 'camp efficiency routing' optimize high-level carry farming?",
+        "a": "Camp routing doesn't matter",
+        "b": "Farm camps in random order",
+        "c": "Pathing between camps and lanes to minimize travel time, hit spawn timings, and maintain constant action for maximum GPM",
+        "d": "Always farm the same route"
+    },
+    {
+        "question": "What is 'deficit spending' in terms of buyback economy management?",
+        "a": "Deficit spending doesn't exist in Dota",
+        "b": "Never spend gold you don't have",
+        "c": "Spending gold below buyback threshold when you can survive or when having the item immediately is worth the risk",
+        "d": "Always maintain full buyback regardless of situation"
+    },
+    {
+        "question": "How do you exploit 'power spike asymmetry' in macro play?",
+        "a": "Power spikes don't create asymmetry",
+        "b": "All heroes scale linearly",
+        "c": "Identifying when your team is relatively stronger and forcing objectives before enemy power spikes come online",
+        "d": "Play the same at all stages of the game"
+    },
+    {
+        "question": "What is 'lane assignment fluidity' in professional play?",
+        "a": "Never change lane assignments",
+        "b": "Random lane swapping",
+        "c": "Dynamically reassigning cores to lanes every few minutes based on enemy rotations, matchups, and objective pressure",
+        "d": "Lane assignments are decided in draft only"
+    },
+    {
+        "question": "How does 'ancients timing' factor into high-level farm optimization?",
+        "a": "Ancient camps are no different from other camps",
+        "b": "Ancients should be ignored",
+        "c": "Timing ancient stacks for cores who can clear them efficiently provides massive gold swings at key timing windows",
+        "d": "Ancients give the same gold as small camps"
+    },
+    {
+        "question": "What is 'creep wave management' for setting up high ground pushes?",
+        "a": "Push all waves simultaneously always",
+        "b": "Never push waves before high ground",
+        "c": "Coordinating multiple mega-waves or catapults across lanes to divide enemy attention and maximize push success",
+        "d": "Wave management doesn't affect high ground"
+    },
+    {
+        "question": "How do you calculate 'fight skew' probability to make objective calls?",
+        "a": "Fight outcomes are purely luck-based",
+        "b": "Never calculate probabilities",
+        "c": "Assessing item/level/ability advantages, positioning, and execution to estimate win probability before committing to objectives",
+        "d": "All fights are 50/50"
+    },
+    {
+        "question": "What is 'ability sequencing optimization' in high-execution teamfights?",
+        "a": "Use abilities randomly",
+        "b": "Always use the same ability order",
+        "c": "Ordering abilities to maximize impact by considering cast times, interrupt potential, and setup for teammates' combos",
+        "d": "Ability order doesn't affect fight outcomes"
+    },
+    {
+        "question": "How does 'positional zoning threat' work without committing abilities?",
+        "a": "You must use abilities to zone",
+        "b": "Positioning has no threat value",
+        "c": "Standing in range to use key abilities forces enemies to respect the threat, controlling space without expending cooldowns",
+        "d": "Zoning only works after abilities are used"
+    },
+    {
+        "question": "What is 'stagger initiation' and when is it superior to coordinated initiation?",
+        "a": "Stagger initiation is always inferior",
+        "b": "All initiations should be simultaneous",
+        "c": "Sequential initiations that bait out saves or defensive abilities before committing full team resources",
+        "d": "Stagger initiation means arriving late to fights"
+    },
+    {
+        "question": "How do you execute 'cooldown cycle management' in extended high ground defenses?",
+        "a": "Cooldown cycling doesn't exist",
+        "b": "Use all abilities immediately always",
+        "c": "Rotating which heroes engage each wave to maintain defensive cooldown availability while waveclear rotates",
+        "d": "Defense doesn't require cooldown management"
+    },
+    {
+        "question": "What is 'focus fire discipline' and why is it mechanically challenging?",
+        "a": "Hitting any target is equally good",
+        "b": "Focus fire means ignoring all other targets",
+        "c": "Prioritizing optimal targets while mechanically executing on them despite visual chaos and multiple enemy threats",
+        "d": "Focus fire only matters in 1v1 scenarios"
+    },
+    {
+        "question": "How does 'disable chain optimization' maximize lockdown duration?",
+        "a": "Use all disables simultaneously for burst",
+        "b": "Disables don't chain effectively",
+        "c": "Timing successive disables to minimize overlap and maximize total duration before dispels or BKB activation",
+        "d": "Disable order is irrelevant"
+    },
+    {
+        "question": "What is 'backline access routing' in teamfight execution?",
+        "a": "Always attack from the front",
+        "b": "Ignore enemy backline entirely",
+        "c": "Pathing through terrain, fog, or vision gaps to reach priority targets while avoiding frontline peels",
+        "d": "Routing doesn't matter in teamfights"
+    },
+    {
+        "question": "How do you exploit 'animation cancel windows' for optimized trading?",
+        "a": "Animation canceling provides no advantage",
+        "b": "Never cancel animations",
+        "c": "Canceling backswing animations to increase attack frequency, orb-walk, or dodge abilities while trading",
+        "d": "Animations are uncancelable"
+    },
+    {
+        "question": "What is 'pick priority optimization' in draft phase?",
+        "a": "Pick order doesn't matter strategically",
+        "b": "Always pick your best hero first",
+        "c": "Balancing revealing your strategy, getting priority picks, and denying enemy counters based on pick position analysis",
+        "d": "Random pick order is optimal"
+    },
+    {
+        "question": "How does 'meta-draft awareness' influence ban allocation?",
+        "a": "Meta doesn't affect individual games",
+        "b": "Always ban the same heroes",
+        "c": "Targeting overperforming meta heroes, enemy comfort picks, and synergies while protecting your strategy",
+        "d": "Ban the newest heroes only"
+    },
+    {
+        "question": "What is 'role flex deception' in high-level drafting?",
+        "a": "Role deception is unsportsmanlike",
+        "b": "Always show your lanes in draft",
+        "c": "Picking heroes that can play 2-3 roles to mask your lanes until enemy draft is locked, limiting counter-picks",
+        "d": "Flexibility in draft shows weakness"
+    },
+    {
+        "question": "How do you construct 'insurance picks' to protect your win condition?",
+        "a": "Win conditions need no protection",
+        "b": "Only pick heroes for your win condition",
+        "c": "Selecting complementary heroes that can execute if primary win condition is countered or neutralized",
+        "d": "Insurance picks waste draft slots"
+    },
+    {
+        "question": "What is 'damage type balance' in draft construction?",
+        "a": "Pure physical or magic is always better",
+        "b": "Damage types don't need balancing",
+        "c": "Ensuring a mix of physical, magical, and pure damage to prevent single defensive items from countering entire team",
+        "d": "All damage types are identical"
+    },
+    {
+        "question": "How does 'draft timing curve' analysis predict game trajectory?",
+        "a": "Game trajectory is unpredictable",
+        "b": "All drafts scale identically",
+        "c": "Mapping when each team is strongest to identify critical timing windows where specific teams must act or defend",
+        "d": "Timing curves don't exist"
+    },
+    {
+        "question": "What is 'tempo generation' versus 'tempo abuse' in draft matchups?",
+        "a": "Tempo is meaningless in Dota",
+        "b": "All heroes have identical tempo",
+        "c": "Some heroes create early pressure while others capitalize on it; drafts must understand which role they fill",
+        "d": "Tempo only matters in Hearthstone"
+    },
+    {
+        "question": "What is 'XP timing communication' and why is it critical for mid players?",
+        "a": "XP timings don't need communication",
+        "b": "Mid players shouldn't communicate",
+        "c": "Announcing key level advantages (level 6 first, talent timings) enables team to capitalize on power spikes for ganks or fights",
+        "d": "XP doesn't create power spikes"
+    },
+    {
+        "question": "How does 'farm priority declaration' prevent inefficient resource overlap?",
+        "a": "Farm priority causes team conflict",
+        "b": "Everyone should take all farm they see",
+        "c": "Communicating who takes which map sections prevents cores farming the same areas and maximizes total team gold",
+        "d": "Farm priority doesn't affect efficiency"
+    },
+    {
+        "question": "What is 'window communication' for coordinating aggressive plays?",
+        "a": "Windows don't need communication",
+        "b": "Just ping and hope",
+        "c": "Announcing exact cooldowns, item timings, or enemy absences to synchronize team aggression in narrow opportunity windows",
+        "d": "Communication slows down plays"
+    },
+    {
+        "question": "How does 'negative information callout' improve map awareness?",
+        "a": "Only call out positive information",
+        "b": "Negative information is useless",
+        "c": "Announcing where enemies aren't seen creates awareness of potential danger zones and smoke timings",
+        "d": "Only direct vision matters"
+    },
+    {
+        "question": "What is 'smoke timing coordination' at the highest level?",
+        "a": "Buy smoke and go randomly",
+        "b": "Smokes don't need coordination",
+        "c": "Synchronizing smoke usage with power spikes, ward timings, and enemy farming patterns to maximize gank success",
+        "d": "Smoke whenever it's off cooldown"
+    },
+    {
+        "question": "How should teams communicate 'fight commitment threshold' before engagements?",
+        "a": "Fight commitment doesn't need discussion",
+        "b": "Always full commit regardless",
+        "c": "Pre-defining conditions for committing (who gets initiated on, how many, ability cooldowns) prevents miscommunication mid-fight",
+        "d": "Make decisions individually during fights"
+    },
+    {
+        "question": "What is 'voice discipline' in high-pressure tournament moments?",
+        "a": "More talking is always better",
+        "b": "Silence is optimal during fights",
+        "c": "Limiting comms to essential callouts to prevent clutter while maintaining critical information flow under stress",
+        "d": "Voice discipline doesn't affect performance"
+    },
+    {
+        "question": "How does 'preparation fatigue management' work in tournament settings?",
+        "a": "Fatigue doesn't affect pro players",
+        "b": "Practice as much as possible without breaks",
+        "c": "Balancing intense preparation with adequate rest to maintain peak performance across long tournaments",
+        "d": "Preparation doesn't cause fatigue"
+    },
+    {
+        "question": "What is 'pressure inoculation' in competitive mental training?",
+        "a": "Pressure inoculation isn't real",
+        "b": "Avoid pressure situations in practice",
+        "c": "Deliberately practicing under high-pressure simulations to build resilience and performance under tournament stress",
+        "d": "Only natural talent handles pressure"
+    },
+    {
+        "question": "How do elite players maintain 'decision-making quality' when fatigued?",
+        "a": "Fatigue doesn't affect decisions",
+        "b": "Decision quality always deteriorates with fatigue",
+        "c": "Relying on practiced decision frameworks and processes rather than pure cognitive effort to maintain consistency",
+        "d": "Elite players never get fatigued"
+    },
+    {
+        "question": "What is 'narrative resistance' in competitive mindset?",
+        "a": "Game narratives don't affect players",
+        "b": "Always accept the match narrative",
+        "c": "Resisting mental storylines like 'we always lose this matchup' to play each game independently based on actual game state",
+        "d": "Narratives are always accurate"
+    },
+    {
+        "question": "How does 'emotional regulation' differ from 'emotional suppression' in pro play?",
+        "a": "They are identical approaches",
+        "b": "Emotions should be completely suppressed",
+        "c": "Regulation acknowledges emotions while controlling their expression and impact on decisions; suppression ignores them until they explode",
+        "d": "Neither approach is useful"
+    },
+    {
+        "question": "What is 'confidence calibration' and why is it important?",
+        "a": "Confidence should be maximized always",
+        "b": "Confidence doesn't matter",
+        "c": "Maintaining realistic confidence that enables risk-taking without overextending, adjusting based on actual performance trends",
+        "d": "Confidence should be minimized to avoid ego"
+    },
+    {
+        "question": "How do you implement 'real-time adaptation' to unexpected draft or meta shifts?",
+        "a": "Never adapt during tournaments",
+        "b": "Stick to prepared strategies only",
+        "c": "Rapidly analyzing new patterns, discussing adjustments between games, and testing adaptations in immediate practice",
+        "d": "Adaptation isn't possible in real-time"
+    },
+    {
+        "question": "What is 'enemy tendency exploitation' at the professional level?",
+        "a": "Professional players have no tendencies",
+        "b": "Tendencies can't be identified",
+        "c": "Identifying opponent habits from replays (ward spots, rotation patterns, item preferences) and exploiting them strategically",
+        "d": "Only mechanical skill matters"
+    },
+    {
+        "question": "How does 'itemization adaptation sequencing' work in dynamic games?",
+        "a": "Plan all 6 items before the game starts",
+        "b": "Build items randomly as you get gold",
+        "c": "Continuously reassessing next item based on evolving enemy builds, game state, and team needs each time you have gold",
+        "d": "Adaptation is unnecessary"
+    },
+    {
+        "question": "What is 'map state reading' for predicting enemy movements without vision?",
+        "a": "Prediction without vision is impossible",
+        "b": "Map state provides no predictive value",
+        "c": "Synthesizing lane states, missing heroes, objective timings, and farm patterns to infer likely enemy positions and intentions",
+        "d": "Only direct vision allows predictions"
+    },
+    {
+        "question": "How do you execute 'playstyle morphing' within a single game?",
+        "a": "Playstyle must remain constant",
+        "b": "Morphing playstyle shows weakness",
+        "c": "Shifting between aggressive, defensive, or split approaches dynamically based on item timings and enemy positioning",
+        "d": "Players can only execute one playstyle"
+    },
+    {
+        "question": "What is 'draft counter-adaptation' in a BO5 series?",
+        "a": "Use the same draft strategy all series",
+        "b": "Draft randomly each game",
+        "c": "Predicting how the opponent will adapt to your previous games and pre-adapting your draft to counter their adaptation",
+        "d": "Counter-adaptation is impossible"
+    },
+    {
+        "question": "How does 'resource generation compounding' influence late-game decision trees?",
+        "a": "Resource generation is linear",
+        "b": "Late-game decisions don't involve resources",
+        "c": "Each secured objective generates farm/map control that compounds into larger advantages, making objective prioritization critical",
+        "d": "Compounding only matters in economy games"
+    },
+    {
+        "question": "What is 'micro-adjustment execution' in high-level mechanical play?",
+        "a": "Macro play is all that matters",
+        "b": "Micro adjustments have no impact",
+        "c": "Constant tiny positioning adjustments, camera movement, and input optimization that create meaningful edges over long games",
+        "d": "Micro adjustments are only for micro heroes"
     }
 
 ]

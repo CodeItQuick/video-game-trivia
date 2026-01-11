@@ -424,7 +424,357 @@
         "a": "Because safer farm gives less gold forever",
         "b": "Because neutrals disappear when behind",
         "c": "Because dying again makes it harder to recover and wastes time",
-        "d": "Because items don’t matter when behind"
+        "d": "Because items don't matter when behind"
+    },
+    {
+        "question": "What does placing an Observer Ward primarily help your team with?",
+        "a": "It gives gold to your team",
+        "b": "It damages enemy heroes",
+        "c": "It reveals areas of the map you can't normally see",
+        "d": "It heals nearby allies"
+    },
+    {
+        "question": "Why is checking the minimap frequently important?",
+        "a": "It makes your hero move faster",
+        "b": "It increases your gold income",
+        "c": "It helps you see enemy movements and avoid ganks",
+        "d": "It gives you bonus experience"
+    },
+    {
+        "question": "What is a 'gank' in Dota 2?",
+        "a": "Farming jungle camps",
+        "b": "Buying items from the shop",
+        "c": "A surprise attack on an enemy hero by multiple players",
+        "d": "Defending your tower alone"
+    },
+    {
+        "question": "When should you generally look at the minimap?",
+        "a": "Only when someone pings",
+        "b": "Once every 5 minutes",
+        "c": "Every few seconds to stay aware",
+        "d": "Only after you die"
+    },
+    {
+        "question": "What does 'missing' or 'MIA' mean?",
+        "a": "You need more items",
+        "b": "Your tower is low health",
+        "c": "An enemy hero is not visible in their expected lane",
+        "d": "Roshan is alive"
+    },
+    {
+        "question": "What is the safest lane position to farm from?",
+        "a": "Standing near enemy tower",
+        "b": "In the middle of the lane",
+        "c": "Near your own tower",
+        "d": "In the enemy jungle"
+    },
+    {
+        "question": "What should you do when enemies are missing from the map?",
+        "a": "Push aggressively without vision",
+        "b": "Farm in enemy territory",
+        "c": "Play more carefully and stay near safety",
+        "d": "Dive the enemy fountain"
+    },
+    {
+        "question": "What is 'map control'?",
+        "a": "Having more heroes than the enemy",
+        "b": "Winning all teamfights",
+        "c": "Having vision and presence in areas of the map",
+        "d": "Having the most gold"
+    },
+    {
+        "question": "When your team takes a tower, what advantage does it give?",
+        "a": "Instant level up for all heroes",
+        "b": "Free Aegis of the Immortal",
+        "c": "More map control and safer farming space",
+        "d": "Automatic win condition"
+    },
+    {
+        "question": "What does 'rotating' mean in Dota 2?",
+        "a": "Spinning your hero in circles",
+        "b": "Selling all your items",
+        "c": "Moving from one lane to another to help teammates",
+        "d": "Switching roles with another player"
+    },
+    {
+        "question": "When should you group up with your team?",
+        "a": "From the very start of the game",
+        "b": "Never, always farm alone",
+        "c": "When taking objectives or teamfighting",
+        "d": "Only when all towers are destroyed"
+    },
+    {
+        "question": "What is a good time to push a lane?",
+        "a": "When your entire team is dead",
+        "b": "When all enemies are alive and missing",
+        "c": "When you see multiple enemies on the other side of the map",
+        "d": "Only in the first 5 minutes"
+    },
+    {
+        "question": "In a teamfight, what should supports generally focus on?",
+        "a": "Getting all the last hits",
+        "b": "Running away immediately",
+        "c": "Using their spells to disable enemies and protect carries",
+        "d": "Farming jungle camps nearby"
+    },
+    {
+        "question": "What does 'focus fire' mean in a teamfight?",
+        "a": "Setting the map on fire",
+        "b": "Only using fire-based abilities",
+        "c": "All team members attacking the same target",
+        "d": "Spreading damage equally to all enemies"
+    },
+    {
+        "question": "Why is positioning important in teamfights?",
+        "a": "It makes your spells deal more damage",
+        "b": "It gives bonus gold",
+        "c": "It helps you avoid enemy abilities and use your own effectively",
+        "d": "It doesn't matter in teamfights"
+    },
+    {
+        "question": "What should you do if your team loses a teamfight badly?",
+        "a": "Immediately start another fight",
+        "b": "All teleport to fountain and stay there",
+        "c": "Regroup, defend, and farm safely until you're stronger",
+        "d": "Disconnect from the game"
+    },
+    {
+        "question": "What does 'initiation' mean in teamfighting?",
+        "a": "Buying your first item",
+        "b": "Placing a ward",
+        "c": "Starting the teamfight with the first move or ability",
+        "d": "Farming creeps"
+    },
+    {
+        "question": "What is the 'carry' role responsible for?",
+        "a": "Buying all the wards",
+        "b": "Dying first in every fight",
+        "c": "Farming items and dealing damage in late game",
+        "d": "Blocking all camps"
+    },
+    {
+        "question": "What is the main job of a 'support' hero?",
+        "a": "Taking all the farm",
+        "b": "Playing solo all game",
+        "c": "Helping the team with wards, disables, and utility",
+        "d": "Never buying any items"
+    },
+    {
+        "question": "What does a good draft try to balance?",
+        "a": "Only picking carry heroes",
+        "b": "Picking 5 supports",
+        "c": "Having a mix of roles, damage types, and strategies",
+        "d": "Random hero selection"
+    },
+    {
+        "question": "Why might you want a 'tanky' hero on your team?",
+        "a": "To steal farm from carries",
+        "b": "To run away from fights",
+        "c": "To absorb damage and create space for your team",
+        "d": "To make the game longer"
+    },
+    {
+        "question": "What should you communicate to your team when you see an enemy?",
+        "a": "Nothing, keep it secret",
+        "b": "Complain about your items",
+        "c": "Their location and what they're doing",
+        "d": "Your favorite hero"
+    },
+    {
+        "question": "How should you respond when a teammate pings for help?",
+        "a": "Ignore them completely",
+        "b": "Mock them in chat",
+        "c": "Check if you can safely help or communicate if you can't",
+        "d": "Immediately teleport into a 1v5 situation"
+    },
+    {
+        "question": "What's a good way to communicate item timings?",
+        "a": "Never mention your items",
+        "b": "Spam the chat constantly",
+        "c": "Let your team know when you have important items ready",
+        "d": "Only after the game ends"
+    },
+    {
+        "question": "Why is positive communication important?",
+        "a": "It's not important at all",
+        "b": "To make enemies angry",
+        "c": "It helps team morale and coordination",
+        "d": "To extend game time"
+    },
+    {
+        "question": "What should you do after making a mistake?",
+        "a": "Blame your teammates",
+        "b": "Give up and stop trying",
+        "c": "Learn from it and focus on playing better",
+        "d": "Argue in chat for 10 minutes"
+    },
+    {
+        "question": "How can you improve at Dota 2?",
+        "a": "By only blaming teammates",
+        "b": "By never watching replays",
+        "c": "By reviewing your games and learning from mistakes",
+        "d": "By playing only one game ever"
+    },
+    {
+        "question": "What's a healthy mindset when losing?",
+        "a": "Flame everyone on your team",
+        "b": "Destroy your items",
+        "c": "Stay focused and try to learn something from the match",
+        "d": "Give up and go AFK"
+    },
+    {
+        "question": "Why is taking breaks important for consistency?",
+        "a": "Breaks make you worse at the game",
+        "b": "You should never take breaks",
+        "c": "Breaks help prevent burnout and maintain focus",
+        "d": "Breaks are only for professional players"
+    },
+    {
+        "question": "What does being 'tilted' mean?",
+        "a": "Playing at your best",
+        "b": "Being perfectly calm",
+        "c": "Being frustrated or angry which affects your play negatively",
+        "d": "Having the best items"
+    },
+    {
+        "question": "When should you consider changing your playstyle in a game?",
+        "a": "Never, always play the same way",
+        "b": "Only in ranked matches",
+        "c": "When your current strategy isn't working",
+        "d": "Every 30 seconds"
+    },
+    {
+        "question": "What does 'adapting' to the enemy team mean?",
+        "a": "Copying their exact hero picks",
+        "b": "Giving up when they're ahead",
+        "c": "Adjusting your items and strategy based on what they're doing",
+        "d": "Ignoring what the enemy builds"
+    },
+    {
+        "question": "Why might you buy a Black King Bar (BKB)?",
+        "a": "Because it looks cool",
+        "b": "To move faster",
+        "c": "To become immune to most magic spells",
+        "d": "To increase your attack speed only"
+    },
+    {
+        "question": "When should you buy detection items (Sentry Wards/Dust)?",
+        "a": "Never buy them",
+        "b": "Only at the end of the game",
+        "c": "When the enemy has invisible heroes",
+        "d": "Only if you're the carry"
+    },
+    {
+        "question": "What can you learn from watching professional Dota 2?",
+        "a": "Nothing, pros play a different game",
+        "b": "Only entertainment value",
+        "c": "New strategies, itemization, and positioning",
+        "d": "How to flame teammates better"
+    },
+    {
+        "question": "What is 'laning stage'?",
+        "a": "The final 10 minutes of the game",
+        "b": "When all heroes group as 5",
+        "c": "The early game when heroes are primarily in lanes",
+        "d": "When Roshan spawns"
+    },
+    {
+        "question": "Why is last-hitting important?",
+        "a": "It's not important at all",
+        "b": "It makes creeps spawn faster",
+        "c": "You only get gold for landing the killing blow on a creep",
+        "d": "It increases your movement speed"
+    },
+    {
+        "question": "What does 'denying' a creep do?",
+        "a": "Gives you double gold",
+        "b": "Kills your own hero",
+        "c": "Prevents enemies from getting full experience and gold from that creep",
+        "d": "Destroys enemy towers"
+    },
+    {
+        "question": "When is it usually safe to farm aggressively?",
+        "a": "When all enemies are missing",
+        "b": "When your team is dead",
+        "c": "When you have vision of enemy heroes on the other side of the map",
+        "d": "Never farm aggressively"
+    },
+    {
+        "question": "What should you prioritize in the early game as a support?",
+        "a": "Stealing all last hits from your carry",
+        "b": "Farming jungle non-stop",
+        "c": "Harassing enemies and protecting your carry",
+        "d": "Building only damage items"
+    },
+    {
+        "question": "What does 'pulling' a creep wave mean?",
+        "a": "Pushing the lane forward",
+        "b": "Destroying your own creeps instantly",
+        "c": "Drawing neutral creeps to fight your lane creeps",
+        "d": "Pulling the enemy Ancient to your base"
+    },
+    {
+        "question": "When should you use your Town Portal Scroll (TP)?",
+        "a": "Never, it's a waste of gold",
+        "b": "Only to go back to fountain",
+        "c": "To escape danger, defend towers, or help teammates",
+        "d": "Every time it's off cooldown"
+    },
+    {
+        "question": "What does 'creep equilibrium' refer to?",
+        "a": "All creeps having equal health",
+        "b": "Having no creeps in lane",
+        "c": "The position where creeps meet and fight in the lane",
+        "d": "The number of neutral camps"
+    },
+    {
+        "question": "Why is it good to keep creep equilibrium near your tower?",
+        "a": "It's not good, push to enemy tower always",
+        "b": "Creeps give more gold there",
+        "c": "It's safer to farm and enemies are more vulnerable",
+        "d": "It makes creeps spawn faster"
+    },
+    {
+        "question": "What is 'stacking' a neutral camp?",
+        "a": "Killing the camp multiple times",
+        "b": "Blocking the camp with a ward",
+        "c": "Pulling the camp away so multiple sets of neutrals spawn",
+        "d": "Building items in your inventory"
+    },
+    {
+        "question": "When should you consider buying a Smoke of Deceit?",
+        "a": "When you want to farm jungle safely",
+        "b": "Only in the late game",
+        "c": "When you want to move as a team without being seen by wards",
+        "d": "Never, it's useless"
+    },
+    {
+        "question": "What does 'high ground advantage' mean?",
+        "a": "Having taller heroes",
+        "b": "Having more gold",
+        "c": "Being on elevated terrain which gives miss chance to attackers below",
+        "d": "Having the most kills"
+    },
+    {
+        "question": "Why is Roshan important?",
+        "a": "He gives cosmetic items",
+        "b": "He's not important",
+        "c": "Killing him gives your team gold, XP, and Aegis of the Immortal",
+        "d": "He destroys enemy towers automatically"
+    },
+    {
+        "question": "What does the Aegis of the Immortal do?",
+        "a": "Gives permanent invisibility",
+        "b": "Increases movement speed by 1000",
+        "c": "Resurrects the holder once upon death",
+        "d": "Destroys all enemy items"
+    },
+    {
+        "question": "When is a good time to take Roshan?",
+        "a": "At level 1 with one hero",
+        "b": "When your entire team is dead",
+        "c": "When you have a numbers advantage or have just won a teamfight",
+        "d": "Never attempt Roshan"
     }
 
 ]

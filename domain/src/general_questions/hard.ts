@@ -418,6 +418,363 @@
         "b": "Jungle camps stop respawning after 15 minutes",
         "c": "You miss reliable lane gold/XP and may waste waves to towers/teammates; good patterns weave lanes for steady income and map pressure",
         "d": "Lane creeps give less gold the longer the game goes"
+    },
+    {
+        "question": "How can you use ward placement to predict enemy smoke ganks?",
+        "a": "You can't predict smoke ganks with wards",
+        "b": "Wards see through smoke automatically",
+        "c": "Strategic ward placement on common smoke paths shows enemy absence, indicating possible smoke movement",
+        "d": "Smoke ganks are visible to all wards"
+    },
+    {
+        "question": "What advanced information can you gain from enemy support positioning on the map?",
+        "a": "Nothing beyond their current location",
+        "b": "Only their hero level",
+        "c": "Ward placement locations, team intentions, and core farming patterns based on where they're creating space",
+        "d": "Roshan's exact respawn timer"
+    },
+    {
+        "question": "How does tracking shrine and defensive spell cooldowns impact high-level play?",
+        "a": "Shrines are no longer in the game",
+        "b": "It has no impact at all",
+        "c": "Knowing when defensive resources are down creates windows for aggressive plays and dives",
+        "d": "Shrines cooldown instantly"
+    },
+    {
+        "question": "Why is vision denial around Roshan more important than just having vision?",
+        "a": "It's not more important",
+        "b": "Vision denial gives bonus gold",
+        "c": "Preventing enemy vision creates uncertainty and allows sneaky Roshan attempts or baits",
+        "d": "You can't deward around Roshan"
+    },
+    {
+        "question": "What is 'fog of war advantage' and how do you exploit it?",
+        "a": "There's no fog of war in Dota 2",
+        "b": "It means having better graphics settings",
+        "c": "Using areas where enemies lack vision to juke, initiate unexpectedly, or reposition safely",
+        "d": "It only applies in night time"
+    },
+    {
+        "question": "How can you identify enemy ward spots without detection items?",
+        "a": "You can't identify them without detection",
+        "b": "All wards are visible naturally",
+        "c": "Observing where enemies feel safe farming or move confidently without seeing you indicates likely ward coverage",
+        "d": "Enemy wards appear on the minimap"
+    },
+    {
+        "question": "What is the '4-1' or '3-2' farming pattern and when should you use it?",
+        "a": "Random number combinations with no meaning",
+        "b": "Score predictions",
+        "c": "Distributing heroes across the map (4 together, 1 split or 3-2 split) to maximize farm and pressure while staying safe",
+        "d": "Hotkey configurations"
+    },
+    {
+        "question": "When should you execute a 'triangle farming' pattern?",
+        "a": "Triangle farming doesn't exist",
+        "b": "Only in the first 5 minutes",
+        "c": "When you control your jungle and want to efficiently farm lane + nearby jungle camps in rotation",
+        "d": "Only when playing support"
+    },
+    {
+        "question": "What does 'tempo control' mean in relation to power spikes?",
+        "a": "Playing at the same speed all game",
+        "b": "Ignoring item timings completely",
+        "c": "Forcing objectives when your team is strong and avoiding fights when the enemy has their key timings",
+        "d": "Always playing defensively"
+    },
+    {
+        "question": "How do you properly execute a 'bait play' at Roshan?",
+        "a": "Just stand in the pit and hope",
+        "b": "Start Roshan with no vision",
+        "c": "Position some heroes for initiation while appearing to do Roshan, punishing enemy response",
+        "d": "Bait plays are impossible to execute"
+    },
+    {
+        "question": "What is 'lane assignment optimization' in the mid-game?",
+        "a": "Everyone farms mid lane together",
+        "b": "Random lane choices",
+        "c": "Putting heroes in lanes where they can farm safely while threatening objectives and avoiding bad matchups",
+        "d": "Never changing lanes after laning phase"
+    },
+    {
+        "question": "When should you sacrifice map control to secure safe farm?",
+        "a": "Never sacrifice map control",
+        "b": "Always play only in your base",
+        "c": "When you're significantly behind and need items to fight, trading space for time to catch up",
+        "d": "Only in the first 10 minutes"
+    },
+    {
+        "question": "What is 'creep cutting' and when is it strategically valuable?",
+        "a": "Destroying your own creeps for no reason",
+        "b": "Cutting creeps is always bad",
+        "c": "Intercepting enemy creep waves behind towers to deny farm, stall pushes, or create dangerous farm for enemies",
+        "d": "Only supports should cut creeps"
+    },
+    {
+        "question": "How do you identify and play around enemy 'win conditions'?",
+        "a": "Ignore what the enemy wants to do",
+        "b": "Win conditions don't exist",
+        "c": "Identify what the enemy needs to win (late game scaling, teamfight, pick-offs) and deny those opportunities",
+        "d": "Always play the same strategy"
+    },
+    {
+        "question": "What is 'positional stacking' in teamfights and why is it dangerous?",
+        "a": "Stacking neutral camps during fights",
+        "b": "Having more heroes than the enemy",
+        "c": "Multiple heroes standing close together, making them vulnerable to AoE abilities",
+        "d": "It's the safest positioning"
+    },
+    {
+        "question": "How should you approach teamfights when you have an Enigma or Tidehunter's Black Hole/Ravage?",
+        "a": "Use ultimate immediately on one hero",
+        "b": "Never use the ultimate",
+        "c": "Position patiently for a high-impact multi-hero ultimate while the team creates space and forces cooldowns",
+        "d": "Always solo initiate without team backup"
+    },
+    {
+        "question": "What is 'cooldown trading' in extended teamfights?",
+        "a": "Selling items on cooldown",
+        "b": "Trading heroes with enemies",
+        "c": "Forcing enemy teams to use important spells, then re-engaging when yours are available and theirs aren't",
+        "d": "Cooldowns don't matter in teamfights"
+    },
+    {
+        "question": "When should you commit buyback in a losing game?",
+        "a": "Always buyback immediately after every death",
+        "b": "Never buyback when losing",
+        "c": "Only when defending crucial objectives like barracks where a successful defense can swing momentum",
+        "d": "Buyback to farm jungle"
+    },
+    {
+        "question": "What is 'layering disables' and why is it important?",
+        "a": "Using all stuns at once",
+        "b": "Never using stuns in sequence",
+        "c": "Chaining disables sequentially to maximize total lockdown duration and prevent escapes",
+        "d": "Disables don't stack or extend control"
+    },
+    {
+        "question": "How do you counter split-push strategies in teamfights?",
+        "a": "Ignore the split pusher completely",
+        "b": "Send all 5 heroes to catch the split pusher",
+        "c": "Either force a fight the split pusher must TP to or send a counter-split pusher to match pressure",
+        "d": "Split push can't be countered"
+    },
+    {
+        "question": "What does 'saving lanes' mean in competitive play?",
+        "a": "Never pushing any lane",
+        "b": "Pushing all lanes constantly",
+        "c": "Avoiding fully pushing a lane so the wave stays in a favorable position for future farming or strategic timing",
+        "d": "Saving is not a real concept"
+    },
+    {
+        "question": "How should you approach teamfights with a massive gold lead?",
+        "a": "Dive fountain immediately",
+        "b": "Play overly scared and never fight",
+        "c": "Take calculated fights with focus on minimizing deaths while pressing your advantage and closing the game",
+        "d": "Give the enemy your items"
+    },
+    {
+        "question": "What is a 'win condition mismatch' in drafting?",
+        "a": "When both teams have the same win condition",
+        "b": "Drafts don't have win conditions",
+        "c": "When your draft's strengths occur at different timings than the enemy's, creating clear windows to push advantage",
+        "d": "When heroes have different colors"
+    },
+    {
+        "question": "How does 'flex picking' in the first phase protect your draft strategy?",
+        "a": "It doesn't protect anything",
+        "b": "Flex picks are always weak",
+        "c": "Heroes that can play multiple positions prevent the enemy from accurately counter-picking or banning",
+        "d": "You should always reveal your strategy early"
+    },
+    {
+        "question": "What makes a draft 'greedy' and when is it appropriate?",
+        "a": "Having any core heroes",
+        "b": "Picking expensive cosmetics",
+        "c": "Picking multiple cores that need farm, appropriate when you can secure safe farm and scale better late",
+        "d": "Greedy drafts are never appropriate"
+    },
+    {
+        "question": "How do you draft around a signature hero pick?",
+        "a": "Ignore the signature pick completely",
+        "b": "Always ban signature heroes",
+        "c": "Build a team composition that enables and protects that hero's strengths while covering weaknesses",
+        "d": "Signature picks are meaningless"
+    },
+    {
+        "question": "What is 'attribute advantage' in drafting and laning?",
+        "a": "All attributes are identical",
+        "b": "Attributes don't exist",
+        "c": "Understanding hero stat scaling and matchups based on strength/agi/int advantages for trading and all-ins",
+        "d": "Only cosmetic differences"
+    },
+    {
+        "question": "When should a mid player prioritize rune control over lane farm?",
+        "a": "Never, always farm lane",
+        "b": "Every single rune spawn",
+        "c": "When the rune provides significant value (DD, Haste, Regen) and lane state allows it without major loss",
+        "d": "Runes don't matter"
+    },
+    {
+        "question": "As an offlaner, how do you create space when you're being pressured hard?",
+        "a": "Give up and leave the lane immediately",
+        "b": "Feed repeatedly trying to contest",
+        "c": "Maintain XP range, survive, and force enemy resources while your team farms safely elsewhere",
+        "d": "Space creation is only for supports"
+    },
+    {
+        "question": "What is 'rotational efficiency' for support players?",
+        "a": "Spinning in circles",
+        "b": "Never leaving your lane",
+        "c": "Maximizing impact by rotating at times that secure kills/save cores while maintaining ward/stack timings",
+        "d": "Rotating randomly without purpose"
+    },
+    {
+        "question": "How should carries communicate farming patterns to avoid team conflicts?",
+        "a": "Take all farm without communication",
+        "b": "Never farm any camps",
+        "c": "Indicate which areas you're farming so teammates can take other resources efficiently",
+        "d": "Farm patterns don't need communication"
+    },
+    {
+        "question": "What is 'information discipline' in team communication?",
+        "a": "Never sharing any information",
+        "b": "Constantly talking about irrelevant topics",
+        "c": "Providing concise, relevant information without cluttering comms during crucial moments",
+        "d": "Information doesn't matter"
+    },
+    {
+        "question": "How can you use communication to bait enemy responses?",
+        "a": "You can't bait with communication",
+        "b": "All-chat your plans honestly",
+        "c": "Fake intentions through visible actions (starting Roshan, showing on one side) while planning something else",
+        "d": "Baiting is unsportsmanlike"
+    },
+    {
+        "question": "When should you call for a timeout in professional matches?",
+        "a": "Timeouts aren't allowed",
+        "b": "Randomly whenever",
+        "c": "When team coordination is breaking down or you need to reset mentality and clarify strategy",
+        "d": "Only for technical issues"
+    },
+    {
+        "question": "What is 'shot-calling hierarchy' and why is it important?",
+        "a": "Everyone should talk over each other",
+        "b": "No one should make calls",
+        "c": "Designating primary shot-callers for different phases prevents confusion and improves decisive execution",
+        "d": "Hierarchy creates toxicity always"
+    },
+    {
+        "question": "How can you maintain performance during a high-stakes series?",
+        "a": "Get more nervous each game",
+        "b": "Stop caring about results completely",
+        "c": "Focus on process and execution rather than outcomes, stay hydrated, and maintain routines",
+        "d": "Performance management doesn't work"
+    },
+    {
+        "question": "What is 'momentum management' in a BO3 or BO5 series?",
+        "a": "Momentum doesn't exist in Dota",
+        "b": "Let the series play out passively",
+        "c": "Recognizing when confidence/energy shifts and actively working to regain or maintain positive momentum",
+        "d": "Only the first game matters"
+    },
+    {
+        "question": "How should you mentally approach playing from a 1-2 deficit in a BO5?",
+        "a": "Assume you've already lost",
+        "b": "Blame draft or teammates",
+        "c": "Focus on what you can control, trust your preparation, and play each game independently",
+        "d": "Give up and save energy"
+    },
+    {
+        "question": "What is 'tilt recognition' and how do you counter it?",
+        "a": "Tilt is permanent and can't be fixed",
+        "b": "Ignore emotional state completely",
+        "c": "Noticing when frustration affects decisions and actively resetting through breathing, breaks, or perspective shifts",
+        "d": "Tilt only happens to bad players"
+    },
+    {
+        "question": "Why is 'process over results' important for consistency?",
+        "a": "Results are all that matters",
+        "b": "Process doesn't affect outcomes",
+        "c": "Focusing on correct decisions maintains good play regardless of short-term variance or luck",
+        "d": "You should only care about winning"
+    },
+    {
+        "question": "How do you adapt item builds mid-game based on enemy itemization?",
+        "a": "Never change your planned build",
+        "b": "Sell all items and start over",
+        "c": "Adjust next items to counter enemy purchases (e.g., MKB vs evasion, BKB vs disables)",
+        "d": "Item builds should be completely random"
+    },
+    {
+        "question": "What is 'draft adaptation' between games in a series?",
+        "a": "Play the same draft every game",
+        "b": "Pick completely random heroes",
+        "c": "Adjusting picks/bans based on what worked, what didn't, and what the opponent showed in previous games",
+        "d": "Adaptation shows weakness"
+    },
+    {
+        "question": "When should you change your farming patterns during a game?",
+        "a": "Never change farming patterns",
+        "b": "Every 30 seconds randomly",
+        "c": "When enemies show they're targeting those areas or you need to apply pressure elsewhere",
+        "d": "Farming patterns are fixed at game start"
+    },
+    {
+        "question": "How do you adapt your target priority when enemies buy defensive items?",
+        "a": "Keep targeting the same hero regardless",
+        "b": "Stop fighting completely",
+        "c": "Shift focus to heroes you can still effectively kill or wait out defensive item timings",
+        "d": "Defensive items don't change anything"
+    },
+    {
+        "question": "What is 'playstyle reading' and how does it help adaptation?",
+        "a": "Reading is for books, not Dota",
+        "b": "All players play identically",
+        "c": "Identifying enemy tendencies (aggressive, defensive, greedy) and exploiting their patterns",
+        "d": "You can't predict player behavior"
+    },
+    {
+        "question": "How should you adjust your aggression level when ahead versus behind?",
+        "a": "Always play the same aggression level",
+        "b": "Be more aggressive when behind",
+        "c": "Generally more aggressive when ahead to press advantage, more calculated when behind to find specific windows",
+        "d": "Aggression doesn't correlate with game state"
+    },
+    {
+        "question": "What is 'lane equilibrium manipulation' at high level play?",
+        "a": "Letting the lane play out naturally always",
+        "b": "Constantly pushing the lane",
+        "c": "Deliberately controlling creep meeting position through aggro, denies, and last hits to optimize safety and farm",
+        "d": "Equilibrium can't be controlled"
+    },
+    {
+        "question": "How does 'stacking efficiency' factor into jungle farming optimization?",
+        "a": "Stacking is inefficient always",
+        "b": "Never stack camps",
+        "c": "Stacked camps allow cores to farm multiple camp spawns at once, accelerating farm if they have clearing abilities",
+        "d": "Stacking gives no benefits"
+    },
+    {
+        "question": "What is 'vision trading' in terms of ward placement?",
+        "a": "Selling your wards to enemies",
+        "b": "Never placing wards",
+        "c": "Accepting one ward dies to gain information or secure more important vision elsewhere",
+        "d": "All wards must survive full duration"
+    },
+    {
+        "question": "How do you exploit 'ability cooldown windows' in high-level fights?",
+        "a": "Cooldowns don't create windows",
+        "b": "Abilities are always available",
+        "c": "Tracking when key enemy abilities are used and playing aggressively during those windows before they return",
+        "d": "Never engage after enemies use abilities"
+    },
+    {
+        "question": "What advanced purpose does 'creep aggro manipulation' serve beyond basic laning?",
+        "a": "Aggro manipulation only works in lane",
+        "b": "It has no purpose",
+        "c": "Drawing creeps for last hits while zoning enemies, controlling equilibrium, and kiting jungle camps efficiently",
+        "d": "Aggro is completely random"
     }
 
 ]
