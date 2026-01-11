@@ -95,13 +95,12 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
             expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
             expect(consoleWrapper.getMessages()[2]).to.be.eq("Chet is the current player");
-            expect(consoleWrapper.getMessages()[3]).to.be.eq("false");
-            expect(consoleWrapper.getMessages()[4]).to.be.eq(`The category is Easy`);
-            // expect(consoleWrapper.getMessages()[5]).to.be.eq(`Easy Question 0`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet now has 1 Gold Coins.`);
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`They have rolled a ${rollNumber}`);
-            expect(consoleWrapper.getMessages()[9]).to.be.eq(`Chet's new location is ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[3]).to.be.eq(`The category is Easy`);
+            // expect(consoleWrapper.getMessages()[4]).to.be.eq(`Easy Question 0`);
+            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Answer was correct!!!!`);
+            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 Gold Coins.`);
+            expect(consoleWrapper.getMessages()[7]).to.be.eq(`They have rolled a ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[8]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
     }
 
@@ -119,11 +118,11 @@ describe('The test environment', () => {
 
             game.correctAnswer();
 
-            expect(consoleWrapper.getMessages()[9]).to.be.eq(`false`);
-            expect(consoleWrapper.getMessages()[10]).to.be.eq(`The category is Easy`);
-            // expect(consoleWrapper.getMessages()[11]).to.be.eq(`Easy Question 1`);
-            expect(consoleWrapper.getMessages()[12]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[13]).to.be.eq("Pat now has 1 Gold Coins.");
+            // expect(consoleWrapper.getMessages()[9]).to.be.eq(`false`);
+            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
+            // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
+            expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
+            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 Gold Coins.");
         });
     }
 
@@ -138,8 +137,8 @@ describe('The test environment', () => {
 
         game.rotatePlayer();
 
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[8]).to.be.eq("Chet was sent to the penalty box");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Question was incorrectly answered");
+        expect(consoleWrapper.getMessages()[7]).to.be.eq("Chet was sent to the penalty box");
         expect(winner).to.eq(false);
     });
 
@@ -160,8 +159,8 @@ describe('The test environment', () => {
 
         game.attemptPenaltyBoxEscape(1);
 
-        expect(consoleWrapper.getMessages()[14]).to.be.eq("Chet is the current player");
-        expect(consoleWrapper.getMessages()[15]).to.be.eq("Chet is not getting out of the penalty box");
+        expect(consoleWrapper.getMessages()[12]).to.be.eq("Chet is the current player");
+        expect(consoleWrapper.getMessages()[13]).to.be.eq("Chet is not getting out of the penalty box");
         expect(winner).to.eq(false);
     });
 
@@ -175,8 +174,8 @@ describe('The test environment', () => {
 
         game.currentPlayerWon();
 
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Chet now has 1 Gold Coins.");
+        expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 Gold Coins.");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {

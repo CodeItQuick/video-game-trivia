@@ -138,6 +138,146 @@
         b: 'The gold difference between teams',
         c: 'Where the creep wave meets and stays in the lane',
         d: 'How fast Roshan respawns'
+    },
+    {
+        question: 'Why is “drawing creep aggro” toward you useful when the lane is in a bad spot?',
+        a: 'It makes your creeps stronger',
+        b: 'It increases tower damage',
+        c: 'It can pull the wave back and help you last hit safer',
+        d: 'It instantly denies a creep'
+    },
+    {
+        question: "What’s the usual goal of “freezing” a lane near your tower (but not under it)?",
+        a: 'To farm jungle camps instead',
+        b: 'To make the enemy get more XP',
+        c: 'To force the enemy to overextend and be vulnerable',
+        d: 'To make your tower take damage faster'
+    },
+    {
+        question: 'Why do supports often “body-block” the small camp at the start of a lane?',
+        a: 'To stop runes from spawning',
+        b: 'To make neutral items drop',
+        c: 'To prevent the enemy from pulling and resetting the lane',
+        d: 'To increase your own creep HP'
+    },
+    {
+        question: 'If your lane is pushing and you want to stop it, which action generally helps most?',
+        a: 'Keep auto-attacking the creeps',
+        b: 'Aggro enemy creeps under their tower',
+        c: 'Deny your ranged creep and avoid unnecessary wave damage',
+        d: 'Buy a second pair of boots'
+    },
+    {
+        question: 'Why is the ranged creep often the “priority” deny in lane control?',
+        a: 'It gives no XP',
+        b: 'It is always magic immune',
+        c: 'It provides significant XP and affects how the wave pushes',
+        d: 'Denying it heals your tower'
+    },
+    {
+        question: 'What’s a common reason to do a “single pull” instead of a full pull-through?',
+        a: 'You want to instantly kill Roshan',
+        b: 'You want the wave to push hard',
+        c: 'You want to reduce your wave size without fully resetting it',
+        d: 'You want to give the enemy extra farm'
+    },
+    {
+        question: 'When you pull and your lane creeps follow neutrals, what’s the main risk if the enemy contests?',
+        a: 'Your tower becomes untargetable',
+        b: 'You lose your courier',
+        c: 'The enemy can farm both your creeps and the neutral camp',
+        d: 'Your neutral camp spawns twice'
+    },
+    {
+        question: 'What usually happens if you “double wave” (have two allied creep waves together) by accident?',
+        a: 'Your wave freezes forever',
+        b: 'Your hero gains bonus armor',
+        c: 'Your lane will shove forward quickly and be harder to control',
+        d: 'The enemy tower stops attacking creeps'
+    },
+    {
+        question: "What’s the basic laning idea behind “securing the lotus/river objective” (when relevant) during lane?",
+        a: 'It permanently increases base damage',
+        b: 'It spawns extra catapults',
+        c: 'It provides extra sustain/value that can swing trades and pressure',
+        d: 'It makes you immune to slows'
+    },
+    {
+        question: "What’s the main reason you shouldn’t spam spells on the creep wave early (unless you mean to push)?",
+        a: 'It lowers your hero’s level',
+        b: 'It makes your items more expensive',
+        c: 'It pushes the lane and can ruin your equilibrium',
+        d: 'It stops denies from working'
+    },
+    {
+        question: "If you’re a support and your core is getting zoned, what’s often the best lane-focused fix?",
+        a: 'Leave lane permanently at minute 1',
+        b: 'Ignore the enemy and pull no matter what',
+        c: 'Help trade resources, create space, and secure key last hits',
+        d: 'Buy only damage items'
+    },
+    {
+        question: 'What does “lane pressure” usually mean in a practical laning sense?',
+        a: 'Having more neutral items',
+        b: 'Having more wards in base',
+        c: 'Forcing the enemy to react (use regen, back up, miss CS)',
+        d: 'Clicking the enemy tower once'
+    },
+    {
+        question: 'Why do players sometimes “drag creeps” behind their tower instead of last-hitting normally?',
+        a: 'To spawn extra creeps',
+        b: 'To increase their movement speed',
+        c: 'To reposition the wave to a safer spot and break enemy control',
+        d: 'To delete the enemy creep wave instantly'
+    },
+    {
+        question: "What’s the laning purpose of “keeping a sentry ready” in many matchups?",
+        a: 'To increase your spell damage',
+        b: 'To reveal Roshan',
+        c: 'To remove enemy vision and/or unblock your pull camp',
+        d: 'To make your courier faster'
+    },
+    {
+        question: "If the enemy offlaner keeps pulling the wave into their side camp, what’s a common response?",
+        a: 'Never contest it',
+        b: 'TP to the other side of the map',
+        c: 'Contest or mirror the pull so they can’t freely reset the lane',
+        d: 'Start jungling at level 1 always'
+    },
+    {
+        question: "What’s one reliable sign you should stop trading and back up for a moment?",
+        a: 'You just got a last hit',
+        b: 'Your creeps are winning the fight',
+        c: "You’re low on regen/HP and risk dying to a small combo",
+        d: 'You bought a stick'
+    },
+    {
+        question: 'Why is “creep advantage” important when deciding to fight in lane?',
+        a: 'Creeps do no damage',
+        b: 'Creeps only attack towers',
+        c: 'A bigger friendly wave adds damage and makes trades better',
+        d: 'It reduces your XP gain'
+    },
+    {
+        question: 'What is the laning benefit of “pulling at the correct timing window”?',
+        a: 'It guarantees a kill every time',
+        b: 'It gives bonus gold',
+        c: 'It ensures your lane creeps actually meet the neutrals and reset the wave',
+        d: 'It stops the enemy from using spells'
+    },
+    {
+        question: 'When is it usually bad to pull as a support?',
+        a: 'When your core is full HP',
+        b: 'When your courier is alive',
+        c: 'When your core will be left alone and can be killed or zoned off CS',
+        d: 'When you have wards in stock'
+    },
+    {
+        question: "What’s the main laning reason to buy an early Magic Stick/Wand in many lanes?",
+        a: 'It increases attack range',
+        b: 'It blocks creep aggro',
+        c: 'It can swing trades by giving burst sustain when spells are used',
+        d: 'It makes you invisible'
     }
 ]
 

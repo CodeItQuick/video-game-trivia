@@ -17,13 +17,13 @@ class Questioner {
     extreme = new Array();
     currentQuestionIdxOrdering = 0;
     constructor() {
-        for (let i = 0; i < 15; i++) {
+        for (let i = 0; i < 40; i++) {
             this.easy.push(new question_js_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
             this.medium.push(new question_js_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d]));
             this.hard.push(new question_js_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d]));
             this.extreme.push(new question_js_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d]));
         }
-        for (let i = 15; i < 500; i++) {
+        for (let i = 40; i < 500; i++) {
             this.easy.push(new question_js_1.Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
             this.medium.push(new question_js_1.Question("Medium Question " + i, ['a', 'b', 'c', 'd']));
             this.hard.push(new question_js_1.Question("Hard Question " + i, ['a', 'b', 'c', 'd']));

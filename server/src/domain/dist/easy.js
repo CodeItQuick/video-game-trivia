@@ -142,11 +142,151 @@ const easyQuestions = [
         d: 'Force Staff'
     },
     {
-        question: 'What’s the name of the big neutral monsters that are tougher and give more gold/XP than normal neutrals?',
+        question: "What’s the name of the big neutral monsters that are tougher and give more gold/XP than normal neutrals?",
         a: 'Lane creeps',
         b: 'Catapults',
         c: 'Ancients',
         d: 'Wards'
+    },
+    {
+        question: 'What’s the main reason you “pull” a neutral camp as a support?',
+        a: 'To make your lane push faster',
+        b: 'To give the enemy more gold',
+        c: 'To help reset lane equilibrium closer to your tower',
+        d: 'To make creeps ignore heroes'
+    },
+    {
+        question: 'What does “creep equilibrium” mean?',
+        a: 'How fast heroes run in lane',
+        b: 'The number of wards on the map',
+        c: 'Where the creep wave meets and stays most of the time',
+        d: 'The amount of damage towers do'
+    },
+    {
+        question: 'Why do players “deny” their own creeps?',
+        a: 'To give the enemy bonus XP',
+        b: 'To increase your tower damage',
+        c: 'To reduce enemy XP and control the lane',
+        d: 'To instantly heal the denied creep'
+    },
+    {
+        question: 'When is a good time to use creep aggro on purpose?',
+        a: 'Only after minute 10',
+        b: 'When you want to lose HP quickly',
+        c: 'When you want to drag enemy creeps toward you to farm safer',
+        d: 'When you want neutrals to chase you'
+    },
+    {
+        question: 'What happens if you keep auto-attacking the creep wave a lot?',
+        a: 'The wave always freezes at your tower',
+        b: 'Your tower becomes stronger',
+        c: 'The lane usually pushes forward toward the enemy',
+        d: 'You gain extra denies automatically'
+    },
+    {
+        question: "What’s the simplest way to “secure” a ranged creep last hit?",
+        a: 'Ignore it and hit melee creeps',
+        b: 'Use a TP scroll',
+        c: 'Use a spell or a strong attack at the right time',
+        d: 'Stand behind your tower'
+    },
+    {
+        question: 'Why is the ranged creep important in lane?',
+        a: 'It gives no gold',
+        b: 'It heals nearby heroes',
+        c: 'It’s worth a lot of XP and can affect lane control',
+        d: 'It makes your hero invisible'
+    },
+    {
+        question: 'What is the point of “harassing” the enemy in lane?',
+        a: 'To make your creeps die faster',
+        b: 'To give them free regen',
+        c: 'To pressure them so they miss last hits or have to use regen',
+        d: 'To make neutral camps stronger'
+    },
+    {
+        question: 'What does it usually mean to “trade” in lane?',
+        a: 'Selling your items',
+        b: 'Swapping heroes with your teammate',
+        c: 'Exchanging hits/spells with the enemy to gain an advantage',
+        d: 'Dropping gold on the ground'
+    },
+    {
+        question: 'Why do supports often “stack” neutral camps?',
+        a: 'To stop creeps from spawning forever',
+        b: 'To give enemies more farm',
+        c: 'To create more farm for their cores later',
+        d: 'To instantly kill the camp'
+    },
+    {
+        question: 'What is one benefit of keeping the lane closer to your tower (but not under it)?',
+        a: 'You take more damage from creeps',
+        b: 'You lose the ability to last hit',
+        c: 'It is safer and makes ganks harder for the enemy',
+        d: 'It makes your tower die faster'
+    },
+    {
+        question: 'What does “pulling through” usually mean?',
+        a: 'Pulling creeps into your fountain',
+        b: 'Pulling your teammate with a spell',
+        c: 'Continuing a pull by connecting to another neutral camp',
+        d: 'Pulling Roshan out of his pit'
+    },
+    {
+        question: 'When should you usually block your own creep wave (at the start)?',
+        a: 'To make the lane meet closer to your side',
+        b: 'To get extra bounty gold',
+        c: 'To make the lane meet closer to your side',
+        d: 'To make the enemy tower stronger'
+    },
+    {
+        question: 'What does “zone” mean in laning?',
+        a: 'Standing AFK in the jungle',
+        b: 'Buying only defensive items',
+        c: 'Forcing an enemy hero to stay away from creeps/area',
+        d: 'Teleporting to another lane'
+    },
+    {
+        question: 'Why is “regen management” important in lane?',
+        a: 'Regen gives no benefit',
+        b: 'Regen only works in the jungle',
+        c: 'Running out of regen can make you lose the lane',
+        d: 'Regen stops you from last hitting'
+    },
+    {
+        question: 'What is a simple way to reduce damage you take from enemy creeps while trading?',
+        a: 'Hit the enemy creeps first always',
+        b: 'Stand still in the wave',
+        c: 'Pull creep aggro away from yourself before trading',
+        d: 'Buy Divine Rapier'
+    },
+    {
+        question: 'What is a common reason to “salve” (Healing Salve) behind the lane?',
+        a: 'Because it works faster when enemies hit you',
+        b: 'Because it gives mana',
+        c: 'To heal safely without the enemy cancelling it',
+        d: 'To remove stuns'
+    },
+    {
+        question: 'What does “resetting the lane” usually involve?',
+        a: 'Deleting your items',
+        b: 'Respawning creeps early',
+        c: 'Using pulls/denies to bring the wave back to a safer spot',
+        d: 'Turning off your minimap'
+    },
+    {
+        question: 'Why do players care about “lane levels” early on?',
+        a: "Levels don’t affect spells",
+        b: 'Levels only matter after 30 minutes',
+        c: 'Early levels can decide who wins trades and gets kills',
+        d: 'Levels reduce your gold'
+    },
+    {
+        question: 'If you’re getting heavily pressured in lane, what’s a basic good idea?',
+        a: 'Keep fighting nonstop with no regen',
+        b: 'Ignore creeps and chase heroes',
+        c: 'Play safer, use regen, and avoid unnecessary deaths',
+        d: 'Stand under the enemy tower'
     }
 ];
 exports.default = easyQuestions;
