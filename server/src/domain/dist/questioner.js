@@ -17,7 +17,7 @@ class Questioner {
     extreme = new Array();
     currentQuestionIdxOrdering = 0;
     constructor() {
-        let numberOfQuestions = 39;
+        let numberOfQuestions = 55;
         for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new question_js_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
             this.medium.push(new question_js_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d]));

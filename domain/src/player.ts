@@ -25,6 +25,6 @@ export class Player {
     }
 
     public hasPlayerWon(): boolean {
-        return this.purse === 6;
+        return this.purse === 3;
     }
 }

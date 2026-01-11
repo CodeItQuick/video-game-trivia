@@ -24,7 +24,7 @@ class Player {
         }
     }
     hasPlayerWon() {
-        return this.purse === 6;
+        return this.purse === 3;
     }
 }
 exports.Player = Player;

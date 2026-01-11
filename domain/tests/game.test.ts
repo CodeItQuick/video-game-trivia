@@ -53,7 +53,7 @@ describe('The test environment', () => {
         const consoleWrapper = new ConsoleWrapper()
         runner.names = ["Jeff", "Evan", "Chet"]
         runner.numPlayers = [3];
-        runner.answers = [4, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3];
+        runner.answers = [4, 3, 3, 3, 3, 3, 3, 3];
         runner.rockQuestions = [] as Question[];
         runner.scienceQuestions = [] as Question[];
         runner.sportsQuestions = [] as Question[];
@@ -66,7 +66,7 @@ describe('The test environment', () => {
         }
 
         const messages = consoleWrapper.getMessages()
-        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 6 Gold Coins.")
+        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 3 Gold Coins.")
     })
 
     it('when player added game should record player number', () => {
@@ -196,12 +196,6 @@ describe('The test environment', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet");
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.correctAnswer();
-        game.rotatePlayer();
         game.correctAnswer();
         game.rotatePlayer();
         game.correctAnswer();
