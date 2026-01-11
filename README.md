@@ -16,7 +16,7 @@
 [P1][feature] build simple computer to play against  
 [P2][tech debt] Improve dev flow  
 [P1][tech debt] Build out frontend to be multiple components  
-[P0][bug] Make which question is grabbed random  
+~~[P0][bug] Make which question is grabbed random~~  
 [P0][feature] Make game have a more fun mechanic than current  
 [P0][feature] Game Flow: If you are in the penalty box, make it more clear if the escape was successful  
 [P0][bug] Get rid of gameover bug where if player one finished in the penalty box they are in the penalty box in the next game  
