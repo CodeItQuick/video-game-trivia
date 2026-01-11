@@ -12,6 +12,11 @@
 11. Build out frontend to be multiple components
 12. ~~make answers randomized so they aren't always c~~
 13. build simple computer to play against
-14. get enough questions in there that it's a real game
-15. display how many coins the current player has
-16. Alert the player of the result of their answer (given coins or put in penalty box) before turn changes over
+14. ~~get enough questions in there that it's a real game~~
+15. ~~display how many coins the current player has~~
+16. ~~Alert the player of the result of their answer (given coins or put in penalty box) before turn changes over~~
+17. ~~Game only goes to 3 points~~
+18. Make which question is grabbed random
+19. Make game have a more fun mechanic than current
+20. Game Flow: If you are in the penalty box, make it more clear if the escape was successful
+21. 

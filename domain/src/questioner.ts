@@ -65,15 +65,15 @@ export class Questioner {
         }
         if (playerBoardPosition % 4 === 1) {
             const question = this.medium.shift();
-            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
+            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 2) {
             const question = this.hard.shift();
-            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
+            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 3) {
             const question = this.extreme.shift();
-            return [question?.message(), question?.answer(0), question?.answer(1), question?.answer(2), question?.answer(3)];
+            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
     }
 
