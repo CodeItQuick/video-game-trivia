@@ -769,6 +769,671 @@
         "b": "Micro adjustments have no impact",
         "c": "Constant tiny positioning adjustments, camera movement, and input optimization that create meaningful edges over long games",
         "d": "Micro adjustments are only for micro heroes"
+    },
+    {
+        "question": "How does 'creep equilibrium freeze' differ from standard equilibrium control?",
+        "a": "Freezing is identical to normal equilibrium",
+        "b": "Equilibrium can't be frozen",
+        "c": "Maintaining creeps just outside tower range indefinitely through precise deny/aggro timing to deny enemy farm completely",
+        "d": "Freezing only works in specific patches"
+    },
+    {
+        "question": "What is 'vision prediction modeling' based on support movement?",
+        "a": "Support movement is random",
+        "b": "Vision can't be predicted",
+        "c": "Inferring ward placement locations by analyzing support pathing, timing disappearances, and courier usage patterns",
+        "d": "Prediction requires seeing the ward placement"
+    },
+    {
+        "question": "How does 'neutral spawn manipulation' through body blocking optimize farming?",
+        "a": "Body blocking prevents spawns only",
+        "b": "Manipulation provides no advantage",
+        "c": "Timing hero positioning to block specific camp spawns while allowing others creates favorable neutral distributions for farm efficiency",
+        "d": "Spawn manipulation is random"
+    },
+    {
+        "question": "What is 'information asymmetry exploitation' in smoke ganks?",
+        "a": "Information asymmetry doesn't exist",
+        "b": "Both teams always have equal information",
+        "c": "Leveraging your knowledge of enemy positions while they lack knowledge of yours to force unfavorable trades or responses",
+        "d": "Asymmetry exploitation is luck-based"
+    },
+    {
+        "question": "How does 'ward efficiency optimization' maximize vision per ward?",
+        "a": "All ward spots provide equal value",
+        "b": "Efficiency can't be optimized",
+        "c": "Placing single wards at locations covering multiple approach vectors, objective vision, and farming safety simultaneously",
+        "d": "Optimization requires more wards always"
+    },
+    {
+        "question": "What is 'counter-vision timing' in competitive ward wars?",
+        "a": "Counter-vision doesn't require timing",
+        "b": "Place sentries randomly",
+        "c": "Timing sentry placement immediately after enemy ward cooldown expires to catch fresh observer placements",
+        "d": "Counter-vision timing is irrelevant"
+    },
+    {
+        "question": "How does 'map quadrant control phasing' optimize resource distribution?",
+        "a": "Quadrant control is binary",
+        "b": "Phasing doesn't exist in map control",
+        "c": "Rotating map control focus between quadrants cyclically to maximize total team farm while maintaining objective threat",
+        "d": "Phasing confuses your team"
+    },
+    {
+        "question": "What is 'deceptive TP usage' for strategic misdirection?",
+        "a": "TPs can't be deceptive",
+        "b": "TP usage is always visible and obvious",
+        "c": "TPing to locations then immediately moving elsewhere or showing on map to fake presence while team acts opposite side",
+        "d": "Deceptive TPs waste time only"
+    },
+    {
+        "question": "How does 'bounce wave engineering' accelerate tower pressure?",
+        "a": "Wave bouncing is uncontrollable",
+        "b": "Bouncing has no strategic value",
+        "c": "Creating large creep waves that crash into tower, bounce back, then crash again to maintain pressure with minimal hero exposure",
+        "d": "Bounce engineering only works on one lane"
+    },
+    {
+        "question": "What is 'tempo theft' through neutral camp denial?",
+        "a": "Tempo can't be stolen",
+        "b": "Camp denial doesn't affect tempo",
+        "c": "Blocking or farming enemy jungle camps to deny gold/time efficiency and slow their power spike timings",
+        "d": "Tempo theft is a meaningless concept"
+    },
+    {
+        "question": "How does 'layered deward strategy' break enemy vision systematically?",
+        "a": "Dewarding should be random",
+        "b": "Layered strategy provides no benefit",
+        "c": "Progressively dewarding from safe to deep areas to systematically blind enemies while minimizing deward attempt risks",
+        "d": "One deward wave is sufficient"
+    },
+    {
+        "question": "What is 'map state checksum calculation' for decision trees?",
+        "a": "Map state can't be calculated",
+        "b": "Checksum calculation doesn't exist",
+        "c": "Mentally aggregating all visible/inferred information to compute optimal next action based on complete state assessment",
+        "d": "Calculation requires software tools"
+    },
+    {
+        "question": "How does 'courier sniping timing' disrupt enemy item progression?",
+        "a": "Courier sniping is ineffective",
+        "b": "Timing doesn't matter for sniping",
+        "c": "Targeting courier during key item deliveries based on shop purchase timing and courier path prediction to delay critical power spikes",
+        "d": "Sniping couriers wastes time"
+    },
+    {
+        "question": "What is 'lane pressure gradient optimization' across three lanes?",
+        "a": "All lanes should have equal pressure",
+        "b": "Gradient optimization doesn't exist",
+        "c": "Distributing varying pressure levels across lanes to manipulate enemy rotation priorities and create exploitable gaps",
+        "d": "Lane pressure is binary"
+    },
+    {
+        "question": "How does 'creep aggro chain manipulation' enable advanced zoning?",
+        "a": "Aggro chains can't be manipulated",
+        "b": "Chaining provides no advantage",
+        "c": "Sequencing aggro draws across multiple creep waves to maintain enemy distance while preserving last-hit access",
+        "d": "Aggro manipulation only works once per wave"
+    },
+    {
+        "question": "What is 'dynamic camp efficiency routing' in jungle farming?",
+        "a": "Routing should be static and memorized",
+        "b": "Dynamic routing is slower",
+        "c": "Adapting camp clear order in real-time based on spawn results, enemy positions, and ability cooldowns to minimize travel time",
+        "d": "Efficiency routing is impossible during gameplay"
+    },
+    {
+        "question": "How does 'vision-based bluff execution' create false threats?",
+        "a": "Bluffs don't work in Dota",
+        "b": "Vision and bluffs are unrelated",
+        "c": "Positioning near enemy vision to appear threatening without committing resources, forcing defensive reactions and creating space",
+        "d": "Bluffs always backfire"
+    },
+    {
+        "question": "What is 'buyback chain prevention' through stagger kills?",
+        "a": "Buyback chains can't be prevented",
+        "b": "Kill timing doesn't affect buybacks",
+        "c": "Spacing out kills to prevent sequential buybacks from arriving together and turning fights",
+        "d": "Stagger kills reduces total kills"
+    },
+    {
+        "question": "How does 'ultimate economy management' optimize fight preparation?",
+        "a": "Ultimate economy doesn't exist",
+        "b": "Always use ultimates immediately",
+        "c": "Balancing when to use ultimates to secure objectives versus saving them for defensive needs based on respawn timings",
+        "d": "Management wastes ultimate value"
+    },
+    {
+        "question": "What is 'outpost timing coordination' for synchronized map takes?",
+        "a": "Outpost timing is random",
+        "b": "Coordination provides no benefit",
+        "c": "Timing outpost captures with power spikes to gain experience advantages exactly when they enable key level thresholds",
+        "d": "Outposts should be taken immediately when available"
+    },
+    {
+        "question": "How does 'tier 3 tower timing calculation' determine high ground windows?",
+        "a": "Tier 3 timing is always the same",
+        "b": "Calculation is impossible",
+        "c": "Assessing when your team's items/levels create sufficient advantage to overcome high ground defense disadvantage",
+        "d": "High ground should be taken at any timing"
+    },
+    {
+        "question": "What is 'resource generation rate comparison' for macro pacing?",
+        "a": "Resource rates don't need comparison",
+        "b": "Both teams generate resources identically",
+        "c": "Comparing your team's gold/xp gain rate versus enemy's to determine whether to force pace or slow down",
+        "d": "Comparison has no strategic value"
+    },
+    {
+        "question": "How does 'observer ward bait placement' expose enemy deward patterns?",
+        "a": "Bait placement wastes wards",
+        "b": "Patterns can't be exposed",
+        "c": "Placing obvious wards to waste enemy sentries and reveal their deward priority zones for future placement optimization",
+        "d": "Bait placement helps the enemy"
+    },
+    {
+        "question": "What is 'creep wave synchronization' across multiple lanes?",
+        "a": "Waves can't be synchronized",
+        "b": "Synchronization provides no advantage",
+        "c": "Timing pushes so large waves hit multiple towers simultaneously to overwhelm enemy defensive ability",
+        "d": "Synchronization wastes resources"
+    },
+    {
+        "question": "How does 'death timing optimization' minimize impact when deaths are unavoidable?",
+        "a": "Death timing can't be optimized",
+        "b": "All death timings are equally bad",
+        "c": "If death is certain, dying before key objectives or fights rather than during them to minimize missed participation",
+        "d": "Optimization means feeding intentionally"
+    },
+    {
+        "question": "What is 'smoke timing triangulation' based on enemy absence?",
+        "a": "Triangulation is impossible without vision",
+        "b": "Smoke timing is random",
+        "c": "Deducing enemy smoke timing by correlating when multiple enemies disappear simultaneously without visible movement",
+        "d": "Triangulation requires detecting the smoke"
+    },
+    {
+        "question": "How does 'ability interaction mastery' enable combo optimization?",
+        "a": "Ability interactions are all documented",
+        "b": "Interactions don't require mastery",
+        "c": "Understanding subtle interaction mechanics (cast points, projectile speed, buff durations) to maximize combo reliability and damage",
+        "d": "Interactions are purely theoretical"
+    },
+    {
+        "question": "What is 'lane assignment arbitrage' in core positioning?",
+        "a": "Arbitrage doesn't apply to lane assignment",
+        "b": "Cores should never swap lanes",
+        "c": "Exploiting temporary farm efficiency differences by rotating cores to highest-value available farm while maintaining map coverage",
+        "d": "Arbitrage confuses team coordination"
+    },
+    {
+        "question": "How does 'glyph baiting' waste enemy defensive resources?",
+        "a": "Glyph can't be baited",
+        "b": "Baiting wastes your own time",
+        "c": "Threatening towers with partial commitment to force glyph usage, then backing off to take tower later without glyph protection",
+        "d": "Glyph baiting never works"
+    },
+    {
+        "question": "What is 'mana pool tracking' for ability prediction?",
+        "a": "Mana tracking is impossible",
+        "b": "Mana doesn't affect ability availability",
+        "c": "Monitoring enemy mana bars to predict which abilities they can cast, enabling aggressive plays when key spells are unavailable",
+        "d": "Tracking mana wastes focus"
+    },
+    {
+        "question": "How does 'forced rotation baiting' create farm space?",
+        "a": "Rotations can't be forced",
+        "b": "Baiting rotations hurts your team",
+        "c": "Threatening one area with visible pressure to draw enemy rotations, creating safe farm windows elsewhere on map",
+        "d": "Forced rotation is a myth"
+    },
+    {
+        "question": "What is 'compound decision-tree pruning' in real-time strategy?",
+        "a": "Decision trees can't be pruned in-game",
+        "b": "Pruning wastes decision quality",
+        "c": "Rapidly eliminating suboptimal action branches to focus cognitive resources on most viable strategic paths under time pressure",
+        "d": "Pruning requires pausing the game"
+    },
+    {
+        "question": "How does 'sustain-war attrition' win extended sieges?",
+        "a": "Attrition doesn't work in Dota",
+        "b": "Sieges are decided by single fights",
+        "c": "Repeatedly poking and healing to slowly deplete enemy resources without full commits until siege becomes undefendable",
+        "d": "Sustain wars always favor defenders"
+    },
+    {
+        "question": "What is 'cooldown window exploitation chaining' in teamfights?",
+        "a": "Cooldown windows don't chain",
+        "b": "Chaining provides no benefit",
+        "c": "Sequencing aggressive actions during successive enemy cooldown windows to maintain continuous pressure without risk",
+        "d": "Exploitation chaining is too complex"
+    },
+    {
+        "question": "How does 'draft phase tempo control' influence opponent decisions?",
+        "a": "Tempo control doesn't exist in draft",
+        "b": "Drafting speed doesn't matter",
+        "c": "Using full pick time or picking quickly to manipulate opponent thinking time and force rushed or premature decisions",
+        "d": "Tempo control is time wasting"
+    },
+    {
+        "question": "What is 'layered initiation sequencing' for fight control?",
+        "a": "All initiation should be simultaneous",
+        "b": "Layering is inferior to coordinated initiation",
+        "c": "Staggering initiation tools across fight duration to maintain continuous control as enemies use defensive cooldowns or respawn",
+        "d": "Sequencing confuses your own team"
+    },
+    {
+        "question": "How does 'percentage-based decision making' optimize risk-reward?",
+        "a": "Decisions should be binary",
+        "b": "Percentages don't apply to Dota",
+        "c": "Mentally estimating success probability and required win rate to make +EV decisions rather than feeling-based choices",
+        "d": "Percentage thinking is overthinking"
+    },
+    {
+        "question": "What is 'enemy itemization prediction' for preemptive counters?",
+        "a": "Itemization can't be predicted",
+        "b": "Wait to see items before countering",
+        "c": "Anticipating enemy item purchases based on game state and buying counters before they complete their items",
+        "d": "Prediction wastes gold on wrong items"
+    },
+    {
+        "question": "How does 'experience zone manipulation' deny enemy levels?",
+        "a": "Experience zones are fixed",
+        "b": "Zone manipulation doesn't deny XP",
+        "c": "Positioning to zone enemies outside the 1500 XP radius while taking last hits to maximize level difference",
+        "d": "Manipulation is impossible during laning"
+    },
+    {
+        "question": "What is 'item timing interference' through targeted pressure?",
+        "a": "Timings can't be interfered with",
+        "b": "Interference provides no advantage",
+        "c": "Identifying which enemy core is closest to key item and applying pressure to delay that item specifically",
+        "d": "Interference helps all enemies equally"
+    },
+    {
+        "question": "How does 'neutral item timing optimization' create power spikes?",
+        "a": "Neutral items spawn randomly",
+        "b": "Timing doesn't affect neutral item value",
+        "c": "Prioritizing jungle clear and timing fights around neutral item tier unlocks to maximize temporary advantages",
+        "d": "Neutral items have no timing component"
+    },
+    {
+        "question": "What is 'save ability sequencing' to counter chain kills?",
+        "a": "All saves should be used immediately",
+        "b": "Sequencing wastes save value",
+        "c": "Ordering defensive abilities to keep cores alive through multiple kill attempts rather than stacking saves on first threat",
+        "d": "Chain kills can't be countered"
+    },
+    {
+        "question": "How does 'fog abuse timing' maximize escape probability?",
+        "a": "Fog timing is irrelevant to escapes",
+        "b": "Always run in straight lines",
+        "c": "Timing fog entry exactly when enemy vision breaks to create maximum position uncertainty for juking",
+        "d": "Fog abuse is exploiting bugs"
+    },
+    {
+        "question": "What is 'cumulative advantage stacking' across micro-decisions?",
+        "a": "Micro-decisions have no cumulative effect",
+        "b": "Only major decisions matter",
+        "c": "Optimizing hundreds of small decisions throughout the game to accumulate significant total advantage",
+        "d": "Stacking advantages is impossible"
+    },
+    {
+        "question": "How does 'counter-pick anticipation' in late draft enable adaptation?",
+        "a": "Anticipation is guessing randomly",
+        "b": "Counter-picks can't be anticipated",
+        "c": "Predicting enemy counter-pick strategy to adjust your own picks proactively rather than reactively",
+        "d": "Anticipation wastes draft flexibility"
+    },
+    {
+        "question": "What is 'multi-variable optimization' in item build decisions?",
+        "a": "Optimize only for one variable",
+        "b": "Optimization is too complex in-game",
+        "c": "Balancing multiple factors (timing, safety, power spike, team needs) simultaneously to determine optimal item choice",
+        "d": "Multi-variable decisions should be pre-planned"
+    },
+    {
+        "question": "How does 'psychological pressure application' through positioning affect enemy decisions?",
+        "a": "Positioning has no psychological impact",
+        "b": "Psychological pressure doesn't exist in Dota",
+        "c": "Maintaining threatening positions that force enemies into defensive choices even without ability to execute kills",
+        "d": "Pressure application is mind games only"
+    },
+    {
+        "question": "What is 'respawn timer coordination' for objective windows?",
+        "a": "Respawn timers don't create windows",
+        "b": "Timer coordination is unnecessary",
+        "c": "Calculating exact enemy respawn timings to identify precise duration windows for taking objectives before defense arrives",
+        "d": "Coordination requires pausing"
+    },
+    {
+        "question": "How does 'ability value proposition analysis' determine spell usage priority?",
+        "a": "All abilities have equal value",
+        "b": "Analysis paralysis prevents usage",
+        "c": "Rapidly assessing ability value versus cooldown cost in current context to optimize which spells to use",
+        "d": "Proposition analysis is academic only"
+    },
+    {
+        "question": "What is 'enemy psychology profiling' in competitive series?",
+        "a": "Psychology profiling is unethical",
+        "b": "Enemy psychology is unknowable",
+        "c": "Identifying opponent tilt triggers, confidence patterns, and decision-making under pressure to exploit in critical moments",
+        "d": "Profiling provides no competitive advantage"
+    },
+    {
+        "question": "How does 'ability pixel-range understanding' enable edge-case outplays?",
+        "a": "Ability ranges are approximate only",
+        "b": "Pixel-perfect knowledge is unnecessary",
+        "c": "Knowing exact ability ranges to position at maximum efficiency or just outside danger zones for consistent edges",
+        "d": "Pixel-range understanding is impossible without tools"
+    },
+    {
+        "question": "What is 'momentum shift recognition' within single teamfights?",
+        "a": "Momentum doesn't shift mid-fight",
+        "b": "Recognition doesn't enable counter-action",
+        "c": "Identifying when fight dynamics change to either commit harder or disengage before full resources are wasted",
+        "d": "Shift recognition is hindsight bias"
+    },
+    {
+        "question": "How does 'draft-based timing curve prediction' inform game pace?",
+        "a": "Timing curves can't be predicted from draft",
+        "b": "Game pace should be constant",
+        "c": "Analyzing draft compositions to predict exactly when each team is strongest and pacing aggression accordingly",
+        "d": "Prediction is guesswork without playing"
+    },
+    {
+        "question": "What is 'selective information denial' through calculated plays?",
+        "a": "Information denial is impossible",
+        "b": "All plays reveal information equally",
+        "c": "Making specific plays to avoid revealing key information (item timings, ability cooldowns, positioning patterns) to enemies",
+        "d": "Denial hurts your own decision-making"
+    },
+    {
+        "question": "How does 'compound interest theory' apply to Dota economy?",
+        "a": "Compound interest doesn't apply to Dota",
+        "b": "Economy is linear in Dota",
+        "c": "Small early advantages compound through better items enabling faster farm and map control, exponentially growing leads",
+        "d": "Interest theory is academic only"
+    },
+    {
+        "question": "What is 'defensive cooldown rotation' in prolonged base defense?",
+        "a": "Defensive cooldowns should be used together",
+        "b": "Rotation provides no benefit",
+        "c": "Cycling which heroes engage each push wave to ensure defensive spells are always available rather than all on cooldown",
+        "d": "Cooldown rotation is too complex under pressure"
+    },
+    {
+        "question": "How does 'micro-positioning variance' prevent predictable patterns?",
+        "a": "Positioning should be consistent for reliability",
+        "b": "Variance creates confusion",
+        "c": "Varying exact positioning while maintaining role to prevent enemies from predicting and pre-casting abilities on expected locations",
+        "d": "Variance is randomness without value"
+    },
+    {
+        "question": "What is 'camp spawn optimization' through partial clearing?",
+        "a": "Camps should always be fully cleared",
+        "b": "Partial clearing is inefficient",
+        "c": "Leaving weak neutrals alive selectively to prevent unfavorable spawns while maintaining spawn timing for favorable camps",
+        "d": "Spawn optimization is luck-based"
+    },
+    {
+        "question": "How does 'enemy resource pool tracking' enable calculated aggression?",
+        "a": "Resource tracking is impossible",
+        "b": "Enemy resources are unknowable",
+        "c": "Monitoring approximate enemy mana, HP, and cooldown states across their team to identify windows where they can't respond effectively",
+        "d": "Tracking resources wastes your own resources"
+    },
+    {
+        "question": "What is 'ability queue optimization' for combo reliability?",
+        "a": "Queue optimization doesn't exist in Dota",
+        "b": "Queuing abilities is always slower",
+        "c": "Using shift-queue and proper input timing to guarantee ability sequences execute without gaps or manual timing errors",
+        "d": "Optimization requires scripts"
+    },
+    {
+        "question": "How does 'false commitment reading' enable counter-initiation?",
+        "a": "Commitment reading is impossible",
+        "b": "All engagements are full commitments",
+        "c": "Distinguishing between pokes and true initiations to avoid wasting counter-initiation tools on feints",
+        "d": "Reading commitment is guessing"
+    },
+    {
+        "question": "What is 'vision priority matrix' for limited ward resources?",
+        "a": "All vision spots are equally important",
+        "b": "Priority matrices are too complex",
+        "c": "Ranking ward locations by current strategic value (objectives, farm safety, gank prevention) to optimize limited wards",
+        "d": "Matrix calculation wastes placement time"
+    },
+    {
+        "question": "How does 'item component timing' affect temporary power levels?",
+        "a": "Components provide no temporary power",
+        "b": "Only full items matter",
+        "c": "Recognizing that item components provide immediate stats enabling earlier aggression before full item completion",
+        "d": "Component timing is irrelevant"
+    },
+    {
+        "question": "What is 'macro-pattern interrupt' to disrupt enemy rhythm?",
+        "a": "Patterns can't be interrupted",
+        "b": "Rhythm doesn't exist in Dota",
+        "c": "Deliberately changing game pace or making unexpected plays to disrupt enemy's established farming or rotation patterns",
+        "d": "Interrupts hurt your own rhythm equally"
+    },
+    {
+        "question": "How does 'kill threshold calculation' optimize burst attempts?",
+        "a": "Thresholds can't be calculated in real-time",
+        "b": "Burst attempts should be random",
+        "c": "Mentally calculating if available burst damage exceeds enemy HP plus likely heals to determine kill probability before committing",
+        "d": "Calculation wastes kill windows"
+    },
+    {
+        "question": "What is 'ability cooldown desynchronization' in sustained fights?",
+        "a": "Cooldowns naturally desynchronize",
+        "b": "Desynchronization is harmful",
+        "c": "Deliberately staggering ability usage so team always has impactful spells available rather than cycling all together",
+        "d": "Desynchronization reduces burst damage too much"
+    },
+    {
+        "question": "How does 'neutral objective priority weighting' optimize team focus?",
+        "a": "All objectives are equally valuable",
+        "b": "Weighting is subjective guessing",
+        "c": "Assessing current value of towers, Roshan, and map control relative to risks and directing team to highest-value targets",
+        "d": "Priority changes too rapidly to weight"
+    },
+    {
+        "question": "What is 'lane freeze-break timing' to punish enemy positioning?",
+        "a": "Freeze-breaks are random",
+        "b": "Breaking freezes is always bad",
+        "c": "Timing when to break frozen waves precisely when enemy is out of position to crash waves and deny farm or create gank windows",
+        "d": "Freeze-break timing provides no advantage"
+    },
+    {
+        "question": "How does 'enemy item slot limitation' inform late-game strategy?",
+        "a": "Item slots don't limit strategies",
+        "b": "Enemies can always have optimal items",
+        "c": "Recognizing enemy must choose between items forces them into tradeoffs you can exploit (BKB vs damage vs mobility)",
+        "d": "Slot limitation only affects supports"
+    },
+    {
+        "question": "What is 'communication bandwidth optimization' in high-stakes moments?",
+        "a": "More communication is always better",
+        "b": "Bandwidth optimization is unnecessary",
+        "c": "Limiting communication to highest-priority information during critical fights to prevent information overload and maintain clarity",
+        "d": "Optimization means less communication"
+    },
+    {
+        "question": "How does 'buyback threat pressure' function without actual buyback usage?",
+        "a": "Buyback threat has no value",
+        "b": "Threats only work if used",
+        "c": "Having buyback available forces enemies to play more conservatively even without using it, creating space through threat alone",
+        "d": "Threat pressure is psychological placebo"
+    },
+    {
+        "question": "What is 'meta-game theory application' in draft mind-games?",
+        "a": "Game theory doesn't apply to Dota drafts",
+        "b": "Mind-games are unprofessional",
+        "c": "Using game theory concepts to predict and counter enemy draft expectations, ban priorities, and flex-pick assumptions",
+        "d": "Theory application requires academic background"
+    },
+    {
+        "question": "How does 'animation length exploitation' create trading advantages?",
+        "a": "Animation lengths are negligible",
+        "b": "Exploitation is bug abuse",
+        "c": "Understanding attack and spell animation durations to maximize damage output while minimizing return damage windows",
+        "d": "Animation exploitation only works on specific heroes"
+    },
+    {
+        "question": "What is 'resource allocation efficiency' across team members?",
+        "a": "Resources should be distributed equally",
+        "b": "Efficiency doesn't apply to resource distribution",
+        "c": "Optimizing which cores receive farm/xp priority based on scaling, current items, and win condition needs",
+        "d": "Allocation efficiency creates team conflict"
+    },
+    {
+        "question": "How does 'crowd control overlap minimization' maximize lockdown?",
+        "a": "Overlapping control is optimal",
+        "b": "Minimization reduces total control",
+        "c": "Spacing disables to avoid wasted overlap while ensuring no gaps creates longest possible control duration",
+        "d": "Minimization requires impossible coordination"
+    },
+    {
+        "question": "What is 'enemy win-condition identification' in real-time?",
+        "a": "Win conditions are only analyzable post-game",
+        "b": "Identification provides no tactical value",
+        "c": "Recognizing what enemy team needs to win allows targeted denial of those conditions rather than generic play",
+        "d": "Win conditions can't change during game"
+    },
+    {
+        "question": "How does 'ability value decay' over game duration affect usage?",
+        "a": "Abilities maintain constant value",
+        "b": "Decay doesn't affect decision-making",
+        "c": "Understanding which abilities become less valuable late-game to reprioritize item builds and playstyle accordingly",
+        "d": "Decay only affects support abilities"
+    },
+    {
+        "question": "What is 'information-based positioning' to avoid revealing presence?",
+        "a": "Positioning always reveals presence",
+        "b": "Information-based positioning is passive play",
+        "c": "Positioning in areas likely to be unwarded based on enemy support movements to maintain hidden threat",
+        "d": "Positioning for concealment reduces map impact"
+    },
+    {
+        "question": "How does 'respawn-wave synchronization' optimize comeback opportunities?",
+        "a": "Respawn timing is fixed and uncontrollable",
+        "b": "Synchronization provides no benefit",
+        "c": "Timing deaths so team respawns together for coordinated fights rather than dying sequentially and trickling",
+        "d": "Synchronization means intentional feeding"
+    },
+    {
+        "question": "What is 'micro-efficiency accumulation' in mechanical execution?",
+        "a": "Micro-efficiencies don't accumulate",
+        "b": "Accumulation is too small to matter",
+        "c": "Optimizing every small mechanical action (attack move, ability targeting, camera snaps) compounds into significant advantages",
+        "d": "Accumulation requires inhuman consistency"
+    },
+    {
+        "question": "How does 'adaptive camera positioning' improve information gathering?",
+        "a": "Camera should be locked on your hero",
+        "b": "Positioning camera doesn't affect information",
+        "c": "Dynamically adjusting camera focus to gather maximum relevant information while maintaining control over your hero",
+        "d": "Adaptive positioning causes control errors"
+    },
+    {
+        "question": "What is 'probability-weighted skill leveling' in variable matchups?",
+        "a": "Skill builds should be predetermined",
+        "b": "Probability doesn't affect skill decisions",
+        "c": "Adjusting skill point allocation based on likely scenarios within the lane to maximize expected value",
+        "d": "Weighted leveling is overthinking"
+    },
+    {
+        "question": "How does 'compound positioning error' multiply through teamfights?",
+        "a": "Positioning errors don't compound",
+        "b": "Each error is independent",
+        "c": "Initial positioning mistakes force subsequent suboptimal positions, cascading into fight-losing situations",
+        "d": "Compound errors are unlucky coincidence"
+    },
+    {
+        "question": "What is 'lane equilibrium recovery timing' after disruption?",
+        "a": "Equilibrium can't be recovered",
+        "b": "Recovery timing doesn't matter",
+        "c": "Calculating exactly when and how to manipulate creeps to restore favorable equilibrium after ganks or ability usage disrupts it",
+        "d": "Recovery is random and uncontrollable"
+    },
+    {
+        "question": "How does 'strategic ambiguity maintenance' in draft protect plans?",
+        "a": "Ambiguity shows weak strategy",
+        "b": "Drafts should be obvious",
+        "c": "Keeping lane assignments and role distributions unclear until late in draft to prevent counter-picks targeting specific matchups",
+        "d": "Ambiguity confuses your own team equally"
+    },
+    {
+        "question": "What is 'enemy mistake capitalization speed' as a skill?",
+        "a": "Capitalization speed is innate only",
+        "b": "Mistakes don't need fast capitalization",
+        "c": "Rapidly recognizing and exploiting enemy errors before they can recover or teammates can save them",
+        "d": "Speed creates its own mistakes"
+    },
+    {
+        "question": "How does 'damage-type rotation' in extended fights prevent itemization counters?",
+        "a": "Damage type doesn't need rotation",
+        "b": "Focus on one damage type always",
+        "c": "Switching damage dealers as targets activate BKB/defensive items to maintain pressure throughout fight duration",
+        "d": "Rotation reduces burst potential too much"
+    },
+    {
+        "question": "What is 'neutral item priority assignment' based on team composition?",
+        "a": "Neutral items should be random distribution",
+        "b": "First pick always gets neutral items",
+        "c": "Allocating neutral items to heroes who gain maximum value based on abilities, scaling, and current role needs",
+        "d": "Priority assignment creates team conflict"
+    },
+    {
+        "question": "How does 'enemy resource exhaustion tracking' enable decisive engagements?",
+        "a": "Resource exhaustion is invisible",
+        "b": "Tracking exhaustion is impossible in real-time",
+        "c": "Monitoring cumulative enemy resource usage over multiple skirmishes to identify when they lack reserves for defense",
+        "d": "Exhaustion tracking distracts from your own play"
+    },
+    {
+        "question": "What is 'optimal action sequencing' under time constraint?",
+        "a": "Optimal sequencing requires unlimited time",
+        "b": "Constraints prevent optimization",
+        "c": "Rapidly identifying and executing the highest-value action sequence possible within available time window",
+        "d": "Sequencing optimization causes analysis paralysis"
+    },
+    {
+        "question": "How does 'anticipatory positioning' for predicted fights improve outcomes?",
+        "a": "Positioning should be reactive only",
+        "b": "Anticipation is guessing",
+        "c": "Pre-positioning based on fight probability to have optimal angles when fights occur rather than repositioning after initiation",
+        "d": "Anticipatory positioning wastes time if fights don't happen"
+    },
+    {
+        "question": "What is 'draft counter-stratification' in best-of series?",
+        "a": "Stratification doesn't apply to drafts",
+        "b": "Same strategy should be used all games",
+        "c": "Preparing multiple strategic layers where each game's draft responds to opponent's previous adaptation",
+        "d": "Counter-stratification is too complex for real-time execution"
+    },
+    {
+        "question": "How does 'mental load distribution' improve consistency across long games?",
+        "a": "Mental load should be maximized always",
+        "b": "Distribution reduces decision quality",
+        "c": "Automating routine decisions through practice to preserve cognitive resources for novel complex situations",
+        "d": "Load distribution is mental weakness"
+    },
+    {
+        "question": "What is 'comeback mechanic exploitation' in deficit situations?",
+        "a": "Comeback mechanics don't exist",
+        "b": "Exploitation is abusing the system",
+        "c": "Understanding kill bounty, map control, and objective values when behind to maximize comeback potential per successful play",
+        "d": "Mechanics only help if you're winning"
+    },
+    {
+        "question": "How does 'temporal advantage analysis' determine when to force pace?",
+        "a": "Temporal advantage doesn't exist",
+        "b": "Pace should be constant throughout",
+        "c": "Calculating rate of relative team improvement to determine if accelerating or decelerating game pace favors your team",
+        "d": "Analysis requires mathematical calculation mid-game"
     }
 
 ]
