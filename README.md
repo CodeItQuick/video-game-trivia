@@ -20,3 +20,4 @@
 [P0][feature] Make game have a more fun mechanic than current  
 [P0][feature] Game Flow: If you are in the penalty box, make it more clear if the escape was successful  
 [P0][bug] Get rid of gameover bug where if player one finished in the penalty box they are in the penalty box in the next game  
+[P1][tech debt] Improve the UI/UX experience  
