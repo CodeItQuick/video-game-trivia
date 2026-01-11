@@ -17,7 +17,7 @@ const turn = ref('start');
 const playerOne = ref('Enter Player One');
 const playerTwo = ref('Enter Player Two');
 
-const hostAddress = true ? 'http://localhost:3000': '';
+const hostAddress = false ? 'http://localhost:3000': '';
 
 const requestNewInstance = async () => {
   const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json())

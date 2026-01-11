@@ -13,19 +13,19 @@ export class Questioner {
     private currentQuestionIdxOrdering: number = 0;
 
     constructor() {
-        let numberOfQuestions = 55;
+        let numberOfQuestions = 200;
         for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d]));
             this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d]));
             this.hard.push(new Question(hardQuestions[i].question, [hardQuestions[i].a, hardQuestions[i].b, hardQuestions[i].c, hardQuestions[i].d]));
             this.extreme.push(new Question(extremeQuestions[i].question, [extremeQuestions[i].a, extremeQuestions[i].b, extremeQuestions[i].c, extremeQuestions[i].d]));
         }
-        for (let i = numberOfQuestions; i < 500; i++) {
-            this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
-            this.medium.push(new Question("Medium Question " + i, ['a', 'b', 'c', 'd']));
-            this.hard.push(new Question("Hard Question " + i, ['a', 'b', 'c', 'd']));
-            this.extreme.push(new Question("Extreme Question " + i, ['a', 'b', 'c', 'd']));
-        }
+        // for (let i = numberOfQuestions; i < 500; i++) {
+        //     this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
+        //     this.medium.push(new Question("Medium Question " + i, ['a', 'b', 'c', 'd']));
+        //     this.hard.push(new Question("Hard Question " + i, ['a', 'b', 'c', 'd']));
+        //     this.extreme.push(new Question("Extreme Question " + i, ['a', 'b', 'c', 'd']));
+        // }
     }
 
     private randIdx = [
@@ -60,19 +60,27 @@ export class Questioner {
         this.currentQuestionIdxOrdering = randIdxOrdering;
         const randIdx = this.randIdx[this.currentQuestionIdxOrdering];
         if (playerBoardPosition % 4 === 0) {
-            const question = this.easy.shift();
+            const randQuestionIdx = Math.floor(Math.random() * (this.easy.length - 1))
+            const question = this.easy[randQuestionIdx];
+            this.easy.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 1) {
-            const question = this.medium.shift();
+            const randQuestionIdx = Math.floor(Math.random() * (this.medium.length - 1))
+            const question = this.medium[randQuestionIdx];
+            this.medium.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 2) {
-            const question = this.hard.shift();
+            const randQuestionIdx = Math.floor(Math.random() * (this.hard.length - 1))
+            const question = this.hard[randQuestionIdx];
+            this.hard.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
         if (playerBoardPosition % 4 === 3) {
-            const question = this.extreme.shift();
+            const randQuestionIdx = Math.floor(Math.random() * (this.extreme.length - 1))
+            const question = this.extreme[randQuestionIdx];
+            this.extreme.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
         }
     }
