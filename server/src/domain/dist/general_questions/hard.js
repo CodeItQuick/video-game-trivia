@@ -1,4 +1,6 @@
-﻿const hardQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const hardQuestions = [
     {
         question: 'A “basic dispel” will not remove which of these effects?',
         a: 'A silence (e.g., Orchid)',
@@ -279,6 +281,5 @@
         "c": "It converts frequent enemy spell use into burst sustain that can flip trades and prevent being forced out of lane",
         "d": "It permanently reveals invisible units"
     }
-]
-
-export default hardQuestions;
+];
+exports.default = hardQuestions;

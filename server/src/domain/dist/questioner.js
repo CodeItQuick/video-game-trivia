@@ -5,10 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Questioner = void 0;
 const question_js_1 = require("./question.js");
-const easy_1 = __importDefault(require("./easy"));
-const medium_1 = __importDefault(require("./medium"));
-const hard_1 = __importDefault(require("./hard"));
-const extreme_1 = __importDefault(require("./extreme"));
+const easy_1 = __importDefault(require("./general_questions/easy"));
+const medium_1 = __importDefault(require("./general_questions/medium"));
+const hard_1 = __importDefault(require("./general_questions/hard"));
+const extreme_1 = __importDefault(require("./general_questions/extreme"));
 // entity, has behaviour
 class Questioner {
     easy = new Array();
@@ -17,13 +17,14 @@ class Questioner {
     extreme = new Array();
     currentQuestionIdxOrdering = 0;
     constructor() {
-        for (let i = 0; i < 40; i++) {
+        let numberOfQuestions = 39;
+        for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new question_js_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
             this.medium.push(new question_js_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d]));
             this.hard.push(new question_js_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d]));
             this.extreme.push(new question_js_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d]));
         }
-        for (let i = 40; i < 500; i++) {
+        for (let i = numberOfQuestions; i < 500; i++) {
             this.easy.push(new question_js_1.Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
             this.medium.push(new question_js_1.Question("Medium Question " + i, ['a', 'b', 'c', 'd']));
             this.hard.push(new question_js_1.Question("Hard Question " + i, ['a', 'b', 'c', 'd']));

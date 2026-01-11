@@ -1,4 +1,6 @@
-﻿const extremeQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const extremeQuestions = [
     {
         question: 'You have two sources of Status Resistance: 30% and 20%. What’s the effective Status Resistance?',
         a: '50%',
@@ -273,6 +275,5 @@
         "c": "Vision control affects pulls, gank angles, and whether you can safely hold a freeze—so winning the ward/sentry battle can win the lane state",
         "d": "Because wards increase your base damage"
     }
-]
-
-export default extremeQuestions;
+];
+exports.default = extremeQuestions;

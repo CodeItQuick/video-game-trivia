@@ -1,8 +1,8 @@
 ﻿import {Question} from "./question.js";
-import easyQuestions from "./easy";
-import mediumQuestions from "./medium";
-import hardQuestions from "./hard";
-import extremeQuestions from "./extreme";
+import easyQuestions from "./general_questions/easy";
+import mediumQuestions from "./general_questions/medium";
+import hardQuestions from "./general_questions/hard";
+import extremeQuestions from "./general_questions/extreme";
 
 // entity, has behaviour
 export class Questioner {
@@ -13,7 +13,7 @@ export class Questioner {
     private currentQuestionIdxOrdering: number = 0;
 
     constructor() {
-        let numberOfQuestions = 39;
+        let numberOfQuestions = 55;
         for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d]));
             this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d]));

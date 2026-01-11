@@ -1,4 +1,6 @@
-﻿const mediumQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const mediumQuestions = [
     {
         question: 'At what time does the first set of bounty runes spawn (in a normal match)?',
         a: '0:00',
@@ -279,6 +281,5 @@
         c: 'It can swing trades by giving burst sustain when spells are used',
         d: 'It makes you invisible'
     }
-]
-
-export default mediumQuestions;
+];
+exports.default = mediumQuestions;

@@ -1,4 +1,6 @@
-﻿const easyQuestions = [
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const easyQuestions = [
     {
         question: 'What’s the max team size in a standard Dota 2 match?',
         a: '4',
@@ -286,6 +288,5 @@
         c: 'Play safer, use regen, and avoid unnecessary deaths',
         d: 'Stand under the enemy tower'
     }
-]
-
-export default easyQuestions;
+];
+exports.default = easyQuestions;
