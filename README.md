@@ -13,7 +13,7 @@
 * ~~display how many coins the current player has~~
 * ~~Alert the player of the result of their answer (given coins or put in penalty box) before turn changes over~~
 * ~~Game only goes to 3 points~~  
-[P1][feature] build simple computer to play against  
+[P0][feature] build simple computer to play against  
 [P2][tech debt] Improve dev flow  
 [P1][tech debt] Build out frontend to be multiple components  
 ~~[P0][bug] Make which question is grabbed random~~  

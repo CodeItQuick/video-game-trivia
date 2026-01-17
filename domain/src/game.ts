@@ -13,6 +13,7 @@ export class Game {
 
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
+    private difficultyLevel = 'easy';
 
     constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
         this.console = consoleWrapper;
@@ -24,7 +25,16 @@ export class Game {
 
         this.console.log(name + " was added");
         this.console.log(this._displayMessages.displayPlayerNumber(this.turn.numberOfPlayers()));
+        if (name === 'easy') {
+            this.difficultyLevel = 'easy'
+        } else if (name === 'medium') {
+            this.difficultyLevel = 'medium'
+        } else if (name === 'hard') {
+            this.difficultyLevel = 'hard'
+        }
     }
+
+
 
     public movePlayer(roll: number): void {
         this.console.log(this._displayMessages.displayRollPlayerMessage(roll));
@@ -40,6 +50,18 @@ export class Game {
 
     public answerQuestion(guess: number): boolean {
         return this.questioner.answer(guess);
+    }
+
+    public computerAnswer(): boolean {
+        console.log(this.difficultyLevel)
+        if (this.difficultyLevel === 'easy') {
+            return this.questioner.answerComputer(0.2);
+        }
+        if (this.difficultyLevel === 'medium') {
+            return this.questioner.answerComputer(0.5);
+        }
+
+        return this.questioner.answerComputer(0.75);
     }
 
     public wrongAnswer(): void {
@@ -74,10 +96,7 @@ export class Game {
         }
         const playerBoardPosition = currentPlayer.place;
         const category = this.questioner.displayCategory(playerBoardPosition);
-        let fourChoices = Math.random() * 24;
-        if (fourChoices === 24) {
-            fourChoices = 23;
-        }
+        let fourChoices = Math.floor(Math.random() * 24);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
 
         const isPenaltyBox = this.isInPenaltyBox();
@@ -130,5 +149,18 @@ export class Game {
 
     public currentPlayer(): Player | undefined {
         return this.turn.retrieveCurrentPlayer();
+    }
+
+    setComputerDifficulty(difficulty: string) {
+        if (difficulty === 'hard' || difficulty === 'medium' || difficulty === 'hard') {
+            this.difficultyLevel = difficulty;
+            return;
+        }
+
+        throw Error('Invalid difficulty level');
+    }
+
+    public currentDifficulty() {
+        return this.difficultyLevel;
     }
 }

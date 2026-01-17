@@ -15,7 +15,7 @@ const correctAnswer = ref(undefined);
 const currentPlayerCoins = ref(0);
 const turn = ref('start');
 const playerOne = ref('Enter Player One');
-const playerTwo = ref('Enter Player Two');
+// const playerTwo = ref('Enter Player Two');
 
 const hostAddress = false ? 'http://localhost:3000': '';
 
@@ -27,8 +27,8 @@ const requestNewInstance = async () => {
   gameInstance.value =  gameInstanceResponse?.gameInstanceMade || false;
 }
 
-const addPlayers = async () => {
-  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerOne.value}&playerTwo=${playerTwo.value}`).then(x => x.json())
+const addPlayers = async (difficulty: string) => {
+  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerOne.value}&difficulty=${difficulty}`).then(x => x.json())
 
   playersAdded.value =  playersAddedResponse?.newGameCreated || false;
   currentPlayer.value = playerOne.value;
@@ -49,6 +49,15 @@ const answerQuestion = async (answerIdx: number) => {
   turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
+}
+const answerComputer = async () => {
+  const answerComputer = await fetch(`${hostAddress}/api/answer-question?answer_idx=1`).then(x => x.json())
+  gameOver.value =  answerComputer?.gameOver || false;
+  currentPlayer.value =  answerComputer?.currentPlayer;
+  isInPenaltyBox.value =  answerComputer?.penaltyBox || false;
+  turn.value = 'answered';
+  correctAnswer.value = answerComputer?.correctAnswer || false;
+  currentPlayerCoins.value = answerComputer?.currentPlayerCoins || 0;
 }
 const attemptEscape = async () => {
   const attemptEscapeResponse = await fetch(`${hostAddress}/api/attempt-escape-penalty-box`).then(x => x.json())
@@ -85,14 +94,16 @@ watch(currentPlayer, async () => {
       <input name="playerOne" v-model="playerOne" type="text" v-if="gameInstance && !playersAdded" />
     </div>
     <div>
-      <label for="playerTwo" v-if="gameInstance && !playersAdded" >Player Two</label>
-      <input name="playerTwo" v-model="playerTwo" type="text" v-if="gameInstance && !playersAdded" />
+      <button type="button" v-if="gameInstance && !playersAdded" @click="() => addPlayers('easy')">Player vs Easy Computer</button>
     </div>
     <div>
-      <button type="button" v-if="gameInstance && !playersAdded" @click="addPlayers">Two Player Game</button>
+      <button type="button" v-if="gameInstance && !playersAdded" @click="() => addPlayers('medium')">Player vs Medium Computer</button>
+    </div>
+    <div>
+      <button type="button" v-if="gameInstance && !playersAdded" @click="() => addPlayers('hard')">Player vs Hard Computer</button>
     </div>
     <h1 v-if="gameInstance && playersAdded && !gameOver">{{
-        gameInstance ? `3: Current Game - Player ${currentPlayer}` : ''
+        gameInstance ? `3: Current Game - ${currentPlayer !== 'easy' && currentPlayer !== 'medium' && currentPlayer !== 'hard' ? 'Player ' + currentPlayer: currentPlayer + ' difficulty computer'}` : ''
       }}</h1>
     <div v-if="gameInstance && playersAdded && !gameOver && currentCategory !== 'Default Category' && !isInPenaltyBox && turn ==='start'">3:
       {{ currentCategory }}</div>
@@ -105,15 +116,16 @@ watch(currentPlayer, async () => {
     </div>
     <div v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox && turn === 'start'">You are in the penalty box!</div>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && isInPenaltyBox && turn === 'start'" @click="() => attemptEscape()">Attempt Escape!</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(1)">3: Answer a</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(2)">3: Answer b</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(3)">3: Answer c</button>
-    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start'" @click="() => answerQuestion(4)">3: Answer d</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" @click="() => answerQuestion(1)">3: Answer a</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" @click="() => answerQuestion(2)">3: Answer b</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" @click="() => answerQuestion(3)">3: Answer c</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" @click="() => answerQuestion(4)">3: Answer d</button>
+    <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer==='computer'" @click="() => answerComputer()">3: Generate Computer Answer</button>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" @click="endTurn">3: End Turn</button>
     <div v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" >{{
         correctAnswer ? `You got the question right and have ${currentPlayerCoins} coins!` : 'You got the question wrong and are in the penalty box!'
       }}</div>
-    <div v-if="gameInstance && playersAdded && gameOver">4: Game is over!</div>
+    <div v-if="gameInstance && playersAdded && gameOver">4: Game is over! {{ currentPlayer }} has 3 coins!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
   </div>
 </template>

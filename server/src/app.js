@@ -42,11 +42,12 @@ fastify.get('/api/end-turn', async function (request, reply) {
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerOne = request.query?.playerOne || "Jeff";
-    const playerTwo = request.query?.playerTwo || "Jeff";
-    const playerNames = [playerOne, playerTwo]
+    const difficulty = request.query?.difficulty || "easy";
+    const playerNames = [playerOne, "computer"]
     for (const player of playerNames) {
         game.add(player);
     }
+    game.setComputerDifficulty(difficulty)
     reply.send({newGameCreated: !!game})
 })
 fastify.get('/api/is-current-player-in-penalty-box', async function (request, reply) {
@@ -76,23 +77,37 @@ fastify.get('/api/answer-question', async function (request, reply) {
         reply.send({ error: 'Wrong Input' });
         return;
     }
-
-    let currentPlayer = 'No Current Player';
     if (!winner) {
-        if (game.answerQuestion(answerIdx)) {
-            correctAnswer = true;
-            game.correctAnswer();
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.movePlayer(Math.floor(Math.random() * 10))
+        if (game.currentPlayer()?.name === 'computer') {
+            if (game.computerAnswer()) {
+                correctAnswer = true;
+                game.correctAnswer();
+                winner = game.currentPlayerWon();
+                if (!winner) {
+                    game.movePlayer(Math.floor(Math.random() * 10))
+                }
+                console.log('correct')
+            } else {
+                correctAnswer = false;
+                game.wrongAnswer();
             }
         } else {
-            correctAnswer = false;
-            game.wrongAnswer();
+            if (game.answerQuestion(answerIdx)) {
+                correctAnswer = true;
+                game.correctAnswer();
+                winner = game.currentPlayerWon();
+                if (!winner) {
+                    game.movePlayer(Math.floor(Math.random() * 10))
+                }
+                console.log('correct')
+            } else {
+                correctAnswer = false;
+                game.wrongAnswer();
+            }
         }
 
-        currentPlayer = game.currentPlayer()
     }
+    const currentPlayer = game.currentPlayer()
     const isInPenaltyBox = game.isInPenaltyBox();
 
     reply.send({gameOver: winner, currentPlayer: currentPlayer?.name, currentPlayerCoins: currentPlayer?.purse, isInPenaltyBox, correctAnswer })

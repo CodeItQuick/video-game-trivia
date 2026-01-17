@@ -100,8 +100,12 @@ export class Questioner {
         }
         return "";
     }
-
     answer(guess: number) {
         return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
+    }
+    answerComputer(guessPercentage: number): boolean {
+        const guess = Math.floor(Math.random() * 10) // range 0-9
+        console.log(guess, guessPercentage);
+        return guess <= guessPercentage * 9;
     }
 }

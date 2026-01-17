@@ -241,4 +241,29 @@ describe('The test environment', () => {
 
         expect(answer).to.eq(false);
     })
+    it('when not randomized the question answers when prompted for display should know when computer is right', () => {
+        const questioner = new Questioner();
+        questioner
+            .displayQuestionAndAnswers(0, 0);
+
+        const answer = questioner.answerComputer(1);
+
+        expect(answer).to.eq(true);
+    })
+    it('when not randomized the question answers when prompted for display should know when computer is wrong', () => {
+        const questioner = new Questioner();
+        questioner
+            .displayQuestionAndAnswers(0, 0);
+
+        const answer = questioner.answerComputer(0);
+
+        expect(answer).to.eq(false);
+    })
+    it('when creating a new game should be able to set computer difficulty', () => {
+        const game = new Game();
+        game.add("player 1 name");
+        game.setComputerDifficulty('medium');
+
+        expect(game.currentDifficulty()).to.eq('medium')
+    })
 });
