@@ -266,4 +266,36 @@ describe('The test environment', () => {
 
         expect(game.currentDifficulty()).to.eq('medium')
     })
+
+    it('when penalty box is disabled should not put player in penalty box on wrong answer', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(consoleWrapper, undefined, false);
+        game.add("Chet");
+        game.askQuestion();
+        game.wrongAnswer();
+
+        expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
+        expect(consoleWrapper.getMessages()[5]).to.be.undefined;
+        expect(game.isInPenaltyBox()).to.eq(false);
+    });
+
+    it('when penalty box is disabled should always return false for isInPenaltyBox', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(consoleWrapper, undefined, false);
+        game.add("Chet");
+
+        expect(game.isInPenaltyBox()).to.eq(false);
+    });
+
+    it('when penalty box is enabled by default should put player in penalty box on wrong answer', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(consoleWrapper);
+        game.add("Chet");
+        game.askQuestion();
+        game.wrongAnswer();
+
+        expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
+        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet was sent to the penalty box");
+    });
 });
+
