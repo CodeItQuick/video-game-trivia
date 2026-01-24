@@ -13,9 +13,11 @@ class Game {
     console;
     _displayMessages;
     difficultyLevel = 'easy';
-    constructor(consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages()) {
+    penaltyBoxEnabled;
+    constructor(consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages(), enablePenaltyBox = true) {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
+        this.penaltyBoxEnabled = enablePenaltyBox;
     }
     add(name) {
         this.turn.addPlayer(name);
@@ -55,6 +57,9 @@ class Game {
     }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
+        if (!this.penaltyBoxEnabled) {
+            return;
+        }
         // it seems confusing to make this a method on Player class?
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
@@ -88,6 +93,9 @@ class Game {
         return [category, question, isPenaltyBox]; // has to be moved
     }
     isInPenaltyBox() {
+        if (!this.penaltyBoxEnabled) {
+            return false;
+        }
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         return currentPlayer?.inPenaltyBox || false;
     }
@@ -97,6 +105,10 @@ class Game {
             return false;
         }
         this.console.log(this._displayMessages.displayBeginTurn(currentPlayer.name));
+        if (!this.penaltyBoxEnabled) {
+            this.turn.rotatePlayer();
+            return false;
+        }
         const startedInPenaltyBox = currentPlayer.inPenaltyBox;
         if (startedInPenaltyBox) {
             currentPlayer.attemptEscapePenaltyBox(roll);

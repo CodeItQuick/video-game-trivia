@@ -6,7 +6,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = false ? '*': 'https://video-game-trivia.vercel.app/'
+const originHost = true ? '*': 'https://video-game-trivia.vercel.app/'
 fastify.register(cors, {
     origin: originHost
 })
@@ -23,7 +23,7 @@ fastify.register(FastifyStatic, {
 
 let game, winner = false, correctAnswer;
 fastify.get('/api/', async function (request, reply) {
-    game = new Game();
+    game = new Game(undefined,  undefined, false); // no penalty box for now
     winner = false;
     reply.send({gameInstanceMade: !!game})
 })

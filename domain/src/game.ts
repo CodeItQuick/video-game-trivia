@@ -14,10 +14,12 @@ export class Game {
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
     private difficultyLevel = 'easy';
+    private penaltyBoxEnabled: boolean;
 
-    constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
+    constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages(), enablePenaltyBox: boolean = true) {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
+        this.penaltyBoxEnabled = enablePenaltyBox;
     }
 
     public add(name: string): void {
@@ -66,6 +68,11 @@ export class Game {
 
     public wrongAnswer(): void {
         this.console.log('Question was incorrectly answered');
+
+        if (!this.penaltyBoxEnabled) {
+            return;
+        }
+
         // it seems confusing to make this a method on Player class?
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
@@ -108,6 +115,10 @@ export class Game {
     }
 
     public isInPenaltyBox(): boolean {
+        if (!this.penaltyBoxEnabled) {
+            return false;
+        }
+
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         return currentPlayer?.inPenaltyBox || false;
     }
@@ -117,6 +128,11 @@ export class Game {
             return false;
         }
         this.console.log(this._displayMessages.displayBeginTurn(currentPlayer.name));
+
+        if (!this.penaltyBoxEnabled) {
+            this.turn.rotatePlayer();
+            return false;
+        }
 
         const startedInPenaltyBox = currentPlayer.inPenaltyBox;
         if (startedInPenaltyBox) {
