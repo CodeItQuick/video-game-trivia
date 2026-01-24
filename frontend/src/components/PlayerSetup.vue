@@ -6,10 +6,19 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  addPlayers: [difficulty: string, playerName: string];
+  playersAdded: [playerName: string];
 }>();
 
 const playerOne = ref('Enter Player One');
+const hostAddress = true ? 'http://localhost:3000': '';
+
+const addPlayers = async (difficulty: string, playerName: string) => {
+  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerName}&difficulty=${difficulty}`).then(x => x.json());
+
+  if (playersAddedResponse?.newGameCreated) {
+    emit('playersAdded', playerName);
+  }
+};
 </script>
 
 <template>
@@ -28,21 +37,21 @@ const playerOne = ref('Enter Player One');
     <div class="difficulty-buttons">
       <button
         type="button"
-        @click="() => emit('addPlayers', 'easy', playerOne)"
+        @click="() => addPlayers('easy', playerOne)"
       >
         Player vs Easy Computer
       </button>
 
       <button
         type="button"
-        @click="() => emit('addPlayers', 'medium', playerOne)"
+        @click="() => addPlayers('medium', playerOne)"
       >
         Player vs Medium Computer
       </button>
 
       <button
         type="button"
-        @click="() => emit('addPlayers', 'hard', playerOne)"
+        @click="() => addPlayers('hard', playerOne)"
       >
         Player vs Hard Computer
       </button>

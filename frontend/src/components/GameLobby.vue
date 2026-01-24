@@ -4,8 +4,19 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  createGame: [];
+  gameCreated: [];
 }>();
+
+const hostAddress = true ? 'http://localhost:3000': '';
+
+const requestNewInstance = async () => {
+  const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json());
+  console.log(gameInstanceResponse);
+
+  if (gameInstanceResponse?.gameInstanceMade) {
+    emit('gameCreated');
+  }
+};
 </script>
 
 <template>
@@ -14,7 +25,7 @@ const emit = defineEmits<{
     <button
       type="button"
       v-if="!gameInstance"
-      @click="emit('createGame')"
+      @click="requestNewInstance"
     >
       1: Create New Game
     </button>

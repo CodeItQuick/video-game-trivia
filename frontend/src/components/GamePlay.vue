@@ -1,20 +1,92 @@
 ﻿<script setup lang="ts">
-defineProps<{
-  currentPlayer: string;
-  currentCategory: string;
-  currentQuestion: string | (string | undefined)[];
-  isInPenaltyBox: boolean;
-  turn: string;
-  correctAnswer: boolean | undefined;
-  currentPlayerCoins: number;
+import { ref, watch } from 'vue';
+
+const props = defineProps<{
+  initialPlayer: string;
 }>();
 
 const emit = defineEmits<{
-  answerQuestion: [answerIdx: number];
-  answerComputer: [];
-  attemptEscape: [];
-  endTurn: [];
+  gameOver: [winner: string];
 }>();
+
+const hostAddress = true ? 'http://localhost:3000': '';
+
+const currentPlayer = ref(props.initialPlayer);
+const currentCategory = ref('Default Category');
+const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
+const isInPenaltyBox = ref(false);
+const correctAnswer = ref<boolean | undefined>(undefined);
+const currentPlayerCoins = ref(0);
+const turn = ref('start');
+
+const askQuestion = async () => {
+  const askQuestionResponse = await fetch(`${hostAddress}/api/ask-question`).then(x => x.json());
+  console.log(askQuestionResponse);
+  currentCategory.value = askQuestionResponse?.category || '';
+  currentQuestion.value = askQuestionResponse?.question || '';
+  isInPenaltyBox.value = askQuestionResponse?.inPenaltyBox || false;
+};
+
+const answerQuestion = async (answerIdx: number) => {
+  const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=${answerIdx}`).then(x => x.json());
+  console.log(answerQuestionResponse);
+
+  if (answerQuestionResponse?.gameOver) {
+    emit('gameOver', answerQuestionResponse?.currentPlayer);
+    return;
+  }
+
+  currentPlayer.value = answerQuestionResponse?.currentPlayer;
+  isInPenaltyBox.value = answerQuestionResponse?.penaltyBox || false;
+  turn.value = 'answered';
+  correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
+  currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
+};
+
+const answerComputer = async () => {
+  const answerComputerResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=1`).then(x => x.json());
+
+  if (answerComputerResponse?.gameOver) {
+    emit('gameOver', answerComputerResponse?.currentPlayer);
+    return;
+  }
+
+  currentPlayer.value = answerComputerResponse?.currentPlayer;
+  isInPenaltyBox.value = answerComputerResponse?.penaltyBox || false;
+  turn.value = 'answered';
+  correctAnswer.value = answerComputerResponse?.correctAnswer || false;
+  currentPlayerCoins.value = answerComputerResponse?.currentPlayerCoins || 0;
+};
+
+const attemptEscape = async () => {
+  const attemptEscapeResponse = await fetch(`${hostAddress}/api/attempt-escape-penalty-box`).then(x => x.json());
+
+  if (attemptEscapeResponse?.gameOver) {
+    emit('gameOver', attemptEscapeResponse?.currentPlayer);
+    return;
+  }
+
+  currentPlayer.value = attemptEscapeResponse?.currentPlayer;
+  isInPenaltyBox.value = attemptEscapeResponse?.penaltyBox || false;
+};
+
+const endTurn = async () => {
+  const rotatedPlayer = await fetch(`${hostAddress}/api/end-turn`).then(x => x.json());
+
+  currentPlayer.value = rotatedPlayer?.currentPlayer;
+  correctAnswer.value = rotatedPlayer.correctAnswer;
+  turn.value = 'start';
+};
+
+// Initialize question when component mounts
+askQuestion();
+
+// Ask new question when player changes
+watch(currentPlayer, async () => {
+  if (currentPlayer.value) {
+    await askQuestion();
+  }
+});
 
 const getPlayerDisplayName = (player: string) => {
   if (player === 'easy' || player === 'medium' || player === 'hard') {
@@ -53,7 +125,7 @@ const getPlayerDisplayName = (player: string) => {
     <button
       type="button"
       v-if="isInPenaltyBox && turn === 'start'"
-      @click="emit('attemptEscape')"
+      @click="attemptEscape"
       class="escape-button"
     >
       Attempt Escape!
@@ -61,17 +133,17 @@ const getPlayerDisplayName = (player: string) => {
 
     <!-- Answer Buttons for Human Player -->
     <div v-if="!isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" class="answer-buttons">
-      <button type="button" @click="() => emit('answerQuestion', 1)">3: Answer a</button>
-      <button type="button" @click="() => emit('answerQuestion', 2)">3: Answer b</button>
-      <button type="button" @click="() => emit('answerQuestion', 3)">3: Answer c</button>
-      <button type="button" @click="() => emit('answerQuestion', 4)">3: Answer d</button>
+      <button type="button" @click="() => answerQuestion(1)">3: Answer a</button>
+      <button type="button" @click="() => answerQuestion(2)">3: Answer b</button>
+      <button type="button" @click="() => answerQuestion(3)">3: Answer c</button>
+      <button type="button" @click="() => answerQuestion(4)">3: Answer d</button>
     </div>
 
     <!-- Computer Answer Button -->
     <button
       type="button"
       v-if="!isInPenaltyBox && turn === 'start' && currentPlayer === 'computer'"
-      @click="emit('answerComputer')"
+      @click="answerComputer"
       class="computer-answer-button"
     >
       3: Generate Computer Answer
@@ -85,7 +157,7 @@ const getPlayerDisplayName = (player: string) => {
           : 'You got the question wrong!'
         }}
       </div>
-      <button type="button" @click="emit('endTurn')">3: End Turn</button>
+      <button type="button" @click="endTurn">3: End Turn</button>
     </div>
   </div>
 </template>

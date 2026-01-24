@@ -4,8 +4,19 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  createNewGame: [];
+  restart: [];
 }>();
+
+const hostAddress = true ? 'http://localhost:3000': '';
+
+const requestNewInstance = async () => {
+  const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json());
+  console.log(gameInstanceResponse);
+
+  if (gameInstanceResponse?.gameInstanceMade) {
+    emit('restart');
+  }
+};
 </script>
 
 <template>
@@ -14,7 +25,7 @@ const emit = defineEmits<{
 
     <button
       type="button"
-      @click="emit('createNewGame')"
+      @click="requestNewInstance"
       class="new-game-button"
     >
       4: Create New Game
