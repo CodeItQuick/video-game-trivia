@@ -16,7 +16,7 @@ const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
 const correctAnswer = ref<boolean | undefined>(undefined);
 const currentPlayerCoins = ref(0);
-const currentPlayerMMR = ref(0);
+const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 
 const askQuestion = async () => {
