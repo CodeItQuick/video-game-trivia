@@ -6,7 +6,7 @@ exports.Player = void 0;
  */
 class Player {
     name;
-    mmr = 0;
+    mmr = 2000; // Start at 2000 MMR (standard Dota 2 starting MMR)
     correctAnswers = 0;
     place = 0;
     constructor(name) {
@@ -24,34 +24,34 @@ class Player {
     addCorrectAnswer(difficulty = 'easy') {
         this.correctAnswers++;
         // Award MMR based on difficulty
-        // Easy: 10 MMR, Medium: 20 MMR, Hard: 30 MMR, Extreme: 40 MMR
+        // Easy: 100 MMR, Medium: 200 MMR, Hard: 300 MMR, Extreme: 400 MMR
         if (difficulty === 'easy') {
-            this.mmr += 10;
+            this.mmr += 100;
         }
         else if (difficulty === 'medium') {
-            this.mmr += 20;
+            this.mmr += 200;
         }
         else if (difficulty === 'hard') {
-            this.mmr += 30;
+            this.mmr += 300;
         }
         else if (difficulty === 'extreme') {
-            this.mmr += 40;
+            this.mmr += 400;
         }
     }
     deductPenalty(difficulty = 'easy') {
         // Deduct 25% (1/4) of what they would have earned
-        // Easy: -2.5 MMR, Medium: -5 MMR, Hard: -7.5 MMR, Extreme: -10 MMR
+        // Easy: -25 MMR, Medium: -50 MMR, Hard: -75 MMR, Extreme: -100 MMR
         if (difficulty === 'easy') {
-            this.mmr -= 2.5;
+            this.mmr -= 25;
         }
         else if (difficulty === 'medium') {
-            this.mmr -= 5;
+            this.mmr -= 50;
         }
         else if (difficulty === 'hard') {
-            this.mmr -= 7.5;
+            this.mmr -= 75;
         }
         else if (difficulty === 'extreme') {
-            this.mmr -= 10;
+            this.mmr -= 100;
         }
     }
 }

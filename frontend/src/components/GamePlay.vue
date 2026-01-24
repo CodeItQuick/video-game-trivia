@@ -6,7 +6,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameOver: [winner: string];
+  gameOver: [winner: string, finalMMR: number];
 }>();
 
 const hostAddress = true ? 'http://localhost:3000': '';
@@ -31,7 +31,7 @@ const answerQuestion = async (answerIdx: number) => {
   console.log(answerQuestionResponse);
 
   if (answerQuestionResponse?.gameOver) {
-    emit('gameOver', answerQuestionResponse?.currentPlayer);
+    emit('gameOver', answerQuestionResponse?.currentPlayer, answerQuestionResponse?.currentPlayerMMR || 0);
     return;
   }
 
@@ -55,8 +55,8 @@ const endTurn = async () => {
 askQuestion();
 
 // Ask new question when player changes
-watch(currentPlayer, async () => {
-  if (currentPlayer.value) {
+watch(turn, async () => {
+  if (turn.value === 'start') {
     await askQuestion();
   }
 });

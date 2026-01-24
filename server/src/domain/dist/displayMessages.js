@@ -12,7 +12,7 @@ class DisplayMessages {
         return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
     }
     displayPenaltyMessage(playerName, mmr, difficulty) {
-        const penaltyAmount = difficulty === 'easy' ? 2.5 : difficulty === 'medium' ? 5 : difficulty === 'hard' ? 7.5 : 10;
+        const penaltyAmount = difficulty === 'easy' ? 25 : difficulty === 'medium' ? 50 : difficulty === 'hard' ? 75 : 100;
         return playerName + " lost " + penaltyAmount + " MMR (Current MMR: " + mmr + ")";
     }
     displayBeginTurn(playerName) {

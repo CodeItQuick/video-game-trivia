@@ -13,6 +13,7 @@ const playersAdded = ref(false);
 const gameOver = ref(false);
 const currentPlayer = ref('Jeff');
 const winner = ref('');
+const finalMMR = ref(0);
 
 const onGameCreated = () => {
   gameInstance.value = true;
@@ -23,17 +24,18 @@ const onPlayersAdded = (playerName: string) => {
   currentPlayer.value = playerName;
 };
 
-const onGameOver = (winnerName: string) => {
+const onGameOver = (winnerName: string, mmr: number) => {
   gameOver.value = true;
   winner.value = winnerName;
+  finalMMR.value = mmr;
 };
 
 const onRestart = () => {
   gameInstance.value = true;
   playersAdded.value = false;
   gameOver.value = false;
-  currentPlayer.value = 'Jeff';
   winner.value = '';
+  finalMMR.value = 0;
 };
 </script>
 
@@ -66,6 +68,7 @@ const onRestart = () => {
     <GameOver
       v-if="gameInstance && playersAdded && gameOver"
       :current-player="winner"
+      :final-mmr="finalMMR"
       @restart="onRestart"
     />
   </div>

@@ -59,30 +59,29 @@ class Questioner {
     ];
     displayQuestionAndAnswers(playerBoardPosition, randIdxOrdering = 0) {
         this.currentQuestionIdxOrdering = randIdxOrdering;
-        const randIdx = this.randIdx[this.currentQuestionIdxOrdering];
         if (playerBoardPosition % 4 === 0) {
             const randQuestionIdx = Math.floor(Math.random() * (this.easy.length - 1));
             const question = this.easy[randQuestionIdx];
             this.easy.splice(randQuestionIdx, 1);
-            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
+            return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 1) {
             const randQuestionIdx = Math.floor(Math.random() * (this.medium.length - 1));
             const question = this.medium[randQuestionIdx];
             this.medium.splice(randQuestionIdx, 1);
-            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
+            return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 2) {
             const randQuestionIdx = Math.floor(Math.random() * (this.hard.length - 1));
             const question = this.hard[randQuestionIdx];
             this.hard.splice(randQuestionIdx, 1);
-            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
+            return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 3) {
             const randQuestionIdx = Math.floor(Math.random() * (this.extreme.length - 1));
             const question = this.extreme[randQuestionIdx];
             this.extreme.splice(randQuestionIdx, 1);
-            return [question?.message(), question?.answer(randIdx[0]), question?.answer(randIdx[1]), question?.answer(randIdx[2]), question?.answer(randIdx[3])];
+            return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
     }
     displayCategory(playerBoardPosition) {

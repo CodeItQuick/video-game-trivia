@@ -96,7 +96,7 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[3]).to.be.eq(`Easy Question 0`);
             expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Chet now has 1 correct answers (MMR: 10)`);
+            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Chet now has 1 correct answers (MMR: 2100)`);
             expect(consoleWrapper.getMessages()[6]).to.be.eq(`They have rolled a ${rollNumber}`);
             expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
@@ -120,7 +120,7 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
+            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 2100)");
         });
     }
 
@@ -173,7 +173,7 @@ describe('The test environment', () => {
         game.currentPlayerWon();
 
         expect(consoleWrapper.getMessages()[4]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet now has 1 correct answers (MMR: 10)");
+        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet now has 1 correct answers (MMR: 2100)");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
@@ -190,7 +190,7 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
 
         expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
+        expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 2100)");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
