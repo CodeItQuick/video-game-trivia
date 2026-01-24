@@ -96,7 +96,8 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[3]).to.be.eq(`Easy Question 0`);
             expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Chet now has 1 correct answers (MMR: 2100)`);
+            expect(consoleWrapper.getMessages()[5]).to.include(`Chet now has 1 correct answers`);
+            expect(consoleWrapper.getMessages()[5]).to.include(`MMR:`);
             expect(consoleWrapper.getMessages()[6]).to.be.eq(`They have rolled a ${rollNumber}`);
             expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
@@ -120,7 +121,8 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 2100)");
+            expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1 correct answers");
+            expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
         });
     }
 
@@ -173,7 +175,8 @@ describe('The test environment', () => {
         game.currentPlayerWon();
 
         expect(consoleWrapper.getMessages()[4]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet now has 1 correct answers (MMR: 2100)");
+        expect(consoleWrapper.getMessages()[5]).to.include("Chet now has 1 correct answers");
+        expect(consoleWrapper.getMessages()[5]).to.include("MMR:");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
@@ -190,7 +193,8 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
 
         expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 2100)");
+        expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1 correct answers");
+        expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
@@ -242,5 +246,128 @@ describe('The test environment', () => {
 
         expect(answer).to.eq(false);
     })
+
+    describe('MMR calculation tests', () => {
+        it('should award correct MMR when player answers correctly', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            game.askQuestion();
+            game.correctAnswer();
+
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = 2000;
+
+            // MMR should have increased from 2000
+            expect(currentPlayer?.mmr).to.be.greaterThan(startingMmr);
+            // Easy questions range from 50-150 MMR, so should be between 2050-2150
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 50);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 150);
+        });
+
+        it('should deduct 50% MMR penalty when player answers incorrectly', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            game.askQuestion();
+            game.wrongAnswer();
+
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = 2000;
+            expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 75);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 25);
+        });
+
+        it('should award different MMR for different difficulty questions', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = currentPlayer?.mmr || 2000;
+            game.movePlayer(0);
+            game.askQuestion();
+            game.correctAnswer();
+            const mmrAfterEasy = currentPlayer?.mmr || 2000;
+
+            const easyGain = mmrAfterEasy - startingMmr;
+
+            game.movePlayer(1);
+            game.askQuestion();
+            game.correctAnswer();
+            const mmrAfterMedium = currentPlayer?.mmr || 2000;
+
+            const mediumGain = mmrAfterMedium - mmrAfterEasy;
+
+            expect(mediumGain).to.be.greaterThan(easyGain * 0.9); // Allow some variance
+        });
+        it('should accumulate MMR correctly over multiple correct answers', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            game.rotatePlayer();
+
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = 2000;
+
+            // Answer 3 questions correctly
+            for (let i = 0; i < 3; i++) {
+                game.askQuestion();
+                game.correctAnswer();
+            }
+
+            const finalMmr = currentPlayer?.mmr || 2000;
+
+            // Should have gained MMR from all 3 questions
+            expect(finalMmr).to.be.greaterThan(startingMmr);
+            // Minimum gain: 3 * 50 = 150, Maximum gain: 3 * 150 = 450
+            expect(finalMmr).to.be.at.least(startingMmr + 150);
+            expect(finalMmr).to.be.at.most(startingMmr + 450);
+        });
+
+        it('should track correct answers count independently of MMR', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            game.rotatePlayer();
+
+            const currentPlayer = game.currentPlayer();
+
+            // Answer 2 correctly, 1 incorrectly
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+
+            // Correct answers should only count the correct ones
+            expect(currentPlayer?.correctAnswers).to.eq(2);
+
+            // MMR should reflect gains and penalty
+            expect(currentPlayer?.mmr).to.be.greaterThan(2000);
+        });
+
+        it('should handle extreme difficulty questions with higher MMR values', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = 2000;
+
+            // Move to position 3 (extreme difficulty)
+            game.movePlayer(3);
+            game.askQuestion();
+            game.correctAnswer();
+
+            const mmrAfterExtreme = currentPlayer?.mmr || 2000;
+            const extremeGain = mmrAfterExtreme - startingMmr;
+
+            // Extreme questions should award significantly more (350-450 MMR range)
+            expect(extremeGain).to.be.at.least(350);
+            expect(extremeGain).to.be.at.most(450);
+        });
+    });
 });
 

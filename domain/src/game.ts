@@ -14,6 +14,7 @@ export class Game {
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
     private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
+    private currentQuestionMmr: number = 100;
 
     constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
         this.console = consoleWrapper;
@@ -54,8 +55,8 @@ export class Game {
             return;
         }
 
-        // Deduct penalty MMR (25% of what they would have earned)
-        currentPlayer.deductPenalty(this.currentQuestionDifficulty);
+        // Deduct penalty MMR (50% of what they would have earned)
+        currentPlayer.deductPenalty(this.currentQuestionMmr);
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
     }
 
@@ -65,7 +66,7 @@ export class Game {
         if (currentPlayer === undefined) {
             return;
         }
-        currentPlayer.addCorrectAnswer(this.currentQuestionDifficulty);
+        currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
 
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
     }
@@ -92,6 +93,9 @@ export class Game {
         const category = this.questioner.displayCategory(playerBoardPosition);
         let fourChoices = Math.floor(Math.random() * 24);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, fourChoices) || [];
+
+        // Get the current question's MMR
+        this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
 
         this.console.log(category);
         this.console.log(question?.[0] || '');

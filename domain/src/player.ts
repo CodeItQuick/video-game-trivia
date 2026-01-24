@@ -23,32 +23,14 @@ export class Player {
         return this.correctAnswers >= 10;
     }
 
-    public addCorrectAnswer(difficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy'): void {
+    public addCorrectAnswer(questionMmr: number): void {
         this.correctAnswers++;
-        // Award MMR based on difficulty
-        // Easy: 100 MMR, Medium: 200 MMR, Hard: 300 MMR, Extreme: 400 MMR
-        if (difficulty === 'easy') {
-            this.mmr += 100;
-        } else if (difficulty === 'medium') {
-            this.mmr += 200;
-        } else if (difficulty === 'hard') {
-            this.mmr += 300;
-        } else if (difficulty === 'extreme') {
-            this.mmr += 400;
-        }
+        // Award MMR based on the question's specific MMR value
+        this.mmr += questionMmr;
     }
 
-    public deductPenalty(difficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy'): void {
-        // Deduct 25% (1/4) of what they would have earned
-        // Easy: -25 MMR, Medium: -50 MMR, Hard: -75 MMR, Extreme: -100 MMR
-        if (difficulty === 'easy') {
-            this.mmr -= 25;
-        } else if (difficulty === 'medium') {
-            this.mmr -= 50;
-        } else if (difficulty === 'hard') {
-            this.mmr -= 75;
-        } else if (difficulty === 'extreme') {
-            this.mmr -= 100;
-        }
+    public deductPenalty(questionMmr: number): void {
+        // Deduct 50% (1/2) of what they would have earned
+        this.mmr -= questionMmr / 2;
     }
 }

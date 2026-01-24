@@ -16,13 +16,14 @@ class Questioner {
     hard = new Array();
     extreme = new Array();
     currentQuestionIdxOrdering = 0;
+    currentQuestion;
     constructor() {
         let numberOfQuestions = 200;
         for (let i = 0; i < numberOfQuestions; i++) {
-            this.easy.push(new question_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d]));
-            this.medium.push(new question_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d]));
-            this.hard.push(new question_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d]));
-            this.extreme.push(new question_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d]));
+            this.easy.push(new question_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d], easy_1.default[i].mmr || 100));
+            this.medium.push(new question_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d], medium_1.default[i].mmr || 200));
+            this.hard.push(new question_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d], hard_1.default[i].mmr || 300));
+            this.extreme.push(new question_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d], extreme_1.default[i].mmr || 400));
         }
         // for (let i = numberOfQuestions; i < 500; i++) {
         //     this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
@@ -62,24 +63,28 @@ class Questioner {
         if (playerBoardPosition % 4 === 0) {
             const randQuestionIdx = Math.floor(Math.random() * (this.easy.length - 1));
             const question = this.easy[randQuestionIdx];
+            this.currentQuestion = question;
             this.easy.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 1) {
             const randQuestionIdx = Math.floor(Math.random() * (this.medium.length - 1));
             const question = this.medium[randQuestionIdx];
+            this.currentQuestion = question;
             this.medium.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 2) {
             const randQuestionIdx = Math.floor(Math.random() * (this.hard.length - 1));
             const question = this.hard[randQuestionIdx];
+            this.currentQuestion = question;
             this.hard.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
         if (playerBoardPosition % 4 === 3) {
             const randQuestionIdx = Math.floor(Math.random() * (this.extreme.length - 1));
             const question = this.extreme[randQuestionIdx];
+            this.currentQuestion = question;
             this.extreme.splice(randQuestionIdx, 1);
             return [question?.message(), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][0]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][1]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][2]), question?.answer(this.randIdx[this.currentQuestionIdxOrdering][3])];
         }
@@ -101,6 +106,9 @@ class Questioner {
     }
     answer(guess) {
         return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
+    }
+    getCurrentQuestionMmr() {
+        return this.currentQuestion?.mmr() || 100;
     }
 }
 exports.Questioner = Questioner;
