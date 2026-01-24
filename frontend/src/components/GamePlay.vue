@@ -151,7 +151,7 @@ const getPlayerDisplayName = (player: string) => {
 
     <!-- End Turn Button and Result -->
     <div v-if="turn === 'answered'" class="turn-result">
-      <div class="result-message">
+      <div class="result-message" :class="{ 'correct-answer': correctAnswer, 'wrong-answer': !correctAnswer }">
         {{ correctAnswer
           ? `You got the question right and have ${currentPlayerCoins} coins!`
           : 'You got the question wrong!'
@@ -220,9 +220,16 @@ const getPlayerDisplayName = (player: string) => {
 
 .result-message {
   padding: 1rem;
-  background-color: rgba(0, 255, 0, 0.1);
   border-radius: 4px;
   margin-bottom: 1rem;
+}
+
+.result-message.correct-answer {
+  background-color: rgba(0, 255, 0, 0.3);
+}
+
+.result-message.wrong-answer {
+  background-color: rgba(255, 0, 0, 0.3);
 }
 
 .turn-result button {

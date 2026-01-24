@@ -27,13 +27,6 @@ export class Game {
 
         this.console.log(name + " was added");
         this.console.log(this._displayMessages.displayPlayerNumber(this.turn.numberOfPlayers()));
-        if (name === 'easy') {
-            this.difficultyLevel = 'easy'
-        } else if (name === 'medium') {
-            this.difficultyLevel = 'medium'
-        } else if (name === 'hard') {
-            this.difficultyLevel = 'hard'
-        }
     }
 
 
@@ -168,7 +161,7 @@ export class Game {
     }
 
     setComputerDifficulty(difficulty: string) {
-        if (difficulty === 'hard' || difficulty === 'medium' || difficulty === 'hard') {
+        if (difficulty === 'hard' || difficulty === 'medium' || difficulty === 'easy') {
             this.difficultyLevel = difficulty;
             return;
         }
