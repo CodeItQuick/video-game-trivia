@@ -74,7 +74,6 @@ class Game {
         }
         const category = this.questioner.displayCategory(playerBoardPosition);
         let fourChoices = Math.floor(Math.random() * 24);
-        console.log(fourChoices);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, fourChoices) || [];
         this.console.log(category);
         this.console.log(question?.[0] || '');
