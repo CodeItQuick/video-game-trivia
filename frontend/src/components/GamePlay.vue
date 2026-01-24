@@ -14,7 +14,6 @@ const hostAddress = true ? 'http://localhost:3000': '';
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
-const isInPenaltyBox = ref(false);
 const correctAnswer = ref<boolean | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const currentPlayerMMR = ref(0);
@@ -25,7 +24,6 @@ const askQuestion = async () => {
   console.log(askQuestionResponse);
   currentCategory.value = askQuestionResponse?.category || '';
   currentQuestion.value = askQuestionResponse?.question || '';
-  isInPenaltyBox.value = askQuestionResponse?.inPenaltyBox || false;
 };
 
 const answerQuestion = async (answerIdx: number) => {
@@ -38,24 +36,12 @@ const answerQuestion = async (answerIdx: number) => {
   }
 
   currentPlayer.value = answerQuestionResponse?.currentPlayer;
-  isInPenaltyBox.value = answerQuestionResponse?.penaltyBox || false;
   turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
   currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
 };
 
-const attemptEscape = async () => {
-  const attemptEscapeResponse = await fetch(`${hostAddress}/api/attempt-escape-penalty-box`).then(x => x.json());
-
-  if (attemptEscapeResponse?.gameOver) {
-    emit('gameOver', attemptEscapeResponse?.currentPlayer);
-    return;
-  }
-
-  currentPlayer.value = attemptEscapeResponse?.currentPlayer;
-  isInPenaltyBox.value = attemptEscapeResponse?.penaltyBox || false;
-};
 
 const endTurn = async () => {
   const rotatedPlayer = await fetch(`${hostAddress}/api/end-turn`).then(x => x.json());
@@ -85,9 +71,9 @@ watch(currentPlayer, async () => {
       <span class="mmr">MMR: {{ currentPlayerMMR }}</span>
     </div>
 
-    <!-- Question Display (not in penalty box, at start of turn) -->
+    <!-- Question Display -->
     <div
-      v-if="currentCategory !== 'Default Category' && !isInPenaltyBox && turn === 'start'"
+      v-if="currentCategory !== 'Default Category' && turn === 'start'"
       class="question-section"
     >
       <div class="category">3: {{ currentCategory }}</div>
@@ -101,23 +87,8 @@ watch(currentPlayer, async () => {
       </div>
     </div>
 
-    <!-- Penalty Box Status -->
-    <div v-if="isInPenaltyBox && turn === 'start'" class="penalty-box-message">
-      You are in the penalty box!
-    </div>
-
-    <!-- Penalty Box Escape Button -->
-    <button
-      type="button"
-      v-if="isInPenaltyBox && turn === 'start'"
-      @click="attemptEscape"
-      class="escape-button"
-    >
-      Attempt Escape!
-    </button>
-
     <!-- Answer Buttons -->
-    <div v-if="!isInPenaltyBox && turn === 'start'" class="answer-buttons">
+    <div v-if="turn === 'start'" class="answer-buttons">
       <button type="button" @click="() => answerQuestion(1)">3: Answer a</button>
       <button type="button" @click="() => answerQuestion(2)">3: Answer b</button>
       <button type="button" @click="() => answerQuestion(3)">3: Answer c</button>
@@ -177,17 +148,6 @@ watch(currentPlayer, async () => {
   margin: 0.25rem 0;
   background-color: rgba(255, 255, 255, 0.05);
   border-radius: 4px;
-}
-
-.penalty-box-message {
-  padding: 1rem;
-  background-color: rgba(255, 0, 0, 0.2);
-  border-radius: 4px;
-  margin: 1rem 0;
-}
-
-.escape-button {
-  margin: 1rem 0;
 }
 
 .answer-buttons {

@@ -85,7 +85,7 @@ describe('The test environment', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet")
-            game.attemptPenaltyBoxEscape(rollNumber);
+            game.rotatePlayer();
             game.askQuestion()
             game.correctAnswer();
 
@@ -93,13 +93,12 @@ describe('The test environment', () => {
 
             expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
             expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
-            expect(consoleWrapper.getMessages()[2]).to.be.eq("Chet is the current player");
-            expect(consoleWrapper.getMessages()[3]).to.be.eq(`The category is Easy`);
-            // expect(consoleWrapper.getMessages()[4]).to.be.eq(`Easy Question 0`);
-            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 correct answers (MMR: 10)`);
-            expect(consoleWrapper.getMessages()[7]).to.be.eq(`They have rolled a ${rollNumber}`);
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`Chet's new location is ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Easy`);
+            // expect(consoleWrapper.getMessages()[3]).to.be.eq(`Easy Question 0`);
+            expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
+            expect(consoleWrapper.getMessages()[5]).to.be.eq(`Chet now has 1 correct answers (MMR: 10)`);
+            expect(consoleWrapper.getMessages()[6]).to.be.eq(`They have rolled a ${rollNumber}`);
+            expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
     }
 
@@ -125,7 +124,7 @@ describe('The test environment', () => {
         });
     }
 
-    it('when one player game after game roll wrongAnswer should put player in jail and not move them', () => {
+    it('when one player game after game roll wrongAnswer should deduct MMR penalty', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet");
@@ -139,12 +138,11 @@ describe('The test environment', () => {
         expect(consoleWrapper.getMessages()[6]).to.be.eq("Question was incorrectly answered");
         expect(consoleWrapper.getMessages()[7]).to.include("lost");
         expect(consoleWrapper.getMessages()[7]).to.include("MMR");
-        expect(consoleWrapper.getMessages()[8]).to.be.eq("Chet was sent to the penalty box");
         expect(winner).to.eq(false);
     });
 
 
-    it('when two player game after game roll wrongAnswer should put player in jail and not move them', () => {
+    it('when two player game after game roll wrongAnswer should deduct MMR penalty', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet")
@@ -158,38 +156,41 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
         game.rotatePlayer();
 
-        game.attemptPenaltyBoxEscape(1);
-
-        expect(consoleWrapper.getMessages()[14]).to.be.eq("Chet is the current player");
-        expect(consoleWrapper.getMessages()[15]).to.be.eq("Chet is not getting out of the penalty box");
+        expect(consoleWrapper.getMessages()[10]).to.be.eq("Question was incorrectly answered");
+        expect(consoleWrapper.getMessages()[11]).to.include("lost");
+        expect(consoleWrapper.getMessages()[11]).to.include("MMR");
         expect(winner).to.eq(false);
     });
 
-    it('when one player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {
+    it('when one player game after game roll wasCorrectlyAnswered should give player MMR', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet")
-        game.attemptPenaltyBoxEscape(1);
+        game.rotatePlayer();
         game.askQuestion();
         game.correctAnswer();
 
         game.currentPlayerWon();
 
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 10)");
+        expect(consoleWrapper.getMessages()[4]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet now has 1 correct answers (MMR: 10)");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet")
+        game.add("Pat")
+        game.askQuestion();
         game.wrongAnswer();
+        game.rotatePlayer();
+        game.askQuestion();
 
         game.correctAnswer();
         const winner = game.currentPlayerWon()
 
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 7.5)");
+        expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
@@ -241,38 +242,5 @@ describe('The test environment', () => {
 
         expect(answer).to.eq(false);
     })
-
-    it('when penalty box is disabled should not put player in penalty box on wrong answer', () => {
-        const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper, undefined, false);
-        game.add("Chet");
-        game.askQuestion();
-        game.wrongAnswer();
-
-        expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[5]).to.include("lost");
-        expect(consoleWrapper.getMessages()[5]).to.include("MMR");
-        expect(consoleWrapper.getMessages()[6]).to.be.undefined;
-        expect(game.isInPenaltyBox()).to.eq(false);
-    });
-
-    it('when penalty box is disabled should always return false for isInPenaltyBox', () => {
-        const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper, undefined, false);
-        game.add("Chet");
-
-        expect(game.isInPenaltyBox()).to.eq(false);
-    });
-
-    it('when penalty box is enabled by default should put player in penalty box on wrong answer', () => {
-        const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
-        game.add("Chet");
-        game.askQuestion();
-        game.wrongAnswer();
-
-        expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[6]).to.include("penalty box");
-    });
 });
 

@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Turn = void 0;
-const player_js_1 = require("./player.js");
+const player_1 = require("./player");
 /**
  * Responsibility: Keeps track of current turn, and the player whose turn it is, and the number of players in game
  */
@@ -11,7 +11,7 @@ class Turn {
     constructor() {
     }
     addPlayer(name) {
-        this.players.push(new player_js_1.Player(name));
+        this.players.push(new player_1.Player(name));
     }
     rotatePlayer() {
         this.currentPlayer += 1;

@@ -1,23 +1,21 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Game = void 0;
-const turn_js_1 = require("./turn.js");
-const questioner_js_1 = require("./questioner.js");
-const displayMessages_js_1 = require("./displayMessages.js");
+const turn_1 = require("./turn");
+const questioner_1 = require("./questioner");
+const displayMessages_1 = require("./displayMessages");
 /**
  * Responsibility: Keeps track of the current game state
  */
 class Game {
-    turn = new turn_js_1.Turn();
-    questioner = new questioner_js_1.Questioner();
+    turn = new turn_1.Turn();
+    questioner = new questioner_1.Questioner();
     console;
     _displayMessages;
     currentQuestionDifficulty = 'easy';
-    penaltyBoxEnabled;
-    constructor(consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages(), enablePenaltyBox = true) {
+    constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages()) {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
-        this.penaltyBoxEnabled = enablePenaltyBox;
     }
     add(name) {
         this.turn.addPlayer(name);
@@ -45,12 +43,6 @@ class Game {
         // Deduct penalty MMR (25% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionDifficulty);
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
-        if (!this.penaltyBoxEnabled) {
-            return;
-        }
-        // it seems confusing to make this a method on Player class?
-        currentPlayer.inPenaltyBox = true;
-        this.console.log(this._displayMessages.displayPutPlayerInBox(currentPlayer.name));
     }
     correctAnswer() {
         this.console.log("Answer was correct!!!!");
@@ -83,37 +75,9 @@ class Game {
         const category = this.questioner.displayCategory(playerBoardPosition);
         let fourChoices = Math.floor(Math.random() * 24);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
-        const isPenaltyBox = this.isInPenaltyBox();
         this.console.log(category);
         this.console.log(question?.[0] || '');
-        return [category, question, isPenaltyBox]; // has to be moved
-    }
-    isInPenaltyBox() {
-        if (!this.penaltyBoxEnabled) {
-            return false;
-        }
-        const currentPlayer = this.turn.retrieveCurrentPlayer();
-        return currentPlayer?.inPenaltyBox || false;
-    }
-    attemptPenaltyBoxEscape(roll) {
-        const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
-            return false;
-        }
-        this.console.log(this._displayMessages.displayBeginTurn(currentPlayer.name));
-        if (!this.penaltyBoxEnabled) {
-            this.turn.rotatePlayer();
-            return false;
-        }
-        const startedInPenaltyBox = currentPlayer.inPenaltyBox;
-        if (startedInPenaltyBox) {
-            currentPlayer.attemptEscapePenaltyBox(roll);
-            this.console.log(this._displayMessages.displayPenaltyBoxMessage(currentPlayer.name, currentPlayer.inPenaltyBox));
-            this.turn.rotatePlayer();
-            return true;
-        }
-        this.turn.rotatePlayer();
-        return false;
+        return [category, question, false];
     }
     // Code Smell: middleman - but moving it would be worse
     rotatePlayer() {

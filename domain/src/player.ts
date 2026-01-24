@@ -6,17 +6,11 @@ export class Player {
     public mmr: number = 0;
     public correctAnswers: number = 0;
     public place: number = 0;
-    public inPenaltyBox: boolean = false;
 
     constructor(name: string) {
         this.name = name;
     }
 
-    public attemptEscapePenaltyBox(roll: number) {
-        if (this.inPenaltyBox) {
-            this.inPenaltyBox = roll % 2 === 1;
-        }
-    }
 
     public movePlayer(roll: number): void {
         this.place = this.place + roll;

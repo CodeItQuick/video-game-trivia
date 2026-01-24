@@ -1,7 +1,7 @@
-import {ConsoleWrapper} from "./consoleWrapper.js";
-import {Turn} from "./turn.js";
-import {Questioner} from "./questioner.js";
-import {DisplayMessages} from "./displayMessages.js";
+import {ConsoleWrapper} from "./consoleWrapper";
+import {Turn} from "./turn";
+import {Questioner} from "./questioner";
+import {DisplayMessages} from "./displayMessages";
 import {Player} from "./player";
 
 /**
@@ -14,12 +14,10 @@ export class Game {
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
     private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
-    private penaltyBoxEnabled: boolean;
 
-    constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages(), enablePenaltyBox: boolean = true) {
+    constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
-        this.penaltyBoxEnabled = enablePenaltyBox;
     }
 
     public add(name: string): void {
@@ -59,15 +57,6 @@ export class Game {
         // Deduct penalty MMR (25% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionDifficulty);
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
-
-        if (!this.penaltyBoxEnabled) {
-            return;
-        }
-
-        // it seems confusing to make this a method on Player class?
-        currentPlayer.inPenaltyBox = true;
-
-        this.console.log(this._displayMessages.displayPutPlayerInBox(currentPlayer.name));
     }
 
     public correctAnswer(): void {
@@ -104,46 +93,10 @@ export class Game {
         let fourChoices = Math.floor(Math.random() * 24);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
 
-        const isPenaltyBox = this.isInPenaltyBox();
-
         this.console.log(category);
         this.console.log(question?.[0] || '');
 
-        return [category, question, isPenaltyBox]; // has to be moved
-    }
-
-    public isInPenaltyBox(): boolean {
-        if (!this.penaltyBoxEnabled) {
-            return false;
-        }
-
-        const currentPlayer = this.turn.retrieveCurrentPlayer();
-        return currentPlayer?.inPenaltyBox || false;
-    }
-    public attemptPenaltyBoxEscape(roll: number): boolean {
-        const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
-            return false;
-        }
-        this.console.log(this._displayMessages.displayBeginTurn(currentPlayer.name));
-
-        if (!this.penaltyBoxEnabled) {
-            this.turn.rotatePlayer();
-            return false;
-        }
-
-        const startedInPenaltyBox = currentPlayer.inPenaltyBox;
-        if (startedInPenaltyBox) {
-            currentPlayer.attemptEscapePenaltyBox(roll)
-            this.console.log(this._displayMessages.displayPenaltyBoxMessage(currentPlayer.name, currentPlayer.inPenaltyBox));
-
-            this.turn.rotatePlayer();
-            return true;
-        }
-
-        this.turn.rotatePlayer();
-
-        return false;
+        return [category, question, false];
     }
 
     // Code Smell: middleman - but moving it would be worse

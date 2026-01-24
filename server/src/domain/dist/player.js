@@ -9,14 +9,8 @@ class Player {
     mmr = 0;
     correctAnswers = 0;
     place = 0;
-    inPenaltyBox = false;
     constructor(name) {
         this.name = name;
-    }
-    attemptEscapePenaltyBox(roll) {
-        if (this.inPenaltyBox) {
-            this.inPenaltyBox = roll % 2 === 1;
-        }
     }
     movePlayer(roll) {
         this.place = this.place + roll;

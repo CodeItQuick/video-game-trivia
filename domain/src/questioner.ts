@@ -1,4 +1,4 @@
-﻿import {Question} from "./question.js";
+﻿import {Question} from "./question";
 import easyQuestions from "./general_questions/easy";
 import mediumQuestions from "./general_questions/medium";
 import hardQuestions from "./general_questions/hard";
