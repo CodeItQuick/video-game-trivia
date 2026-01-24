@@ -123,7 +123,7 @@ watch(currentPlayer, async () => {
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && !isInPenaltyBox && turn === 'start' && currentPlayer==='computer'" @click="() => answerComputer()">3: Generate Computer Answer</button>
     <button type="button" v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" @click="endTurn">3: End Turn</button>
     <div v-if="gameInstance && playersAdded && !gameOver && turn === 'answered'" >{{
-        correctAnswer ? `You got the question right and have ${currentPlayerCoins} coins!` : 'You got the question wrong and are in the penalty box!'
+        correctAnswer ? `You got the question right and have ${currentPlayerCoins} coins!` : 'You got the question wrong!'
       }}</div>
     <div v-if="gameInstance && playersAdded && gameOver">4: Game is over! {{ currentPlayer }} has 3 coins!</div>
     <button type="button" v-if="gameInstance && playersAdded && gameOver" @click="requestNewInstance">4: Create New Game</button>
