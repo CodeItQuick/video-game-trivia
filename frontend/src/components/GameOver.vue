@@ -21,7 +21,7 @@ const requestNewInstance = async () => {
 
 <template>
   <div class="game-over">
-    <h1>4: Game is over! {{ currentPlayer }} has 3 coins!</h1>
+    <h1>4: Game is over! {{ currentPlayer }} got 10 questions correct!</h1>
 
     <button
       type="button"

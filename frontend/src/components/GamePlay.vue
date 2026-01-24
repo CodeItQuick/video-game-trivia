@@ -153,7 +153,7 @@ const getPlayerDisplayName = (player: string) => {
     <div v-if="turn === 'answered'" class="turn-result">
       <div class="result-message" :class="{ 'correct-answer': correctAnswer, 'wrong-answer': !correctAnswer }">
         {{ correctAnswer
-          ? `You got the question right and have ${currentPlayerCoins} coins!`
+          ? `You got the question right! ${currentPlayerCoins}/10 correct (MMR: ${currentPlayerMMR})`
           : 'You got the question wrong!'
         }}
       </div>

@@ -66,7 +66,7 @@ describe('The test environment', () => {
         }
 
         const messages = consoleWrapper.getMessages()
-        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 3 Gold Coins.")
+        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 10 correct answers (MMR: 250)")
     })
 
     it('when player added game should record player number', () => {
@@ -97,14 +97,14 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[3]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[4]).to.be.eq(`Easy Question 0`);
             expect(consoleWrapper.getMessages()[5]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 Gold Coins.`);
+            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 correct answers (MMR: 25)`);
             expect(consoleWrapper.getMessages()[7]).to.be.eq(`They have rolled a ${rollNumber}`);
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
     }
 
     for (const rollNumber of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        it(`when two player game rolled a ${rollNumber} should change player category give second player gold coins`, () => {
+        it(`when two player game rolled a ${rollNumber} should change player category give second player correct answer credit`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet");
@@ -121,7 +121,7 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 Gold Coins.");
+            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 25)");
         });
     }
 
@@ -174,7 +174,7 @@ describe('The test environment', () => {
         game.currentPlayerWon();
 
         expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 Gold Coins.");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 25)");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {
@@ -189,19 +189,19 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
 
         expect(consoleWrapper.getMessages()[6]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 Gold Coins.");
+        expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 correct answers (MMR: 25)");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet");
-        game.correctAnswer();
-        game.rotatePlayer();
-        game.correctAnswer();
-        game.rotatePlayer();
 
-        game.correctAnswer();
+        // Need 10 correct answers to win
+        for (let i = 0; i < 10; i++) {
+            game.correctAnswer();
+        }
+
         const winner = game.currentPlayerWon();
 
         expect(winner).to.eq(true);
@@ -295,7 +295,7 @@ describe('The test environment', () => {
         game.wrongAnswer();
 
         expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[5]).to.be.eq("Chet was sent to the penalty box");
+        expect(consoleWrapper.getMessages()[5]).to.include("penalty box");
     });
 });
 

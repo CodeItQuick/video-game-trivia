@@ -1,9 +1,10 @@
-﻿/**
+﻿﻿/**
  * The current Player, able to move itself on the board (? should it be able to?) and determine if he's won
  */
 export class Player {
     public name: string;
-    public purse: number = 0;
+    public mmr: number = 0;
+    public correctAnswers: number = 0;
     public place: number = 0;
     public inPenaltyBox: boolean = false;
 
@@ -25,6 +26,13 @@ export class Player {
     }
 
     public hasPlayerWon(): boolean {
-        return this.purse === 3;
+        return this.correctAnswers >= 10;
+    }
+
+    public addCorrectAnswer(): void {
+        this.correctAnswers++;
+        // Award MMR based on difficulty or question type
+        // Base MMR gain of 25 per correct answer
+        this.mmr += 25;
     }
 }

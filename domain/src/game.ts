@@ -78,14 +78,13 @@ export class Game {
 
     public correctAnswer(): void {
         this.console.log("Answer was correct!!!!");
-        // it seems confusing to make this a method on Player class?
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return;
         }
-        currentPlayer.purse++;
+        currentPlayer.addCorrectAnswer();
 
-        this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.purse));
+        this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
     }
 
 

@@ -17,8 +17,8 @@ export class DisplayMessages {
         return playerName + " was sent to the penalty box";
     }
 
-    public displayRewardPlayer(playerName: string, coins: number) {
-        return playerName + " now has " + coins + " Gold Coins."
+    public displayRewardPlayer(playerName: string, correctAnswers: number, mmr: number) {
+        return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
     }
 
     public displayBeginTurn(playerName: string) {

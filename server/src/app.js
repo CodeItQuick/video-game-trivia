@@ -110,7 +110,14 @@ fastify.get('/api/answer-question', async function (request, reply) {
     const currentPlayer = game.currentPlayer()
     const isInPenaltyBox = game.isInPenaltyBox();
 
-    reply.send({gameOver: winner, currentPlayer: currentPlayer?.name, currentPlayerCoins: currentPlayer?.purse, isInPenaltyBox, correctAnswer })
+    reply.send({
+        gameOver: winner,
+        currentPlayer: currentPlayer?.name,
+        currentPlayerCoins: currentPlayer?.correctAnswers,
+        currentPlayerMMR: currentPlayer?.mmr,
+        penaltyBox: isInPenaltyBox,
+        correctAnswer
+    })
 });
 // Declare a route
 // called directly i.e. "node app"
