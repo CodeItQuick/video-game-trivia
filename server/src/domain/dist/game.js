@@ -12,7 +12,7 @@ class Game {
     questioner = new questioner_js_1.Questioner();
     console;
     _displayMessages;
-    difficultyLevel = 'easy';
+    currentQuestionDifficulty = 'easy';
     penaltyBoxEnabled;
     constructor(consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages(), enablePenaltyBox = true) {
         this.console = consoleWrapper;
@@ -36,16 +36,6 @@ class Game {
     answerQuestion(guess) {
         return this.questioner.answer(guess);
     }
-    computerAnswer() {
-        console.log(this.difficultyLevel);
-        if (this.difficultyLevel === 'easy') {
-            return this.questioner.answerComputer(0.2);
-        }
-        if (this.difficultyLevel === 'medium') {
-            return this.questioner.answerComputer(0.5);
-        }
-        return this.questioner.answerComputer(0.75);
-    }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
         if (!this.penaltyBoxEnabled) {
@@ -65,7 +55,7 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
-        currentPlayer.addCorrectAnswer();
+        currentPlayer.addCorrectAnswer(this.currentQuestionDifficulty);
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
     }
     askQuestion() {
@@ -74,6 +64,19 @@ class Game {
             return ['', [], false];
         }
         const playerBoardPosition = currentPlayer.place;
+        // Set current question difficulty based on board position
+        if (playerBoardPosition % 4 === 0) {
+            this.currentQuestionDifficulty = 'easy';
+        }
+        else if (playerBoardPosition % 4 === 1) {
+            this.currentQuestionDifficulty = 'medium';
+        }
+        else if (playerBoardPosition % 4 === 2) {
+            this.currentQuestionDifficulty = 'hard';
+        }
+        else if (playerBoardPosition % 4 === 3) {
+            this.currentQuestionDifficulty = 'extreme';
+        }
         const category = this.questioner.displayCategory(playerBoardPosition);
         let fourChoices = Math.floor(Math.random() * 24);
         const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, Math.floor(fourChoices)) || [];
@@ -123,16 +126,6 @@ class Game {
     }
     currentPlayer() {
         return this.turn.retrieveCurrentPlayer();
-    }
-    setComputerDifficulty(difficulty) {
-        if (difficulty === 'hard' || difficulty === 'medium' || difficulty === 'easy') {
-            this.difficultyLevel = difficulty;
-            return;
-        }
-        throw Error('Invalid difficulty level');
-    }
-    currentDifficulty() {
-        return this.difficultyLevel;
     }
 }
 exports.Game = Game;

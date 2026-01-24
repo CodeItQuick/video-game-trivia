@@ -27,11 +27,22 @@ class Player {
     hasPlayerWon() {
         return this.correctAnswers >= 10;
     }
-    addCorrectAnswer() {
+    addCorrectAnswer(difficulty = 'easy') {
         this.correctAnswers++;
-        // Award MMR based on difficulty or question type
-        // Base MMR gain of 25 per correct answer
-        this.mmr += 25;
+        // Award MMR based on difficulty
+        // Easy: 10 MMR, Medium: 20 MMR, Hard: 30 MMR, Extreme: 40 MMR
+        if (difficulty === 'easy') {
+            this.mmr += 10;
+        }
+        else if (difficulty === 'medium') {
+            this.mmr += 20;
+        }
+        else if (difficulty === 'hard') {
+            this.mmr += 30;
+        }
+        else if (difficulty === 'extreme') {
+            this.mmr += 40;
+        }
     }
 }
 exports.Player = Player;

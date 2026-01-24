@@ -66,7 +66,7 @@ describe('The test environment', () => {
         }
 
         const messages = consoleWrapper.getMessages()
-        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 10 correct answers (MMR: 250)")
+        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("now has 10 correct answers")
     })
 
     it('when player added game should record player number', () => {
@@ -97,7 +97,7 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[3]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[4]).to.be.eq(`Easy Question 0`);
             expect(consoleWrapper.getMessages()[5]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 correct answers (MMR: 25)`);
+            expect(consoleWrapper.getMessages()[6]).to.be.eq(`Chet now has 1 correct answers (MMR: 10)`);
             expect(consoleWrapper.getMessages()[7]).to.be.eq(`They have rolled a ${rollNumber}`);
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`Chet's new location is ${rollNumber}`);
         });
@@ -121,7 +121,7 @@ describe('The test environment', () => {
             expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 25)");
+            expect(consoleWrapper.getMessages()[11]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
         });
     }
 
@@ -174,7 +174,7 @@ describe('The test environment', () => {
         game.currentPlayerWon();
 
         expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 25)");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 10)");
 
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {
@@ -189,7 +189,7 @@ describe('The test environment', () => {
         const winner = game.currentPlayerWon()
 
         expect(consoleWrapper.getMessages()[6]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 correct answers (MMR: 25)");
+        expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
@@ -240,31 +240,6 @@ describe('The test environment', () => {
         const answer = questioner.answer(0);
 
         expect(answer).to.eq(false);
-    })
-    it('when not randomized the question answers when prompted for display should know when computer is right', () => {
-        const questioner = new Questioner();
-        questioner
-            .displayQuestionAndAnswers(0, 0);
-
-        const answer = questioner.answerComputer(1);
-
-        expect(answer).to.eq(true);
-    })
-    it('when not randomized the question answers when prompted for display should know when computer is wrong', () => {
-        const questioner = new Questioner();
-        questioner
-            .displayQuestionAndAnswers(0, 0);
-
-        const answer = questioner.answerComputer(0);
-
-        expect(answer).to.eq(false);
-    })
-    it('when creating a new game should be able to set computer difficulty', () => {
-        const game = new Game();
-        game.add("player 1 name");
-        game.setComputerDifficulty('medium');
-
-        expect(game.currentDifficulty()).to.eq('medium')
     })
 
     it('when penalty box is disabled should not put player in penalty box on wrong answer', () => {

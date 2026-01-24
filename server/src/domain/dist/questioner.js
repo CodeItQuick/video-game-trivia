@@ -103,10 +103,5 @@ class Questioner {
     answer(guess) {
         return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
     }
-    answerComputer(guessPercentage) {
-        const guess = Math.floor(Math.random() * 10); // range 0-9
-        console.log(guess, guessPercentage);
-        return guess <= guessPercentage * 9;
-    }
 }
 exports.Questioner = Questioner;
