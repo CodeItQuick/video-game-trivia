@@ -6,7 +6,8 @@ exports.Player = void 0;
  */
 class Player {
     name;
-    purse = 0;
+    mmr = 0;
+    correctAnswers = 0;
     place = 0;
     inPenaltyBox = false;
     constructor(name) {
@@ -24,7 +25,13 @@ class Player {
         }
     }
     hasPlayerWon() {
-        return this.purse === 3;
+        return this.correctAnswers >= 10;
+    }
+    addCorrectAnswer() {
+        this.correctAnswers++;
+        // Award MMR based on difficulty or question type
+        // Base MMR gain of 25 per correct answer
+        this.mmr += 25;
     }
 }
 exports.Player = Player;

@@ -42,12 +42,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerOne = request.query?.playerOne || "Jeff";
-    const difficulty = request.query?.difficulty || "easy";
-    const playerNames = [playerOne, "computer"]
-    for (const player of playerNames) {
-        game.add(player);
-    }
-    game.setComputerDifficulty(difficulty)
+    game.add(playerOne);
     reply.send({newGameCreated: !!game})
 })
 fastify.get('/api/is-current-player-in-penalty-box', async function (request, reply) {
@@ -78,32 +73,17 @@ fastify.get('/api/answer-question', async function (request, reply) {
         return;
     }
     if (!winner) {
-        if (game.currentPlayer()?.name === 'computer') {
-            if (game.computerAnswer()) {
-                correctAnswer = true;
-                game.correctAnswer();
-                winner = game.currentPlayerWon();
-                if (!winner) {
-                    game.movePlayer(Math.floor(Math.random() * 10))
-                }
-                console.log('correct')
-            } else {
-                correctAnswer = false;
-                game.wrongAnswer();
+        if (game.answerQuestion(answerIdx)) {
+            correctAnswer = true;
+            game.correctAnswer();
+            winner = game.currentPlayerWon();
+            if (!winner) {
+                game.movePlayer(Math.floor(Math.random() * 10))
             }
+            console.log('correct')
         } else {
-            if (game.answerQuestion(answerIdx)) {
-                correctAnswer = true;
-                game.correctAnswer();
-                winner = game.currentPlayerWon();
-                if (!winner) {
-                    game.movePlayer(Math.floor(Math.random() * 10))
-                }
-                console.log('correct')
-            } else {
-                correctAnswer = false;
-                game.wrongAnswer();
-            }
+            correctAnswer = false;
+            game.wrongAnswer();
         }
 
     }

@@ -17,6 +17,7 @@ const currentQuestion = ref<string | (string | undefined)[]>('Default Question')
 const isInPenaltyBox = ref(false);
 const correctAnswer = ref<boolean | undefined>(undefined);
 const currentPlayerCoins = ref(0);
+const currentPlayerMMR = ref(0);
 const turn = ref('start');
 
 const askQuestion = async () => {
@@ -41,21 +42,7 @@ const answerQuestion = async (answerIdx: number) => {
   turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
-};
-
-const answerComputer = async () => {
-  const answerComputerResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=1`).then(x => x.json());
-
-  if (answerComputerResponse?.gameOver) {
-    emit('gameOver', answerComputerResponse?.currentPlayer);
-    return;
-  }
-
-  currentPlayer.value = answerComputerResponse?.currentPlayer;
-  isInPenaltyBox.value = answerComputerResponse?.penaltyBox || false;
-  turn.value = 'answered';
-  correctAnswer.value = answerComputerResponse?.correctAnswer || false;
-  currentPlayerCoins.value = answerComputerResponse?.currentPlayerCoins || 0;
+  currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
 };
 
 const attemptEscape = async () => {
@@ -88,17 +75,15 @@ watch(currentPlayer, async () => {
   }
 });
 
-const getPlayerDisplayName = (player: string) => {
-  if (player === 'easy' || player === 'medium' || player === 'hard') {
-    return `${player} difficulty computer`;
-  }
-  return `Player ${player}`;
-};
 </script>
 
 <template>
   <div class="game-play">
-    <h1>3: Current Game - {{ getPlayerDisplayName(currentPlayer) }}</h1>
+    <h1>3: Dota 2 IQ Test - {{ currentPlayer }}</h1>
+    <div class="score-display">
+      <span>Correct Answers: {{ currentPlayerCoins }}/10</span>
+      <span class="mmr">MMR: {{ currentPlayerMMR }}</span>
+    </div>
 
     <!-- Question Display (not in penalty box, at start of turn) -->
     <div
@@ -131,23 +116,14 @@ const getPlayerDisplayName = (player: string) => {
       Attempt Escape!
     </button>
 
-    <!-- Answer Buttons for Human Player -->
-    <div v-if="!isInPenaltyBox && turn === 'start' && currentPlayer !== 'computer'" class="answer-buttons">
+    <!-- Answer Buttons -->
+    <div v-if="!isInPenaltyBox && turn === 'start'" class="answer-buttons">
       <button type="button" @click="() => answerQuestion(1)">3: Answer a</button>
       <button type="button" @click="() => answerQuestion(2)">3: Answer b</button>
       <button type="button" @click="() => answerQuestion(3)">3: Answer c</button>
       <button type="button" @click="() => answerQuestion(4)">3: Answer d</button>
     </div>
 
-    <!-- Computer Answer Button -->
-    <button
-      type="button"
-      v-if="!isInPenaltyBox && turn === 'start' && currentPlayer === 'computer'"
-      @click="answerComputer"
-      class="computer-answer-button"
-    >
-      3: Generate Computer Answer
-    </button>
 
     <!-- End Turn Button and Result -->
     <div v-if="turn === 'answered'" class="turn-result">
@@ -165,6 +141,22 @@ const getPlayerDisplayName = (player: string) => {
 <style scoped>
 .game-play {
   padding: 1rem;
+}
+
+.score-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+}
+
+.score-display .mmr {
+  color: #61dafb;
+  font-weight: bold;
 }
 
 .question-section {
@@ -209,10 +201,6 @@ const getPlayerDisplayName = (player: string) => {
   padding: 0.75rem;
 }
 
-.computer-answer-button {
-  margin: 1rem 0;
-  padding: 0.75rem;
-}
 
 .turn-result {
   margin: 1rem 0;

@@ -9,11 +9,11 @@ const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
 
-const playerOne = ref('Enter Player One');
+const playerOne = ref('');
 const hostAddress = true ? 'http://localhost:3000': '';
 
-const addPlayers = async (difficulty: string, playerName: string) => {
-  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerName}&difficulty=${difficulty}`).then(x => x.json());
+const addPlayers = async (playerName: string) => {
+  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerName}`).then(x => x.json());
 
   if (playersAddedResponse?.newGameCreated) {
     emit('playersAdded', playerName);
@@ -23,37 +23,24 @@ const addPlayers = async (difficulty: string, playerName: string) => {
 
 <template>
   <div class="player-setup">
-    <h1 v-if="gameInstance">2: Game Lobby</h1>
+    <h1 v-if="gameInstance">2: Enter Your Name</h1>
 
     <div class="player-input">
-      <label for="playerOne">Player One</label>
+      <label for="playerOne">Your Name</label>
       <input
         name="playerOne"
         v-model="playerOne"
         type="text"
+        placeholder="Enter your name"
       />
     </div>
 
     <div class="difficulty-buttons">
       <button
         type="button"
-        @click="() => addPlayers('easy', playerOne)"
+        @click="() => addPlayers(playerOne)"
       >
-        Player vs Easy Computer
-      </button>
-
-      <button
-        type="button"
-        @click="() => addPlayers('medium', playerOne)"
-      >
-        Player vs Medium Computer
-      </button>
-
-      <button
-        type="button"
-        @click="() => addPlayers('hard', playerOne)"
-      >
-        Player vs Hard Computer
+        Begin Dota 2 IQ Test
       </button>
     </div>
   </div>

@@ -16,8 +16,8 @@ class DisplayMessages {
     displayPutPlayerInBox(playerName) {
         return playerName + " was sent to the penalty box";
     }
-    displayRewardPlayer(playerName, coins) {
-        return playerName + " now has " + coins + " Gold Coins.";
+    displayRewardPlayer(playerName, correctAnswers, mmr) {
+        return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
     }
     displayBeginTurn(playerName) {
         return playerName + " is the current player";

@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+﻿﻿<script setup lang="ts">
 defineProps<{
   gameInstance: boolean;
 }>();
@@ -21,13 +21,14 @@ const requestNewInstance = async () => {
 
 <template>
   <div class="game-lobby">
-    <h1>{{ gameInstance ? '1: Games Lobby' : '' }}</h1>
+    <h1>{{ gameInstance ? '1: Game Lobby' : 'Dota 2 IQ Test' }}</h1>
+    <p v-if="!gameInstance" class="lobby-description">Test your Dota 2 knowledge! Answer 10 questions correctly to complete the test and earn MMR.</p>
     <button
       type="button"
       v-if="!gameInstance"
       @click="requestNewInstance"
     >
-      1: Create New Game
+      1: Start IQ Test
     </button>
   </div>
 </template>
@@ -35,5 +36,11 @@ const requestNewInstance = async () => {
 <style scoped>
 .game-lobby {
   padding: 1rem;
+}
+
+.lobby-description {
+  margin: 1rem 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
 }
 </style>
