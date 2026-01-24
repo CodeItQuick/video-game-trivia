@@ -21,6 +21,11 @@ export class DisplayMessages {
         return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
     }
 
+    public displayPenaltyMessage(playerName: string, mmr: number, difficulty: string) {
+        const penaltyAmount = difficulty === 'easy' ? 2.5 : difficulty === 'medium' ? 5 : difficulty === 'hard' ? 7.5 : 10;
+        return playerName + " lost " + penaltyAmount + " MMR (Current MMR: " + mmr + ")";
+    }
+
     public displayBeginTurn(playerName: string) {
         return playerName + " is the current player";
     }

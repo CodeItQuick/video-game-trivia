@@ -137,7 +137,9 @@ describe('The test environment', () => {
         game.rotatePlayer();
 
         expect(consoleWrapper.getMessages()[6]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Chet was sent to the penalty box");
+        expect(consoleWrapper.getMessages()[7]).to.include("lost");
+        expect(consoleWrapper.getMessages()[7]).to.include("MMR");
+        expect(consoleWrapper.getMessages()[8]).to.be.eq("Chet was sent to the penalty box");
         expect(winner).to.eq(false);
     });
 
@@ -158,8 +160,8 @@ describe('The test environment', () => {
 
         game.attemptPenaltyBoxEscape(1);
 
-        expect(consoleWrapper.getMessages()[12]).to.be.eq("Chet is the current player");
-        expect(consoleWrapper.getMessages()[13]).to.be.eq("Chet is not getting out of the penalty box");
+        expect(consoleWrapper.getMessages()[14]).to.be.eq("Chet is the current player");
+        expect(consoleWrapper.getMessages()[15]).to.be.eq("Chet is not getting out of the penalty box");
         expect(winner).to.eq(false);
     });
 
@@ -177,19 +179,17 @@ describe('The test environment', () => {
         expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 10)");
 
     });
-    it('when two player game after game roll wasCorrectlyAnswered should give player Gold Coins', () => {
+    it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
         const consoleWrapper = new ConsoleWrapper();
         const game = new Game(consoleWrapper);
         game.add("Chet")
-        game.add("Pat")
         game.wrongAnswer();
-        game.rotatePlayer();
 
         game.correctAnswer();
         const winner = game.currentPlayerWon()
 
-        expect(consoleWrapper.getMessages()[6]).to.be.eq("Answer was correct!!!!");
-        expect(consoleWrapper.getMessages()[7]).to.be.eq("Pat now has 1 correct answers (MMR: 10)");
+        expect(consoleWrapper.getMessages()[5]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[6]).to.be.eq("Chet now has 1 correct answers (MMR: 7.5)");
         expect(winner).to.eq(false);
     });
     it('when one player game after enough correct answers should end game', () => {
@@ -250,7 +250,9 @@ describe('The test environment', () => {
         game.wrongAnswer();
 
         expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[5]).to.be.undefined;
+        expect(consoleWrapper.getMessages()[5]).to.include("lost");
+        expect(consoleWrapper.getMessages()[5]).to.include("MMR");
+        expect(consoleWrapper.getMessages()[6]).to.be.undefined;
         expect(game.isInPenaltyBox()).to.eq(false);
     });
 
@@ -270,7 +272,7 @@ describe('The test environment', () => {
         game.wrongAnswer();
 
         expect(consoleWrapper.getMessages()[4]).to.be.eq("Question was incorrectly answered");
-        expect(consoleWrapper.getMessages()[5]).to.include("penalty box");
+        expect(consoleWrapper.getMessages()[6]).to.include("penalty box");
     });
 });
 

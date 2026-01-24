@@ -43,4 +43,18 @@ export class Player {
             this.mmr += 40;
         }
     }
+
+    public deductPenalty(difficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy'): void {
+        // Deduct 25% (1/4) of what they would have earned
+        // Easy: -2.5 MMR, Medium: -5 MMR, Hard: -7.5 MMR, Extreme: -10 MMR
+        if (difficulty === 'easy') {
+            this.mmr -= 2.5;
+        } else if (difficulty === 'medium') {
+            this.mmr -= 5;
+        } else if (difficulty === 'hard') {
+            this.mmr -= 7.5;
+        } else if (difficulty === 'extreme') {
+            this.mmr -= 10;
+        }
+    }
 }

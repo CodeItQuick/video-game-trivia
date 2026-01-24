@@ -38,14 +38,17 @@ class Game {
     }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
-        if (!this.penaltyBoxEnabled) {
-            return;
-        }
-        // it seems confusing to make this a method on Player class?
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return;
         }
+        // Deduct penalty MMR (25% of what they would have earned)
+        currentPlayer.deductPenalty(this.currentQuestionDifficulty);
+        this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
+        if (!this.penaltyBoxEnabled) {
+            return;
+        }
+        // it seems confusing to make this a method on Player class?
         currentPlayer.inPenaltyBox = true;
         this.console.log(this._displayMessages.displayPutPlayerInBox(currentPlayer.name));
     }
