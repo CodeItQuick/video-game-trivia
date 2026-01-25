@@ -16,10 +16,10 @@ export class Questioner {
     constructor() {
         let numberOfQuestions = 200;
         for (let i = 0; i < numberOfQuestions; i++) {
-            this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d], easyQuestions[i].mmr || 100));
-            this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d], mediumQuestions[i].mmr || 200));
-            this.hard.push(new Question(hardQuestions[i].question, [hardQuestions[i].a, hardQuestions[i].b, hardQuestions[i].c, hardQuestions[i].d], hardQuestions[i].mmr || 300));
-            this.extreme.push(new Question(extremeQuestions[i].question, [extremeQuestions[i].a, extremeQuestions[i].b, extremeQuestions[i].c, extremeQuestions[i].d], extremeQuestions[i].mmr || 400));
+            this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d], easyQuestions[i].mmr || 100, easyQuestions[i].tags || []));
+            this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d], mediumQuestions[i].mmr || 200, mediumQuestions[i].tags || []));
+            this.hard.push(new Question(hardQuestions[i].question, [hardQuestions[i].a, hardQuestions[i].b, hardQuestions[i].c, hardQuestions[i].d], hardQuestions[i].mmr || 300, hardQuestions[i].tags || []));
+            this.extreme.push(new Question(extremeQuestions[i].question, [extremeQuestions[i].a, extremeQuestions[i].b, extremeQuestions[i].c, extremeQuestions[i].d], extremeQuestions[i].mmr || 400, extremeQuestions[i].tags || []));
         }
         // for (let i = numberOfQuestions; i < 500; i++) {
         //     this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
@@ -110,5 +110,13 @@ export class Questioner {
 
     public getCurrentQuestionMmr(): number {
         return this.currentQuestion?.mmr() || 100;
+    }
+
+    public getCurrentQuestionTags(): string[] {
+        return this.currentQuestion?.tags() || [];
+    }
+
+    public getCurrentQuestion(): Question | undefined {
+        return this.currentQuestion;
     }
 }

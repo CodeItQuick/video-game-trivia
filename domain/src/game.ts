@@ -3,6 +3,7 @@ import {Turn} from "./turn";
 import {Questioner} from "./questioner";
 import {DisplayMessages} from "./displayMessages";
 import {Player} from "./player";
+import {Statistics} from "./statistics";
 
 /**
  * Responsibility: Keeps track of the current game state
@@ -10,6 +11,7 @@ import {Player} from "./player";
 export class Game {
     private turn: Turn = new Turn();
     private questioner: Questioner = new Questioner();
+    private statistics: Statistics = new Statistics();
 
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
@@ -55,8 +57,23 @@ export class Game {
             return;
         }
 
+        const mmrBefore = currentPlayer.mmr;
         // Deduct penalty MMR (50% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+
+        // Record statistics
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(
+                currentQuestion.message(),
+                this.currentQuestionDifficulty,
+                currentQuestion.tags(),
+                false,
+                mmrChange
+            );
+        }
+
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
     }
 
@@ -66,7 +83,22 @@ export class Game {
         if (currentPlayer === undefined) {
             return;
         }
+
+        const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+
+        // Record statistics
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(
+                currentQuestion.message(),
+                this.currentQuestionDifficulty,
+                currentQuestion.tags(),
+                true,
+                mmrChange
+            );
+        }
 
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
     }
@@ -120,5 +152,9 @@ export class Game {
 
     public currentPlayer(): Player | undefined {
         return this.turn.retrieveCurrentPlayer();
+    }
+
+    public getStatistics(): Statistics {
+        return this.statistics;
     }
 }

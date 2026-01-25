@@ -6,10 +6,12 @@ class Question {
     _message;
     _answers;
     _mmr;
-    constructor(message, answers, mmr = 100) {
+    _tags;
+    constructor(message, answers, mmr = 100, tags = []) {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
+        this._tags = tags;
     }
     message() {
         return this._message;
@@ -19,6 +21,9 @@ class Question {
     }
     mmr() {
         return this._mmr;
+    }
+    tags() {
+        return [...this._tags];
     }
 }
 exports.Question = Question;

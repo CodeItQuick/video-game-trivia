@@ -6,7 +6,7 @@ const {Game} = require("./domain/dist/game");
 const fastify = Fastify({
     logger: true
 })
-const originHost = true ? '*': 'https://video-game-trivia.vercel.app/'
+const originHost = process.env.NETLIFY_ENV ? 'https://video-game-trivia.vercel.app/': '*'
 fastify.register(cors, {
     origin: originHost
 })
@@ -88,6 +88,33 @@ fastify.get('/api/answer-question', async function (request, reply) {
         correctAnswer
     })
 });
+
+fastify.get('/api/statistics', async function (request, reply) {
+    if (!game) {
+        reply.send({ error: 'No active game' });
+        return;
+    }
+
+    const stats = game.getStatistics();
+    const tagPerformance = stats.getTagPerformance();
+    const strongestTopics = stats.getStrongestTopics(5);
+    const weakestTopics = stats.getWeakestTopics(5);
+    const difficultyBreakdown = stats.getDifficultyBreakdown();
+
+    reply.send({
+        totalAttempts: stats.getTotalAttempts(),
+        correctAnswers: stats.getCorrectAnswers(),
+        incorrectAnswers: stats.getIncorrectAnswers(),
+        accuracyRate: stats.getAccuracyRate(),
+        totalMmrGained: stats.getTotalMmrGained(),
+        tagPerformance,
+        strongestTopics,
+        weakestTopics,
+        difficultyBreakdown,
+        attempts: stats.getAttempts()
+    });
+});
+
 // Declare a route
 // called directly i.e. "node app"
 fastify.listen({port: 3000}, function (err, address) {

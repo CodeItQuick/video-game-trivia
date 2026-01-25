@@ -3,11 +3,13 @@ export class Question {
     private _message: string;
     private _answers: [string, string, string, string];
     private _mmr: number;
+    private _tags: string[];
 
-    constructor(message: string, answers: [string, string, string, string], mmr: number = 100) {
+    constructor(message: string, answers: [string, string, string, string], mmr: number = 100, tags: string[] = []) {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
+        this._tags = tags;
     }
 
     public message() {
@@ -20,6 +22,10 @@ export class Question {
 
     public mmr() {
         return this._mmr;
+    }
+
+    public tags() {
+        return [...this._tags];
     }
 
 }

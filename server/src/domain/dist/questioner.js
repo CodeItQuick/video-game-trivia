@@ -20,10 +20,10 @@ class Questioner {
     constructor() {
         let numberOfQuestions = 200;
         for (let i = 0; i < numberOfQuestions; i++) {
-            this.easy.push(new question_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d], easy_1.default[i].mmr || 100));
-            this.medium.push(new question_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d], medium_1.default[i].mmr || 200));
-            this.hard.push(new question_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d], hard_1.default[i].mmr || 300));
-            this.extreme.push(new question_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d], extreme_1.default[i].mmr || 400));
+            this.easy.push(new question_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d], easy_1.default[i].mmr || 100, easy_1.default[i].tags || []));
+            this.medium.push(new question_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d], medium_1.default[i].mmr || 200, medium_1.default[i].tags || []));
+            this.hard.push(new question_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d], hard_1.default[i].mmr || 300, hard_1.default[i].tags || []));
+            this.extreme.push(new question_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d], extreme_1.default[i].mmr || 400, extreme_1.default[i].tags || []));
         }
         // for (let i = numberOfQuestions; i < 500; i++) {
         //     this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
@@ -109,6 +109,12 @@ class Questioner {
     }
     getCurrentQuestionMmr() {
         return this.currentQuestion?.mmr() || 100;
+    }
+    getCurrentQuestionTags() {
+        return this.currentQuestion?.tags() || [];
+    }
+    getCurrentQuestion() {
+        return this.currentQuestion;
     }
 }
 exports.Questioner = Questioner;

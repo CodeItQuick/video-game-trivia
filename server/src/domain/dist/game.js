@@ -4,12 +4,14 @@ exports.Game = void 0;
 const turn_1 = require("./turn");
 const questioner_1 = require("./questioner");
 const displayMessages_1 = require("./displayMessages");
+const statistics_1 = require("./statistics");
 /**
  * Responsibility: Keeps track of the current game state
  */
 class Game {
     turn = new turn_1.Turn();
     questioner = new questioner_1.Questioner();
+    statistics = new statistics_1.Statistics();
     console;
     _displayMessages;
     currentQuestionDifficulty = 'easy';
@@ -41,8 +43,15 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
+        const mmrBefore = currentPlayer.mmr;
         // Deduct penalty MMR (50% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+        // Record statistics
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), false, mmrChange);
+        }
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
     }
     correctAnswer() {
@@ -51,7 +60,14 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
+        const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+        // Record statistics
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+        }
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
     }
     askQuestion() {
@@ -96,6 +112,9 @@ class Game {
     }
     currentPlayer() {
         return this.turn.retrieveCurrentPlayer();
+    }
+    getStatistics() {
+        return this.statistics;
     }
 }
 exports.Game = Game;

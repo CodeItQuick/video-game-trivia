@@ -65,7 +65,7 @@ watch(turn, async () => {
 
 <template>
   <div class="game-play">
-    <h1>3: Dota 2 IQ Test - {{ currentPlayer }}</h1>
+    <h1>Dota 2 IQ Test - {{ currentPlayer }}</h1>
     <div class="score-display">
       <span>Correct Answers: {{ currentPlayerCoins }}/10</span>
       <span class="mmr">MMR: {{ currentPlayerMMR }}</span>
@@ -76,25 +76,19 @@ watch(turn, async () => {
       v-if="currentCategory !== 'Default Category' && turn === 'start'"
       class="question-section"
     >
-      <div class="category">3: {{ currentCategory }}</div>
+      <div class="category">{{ currentCategory }}</div>
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" class="question-content">
         <h3>{{ currentQuestion[0] }}</h3>
-        <div class="answer-option">{{ currentQuestion[1] }}</div>
-        <div class="answer-option">{{ currentQuestion[2] }}</div>
-        <div class="answer-option">{{ currentQuestion[3] }}</div>
-        <div class="answer-option">{{ currentQuestion[4] }}</div>
+        <!-- Answer Buttons -->
+        <div v-if="turn === 'start'" class="answer-buttons">
+          <button type="button" @click="() => answerQuestion(1)">(a) {{ currentQuestion[1]}}</button>
+          <button type="button" @click="() => answerQuestion(2)">(b) {{ currentQuestion[2]}}</button>
+          <button type="button" @click="() => answerQuestion(3)">(c) {{ currentQuestion[3]}}</button>
+          <button type="button" @click="() => answerQuestion(4)">(d) {{ currentQuestion[4]}}</button>
+        </div>
       </div>
     </div>
-
-    <!-- Answer Buttons -->
-    <div v-if="turn === 'start'" class="answer-buttons">
-      <button type="button" @click="() => answerQuestion(1)">3: Answer a</button>
-      <button type="button" @click="() => answerQuestion(2)">3: Answer b</button>
-      <button type="button" @click="() => answerQuestion(3)">3: Answer c</button>
-      <button type="button" @click="() => answerQuestion(4)">3: Answer d</button>
-    </div>
-
 
     <!-- End Turn Button and Result -->
     <div v-if="turn === 'answered'" class="turn-result">
@@ -153,6 +147,7 @@ watch(turn, async () => {
 .answer-buttons {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 0.5rem;
   margin: 1rem 0;
 }
