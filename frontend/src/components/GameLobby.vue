@@ -14,7 +14,7 @@
         v-if="!gameInstance"
         type="button"
         @click="requestNewInstance"
-        class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-300"
+        class="px-8 py-2.5 leading-5 text-white transition-colors duration-300 transform bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:bg-gray-600"
       >
         Start IQ Test
       </button>
