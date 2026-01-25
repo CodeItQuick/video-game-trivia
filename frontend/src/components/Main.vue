@@ -1,12 +1,17 @@
 <script setup lang="ts">
 
-import {ref} from "vue";
+import {ref, computed} from "vue";
+import Navbar from './components/navbar.vue';
 import GameLobby from './GameLobby.vue';
 import PlayerSetup from './PlayerSetup.vue';
 import GamePlay from './GamePlay.vue';
 import GameOver from './GameOver.vue';
+import UserProfile from './UserProfile.vue';
 
 defineProps<{ msg: string }>()
+
+// Page navigation state
+const currentPage = ref<'dota-2-iq' | 'user-profile'>('dota-2-iq');
 
 const gameInstance = ref(false);
 const playersAdded = ref(false);
@@ -14,6 +19,17 @@ const gameOver = ref(false);
 const currentPlayer = ref('Jeff');
 const winner = ref('');
 const finalMMR = ref(0);
+
+// Navigation items for the navbar
+const navItems = [
+  { id: 'dota-2-iq', label: 'Dota 2 IQ Quiz' },
+  { id: 'user-profile', label: 'User Profile' },
+];
+
+// Compute the active navigation item
+const activeNavItem = computed(() => {
+  return currentPage.value;
+});
 
 const onGameCreated = () => {
   gameInstance.value = true;
@@ -37,45 +53,68 @@ const onRestart = () => {
   winner.value = '';
   finalMMR.value = 0;
 };
+
+// Handle navbar item clicks for navigation
+const handleNavClick = (itemId: string) => {
+  if (itemId === 'dota-2-iq' || itemId === 'user-profile') {
+    currentPage.value = itemId;
+  }
+};
+
+// Handle back button from UserProfile
+const handleBackToGame = () => {
+  currentPage.value = 'dota-2-iq';
+};
 </script>
 
 <template>
-  <h1>{{ msg }}</h1>
-
-  <div class="card">
-    <!-- Game Lobby Screen -->
-    <GameLobby
-      v-if="!gameInstance && !playersAdded && !gameOver"
-      :game-instance="gameInstance"
-      @game-created="onGameCreated"
+  <div>
+    <Navbar
+      :items="navItems"
+      :active-item="activeNavItem"
+      @item-click="handleNavClick"
     />
 
-    <!-- Player Setup Screen -->
-    <PlayerSetup
-      v-if="gameInstance && !playersAdded && !gameOver"
-      :game-instance="gameInstance"
-      @players-added="onPlayersAdded"
-    />
+    <h1>{{ msg }}</h1>
 
-    <!-- Game Play Screen -->
-    <GamePlay
-      v-if="gameInstance && playersAdded && !gameOver"
-      :initial-player="currentPlayer"
-      @game-over="onGameOver"
-    />
+    <!-- Game Section -->
+    <div v-if="currentPage === 'dota-2-iq'" class="card">
+      <!-- Game Lobby Screen -->
+      <GameLobby
+        v-if="!gameInstance && !playersAdded && !gameOver"
+        :game-instance="gameInstance"
+        @game-created="onGameCreated"
+      />
 
-    <!-- Game Over Screen -->
-    <GameOver
-      v-if="gameInstance && playersAdded && gameOver"
-      :current-player="winner"
-      :final-mmr="finalMMR"
-      @restart="onRestart"
-    />
+      <!-- Player Setup Screen -->
+      <PlayerSetup
+        v-if="gameInstance && !playersAdded && !gameOver"
+        :game-instance="gameInstance"
+        @players-added="onPlayersAdded"
+      />
+
+      <!-- Game Play Screen -->
+      <GamePlay
+        v-if="gameInstance && playersAdded && !gameOver"
+        :initial-player="currentPlayer"
+        @game-over="onGameOver"
+      />
+
+      <!-- Game Over Screen -->
+      <GameOver
+        v-if="gameInstance && playersAdded && gameOver"
+        :current-player="winner"
+        :final-mmr="finalMMR"
+        @restart="onRestart"
+      />
+    </div>
+
+    <!-- User Profile Section -->
+    <div v-else-if="currentPage === 'user-profile'">
+      <UserProfile @back="handleBackToGame" />
+    </div>
   </div>
 </template>
 
 <style scoped>
-.read-the-docs {
-  color: #888;
-}
 </style>
