@@ -1,4 +1,30 @@
-﻿﻿<script setup lang="ts">
+﻿<template>
+  <div class="game-lobby flex flex-col">
+    <div class="flex m-4 justify-end mx-auto">
+      <SimpleCard
+        :title="gameInstance ? 'Game Lobby' : 'Dota 2 IQ Test'"
+        :description="!gameInstance ? 'Test your Dota 2 knowledge! Answer 10 questions correctly to complete the test and earn MMR.' : ''"
+        :show-read-more="false"
+        :show-header="true"
+      >
+      </SimpleCard>
+    </div>
+    <div class="flex m-4 justify-end mx-auto">
+      <button
+        v-if="!gameInstance"
+        type="button"
+        @click="requestNewInstance"
+        class="px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors duration-300"
+      >
+        Start IQ Test
+      </button>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import SimpleCard from './components/simpleCard.vue';
+
 defineProps<{
   gameInstance: boolean;
 }>();
@@ -19,28 +45,10 @@ const requestNewInstance = async () => {
 };
 </script>
 
-<template>
-  <div class="game-lobby">
-    <h1>{{ gameInstance ? '1: Game Lobby' : 'Dota 2 IQ Test' }}</h1>
-    <p v-if="!gameInstance" class="lobby-description">Test your Dota 2 knowledge! Answer 10 questions correctly to complete the test and earn MMR.</p>
-    <button
-      type="button"
-      v-if="!gameInstance"
-      @click="requestNewInstance"
-    >
-      1: Start IQ Test
-    </button>
-  </div>
-</template>
-
 <style scoped>
 .game-lobby {
   padding: 1rem;
-}
-
-.lobby-description {
-  margin: 1rem 0;
-  font-size: 1.1rem;
-  line-height: 1.5;
+  display: flex;
+  justify-content: center;
 }
 </style>

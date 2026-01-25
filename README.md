@@ -25,3 +25,4 @@
 ~~[P1][feature] Track performance by topic tags~~  
 ~~[P1][feature] Show strongest and weakest topics~~  
 ~~[P1][feature] Display difficulty breakdown~~  
+[P0][enhancement] Implement more merakui.com components

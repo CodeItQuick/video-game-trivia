@@ -68,50 +68,58 @@ const handleBackToGame = () => {
 </script>
 
 <template>
-  <div>
-    <Navbar
-      :items="navItems"
-      :active-item="activeNavItem"
-      @item-click="handleNavClick"
-    />
-
-    <h1>{{ msg }}</h1>
-
-    <!-- Game Section -->
-    <div v-if="currentPage === 'dota-2-iq'" class="card">
-      <!-- Game Lobby Screen -->
-      <GameLobby
-        v-if="!gameInstance && !playersAdded && !gameOver"
-        :game-instance="gameInstance"
-        @game-created="onGameCreated"
-      />
-
-      <!-- Player Setup Screen -->
-      <PlayerSetup
-        v-if="gameInstance && !playersAdded && !gameOver"
-        :game-instance="gameInstance"
-        @players-added="onPlayersAdded"
-      />
-
-      <!-- Game Play Screen -->
-      <GamePlay
-        v-if="gameInstance && playersAdded && !gameOver"
-        :initial-player="currentPlayer"
-        @game-over="onGameOver"
-      />
-
-      <!-- Game Over Screen -->
-      <GameOver
-        v-if="gameInstance && playersAdded && gameOver"
-        :current-player="winner"
-        :final-mmr="finalMMR"
-        @restart="onRestart"
+  <div class="min-h-screen flex flex-col">
+    <!-- Navbar fixed at top -->
+    <div class="sticky top-0 z-50">
+      <Navbar
+        :items="navItems"
+        :active-item="activeNavItem"
+        @item-click="handleNavClick"
       />
     </div>
 
-    <!-- User Profile Section -->
-    <div v-else-if="currentPage === 'user-profile'">
-      <UserProfile @back="handleBackToGame" />
+    <!-- Main content area -->
+    <div class="flex-1">
+      <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3xl font-bold text-center mb-8">{{ msg }}</h1>
+
+        <!-- Game Section -->
+        <div v-if="currentPage === 'dota-2-iq'" class="card">
+          <!-- Game Lobby Screen -->
+          <GameLobby
+            v-if="!gameInstance && !playersAdded && !gameOver"
+            :game-instance="gameInstance"
+            @game-created="onGameCreated"
+          />
+
+          <!-- Player Setup Screen -->
+          <PlayerSetup
+            v-if="gameInstance && !playersAdded && !gameOver"
+            :game-instance="gameInstance"
+            @players-added="onPlayersAdded"
+          />
+
+          <!-- Game Play Screen -->
+          <GamePlay
+            v-if="gameInstance && playersAdded && !gameOver"
+            :initial-player="currentPlayer"
+            @game-over="onGameOver"
+          />
+
+          <!-- Game Over Screen -->
+          <GameOver
+            v-if="gameInstance && playersAdded && gameOver"
+            :current-player="winner"
+            :final-mmr="finalMMR"
+            @restart="onRestart"
+          />
+        </div>
+
+        <!-- User Profile Section -->
+        <div v-else-if="currentPage === 'user-profile'">
+          <UserProfile @back="handleBackToGame" />
+        </div>
+      </div>
     </div>
   </div>
 </template>
