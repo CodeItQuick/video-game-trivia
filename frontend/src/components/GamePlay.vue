@@ -1,5 +1,6 @@
 ﻿<script setup lang="ts">
 import { ref, watch } from 'vue';
+import ButtonGroup from "@/components/components/buttonGroup.vue";
 
 const props = defineProps<{
   initialPlayer: string;
@@ -80,13 +81,18 @@ watch(turn, async () => {
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" class="question-content">
         <h3>{{ currentQuestion[0] }}</h3>
-        <!-- Answer Buttons -->
-        <div v-if="turn === 'start'" class="answer-buttons">
-          <button type="button" @click="() => answerQuestion(1)">(a) {{ currentQuestion[1]}}</button>
-          <button type="button" @click="() => answerQuestion(2)">(b) {{ currentQuestion[2]}}</button>
-          <button type="button" @click="() => answerQuestion(3)">(c) {{ currentQuestion[3]}}</button>
-          <button type="button" @click="() => answerQuestion(4)">(d) {{ currentQuestion[4]}}</button>
-        </div>
+        <ButtonGroup
+            :buttons="[
+              { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
+              { id: '2', label: `(b) ${currentQuestion[2]}`, variant: 'primary' },
+              { id: '3', label: `(c) ${currentQuestion[3]}`, variant: 'primary' },
+              { id: '4', label: `(d) ${currentQuestion[4]}`, variant: 'primary' }
+            ]"
+            direction="vertical"
+            max-width="max-w-2xl"
+            gap="gap-y-3"
+            @button-click="(id: number) => answerQuestion(Number(id))"
+        />
       </div>
     </div>
 
@@ -98,7 +104,7 @@ watch(turn, async () => {
           : 'You got the question wrong!'
         }}
       </div>
-      <button type="button" @click="endTurn">3: End Turn</button>
+      <button class="bg-gray-600 text-white hover:bg-gray-700 border-gray-600" type="button" @click="endTurn">3: End Turn</button>
     </div>
   </div>
 </template>

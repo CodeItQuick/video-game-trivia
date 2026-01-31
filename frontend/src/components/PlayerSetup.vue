@@ -18,7 +18,7 @@ const playerFields = [
     type: 'text' as const,
     required: true,
     placeholder: 'Enter your name',
-    value: 'Jeff'
+    value: ''
   }
 ];
 
