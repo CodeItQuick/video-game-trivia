@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import {onMounted, ref} from 'vue';
+import {ref, watch} from 'vue';
 
 interface TagPerformance {
   tag: string;
@@ -55,11 +55,11 @@ const fetchStatistics = async () => {
   }
 };
 
-onMounted(() => {
-  if (props.show) {
+watch(() => props.show, (newValue) => {
+  if (newValue) {
     fetchStatistics();
   }
-});
+}, { immediate: true });
 
 const getPerformanceClass = (percentage: number): string => {
   if (percentage >= 80) return 'performance-excellent';
