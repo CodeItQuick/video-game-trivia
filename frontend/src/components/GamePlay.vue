@@ -74,7 +74,7 @@ watch(turn, async () => {
 
 <template>
   <div class="game-play">
-    <h1>Dota 2 IQ Test - {{ currentPlayer }}</h1>
+    <h1>Developer Quiz - {{ currentPlayer }}</h1>
     <div class="score-display">
       <span>Questions: {{ totalQuestionsAnswered }}/10</span>
       <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>

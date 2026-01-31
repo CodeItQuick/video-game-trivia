@@ -11,7 +11,7 @@ import UserProfile from './UserProfile.vue';
 defineProps<{ msg: string }>()
 
 // Page navigation state
-const currentPage = ref<'dota-2-iq' | 'user-profile'>('dota-2-iq');
+const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
 
 const gameInstance = ref(false);
 const playersAdded = ref(false);
@@ -22,7 +22,7 @@ const finalMMR = ref(0);
 
 // Navigation items for the navbar
 const navItems = [
-  { id: 'dota-2-iq', label: 'Dota 2 IQ Quiz' },
+  { id: 'developer-quiz', label: 'Are You a Senior Developer?' },
   { id: 'user-profile', label: 'User Profile' },
 ];
 
@@ -56,14 +56,14 @@ const onRestart = () => {
 
 // Handle navbar item clicks for navigation
 const handleNavClick = (itemId: string) => {
-  if (itemId === 'dota-2-iq' || itemId === 'user-profile') {
+  if (itemId === 'developer-quiz' || itemId === 'user-profile') {
     currentPage.value = itemId;
   }
 };
 
 // Handle back button from UserProfile
 const handleBackToGame = () => {
-  currentPage.value = 'dota-2-iq';
+  currentPage.value = 'developer-quiz';
 };
 </script>
 
@@ -84,7 +84,7 @@ const handleBackToGame = () => {
         <h1 class="text-3xl font-bold text-center mb-8">{{ msg }}</h1>
 
         <!-- Game Section -->
-        <div v-if="currentPage === 'dota-2-iq'" class="card">
+        <div v-if="currentPage === 'developer-quiz'" class="card">
           <!-- Game Lobby Screen -->
           <GameLobby
             v-if="!gameInstance && !playersAdded && !gameOver"

@@ -15,15 +15,15 @@ const showStatistics = ref(false);
 const hostAddress = true ? 'http://localhost:3000': '';
 
 const getRankName = (mmr: number): string => {
-  if (mmr < 2000) return '📉 Below Average';
-  if (mmr < 2500) return '🥉 Herald/Guardian';
-  if (mmr < 3000) return '🥈 Crusader';
-  if (mmr < 3500) return '⚔️ Archon';
-  if (mmr < 4000) return '🏅 Legend';
-  if (mmr < 4500) return '💎 Ancient';
-  if (mmr < 5000) return '👑 Divine';
-  if (mmr < 5500) return '⚡ Divine V';
-  return '🏆 Immortal';
+  if (mmr < 2000) return 'Learning the Basics';
+  if (mmr < 2500) return 'Junior Developer';
+  if (mmr < 3000) return 'Mid-Level Developer';
+  if (mmr < 3500) return 'Senior Developer';
+  if (mmr < 4000) return 'Staff Engineer';
+  if (mmr < 4500) return 'Principal Engineer';
+  if (mmr < 5000) return 'Distinguished Engineer';
+  if (mmr < 5500) return 'Technical Fellow';
+  return '🏆 Tech Legend';
 };
 
 
@@ -40,7 +40,7 @@ const requestNewInstance = async () => {
 <template>
   <div class="p-4 text-center">
     <h1 class="text-3xl font-bold mb-4">Game Over! Congratulations {{ currentPlayer }}!</h1>
-    <p class="text-xl my-4">You completed the Dota 2 IQ Test by answering 10 questions!</p>
+    <p class="text-xl my-4">You completed the Developer Quiz by answering 10 questions!</p>
 
     <div class="my-8 p-6 bg-white bg-opacity-5 rounded-lg">
       <p class="text-base text-gray-400 mb-2">Your Final MMR:</p>

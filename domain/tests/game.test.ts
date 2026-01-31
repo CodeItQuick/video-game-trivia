@@ -80,7 +80,7 @@ describe('The test environment', () => {
     });
 
     for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        const categories = ["Easy", "Medium", "Hard", "Extreme"]
+        const categories = ["Junior Developer", "Mid-Level Developer", "Senior Developer", "Staff Developer"]
         it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} with ${categories[rollNumber % 4]} Question`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
@@ -93,7 +93,7 @@ describe('The test environment', () => {
 
             expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
             expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
-            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Easy`);
+            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Junior Developer`);
             // expect(consoleWrapper.getMessages()[3]).to.be.eq(`Easy Question 0`);
             expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
             expect(consoleWrapper.getMessages()[5]).to.include(`Chet now has 1/1 correct answers`);
@@ -118,7 +118,7 @@ describe('The test environment', () => {
             game.correctAnswer();
 
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`false`);
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Easy`);
+            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Junior Developer`);
             // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
             expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
@@ -265,9 +265,9 @@ describe('The test environment', () => {
 
             // MMR should have increased from 2000
             expect(currentPlayer?.mmr).to.be.greaterThan(startingMmr);
-            // Easy questions range from 50-150 MMR, so should be between 2050-2150
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 50);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 150);
+            // Junior developer questions range from 40-80 MMR
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 40);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 80);
         });
 
         it('should deduct 50% MMR penalty when player answers incorrectly', () => {
@@ -280,8 +280,9 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
             expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 75);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 25);
+            // Penalty is 50% of question MMR (40-80), so 20-40 penalty
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 40);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 20);
         });
 
         it('should award different MMR for different difficulty questions', () => {
@@ -304,7 +305,8 @@ describe('The test environment', () => {
 
             const mediumGain = mmrAfterMedium - mmrAfterEasy;
 
-            expect(mediumGain).to.be.greaterThan(easyGain * 0.9); // Allow some variance
+            // Mid-level questions should award more than junior (145-185 vs 40-80)
+            expect(mediumGain).to.be.greaterThan(easyGain);
         });
         it('should accumulate MMR correctly over multiple correct answers', () => {
             const consoleWrapper = new ConsoleWrapper();
@@ -325,9 +327,9 @@ describe('The test environment', () => {
 
             // Should have gained MMR from all 3 questions
             expect(finalMmr).to.be.greaterThan(startingMmr);
-            // Minimum gain: 3 * 50 = 150, Maximum gain: 3 * 150 = 450
-            expect(finalMmr).to.be.at.least(startingMmr + 150);
-            expect(finalMmr).to.be.at.most(startingMmr + 450);
+            // Junior developer questions: minimum gain: 3 * 40 = 120, maximum gain: 3 * 80 = 240
+            expect(finalMmr).to.be.at.least(startingMmr + 120);
+            expect(finalMmr).to.be.at.most(startingMmr + 240);
         });
 
         it('should track correct answers count independently of MMR', () => {
@@ -361,7 +363,7 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
 
-            // Move to position 3 (extreme difficulty)
+            // Move to position 3 (staff developer difficulty)
             game.movePlayer(3);
             game.askQuestion();
             game.correctAnswer();
@@ -369,9 +371,9 @@ describe('The test environment', () => {
             const mmrAfterExtreme = currentPlayer?.mmr || 2000;
             const extremeGain = mmrAfterExtreme - startingMmr;
 
-            // Extreme questions should award significantly more (350-450 MMR range)
+            // Staff developer questions should award significantly more (350-385 MMR range)
             expect(extremeGain).to.be.at.least(350);
-            expect(extremeGain).to.be.at.most(450);
+            expect(extremeGain).to.be.at.most(385);
         });
     });
 });

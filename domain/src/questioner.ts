@@ -14,7 +14,7 @@ export class Questioner {
     private currentQuestion: Question | undefined;
 
     constructor() {
-        let numberOfQuestions = 200;
+        let numberOfQuestions = 160;
         for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new Question(easyQuestions[i].question, [easyQuestions[i].a, easyQuestions[i].b, easyQuestions[i].c, easyQuestions[i].d], easyQuestions[i].mmr || 100, easyQuestions[i].tags || []));
             this.medium.push(new Question(mediumQuestions[i].question, [mediumQuestions[i].a, mediumQuestions[i].b, mediumQuestions[i].c, mediumQuestions[i].d], mediumQuestions[i].mmr || 200, mediumQuestions[i].tags || []));

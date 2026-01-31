@@ -3,5 +3,5 @@ import Main from './components/Main.vue'
 </script>
 
 <template>
-  <Main msg="Trivia" />
+  <Main msg="Developer Knowledge Quiz" />
 </template>

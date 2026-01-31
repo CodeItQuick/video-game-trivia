@@ -2,8 +2,8 @@
   <div class="game-lobby flex flex-col">
     <div class="flex m-4 justify-end mx-auto">
       <SimpleCard
-        :title="gameInstance ? 'Game Lobby' : 'Dota 2 IQ Test'"
-        :description="!gameInstance ? 'Test your Dota 2 knowledge! Answer 10 questions to complete the test and earn your MMR ranking.' : ''"
+        :title="gameInstance ? 'Game Lobby' : 'Are You a Senior Developer?'"
+        :description="!gameInstance ? 'Test your developer knowledge! Answer 10 questions to complete the quiz and earn your MMR ranking.' : ''"
         :show-read-more="false"
         :show-header="true"
       >
@@ -16,7 +16,7 @@
         @click="requestNewInstance"
         class="px-8 py-2.5 leading-5 text-white transition-colors duration-300 transform bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:bg-gray-600"
       >
-        Start IQ Test
+        Start Developer Quiz
       </button>
     </div>
   </div>

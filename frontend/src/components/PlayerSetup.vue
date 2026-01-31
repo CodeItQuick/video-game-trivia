@@ -38,7 +38,7 @@ const handleSubmit = async (formData: Record<string, string | number>) => {
       v-if="gameInstance"
       title="Enter Your Name"
       :fields="playerFields"
-      submit-button-text="Begin Dota 2 IQ Test"
+      submit-button-text="Begin Developer Quiz"
       :grid-columns="1"
       button-alignment="right"
       @submit="handleSubmit"
