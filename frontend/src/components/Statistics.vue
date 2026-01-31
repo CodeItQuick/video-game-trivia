@@ -70,10 +70,10 @@ const getPerformanceClass = (percentage: number): string => {
 
 const getDifficultyLabel = (difficulty: string): string => {
   const labels: { [key: string]: string } = {
-    easy: '🟢 Easy',
-    medium: '🟡 Medium',
-    hard: '🟠 Hard',
-    extreme: '🔴 Extreme'
+    easy: '🟢 Junior Developer',
+    medium: '🟡 Mid-Level Developer',
+    hard: '🟠 Senior Developer',
+    extreme: '🔴 Staff Developer'
   };
   return labels[difficulty] || difficulty;
 };
