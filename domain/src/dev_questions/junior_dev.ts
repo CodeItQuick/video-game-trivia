@@ -6,7 +6,7 @@
         c: 'Hypertext Markup Language',
         d: 'Hyperlink and Text Markup Language',
         mmr: 50,
-        tags: ["fundamentals", "web-development", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the primary purpose of CSS?',
@@ -15,7 +15,7 @@
         c: 'To style and layout web pages',
         d: 'To control page appearance',
         mmr: 50,
-        tags: ["fundamentals", "css", "web-development"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which symbol is used for single-line comments in JavaScript?',
@@ -24,7 +24,7 @@
         c: '//',
         d: '-- double dash',
         mmr: 40,
-        tags: ["javascript", "syntax", "basics"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does API stand for?',
@@ -33,7 +33,7 @@
         c: 'Application Programming Interface',
         d: 'Application Protocol Interface',
         mmr: 60,
-        tags: ["fundamentals", "architecture", "terminology"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is Git primarily used for?',
@@ -42,7 +42,7 @@
         c: 'Version control',
         d: 'Code collaboration',
         mmr: 70,
-        tags: ["git", "tools", "version-control"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'Which HTML tag is used to create a hyperlink?',
@@ -51,7 +51,7 @@
         c: '<a>',
         d: '<url>',
         mmr: 45,
-        tags: ["html", "basics", "syntax"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does SQL stand for?',
@@ -60,7 +60,7 @@
         c: 'Structured Query Language',
         d: 'Sequential Query Language',
         mmr: 55,
-        tags: ["database", "sql", "terminology"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which of these is a JavaScript framework?',
@@ -69,7 +69,7 @@
         c: 'React',
         d: 'Node.js',
         mmr: 65,
-        tags: ["javascript", "frameworks", "frontend"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the correct way to declare a variable in JavaScript (ES6+)?',
@@ -78,7 +78,7 @@
         c: 'let x = 5;',
         d: 'var x = 5;',
         mmr: 50,
-        tags: ["javascript", "variables", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does JSON stand for?',
@@ -87,7 +87,7 @@
         c: 'JavaScript Object Notation',
         d: 'JavaScript Serialized Notation',
         mmr: 60,
-        tags: ["json", "data-format", "terminology"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which HTTP method is used to retrieve data from a server?',
@@ -96,7 +96,7 @@
         c: 'GET',
         d: 'READ',
         mmr: 55,
-        tags: ["http", "rest", "api"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the <head> tag in HTML?',
@@ -105,7 +105,7 @@
         c: 'To contain metadata and links to resources',
         d: 'To store page configuration',
         mmr: 50,
-        tags: ["html", "structure", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which of these is NOT a primitive data type in JavaScript?',
@@ -114,7 +114,7 @@
         c: 'array',
         d: 'function',
         mmr: 60,
-        tags: ["javascript", "data-types", "fundamentals"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the correct syntax for a CSS class selector?',
@@ -123,7 +123,7 @@
         c: '.classname',
         d: 'class.classname',
         mmr: 45,
-        tags: ["css", "selectors", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which command is used to initialize a new Git repository?',
@@ -132,7 +132,7 @@
         c: 'git init',
         d: 'git create',
         mmr: 65,
-        tags: ["git", "commands", "version-control"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'What does DOM stand for?',
@@ -141,7 +141,7 @@
         c: 'Document Object Model',
         d: 'Document Oriented Model',
         mmr: 55,
-        tags: ["javascript", "dom", "terminology"]
+        tags: ["DOM & Browser APIs"]
     },
     {
         question: 'Which symbol is used to access object properties in JavaScript?',
@@ -150,7 +150,7 @@
         c: '.',
         d: '[]',
         mmr: 40,
-        tags: ["javascript", "objects", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the "npm" command?',
@@ -159,7 +159,7 @@
         c: 'Node Package Manager',
         d: 'Node Project Manager',
         mmr: 70,
-        tags: ["nodejs", "npm", "tools"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'Which HTML tag is used to include JavaScript in a webpage?',
@@ -168,7 +168,7 @@
         c: '<script>',
         d: '<code>',
         mmr: 45,
-        tags: ["html", "javascript", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the correct way to write a JavaScript function?',
@@ -177,7 +177,7 @@
         c: 'function myFunction() {}',
         d: 'func myFunction() {}',
         mmr: 50,
-        tags: ["javascript", "functions", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property is used to change text color?',
@@ -186,7 +186,7 @@
         c: 'color',
         d: 'text',
         mmr: 40,
-        tags: ["css", "styling", "basics"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'What does IDE stand for?',
@@ -195,7 +195,7 @@
         c: 'Integrated Development Environment',
         d: 'Interactive Development Environment',
         mmr: 55,
-        tags: ["tools", "terminology", "fundamentals"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'Which of these is a valid way to create an array in JavaScript?',
@@ -204,7 +204,7 @@
         c: 'let arr = [1, 2, 3];',
         d: 'let arr = Array(1, 2, 3);',
         mmr: 50,
-        tags: ["javascript", "arrays", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the alt attribute in an <img> tag?',
@@ -213,7 +213,7 @@
         c: 'To provide alternative text for screen readers',
         d: 'To describe image for accessibility',
         mmr: 60,
-        tags: ["html", "accessibility", "images"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which operator is used for equality comparison in JavaScript?',
@@ -222,7 +222,7 @@
         c: '===',
         d: '==',
         mmr: 55,
-        tags: ["javascript", "operators", "comparison"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the correct way to link an external CSS file in HTML?',
@@ -231,7 +231,7 @@
         c: '<link rel="stylesheet" href="styles.css">',
         d: '<style src="styles.css">',
         mmr: 50,
-        tags: ["html", "css", "linking"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which command is used to add files to the Git staging area?',
@@ -240,7 +240,7 @@
         c: 'git add',
         d: 'git commit',
         mmr: 65,
-        tags: ["git", "commands", "workflow"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'What does the "console.log()" function do in JavaScript?',
@@ -249,7 +249,7 @@
         c: 'Outputs information to the console',
         d: 'Prints to terminal',
         mmr: 45,
-        tags: ["javascript", "debugging", "console"]
+        tags: ["Web Fundamentals & Syntax", "Developer Tools & Workflow"]
     },
     {
         question: 'Which HTML element is used to define an unordered list?',
@@ -258,7 +258,7 @@
         c: '<ul>',
         d: '<list>',
         mmr: 45,
-        tags: ["html", "lists", "syntax"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the "return" statement in a function?',
@@ -267,7 +267,7 @@
         c: 'To send a value back from the function',
         d: 'To output function result',
         mmr: 60,
-        tags: ["functions", "programming", "fundamentals"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which CSS property controls the spacing between elements?',
@@ -276,7 +276,7 @@
         c: 'margin',
         d: 'spacing',
         mmr: 50,
-        tags: ["css", "layout", "box-model"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is localhost commonly represented as?',
@@ -285,7 +285,7 @@
         c: '127.0.0.1',
         d: '0.0.0.0',
         mmr: 55,
-        tags: ["networking", "localhost", "fundamentals"]
+        tags: ["Web Fundamentals & Syntax", "Developer Tools & Workflow"]
     },
     {
         question: 'Which keyword is used to declare a constant in JavaScript?',
@@ -294,7 +294,7 @@
         c: 'const',
         d: 'final',
         mmr: 50,
-        tags: ["javascript", "constants", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the correct syntax for an if statement in JavaScript?',
@@ -303,7 +303,7 @@
         c: 'if (x == 5) {}',
         d: 'if (x === 5) then {}',
         mmr: 50,
-        tags: ["javascript", "conditionals", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag is used for the largest heading?',
@@ -312,7 +312,7 @@
         c: '<h1>',
         d: '<head>',
         mmr: 40,
-        tags: ["html", "headings", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does CSS Box Model consist of?',
@@ -321,7 +321,7 @@
         c: 'content, padding, border, margin',
         d: 'width, height, padding, margin',
         mmr: 70,
-        tags: ["css", "box-model", "layout"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method is used to add an element to the end of an array in JavaScript?',
@@ -330,7 +330,7 @@
         c: 'push()',
         d: 'append()',
         mmr: 55,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <title> tag in HTML?',
@@ -339,7 +339,7 @@
         c: 'To set the browser tab/window title',
         d: 'To define page heading',
         mmr: 50,
-        tags: ["html", "metadata", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which of these is a valid CSS unit?',
@@ -348,7 +348,7 @@
         c: 'px',
         d: 'em',
         mmr: 45,
-        tags: ["css", "units", "measurements"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'What does the "break" statement do in a loop?',
@@ -357,7 +357,7 @@
         c: 'Exits the loop entirely',
         d: 'Stops loop execution',
         mmr: 60,
-        tags: ["programming", "loops", "control-flow"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which HTTP status code indicates success?',
@@ -366,7 +366,7 @@
         c: '200',
         d: '201',
         mmr: 65,
-        tags: ["http", "status-codes", "api"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the "this" keyword in JavaScript?',
@@ -375,7 +375,7 @@
         c: 'To refer to the current object',
         d: 'To reference parent scope',
         mmr: 70,
-        tags: ["javascript", "objects", "this-keyword"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property is used to make text bold?',
@@ -384,7 +384,7 @@
         c: 'font-weight: bold',
         d: 'font-style: bold',
         mmr: 45,
-        tags: ["css", "typography", "styling"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is a repository in Git?',
@@ -393,7 +393,7 @@
         c: 'A storage location for project files and history',
         d: 'A code storage system',
         mmr: 60,
-        tags: ["git", "version-control", "fundamentals"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'Which of these is used to iterate over an array in JavaScript?',
@@ -402,7 +402,7 @@
         c: 'for',
         d: 'while',
         mmr: 55,
-        tags: ["javascript", "loops", "arrays"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'What is the correct way to write a comment in CSS?',
@@ -411,7 +411,7 @@
         c: '/* comment */',
         d: '# comment',
         mmr: 40,
-        tags: ["css", "comments", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which HTML attribute specifies a unique identifier for an element?',
@@ -420,7 +420,7 @@
         c: 'id',
         d: 'key',
         mmr: 50,
-        tags: ["html", "attributes", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does CRUD stand for in database operations?',
@@ -429,7 +429,7 @@
         c: 'Create, Read, Update, Delete',
         d: 'Create, Retrieve, Update, Delete',
         mmr: 70,
-        tags: ["database", "crud", "terminology"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which method converts a string to lowercase in JavaScript?',
@@ -438,7 +438,7 @@
         c: 'toLowerCase()',
         d: 'toSmallCase()',
         mmr: 50,
-        tags: ["javascript", "strings", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the DOCTYPE declaration in HTML?',
@@ -447,7 +447,7 @@
         c: 'To specify which version of HTML is being used',
         d: 'To declare document type',
         mmr: 60,
-        tags: ["html", "doctype", "standards"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which CSS property controls text alignment?',
@@ -456,7 +456,7 @@
         c: 'text-align',
         d: 'alignment',
         mmr: 40,
-        tags: ["css", "text", "alignment"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the default port for HTTP?',
@@ -465,7 +465,7 @@
         c: '80',
         d: '8080',
         mmr: 65,
-        tags: ["networking", "http", "ports"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which operator is used for string concatenation in JavaScript?',
@@ -474,7 +474,7 @@
         c: '+',
         d: '.',
         mmr: 45,
-        tags: ["javascript", "strings", "operators"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <div> tag in HTML?',
@@ -483,7 +483,7 @@
         c: 'To define a division or section',
         d: 'To create page blocks',
         mmr: 50,
-        tags: ["html", "layout", "elements"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which Git command is used to save changes to the repository?',
@@ -492,7 +492,7 @@
         c: 'git commit',
         d: 'git push',
         mmr: 65,
-        tags: ["git", "commands", "workflow"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'What does the "debugger" statement do in JavaScript?',
@@ -501,7 +501,7 @@
         c: 'Pauses code execution for debugging',
         d: 'Creates breakpoint',
         mmr: 70,
-        tags: ["javascript", "debugging", "tools"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'Which HTML tag is used to create a line break?',
@@ -510,7 +510,7 @@
         c: '<br>',
         d: '<newline>',
         mmr: 40,
-        tags: ["html", "formatting", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the correct syntax for a CSS ID selector?',
@@ -519,7 +519,7 @@
         c: '#idname',
         d: '@idname',
         mmr: 45,
-        tags: ["css", "selectors", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which method is used to remove the last element from an array in JavaScript?',
@@ -528,7 +528,7 @@
         c: 'pop()',
         d: 'shift()',
         mmr: 55,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of semantic HTML?',
@@ -537,7 +537,7 @@
         c: 'To give meaning to the structure of web content',
         d: 'To describe content purpose',
         mmr: 65,
-        tags: ["html", "semantics", "best-practices"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which CSS property is used to change background color?',
@@ -546,7 +546,7 @@
         c: 'background-color',
         d: 'bgcolor',
         mmr: 40,
-        tags: ["css", "background", "styling"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does NaN stand for in JavaScript?',
@@ -555,7 +555,7 @@
         c: 'Not a Number',
         d: 'No Available Number',
         mmr: 60,
-        tags: ["javascript", "data-types", "terminology"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML attribute is used to define inline styles?',
@@ -564,7 +564,7 @@
         c: 'style',
         d: 'class',
         mmr: 50,
-        tags: ["html", "css", "inline-styles"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'What is the purpose of a "for" loop?',
@@ -573,7 +573,7 @@
         c: 'To repeat code a specific number of times',
         d: 'To iterate through arrays',
         mmr: 55,
-        tags: ["programming", "loops", "control-flow"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which method converts a string to an integer in JavaScript?',
@@ -582,7 +582,7 @@
         c: 'parseInt()',
         d: 'Number()',
         mmr: 55,
-        tags: ["javascript", "type-conversion", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the correct way to create a JavaScript object?',
@@ -591,7 +591,7 @@
         c: 'let obj = {name: "John"}',
         d: 'let obj = [name: "John"]',
         mmr: 55,
-        tags: ["javascript", "objects", "syntax"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property is used to add space inside an element?',
@@ -600,7 +600,7 @@
         c: 'padding',
         d: 'border',
         mmr: 50,
-        tags: ["css", "box-model", "spacing"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the purpose of the <form> tag in HTML?',
@@ -609,7 +609,7 @@
         c: 'To collect user input',
         d: 'To submit data',
         mmr: 55,
-        tags: ["html", "forms", "user-input"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which logical operator represents "AND" in JavaScript?',
@@ -618,7 +618,7 @@
         c: '&&',
         d: 'AND',
         mmr: 50,
-        tags: ["javascript", "operators", "logic"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does URL stand for?',
@@ -627,7 +627,7 @@
         c: 'Uniform Resource Locator',
         d: 'Universal Resource Locator',
         mmr: 50,
-        tags: ["web", "terminology", "fundamentals"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which HTML tag is used to create a table row?',
@@ -636,7 +636,7 @@
         c: '<tr>',
         d: '<td>',
         mmr: 50,
-        tags: ["html", "tables", "syntax"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the "else" statement?',
@@ -645,7 +645,7 @@
         c: 'To specify code to run if condition is false',
         d: 'To handle alternative cases',
         mmr: 50,
-        tags: ["programming", "conditionals", "control-flow"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which CSS property controls the size of text?',
@@ -654,7 +654,7 @@
         c: 'font-size',
         d: 'size',
         mmr: 40,
-        tags: ["css", "typography", "sizing"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is a variable in programming?',
@@ -663,7 +663,7 @@
         c: 'A container for storing data values',
         d: 'A data placeholder',
         mmr: 45,
-        tags: ["programming", "variables", "fundamentals"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which method is used to find the length of a string in JavaScript?',
@@ -672,7 +672,7 @@
         c: 'length',
         d: 'count',
         mmr: 50,
-        tags: ["javascript", "strings", "properties"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <input> tag in HTML?',
@@ -681,7 +681,7 @@
         c: 'To create an input field for user data',
         d: 'To define form fields',
         mmr: 55,
-        tags: ["html", "forms", "input"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property is used to make text italic?',
@@ -690,7 +690,7 @@
         c: 'font-style: italic',
         d: 'text-italic: true',
         mmr: 45,
-        tags: ["css", "typography", "styling"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "continue" statement do in a loop?',
@@ -699,7 +699,7 @@
         c: 'Skips to the next iteration',
         d: 'Restarts the loop',
         mmr: 60,
-        tags: ["programming", "loops", "control-flow"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which Git command shows the current status of the repository?',
@@ -708,7 +708,7 @@
         c: 'git status',
         d: 'git info',
         mmr: 60,
-        tags: ["git", "commands", "status"]
+        tags: ["Developer Tools & Workflow"]
     },
     {
         question: 'What is the correct way to declare a function parameter in JavaScript?',
@@ -717,7 +717,7 @@
         c: 'function myFunc(param) {}',
         d: 'function myFunc{param}',
         mmr: 50,
-        tags: ["javascript", "functions", "parameters"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag is used to embed an image?',
@@ -726,7 +726,7 @@
         c: '<img>',
         d: '<pic>',
         mmr: 45,
-        tags: ["html", "images", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does the "typeof" operator do in JavaScript?',
@@ -735,7 +735,7 @@
         c: 'Returns the data type of a variable',
         d: 'Checks variable type',
         mmr: 55,
-        tags: ["javascript", "operators", "data-types"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property controls the visibility of an element?',
@@ -744,7 +744,7 @@
         c: 'display',
         d: 'visibility',
         mmr: 50,
-        tags: ["css", "visibility", "display"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the purpose of the "try-catch" block?',
@@ -753,7 +753,7 @@
         c: 'To handle errors',
         d: 'To trap exceptions',
         mmr: 70,
-        tags: ["programming", "error-handling", "exceptions"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which method adds an element to the beginning of an array?',
@@ -762,7 +762,7 @@
         c: 'unshift()',
         d: 'push()',
         mmr: 60,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the default HTTP method for form submission?',
@@ -771,7 +771,7 @@
         c: 'GET',
         d: 'SUBMIT',
         mmr: 60,
-        tags: ["http", "forms", "methods"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which HTML tag defines a paragraph?',
@@ -780,7 +780,7 @@
         c: '<p>',
         d: '<text>',
         mmr: 40,
-        tags: ["html", "text", "basics"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of CSS flexbox?',
@@ -789,7 +789,7 @@
         c: 'To create flexible layouts',
         d: 'To arrange items flexibly',
         mmr: 70,
-        tags: ["css", "flexbox", "layout"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which operator is used for "not equal" in JavaScript?',
@@ -798,7 +798,7 @@
         c: '!==',
         d: '<>',
         mmr: 50,
-        tags: ["javascript", "operators", "comparison"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "hover" pseudo-class do in CSS?',
@@ -807,7 +807,7 @@
         c: 'Styles elements when mouse is over them',
         d: 'Styles on mouse interaction',
         mmr: 55,
-        tags: ["css", "pseudo-classes", "interactivity"]
+        tags: ["Styling & Layout", "DOM & Browser APIs"]
     },
     {
         question: 'Which method joins all elements of an array into a string?',
@@ -816,7 +816,7 @@
         c: 'join()',
         d: 'combine()',
         mmr: 55,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <button> tag in HTML?',
@@ -825,7 +825,7 @@
         c: 'To create a clickable button',
         d: 'To add interactive control',
         mmr: 45,
-        tags: ["html", "buttons", "interactivity"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property adds a border around an element?',
@@ -834,7 +834,7 @@
         c: 'border',
         d: 'frame',
         mmr: 40,
-        tags: ["css", "borders", "styling"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is an array index?',
@@ -843,7 +843,7 @@
         c: 'The position of an element in the array',
         d: 'The element number',
         mmr: 50,
-        tags: ["programming", "arrays", "indexing"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which HTML attribute specifies an alternative text for an image?',
@@ -852,7 +852,7 @@
         c: 'alt',
         d: 'text',
         mmr: 55,
-        tags: ["html", "images", "accessibility"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does the "new" keyword do in JavaScript?',
@@ -861,7 +861,7 @@
         c: 'Creates a new object instance',
         d: 'Allocates new object',
         mmr: 65,
-        tags: ["javascript", "objects", "constructors"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property controls the order of stacked elements?',
@@ -870,7 +870,7 @@
         c: 'z-index',
         d: 'stack-order',
         mmr: 60,
-        tags: ["css", "positioning", "z-index"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the purpose of a callback function?',
@@ -879,7 +879,7 @@
         c: 'To be executed after another function completes',
         d: 'To handle function results',
         mmr: 75,
-        tags: ["javascript", "callbacks", "async"]
+        tags: ["Core Programming Concepts"]
     },
     {
         question: 'Which method converts an array to a string in JavaScript?',
@@ -888,7 +888,7 @@
         c: 'toString()',
         d: 'toText()',
         mmr: 55,
-        tags: ["javascript", "arrays", "conversion"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <label> tag in HTML forms?',
@@ -897,7 +897,7 @@
         c: 'To define a label for an input element',
         d: 'To describe form fields',
         mmr: 55,
-        tags: ["html", "forms", "labels"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property makes elements round?',
@@ -906,7 +906,7 @@
         c: 'border-radius',
         d: 'corner-radius',
         mmr: 50,
-        tags: ["css", "borders", "styling"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "splice()" method do to an array?',
@@ -915,7 +915,7 @@
         c: 'Adds or removes elements',
         d: 'Modifies array contents',
         mmr: 65,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTTP status code indicates "Not Found"?',
@@ -924,7 +924,7 @@
         c: '404',
         d: '400',
         mmr: 60,
-        tags: ["http", "status-codes", "errors"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the <span> tag in HTML?',
@@ -933,7 +933,7 @@
         c: 'To inline-style a part of text',
         d: 'To group inline elements',
         mmr: 55,
-        tags: ["html", "inline-elements", "styling"]
+        tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
     {
         question: 'Which operator increments a value by 1 in JavaScript?',
@@ -942,7 +942,7 @@
         c: '++',
         d: 'incr',
         mmr: 45,
-        tags: ["javascript", "operators", "increment"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the "src" attribute in HTML?',
@@ -951,7 +951,7 @@
         c: 'To specify the source file path',
         d: 'To define resource location',
         mmr: 50,
-        tags: ["html", "attributes", "resources"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which CSS property controls the space between lines of text?',
@@ -960,7 +960,7 @@
         c: 'line-height',
         d: 'line-space',
         mmr: 55,
-        tags: ["css", "typography", "spacing"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "filter()" method do to an array?',
@@ -969,7 +969,7 @@
         c: 'Creates a new array with elements that pass a test',
         d: 'Selects matching elements',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag creates a dropdown list?',
@@ -978,7 +978,7 @@
         c: '<select>',
         d: '<option>',
         mmr: 55,
-        tags: ["html", "forms", "select"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'What is the purpose of the "map()" method in JavaScript?',
@@ -987,7 +987,7 @@
         c: 'To create a new array by transforming each element',
         d: 'To iterate and transform',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property changes the cursor appearance?',
@@ -996,7 +996,7 @@
         c: 'cursor',
         d: 'mouse',
         mmr: 50,
-        tags: ["css", "cursor", "interactivity"]
+        tags: ["Styling & Layout", "DOM & Browser APIs"]
     },
     {
         question: 'What is the purpose of responsive web design?',
@@ -1005,7 +1005,7 @@
         c: 'To make websites work on different screen sizes',
         d: 'To optimize for mobile',
         mmr: 70,
-        tags: ["web-design", "responsive", "mobile"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method removes whitespace from both ends of a string?',
@@ -1014,7 +1014,7 @@
         c: 'trim()',
         d: 'clean()',
         mmr: 60,
-        tags: ["javascript", "strings", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "checked" attribute do in HTML?',
@@ -1023,7 +1023,7 @@
         c: 'Pre-selects a checkbox or radio button',
         d: 'Sets default selection',
         mmr: 55,
-        tags: ["html", "forms", "attributes"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls text decoration like underline?',
@@ -1032,7 +1032,7 @@
         c: 'text-decoration',
         d: 'decoration',
         mmr: 50,
-        tags: ["css", "typography", "decoration"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the purpose of the "reduce()" method in JavaScript?',
@@ -1041,7 +1041,7 @@
         c: 'To reduce an array to a single value',
         d: 'To combine array elements',
         mmr: 75,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag creates a numbered list?',
@@ -1050,7 +1050,7 @@
         c: '<ol>',
         d: '<ul>',
         mmr: 45,
-        tags: ["html", "lists", "ordered"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What does the "async" keyword do in JavaScript?',
@@ -1059,7 +1059,7 @@
         c: 'Declares an asynchronous function',
         d: 'Creates promise function',
         mmr: 80,
-        tags: ["javascript", "async", "promises"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which CSS property controls element width?',
@@ -1068,7 +1068,7 @@
         c: 'width',
         d: 'w',
         mmr: 40,
-        tags: ["css", "dimensions", "sizing"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What is the purpose of the "find()" method in JavaScript?',
@@ -1077,7 +1077,7 @@
         c: 'To return the first element that matches a condition',
         d: 'To search for values',
         mmr: 65,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML attribute makes an input field required?',
@@ -1086,7 +1086,7 @@
         c: 'required',
         d: 'mustfill',
         mmr: 55,
-        tags: ["html", "forms", "validation"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'What does CSS Grid allow you to do?',
@@ -1095,7 +1095,7 @@
         c: 'Create two-dimensional layouts',
         d: 'Create grid structures',
         mmr: 75,
-        tags: ["css", "grid", "layout"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method checks if an array includes a certain element?',
@@ -1104,7 +1104,7 @@
         c: 'includes()',
         d: 'has()',
         mmr: 60,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What is the purpose of the <nav> tag in HTML5?',
@@ -1113,7 +1113,7 @@
         c: 'To define navigation links',
         d: 'To create menu',
         mmr: 60,
-        tags: ["html5", "semantic", "navigation"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'Which CSS property controls the opacity of an element?',
@@ -1122,7 +1122,7 @@
         c: 'opacity',
         d: 'alpha',
         mmr: 55,
-        tags: ["css", "opacity", "transparency"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "every()" method do to an array?',
@@ -1131,7 +1131,7 @@
         c: 'Tests if all elements pass a condition',
         d: 'Validates all elements',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag defines the footer of a document?',
@@ -1140,7 +1140,7 @@
         c: '<footer>',
         d: '<foot>',
         mmr: 55,
-        tags: ["html5", "semantic", "footer"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of CSS transitions?',
@@ -1149,7 +1149,7 @@
         c: 'To animate changes to CSS properties',
         d: 'To create smooth effects',
         mmr: 70,
-        tags: ["css", "transitions", "animations"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method reverses the order of elements in an array?',
@@ -1158,7 +1158,7 @@
         c: 'reverse()',
         d: 'flip()',
         mmr: 55,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "placeholder" attribute do in HTML?',
@@ -1167,7 +1167,7 @@
         c: 'Displays hint text in input field',
         d: 'Shows example text',
         mmr: 50,
-        tags: ["html", "forms", "attributes"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls how items are aligned along the main axis in flexbox?',
@@ -1176,7 +1176,7 @@
         c: 'justify-content',
         d: 'align-content',
         mmr: 70,
-        tags: ["css", "flexbox", "alignment"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "some()" method do to an array?',
@@ -1185,7 +1185,7 @@
         c: 'Tests if at least one element passes a condition',
         d: 'Finds matching elements',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag defines the main content of a document?',
@@ -1194,7 +1194,7 @@
         c: '<main>',
         d: '<body>',
         mmr: 55,
-        tags: ["html5", "semantic", "structure"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of CSS media queries?',
@@ -1203,7 +1203,7 @@
         c: 'To apply styles based on device characteristics',
         d: 'To detect screen size',
         mmr: 75,
-        tags: ["css", "media-queries", "responsive"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method sorts the elements of an array?',
@@ -1212,7 +1212,7 @@
         c: 'sort()',
         d: 'arrange()',
         mmr: 60,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "disabled" attribute do in HTML?',
@@ -1221,7 +1221,7 @@
         c: 'Disables an input element',
         d: 'Makes element inactive',
         mmr: 50,
-        tags: ["html", "forms", "attributes"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls the alignment of flex items on the cross axis?',
@@ -1230,7 +1230,7 @@
         c: 'align-items',
         d: 'align-content',
         mmr: 70,
-        tags: ["css", "flexbox", "alignment"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "slice()" method do to an array?',
@@ -1239,7 +1239,7 @@
         c: 'Returns a shallow copy of a portion of an array',
         d: 'Extracts array section',
         mmr: 65,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag is used to define an article?',
@@ -1248,7 +1248,7 @@
         c: '<article>',
         d: '<post>',
         mmr: 60,
-        tags: ["html5", "semantic", "structure"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the "transform" property in CSS?',
@@ -1257,7 +1257,7 @@
         c: 'To apply 2D or 3D transformations',
         d: 'To modify element shape',
         mmr: 70,
-        tags: ["css", "transform", "animations"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method finds the index of an element in an array?',
@@ -1266,7 +1266,7 @@
         c: 'indexOf()',
         d: 'getIndex()',
         mmr: 60,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "readonly" attribute do in HTML?',
@@ -1275,7 +1275,7 @@
         c: 'Makes the input field read-only',
         d: 'Prevents editing',
         mmr: 55,
-        tags: ["html", "forms", "attributes"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls the direction of flex items?',
@@ -1284,7 +1284,7 @@
         c: 'flex-direction',
         d: 'flex-flow',
         mmr: 65,
-        tags: ["css", "flexbox", "layout"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "concat()" method do to arrays?',
@@ -1293,7 +1293,7 @@
         c: 'Merges two or more arrays',
         d: 'Combines multiple arrays',
         mmr: 60,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag defines a section in a document?',
@@ -1302,7 +1302,7 @@
         c: '<section>',
         d: '<segment>',
         mmr: 55,
-        tags: ["html5", "semantic", "structure"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of the "box-shadow" property in CSS?',
@@ -1311,7 +1311,7 @@
         c: 'To add shadow effects to elements',
         d: 'To create drop shadows',
         mmr: 60,
-        tags: ["css", "effects", "shadows"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method checks if a variable is an array?',
@@ -1320,7 +1320,7 @@
         c: 'Array.isArray()',
         d: 'isArray()',
         mmr: 65,
-        tags: ["javascript", "arrays", "validation"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "maxlength" attribute do in HTML?',
@@ -1329,7 +1329,7 @@
         c: 'Limits the number of characters',
         d: 'Restricts character count',
         mmr: 55,
-        tags: ["html", "forms", "validation"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls whether flex items wrap?',
@@ -1338,7 +1338,7 @@
         c: 'flex-wrap',
         d: 'wrap-items',
         mmr: 65,
-        tags: ["css", "flexbox", "layout"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "fill()" method do to an array?',
@@ -1347,7 +1347,7 @@
         c: 'Fills elements with a static value',
         d: 'Populates with value',
         mmr: 65,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag defines an aside content?',
@@ -1356,7 +1356,7 @@
         c: '<aside>',
         d: '<sidebar>',
         mmr: 60,
-        tags: ["html5", "semantic", "structure"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is the purpose of CSS animations?',
@@ -1365,7 +1365,7 @@
         c: 'To create keyframe-based animations',
         d: 'To animate with steps',
         mmr: 75,
-        tags: ["css", "animations", "keyframes"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'Which method creates a new array with a specified length?',
@@ -1374,7 +1374,7 @@
         c: 'Array(length)',
         d: 'new Array(length)',
         mmr: 60,
-        tags: ["javascript", "arrays", "creation"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "autocomplete" attribute do in HTML?',
@@ -1383,7 +1383,7 @@
         c: 'Enables or disables autocomplete',
         d: 'Controls form completion',
         mmr: 60,
-        tags: ["html", "forms", "attributes"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property sets the order of flex items?',
@@ -1392,7 +1392,7 @@
         c: 'order',
         d: 'sequence',
         mmr: 65,
-        tags: ["css", "flexbox", "ordering"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "flat()" method do to an array?',
@@ -1401,7 +1401,7 @@
         c: 'Flattens nested arrays',
         d: 'Unnests array layers',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'Which HTML tag defines header content?',
@@ -1410,7 +1410,7 @@
         c: '<header>',
         d: '<head>',
         mmr: 55,
-        tags: ["html5", "semantic", "structure"]
+        tags: ["Web Fundamentals & Syntax"]
     },
     {
         question: 'What is localStorage in web development?',
@@ -1419,7 +1419,7 @@
         c: 'A way to store data in the browser',
         d: 'Client-side data storage',
         mmr: 70,
-        tags: ["javascript", "storage", "browser"]
+        tags: ["DOM & Browser APIs"]
     },
     {
         question: 'Which method repeats a string a specified number of times?',
@@ -1428,7 +1428,7 @@
         c: 'repeat()',
         d: 'replicate()',
         mmr: 60,
-        tags: ["javascript", "strings", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
     {
         question: 'What does the "pattern" attribute do in HTML?',
@@ -1437,7 +1437,7 @@
         c: 'Specifies a regex for input validation',
         d: 'Validates with expression',
         mmr: 70,
-        tags: ["html", "forms", "validation"]
+        tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
     {
         question: 'Which CSS property controls how items grow in flexbox?',
@@ -1446,7 +1446,7 @@
         c: 'flex-grow',
         d: 'grow',
         mmr: 70,
-        tags: ["css", "flexbox", "sizing"]
+        tags: ["Styling & Layout"]
     },
     {
         question: 'What does the "from()" method do with arrays?',
@@ -1455,7 +1455,7 @@
         c: 'Creates an array from an array-like object',
         d: 'Converts to array',
         mmr: 70,
-        tags: ["javascript", "arrays", "methods"]
+        tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     }
 ];
 
