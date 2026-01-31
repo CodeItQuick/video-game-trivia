@@ -6,7 +6,7 @@
         c: 'To facilitate consensus while ensuring technical alignment across teams',
         d: 'To guide architecture discussions without mandating solutions',
         mmr: 350,
-        tags: ["leadership", "architecture", "collaboration"]
+        tags: ["Strategic Architecture & Systems Design", "Technical Leadership & Influence"]
     },
     {
         question: 'How should technical debt be prioritized at the organizational level?',
@@ -15,7 +15,7 @@
         c: 'Balance against business value and risk using metrics and stakeholder input',
         d: 'Quantify impact and prioritize by business criticality',
         mmr: 360,
-        tags: ["technical-debt", "strategy", "prioritization"]
+        tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most effective approach to influencing technical direction without direct authority?',
@@ -24,7 +24,7 @@
         c: 'Build consensus through data, prototypes, and collaborative problem-solving',
         d: 'Demonstrate value through examples and trusted relationships',
         mmr: 370,
-        tags: ["influence", "leadership", "strategy"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should you approach scaling architectural decisions across multiple autonomous teams?',
@@ -33,7 +33,7 @@
         c: 'Define principles and guardrails while allowing team-specific implementations',
         d: 'Create shared standards with flexibility for local context',
         mmr: 380,
-        tags: ["architecture", "scaling", "autonomy"]
+        tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
     {
         question: 'What is the key consideration when evaluating build vs buy decisions at scale?',
@@ -42,7 +42,7 @@
         c: 'Assess total cost of ownership, strategic differentiation, and organizational capability',
         d: 'Evaluate whether building provides competitive advantage',
         mmr: 365,
-        tags: ["strategy", "build-vs-buy", "economics"]
+        tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
     {
         question: 'How should you handle conflicting technical opinions between senior engineers on different teams?',
@@ -51,7 +51,7 @@
         c: 'Facilitate structured decision-making with clear criteria and stakeholder alignment',
         d: 'Create objective evaluation framework for comparing approaches',
         mmr: 355,
-        tags: ["conflict-resolution", "leadership", "collaboration"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the most important factor when designing for systems at extreme scale?',
@@ -60,7 +60,7 @@
         c: 'Planning for graceful degradation and operational simplicity',
         d: 'Designing for failure modes and recovery',
         mmr: 375,
-        tags: ["scalability", "reliability", "operations"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should architectural standards be established in a growing organization?',
@@ -69,7 +69,7 @@
         c: 'Evolve them iteratively with input from practitioners and clear rationale',
         d: 'Collaborate with teams to create living documents',
         mmr: 365,
-        tags: ["standards", "governance", "culture"]
+        tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the primary goal of technical strategy?',
@@ -78,7 +78,7 @@
         c: 'To align technical capabilities with business objectives over time',
         d: 'To enable business outcomes through technology choices',
         mmr: 380,
-        tags: ["strategy", "alignment", "planning"]
+        tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you mentor senior engineers to develop strategic thinking?',
@@ -87,7 +87,7 @@
         c: 'Guide them through real strategic decisions with increasing responsibility',
         d: 'Delegate ownership of initiatives with coaching',
         mmr: 360,
-        tags: ["mentorship", "leadership-development", "growth"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the best approach to introducing major architectural changes?',
@@ -96,7 +96,7 @@
         c: 'Build coalition through incremental demonstrations and feedback loops',
         d: 'Start with pilot projects to prove viability',
         mmr: 370,
-        tags: ["change-management", "architecture", "influence"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should platform teams balance feature requests from multiple product teams?',
@@ -105,7 +105,7 @@
         c: 'Optimize for maximum leverage and strategic platform evolution',
         d: 'Prioritize features with broadest impact and reusability',
         mmr: 365,
-        tags: ["platform", "prioritization", "strategy"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key to maintaining system quality as an organization scales?',
@@ -114,7 +114,7 @@
         c: 'Designing systems and processes that make the right thing easy',
         d: 'Building guardrails into tooling and infrastructure',
         mmr: 375,
-        tags: ["quality", "scaling", "systems-thinking"]
+        tags: ["Platform & Developer Experience", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should you approach modernizing legacy systems with business dependencies?',
@@ -123,7 +123,7 @@
         c: 'Incremental migration with clear business value at each step',
         d: 'Strangler fig pattern with parallel operation',
         mmr: 370,
-        tags: ["legacy", "migration", "strategy"]
+        tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most critical aspect of incident response at scale?',
@@ -132,7 +132,7 @@
         c: 'Coordinated communication and learning from failures',
         d: 'Clear escalation paths and blameless postmortems',
         mmr: 360,
-        tags: ["incidents", "reliability", "culture"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical vision be communicated across an organization?',
@@ -141,7 +141,7 @@
         c: 'Through stories, demos, and incremental wins that build momentum',
         d: 'With consistent messaging adapted to different audiences',
         mmr: 365,
-        tags: ["communication", "vision", "influence"]
+        tags: ["Communications & Stakeholder Management", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the primary challenge in designing multi-region active-active systems?',
@@ -150,7 +150,7 @@
         c: 'Data consistency and conflict resolution across regions',
         d: 'Ensuring low-latency while maintaining data integrity',
         mmr: 385,
-        tags: ["distributed-systems", "multi-region", "consistency"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should you evaluate whether to consolidate or maintain diverse technology stacks?',
@@ -159,7 +159,7 @@
         c: 'Assess cognitive load, operational complexity, and strategic value',
         d: 'Measure team productivity impact and maintenance burden',
         mmr: 370,
-        tags: ["technology-strategy", "complexity", "tradeoffs"]
+        tags: ["Organization Strategy & Planning", "Platform & Developer Experience"]
     },
     {
         question: 'What is the most effective way to build engineering culture?',
@@ -168,7 +168,7 @@
         c: 'Model desired behaviors and reinforce through systems and practices',
         d: 'Lead by example with visible commitment to values',
         mmr: 365,
-        tags: ["culture", "leadership", "systems-thinking"]
+        tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
     {
         question: 'How should performance optimization be approached at the system level?',
@@ -177,7 +177,7 @@
         c: 'Identify bottlenecks through data and optimize for business impact',
         d: 'Profile production workloads and optimize critical paths',
         mmr: 360,
-        tags: ["performance", "optimization", "data-driven"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the key consideration when establishing SLOs for critical services?',
@@ -186,7 +186,7 @@
         c: 'Balance customer expectations, cost, and organizational capability',
         d: 'Define error budgets based on user tolerance',
         mmr: 370,
-        tags: ["slo", "reliability", "tradeoffs"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'How should cross-functional collaboration be structured for major initiatives?',
@@ -195,7 +195,7 @@
         c: 'Create shared ownership with clear interfaces and communication patterns',
         d: 'Establish working agreements and shared objectives',
         mmr: 360,
-        tags: ["collaboration", "organization", "structure"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the most important factor in API design for platform services?',
@@ -204,7 +204,7 @@
         c: 'Long-term evolvability and backward compatibility',
         d: 'Designing for extension without modification',
         mmr: 365,
-        tags: ["api-design", "platform", "evolution"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you approach capacity planning for unpredictable growth?',
@@ -213,7 +213,7 @@
         c: 'Design for elasticity with monitoring and automated scaling',
         d: 'Build headroom with graceful degradation strategies',
         mmr: 370,
-        tags: ["capacity-planning", "scalability", "operations"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary consideration when choosing between SQL and NoSQL at scale?',
@@ -222,7 +222,7 @@
         c: 'Access patterns, consistency requirements, and operational expertise',
         d: 'Data model fit and scalability requirements',
         mmr: 365,
-        tags: ["database", "architecture", "tradeoffs"]
+        tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
     {
         question: 'How should technical debt be communicated to non-technical stakeholders?',
@@ -231,7 +231,7 @@
         c: 'Frame in terms of business risk, velocity impact, and opportunity cost',
         d: 'Translate to business metrics like time-to-market',
         mmr: 360,
-        tags: ["communication", "technical-debt", "stakeholders"]
+        tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
     {
         question: 'What is the best approach to fostering innovation in established organizations?',
@@ -240,7 +240,7 @@
         c: 'Reduce friction for experimentation and celebrate learning from failures',
         d: 'Allocate dedicated time for exploration projects',
         mmr: 365,
-        tags: ["innovation", "culture", "experimentation"]
+        tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
     {
         question: 'How should you handle vendor lock-in concerns?',
@@ -249,7 +249,7 @@
         c: 'Abstract critical dependencies and assess switching costs against value',
         d: 'Maintain portability for strategic components',
         mmr: 370,
-        tags: ["vendor-management", "strategy", "risk"]
+        tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most critical aspect of data modeling at scale?',
@@ -258,7 +258,7 @@
         c: 'Aligning with access patterns while managing consistency',
         d: 'Optimizing for read patterns and query performance',
         mmr: 375,
-        tags: ["data-modeling", "scalability", "design"]
+        tags: ["Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should engineering standards enforcement be approached?',
@@ -267,7 +267,7 @@
         c: 'Automated checks with clear rationale and escape hatches',
         d: 'Shift-left with tooling and pre-commit hooks',
         mmr: 360,
-        tags: ["standards", "automation", "governance"]
+        tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
     {
         question: 'What is the key to successful distributed team collaboration?',
@@ -276,7 +276,7 @@
         c: 'Asynchronous-first communication with intentional synchronous touchpoints',
         d: 'Written communication with timezone-aware meeting schedules',
         mmr: 355,
-        tags: ["remote-work", "collaboration", "communication"]
+        tags: ["Culture & Team Effectiveness", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should system observability be designed from the start?',
@@ -285,7 +285,7 @@
         c: 'Define key indicators tied to business outcomes and user experience',
         d: 'Instrument critical paths with distributed tracing',
         mmr: 370,
-        tags: ["observability", "monitoring", "design"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the primary challenge in microservices governance?',
@@ -294,7 +294,7 @@
         c: 'Balancing autonomy with consistency and preventing fragmentation',
         d: 'Creating boundaries without stifling innovation',
         mmr: 375,
-        tags: ["microservices", "governance", "autonomy"]
+        tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you approach security in complex distributed systems?',
@@ -303,7 +303,7 @@
         c: 'Implement defense in depth with zero-trust principles',
         d: 'Verify every request and encrypt all traffic',
         mmr: 380,
-        tags: ["security", "distributed-systems", "zero-trust"]
+        tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the most effective way to reduce system complexity?',
@@ -312,7 +312,7 @@
         c: 'Remove features and consolidate responsibilities',
         d: 'Simplify through deletion and consolidation',
         mmr: 370,
-        tags: ["complexity", "design", "simplicity"]
+        tags: ["Strategic Architecture & Systems Design", "Technical Leadership & Influence"]
     },
     {
         question: 'How should you evaluate success of platform initiatives?',
@@ -321,7 +321,7 @@
         c: 'Adoption rate and velocity improvement for product teams',
         d: 'Measure developer productivity and satisfaction',
         mmr: 365,
-        tags: ["platform", "metrics", "success"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key principle in designing for operational excellence?',
@@ -330,7 +330,7 @@
         c: 'Design systems that are easy to understand and debug',
         d: 'Build for debuggability and disaster recovery',
         mmr: 370,
-        tags: ["operations", "design", "excellence"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should technical roadmaps be created?',
@@ -339,7 +339,7 @@
         c: 'Connect technical initiatives to business outcomes with flexibility',
         d: 'Align with business goals while maintaining agility',
         mmr: 365,
-        tags: ["roadmap", "planning", "strategy"]
+        tags: ["Organization Strategy & Planning", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the primary consideration for data privacy in global systems?',
@@ -348,7 +348,7 @@
         c: 'Design for regulatory compliance across jurisdictions from the start',
         d: 'Data residency and privacy-by-design principles',
         mmr: 375,
-        tags: ["privacy", "compliance", "global"]
+        tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you approach technical due diligence for acquisitions?',
@@ -357,7 +357,7 @@
         c: 'Assess architecture, technical debt, and integration complexity',
         d: 'Evaluate technical risks and integration costs',
         mmr: 380,
-        tags: ["due-diligence", "m&a", "assessment"]
+        tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
     {
         question: 'What is the best strategy for managing organizational technical debt?',
@@ -366,7 +366,7 @@
         c: 'Track debt as risk and prioritize based on impact and strategic direction',
         d: 'Maintain debt inventory and prioritize by business value',
         mmr: 370,
-        tags: ["technical-debt", "strategy", "management"]
+        tags: ["Risk Management & Governance", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should system reliability targets be set across different services?',
@@ -375,7 +375,7 @@
         c: 'Tiered based on business criticality and user impact',
         d: 'Define error budgets aligned with customer expectations',
         mmr: 365,
-        tags: ["reliability", "slo", "prioritization"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most important factor in API versioning strategy?',
@@ -384,7 +384,7 @@
         c: 'Minimizing breaking changes while enabling evolution',
         d: 'Support multiple versions with graceful deprecation',
         mmr: 360,
-        tags: ["api", "versioning", "compatibility"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you handle resistance to architectural changes?',
@@ -393,7 +393,7 @@
         c: 'Address concerns with data and identify win-win solutions',
         d: 'Listen to objections and find mutual benefits',
         mmr: 365,
-        tags: ["change-management", "influence", "leadership"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the key to effective incident postmortems?',
@@ -402,7 +402,7 @@
         c: 'Building shared understanding and systemic improvements',
         d: 'Focus on process improvements not individual blame',
         mmr: 360,
-        tags: ["incidents", "postmortems", "learning"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should testing strategy evolve as systems scale?',
@@ -411,7 +411,7 @@
         c: 'Focus on contract tests and production verification',
         d: 'Shift to integration tests and observability',
         mmr: 370,
-        tags: ["testing", "scalability", "strategy"]
+        tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the primary goal of architecture reviews?',
@@ -420,7 +420,7 @@
         c: 'Share knowledge and improve design thinking across teams',
         d: 'Foster learning and raise design standards',
         mmr: 365,
-        tags: ["architecture", "reviews", "collaboration"]
+        tags: ["Culture & Team Effectiveness", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you approach disaster recovery planning?',
@@ -429,7 +429,7 @@
         c: 'Design for failure with continuous chaos engineering',
         d: 'Practice failure scenarios through game days',
         mmr: 375,
-        tags: ["disaster-recovery", "resilience", "testing"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'What is the most effective way to scale technical decision-making?',
@@ -438,7 +438,7 @@
         c: 'Establish clear principles and delegate with accountability',
         d: 'Distribute decisions through RFC process',
         mmr: 370,
-        tags: ["decision-making", "scaling", "governance"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should cost optimization be balanced with innovation?',
@@ -447,7 +447,7 @@
         c: 'Make cost visible and empower teams to make informed tradeoffs',
         d: 'Create cost awareness and budget accountability',
         mmr: 365,
-        tags: ["cost", "optimization", "innovation"]
+        tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
     {
         question: 'What is the key consideration in designing event-driven architectures at scale?',
@@ -456,7 +456,7 @@
         c: 'Maintaining causality and handling eventual consistency',
         d: 'Event ordering and at-least-once delivery',
         mmr: 380,
-        tags: ["event-driven", "architecture", "consistency"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should technical debt be prevented in growing codebases?',
@@ -465,7 +465,7 @@
         c: 'Design systems and incentives that naturally resist entropy',
         d: 'Build quality into development workflow',
         mmr: 370,
-        tags: ["technical-debt", "prevention", "systems-thinking"]
+        tags: ["Platform & Developer Experience", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the primary challenge in polyglot persistence strategies?',
@@ -474,7 +474,7 @@
         c: 'Operational complexity and data consistency across systems',
         d: 'Managing multiple database technologies',
         mmr: 375,
-        tags: ["polyglot", "data", "complexity"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should you evaluate the success of technical leadership?',
@@ -483,7 +483,7 @@
         c: 'Impact on team effectiveness and organizational capability',
         d: 'Multiplier effect on team productivity',
         mmr: 360,
-        tags: ["leadership", "evaluation", "impact"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the best approach to managing dependencies between teams?',
@@ -492,7 +492,7 @@
         c: 'Design for loose coupling with clear ownership and SLAs',
         d: 'Define service contracts and communication protocols',
         mmr: 365,
-        tags: ["dependencies", "organization", "architecture"]
+        tags: ["Strategic Architecture & Systems Design", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should system boundaries be determined in microservices?',
@@ -501,7 +501,7 @@
         c: 'Aligned with domain boundaries and team ownership',
         d: 'Follow business domain and bounded contexts',
         mmr: 375,
-        tags: ["microservices", "boundaries", "ddd"]
+        tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the most critical aspect of platform API design?',
@@ -510,7 +510,7 @@
         c: 'Enabling self-service while preventing misuse',
         d: 'Developer experience with appropriate constraints',
         mmr: 370,
-        tags: ["platform", "api-design", "usability"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should technical strategy adapt to market changes?',
@@ -519,7 +519,7 @@
         c: 'Maintain strategic direction while adjusting tactics',
         d: 'Keep long-term vision flexible on short-term paths',
         mmr: 365,
-        tags: ["strategy", "adaptation", "planning"]
+        tags: ["Organization Strategy & Planning", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the key to maintaining velocity as codebase complexity grows?',
@@ -528,7 +528,7 @@
         c: 'Invest in reducing coupling and improving modularity',
         d: 'Continuous refactoring and architectural hygiene',
         mmr: 370,
-        tags: ["velocity", "complexity", "architecture"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should you approach technical debt in acquired companies?',
@@ -537,7 +537,7 @@
         c: 'Assess strategically and integrate incrementally',
         d: 'Evaluate impact and plan phased modernization',
         mmr: 375,
-        tags: ["m&a", "technical-debt", "integration"]
+        tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
     {
         question: 'What is the primary consideration for global data residency requirements?',
@@ -546,7 +546,7 @@
         c: 'Compliance while maintaining operational simplicity',
         d: 'Meeting legal requirements with data sovereignty',
         mmr: 370,
-        tags: ["compliance", "data-residency", "global"]
+        tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should infrastructure be designed for hybrid cloud environments?',
@@ -555,7 +555,7 @@
         c: 'Abstract infrastructure with portability where strategic',
         d: 'Use cloud-agnostic tools for critical workloads',
         mmr: 375,
-        tags: ["cloud", "hybrid", "infrastructure"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'What is the best approach to technical interviews for senior roles?',
@@ -564,7 +564,7 @@
         c: 'Assess problem-solving, communication, and architectural judgment',
         d: 'Evaluate systems thinking and collaboration skills',
         mmr: 360,
-        tags: ["hiring", "interviews", "assessment"]
+        tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
     {
         question: 'How should competing technical proposals be evaluated?',
@@ -573,7 +573,7 @@
         c: 'Define clear criteria and make decision transparent',
         d: 'Create objective scoring framework',
         mmr: 365,
-        tags: ["decision-making", "evaluation", "transparency"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the key principle in designing self-service platforms?',
@@ -582,7 +582,7 @@
         c: 'Make the right thing easy and the wrong thing hard',
         d: 'Enable developers with guardrails',
         mmr: 370,
-        tags: ["platform", "self-service", "design"]
+        tags: ["Platform & Developer Experience"]
     },
     {
         question: 'How should system performance baselines be established?',
@@ -591,7 +591,7 @@
         c: 'Derived from user experience requirements and business SLAs',
         d: 'Based on customer expectations and contracts',
         mmr: 365,
-        tags: ["performance", "baselines", "sla"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most important factor in organizational scaling?',
@@ -600,7 +600,7 @@
         c: 'Maintaining communication efficiency and shared context',
         d: 'Preserving culture through intentional practices',
         mmr: 370,
-        tags: ["scaling", "organization", "communication"]
+        tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
     {
         question: 'How should technical excellence be measured across teams?',
@@ -609,7 +609,7 @@
         c: 'System reliability, velocity, and learning culture',
         d: 'Outcome metrics and continuous learning',
         mmr: 365,
-        tags: ["excellence", "metrics", "culture"]
+        tags: ["Culture & Team Effectiveness", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the primary challenge in consensus-building for technical decisions?',
@@ -618,7 +618,7 @@
         c: 'Balancing inclusivity with decisiveness',
         d: 'Making timely decisions with broad input',
         mmr: 360,
-        tags: ["consensus", "decision-making", "leadership"]
+        tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should architectural evolution be managed over years?',
@@ -627,7 +627,7 @@
         c: 'Define vision with iterative steps and checkpoints',
         d: 'Set direction with incremental milestones',
         mmr: 375,
-        tags: ["architecture", "evolution", "planning"]
+        tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key to effective cross-team collaboration?',
@@ -636,7 +636,7 @@
         c: 'Clear interfaces and shared goals',
         d: 'Well-defined contracts and common objectives',
         mmr: 360,
-        tags: ["collaboration", "teams", "interfaces"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical vision be balanced with pragmatic delivery?',
@@ -645,7 +645,7 @@
         c: 'Make incremental progress toward vision while delivering value',
         d: 'Advance long-term goals through near-term wins',
         mmr: 370,
-        tags: ["vision", "pragmatism", "delivery"]
+        tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most critical aspect of data pipeline design at scale?',
@@ -654,7 +654,7 @@
         c: 'Idempotency and recoverability from failures',
         d: 'Retry logic and exactly-once processing',
         mmr: 375,
-        tags: ["data-pipelines", "scalability", "reliability"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should engineering culture be maintained during rapid growth?',
@@ -663,7 +663,7 @@
         c: 'Reinforce values through systems, practices, and visible leadership',
         d: 'Model values in hiring and promotion decisions',
         mmr: 365,
-        tags: ["culture", "growth", "leadership"]
+        tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the primary consideration when designing for multi-tenancy?',
@@ -672,7 +672,7 @@
         c: 'Balancing isolation with operational simplicity',
         d: 'Data separation without operational burden',
         mmr: 370,
-        tags: ["multi-tenancy", "architecture", "tradeoffs"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should infrastructure cost attribution be implemented?',
@@ -681,7 +681,7 @@
         c: 'Tag resources and allocate based on actual usage',
         d: 'Showback metrics with chargeback options',
         mmr: 360,
-        tags: ["cost", "attribution", "infrastructure"]
+        tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
     {
         question: 'What is the best approach to technical debt communication?',
@@ -690,7 +690,7 @@
         c: 'Visual dashboards tied to business metrics',
         d: 'Quantified impact with remediation roadmap',
         mmr: 365,
-        tags: ["technical-debt", "communication", "metrics"]
+        tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
     {
         question: 'How should service mesh adoption be approached?',
@@ -699,7 +699,7 @@
         c: 'Evaluate against specific pain points and adopt incrementally',
         d: 'Solve concrete problems not adopt technology',
         mmr: 375,
-        tags: ["service-mesh", "adoption", "evaluation"]
+        tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key principle in API gateway design?',
@@ -708,7 +708,7 @@
         c: 'Simple, focused responsibilities with clear ownership',
         d: 'Single responsibility per gateway layer',
         mmr: 370,
-        tags: ["api-gateway", "design", "simplicity"]
+        tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
     {
         question: 'How should system dependencies be documented and managed?',
@@ -717,7 +717,7 @@
         c: 'Living service catalogs with automated discovery',
         d: 'Automated service graph generation and updates',
         mmr: 365,
-        tags: ["dependencies", "documentation", "automation"]
+        tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the most effective way to reduce meeting overhead?',
@@ -726,7 +726,7 @@
         c: 'Clarify decision rights and default to async communication',
         d: 'Document decisions and use written updates',
         mmr: 355,
-        tags: ["meetings", "efficiency", "communication"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical standards be enforced at scale?',
@@ -735,7 +735,7 @@
         c: 'Automated tooling with clear exceptions process',
         d: 'Build enforcement into CI/CD pipelines',
         mmr: 370,
-        tags: ["standards", "enforcement", "automation"]
+        tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
     {
         question: 'What is the primary challenge in designing for extensibility?',
@@ -744,7 +744,7 @@
         c: 'Balancing flexibility with simplicity',
         d: 'Anticipating needs without over-abstracting',
         mmr: 365,
-        tags: ["extensibility", "design", "tradeoffs"]
+        tags: ["Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should platform roadmaps be prioritized?',
@@ -753,7 +753,7 @@
         c: 'Strategic leverage and adoption potential',
         d: 'Value delivery and ecosystem maturity',
         mmr: 370,
-        tags: ["platform", "roadmap", "prioritization"]
+        tags: ["Organization Strategy & Planning", "Platform & Developer Experience"]
     },
     {
         question: 'What is the key to successful technical partnerships with vendors?',
@@ -762,7 +762,7 @@
         c: 'Aligning on mutual success and maintaining open communication',
         d: 'Shared accountability and transparency',
         mmr: 360,
-        tags: ["partnerships", "vendors", "relationships"]
+        tags: ["Organization Strategy & Planning", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should data quality be ensured in distributed systems?',
@@ -771,7 +771,7 @@
         c: 'Contract testing and data lineage tracking',
         d: 'Schema validation and data observability',
         mmr: 375,
-        tags: ["data-quality", "distributed-systems", "testing"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the most important factor in API rate limiting design?',
@@ -780,7 +780,7 @@
         c: 'Fair access while protecting service stability',
         d: 'Prevent abuse without hurting legitimate users',
         mmr: 365,
-        tags: ["rate-limiting", "api", "fairness"]
+        tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should system health be defined and measured?',
@@ -789,7 +789,7 @@
         c: 'User-facing SLIs aligned with business outcomes',
         d: 'Customer experience metrics and availability',
         mmr: 370,
-        tags: ["health", "sli", "metrics"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the best approach to technical debt in monolithic applications?',
@@ -798,7 +798,7 @@
         c: 'Strategic strangler pattern with measured progress',
         d: 'Incremental extraction with business value',
         mmr: 375,
-        tags: ["technical-debt", "monolith", "migration"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should cloud migration strategy be developed?',
@@ -807,7 +807,7 @@
         c: 'Prioritize by business value and technical feasibility',
         d: 'Assess workloads for lift-shift vs replatform',
         mmr: 370,
-        tags: ["cloud-migration", "strategy", "prioritization"]
+        tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the primary consideration for chaos engineering implementation?',
@@ -816,7 +816,7 @@
         c: 'Building confidence through controlled experiments',
         d: 'Progressive failure injection with hypotheses',
         mmr: 375,
-        tags: ["chaos-engineering", "reliability", "testing"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical writing quality be improved organization-wide?',
@@ -825,7 +825,7 @@
         c: 'Templates, examples, and feedback culture',
         d: 'Documentation champions and peer review',
         mmr: 360,
-        tags: ["documentation", "communication", "quality"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the key to effective incident management?',
@@ -834,7 +834,7 @@
         c: 'Clear roles and blameless culture',
         d: 'Incident commander model and postmortems',
         mmr: 365,
-        tags: ["incidents", "management", "culture"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should feature flags be managed at scale?',
@@ -843,7 +843,7 @@
         c: 'Lifecycle management with automated cleanup',
         d: 'Expiration policies and removal tracking',
         mmr: 370,
-        tags: ["feature-flags", "management", "lifecycle"]
+        tags: ["Platform & Developer Experience", "Risk Management & Governance"]
     },
     {
         question: 'What is the most important aspect of developer experience?',
@@ -852,7 +852,7 @@
         c: 'Removing friction from common workflows',
         d: 'Fast feedback loops and low cognitive load',
         mmr: 365,
-        tags: ["developer-experience", "productivity", "tools"]
+        tags: ["Platform & Developer Experience"]
     },
     {
         question: 'How should architectural decisions be documented?',
@@ -861,7 +861,7 @@
         c: 'Architecture Decision Records with context and rationale',
         d: 'ADRs capturing trade-offs and alternatives considered',
         mmr: 360,
-        tags: ["documentation", "adr", "decisions"]
+        tags: ["Communications & Stakeholder Management", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the primary challenge in stream processing at scale?',
@@ -870,7 +870,7 @@
         c: 'State management and exactly-once semantics',
         d: 'Windowing and out-of-order event handling',
         mmr: 380,
-        tags: ["stream-processing", "scalability", "consistency"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should system migrations be validated?',
@@ -879,7 +879,7 @@
         c: 'Dark traffic and parallel runs with metrics comparison',
         d: 'Shadow mode and incremental cutover',
         mmr: 375,
-        tags: ["migration", "validation", "testing"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'What is the best approach to database schema evolution?',
@@ -888,7 +888,7 @@
         c: 'Backward compatible changes with expand-contract pattern',
         d: 'Additive changes with graceful rollback',
         mmr: 370,
-        tags: ["database", "schema-evolution", "compatibility"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should success metrics for platform teams be defined?',
@@ -897,7 +897,7 @@
         c: 'Product team velocity and satisfaction',
         d: 'Developer productivity and platform usage',
         mmr: 365,
-        tags: ["platform", "metrics", "success"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key consideration in designing for operational simplicity?',
@@ -906,7 +906,7 @@
         c: 'Making systems easy to understand and debug',
         d: 'Prioritizing debuggability and operational clarity',
         mmr: 370,
-        tags: ["operations", "simplicity", "design"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should technical influence be built across an organization?',
@@ -915,7 +915,7 @@
         c: 'Consistent delivery and helping others succeed',
         d: 'Earning credibility through results and support',
         mmr: 360,
-        tags: ["influence", "leadership", "trust"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the most effective way to onboard senior engineers?',
@@ -924,7 +924,7 @@
         c: 'Progressively responsible tasks with mentorship',
         d: 'Graduated ownership with coaching support',
         mmr: 355,
-        tags: ["onboarding", "senior-engineers", "mentorship"]
+        tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
     {
         question: 'How should API breaking changes be managed?',
@@ -933,7 +933,7 @@
         c: 'Long deprecation periods with clear migration paths',
         d: 'Multi-version support during transitions',
         mmr: 365,
-        tags: ["api", "breaking-changes", "migration"]
+        tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
     {
         question: 'What is the primary goal of platform governance?',
@@ -942,7 +942,7 @@
         c: 'Enabling innovation while managing risk',
         d: 'Balancing autonomy with consistency',
         mmr: 370,
-        tags: ["governance", "platform", "innovation"]
+        tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
     {
         question: 'How should disaster recovery testing be approached?',
@@ -951,7 +951,7 @@
         c: 'Regular partial tests with game days',
         d: 'Chaos engineering and failover drills',
         mmr: 375,
-        tags: ["disaster-recovery", "testing", "resilience"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'What is the key to effective technical mentorship?',
@@ -960,7 +960,7 @@
         c: 'Asking questions that develop problem-solving skills',
         d: 'Coaching through guided discovery',
         mmr: 360,
-        tags: ["mentorship", "coaching", "development"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should service dependencies be managed to prevent cascading failures?',
@@ -969,7 +969,7 @@
         c: 'Circuit breakers and graceful degradation',
         d: 'Bulkheads and failure isolation patterns',
         mmr: 375,
-        tags: ["dependencies", "resilience", "failures"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the most important factor in database selection?',
@@ -978,7 +978,7 @@
         c: 'Operational maturity and team expertise',
         d: 'Team capability and operational requirements',
         mmr: 370,
-        tags: ["database", "selection", "operations"]
+        tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should technical presentations be structured for executive audiences?',
@@ -987,7 +987,7 @@
         c: 'Business impact first with supporting technical details',
         d: 'Lead with outcomes and recommendations',
         mmr: 365,
-        tags: ["communication", "executives", "presentations"]
+        tags: ["Communications & Stakeholder Management"]
     },
     {
         question: 'What is the primary challenge in managing technical complexity?',
@@ -996,7 +996,7 @@
         c: 'Emergent behavior from interactions',
         d: 'Non-linear effects across components',
         mmr: 375,
-        tags: ["complexity", "systems-thinking", "management"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should cross-team standards be established?',
@@ -1005,7 +1005,7 @@
         c: 'Collaborative working groups with clear decision process',
         d: 'RFC process with stakeholder input',
         mmr: 360,
-        tags: ["standards", "collaboration", "governance"]
+        tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the key consideration in microservices testing strategy?',
@@ -1014,7 +1014,7 @@
         c: 'Contract tests and production monitoring',
         d: 'API contracts with synthetic monitoring',
         mmr: 370,
-        tags: ["testing", "microservices", "strategy"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should platform adoption be measured?',
@@ -1023,7 +1023,7 @@
         c: 'Value delivered and team satisfaction',
         d: 'Developer happiness and business outcomes',
         mmr: 365,
-        tags: ["platform", "adoption", "metrics"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most effective approach to reducing alert fatigue?',
@@ -1032,7 +1032,7 @@
         c: 'Actionable alerts tied to customer impact',
         d: 'High signal-to-noise ratio alerts',
         mmr: 370,
-        tags: ["alerting", "operations", "fatigue"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical strategy be communicated to engineering teams?',
@@ -1041,7 +1041,7 @@
         c: 'Regular updates with clear connection to daily work',
         d: 'Continuous context through multiple channels',
         mmr: 360,
-        tags: ["strategy", "communication", "teams"]
+        tags: ["Communications & Stakeholder Management", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the primary goal of API documentation?',
@@ -1050,7 +1050,7 @@
         c: 'Enable successful integration with minimal support',
         d: 'Self-service onboarding for developers',
         mmr: 365,
-        tags: ["documentation", "api", "usability"]
+        tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should service ownership be defined?',
@@ -1059,7 +1059,7 @@
         c: 'Clear accountability for reliability and evolution',
         d: 'End-to-end responsibility for service lifecycle',
         mmr: 370,
-        tags: ["ownership", "services", "accountability"]
+        tags: ["Culture & Team Effectiveness", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the key to sustainable on-call rotations?',
@@ -1068,7 +1068,7 @@
         c: 'Reducing toil and meaningful escalation policies',
         d: 'Automation and reasonable workload',
         mmr: 365,
-        tags: ["on-call", "operations", "sustainability"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical debt be factored into project estimates?',
@@ -1077,7 +1077,7 @@
         c: 'Explicitly identify and communicate impact',
         d: 'Surface hidden costs to stakeholders',
         mmr: 360,
-        tags: ["technical-debt", "estimation", "planning"]
+        tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
     {
         question: 'What is the most important aspect of cache invalidation strategy?',
@@ -1086,7 +1086,7 @@
         c: 'Consistency guarantees matching business requirements',
         d: 'TTL strategy aligned with data freshness needs',
         mmr: 370,
-        tags: ["caching", "invalidation", "consistency"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should system bottlenecks be identified?',
@@ -1095,7 +1095,7 @@
         c: 'End-to-end tracing with request flow analysis',
         d: 'Profiling production workloads under load',
         mmr: 375,
-        tags: ["performance", "bottlenecks", "analysis"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the primary consideration for event schema design?',
@@ -1104,7 +1104,7 @@
         c: 'Evolvability and backward compatibility',
         d: 'Schema versioning and additive changes only',
         mmr: 370,
-        tags: ["events", "schema", "evolution"]
+        tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
     {
         question: 'How should infrastructure automation be prioritized?',
@@ -1113,7 +1113,7 @@
         c: 'Focus on high-frequency, high-risk operations',
         d: 'Automate painful repetitive tasks first',
         mmr: 365,
-        tags: ["automation", "infrastructure", "prioritization"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key to effective incident communication?',
@@ -1122,7 +1122,7 @@
         c: 'Clear status and impact for different audiences',
         d: 'Timely updates tailored to stakeholders',
         mmr: 360,
-        tags: ["incidents", "communication", "stakeholders"]
+        tags: ["Communications & Stakeholder Management", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should team API contracts be maintained?',
@@ -1131,7 +1131,7 @@
         c: 'Versioned specifications with automated testing',
         d: 'OpenAPI specs with contract tests',
         mmr: 370,
-        tags: ["contracts", "api", "testing"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the most effective way to reduce deployment risk?',
@@ -1140,7 +1140,7 @@
         c: 'Small, frequent deployments with quick rollback',
         d: 'Progressive rollout with feature flags',
         mmr: 375,
-        tags: ["deployment", "risk", "continuous-delivery"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'How should observability be balanced with cost?',
@@ -1149,7 +1149,7 @@
         c: 'Focus on actionable signals tied to business SLOs',
         d: 'Sample high-cardinality data strategically',
         mmr: 370,
-        tags: ["observability", "cost", "optimization"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary challenge in designing for multi-cloud?',
@@ -1158,7 +1158,7 @@
         c: 'Abstraction complexity versus cloud-specific optimization',
         d: 'Portable abstractions vs native features',
         mmr: 380,
-        tags: ["multi-cloud", "architecture", "tradeoffs"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should engineering metrics be used?',
@@ -1167,7 +1167,7 @@
         c: 'System improvement and learning',
         d: 'Continuous improvement not evaluation',
         mmr: 365,
-        tags: ["metrics", "measurement", "culture"]
+        tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key principle in building resilient distributed systems?',
@@ -1176,7 +1176,7 @@
         c: 'Design for failure and graceful degradation',
         d: 'Assume failure and design recovery paths',
         mmr: 375,
-        tags: ["resilience", "distributed-systems", "design"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should platform deprecations be communicated?',
@@ -1185,7 +1185,7 @@
         c: 'Long runway with migration support and clear timeline',
         d: 'Multi-phase sunset with active migration help',
         mmr: 370,
-        tags: ["platform", "deprecation", "communication"]
+        tags: ["Communications & Stakeholder Management", "Platform & Developer Experience"]
     },
     {
         question: 'What is the most important factor in API consistency?',
@@ -1194,7 +1194,7 @@
         c: 'Predictable patterns across your organization',
         d: 'Design guidelines and style guides',
         mmr: 365,
-        tags: ["api", "consistency", "design"]
+        tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should system capacity be planned for black swan events?',
@@ -1203,7 +1203,7 @@
         c: 'Elastic scaling with safety buffers and load shedding',
         d: 'Graceful degradation under extreme load',
         mmr: 375,
-        tags: ["capacity-planning", "resilience", "scalability"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'What is the primary goal of engineering enablement teams?',
@@ -1212,7 +1212,7 @@
         c: 'Multiplying productivity across product teams',
         d: 'Force multipliers for engineering org',
         mmr: 370,
-        tags: ["enablement", "productivity", "platform"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'How should technical decisions be made under uncertainty?',
@@ -1221,7 +1221,7 @@
         c: 'Make reversible decisions quickly, irreversible decisions carefully',
         d: 'Two-way doors fast, one-way doors slow',
         mmr: 365,
-        tags: ["decision-making", "uncertainty", "judgment"]
+        tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key to maintaining architectural consistency?',
@@ -1230,7 +1230,7 @@
         c: 'Shared principles and patterns with clear rationale',
         d: 'Living architecture guidelines and reviews',
         mmr: 370,
-        tags: ["architecture", "consistency", "principles"]
+        tags: ["Strategic Architecture & Systems Design", "Communications & Stakeholder Management"]
     },
     {
         question: 'How should infrastructure costs be optimized without sacrificing reliability?',
@@ -1239,7 +1239,7 @@
         c: 'Right-size based on actual usage patterns and load testing',
         d: 'Match resources to actual workloads',
         mmr: 365,
-        tags: ["cost-optimization", "reliability", "infrastructure"]
+        tags: ["Organization Strategy & Planning", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the most effective approach to technical debt awareness?',
@@ -1248,7 +1248,7 @@
         c: 'Continuous visibility through dashboards and team discussions',
         d: 'Track and communicate debt actively',
         mmr: 360,
-        tags: ["technical-debt", "awareness", "transparency"]
+        tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
     {
         question: 'How should platform teams balance innovation with stability?',
@@ -1257,7 +1257,7 @@
         c: 'Separate channels for stable and experimental features',
         d: 'Alpha/beta/GA tiers with SLAs',
         mmr: 370,
-        tags: ["platform", "innovation", "stability"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary consideration in designing for accessibility at scale?',
@@ -1266,7 +1266,7 @@
         c: 'Building accessibility into platform and design systems',
         d: 'Shift-left with built-in compliance',
         mmr: 375,
-        tags: ["accessibility", "platform", "design-systems"]
+        tags: ["Platform & Developer Experience", "Risk Management & Governance"]
     },
     {
         question: 'How should system architecture be documented for new team members?',
@@ -1275,7 +1275,7 @@
         c: 'Progressive disclosure from high-level to detailed views',
         d: 'Layered diagrams with drill-down capability',
         mmr: 360,
-        tags: ["documentation", "architecture", "onboarding"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the key to successful large-scale refactoring?',
@@ -1284,7 +1284,7 @@
         c: 'Incremental migration with metrics and rollback capability',
         d: 'Strangler pattern with parallel operation',
         mmr: 375,
-        tags: ["refactoring", "migration", "risk"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should engineering career ladders be designed?',
@@ -1293,7 +1293,7 @@
         c: 'Multiple paths valuing different types of impact',
         d: 'IC and management tracks with equivalence',
         mmr: 365,
-        tags: ["career-development", "ladders", "growth"]
+        tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most important aspect of distributed tracing implementation?',
@@ -1302,7 +1302,7 @@
         c: 'Correlation across service boundaries with sampling',
         d: 'Request flow visibility with tail-based sampling',
         mmr: 370,
-        tags: ["tracing", "distributed-systems", "observability"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'How should platform SLAs be set?',
@@ -1311,7 +1311,7 @@
         c: 'Based on customer needs with margin for dependencies',
         d: 'Derived from downstream requirements plus buffer',
         mmr: 365,
-        tags: ["sla", "platform", "reliability"]
+        tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary challenge in organizational knowledge sharing?',
@@ -1320,7 +1320,7 @@
         c: 'Making information discoverable and kept current',
         d: 'Findability and freshness of documentation',
         mmr: 360,
-        tags: ["knowledge-sharing", "documentation", "culture"]
+        tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should technical leadership be developed in senior engineers?',
@@ -1329,7 +1329,7 @@
         c: 'Increasing scope with mentorship and feedback',
         d: 'Delegation with coaching and growth projects',
         mmr: 370,
-        tags: ["leadership-development", "mentorship", "growth"]
+        tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the key consideration in API rate limit design?',
@@ -1338,7 +1338,7 @@
         c: 'Fair access while protecting system stability',
         d: 'Quota allocation preventing abuse',
         mmr: 365,
-        tags: ["rate-limiting", "api", "fairness"]
+        tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
     {
         question: 'How should system health checks be designed?',
@@ -1347,7 +1347,7 @@
         c: 'Tiered checks reflecting actual dependency health',
         d: 'Shallow and deep checks with circuit breakers',
         mmr: 370,
-        tags: ["health-checks", "monitoring", "design"]
+        tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
     {
         question: 'What is the most effective way to build technical credibility?',
@@ -1356,7 +1356,7 @@
         c: 'Consistent delivery and helping others succeed',
         d: 'Track record of results and good decisions',
         mmr: 360,
-        tags: ["credibility", "influence", "leadership"]
+        tags: ["Technical Leadership & Influence"]
     },
     {
         question: 'How should data retention policies be determined?',
@@ -1365,7 +1365,7 @@
         c: 'Balance compliance, cost, and analytical value',
         d: 'Legal requirements with business needs',
         mmr: 365,
-        tags: ["data-retention", "compliance", "cost"]
+        tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary goal of architecture review processes?',
@@ -1374,7 +1374,7 @@
         c: 'Knowledge sharing and identifying risks early',
         d: 'Learning and risk mitigation',
         mmr: 370,
-        tags: ["architecture-review", "collaboration", "quality"]
+        tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should platform evolution be balanced with customer needs?',
@@ -1383,7 +1383,7 @@
         c: 'Strategic roadmap informed by customer feedback',
         d: 'Vision balanced with user requirements',
         mmr: 365,
-        tags: ["platform", "evolution", "customers"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the key to effective root cause analysis?',
@@ -1392,7 +1392,7 @@
         c: 'Understanding systemic factors and contributing conditions',
         d: 'Five whys to underlying causes',
         mmr: 370,
-        tags: ["rca", "incidents", "learning"]
+        tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should engineering standards balance consistency with innovation?',
@@ -1401,7 +1401,7 @@
         c: 'Standards for commodity, flexibility for differentiation',
         d: 'Paved roads for common paths',
         mmr: 365,
-        tags: ["standards", "innovation", "balance"]
+        tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
     {
         question: 'What is the most important factor in service boundary design?',
@@ -1410,7 +1410,7 @@
         c: 'Domain boundaries and change patterns',
         d: 'Bounded contexts and team ownership',
         mmr: 375,
-        tags: ["service-boundaries", "ddd", "architecture"]
+        tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
     {
         question: 'How should system complexity be measured?',
@@ -1419,7 +1419,7 @@
         c: 'Coupling, cognitive load, and operational burden',
         d: 'Cyclomatic complexity and dependencies',
         mmr: 370,
-        tags: ["complexity", "metrics", "measurement"]
+        tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
     {
         question: 'What is the primary consideration in designing audit logging?',
@@ -1428,7 +1428,7 @@
         c: 'Balance compliance needs with storage costs and privacy',
         d: 'Regulatory requirements with data protection',
         mmr: 365,
-        tags: ["audit-logging", "compliance", "privacy"]
+        tags: ["Risk Management & Governance"]
     },
     {
         question: 'How should technical strategy respond to competitive threats?',
@@ -1437,7 +1437,7 @@
         c: 'Maintain strategic focus while adapting tactics',
         d: 'Hold vision while adjusting execution',
         mmr: 370,
-        tags: ["strategy", "competition", "adaptation"]
+        tags: ["Organization Strategy & Planning", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the key to maintaining system quality under pressure?',
@@ -1446,7 +1446,7 @@
         c: 'Strong engineering culture and automated guardrails',
         d: 'Quality built into process not inspected in',
         mmr: 375,
-        tags: ["quality", "culture", "pressure"]
+        tags: ["Culture & Team Effectiveness", "Platform & Developer Experience"]
     },
     {
         question: 'How should staff engineers spend their time?',
@@ -1455,7 +1455,7 @@
         c: 'Balance of technical work, mentorship, and strategic influence',
         d: 'Leverage through others and systems',
         mmr: 360,
-        tags: ["time-management", "staff-engineer", "priorities"]
+        tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the most effective approach to preventing production incidents?',
@@ -1464,7 +1464,7 @@
         c: 'Defense in depth with multiple failure prevention layers',
         d: 'Redundancy and progressive rollout',
         mmr: 375,
-        tags: ["prevention", "incidents", "reliability"]
+        tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
     {
         question: 'How should platform maturity be assessed?',
@@ -1473,7 +1473,7 @@
         c: 'Self-service capability and operational stability',
         d: 'Developer experience and reliability metrics',
         mmr: 370,
-        tags: ["platform", "maturity", "assessment"]
+        tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
     {
         question: 'What is the primary challenge in global system design?',
@@ -1482,7 +1482,7 @@
         c: 'Balancing local requirements with global consistency',
         d: 'Data sovereignty with unified experience',
         mmr: 380,
-        tags: ["global", "architecture", "complexity"]
+        tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
     {
         question: 'How should engineering values be reinforced?',
@@ -1491,7 +1491,7 @@
         c: 'Consistently applied in decisions and recognition',
         d: 'Modeled in actions and rewarded explicitly',
         mmr: 365,
-        tags: ["values", "culture", "reinforcement"]
+        tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
     {
         question: 'What is the key to sustainable technical excellence?',
@@ -1500,7 +1500,7 @@
         c: 'Systems that make excellence easy and sustainable',
         d: 'Pit of success not path to failure',
         mmr: 370,
-        tags: ["excellence", "sustainability", "systems-thinking"]
+        tags: ["Culture & Team Effectiveness", "Platform & Developer Experience"]
     }
 ];
 
