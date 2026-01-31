@@ -18,7 +18,7 @@ class Questioner {
     currentQuestionIdxOrdering = 0;
     currentQuestion;
     constructor() {
-        let numberOfQuestions = 200;
+        let numberOfQuestions = 160;
         for (let i = 0; i < numberOfQuestions; i++) {
             this.easy.push(new question_1.Question(junior_dev_1.default[i].question, [junior_dev_1.default[i].a, junior_dev_1.default[i].b, junior_dev_1.default[i].c, junior_dev_1.default[i].d], junior_dev_1.default[i].mmr || 100, junior_dev_1.default[i].tags || []));
             this.medium.push(new question_1.Question(mid_level_dev_1.default[i].question, [mid_level_dev_1.default[i].a, mid_level_dev_1.default[i].b, mid_level_dev_1.default[i].c, mid_level_dev_1.default[i].d], mid_level_dev_1.default[i].mmr || 200, mid_level_dev_1.default[i].tags || []));
