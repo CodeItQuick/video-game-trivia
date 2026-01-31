@@ -40,7 +40,7 @@ const requestNewInstance = async () => {
 <template>
   <div class="p-4 text-center">
     <h1 class="text-3xl font-bold mb-4">Game Over! Congratulations {{ currentPlayer }}!</h1>
-    <p class="text-xl my-4">You completed the Dota 2 IQ Test with 10/10 correct answers!</p>
+    <p class="text-xl my-4">You completed the Dota 2 IQ Test by answering 10 questions!</p>
 
     <div class="my-8 p-6 bg-white bg-opacity-5 rounded-lg">
       <p class="text-base text-gray-400 mb-2">Your Final MMR:</p>

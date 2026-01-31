@@ -68,7 +68,7 @@ class Game {
         if (currentQuestion) {
             this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
         }
-        this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.mmr));
+        this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr));
     }
     askQuestion() {
         let currentPlayer = this.turn.retrieveCurrentPlayer();

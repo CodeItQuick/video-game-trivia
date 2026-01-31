@@ -5,6 +5,7 @@ export class Player {
     public name: string;
     public mmr: number = 2000;  // Start at 2000 MMR (standard Dota 2 starting MMR)
     public correctAnswers: number = 0;
+    public totalQuestionsAnswered: number = 0;
     public place: number = 0;
 
     constructor(name: string) {
@@ -20,16 +21,18 @@ export class Player {
     }
 
     public hasPlayerWon(): boolean {
-        return this.correctAnswers >= 10;
+        return this.totalQuestionsAnswered >= 10;
     }
 
     public addCorrectAnswer(questionMmr: number): void {
         this.correctAnswers++;
+        this.totalQuestionsAnswered++;
         // Award MMR based on the question's specific MMR value
         this.mmr += questionMmr;
     }
 
     public deductPenalty(questionMmr: number): void {
+        this.totalQuestionsAnswered++;
         // Deduct 50% (1/2) of what they would have earned
         this.mmr -= questionMmr / 2;
     }

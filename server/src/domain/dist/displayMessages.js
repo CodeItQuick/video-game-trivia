@@ -8,8 +8,8 @@ class DisplayMessages {
     displayPlayerLocation(playerName, playerPlace) {
         return playerName + "'s new location is " + playerPlace;
     }
-    displayRewardPlayer(playerName, correctAnswers, mmr) {
-        return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
+    displayRewardPlayer(playerName, correctAnswers, totalAnswered, mmr) {
+        return playerName + " now has " + correctAnswers + "/" + totalAnswered + " correct answers (MMR: " + mmr + ")";
     }
     displayPenaltyMessage(playerName, mmr, difficulty) {
         const penaltyAmount = difficulty === 'easy' ? 25 : difficulty === 'medium' ? 50 : difficulty === 'hard' ? 75 : 100;

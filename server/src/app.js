@@ -36,9 +36,15 @@ fastify.get('/api/end-turn', async function (request, reply) {
         game.rotatePlayer();
     }
 
-    const currentPlayer = game.currentPlayer()?.name;
+    const currentPlayer = game.currentPlayer();
 
-    reply.send({ currentPlayer, correctAnswer })
+    reply.send({
+        currentPlayer: currentPlayer?.name,
+        correctAnswer,
+        totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered || 0,
+        currentPlayerCoins: currentPlayer?.correctAnswers || 0,
+        currentPlayerMMR: currentPlayer?.mmr || 2000
+    })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerOne = request.query?.playerOne || "Jeff";
@@ -52,8 +58,14 @@ fastify.get('/api/ask-question', async function (request, reply) {
         question.category = askCategory
         question.question = askQuestion;
     }
-    const currentPlayer = game.currentPlayer()?.name;
-    reply.send({ ...question, currentPlayer })
+    const currentPlayer = game.currentPlayer();
+    reply.send({
+        ...question,
+        currentPlayer: currentPlayer?.name,
+        totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered || 0,
+        currentPlayerCoins: currentPlayer?.correctAnswers || 0,
+        currentPlayerMMR: currentPlayer?.mmr || 2000
+    })
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
@@ -75,6 +87,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         } else {
             correctAnswer = false;
             game.wrongAnswer();
+            winner = game.currentPlayerWon(); // Check winner after wrong answer too
         }
 
     }
@@ -84,6 +97,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         gameOver: winner,
         currentPlayer: currentPlayer?.name,
         currentPlayerCoins: currentPlayer?.correctAnswers,
+        totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered,
         currentPlayerMMR: currentPlayer?.mmr,
         correctAnswer
     })

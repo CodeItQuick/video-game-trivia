@@ -3,7 +3,7 @@
     <div class="flex m-4 justify-end mx-auto">
       <SimpleCard
         :title="gameInstance ? 'Game Lobby' : 'Dota 2 IQ Test'"
-        :description="!gameInstance ? 'Test your Dota 2 knowledge! Answer 10 questions correctly to complete the test and earn MMR.' : ''"
+        :description="!gameInstance ? 'Test your Dota 2 knowledge! Answer 10 questions to complete the test and earn your MMR ranking.' : ''"
         :show-read-more="false"
         :show-header="true"
       >

@@ -8,8 +8,8 @@ export class DisplayMessages {
     }
 
 
-    public displayRewardPlayer(playerName: string, correctAnswers: number, mmr: number) {
-        return playerName + " now has " + correctAnswers + " correct answers (MMR: " + mmr + ")";
+    public displayRewardPlayer(playerName: string, correctAnswers: number, totalAnswered: number, mmr: number) {
+        return playerName + " now has " + correctAnswers + "/" + totalAnswered + " correct answers (MMR: " + mmr + ")";
     }
 
     public displayPenaltyMessage(playerName: string, mmr: number, difficulty: string) {

@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
 import { ref, watch } from 'vue';
-import ButtonGroup from "@/components/components/buttonGroup.vue";
+import ButtonGroup from './components/buttonGroup.vue';
 
 const props = defineProps<{
   initialPlayer: string;
@@ -17,6 +17,7 @@ const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
 const correctAnswer = ref<boolean | undefined>(undefined);
 const currentPlayerCoins = ref(0);
+const totalQuestionsAnswered = ref(0);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 
@@ -25,6 +26,9 @@ const askQuestion = async () => {
   console.log(askQuestionResponse);
   currentCategory.value = askQuestionResponse?.category || '';
   currentQuestion.value = askQuestionResponse?.question || '';
+  totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
+  currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
+  currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
 };
 
 const answerQuestion = async (answerIdx: number) => {
@@ -40,6 +44,7 @@ const answerQuestion = async (answerIdx: number) => {
   turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
+  totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
   currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
 };
 
@@ -49,6 +54,9 @@ const endTurn = async () => {
 
   currentPlayer.value = rotatedPlayer?.currentPlayer;
   correctAnswer.value = rotatedPlayer.correctAnswer;
+  totalQuestionsAnswered.value = rotatedPlayer?.totalQuestionsAnswered || 0;
+  currentPlayerCoins.value = rotatedPlayer?.currentPlayerCoins || 0;
+  currentPlayerMMR.value = rotatedPlayer?.currentPlayerMMR || 2000;
   turn.value = 'start';
 };
 
@@ -68,7 +76,8 @@ watch(turn, async () => {
   <div class="game-play">
     <h1>Dota 2 IQ Test - {{ currentPlayer }}</h1>
     <div class="score-display">
-      <span>Correct Answers: {{ currentPlayerCoins }}/10</span>
+      <span>Questions: {{ totalQuestionsAnswered }}/10</span>
+      <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
       <span class="mmr">MMR: {{ currentPlayerMMR }}</span>
     </div>
 
@@ -91,7 +100,7 @@ watch(turn, async () => {
             direction="vertical"
             max-width="max-w-2xl"
             gap="gap-y-3"
-            @button-click="(id: number) => answerQuestion(Number(id))"
+            @button-click="(id: string) => answerQuestion(Number(id))"
         />
       </div>
     </div>
@@ -100,11 +109,11 @@ watch(turn, async () => {
     <div v-if="turn === 'answered'" class="turn-result">
       <div class="result-message" :class="{ 'correct-answer': correctAnswer, 'wrong-answer': !correctAnswer }">
         {{ correctAnswer
-          ? `You got the question right! ${currentPlayerCoins}/10 correct (MMR: ${currentPlayerMMR})`
-          : 'You got the question wrong!'
+          ? `Correct! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
+          : `Wrong! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
         }}
       </div>
-      <button class="bg-gray-600 text-white hover:bg-gray-700 border-gray-600" type="button" @click="endTurn">3: End Turn</button>
+      <button class="bg-gray-600 text-white hover:bg-gray-700 border-gray-600" type="button" @click="endTurn">Next Question</button>
     </div>
   </div>
 </template>
