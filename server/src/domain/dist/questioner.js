@@ -5,10 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Questioner = void 0;
 const question_1 = require("./question");
-const easy_1 = __importDefault(require("./general_questions/easy"));
-const medium_1 = __importDefault(require("./general_questions/medium"));
-const hard_1 = __importDefault(require("./general_questions/hard"));
-const extreme_1 = __importDefault(require("./general_questions/extreme"));
+const junior_dev_1 = __importDefault(require("./dev_questions/junior_dev"));
+const mid_level_dev_1 = __importDefault(require("./dev_questions/mid_level_dev"));
+const senior_dev_1 = __importDefault(require("./dev_questions/senior_dev"));
+const staff_dev_1 = __importDefault(require("./dev_questions/staff_dev"));
 // entity, has behaviour
 class Questioner {
     easy = new Array();
@@ -20,10 +20,10 @@ class Questioner {
     constructor() {
         let numberOfQuestions = 200;
         for (let i = 0; i < numberOfQuestions; i++) {
-            this.easy.push(new question_1.Question(easy_1.default[i].question, [easy_1.default[i].a, easy_1.default[i].b, easy_1.default[i].c, easy_1.default[i].d], easy_1.default[i].mmr || 100, easy_1.default[i].tags || []));
-            this.medium.push(new question_1.Question(medium_1.default[i].question, [medium_1.default[i].a, medium_1.default[i].b, medium_1.default[i].c, medium_1.default[i].d], medium_1.default[i].mmr || 200, medium_1.default[i].tags || []));
-            this.hard.push(new question_1.Question(hard_1.default[i].question, [hard_1.default[i].a, hard_1.default[i].b, hard_1.default[i].c, hard_1.default[i].d], hard_1.default[i].mmr || 300, hard_1.default[i].tags || []));
-            this.extreme.push(new question_1.Question(extreme_1.default[i].question, [extreme_1.default[i].a, extreme_1.default[i].b, extreme_1.default[i].c, extreme_1.default[i].d], extreme_1.default[i].mmr || 400, extreme_1.default[i].tags || []));
+            this.easy.push(new question_1.Question(junior_dev_1.default[i].question, [junior_dev_1.default[i].a, junior_dev_1.default[i].b, junior_dev_1.default[i].c, junior_dev_1.default[i].d], junior_dev_1.default[i].mmr || 100, junior_dev_1.default[i].tags || []));
+            this.medium.push(new question_1.Question(mid_level_dev_1.default[i].question, [mid_level_dev_1.default[i].a, mid_level_dev_1.default[i].b, mid_level_dev_1.default[i].c, mid_level_dev_1.default[i].d], mid_level_dev_1.default[i].mmr || 200, mid_level_dev_1.default[i].tags || []));
+            this.hard.push(new question_1.Question(senior_dev_1.default[i].question, [senior_dev_1.default[i].a, senior_dev_1.default[i].b, senior_dev_1.default[i].c, senior_dev_1.default[i].d], senior_dev_1.default[i].mmr || 300, senior_dev_1.default[i].tags || []));
+            this.extreme.push(new question_1.Question(staff_dev_1.default[i].question, [staff_dev_1.default[i].a, staff_dev_1.default[i].b, staff_dev_1.default[i].c, staff_dev_1.default[i].d], staff_dev_1.default[i].mmr || 400, staff_dev_1.default[i].tags || []));
         }
         // for (let i = numberOfQuestions; i < 500; i++) {
         //     this.easy.push(new Question("Easy Question " + i, ['a', 'b', 'c', 'd']));
@@ -91,16 +91,16 @@ class Questioner {
     }
     displayCategory(playerBoardPosition) {
         if (playerBoardPosition % 4 === 0) {
-            return "The category is Easy";
+            return "The category is Junior Developer";
         }
         if (playerBoardPosition % 4 === 1) {
-            return "The category is Medium";
+            return "The category is Mid-Level Developer";
         }
         if (playerBoardPosition % 4 === 2) {
-            return "The category is Hard";
+            return "The category is Senior Developer";
         }
         if (playerBoardPosition % 4 === 3) {
-            return "The category is Extreme";
+            return "The category is Staff Developer";
         }
         return "";
     }

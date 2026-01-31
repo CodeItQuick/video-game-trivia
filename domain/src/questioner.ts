@@ -1,8 +1,8 @@
 ﻿import {Question} from "./question";
-import easyQuestions from "./general_questions/easy";
-import mediumQuestions from "./general_questions/medium";
-import hardQuestions from "./general_questions/hard";
-import extremeQuestions from "./general_questions/extreme";
+import easyQuestions from "./dev_questions/junior_dev";
+import mediumQuestions from "./dev_questions/mid_level_dev";
+import hardQuestions from "./dev_questions/senior_dev";
+import extremeQuestions from "./dev_questions/staff_dev";
 
 // entity, has behaviour
 export class Questioner {
@@ -91,16 +91,16 @@ export class Questioner {
 
     public displayCategory(playerBoardPosition: number) {
         if (playerBoardPosition % 4 === 0) {
-            return "The category is Easy";
+            return "The category is Junior Developer";
         }
         if (playerBoardPosition % 4 === 1) {
-            return "The category is Medium";
+            return "The category is Mid-Level Developer";
         }
         if (playerBoardPosition % 4 === 2) {
-            return "The category is Hard";
+            return "The category is Senior Developer";
         }
         if (playerBoardPosition % 4 === 3) {
-            return "The category is Extreme";
+            return "The category is Staff Developer";
         }
         return "";
     }

@@ -6,7 +6,7 @@ exports.Player = void 0;
  */
 class Player {
     name;
-    mmr = 2000; // Start at 2000 MMR (standard Dota 2 starting MMR)
+    mmr = 2000; // Start at 2000 MMR (standard starting MMR)
     correctAnswers = 0;
     totalQuestionsAnswered = 0;
     place = 0;

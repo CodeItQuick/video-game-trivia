@@ -3,7 +3,7 @@
  */
 export class Player {
     public name: string;
-    public mmr: number = 2000;  // Start at 2000 MMR (standard Dota 2 starting MMR)
+    public mmr: number = 2000;  // Start at 2000 MMR (standard starting MMR)
     public correctAnswers: number = 0;
     public totalQuestionsAnswered: number = 0;
     public place: number = 0;
