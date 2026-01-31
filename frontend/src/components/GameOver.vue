@@ -12,7 +12,7 @@ const emit = defineEmits<{
 }>();
 
 const showStatistics = ref(false);
-const hostAddress = true ? 'http://localhost:3000': '';
+const hostAddress = false ? 'http://localhost:3000': '';
 
 const getRankName = (mmr: number): string => {
   if (mmr < 2000) return 'Learning the Basics';

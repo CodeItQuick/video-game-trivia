@@ -9,7 +9,7 @@ const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
 
-const hostAddress = true ? 'http://localhost:3000': '';
+const hostAddress = false ? 'http://localhost:3000': '';
 
 const playerFields = [
   {

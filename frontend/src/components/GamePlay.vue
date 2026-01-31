@@ -10,7 +10,7 @@ const emit = defineEmits<{
   gameOver: [winner: string, finalMMR: number];
 }>();
 
-const hostAddress = true ? 'http://localhost:3000': '';
+const hostAddress = false ? 'http://localhost:3000': '';
 
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');

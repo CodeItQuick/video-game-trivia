@@ -23,7 +23,7 @@ const finalMMR = ref(0);
 // Navigation items for the navbar
 const navItems = [
   { id: 'developer-quiz', label: 'Are You a Senior Developer?' },
-  { id: 'user-profile', label: 'User Profile' },
+  // { id: 'user-profile', label: 'User Profile' },
 ];
 
 // Compute the active navigation item

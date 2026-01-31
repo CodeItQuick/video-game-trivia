@@ -41,7 +41,7 @@ const emit = defineEmits<{
 
 const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
-const hostAddress = true ? 'http://localhost:3000' : '';
+const hostAddress = false ? 'http://localhost:3000' : '';
 
 const fetchStatistics = async () => {
   try {
