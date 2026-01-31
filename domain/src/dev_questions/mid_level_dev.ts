@@ -6,7 +6,7 @@
         c: 'SQL uses structured schemas while NoSQL is schema-flexible',
         d: 'SQL requires predefined schemas while NoSQL allows flexible structures',
         mmr: 150,
-        tags: ["database", "architecture", "comparison"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of dependency injection?',
@@ -15,7 +15,7 @@
         c: 'To decouple components and improve testability',
         d: 'To invert control and reduce tight coupling',
         mmr: 160,
-        tags: ["design-patterns", "dependency-injection", "architecture"]
+        tags: ["Architecture & Design Patterns", "Testing & Quality Assurance"]
     },
     {
         question: 'What does the SOLID principle "S" stand for?',
@@ -24,7 +24,7 @@
         c: 'Single Responsibility Principle',
         d: 'Separation of Concerns Principle',
         mmr: 155,
-        tags: ["solid", "design-principles", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the difference between authentication and authorization?',
@@ -33,7 +33,7 @@
         c: 'Authentication verifies identity, authorization verifies permissions',
         d: 'Authentication proves who you are, authorization grants access rights',
         mmr: 145,
-        tags: ["security", "auth", "fundamentals"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is a closure in JavaScript?',
@@ -42,7 +42,7 @@
         c: 'A function that has access to its outer scope even after the outer function returns',
         d: 'A function that maintains lexical scope after parent function execution',
         mmr: 165,
-        tags: ["javascript", "closures", "scope"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of Docker containers?',
@@ -51,7 +51,7 @@
         c: 'To package applications with their dependencies for consistent deployment',
         d: 'To create isolated environments with bundled dependencies',
         mmr: 170,
-        tags: ["docker", "containers", "devops"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the CAP theorem in distributed systems?',
@@ -60,7 +60,7 @@
         c: 'Consistency, Availability, Partition tolerance',
         d: 'You can only guarantee two of: Consistency, Availability, Partition tolerance',
         mmr: 180,
-        tags: ["distributed-systems", "cap-theorem", "architecture"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the difference between PUT and PATCH HTTP methods?',
@@ -69,7 +69,7 @@
         c: 'PUT replaces entire resource, PATCH partially updates it',
         d: 'PUT requires full representation, PATCH allows partial modifications',
         mmr: 150,
-        tags: ["http", "rest", "api"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is memoization in programming?',
@@ -78,7 +78,7 @@
         c: 'Caching function results to avoid repeated calculations',
         d: 'A technique to store expensive function outputs',
         mmr: 165,
-        tags: ["optimization", "caching", "algorithms"]
+        tags: ["Performance & Optimization"]
     },
     {
         question: 'What is the purpose of a load balancer?',
@@ -87,7 +87,7 @@
         c: 'To distribute network traffic across multiple servers',
         d: 'To route incoming requests among available servers',
         mmr: 160,
-        tags: ["networking", "load-balancing", "scalability"]
+        tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between Promise.all() and Promise.race()?',
@@ -96,7 +96,7 @@
         c: 'Promise.all() waits for all promises, Promise.race() resolves when the first promise settles',
         d: 'Promise.all() requires all to complete, Promise.race() returns first finished',
         mmr: 170,
-        tags: ["javascript", "promises", "async"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of indexing in databases?',
@@ -105,7 +105,7 @@
         c: 'To improve query performance by creating data structures for faster lookups',
         d: 'To create auxiliary structures that speed up data retrieval',
         mmr: 155,
-        tags: ["database", "indexing", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the Observer pattern?',
@@ -114,7 +114,7 @@
         c: 'A pattern where objects subscribe to and receive notifications from a subject',
         d: 'A pattern enabling publish-subscribe event handling',
         mmr: 165,
-        tags: ["design-patterns", "observer", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the difference between cookies and localStorage?',
@@ -123,7 +123,7 @@
         c: 'Cookies are sent with HTTP requests, localStorage is client-side only',
         d: 'Cookies auto-transmit to server, localStorage stays in browser',
         mmr: 150,
-        tags: ["browser", "storage", "web-development"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is a race condition?',
@@ -132,7 +132,7 @@
         c: 'When multiple processes access shared resources concurrently causing unpredictable results',
         d: 'When execution order affects outcome due to concurrent access',
         mmr: 175,
-        tags: ["concurrency", "threading", "bugs"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of middleware in web frameworks?',
@@ -141,7 +141,7 @@
         c: 'To process requests before they reach route handlers',
         d: 'To intercept and transform requests/responses',
         mmr: 160,
-        tags: ["web-frameworks", "middleware", "architecture"]
+        tags: ["Architecture & Design Patterns", "API Design & Communication"]
     },
     {
         question: 'What is the difference between abstract classes and interfaces?',
@@ -150,7 +150,7 @@
         c: 'Abstract classes can have implementation, interfaces define contracts only',
         d: 'Abstract classes provide partial implementation, interfaces specify signatures',
         mmr: 170,
-        tags: ["oop", "abstraction", "interfaces"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is a deadlock in concurrent programming?',
@@ -159,7 +159,7 @@
         c: 'When two or more processes wait indefinitely for each other to release resources',
         d: 'When circular dependencies prevent any progress',
         mmr: 180,
-        tags: ["concurrency", "deadlock", "threading"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of connection pooling?',
@@ -168,7 +168,7 @@
         c: 'To reuse database connections for better performance',
         d: 'To maintain a cache of reusable connections',
         mmr: 165,
-        tags: ["database", "connection-pooling", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between horizontal and vertical scaling?',
@@ -177,7 +177,7 @@
         c: 'Horizontal adds more machines, vertical increases resources of existing machines',
         d: 'Horizontal scales out with servers, vertical scales up with power',
         mmr: 160,
-        tags: ["scalability", "architecture", "infrastructure"]
+        tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the purpose of debouncing in JavaScript?',
@@ -186,7 +186,7 @@
         c: 'To limit the rate at which a function is called',
         d: 'To delay execution until activity stops',
         mmr: 170,
-        tags: ["javascript", "debouncing", "performance"]
+        tags: ["Performance & Optimization"]
     },
     {
         question: 'What is a service mesh in microservices architecture?',
@@ -195,7 +195,7 @@
         c: 'An infrastructure layer that handles service-to-service communication',
         d: 'A dedicated proxy layer managing inter-service networking',
         mmr: 185,
-        tags: ["microservices", "service-mesh", "architecture"]
+        tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between optimistic and pessimistic locking?',
@@ -204,7 +204,7 @@
         c: 'Optimistic assumes conflicts are rare, pessimistic locks resources immediately',
         d: 'Optimistic validates before commit, pessimistic prevents concurrent access',
         mmr: 175,
-        tags: ["database", "locking", "concurrency"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of a reverse proxy?',
@@ -213,7 +213,7 @@
         c: 'To sit in front of web servers and forward client requests',
         d: 'To act as intermediary receiving requests for backend servers',
         mmr: 165,
-        tags: ["networking", "proxy", "infrastructure"]
+        tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Singleton pattern?',
@@ -222,7 +222,7 @@
         c: 'A pattern that restricts instantiation of a class to one instance',
         d: 'A pattern ensuring only one object exists',
         mmr: 160,
-        tags: ["design-patterns", "singleton", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is eventual consistency in distributed systems?',
@@ -231,7 +231,7 @@
         c: 'Data becomes consistent over time if no new updates are made',
         d: 'Replicas converge to same state given enough time',
         mmr: 180,
-        tags: ["distributed-systems", "consistency", "architecture"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the purpose of a Content Delivery Network (CDN)?',
@@ -240,7 +240,7 @@
         c: 'To distribute content across geographically dispersed servers for faster delivery',
         d: 'To serve static assets from edge locations',
         mmr: 155,
-        tags: ["cdn", "networking", "performance"]
+        tags: ["Performance & Optimization", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between stateful and stateless applications?',
@@ -249,7 +249,7 @@
         c: 'Stateful maintains session data, stateless does not retain client state between requests',
         d: 'Stateful remembers previous interactions, stateless treats each request independently',
         mmr: 165,
-        tags: ["architecture", "state-management", "web-development"]
+        tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Factory pattern?',
@@ -258,7 +258,7 @@
         c: 'A pattern that provides an interface for creating objects without specifying exact classes',
         d: 'A pattern delegating object instantiation to subclasses',
         mmr: 165,
-        tags: ["design-patterns", "factory", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of message queues?',
@@ -267,7 +267,7 @@
         c: 'To enable asynchronous communication between services',
         d: 'To decouple services with buffered messaging',
         mmr: 175,
-        tags: ["message-queues", "async", "architecture"]
+        tags: ["Distributed Systems & Microservices", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the difference between authentication tokens and session cookies?',
@@ -276,7 +276,7 @@
         c: 'Tokens are stateless and can be used across domains, cookies are stateful',
         d: 'Tokens enable stateless auth across domains, cookies require server sessions',
         mmr: 170,
-        tags: ["security", "auth", "web-development"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Strategy pattern?',
@@ -285,7 +285,7 @@
         c: 'A pattern that defines a family of algorithms and makes them interchangeable',
         d: 'A pattern encapsulating algorithms enabling runtime selection',
         mmr: 170,
-        tags: ["design-patterns", "strategy", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database normalization?',
@@ -294,7 +294,7 @@
         c: 'To organize data to reduce redundancy and improve integrity',
         d: 'To eliminate redundancy through structured decomposition',
         mmr: 160,
-        tags: ["database", "normalization", "design"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is a webhook?',
@@ -303,7 +303,7 @@
         c: 'An HTTP callback that sends real-time data to other applications',
         d: 'An event-driven HTTP callback for application integration',
         mmr: 155,
-        tags: ["webhooks", "api", "integration"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the difference between shallow copy and deep copy?',
@@ -312,7 +312,7 @@
         c: 'Shallow copies references, deep copies create independent copies of nested objects',
         d: 'Shallow duplicates references, deep clones entire object tree',
         mmr: 165,
-        tags: ["programming", "data-structures", "memory"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database transactions?',
@@ -321,7 +321,7 @@
         c: 'To group operations that must succeed or fail together atomically',
         d: 'To ensure ACID properties for grouped operations',
         mmr: 170,
-        tags: ["database", "transactions", "acid"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the Adapter pattern?',
@@ -330,7 +330,7 @@
         c: 'A pattern that allows incompatible interfaces to work together',
         d: 'A pattern converting one interface to another',
         mmr: 165,
-        tags: ["design-patterns", "adapter", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of circuit breakers in microservices?',
@@ -339,7 +339,7 @@
         c: 'To prevent cascading failures by stopping calls to failing services',
         d: 'To detect failures and prevent further calls temporarily',
         mmr: 185,
-        tags: ["microservices", "circuit-breaker", "resilience"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the difference between encryption and hashing?',
@@ -348,7 +348,7 @@
         c: 'Encryption is reversible, hashing is one-way',
         d: 'Encryption uses keys for reversibility, hashing produces irreversible digests',
         mmr: 160,
-        tags: ["security", "cryptography", "fundamentals"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Decorator pattern?',
@@ -357,7 +357,7 @@
         c: 'A pattern that adds behavior to objects dynamically without altering their structure',
         d: 'A pattern wrapping objects to add functionality',
         mmr: 170,
-        tags: ["design-patterns", "decorator", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of caching strategies like LRU?',
@@ -366,7 +366,7 @@
         c: 'To determine which items to evict when cache is full',
         d: 'To implement eviction policies for cache management',
         mmr: 175,
-        tags: ["caching", "algorithms", "performance"]
+        tags: ["Performance & Optimization"]
     },
     {
         question: 'What is the difference between synchronous and asynchronous replication?',
@@ -375,7 +375,7 @@
         c: 'Synchronous waits for replication to complete, asynchronous does not',
         d: 'Synchronous blocks until replicated, asynchronous continues immediately',
         mmr: 175,
-        tags: ["database", "replication", "distributed-systems"]
+        tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Command pattern?',
@@ -384,7 +384,7 @@
         c: 'A pattern that encapsulates requests as objects',
         d: 'A pattern converting requests into standalone objects',
         mmr: 170,
-        tags: ["design-patterns", "command", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of rate limiting?',
@@ -393,7 +393,7 @@
         c: 'To control the number of requests a client can make in a time period',
         d: 'To enforce request quotas per client',
         mmr: 165,
-        tags: ["api", "rate-limiting", "security"]
+        tags: ["API Design & Communication", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between mocking and stubbing in testing?',
@@ -402,7 +402,7 @@
         c: 'Mocks verify interactions, stubs provide canned responses',
         d: 'Mocks assert behavior, stubs return predetermined values',
         mmr: 170,
-        tags: ["testing", "mocking", "unit-tests"]
+        tags: ["Testing & Quality Assurance"]
     },
     {
         question: 'What is the Repository pattern?',
@@ -411,7 +411,7 @@
         c: 'A pattern that mediates between domain and data mapping layers',
         d: 'A pattern abstracting data access logic',
         mmr: 165,
-        tags: ["design-patterns", "repository", "architecture"]
+        tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of Blue-Green deployment?',
@@ -420,7 +420,7 @@
         c: 'To minimize downtime by running two identical production environments',
         d: 'To enable zero-downtime deployments via environment switching',
         mmr: 175,
-        tags: ["devops", "deployment", "strategies"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between REST and GraphQL?',
@@ -429,7 +429,7 @@
         c: 'REST uses fixed endpoints, GraphQL allows clients to request specific data',
         d: 'REST defines multiple endpoints, GraphQL uses single endpoint with queries',
         mmr: 170,
-        tags: ["api", "rest", "graphql"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Proxy pattern?',
@@ -438,7 +438,7 @@
         c: 'A pattern that provides a surrogate or placeholder for another object',
         d: 'A pattern controlling access through intermediary',
         mmr: 165,
-        tags: ["design-patterns", "proxy", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database sharding?',
@@ -447,7 +447,7 @@
         c: 'To horizontally partition data across multiple databases',
         d: 'To distribute data across servers by partition key',
         mmr: 180,
-        tags: ["database", "sharding", "scalability"]
+        tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is idempotency in API design?',
@@ -456,7 +456,7 @@
         c: 'Operations that produce the same result regardless of how many times they are called',
         d: 'Operations safe to retry without side effects',
         mmr: 175,
-        tags: ["api", "idempotency", "design"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Chain of Responsibility pattern?',
@@ -465,7 +465,7 @@
         c: 'A pattern where request is passed along a chain of handlers',
         d: 'A pattern enabling sequential request processing',
         mmr: 170,
-        tags: ["design-patterns", "chain-of-responsibility", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database views?',
@@ -474,7 +474,7 @@
         c: 'To create virtual tables based on queries',
         d: 'To present precomputed query results',
         mmr: 160,
-        tags: ["database", "views", "sql"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between TCP and UDP?',
@@ -483,7 +483,7 @@
         c: 'TCP is connection-oriented and reliable, UDP is connectionless and faster',
         d: 'TCP guarantees delivery with acknowledgments, UDP sends without confirmation',
         mmr: 165,
-        tags: ["networking", "protocols", "tcp-udp"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Template Method pattern?',
@@ -492,7 +492,7 @@
         c: 'A pattern that defines algorithm skeleton in base class with steps implemented by subclasses',
         d: 'A pattern establishing algorithm structure with customizable steps',
         mmr: 170,
-        tags: ["design-patterns", "template-method", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database stored procedures?',
@@ -501,7 +501,7 @@
         c: 'To execute precompiled SQL code on the database server',
         d: 'To run business logic directly in database',
         mmr: 165,
-        tags: ["database", "stored-procedures", "sql"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between composition and inheritance?',
@@ -510,7 +510,7 @@
         c: 'Composition builds objects by combining others, inheritance creates hierarchies',
         d: 'Composition favors has-a relationships, inheritance uses is-a relationships',
         mmr: 170,
-        tags: ["oop", "composition", "inheritance"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the State pattern?',
@@ -519,7 +519,7 @@
         c: 'A pattern where object behavior changes when its internal state changes',
         d: 'A pattern enabling context-dependent behavior',
         mmr: 170,
-        tags: ["design-patterns", "state", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of API versioning?',
@@ -528,7 +528,7 @@
         c: 'To maintain backward compatibility while evolving APIs',
         d: 'To support multiple API versions simultaneously',
         mmr: 160,
-        tags: ["api", "versioning", "design"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the difference between white-box and black-box testing?',
@@ -537,7 +537,7 @@
         c: 'White-box tests internal structure, black-box tests functionality without knowing internals',
         d: 'White-box requires code knowledge, black-box tests from user perspective',
         mmr: 165,
-        tags: ["testing", "qa", "methodologies"]
+        tags: ["Testing & Quality Assurance"]
     },
     {
         question: 'What is the Visitor pattern?',
@@ -546,7 +546,7 @@
         c: 'A pattern that separates algorithms from objects they operate on',
         d: 'A pattern enabling operations on object structures without modifying classes',
         mmr: 175,
-        tags: ["design-patterns", "visitor", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database triggers?',
@@ -555,7 +555,7 @@
         c: 'To automatically execute code in response to database events',
         d: 'To invoke procedures on INSERT, UPDATE, DELETE',
         mmr: 165,
-        tags: ["database", "triggers", "automation"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between cookies, sessionStorage, and localStorage?',
@@ -564,7 +564,7 @@
         c: 'Cookies sent to server, sessionStorage per-tab, localStorage persistent',
         d: 'Cookies auto-send to server, sessionStorage tab-bound, localStorage permanent',
         mmr: 160,
-        tags: ["browser", "storage", "web-development"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Mediator pattern?',
@@ -573,7 +573,7 @@
         c: 'A pattern that reduces coupling by centralizing complex communications',
         d: 'A pattern coordinating interactions through central hub',
         mmr: 170,
-        tags: ["design-patterns", "mediator", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of containerization vs virtualization?',
@@ -582,7 +582,7 @@
         c: 'Containers share OS kernel, VMs include full OS',
         d: 'Containers virtualize at OS level, VMs virtualize hardware',
         mmr: 175,
-        tags: ["containers", "virtualization", "infrastructure"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is CORS and why is it important?',
@@ -591,7 +591,7 @@
         c: 'A security mechanism that allows or restricts cross-origin requests',
         d: 'A browser security feature controlling domain access',
         mmr: 165,
-        tags: ["security", "cors", "web-development"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Memento pattern?',
@@ -600,7 +600,7 @@
         c: 'A pattern that captures and restores object state',
         d: 'A pattern enabling undo functionality',
         mmr: 170,
-        tags: ["design-patterns", "memento", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database foreign keys?',
@@ -609,7 +609,7 @@
         c: 'To enforce referential integrity between tables',
         d: 'To create relationships and constraints',
         mmr: 155,
-        tags: ["database", "foreign-keys", "relationships"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between OAuth and JWT?',
@@ -618,7 +618,7 @@
         c: 'OAuth is an authorization framework, JWT is a token format',
         d: 'OAuth defines authorization flow, JWT encodes claims',
         mmr: 175,
-        tags: ["security", "oauth", "jwt"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the Interpreter pattern?',
@@ -627,7 +627,7 @@
         c: 'A pattern that interprets sentences in a language',
         d: 'A pattern implementing grammar rules for DSLs',
         mmr: 175,
-        tags: ["design-patterns", "interpreter", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of API throttling?',
@@ -636,7 +636,7 @@
         c: 'To limit request rate to prevent abuse',
         d: 'To enforce usage quotas over time windows',
         mmr: 165,
-        tags: ["api", "throttling", "performance"]
+        tags: ["API Design & Communication", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between integration tests and unit tests?',
@@ -645,7 +645,7 @@
         c: 'Unit tests test individual components, integration tests test component interactions',
         d: 'Unit tests isolate single units, integration tests verify combined behavior',
         mmr: 160,
-        tags: ["testing", "unit-tests", "integration-tests"]
+        tags: ["Testing & Quality Assurance"]
     },
     {
         question: 'What is the Flyweight pattern?',
@@ -654,7 +654,7 @@
         c: 'A pattern that shares common data to reduce memory usage',
         d: 'A pattern using intrinsic state sharing',
         mmr: 175,
-        tags: ["design-patterns", "flyweight", "optimization"]
+        tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
     {
         question: 'What is the purpose of database indexes in WHERE clauses?',
@@ -663,7 +663,7 @@
         c: 'To speed up query filtering and searching',
         d: 'To enable quick record lookups',
         mmr: 160,
-        tags: ["database", "indexing", "optimization"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between microservices and monolithic architecture?',
@@ -672,7 +672,7 @@
         c: 'Microservices split app into independent services, monolithic is single codebase',
         d: 'Microservices decompose into services, monolithic unified application',
         mmr: 170,
-        tags: ["architecture", "microservices", "monolithic"]
+        tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Bridge pattern?',
@@ -681,7 +681,7 @@
         c: 'A pattern that decouples abstraction from implementation',
         d: 'A pattern separating interface from implementation',
         mmr: 175,
-        tags: ["design-patterns", "bridge", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database connection strings?',
@@ -690,7 +690,7 @@
         c: 'To specify parameters needed to connect to a database',
         d: 'To provide server, credentials, and database info',
         mmr: 150,
-        tags: ["database", "configuration", "connections"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is eventual consistency vs strong consistency?',
@@ -699,7 +699,7 @@
         c: 'Strong guarantees immediate consistency, eventual allows temporary inconsistency',
         d: 'Strong ensures synchronous updates, eventual tolerates lag',
         mmr: 180,
-        tags: ["distributed-systems", "consistency", "cap-theorem"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the Composite pattern?',
@@ -708,7 +708,7 @@
         c: 'A pattern that treats individual objects and compositions uniformly',
         d: 'A pattern creating tree structures of objects',
         mmr: 170,
-        tags: ["design-patterns", "composite", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database prepared statements?',
@@ -717,7 +717,7 @@
         c: 'To prevent SQL injection and improve performance',
         d: 'To precompile queries for security',
         mmr: 165,
-        tags: ["database", "security", "sql-injection"]
+        tags: ["Database & Data Persistence", "API Design & Communication"]
     },
     {
         question: 'What is the difference between shallow routing and deep linking?',
@@ -726,7 +726,7 @@
         c: 'Shallow updates URL without full page load, deep linking goes to specific content',
         d: 'Shallow navigates without reload, deep links to nested routes',
         mmr: 165,
-        tags: ["routing", "web-development", "navigation"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the Builder pattern?',
@@ -735,7 +735,7 @@
         c: 'A pattern that constructs complex objects step by step',
         d: 'A pattern separating construction from representation',
         mmr: 165,
-        tags: ["design-patterns", "builder", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of ETL processes?',
@@ -744,7 +744,7 @@
         c: 'To Extract, Transform, and Load data between systems',
         d: 'To migrate and process data pipelines',
         mmr: 175,
-        tags: ["data-engineering", "etl", "pipelines"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between server-side and client-side rendering?',
@@ -753,7 +753,7 @@
         c: 'Server-side renders on server, client-side renders in browser',
         d: 'Server-side generates HTML on server, client-side uses JavaScript',
         mmr: 165,
-        tags: ["rendering", "ssr", "csr"]
+        tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
     {
         question: 'What is the Prototype pattern?',
@@ -762,7 +762,7 @@
         c: 'A pattern that creates objects by cloning prototypes',
         d: 'A pattern using copying instead of construction',
         mmr: 165,
-        tags: ["design-patterns", "prototype", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database ACID properties?',
@@ -771,7 +771,7 @@
         c: 'To ensure reliable transaction processing',
         d: 'To guarantee Atomicity, Consistency, Isolation, Durability',
         mmr: 170,
-        tags: ["database", "acid", "transactions"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between imperative and declarative programming?',
@@ -780,7 +780,7 @@
         c: 'Imperative describes how, declarative describes what',
         d: 'Imperative focuses on steps, declarative on outcomes',
         mmr: 165,
-        tags: ["programming-paradigms", "fundamentals", "concepts"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the Facade pattern?',
@@ -789,7 +789,7 @@
         c: 'A pattern that provides simplified interface to complex subsystem',
         d: 'A pattern hiding complexity behind simple interface',
         mmr: 165,
-        tags: ["design-patterns", "facade", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database materialized views?',
@@ -798,7 +798,7 @@
         c: 'To store query results physically for faster access',
         d: 'To precompute and persist query results',
         mmr: 175,
-        tags: ["database", "materialized-views", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between pessimistic and optimistic UI updates?',
@@ -807,7 +807,7 @@
         c: 'Pessimistic waits for server, optimistic updates immediately',
         d: 'Pessimistic blocks until confirmation, optimistic assumes success',
         mmr: 170,
-        tags: ["ui", "ux", "state-management"]
+        tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
     {
         question: 'What is the Abstract Factory pattern?',
@@ -816,7 +816,7 @@
         c: 'A pattern that creates families of related objects',
         d: 'A pattern providing interface for creating product families',
         mmr: 175,
-        tags: ["design-patterns", "abstract-factory", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database denormalization?',
@@ -825,7 +825,7 @@
         c: 'To improve read performance by adding redundancy',
         d: 'To trade storage for query speed',
         mmr: 170,
-        tags: ["database", "denormalization", "optimization"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between containers and VMs in terms of isolation?',
@@ -834,7 +834,7 @@
         c: 'VMs provide stronger isolation with separate OS instances',
         d: 'VMs use hypervisor-level isolation, containers share kernel',
         mmr: 175,
-        tags: ["containers", "virtualization", "security"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the Iterator pattern?',
@@ -843,7 +843,7 @@
         c: 'A pattern that provides sequential access to elements without exposing structure',
         d: 'A pattern enabling traversal without revealing internals',
         mmr: 165,
-        tags: ["design-patterns", "iterator", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database connection timeouts?',
@@ -852,7 +852,7 @@
         c: 'To prevent indefinite waiting for database connections',
         d: 'To release resources after inactivity',
         mmr: 160,
-        tags: ["database", "configuration", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between saga pattern and two-phase commit?',
@@ -861,7 +861,7 @@
         c: 'Saga uses compensating transactions, 2PC uses locking',
         d: 'Saga coordinates with events, 2PC blocks with locks',
         mmr: 185,
-        tags: ["distributed-systems", "transactions", "patterns"]
+        tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"]
     },
     {
         question: 'What is dependency inversion principle?',
@@ -870,7 +870,7 @@
         c: 'High-level modules should not depend on low-level modules',
         d: 'Both should depend on abstractions',
         mmr: 175,
-        tags: ["solid", "design-principles", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of health checks in microservices?',
@@ -879,7 +879,7 @@
         c: 'To verify service availability and readiness',
         d: 'To enable automated failure detection',
         mmr: 170,
-        tags: ["microservices", "health-checks", "monitoring"]
+        tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between horizontal pod autoscaling and vertical scaling?',
@@ -888,7 +888,7 @@
         c: 'HPA adds more pods, vertical increases pod resources',
         d: 'HPA scales out replicas, vertical scales up capacity',
         mmr: 175,
-        tags: ["kubernetes", "scaling", "infrastructure"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the null object pattern?',
@@ -897,7 +897,7 @@
         c: 'A pattern that uses object with neutral behavior instead of null',
         d: 'A pattern providing safe default instead of null checks',
         mmr: 170,
-        tags: ["design-patterns", "null-object", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database query optimization?',
@@ -906,7 +906,7 @@
         c: 'To improve query execution time and resource usage',
         d: 'To minimize execution cost and latency',
         mmr: 165,
-        tags: ["database", "optimization", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between synchronous and asynchronous APIs?',
@@ -915,7 +915,7 @@
         c: 'Synchronous blocks waiting for response, asynchronous continues execution',
         d: 'Synchronous blocks caller, asynchronous returns immediately',
         mmr: 160,
-        tags: ["api", "async", "programming"]
+        tags: ["API Design & Communication", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the object pool pattern?',
@@ -924,7 +924,7 @@
         c: 'A pattern that reuses objects to avoid expensive creation',
         d: 'A pattern maintaining reusable object cache',
         mmr: 170,
-        tags: ["design-patterns", "object-pool", "performance"]
+        tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
     {
         question: 'What is the purpose of API gateways?',
@@ -933,7 +933,7 @@
         c: 'To provide single entry point and manage cross-cutting concerns',
         d: 'To centralize routing, auth, and rate limiting',
         mmr: 175,
-        tags: ["api-gateway", "microservices", "architecture"]
+        tags: ["Distributed Systems & Microservices", "API Design & Communication"]
     },
     {
         question: 'What is the difference between hot and cold observables?',
@@ -942,7 +942,7 @@
         c: 'Hot shares execution, cold creates new execution per subscriber',
         d: 'Hot broadcasts to all, cold creates private execution',
         mmr: 180,
-        tags: ["reactive-programming", "observables", "rxjs"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the specification pattern?',
@@ -951,7 +951,7 @@
         c: 'A pattern that encapsulates business rules into reusable objects',
         d: 'A pattern enabling composable business logic',
         mmr: 175,
-        tags: ["design-patterns", "specification", "business-logic"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database write-ahead logging?',
@@ -960,7 +960,7 @@
         c: 'To ensure durability by logging changes before applying them',
         d: 'To provide crash recovery through persistent log',
         mmr: 180,
-        tags: ["database", "wal", "durability"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between REST and RPC?',
@@ -969,7 +969,7 @@
         c: 'REST is resource-oriented, RPC is action-oriented',
         d: 'REST uses nouns and HTTP methods, RPC uses verbs',
         mmr: 170,
-        tags: ["api", "rest", "rpc"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the lazy initialization pattern?',
@@ -978,7 +978,7 @@
         c: 'A pattern that delays object creation until first use',
         d: 'A pattern deferring instantiation until needed',
         mmr: 165,
-        tags: ["design-patterns", "lazy-initialization", "performance"]
+        tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
     {
         question: 'What is the purpose of database read replicas?',
@@ -987,7 +987,7 @@
         c: 'To scale read operations and improve availability',
         d: 'To offload queries from primary database',
         mmr: 170,
-        tags: ["database", "replication", "scalability"]
+        tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the difference between mutable and immutable data structures?',
@@ -996,7 +996,7 @@
         c: 'Mutable can be changed, immutable cannot be modified',
         d: 'Mutable allows in-place changes, immutable requires copying',
         mmr: 160,
-        tags: ["data-structures", "immutability", "programming"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the money pattern?',
@@ -1005,7 +1005,7 @@
         c: 'A pattern for handling monetary values with currency',
         d: 'A pattern combining amount with currency unit',
         mmr: 170,
-        tags: ["design-patterns", "domain-driven-design", "money"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database query caching?',
@@ -1014,7 +1014,7 @@
         c: 'To cache query results for faster repeated access',
         d: 'To avoid recomputing identical queries',
         mmr: 165,
-        tags: ["database", "caching", "performance"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between optimistic and pessimistic concurrency control?',
@@ -1023,7 +1023,7 @@
         c: 'Optimistic checks conflicts at commit, pessimistic prevents conflicts upfront',
         d: 'Optimistic validates before save, pessimistic locks immediately',
         mmr: 180,
-        tags: ["database", "concurrency", "locking"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the special case pattern?',
@@ -1032,7 +1032,7 @@
         c: 'A pattern that handles special cases with polymorphism instead of conditionals',
         d: 'A pattern replacing conditionals with subclasses',
         mmr: 170,
-        tags: ["design-patterns", "special-case", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database partitioning?',
@@ -1041,7 +1041,7 @@
         c: 'To divide large tables for better performance and manageability',
         d: 'To distribute data across multiple storage units',
         mmr: 175,
-        tags: ["database", "partitioning", "scalability"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between service discovery and load balancing?',
@@ -1050,7 +1050,7 @@
         c: 'Discovery finds services, load balancing distributes traffic',
         d: 'Discovery maintains service registry, load balancing routes requests',
         mmr: 175,
-        tags: ["microservices", "service-discovery", "load-balancing"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the event sourcing pattern?',
@@ -1059,7 +1059,7 @@
         c: 'A pattern that stores state changes as sequence of events',
         d: 'A pattern persisting events instead of current state',
         mmr: 185,
-        tags: ["design-patterns", "event-sourcing", "architecture"]
+        tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of database vacuum operations?',
@@ -1068,7 +1068,7 @@
         c: 'To reclaim space and update statistics',
         d: 'To defragment and compact database files',
         mmr: 170,
-        tags: ["database", "maintenance", "postgresql"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between polling and webhooks?',
@@ -1077,7 +1077,7 @@
         c: 'Polling requests updates periodically, webhooks push updates when they occur',
         d: 'Polling pulls on schedule, webhooks notify on events',
         mmr: 165,
-        tags: ["api", "polling", "webhooks"]
+        tags: ["API Design & Communication"]
     },
     {
         question: 'What is the strangler fig pattern?',
@@ -1086,7 +1086,7 @@
         c: 'A pattern for gradually replacing legacy systems',
         d: 'A pattern incrementally migrating to new system',
         mmr: 180,
-        tags: ["design-patterns", "legacy-modernization", "migration"]
+        tags: ["Architecture & Design Patterns", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the purpose of database table locking?',
@@ -1095,7 +1095,7 @@
         c: 'To prevent concurrent modifications and ensure consistency',
         d: 'To serialize access during transactions',
         mmr: 165,
-        tags: ["database", "locking", "concurrency"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the difference between active-active and active-passive failover?',
@@ -1104,7 +1104,7 @@
         c: 'Active-active runs on multiple nodes, active-passive has standby nodes',
         d: 'Active-active load-balances across nodes, active-passive uses backup',
         mmr: 175,
-        tags: ["high-availability", "failover", "architecture"]
+        tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the CQRS pattern?',
@@ -1113,7 +1113,7 @@
         c: 'A pattern that separates read and write operations',
         d: 'A pattern using different models for reads and writes',
         mmr: 185,
-        tags: ["design-patterns", "cqrs", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database isolation levels?',
@@ -1122,7 +1122,7 @@
         c: 'To control how transaction changes are visible to other transactions',
         d: 'To define visibility and locking behavior',
         mmr: 180,
-        tags: ["database", "isolation", "transactions"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the difference between forward proxy and reverse proxy?',
@@ -1131,7 +1131,7 @@
         c: 'Forward proxies for clients, reverse proxies for servers',
         d: 'Forward hides clients, reverse hides servers',
         mmr: 170,
-        tags: ["networking", "proxy", "infrastructure"]
+        tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the service locator pattern?',
@@ -1140,7 +1140,7 @@
         c: 'A pattern that provides central registry for locating services',
         d: 'A pattern maintaining service directory',
         mmr: 170,
-        tags: ["design-patterns", "service-locator", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database connection pooling parameters?',
@@ -1149,7 +1149,7 @@
         c: 'To configure pool size, timeouts, and connection lifecycle',
         d: 'To define min/max connections and idle timeout',
         mmr: 165,
-        tags: ["database", "connection-pooling", "configuration"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between thread pool and process pool?',
@@ -1158,7 +1158,7 @@
         c: 'Thread pool uses threads, process pool uses separate processes',
         d: 'Thread pool shares memory, process pool isolates memory',
         mmr: 175,
-        tags: ["concurrency", "threading", "multiprocessing"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the unit of work pattern?',
@@ -1167,7 +1167,7 @@
         c: 'A pattern that maintains list of objects affected by transaction',
         d: 'A pattern tracking changes for batch commit',
         mmr: 175,
-        tags: ["design-patterns", "unit-of-work", "transactions"]
+        tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of database explain plans?',
@@ -1176,7 +1176,7 @@
         c: 'To show how database executes queries for optimization',
         d: 'To reveal execution strategy and cost',
         mmr: 170,
-        tags: ["database", "query-optimization", "explain-plan"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between eventual consistency and causal consistency?',
@@ -1185,7 +1185,7 @@
         c: 'Causal preserves cause-effect relationships, eventual does not',
         d: 'Causal guarantees ordering of related operations',
         mmr: 185,
-        tags: ["distributed-systems", "consistency", "cap-theorem"]
+        tags: ["Distributed Systems & Microservices"]
     },
     {
         question: 'What is the double dispatch pattern?',
@@ -1194,7 +1194,7 @@
         c: 'A pattern that uses two polymorphic dispatches',
         d: 'A pattern enabling dynamic binding twice',
         mmr: 180,
-        tags: ["design-patterns", "double-dispatch", "polymorphism"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database WAL archiving?',
@@ -1203,7 +1203,7 @@
         c: 'To enable point-in-time recovery and replication',
         d: 'To preserve transaction logs for PITR',
         mmr: 180,
-        tags: ["database", "backup", "wal"]
+        tags: ["Database & Data Persistence", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between stateful sets and deployments in Kubernetes?',
@@ -1212,7 +1212,7 @@
         c: 'StatefulSets maintain persistent identity, Deployments do not',
         d: 'StatefulSets provide stable network IDs, Deployments ephemeral',
         mmr: 180,
-        tags: ["kubernetes", "statefulsets", "deployments"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the identity map pattern?',
@@ -1221,7 +1221,7 @@
         c: 'A pattern that ensures each object loaded from database only once',
         d: 'A pattern maintaining in-memory object registry',
         mmr: 175,
-        tags: ["design-patterns", "identity-map", "orm"]
+        tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of database checkpoints?',
@@ -1230,7 +1230,7 @@
         c: 'To write dirty pages to disk and mark recovery point',
         d: 'To persist uncommitted changes periodically',
         mmr: 175,
-        tags: ["database", "checkpoints", "recovery"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between fan-out and fan-in messaging patterns?',
@@ -1239,7 +1239,7 @@
         c: 'Fan-out broadcasts to multiple consumers, fan-in aggregates from multiple sources',
         d: 'Fan-out distributes messages, fan-in collects responses',
         mmr: 175,
-        tags: ["messaging", "patterns", "architecture"]
+        tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"]
     },
     {
         question: 'What is the data mapper pattern?',
@@ -1248,7 +1248,7 @@
         c: 'A pattern that moves data between objects and database',
         d: 'A pattern translating between domain and persistence',
         mmr: 175,
-        tags: ["design-patterns", "data-mapper", "orm"]
+        tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
     {
         question: 'What is the purpose of database row-level security?',
@@ -1257,7 +1257,7 @@
         c: 'To control which rows users can access',
         d: 'To filter rows based on user policies',
         mmr: 175,
-        tags: ["database", "security", "row-level-security"]
+        tags: ["Database & Data Persistence"]
     },
     {
         question: 'What is the difference between blue-green and canary deployments?',
@@ -1266,7 +1266,7 @@
         c: 'Blue-green switches completely, canary gradually rolls out',
         d: 'Blue-green instant cutover, canary percentage-based rollout',
         mmr: 175,
-        tags: ["devops", "deployment", "strategies"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the extension object pattern?',
@@ -1275,7 +1275,7 @@
         c: 'A pattern that adds functionality without modifying original class',
         d: 'A pattern attaching new behavior dynamically',
         mmr: 175,
-        tags: ["design-patterns", "extension-object", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database query hints?',
@@ -1284,7 +1284,7 @@
         c: 'To influence query optimizer decisions',
         d: 'To override default optimization strategies',
         mmr: 175,
-        tags: ["database", "query-optimization", "hints"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between async/await and callbacks?',
@@ -1293,7 +1293,7 @@
         c: 'Async/await provides cleaner syntax and better error handling',
         d: 'Async/await avoids callback hell with synchronous-looking code',
         mmr: 165,
-        tags: ["javascript", "async", "promises"]
+        tags: ["Concurrency & Async Programming"]
     },
     {
         question: 'What is the marker interface pattern?',
@@ -1302,7 +1302,7 @@
         c: 'An interface with no methods used to mark classes',
         d: 'An interface providing type metadata without behavior',
         mmr: 170,
-        tags: ["design-patterns", "marker-interface", "java"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database connection retry logic?',
@@ -1311,7 +1311,7 @@
         c: 'To handle transient failures and improve reliability',
         d: 'To recover from network glitches automatically',
         mmr: 165,
-        tags: ["database", "resilience", "error-handling"]
+        tags: ["Database & Data Persistence", "DevOps & Infrastructure"]
     },
     {
         question: 'What is the difference between graceful shutdown and forced shutdown?',
@@ -1320,7 +1320,7 @@
         c: 'Graceful completes pending work, forced terminates immediately',
         d: 'Graceful drains connections, forced kills processes',
         mmr: 170,
-        tags: ["systems", "shutdown", "reliability"]
+        tags: ["DevOps & Infrastructure"]
     },
     {
         question: 'What is the blackboard pattern?',
@@ -1329,7 +1329,7 @@
         c: 'A pattern where multiple systems work on shared data structure',
         d: 'A pattern enabling knowledge sources to solve problems cooperatively',
         mmr: 180,
-        tags: ["design-patterns", "blackboard", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database statement timeout?',
@@ -1338,7 +1338,7 @@
         c: 'To prevent long-running queries from blocking resources',
         d: 'To cancel queries exceeding time limit',
         mmr: 165,
-        tags: ["database", "configuration", "resource-management"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between application-level and database-level caching?',
@@ -1347,7 +1347,7 @@
         c: 'Application caching is in app memory, database caching is in DBMS',
         d: 'Application layer caches results, database layer caches pages',
         mmr: 170,
-        tags: ["caching", "architecture", "performance"]
+        tags: ["Performance & Optimization", "Architecture & Design Patterns"]
     },
     {
         question: 'What is the thread-specific storage pattern?',
@@ -1356,7 +1356,7 @@
         c: 'A pattern that provides separate storage for each thread',
         d: 'A pattern enabling thread-local variables',
         mmr: 175,
-        tags: ["design-patterns", "threading", "concurrency"]
+        tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of database autovacuum?',
@@ -1365,7 +1365,7 @@
         c: 'To automatically reclaim storage and update statistics',
         d: 'To prevent bloat through automated maintenance',
         mmr: 170,
-        tags: ["database", "maintenance", "postgresql"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the difference between N+1 query problem and batch loading?',
@@ -1374,7 +1374,7 @@
         c: 'N+1 causes multiple queries, batch loading fetches data efficiently',
         d: 'N+1 generates queries per item, batch loads in single query',
         mmr: 175,
-        tags: ["database", "optimization", "n+1-problem"]
+        tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
     {
         question: 'What is the pipes and filters pattern?',
@@ -1383,7 +1383,7 @@
         c: 'A pattern that processes data through series of processing steps',
         d: 'A pattern chaining transformations sequentially',
         mmr: 175,
-        tags: ["design-patterns", "pipes-filters", "architecture"]
+        tags: ["Architecture & Design Patterns"]
     },
     {
         question: 'What is the purpose of database write concern?',
@@ -1392,7 +1392,7 @@
         c: 'To specify acknowledgment level for write operations',
         d: 'To define replication guarantee for writes',
         mmr: 175,
-        tags: ["database", "mongodb", "consistency"]
+        tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the difference between optimistic concurrency and version stamps?',
@@ -1401,7 +1401,7 @@
         c: 'Version stamps are a technique to implement optimistic concurrency',
         d: 'Version stamps detect conflicts, optimistic concurrency is strategy',
         mmr: 180,
-        tags: ["database", "concurrency", "versioning"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the balking pattern?',
@@ -1410,7 +1410,7 @@
         c: 'A pattern that prevents operation if object is in inappropriate state',
         d: 'A pattern refusing execution when preconditions fail',
         mmr: 175,
-        tags: ["design-patterns", "balking", "concurrency"]
+        tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of database read concern?',
@@ -1419,7 +1419,7 @@
         c: 'To specify consistency level for read operations',
         d: 'To define data freshness requirements',
         mmr: 175,
-        tags: ["database", "mongodb", "consistency"]
+        tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
     {
         question: 'What is the difference between pessimistic offline lock and optimistic offline lock?',
@@ -1428,7 +1428,7 @@
         c: 'Pessimistic locks immediately, optimistic checks at save',
         d: 'Pessimistic prevents edits, optimistic validates on commit',
         mmr: 185,
-        tags: ["design-patterns", "locking", "distributed-systems"]
+        tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the scheduler pattern?',
@@ -1437,7 +1437,7 @@
         c: 'A pattern that controls when operations execute',
         d: 'A pattern managing task execution timing',
         mmr: 170,
-        tags: ["design-patterns", "scheduler", "concurrency"]
+        tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the purpose of database coarse-grained locks?',
@@ -1446,7 +1446,7 @@
         c: 'To lock larger portions of data for simplicity',
         d: 'To reduce overhead with fewer locks',
         mmr: 175,
-        tags: ["database", "locking", "concurrency"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
     {
         question: 'What is the difference between implicit and explicit locking?',
@@ -1455,7 +1455,7 @@
         c: 'Implicit is automatic by system, explicit is manual by developer',
         d: 'Implicit uses database defaults, explicit requires code',
         mmr: 170,
-        tags: ["database", "locking", "transactions"]
+        tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     }
 ];
 
