@@ -8,7 +8,7 @@ const seniorDevQuestions = [
         c: 'To align software design with business domain',
         d: 'To model software around core business concepts',
         mmr: 250,
-        tags: ["architecture", "ddd", "design"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main trade-off in the CAP theorem?',
@@ -17,7 +17,7 @@ const seniorDevQuestions = [
         c: 'You can only guarantee two of: Consistency, Availability, Partition tolerance',
         d: 'In network partitions, choose between consistency and availability',
         mmr: 280,
-        tags: ["distributed-systems", "cap-theorem", "trade-offs"]
+        tags: ["Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of bounded contexts in DDD?',
@@ -26,7 +26,7 @@ const seniorDevQuestions = [
         c: 'To define clear boundaries where domain models apply',
         d: 'To separate different business domains with explicit boundaries',
         mmr: 270,
-        tags: ["ddd", "bounded-contexts", "architecture"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is the difference between orchestration and choreography in microservices?',
@@ -35,7 +35,7 @@ const seniorDevQuestions = [
         c: 'Orchestration has central control, choreography uses event-driven coordination',
         d: 'Orchestration uses coordinator, choreography relies on decentralized events',
         mmr: 290,
-        tags: ["microservices", "orchestration", "choreography"]
+        tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
     {
         question: 'What is the primary benefit of event sourcing?',
@@ -44,7 +44,7 @@ const seniorDevQuestions = [
         c: 'Complete audit trail and ability to rebuild state',
         d: 'Immutable history allowing temporal queries and replay',
         mmr: 285,
-        tags: ["event-sourcing", "architecture", "patterns"]
+        tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the strangler pattern used for?',
@@ -53,7 +53,7 @@ const seniorDevQuestions = [
         c: 'Gradually migrating legacy systems',
         d: 'Replacing old systems piece by piece',
         mmr: 275,
-        tags: ["migration", "patterns", "legacy"]
+        tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the saga pattern?',
@@ -62,7 +62,7 @@ const seniorDevQuestions = [
         c: 'To manage distributed transactions with compensating actions',
         d: 'To coordinate long-running business processes across services',
         mmr: 295,
-        tags: ["saga", "distributed-transactions", "patterns"]
+        tags: ["Distributed Systems & Scalability", "Microservices & Service Communication"]
     },
     {
         question: 'What is temporal coupling in software design?',
@@ -71,7 +71,7 @@ const seniorDevQuestions = [
         c: 'When order of operations matters and creates hidden dependencies',
         d: 'When execution sequence creates implicit dependencies',
         mmr: 265,
-        tags: ["coupling", "design", "anti-patterns"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with distributed consensus algorithms?',
@@ -80,7 +80,7 @@ const seniorDevQuestions = [
         c: 'Maintaining agreement in presence of failures and network partitions',
         d: 'Achieving consistency while tolerating node failures',
         mmr: 300,
-        tags: ["distributed-systems", "consensus", "algorithms"]
+        tags: ["Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the outbox pattern?',
@@ -89,7 +89,7 @@ const seniorDevQuestions = [
         c: 'To ensure reliable event publishing in distributed systems',
         d: 'To atomically update database and publish events',
         mmr: 285,
-        tags: ["patterns", "distributed-systems", "reliability"]
+        tags: ["Data Management & Persistence", "Resilience & Reliability", "Integration & Messaging"]
     },
     {
         question: 'What is the main difference between pessimistic and optimistic offline locking?',
@@ -98,7 +98,7 @@ const seniorDevQuestions = [
         c: 'When conflicts are detected and handled',
         d: 'Pessimistic locks immediately, optimistic checks at commit',
         mmr: 270,
-        tags: ["concurrency", "locking", "patterns"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the primary benefit of hexagonal architecture?',
@@ -107,7 +107,7 @@ const seniorDevQuestions = [
         c: 'Isolates business logic from external dependencies',
         d: 'Enables testing without external systems',
         mmr: 275,
-        tags: ["architecture", "hexagonal", "ports-adapters"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is back-pressure in reactive systems?',
@@ -116,7 +116,7 @@ const seniorDevQuestions = [
         c: 'Flow control mechanism to prevent overwhelming consumers',
         d: 'Signaling mechanism when consumers cannot keep up',
         mmr: 280,
-        tags: ["reactive", "back-pressure", "flow-control"]
+        tags: ["Resilience & Reliability", "Observability & Performance"]
     },
     {
         question: 'What is the main purpose of aggregate roots in DDD?',
@@ -125,7 +125,7 @@ const seniorDevQuestions = [
         c: 'To enforce invariants and control access to domain entities',
         d: 'To serve as consistency boundary for entity clusters',
         mmr: 275,
-        tags: ["ddd", "aggregate-root", "domain-model"]
+        tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
     {
         question: 'What is the difference between latency and throughput?',
@@ -134,7 +134,7 @@ const seniorDevQuestions = [
         c: 'Latency is time per request, throughput is requests per time',
         d: 'Latency measures delay, throughput measures capacity',
         mmr: 260,
-        tags: ["performance", "metrics", "fundamentals"]
+        tags: ["Observability & Performance"]
     },
     {
         question: 'What is the primary challenge with eventual consistency?',
@@ -143,7 +143,7 @@ const seniorDevQuestions = [
         c: 'Handling temporary inconsistent states in application logic',
         d: 'Designing applications tolerant of stale data',
         mmr: 285,
-        tags: ["consistency", "distributed-systems", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the anti-corruption layer pattern?',
@@ -152,7 +152,7 @@ const seniorDevQuestions = [
         c: 'To translate between different domain models',
         d: 'To protect domain model from external system influences',
         mmr: 280,
-        tags: ["ddd", "patterns", "integration"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the main advantage of CQRS?',
@@ -161,7 +161,7 @@ const seniorDevQuestions = [
         c: 'Optimized read and write models separately',
         d: 'Independent scaling of queries and commands',
         mmr: 290,
-        tags: ["cqrs", "architecture", "patterns"]
+        tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
     {
         question: 'What is the bulkhead pattern in microservices?',
@@ -170,7 +170,7 @@ const seniorDevQuestions = [
         c: 'Isolating resources to prevent cascading failures',
         d: 'Partitioning resources to contain failures',
         mmr: 285,
-        tags: ["resilience", "patterns", "microservices"]
+        tags: ["Resilience & Reliability", "Microservices & Service Communication"]
     },
     {
         question: 'What is the primary purpose of distributed tracing?',
@@ -179,7 +179,7 @@ const seniorDevQuestions = [
         c: 'To track requests across service boundaries',
         d: 'To correlate requests across distributed systems',
         mmr: 275,
-        tags: ["observability", "tracing", "monitoring"]
+        tags: ["Observability & Performance"]
     },
     {
         question: 'What is the main challenge with microservices data management?',
@@ -188,7 +188,7 @@ const seniorDevQuestions = [
         c: 'Maintaining consistency across service databases',
         d: 'Achieving data consistency without shared databases',
         mmr: 290,
-        tags: ["microservices", "data-management", "challenges"]
+        tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the sidecar pattern?',
@@ -197,7 +197,7 @@ const seniorDevQuestions = [
         c: 'To extend functionality without modifying main application',
         d: 'To deploy helper processes alongside main container',
         mmr: 280,
-        tags: ["patterns", "microservices", "deployment"]
+        tags: ["Microservices & Service Communication", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main benefit of immutable infrastructure?',
@@ -206,7 +206,7 @@ const seniorDevQuestions = [
         c: 'Predictable deployments and easier rollbacks',
         d: 'Eliminates configuration drift and state management',
         mmr: 270,
-        tags: ["devops", "infrastructure", "immutability"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary goal of chaos engineering?',
@@ -215,7 +215,7 @@ const seniorDevQuestions = [
         c: 'To proactively discover system weaknesses',
         d: 'To build confidence in system resilience',
         mmr: 285,
-        tags: ["chaos-engineering", "resilience", "testing"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the difference between horizontal and vertical partitioning?',
@@ -224,7 +224,7 @@ const seniorDevQuestions = [
         c: 'Horizontal splits rows, vertical splits columns',
         d: 'Horizontal shards data, vertical decomposes tables',
         mmr: 265,
-        tags: ["database", "partitioning", "scalability"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main purpose of the circuit breaker pattern?',
@@ -233,7 +233,7 @@ const seniorDevQuestions = [
         c: 'To prevent cascading failures by failing fast',
         d: 'To stop calling failing services temporarily',
         mmr: 280,
-        tags: ["resilience", "circuit-breaker", "patterns"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the primary challenge with distributed caching?',
@@ -242,7 +242,7 @@ const seniorDevQuestions = [
         c: 'Cache invalidation and consistency',
         d: 'Coordinating cache updates across nodes',
         mmr: 275,
-        tags: ["caching", "distributed-systems", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the ambassador pattern?',
@@ -251,7 +251,7 @@ const seniorDevQuestions = [
         c: 'To offload common client connectivity tasks',
         d: 'To proxy network calls with additional functionality',
         mmr: 280,
-        tags: ["patterns", "microservices", "proxy"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of polyglot persistence?',
@@ -260,7 +260,7 @@ const seniorDevQuestions = [
         c: 'Using optimal database for each service need',
         d: 'Matching storage technology to data characteristics',
         mmr: 275,
-        tags: ["database", "polyglot", "architecture"]
+        tags: ["Data Management & Persistence", "Microservices & Service Communication"]
     },
     {
         question: 'What is the primary purpose of service mesh?',
@@ -269,7 +269,7 @@ const seniorDevQuestions = [
         c: 'To manage service-to-service communication',
         d: 'To provide infrastructure for inter-service networking',
         mmr: 290,
-        tags: ["service-mesh", "microservices", "infrastructure"]
+        tags: ["Microservices & Service Communication", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main challenge with event-driven architecture?',
@@ -278,7 +278,7 @@ const seniorDevQuestions = [
         c: 'Debugging and tracing event flows',
         d: 'Understanding system behavior from events',
         mmr: 285,
-        tags: ["event-driven", "architecture", "challenges"]
+        tags: ["System Architecture & Design Patterns", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the retry pattern with exponential backoff?',
@@ -287,7 +287,7 @@ const seniorDevQuestions = [
         c: 'To handle transient failures without overwhelming services',
         d: 'To recover from temporary failures gracefully',
         mmr: 270,
-        tags: ["resilience", "retry", "patterns"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the main difference between reactive and proactive monitoring?',
@@ -296,7 +296,7 @@ const seniorDevQuestions = [
         c: 'Reactive responds to issues, proactive predicts them',
         d: 'Reactive waits for alerts, proactive anticipates problems',
         mmr: 265,
-        tags: ["monitoring", "observability", "operations"]
+        tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary benefit of feature toggles?',
@@ -305,7 +305,7 @@ const seniorDevQuestions = [
         c: 'Decoupling deployment from release',
         d: 'Enabling gradual feature rollouts and A/B testing',
         mmr: 270,
-        tags: ["feature-toggles", "deployment", "devops"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the adapter pattern in integration?',
@@ -314,7 +314,7 @@ const seniorDevQuestions = [
         c: 'To make incompatible interfaces work together',
         d: 'To convert one interface to match another',
         mmr: 260,
-        tags: ["patterns", "integration", "adapters"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with schema evolution?',
@@ -323,7 +323,7 @@ const seniorDevQuestions = [
         c: 'Maintaining backward and forward compatibility',
         d: 'Supporting multiple schema versions simultaneously',
         mmr: 280,
-        tags: ["database", "schema-evolution", "compatibility"]
+        tags: ["Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of correlation IDs?',
@@ -332,7 +332,7 @@ const seniorDevQuestions = [
         c: 'To trace requests across distributed systems',
         d: 'To link related operations in distributed flows',
         mmr: 270,
-        tags: ["observability", "tracing", "distributed-systems"]
+        tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main benefit of continuous deployment over continuous delivery?',
@@ -341,7 +341,7 @@ const seniorDevQuestions = [
         c: 'Automated production releases without manual approval',
         d: 'Every commit goes to production automatically',
         mmr: 275,
-        tags: ["devops", "cd", "deployment"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the materialized view pattern?',
@@ -350,7 +350,7 @@ const seniorDevQuestions = [
         c: 'To pre-compute and cache query results',
         d: 'To store denormalized read-optimized data',
         mmr: 275,
-        tags: ["patterns", "cqrs", "performance"]
+        tags: ["Data Management & Persistence", "Observability & Performance"]
     },
     {
         question: 'What is the main challenge with distributed locks?',
@@ -359,7 +359,7 @@ const seniorDevQuestions = [
         c: 'Handling lock holder failures and deadlocks',
         d: 'Ensuring lock safety across network partitions',
         mmr: 290,
-        tags: ["distributed-systems", "locking", "concurrency"]
+        tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the gateway aggregation pattern?',
@@ -368,7 +368,7 @@ const seniorDevQuestions = [
         c: 'To aggregate multiple service calls into single request',
         d: 'To reduce client-server round trips',
         mmr: 280,
-        tags: ["patterns", "api-gateway", "aggregation"]
+        tags: ["Microservices & Service Communication", "Observability & Performance"]
     },
     {
         question: 'What is the primary benefit of blue-green deployment?',
@@ -377,7 +377,7 @@ const seniorDevQuestions = [
         c: 'Zero-downtime deployments with instant rollback',
         d: 'Switch traffic between environments instantly',
         mmr: 270,
-        tags: ["deployment", "devops", "strategies"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the claims check pattern?',
@@ -386,7 +386,7 @@ const seniorDevQuestions = [
         c: 'To handle large messages by storing payload separately',
         d: 'To reduce message size with external storage',
         mmr: 285,
-        tags: ["patterns", "messaging", "integration"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with two-phase commit?',
@@ -395,7 +395,7 @@ const seniorDevQuestions = [
         c: 'Coordinator failure and resource locking',
         d: 'Blocking behavior reducing availability',
         mmr: 295,
-        tags: ["distributed-transactions", "2pc", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the competing consumers pattern?',
@@ -404,7 +404,7 @@ const seniorDevQuestions = [
         c: 'To enable parallel message processing',
         d: 'To scale message consumption horizontally',
         mmr: 275,
-        tags: ["patterns", "messaging", "scalability"]
+        tags: ["Integration & Messaging", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main benefit of the database per service pattern?',
@@ -413,7 +413,7 @@ const seniorDevQuestions = [
         c: 'Service independence and loose coupling',
         d: 'Each service owns its data model',
         mmr: 280,
-        tags: ["microservices", "database", "patterns"]
+        tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
     {
         question: 'What is the primary purpose of the leader election pattern?',
@@ -422,7 +422,7 @@ const seniorDevQuestions = [
         c: 'To coordinate distributed tasks with single coordinator',
         d: 'To designate one node as active coordinator',
         mmr: 290,
-        tags: ["distributed-systems", "coordination", "patterns"]
+        tags: ["Distributed Systems & Scalability", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main challenge with distributed rate limiting?',
@@ -431,7 +431,7 @@ const seniorDevQuestions = [
         c: 'Synchronizing counters across nodes',
         d: 'Maintaining accurate counts without central state',
         mmr: 285,
-        tags: ["rate-limiting", "distributed-systems", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the priority queue pattern?',
@@ -440,7 +440,7 @@ const seniorDevQuestions = [
         c: 'To process high-priority messages first',
         d: 'To order messages by importance',
         mmr: 270,
-        tags: ["patterns", "messaging", "queueing"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of containerization for microservices?',
@@ -449,7 +449,7 @@ const seniorDevQuestions = [
         c: 'Consistent environments and isolation',
         d: 'Package dependencies with application',
         mmr: 265,
-        tags: ["containers", "microservices", "deployment"]
+        tags: ["Deployment & Operations (DevOps)", "Microservices & Service Communication"]
     },
     {
         question: 'What is the main purpose of the scheduler agent supervisor pattern?',
@@ -458,7 +458,7 @@ const seniorDevQuestions = [
         c: 'To coordinate distributed workflow steps',
         d: 'To manage resilient distributed workflows',
         mmr: 295,
-        tags: ["patterns", "distributed-systems", "orchestration"]
+        tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary challenge with serverless architectures?',
@@ -467,7 +467,7 @@ const seniorDevQuestions = [
         c: 'Cold starts and state management',
         d: 'Initialization latency and statelessness constraints',
         mmr: 280,
-        tags: ["serverless", "challenges", "architecture"]
+        tags: ["Deployment & Operations (DevOps)", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the pipes and filters pattern?',
@@ -476,7 +476,7 @@ const seniorDevQuestions = [
         c: 'To process data through series of transformations',
         d: 'To compose processing pipelines from reusable components',
         mmr: 270,
-        tags: ["patterns", "data-processing", "architecture"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the main benefit of the event sourcing pattern?',
@@ -485,7 +485,7 @@ const seniorDevQuestions = [
         c: 'Complete audit trail and temporal queries',
         d: 'Rebuild state from event history',
         mmr: 290,
-        tags: ["event-sourcing", "patterns", "architecture"]
+        tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary purpose of the valet key pattern?',
@@ -494,7 +494,7 @@ const seniorDevQuestions = [
         c: 'To provide limited direct access to resources',
         d: 'To generate time-limited access tokens',
         mmr: 280,
-        tags: ["patterns", "security", "access-control"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the main challenge with global secondary indexes?',
@@ -503,7 +503,7 @@ const seniorDevQuestions = [
         c: 'Eventual consistency and additional cost',
         d: 'Maintaining consistency with base table',
         mmr: 275,
-        tags: ["database", "indexes", "nosql"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the federated identity pattern?',
@@ -512,7 +512,7 @@ const seniorDevQuestions = [
         c: 'To delegate authentication to external providers',
         d: 'To enable single sign-on across systems',
         mmr: 275,
-        tags: ["security", "authentication", "patterns"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary benefit of GraphQL over REST?',
@@ -521,7 +521,7 @@ const seniorDevQuestions = [
         c: 'Clients request exactly the data they need',
         d: 'Flexible queries preventing over-fetching',
         mmr: 270,
-        tags: ["graphql", "rest", "api"]
+        tags: ["Integration & Messaging"]
     },
     {
         question: 'What is the main purpose of the index table pattern?',
@@ -530,7 +530,7 @@ const seniorDevQuestions = [
         c: 'To enable efficient queries on non-primary keys',
         d: 'To create alternate access paths for queries',
         mmr: 280,
-        tags: ["patterns", "database", "indexing"]
+        tags: ["Data Management & Persistence", "Observability & Performance"]
     },
     {
         question: 'What is the primary challenge with distributed joins?',
@@ -539,7 +539,7 @@ const seniorDevQuestions = [
         c: 'Network latency and data shuffling',
         d: 'Moving data across network boundaries',
         mmr: 290,
-        tags: ["distributed-systems", "database", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the gatekeeper pattern?',
@@ -548,7 +548,7 @@ const seniorDevQuestions = [
         c: 'To protect applications by validating requests',
         d: 'To act as security front door',
         mmr: 275,
-        tags: ["security", "patterns", "validation"]
+        tags: ["Resilience & Reliability", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of infrastructure as code?',
@@ -557,7 +557,7 @@ const seniorDevQuestions = [
         c: 'Reproducible and version-controlled infrastructure',
         d: 'Treating infrastructure like software artifacts',
         mmr: 270,
-        tags: ["devops", "iac", "infrastructure"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the cache-aside pattern?',
@@ -566,7 +566,7 @@ const seniorDevQuestions = [
         c: 'To load data into cache on demand',
         d: 'Application manages cache directly',
         mmr: 270,
-        tags: ["caching", "patterns", "performance"]
+        tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main challenge with distributed counters?',
@@ -575,7 +575,7 @@ const seniorDevQuestions = [
         c: 'Maintaining accuracy across concurrent updates',
         d: 'Achieving correctness without coordination overhead',
         mmr: 285,
-        tags: ["distributed-systems", "counters", "challenges"]
+        tags: ["Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the health endpoint monitoring pattern?',
@@ -584,7 +584,7 @@ const seniorDevQuestions = [
         c: 'To verify application availability and responsiveness',
         d: 'To enable external health checks',
         mmr: 265,
-        tags: ["monitoring", "health-checks", "patterns"]
+        tags: ["Observability & Performance", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary benefit of asynchronous messaging?',
@@ -593,7 +593,7 @@ const seniorDevQuestions = [
         c: 'Decoupling and resilience to failures',
         d: 'Temporal decoupling of components',
         mmr: 275,
-        tags: ["messaging", "async", "architecture"]
+        tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
     {
         question: 'What is the main purpose of the sharding pattern?',
@@ -602,7 +602,7 @@ const seniorDevQuestions = [
         c: 'To partition data horizontally for scalability',
         d: 'To distribute data across multiple nodes',
         mmr: 280,
-        tags: ["database", "sharding", "scalability"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the primary challenge with microservices security?',
@@ -611,7 +611,7 @@ const seniorDevQuestions = [
         c: 'Securing inter-service communication',
         d: 'Implementing defense in depth across services',
         mmr: 285,
-        tags: ["microservices", "security", "challenges"]
+        tags: ["Microservices & Service Communication", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the static content hosting pattern?',
@@ -620,7 +620,7 @@ const seniorDevQuestions = [
         c: 'To deliver static assets efficiently via CDN',
         d: 'To offload static content to edge locations',
         mmr: 260,
-        tags: ["patterns", "cdn", "performance"]
+        tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main benefit of the strangler fig pattern?',
@@ -629,7 +629,7 @@ const seniorDevQuestions = [
         c: 'Incremental migration with reduced risk',
         d: 'Replacing legacy systems piece by piece',
         mmr: 280,
-        tags: ["migration", "patterns", "modernization"]
+        tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the throttling pattern?',
@@ -638,7 +638,7 @@ const seniorDevQuestions = [
         c: 'To control resource consumption',
         d: 'To prevent resource exhaustion',
         mmr: 270,
-        tags: ["patterns", "rate-limiting", "resources"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the main challenge with distributed transactions?',
@@ -647,7 +647,7 @@ const seniorDevQuestions = [
         c: 'Maintaining ACID properties across services',
         d: 'Achieving atomicity without blocking',
         mmr: 295,
-        tags: ["distributed-systems", "transactions", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the command query responsibility segregation?',
@@ -656,7 +656,7 @@ const seniorDevQuestions = [
         c: 'To separate read and write concerns',
         d: 'To use different models for updates and queries',
         mmr: 290,
-        tags: ["cqrs", "patterns", "architecture"]
+        tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
     {
         question: 'What is the primary benefit of the api composition pattern?',
@@ -665,7 +665,7 @@ const seniorDevQuestions = [
         c: 'Aggregating data from multiple services',
         d: 'Joining data without database joins',
         mmr: 280,
-        tags: ["patterns", "api", "composition"]
+        tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
     {
         question: 'What is the main purpose of the compensating transaction pattern?',
@@ -674,7 +674,7 @@ const seniorDevQuestions = [
         c: 'To undo effects of failed distributed operations',
         d: 'To implement rollback for saga transactions',
         mmr: 290,
-        tags: ["patterns", "transactions", "saga"]
+        tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary challenge with stream processing?',
@@ -683,7 +683,7 @@ const seniorDevQuestions = [
         c: 'Handling late-arriving and out-of-order data',
         d: 'Managing event time vs processing time',
         mmr: 285,
-        tags: ["stream-processing", "challenges", "data"]
+        tags: ["Data Management & Persistence", "Integration & Messaging"]
     },
     {
         question: 'What is the purpose of the external configuration store pattern?',
@@ -692,7 +692,7 @@ const seniorDevQuestions = [
         c: 'To manage configuration separately from code',
         d: 'To centralize config across deployments',
         mmr: 270,
-        tags: ["patterns", "configuration", "devops"]
+        tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of immutable data structures?',
@@ -701,7 +701,7 @@ const seniorDevQuestions = [
         c: 'Thread-safety and predictable behavior',
         d: 'Eliminating race conditions',
         mmr: 275,
-        tags: ["immutability", "data-structures", "concurrency"]
+        tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary purpose of the gateway routing pattern?',
@@ -710,7 +710,7 @@ const seniorDevQuestions = [
         c: 'To route requests to appropriate service',
         d: 'To direct traffic based on request attributes',
         mmr: 270,
-        tags: ["patterns", "routing", "api-gateway"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main challenge with eventually consistent systems?',
@@ -719,7 +719,7 @@ const seniorDevQuestions = [
         c: 'Application complexity handling temporary inconsistency',
         d: 'Designing for stale reads and conflicts',
         mmr: 285,
-        tags: ["consistency", "distributed-systems", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the compute resource consolidation pattern?',
@@ -728,7 +728,7 @@ const seniorDevQuestions = [
         c: 'To optimize resource utilization',
         d: 'To reduce infrastructure costs through sharing',
         mmr: 275,
-        tags: ["patterns", "resources", "optimization"]
+        tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of the backends for frontends pattern?',
@@ -737,7 +737,7 @@ const seniorDevQuestions = [
         c: 'Optimized APIs for specific client needs',
         d: 'Custom API per UI without backend changes',
         mmr: 280,
-        tags: ["patterns", "bff", "api"]
+        tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
     {
         question: 'What is the main purpose of the publisher-subscriber pattern?',
@@ -746,7 +746,7 @@ const seniorDevQuestions = [
         c: 'To enable event-driven communication',
         d: 'To decouple publishers from consumers',
         mmr: 270,
-        tags: ["patterns", "messaging", "pub-sub"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with distributed debugging?',
@@ -755,7 +755,7 @@ const seniorDevQuestions = [
         c: 'Correlating events across multiple services',
         d: 'Reconstructing request flow across boundaries',
         mmr: 280,
-        tags: ["debugging", "distributed-systems", "challenges"]
+        tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the leader-follower replication?',
@@ -764,7 +764,7 @@ const seniorDevQuestions = [
         c: 'To scale reads and provide redundancy',
         d: 'To enable read replicas and failover',
         mmr: 275,
-        tags: ["replication", "database", "patterns"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main benefit of the anti-corruption layer?',
@@ -773,7 +773,7 @@ const seniorDevQuestions = [
         c: 'Isolating domain model from external systems',
         d: 'Preventing legacy system pollution',
         mmr: 285,
-        tags: ["ddd", "patterns", "integration"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary purpose of the sequential convoy pattern?',
@@ -782,7 +782,7 @@ const seniorDevQuestions = [
         c: 'To process related messages in order',
         d: 'To maintain ordering for correlated messages',
         mmr: 290,
-        tags: ["patterns", "messaging", "ordering"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main challenge with cross-region replication?',
@@ -791,7 +791,7 @@ const seniorDevQuestions = [
         c: 'Network latency and consistency trade-offs',
         d: 'Balancing latency with data consistency',
         mmr: 285,
-        tags: ["replication", "distributed-systems", "challenges"]
+        tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the runtime reconfiguration pattern?',
@@ -800,7 +800,7 @@ const seniorDevQuestions = [
         c: 'To change behavior without redeployment',
         d: 'To update configuration dynamically at runtime',
         mmr: 275,
-        tags: ["patterns", "configuration", "flexibility"]
+        tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of semantic versioning?',
@@ -809,7 +809,7 @@ const seniorDevQuestions = [
         c: 'Clear communication of breaking changes',
         d: 'Structured version numbers indicating compatibility',
         mmr: 260,
-        tags: ["versioning", "api", "compatibility"]
+        tags: ["Integration & Messaging", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the event notification pattern?',
@@ -818,7 +818,7 @@ const seniorDevQuestions = [
         c: 'To inform systems of state changes',
         d: 'To broadcast state changes asynchronously',
         mmr: 270,
-        tags: ["patterns", "events", "integration"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with multi-tenancy?',
@@ -827,7 +827,7 @@ const seniorDevQuestions = [
         c: 'Data isolation and tenant customization',
         d: 'Balancing shared resources with isolation',
         mmr: 285,
-        tags: ["multi-tenancy", "architecture", "challenges"]
+        tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the deployment stamps pattern?',
@@ -836,7 +836,7 @@ const seniorDevQuestions = [
         c: 'To deploy multiple independent copies',
         d: 'To create isolated deployment units per tenant',
         mmr: 280,
-        tags: ["patterns", "deployment", "scalability"]
+        tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main benefit of continuous integration?',
@@ -845,7 +845,7 @@ const seniorDevQuestions = [
         c: 'Early detection of integration issues',
         d: 'Frequent merging catches conflicts quickly',
         mmr: 265,
-        tags: ["ci", "devops", "quality"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the async request-reply pattern?',
@@ -854,7 +854,7 @@ const seniorDevQuestions = [
         c: 'To handle long-running operations',
         d: 'To enable non-blocking request processing',
         mmr: 280,
-        tags: ["patterns", "async", "messaging"]
+        tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
     {
         question: 'What is the main challenge with schema-on-read?',
@@ -863,7 +863,7 @@ const seniorDevQuestions = [
         c: 'Query complexity and performance',
         d: 'Interpreting unstructured data at query time',
         mmr: 280,
-        tags: ["database", "schema", "challenges"]
+        tags: ["Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the geode pattern?',
@@ -872,7 +872,7 @@ const seniorDevQuestions = [
         c: 'To deploy identical stacks in multiple regions',
         d: 'To provide low-latency global access',
         mmr: 285,
-        tags: ["patterns", "geo-distribution", "deployment"]
+        tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the primary benefit of infrastructure monitoring?',
@@ -881,7 +881,7 @@ const seniorDevQuestions = [
         c: 'Proactive issue detection and capacity planning',
         d: 'Observing system health before failures occur',
         mmr: 270,
-        tags: ["monitoring", "observability", "operations"]
+        tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the materialized view pattern?',
@@ -890,7 +890,7 @@ const seniorDevQuestions = [
         c: 'To pre-aggregate data for fast queries',
         d: 'To store denormalized query results',
         mmr: 280,
-        tags: ["patterns", "cqrs", "performance"]
+        tags: ["Data Management & Persistence", "Observability & Performance"]
     },
     {
         question: 'What is the primary challenge with GraphQL?',
@@ -899,7 +899,7 @@ const seniorDevQuestions = [
         c: 'Query complexity and N+1 problems',
         d: 'Resolving nested queries efficiently',
         mmr: 275,
-        tags: ["graphql", "challenges", "api"]
+        tags: ["Integration & Messaging", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the valet key pattern?',
@@ -908,7 +908,7 @@ const seniorDevQuestions = [
         c: 'To provide time-limited direct access',
         d: 'To generate temporary access tokens for resources',
         mmr: 280,
-        tags: ["security", "patterns", "access"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the main benefit of the shared-nothing architecture?',
@@ -917,7 +917,7 @@ const seniorDevQuestions = [
         c: 'Independent scaling without shared resources',
         d: 'Each node operates autonomously',
         mmr: 285,
-        tags: ["architecture", "scalability", "patterns"]
+        tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the primary purpose of the choreography pattern?',
@@ -926,7 +926,7 @@ const seniorDevQuestions = [
         c: 'To coordinate services through events',
         d: 'To enable decentralized service coordination',
         mmr: 285,
-        tags: ["patterns", "microservices", "coordination"]
+        tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
     {
         question: 'What is the main challenge with time-series databases?',
@@ -935,7 +935,7 @@ const seniorDevQuestions = [
         c: 'Data retention and aggregation strategies',
         d: 'Managing high-volume time-stamped data efficiently',
         mmr: 280,
-        tags: ["database", "time-series", "challenges"]
+        tags: ["Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the throttling pattern?',
@@ -944,7 +944,7 @@ const seniorDevQuestions = [
         c: 'To prevent resource exhaustion',
         d: 'To limit consumption rates',
         mmr: 270,
-        tags: ["patterns", "resources", "protection"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the primary benefit of the saga pattern?',
@@ -953,7 +953,7 @@ const seniorDevQuestions = [
         c: 'Managing distributed transactions without locks',
         d: 'Coordinating long-running business processes',
         mmr: 295,
-        tags: ["saga", "patterns", "transactions"]
+        tags: ["Distributed Systems & Scalability", "Microservices & Service Communication"]
     },
     {
         question: 'What is the main purpose of the ambassador pattern?',
@@ -962,7 +962,7 @@ const seniorDevQuestions = [
         c: 'To offload common client tasks',
         d: 'To proxy connections with additional features',
         mmr: 280,
-        tags: ["patterns", "proxy", "microservices"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with distributed time?',
@@ -971,7 +971,7 @@ const seniorDevQuestions = [
         c: 'Clock synchronization and ordering events',
         d: 'Achieving consensus on event ordering',
         mmr: 290,
-        tags: ["distributed-systems", "time", "challenges"]
+        tags: ["Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the gateway offloading pattern?',
@@ -980,7 +980,7 @@ const seniorDevQuestions = [
         c: 'To move shared functionality to gateway',
         d: 'To centralize cross-cutting concerns',
         mmr: 275,
-        tags: ["patterns", "api-gateway", "offloading"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of blue-green deployment?',
@@ -989,7 +989,7 @@ const seniorDevQuestions = [
         c: 'Risk-free rollback capability',
         d: 'Instant traffic switching between environments',
         mmr: 270,
-        tags: ["deployment", "patterns", "devops"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the queue-based load leveling pattern?',
@@ -998,7 +998,7 @@ const seniorDevQuestions = [
         c: 'To buffer requests and smooth load',
         d: 'To absorb traffic spikes',
         mmr: 280,
-        tags: ["patterns", "messaging", "scalability"]
+        tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
     {
         question: 'What is the main challenge with log aggregation?',
@@ -1007,7 +1007,7 @@ const seniorDevQuestions = [
         c: 'Volume, velocity, and correlation',
         d: 'Processing massive log streams in real-time',
         mmr: 275,
-        tags: ["logging", "observability", "challenges"]
+        tags: ["Observability & Performance"]
     },
     {
         question: 'What is the purpose of the scheduler agent supervisor pattern?',
@@ -1016,7 +1016,7 @@ const seniorDevQuestions = [
         c: 'To manage resilient distributed workflows',
         d: 'To orchestrate fault-tolerant work steps',
         mmr: 295,
-        tags: ["patterns", "orchestration", "resilience"]
+        tags: ["System Architecture & Design Patterns", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary benefit of polyglot programming?',
@@ -1025,7 +1025,7 @@ const seniorDevQuestions = [
         c: 'Using best language for each problem',
         d: 'Leveraging language-specific strengths',
         mmr: 275,
-        tags: ["polyglot", "architecture", "languages"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main purpose of the bulkhead pattern?',
@@ -1034,7 +1034,7 @@ const seniorDevQuestions = [
         c: 'To isolate failures to prevent cascades',
         d: 'To partition resources for fault isolation',
         mmr: 285,
-        tags: ["resilience", "patterns", "isolation"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the primary challenge with serverless functions?',
@@ -1043,7 +1043,7 @@ const seniorDevQuestions = [
         c: 'Cold starts and execution limits',
         d: 'Initialization latency and timeout constraints',
         mmr: 280,
-        tags: ["serverless", "challenges", "functions"]
+        tags: ["Deployment & Operations (DevOps)", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the event store pattern?',
@@ -1052,7 +1052,7 @@ const seniorDevQuestions = [
         c: 'To persist events as source of truth',
         d: 'To append immutable event history',
         mmr: 290,
-        tags: ["patterns", "event-sourcing", "storage"]
+        tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of infrastructure as code?',
@@ -1061,7 +1061,7 @@ const seniorDevQuestions = [
         c: 'Reproducibility and version control',
         d: 'Automating infrastructure provisioning',
         mmr: 270,
-        tags: ["iac", "devops", "infrastructure"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the retry with exponential backoff?',
@@ -1070,7 +1070,7 @@ const seniorDevQuestions = [
         c: 'To handle transient failures gracefully',
         d: 'To avoid overwhelming failing services',
         mmr: 270,
-        tags: ["resilience", "patterns", "retry"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the main challenge with multi-region deployments?',
@@ -1079,7 +1079,7 @@ const seniorDevQuestions = [
         c: 'Data consistency and latency',
         d: 'Balancing replication lag with availability',
         mmr: 285,
-        tags: ["deployment", "geo-distribution", "challenges"]
+        tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the pipes and filters architecture?',
@@ -1088,7 +1088,7 @@ const seniorDevQuestions = [
         c: 'To decompose complex processing into stages',
         d: 'To chain transformations sequentially',
         mmr: 275,
-        tags: ["architecture", "patterns", "processing"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary benefit of the sidecar pattern?',
@@ -1097,7 +1097,7 @@ const seniorDevQuestions = [
         c: 'Cross-cutting concerns without code changes',
         d: 'Deploying helper functionality alongside apps',
         mmr: 280,
-        tags: ["patterns", "sidecar", "microservices"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main purpose of the command pattern in distributed systems?',
@@ -1106,7 +1106,7 @@ const seniorDevQuestions = [
         c: 'To encapsulate requests as objects',
         d: 'To enable request queuing and undo operations',
         mmr: 275,
-        tags: ["patterns", "command", "distributed-systems"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary challenge with batch processing?',
@@ -1115,7 +1115,7 @@ const seniorDevQuestions = [
         c: 'Latency and resource scheduling',
         d: 'Managing large-scale job orchestration',
         mmr: 275,
-        tags: ["batch-processing", "challenges", "data"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the cache warming pattern?',
@@ -1124,7 +1124,7 @@ const seniorDevQuestions = [
         c: 'To pre-load cache before traffic',
         d: 'To populate cache proactively',
         mmr: 270,
-        tags: ["caching", "patterns", "performance"]
+        tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of the write-ahead log?',
@@ -1133,7 +1133,7 @@ const seniorDevQuestions = [
         c: 'Durability and crash recovery',
         d: 'Ensuring transaction durability through logging',
         mmr: 285,
-        tags: ["database", "wal", "durability"]
+        tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary purpose of the competing consumers pattern?',
@@ -1142,7 +1142,7 @@ const seniorDevQuestions = [
         c: 'To enable parallel message processing',
         d: 'To scale message consumption horizontally',
         mmr: 275,
-        tags: ["patterns", "messaging", "parallelism"]
+        tags: ["Integration & Messaging", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main challenge with schema migrations?',
@@ -1151,7 +1151,7 @@ const seniorDevQuestions = [
         c: 'Zero-downtime and rollback safety',
         d: 'Evolving schemas without service interruption',
         mmr: 280,
-        tags: ["database", "migrations", "challenges"]
+        tags: ["Data Management & Persistence", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the purpose of the claim check pattern?',
@@ -1160,7 +1160,7 @@ const seniorDevQuestions = [
         c: 'To handle large message payloads',
         d: 'To store payload externally with reference',
         mmr: 285,
-        tags: ["patterns", "messaging", "integration"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of the database per service?',
@@ -1169,7 +1169,7 @@ const seniorDevQuestions = [
         c: 'Service autonomy and loose coupling',
         d: 'Each service owns its data schema',
         mmr: 280,
-        tags: ["microservices", "database", "patterns"]
+        tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
     {
         question: 'What is the main purpose of the leader election?',
@@ -1178,7 +1178,7 @@ const seniorDevQuestions = [
         c: 'To coordinate distributed activities',
         d: 'To designate single active coordinator',
         mmr: 290,
-        tags: ["distributed-systems", "coordination", "patterns"]
+        tags: ["Distributed Systems & Scalability", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with API versioning?',
@@ -1187,7 +1187,7 @@ const seniorDevQuestions = [
         c: 'Maintaining multiple versions and migration',
         d: 'Supporting backwards compatibility across versions',
         mmr: 275,
-        tags: ["api", "versioning", "challenges"]
+        tags: ["Integration & Messaging", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the purpose of the priority queue pattern?',
@@ -1196,7 +1196,7 @@ const seniorDevQuestions = [
         c: 'To process critical messages first',
         d: 'To order messages by importance',
         mmr: 270,
-        tags: ["patterns", "messaging", "priority"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of the hexagonal architecture?',
@@ -1205,7 +1205,7 @@ const seniorDevQuestions = [
         c: 'Testability and framework independence',
         d: 'Isolating business logic from infrastructure',
         mmr: 280,
-        tags: ["architecture", "hexagonal", "patterns"]
+        tags: ["System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary purpose of the gateway aggregation?',
@@ -1214,7 +1214,7 @@ const seniorDevQuestions = [
         c: 'To combine multiple service calls',
         d: 'To reduce client-server round trips',
         mmr: 280,
-        tags: ["patterns", "api-gateway", "aggregation"]
+        tags: ["Microservices & Service Communication", "Observability & Performance"]
     },
     {
         question: 'What is the main challenge with event replay?',
@@ -1223,7 +1223,7 @@ const seniorDevQuestions = [
         c: 'Non-idempotent operations and side effects',
         d: 'Handling external system interactions during replay',
         mmr: 290,
-        tags: ["event-sourcing", "challenges", "replay"]
+        tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the federated authentication?',
@@ -1232,7 +1232,7 @@ const seniorDevQuestions = [
         c: 'To delegate authentication to trusted providers',
         d: 'To enable single sign-on across systems',
         mmr: 275,
-        tags: ["security", "authentication", "federation"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary benefit of canary deployments?',
@@ -1241,7 +1241,7 @@ const seniorDevQuestions = [
         c: 'Gradual rollout with early issue detection',
         d: 'Testing production with limited user exposure',
         mmr: 275,
-        tags: ["deployment", "patterns", "devops"]
+        tags: ["Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the external configuration store?',
@@ -1250,7 +1250,7 @@ const seniorDevQuestions = [
         c: 'To centralize configuration management',
         d: 'To separate config from application code',
         mmr: 270,
-        tags: ["patterns", "configuration", "management"]
+        tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with service discovery?',
@@ -1259,7 +1259,7 @@ const seniorDevQuestions = [
         c: 'Handling dynamic topology changes',
         d: 'Tracking ephemeral service instances',
         mmr: 280,
-        tags: ["service-discovery", "challenges", "microservices"]
+        tags: ["Microservices & Service Communication", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the gatekeeper pattern?',
@@ -1268,7 +1268,7 @@ const seniorDevQuestions = [
         c: 'To validate and sanitize requests',
         d: 'To act as security checkpoint',
         mmr: 275,
-        tags: ["security", "patterns", "validation"]
+        tags: ["Resilience & Reliability", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of the anti-corruption layer?',
@@ -1277,7 +1277,7 @@ const seniorDevQuestions = [
         c: 'Protecting domain model from external changes',
         d: 'Translating between different domain models',
         mmr: 285,
-        tags: ["ddd", "patterns", "integration"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary purpose of the valet key?',
@@ -1286,7 +1286,7 @@ const seniorDevQuestions = [
         c: 'To provide temporary direct access',
         d: 'To generate time-limited resource tokens',
         mmr: 280,
-        tags: ["security", "patterns", "access"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the main challenge with distributed consensus?',
@@ -1295,7 +1295,7 @@ const seniorDevQuestions = [
         c: 'Achieving agreement with failures',
         d: 'Balancing consistency with availability',
         mmr: 300,
-        tags: ["distributed-systems", "consensus", "challenges"]
+        tags: ["Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the sequential convoy?',
@@ -1304,7 +1304,7 @@ const seniorDevQuestions = [
         c: 'To ensure ordered message processing',
         d: 'To maintain ordering for correlated messages',
         mmr: 290,
-        tags: ["patterns", "messaging", "ordering"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of the shared-nothing architecture?',
@@ -1313,7 +1313,7 @@ const seniorDevQuestions = [
         c: 'Linear scalability without contention',
         d: 'Each node scales independently',
         mmr: 285,
-        tags: ["architecture", "scalability", "patterns"]
+        tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main purpose of the runtime reconfiguration?',
@@ -1322,7 +1322,7 @@ const seniorDevQuestions = [
         c: 'To change settings without restart',
         d: 'To update configuration dynamically',
         mmr: 275,
-        tags: ["patterns", "configuration", "runtime"]
+        tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with reactive systems?',
@@ -1331,7 +1331,7 @@ const seniorDevQuestions = [
         c: 'Managing backpressure and complexity',
         d: 'Coordinating asynchronous data flows',
         mmr: 285,
-        tags: ["reactive", "challenges", "architecture"]
+        tags: ["System Architecture & Design Patterns", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the deployment stamps?',
@@ -1340,7 +1340,7 @@ const seniorDevQuestions = [
         c: 'To scale by replicating entire stacks',
         d: 'To create isolated tenant deployments',
         mmr: 280,
-        tags: ["patterns", "deployment", "scalability"]
+        tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main benefit of the event-driven architecture?',
@@ -1349,7 +1349,7 @@ const seniorDevQuestions = [
         c: 'Loose coupling and scalability',
         d: 'Asynchronous communication between services',
         mmr: 280,
-        tags: ["architecture", "event-driven", "patterns"]
+        tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
     {
         question: 'What is the primary purpose of the geodes pattern?',
@@ -1358,7 +1358,7 @@ const seniorDevQuestions = [
         c: 'To deploy across multiple geographic regions',
         d: 'To provide low-latency global access',
         mmr: 285,
-        tags: ["patterns", "geo-distribution", "deployment"]
+        tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the main challenge with CQRS?',
@@ -1367,7 +1367,7 @@ const seniorDevQuestions = [
         c: 'Eventual consistency between read and write models',
         d: 'Synchronizing separate read and write stores',
         mmr: 290,
-        tags: ["cqrs", "challenges", "architecture"]
+        tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
     {
         question: 'What is the purpose of the health endpoint monitoring?',
@@ -1376,7 +1376,7 @@ const seniorDevQuestions = [
         c: 'To verify service health and availability',
         d: 'To enable automated health checks',
         mmr: 265,
-        tags: ["monitoring", "patterns", "health"]
+        tags: ["Observability & Performance", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary benefit of the backends for frontends?',
@@ -1385,7 +1385,7 @@ const seniorDevQuestions = [
         c: 'Tailored APIs for different clients',
         d: 'Custom backend per UI without generic API',
         mmr: 280,
-        tags: ["patterns", "bff", "api"]
+        tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
     {
         question: 'What is the main purpose of the compute resource consolidation?',
@@ -1394,7 +1394,7 @@ const seniorDevQuestions = [
         c: 'To optimize resource utilization',
         d: 'To reduce infrastructure through sharing',
         mmr: 275,
-        tags: ["patterns", "resources", "optimization"]
+        tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary challenge with distributed logging?',
@@ -1403,7 +1403,7 @@ const seniorDevQuestions = [
         c: 'Correlation and aggregation at scale',
         d: 'Linking logs across service boundaries',
         mmr: 280,
-        tags: ["logging", "challenges", "observability"]
+        tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the materialized view in CQRS?',
@@ -1412,7 +1412,7 @@ const seniorDevQuestions = [
         c: 'To optimize read queries',
         d: 'To denormalize data for query performance',
         mmr: 285,
-        tags: ["cqrs", "patterns", "performance"]
+        tags: ["Data Management & Persistence", "Observability & Performance"]
     },
     {
         question: 'What is the main benefit of the strangler fig migration?',
@@ -1421,7 +1421,7 @@ const seniorDevQuestions = [
         c: 'Incremental replacement with minimal risk',
         d: 'Migrating piece-by-piece without big bang',
         mmr: 280,
-        tags: ["migration", "patterns", "modernization"]
+        tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the primary purpose of the publisher-subscriber?',
@@ -1430,7 +1430,7 @@ const seniorDevQuestions = [
         c: 'To decouple event producers from consumers',
         d: 'To enable one-to-many event distribution',
         mmr: 270,
-        tags: ["patterns", "messaging", "pub-sub"]
+        tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main challenge with microservices testing?',
@@ -1439,7 +1439,7 @@ const seniorDevQuestions = [
         c: 'Testing interactions and end-to-end scenarios',
         d: 'Verifying behavior across service boundaries',
         mmr: 285,
-        tags: ["testing", "microservices", "challenges"]
+        tags: ["Microservices & Service Communication", "Resilience & Reliability"]
     },
     {
         question: 'What is the purpose of the async request-reply?',
@@ -1448,7 +1448,7 @@ const seniorDevQuestions = [
         c: 'To handle long-running operations asynchronously',
         d: 'To enable non-blocking request processing',
         mmr: 280,
-        tags: ["patterns", "async", "messaging"]
+        tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
     {
         question: 'What is the primary benefit of the twelve-factor app methodology?',
@@ -1457,7 +1457,7 @@ const seniorDevQuestions = [
         c: 'Portable and scalable cloud-native applications',
         d: 'Building apps suited for cloud platforms',
         mmr: 275,
-        tags: ["twelve-factor", "cloud-native", "methodology"]
+        tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
     {
         question: 'What is the main purpose of the sharding strategy?',
@@ -1466,7 +1466,7 @@ const seniorDevQuestions = [
         c: 'To partition data for horizontal scaling',
         d: 'To distribute data across multiple databases',
         mmr: 280,
-        tags: ["database", "sharding", "scalability"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the primary challenge with distributed caching?',
@@ -1475,7 +1475,7 @@ const seniorDevQuestions = [
         c: 'Cache coherence and invalidation',
         d: 'Coordinating cache updates across nodes',
         mmr: 280,
-        tags: ["caching", "challenges", "distributed-systems"]
+        tags: ["Distributed Systems & Scalability", "Observability & Performance"]
     },
     {
         question: 'What is the purpose of the gateway offloading?',
@@ -1484,7 +1484,7 @@ const seniorDevQuestions = [
         c: 'To centralize cross-cutting concerns',
         d: 'To move shared functionality to gateway',
         mmr: 275,
-        tags: ["patterns", "api-gateway", "offloading"]
+        tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the main benefit of the index table pattern?',
@@ -1493,7 +1493,7 @@ const seniorDevQuestions = [
         c: 'Efficient queries on alternate keys',
         d: 'Creating secondary access paths',
         mmr: 280,
-        tags: ["patterns", "database", "indexing"]
+        tags: ["Data Management & Persistence", "Observability & Performance"]
     },
     {
         question: 'What is the primary purpose of the throttling pattern?',
@@ -1502,7 +1502,7 @@ const seniorDevQuestions = [
         c: 'To control consumption and prevent overload',
         d: 'To limit request rates',
         mmr: 270,
-        tags: ["patterns", "throttling", "protection"]
+        tags: ["Resilience & Reliability"]
     },
     {
         question: 'What is the main challenge with polyglot persistence?',
@@ -1511,7 +1511,7 @@ const seniorDevQuestions = [
         c: 'Operational complexity and data consistency',
         d: 'Managing multiple database technologies',
         mmr: 285,
-        tags: ["polyglot", "challenges", "database"]
+        tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
     {
         question: 'What is the purpose of the cache-aside pattern?',
@@ -1520,7 +1520,7 @@ const seniorDevQuestions = [
         c: 'To load cache on-demand from data store',
         d: 'Application manages cache directly',
         mmr: 270,
-        tags: ["caching", "patterns", "performance"]
+        tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
     {
         question: 'What is the primary benefit of observability over monitoring?',
@@ -1529,7 +1529,7 @@ const seniorDevQuestions = [
         c: 'Understanding system behavior from outputs',
         d: 'Inferring internal state from external signals',
         mmr: 280,
-        tags: ["observability", "monitoring", "operations"]
+        tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     }
 ];
 exports.default = seniorDevQuestions;
