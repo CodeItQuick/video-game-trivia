@@ -80,8 +80,7 @@ describe('The test environment', () => {
     });
 
     for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        const categories = ["Junior Developer", "Mid-Level Developer", "Senior Developer", "Staff Developer"]
-        it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} with ${categories[rollNumber % 4]} Question`, () => {
+        it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} starting at Senior Developer`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet")
@@ -93,8 +92,8 @@ describe('The test environment', () => {
 
             expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
             expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
-            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Junior Developer`);
-            // expect(consoleWrapper.getMessages()[3]).to.be.eq(`Easy Question 0`);
+            // Game starts at Senior Developer (hard) difficulty
+            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Senior Developer`);
             expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
             expect(consoleWrapper.getMessages()[5]).to.include(`Chet now has 1/1 correct answers`);
             expect(consoleWrapper.getMessages()[5]).to.include(`MMR:`);
@@ -104,7 +103,7 @@ describe('The test environment', () => {
     }
 
     for (const rollNumber of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        it(`when two player game rolled a ${rollNumber} should change player category give second player correct answer credit`, () => {
+        it(`when two player game rolled a ${rollNumber} should change player and give second player correct answer credit`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet");
@@ -117,9 +116,10 @@ describe('The test environment', () => {
 
             game.correctAnswer();
 
-            // expect(consoleWrapper.getMessages()[9]).to.be.eq(`false`);
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Junior Developer`);
-            // expect(consoleWrapper.getMessages()[9]).to.be.eq(`Easy Question 1`);
+            // After first correct answer, still at Senior Developer
+            // After second correct (2 in a row for Chet), difficulty moved to Staff Developer
+            // But Pat is a different player, so Pat starts fresh at Senior Developer
+            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Senior Developer`);
             expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
             expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
             expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
@@ -265,9 +265,9 @@ describe('The test environment', () => {
 
             // MMR should have increased from 2000
             expect(currentPlayer?.mmr).to.be.greaterThan(startingMmr);
-            // Junior developer questions range from 40-80 MMR
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 40);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 80);
+            // Game starts at Senior Developer (hard) - questions range from 250-300 MMR
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 250);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 300);
         });
 
         it('should deduct 50% MMR penalty when player answers incorrectly', () => {
@@ -280,9 +280,10 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
             expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
-            // Penalty is 50% of question MMR (40-80), so 20-40 penalty
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 40);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 20);
+            // Game starts at Senior Developer (250-300 MMR)
+            // Penalty is 50% of question MMR, so 125-150 penalty
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 150);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 125);
         });
 
         it('should award different MMR for different difficulty questions', () => {
@@ -291,22 +292,23 @@ describe('The test environment', () => {
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
             const startingMmr = currentPlayer?.mmr || 2000;
-            game.movePlayer(0);
+
+            // Get a Senior Developer question (starting difficulty)
             game.askQuestion();
             game.correctAnswer();
-            const mmrAfterEasy = currentPlayer?.mmr || 2000;
+            const mmrAfterSenior = currentPlayer?.mmr || 2000;
+            const seniorGain = mmrAfterSenior - startingMmr;
 
-            const easyGain = mmrAfterEasy - startingMmr;
-
-            game.movePlayer(1);
+            // Get 2 correct to move to Staff Developer (extreme)
             game.askQuestion();
             game.correctAnswer();
-            const mmrAfterMedium = currentPlayer?.mmr || 2000;
+            game.askQuestion();
+            game.correctAnswer();
+            const mmrAfterStaff = currentPlayer?.mmr || 2000;
+            const staffGain = mmrAfterStaff - mmrAfterSenior;
 
-            const mediumGain = mmrAfterMedium - mmrAfterEasy;
-
-            // Mid-level questions should award more than junior (145-185 vs 40-80)
-            expect(mediumGain).to.be.greaterThan(easyGain);
+            // Staff developer questions should award more than Senior (350-385 vs 250-300)
+            expect(staffGain).to.be.greaterThan(seniorGain);
         });
         it('should accumulate MMR correctly over multiple correct answers', () => {
             const consoleWrapper = new ConsoleWrapper();
@@ -318,6 +320,8 @@ describe('The test environment', () => {
             const startingMmr = 2000;
 
             // Answer 3 questions correctly
+            // First 2 at Senior Developer (250-300 each)
+            // After 2 correct, moves to Staff Developer (350-385)
             for (let i = 0; i < 3; i++) {
                 game.askQuestion();
                 game.correctAnswer();
@@ -327,9 +331,9 @@ describe('The test environment', () => {
 
             // Should have gained MMR from all 3 questions
             expect(finalMmr).to.be.greaterThan(startingMmr);
-            // Junior developer questions: minimum gain: 3 * 40 = 120, maximum gain: 3 * 80 = 240
-            expect(finalMmr).to.be.at.least(startingMmr + 120);
-            expect(finalMmr).to.be.at.most(startingMmr + 240);
+            // Minimum: 2*250 + 350 = 850, Maximum: 2*300 + 385 = 985
+            expect(finalMmr).to.be.at.least(startingMmr + 850);
+            expect(finalMmr).to.be.at.most(startingMmr + 985);
         });
 
         it('should track correct answers count independently of MMR', () => {
@@ -355,7 +359,7 @@ describe('The test environment', () => {
             expect(currentPlayer?.mmr).to.be.greaterThan(2000);
         });
 
-        it('should handle extreme difficulty questions with higher MMR values', () => {
+        it('should handle Staff Developer (extreme) difficulty questions with higher MMR values', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
             game.add("Chet");
@@ -363,17 +367,185 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
 
-            // Move to position 3 (staff developer difficulty)
-            game.movePlayer(3);
+            // Answer 2 questions correctly to move from Senior to Staff Developer
+            game.askQuestion();
+            game.correctAnswer();
             game.askQuestion();
             game.correctAnswer();
 
-            const mmrAfterExtreme = currentPlayer?.mmr || 2000;
-            const extremeGain = mmrAfterExtreme - startingMmr;
+            const mmrAfter2Correct = currentPlayer?.mmr || 2000;
+
+            // Now at Staff Developer difficulty
+            game.askQuestion();
+            game.correctAnswer();
+
+            const mmrAfterStaff = currentPlayer?.mmr || 2000;
+            const staffGain = mmrAfterStaff - mmrAfter2Correct;
 
             // Staff developer questions should award significantly more (350-385 MMR range)
-            expect(extremeGain).to.be.at.least(350);
-            expect(extremeGain).to.be.at.most(385);
+            expect(staffGain).to.be.at.least(350);
+            expect(staffGain).to.be.at.most(385);
+        });
+    });
+
+    describe('Adaptive difficulty tests', () => {
+        it('should start at Senior Developer (hard) difficulty', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            game.askQuestion();
+
+            // First question should be Senior Developer
+            expect(consoleWrapper.getMessages()[2]).to.include("Senior Developer");
+        });
+
+        it('should move up one level after 2 correct answers in a row', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            // First question at Senior Developer
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Second correct answer
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Third question should be at Staff Developer (moved up)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Staff Developer");
+        });
+
+        it('should move down one level after 3 wrong answers in a row', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            // Start at Senior Developer, get 3 wrong
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+
+            // Fourth question should be at Mid-Level Developer (moved down)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Mid-Level Developer");
+        });
+
+        it('should stay at same level with mixed results', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            // Start at Senior Developer
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Should still be at Senior Developer (no 2 correct or 3 wrong in a row)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Senior Developer");
+        });
+
+        it('should not move up beyond Staff Developer (extreme)', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            // Get to Staff Developer
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Now at Staff Developer, get 2 more correct
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Should still be at Staff Developer (can't go higher)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Staff Developer");
+        });
+
+        it('should not move down beyond Junior Developer (easy)', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+
+            // Get down to Junior Developer from Senior (need 3 wrong to drop to Mid, then 3 more to drop to Junior)
+            for (let i = 0; i < 6; i++) {
+                game.askQuestion();
+                game.wrongAnswer();
+            }
+
+            // Now at Junior Developer, get 3 more wrong
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+
+            // Should still be at Junior Developer (can't go lower)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Junior Developer");
+        });
+
+        it('should reset consecutive correct counter after difficulty increases', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            const currentPlayer = game.currentPlayer();
+
+            // Get 2 correct to move up
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+
+            // Counter should reset after moving up
+            expect(currentPlayer?.consecutiveCorrect).to.eq(0);
+        });
+
+        it('should reset consecutive wrong counter after difficulty decreases', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            const currentPlayer = game.currentPlayer();
+
+            // Get 3 wrong to move down
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+
+            // Counter should reset after moving down
+            expect(currentPlayer?.consecutiveWrong).to.eq(0);
         });
     });
 });

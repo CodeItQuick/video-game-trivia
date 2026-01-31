@@ -7,6 +7,8 @@ export class Player {
     public correctAnswers: number = 0;
     public totalQuestionsAnswered: number = 0;
     public place: number = 0;
+    public consecutiveCorrect: number = 0;
+    public consecutiveWrong: number = 0;
 
     constructor(name: string) {
         this.name = name;
@@ -27,12 +29,16 @@ export class Player {
     public addCorrectAnswer(questionMmr: number): void {
         this.correctAnswers++;
         this.totalQuestionsAnswered++;
+        this.consecutiveCorrect++;
+        this.consecutiveWrong = 0;  // Reset wrong streak
         // Award MMR based on the question's specific MMR value
         this.mmr += questionMmr;
     }
 
     public deductPenalty(questionMmr: number): void {
         this.totalQuestionsAnswered++;
+        this.consecutiveWrong++;
+        this.consecutiveCorrect = 0;  // Reset correct streak
         // Deduct 50% (1/2) of what they would have earned
         this.mmr -= questionMmr / 2;
     }

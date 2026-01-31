@@ -15,7 +15,7 @@ export class Game {
 
     private console: ConsoleWrapper | typeof console;
     private _displayMessages: DisplayMessages;
-    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
+    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'hard';  // Start at senior level
     private currentQuestionMmr: number = 100;
 
     constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
@@ -48,6 +48,33 @@ export class Game {
         return this.questioner.answer(guess);
     }
 
+    private adjustDifficulty(currentPlayer: Player): void {
+        // Move up if 2 correct in a row
+        if (currentPlayer.consecutiveCorrect >= 2) {
+            if (this.currentQuestionDifficulty === 'easy') {
+                this.currentQuestionDifficulty = 'medium';
+            } else if (this.currentQuestionDifficulty === 'medium') {
+                this.currentQuestionDifficulty = 'hard';
+            } else if (this.currentQuestionDifficulty === 'hard') {
+                this.currentQuestionDifficulty = 'extreme';
+            }
+            // Reset streak after difficulty change
+            currentPlayer.consecutiveCorrect = 0;
+        }
+        // Move down if 3 wrong in a row
+        else if (currentPlayer.consecutiveWrong >= 3) {
+            if (this.currentQuestionDifficulty === 'extreme') {
+                this.currentQuestionDifficulty = 'hard';
+            } else if (this.currentQuestionDifficulty === 'hard') {
+                this.currentQuestionDifficulty = 'medium';
+            } else if (this.currentQuestionDifficulty === 'medium') {
+                this.currentQuestionDifficulty = 'easy';
+            }
+            // Reset streak after difficulty change
+            currentPlayer.consecutiveWrong = 0;
+        }
+    }
+
 
     public wrongAnswer(): void {
         this.console.log('Question was incorrectly answered');
@@ -75,6 +102,9 @@ export class Game {
         }
 
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
+
+        // Adjust difficulty based on performance
+        this.adjustDifficulty(currentPlayer);
     }
 
     public correctAnswer(): void {
@@ -101,6 +131,9 @@ export class Game {
         }
 
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr));
+
+        // Adjust difficulty based on performance
+        this.adjustDifficulty(currentPlayer);
     }
 
 
@@ -109,22 +142,23 @@ export class Game {
         if (currentPlayer === undefined) {
             return ['', [], false];
         }
-        const playerBoardPosition = currentPlayer.place;
 
-        // Set current question difficulty based on board position
-        if (playerBoardPosition % 4 === 0) {
-            this.currentQuestionDifficulty = 'easy';
-        } else if (playerBoardPosition % 4 === 1) {
-            this.currentQuestionDifficulty = 'medium';
-        } else if (playerBoardPosition % 4 === 2) {
-            this.currentQuestionDifficulty = 'hard';
-        } else if (playerBoardPosition % 4 === 3) {
-            this.currentQuestionDifficulty = 'extreme';
+        // Use adaptive difficulty instead of board position
+        // Map difficulty to board position (0=easy, 1=medium, 2=hard, 3=extreme)
+        let boardPositionForQuestion: number;
+        if (this.currentQuestionDifficulty === 'easy') {
+            boardPositionForQuestion = 0;
+        } else if (this.currentQuestionDifficulty === 'medium') {
+            boardPositionForQuestion = 1;
+        } else if (this.currentQuestionDifficulty === 'hard') {
+            boardPositionForQuestion = 2;
+        } else {
+            boardPositionForQuestion = 3;
         }
 
-        const category = this.questioner.displayCategory(playerBoardPosition);
+        const category = this.questioner.displayCategory(boardPositionForQuestion);
         let fourChoices = Math.floor(Math.random() * 24);
-        const question = this.questioner.displayQuestionAndAnswers(playerBoardPosition, fourChoices) || [];
+        const question = this.questioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
 
         // Get the current question's MMR
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
