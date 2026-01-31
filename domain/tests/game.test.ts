@@ -365,7 +365,6 @@ describe('The test environment', () => {
             game.add("Chet");
 
             const currentPlayer = game.currentPlayer();
-            const startingMmr = 2000;
 
             // Answer 2 questions correctly to move from Senior to Staff Developer
             game.askQuestion();

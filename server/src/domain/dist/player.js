@@ -10,6 +10,8 @@ class Player {
     correctAnswers = 0;
     totalQuestionsAnswered = 0;
     place = 0;
+    consecutiveCorrect = 0;
+    consecutiveWrong = 0;
     constructor(name) {
         this.name = name;
     }
@@ -25,11 +27,15 @@ class Player {
     addCorrectAnswer(questionMmr) {
         this.correctAnswers++;
         this.totalQuestionsAnswered++;
+        this.consecutiveCorrect++;
+        this.consecutiveWrong = 0; // Reset wrong streak
         // Award MMR based on the question's specific MMR value
         this.mmr += questionMmr;
     }
     deductPenalty(questionMmr) {
         this.totalQuestionsAnswered++;
+        this.consecutiveWrong++;
+        this.consecutiveCorrect = 0; // Reset correct streak
         // Deduct 50% (1/2) of what they would have earned
         this.mmr -= questionMmr / 2;
     }
