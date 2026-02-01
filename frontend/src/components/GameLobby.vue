@@ -30,7 +30,7 @@ defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [];
+  gameCreated: [sessionId: string];
 }>();
 
 const hostAddress = false ? 'http://localhost:3000': '';
@@ -39,8 +39,8 @@ const requestNewInstance = async () => {
   const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json());
   console.log(gameInstanceResponse);
 
-  if (gameInstanceResponse?.gameInstanceMade) {
-    emit('gameCreated');
+  if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
+    emit('gameCreated', gameInstanceResponse.sessionId);
   }
 };
 </script>

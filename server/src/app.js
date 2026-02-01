@@ -2,6 +2,7 @@
 const cors = require('@fastify/cors');
 const FastifyStatic = require('@fastify/static');
 const {Game} = require("./domain/dist/game");
+const crypto = require('node:crypto');
 
 const fastify = Fastify({
     logger: true
@@ -21,44 +22,103 @@ fastify.register(FastifyStatic, {
     prefix: '/', // serve the static files from the root URL
 });
 
-let game, winner = false, correctAnswer;
+// Session management
+const sessions = new Map();
+
+function generateSessionId() {
+    return crypto.randomUUID();
+}
+
+function getSession(sessionId) {
+    return sessions.get(sessionId);
+}
+
+function createSession(sessionId) {
+    const session = {
+        game: new Game(),
+        winner: false,
+        correctAnswer: null
+    };
+    sessions.set(sessionId, session);
+    return session;
+}
 fastify.get('/api/', async function (request, reply) {
-    game = new Game();
-    winner = false;
-    reply.send({gameInstanceMade: !!game})
+    const sessionId = generateSessionId();
+    createSession(sessionId);
+    reply.send({
+        gameInstanceMade: true,
+        sessionId
+    })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
-
-    winner = game.currentPlayerWon();
-
-    if (!winner) {
-        console.log('rotated')
-        game.rotatePlayer();
+    const sessionId = request.query?.session_id;
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
+        return;
     }
 
-    const currentPlayer = game.currentPlayer();
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return;
+    }
+
+    session.winner = session.game.currentPlayerWon();
+
+    if (!session.winner) {
+        console.log('rotated')
+        session.game.rotatePlayer();
+    }
+
+    const currentPlayer = session.game.currentPlayer();
 
     reply.send({
         currentPlayer: currentPlayer?.name,
-        correctAnswer,
+        correctAnswer: session.correctAnswer,
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered || 0,
         currentPlayerCoins: currentPlayer?.correctAnswers || 0,
         currentPlayerMMR: currentPlayer?.mmr || 2000
     })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
+    const sessionId = request.query?.session_id;
     const playerOne = request.query?.playerOne || "Jeff";
-    game.add(playerOne);
-    reply.send({newGameCreated: !!game})
+
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
+        return;
+    }
+
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return;
+    }
+
+    session.game.add(playerOne);
+    reply.send({newGameCreated: true})
 })
 fastify.get('/api/ask-question', async function (request, reply) {
+    const sessionId = request.query?.session_id;
+
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
+        return;
+    }
+
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return;
+    }
+
     let question = { category: '', question: '' };
-    if (!winner) {
-        const [askCategory, askQuestion] = game.askQuestion();
+    if (!session.winner) {
+        const [askCategory, askQuestion] = session.game.askQuestion();
         question.category = askCategory
         question.question = askQuestion;
     }
-    const currentPlayer = game.currentPlayer();
+    const currentPlayer = session.game.currentPlayer();
     reply.send({
         ...question,
         currentPlayer: currentPlayer?.name,
@@ -69,47 +129,69 @@ fastify.get('/api/ask-question', async function (request, reply) {
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
+    const sessionId = request.query?.session_id;
     let answerIdx = request.query?.answer_idx - 1;
+
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
+        return;
+    }
+
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return;
+    }
+
     console.log(answerIdx)
     if (answerIdx === undefined || answerIdx === null || answerIdx < 0 || answerIdx > 3) {
         reply.send({ error: 'Wrong Input' });
         return;
     }
-    if (!winner) {
-        if (game.answerQuestion(answerIdx)) {
-            correctAnswer = true;
-            game.correctAnswer();
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.movePlayer(Math.floor(Math.random() * 10))
+
+    if (!session.winner) {
+        if (session.game.answerQuestion(answerIdx)) {
+            session.correctAnswer = true;
+            session.game.correctAnswer();
+            session.winner = session.game.currentPlayerWon();
+            if (!session.winner) {
+                session.game.movePlayer(Math.floor(Math.random() * 10))
             }
             console.log('correct')
         } else {
-            correctAnswer = false;
-            game.wrongAnswer();
-            winner = game.currentPlayerWon(); // Check winner after wrong answer too
+            session.correctAnswer = false;
+            session.game.wrongAnswer();
+            session.winner = session.game.currentPlayerWon(); // Check winner after wrong answer too
         }
-
     }
-    const currentPlayer = game.currentPlayer()
+
+    const currentPlayer = session.game.currentPlayer()
 
     reply.send({
-        gameOver: winner,
+        gameOver: session.winner,
         currentPlayer: currentPlayer?.name,
         currentPlayerCoins: currentPlayer?.correctAnswers,
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered,
         currentPlayerMMR: currentPlayer?.mmr,
-        correctAnswer
+        correctAnswer: session.correctAnswer
     })
 });
 
 fastify.get('/api/statistics', async function (request, reply) {
-    if (!game) {
-        reply.send({ error: 'No active game' });
+    const sessionId = request.query?.session_id;
+
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
         return;
     }
 
-    const stats = game.getStatistics();
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return;
+    }
+
+    const stats = session.game.getStatistics();
     const tagPerformance = stats.getTagPerformance();
     const strongestTopics = stats.getStrongestTopics(5);
     const weakestTopics = stats.getWeakestTopics(5);

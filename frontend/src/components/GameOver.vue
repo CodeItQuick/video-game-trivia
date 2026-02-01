@@ -2,10 +2,11 @@
 import { ref } from 'vue';
 import Statistics from './Statistics.vue';
 
-defineProps<{
+const props = defineProps<{
   currentPlayer: string;
   finalMmr: number;
-}>();
+  sessionId: string;
+}>();F
 
 const emit = defineEmits<{
   restart: [];
@@ -79,6 +80,7 @@ const requestNewInstance = async () => {
 
     <Statistics
       :show="showStatistics"
+      :session-id="props.sessionId"
       @close="showStatistics = false"
     />
   </div>

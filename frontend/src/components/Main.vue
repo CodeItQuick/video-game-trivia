@@ -19,6 +19,7 @@ const gameOver = ref(false);
 const currentPlayer = ref('Jeff');
 const winner = ref('');
 const finalMMR = ref(0);
+const sessionId = ref<string>('');
 
 // Navigation items for the navbar
 const navItems = [
@@ -31,8 +32,9 @@ const activeNavItem = computed(() => {
   return currentPage.value;
 });
 
-const onGameCreated = () => {
+const onGameCreated = (newSessionId: string) => {
   gameInstance.value = true;
+  sessionId.value = newSessionId;
 };
 
 const onPlayersAdded = (playerName: string) => {
@@ -47,11 +49,12 @@ const onGameOver = (winnerName: string, mmr: number) => {
 };
 
 const onRestart = () => {
-  gameInstance.value = true;
+  gameInstance.value = false;
   playersAdded.value = false;
   gameOver.value = false;
   winner.value = '';
   finalMMR.value = 0;
+  sessionId.value = '';
 };
 
 // Handle navbar item clicks for navigation
@@ -96,6 +99,7 @@ const handleBackToGame = () => {
           <PlayerSetup
             v-if="gameInstance && !playersAdded && !gameOver"
             :game-instance="gameInstance"
+            :session-id="sessionId"
             @players-added="onPlayersAdded"
           />
 
@@ -103,6 +107,7 @@ const handleBackToGame = () => {
           <GamePlay
             v-if="gameInstance && playersAdded && !gameOver"
             :initial-player="currentPlayer"
+            :session-id="sessionId"
             @game-over="onGameOver"
           />
 
@@ -111,6 +116,7 @@ const handleBackToGame = () => {
             v-if="gameInstance && playersAdded && gameOver"
             :current-player="winner"
             :final-mmr="finalMMR"
+            :session-id="sessionId"
             @restart="onRestart"
           />
         </div>
