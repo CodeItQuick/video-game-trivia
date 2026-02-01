@@ -1,12 +1,12 @@
 ﻿import {Question} from "./question";
-import extraversionQuestions from "./mbti_questions/extraversion";
-import introversionQuestions from "./mbti_questions/introversion";
-import sensingQuestions from "./mbti_questions/sensing";
-import intuitionQuestions from "./mbti_questions/intuition";
-import thinkingQuestions from "./mbti_questions/thinking";
-import feelingQuestions from "./mbti_questions/feeling";
-import judgingQuestions from "./mbti_questions/judging";
-import perceivingQuestions from "./mbti_questions/perceiving";
+import extraversionQuestions from "./dev_personality_questions/extraversion";
+import introversionQuestions from "./dev_personality_questions/introversion";
+import sensingQuestions from "./dev_personality_questions/sensing";
+import intuitionQuestions from "./dev_personality_questions/intuition";
+import thinkingQuestions from "./dev_personality_questions/thinking";
+import feelingQuestions from "./dev_personality_questions/feeling";
+import judgingQuestions from "./dev_personality_questions/judging";
+import perceivingQuestions from "./dev_personality_questions/perceiving";
 
 /**
  * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
