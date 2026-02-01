@@ -1,5 +1,5 @@
 ﻿<script setup lang="ts">
-import {ref, watch} from 'vue';
+import {ref, watch, computed} from 'vue';
 
 interface TagPerformance {
   tag: string;
@@ -9,6 +9,13 @@ interface TagPerformance {
 }
 
 interface DifficultyStats {
+  correct: number;
+  total: number;
+  percentage: number;
+}
+
+interface CategoryPerformance {
+  category: string;
   correct: number;
   total: number;
   percentage: number;
@@ -24,17 +31,20 @@ interface StatisticsData {
   strongestTopics: TagPerformance[];
   weakestTopics: TagPerformance[];
   difficultyBreakdown: {
-    easy: DifficultyStats;
-    medium: DifficultyStats;
-    hard: DifficultyStats;
-    extreme: DifficultyStats;
+    easy?: DifficultyStats;
+    medium?: DifficultyStats;
+    hard?: DifficultyStats;
+    extreme?: DifficultyStats;
   };
+  categoryBreakdown?: CategoryPerformance[];
+  questionerType?: 'developer' | 'mbti';
 }
 
 const props = defineProps<{
   show: boolean;
   sessionId: string;
   hostAddress: string;
+  questionerType: 'developer' | 'mbti';
 }>();
 
 const emit = defineEmits<{
@@ -43,6 +53,28 @@ const emit = defineEmits<{
 
 const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
+
+const isDevQuiz = computed(() => props.questionerType === 'developer');
+const isMBTIQuiz = computed(() => props.questionerType === 'mbti');
+
+// Calculate MBTI type based on which dimensions were answered more
+const calculatedMBTIType = computed(() => {
+  if (!stats.value?.categoryBreakdown) return '';
+
+  const categories = stats.value.categoryBreakdown;
+  const categoryMap = categories.reduce((acc, cat) => {
+    acc[cat.category] = cat.total;
+    return acc;
+  }, {} as { [key: string]: number });
+
+  // Determine each dimension (choose the one with more questions asked)
+  const eVsI = (categoryMap['Extraversion'] || 0) >= (categoryMap['Introversion'] || 0) ? 'E' : 'I';
+  const sVsN = (categoryMap['Sensing'] || 0) >= (categoryMap['Intuition'] || 0) ? 'S' : 'N';
+  const tVsF = (categoryMap['Thinking'] || 0) >= (categoryMap['Feeling'] || 0) ? 'T' : 'F';
+  const jVsP = (categoryMap['Judging'] || 0) >= (categoryMap['Perceiving'] || 0) ? 'J' : 'P';
+
+  return `${eVsI}${sVsN}${tVsF}${jVsP}`;
+});
 
 const fetchStatistics = async () => {
   try {
@@ -70,13 +102,70 @@ const getPerformanceClass = (percentage: number): string => {
 };
 
 const getDifficultyLabel = (difficulty: string): string => {
-  const labels: { [key: string]: string } = {
+  const developerLabels: { [key: string]: string } = {
     easy: '🟢 Junior Developer',
     medium: '🟡 Mid-Level Developer',
     hard: '🟠 Senior Developer',
     extreme: '🔴 Staff Developer'
   };
-  return labels[difficulty] || difficulty;
+
+
+  // If it's a known developer difficulty, use that
+  if (developerLabels[difficulty]) {
+    return developerLabels[difficulty];
+  }
+
+  // Otherwise return the category as-is (for MBTI dimensions)
+  return difficulty;
+};
+
+
+// Map each of the 16 MBTI types to funny senior developer names with famous coders
+const getMBTITypeName = (mbtiType: string): string => {
+  const typeNames: { [key: string]: string } = {
+    'INTJ': '🏰 The Architect - "I Refactored Everything"\nFamous INTJs: Elon Musk, Larry Page, Mark Zuckerberg',
+    'INTP': '🔬 The Logician - "But Have You Considered..."\nFamous INTPs: Bill Gates, Linus Torvalds, Richard Stallman',
+    'ENTJ': '⚔️ The Commander - "Let\'s Scale This Now"\nFamous ENTJs: Steve Jobs, Jeff Bezos, Margaret Hamilton',
+    'ENTP': '🎪 The Debater - "What If We Rewrote It In Rust?"\nFamous ENTPs: Steve Wozniak, Kevin Mitnick, Mark Cuban',
+    'INFJ': '🔮 The Advocate - "Think of the Users"\nFamous INFJs: Ada Lovelace, Dennis Ritchie, Martin Luther King Jr.',
+    'INFP': '🎨 The Mediator - "Code Should Be Beautiful"\nFamous INFPs: Tim Berners-Lee, Bjarne Stroustrup, Aaron Swartz',
+    'ENFJ': '🌟 The Protagonist - "Let\'s Ship This Together"\nFamous ENFJs: Sheryl Sandberg, John Carmack, Susan Wojcicki',
+    'ENFP': '🎉 The Campaigner - "I Have 47 Side Projects"\nFamous ENFPs: DHH (David Heinemeier Hansson), Pieter Levels, Sahil Lavingia',
+    'ISTJ': '📚 The Logistician - "It\'s In The Documentation"\nFamous ISTJs: Grace Hopper, Donald Knuth, Jeff Dean',
+    'ISFJ': '🛡️ The Defender - "Legacy Code Needs Love Too"\nFamous ISFJs: Brian Kernighan, Tim Cook, Satya Nadella',
+    'ESTJ': '👔 The Executive - "Production Is Down"\nFamous ESTJs: Larry Ellison, Ginni Rometty, Michael Dell',
+    'ESFJ': '🤝 The Consul - "How Can I Help The Team?"\nFamous ESFJs: Marissa Mayer, Meg Whitman, Paul Allen',
+    'ISTP': '🔧 The Virtuoso - "I\'ll Fix It In Prod"\nFamous ISTPs: Guido van Rossum, Ken Thompson, Fabrice Bellard',
+    'ISFP': '🎭 The Adventurer - "Let\'s Try This New Framework"\nFamous ISFPs: Bram Cohen, Drew Houston, Daniel Ek',
+    'ESTP': '🏃 The Entrepreneur - "Move Fast, Break Things"\nFamous ESTPs: Jack Dorsey, Travis Kalanick, Palmer Luckey',
+    'ESFP': '🎤 The Entertainer - "Demo Time!"\nFamous ESFPs: Gary Vaynerchuk, Casey Neistat, Marcus Brownlee'
+  };
+
+  return typeNames[mbtiType] || mbtiType;
+};
+
+// Get funny 4-sentence descriptions for each MBTI type
+const getMBTIDescription = (mbtiType: string): string => {
+  const descriptions: { [key: string]: string } = {
+    'INTJ': 'You see systems where others see chaos, and your first instinct is always to optimize. Meetings are your kryptonite, but give you a whiteboard and three hours alone and you\'ll architect the next big thing. Your code reviews are legendary - half the team fears them, the other half takes notes. You\'ve probably already mapped out the next five years of the tech stack in your head.',
+    'INTP': 'You can spend six hours debugging a problem that takes two minutes to fix, just because you want to understand WHY it happened. Your desk has at least three half-finished side projects and a stack of computer science papers you\'re "definitely going to read." You question every architectural decision ever made, including your own from last week. Your browser has 47 tabs open with Stack Overflow, GitHub issues, and that one weird blog post from 2009 that actually solved your problem.',
+    'ENTJ': 'You don\'t just write code, you launch products and scale companies before breakfast. While others debate the best approach, you\'ve already shipped three iterations and gathered user feedback. Your GitHub contributions graph looks like a mountain range because "rest" isn\'t in your vocabulary. You terrify junior devs and inspire senior ones, often in the same stand-up meeting.',
+    'ENTP': 'You have strong opinions about literally everything in tech, and you\'re ready to defend them at 2 AM in a Discord server. Your career path looks like someone threw a dart at a board: you\'ve done frontend, backend, mobile, ML, blockchain, and you\'re eyeing quantum computing next. You can talk your way into or out of anything, and you\'ve definitely convinced your team to try that new framework "just to see what happens." Every PR you submit comes with a manifesto about why this changes everything.',
+    'INFJ': 'You write code with empathy, always thinking about the poor soul who will maintain it in three years (probably you). Documentation isn\'t a chore for you - it\'s an act of love for future developers. You can sense when a junior dev is struggling and you\'ll spend your lunch break helping them debug, even if you\'re swamped. Your commit messages tell a story because you believe code should be human-readable first, machine-readable second.',
+    'INFP': 'You believe code is art and you won\'t compromise your aesthetic principles for "performance" or "deadlines." Your variable names are poetic, your functions read like prose, and you\'ve cried over particularly elegant algorithms. You have twelve passion projects but finishing them feels like losing a piece of yourself. Your ideal work environment is a cozy coffee shop at 11 PM with lo-fi beats and zero human interaction.',
+    'ENFJ': 'You\'re the one who actually remembers everyone\'s birthday and organizes team building events that people genuinely enjoy. Your superpower is making every team member feel valued while shipping features at an impressive rate. You live for pair programming sessions and mentoring, often sacrificing your own coding time to level up others. Your stand-ups are motivational speeches disguised as status updates.',
+    'ENFP': 'You started seven companies, three open source projects, and two YouTube channels, all running simultaneously in various states of "almost done." Your energy is infectious but your focus is... let\'s call it "agile." You can sell anyone on any idea, which is why you\'re always the one demoing at conferences. Your calendar is a beautiful mess of coffee chats, hackathons, and "quick calls" that turn into three-hour brainstorming sessions.',
+    'ISTJ': 'You write tests before anyone asked, follow style guides religiously, and your code has never failed a lint check. While everyone else is chasing the hot new framework, you\'re over here mastering the fundamentals and reading the actual documentation. Your git history is a masterclass in atomic commits with clear, professional messages. You\'re the reason the legacy system still runs flawlessly after 10 years.',
+    'ISFJ': 'You\'re the unsung hero who keeps the legacy codebase running while everyone else builds shiny new features. Your code reviews are thorough, kind, and you always find a gentle way to suggest improvements. You maintain the team wiki, write the onboarding docs, and somehow remember every edge case from 2019. You won\'t let anyone delete that "old" module until you\'re absolutely certain nothing depends on it.',
+    'ESTJ': 'Your morning routine includes checking production metrics, sprint velocity, and server uptime before coffee. You run standups like a military operation - efficient, focused, and if someone goes off-topic you bring them back with surgical precision. Your deployment process has a 47-step checklist and you\'ve never skipped a single one. When you say "this will ship by Friday," the heat death of the universe couldn\'t stop you.',
+    'ESFJ': 'You remember everyone\'s coffee order, notice when someone seems stressed, and somehow make even the most tedious code reviews feel collaborative. Your Slack messages include emojis and genuine enthusiasm that brightens everyone\'s day. You organize lunch-and-learns, keep the team Spotify playlist updated, and you\'re the reason people actually want to come to the office. You code well, but your real superpower is making sure everyone else can too.',
+    'ISTP': 'You\'ll fix production issues at 3 AM with a Monster Energy and vibes, no stress, just pure problem-solving flow. Your debugging process looks random but somehow you always find the issue before anyone else can even reproduce it. You prefer action to planning, which is why your best work happens during incidents, not architectural meetings. Your desk probably has some disassembled hardware "for testing purposes."',
+    'ISFP': 'Every project is a chance to try something new, which is why your GitHub is a gallery of diverse experiments. You thrive on exploration and learning by doing, and conventional paths bore you to tears. Your code is creative and sometimes unconventional, but it works and it\'s interesting. You need variety or you\'ll get restless, which is why you\'ve touched every corner of the stack.',
+    'ESTP': 'You ship features faster than anyone can write specs for them because planning is for people who aren\'t confident. Your motto is "we can always roll back" and somehow you\'re usually right. You thrive in chaos - incidents, pivots, and tight deadlines make you perform better. Your coworkers are equally amazed and terrified by your ability to just... make things work.',
+    'ESFP': 'You make every demo engaging, every presentation memorable, and every retrospective fun somehow. Your enthusiasm is contagious and you can get anyone excited about even the most boring features. You\'re the life of every team event and you probably have more LinkedIn connections than lines of code. Your code is solid but your real contribution is keeping morale high when deadlines loom.'
+  };
+
+  return descriptions[mbtiType] || '';
 };
 </script>
 
@@ -90,8 +179,8 @@ const getDifficultyLabel = (difficulty: string): string => {
       <div v-if="loading" class="loading">Loading statistics...</div>
 
       <div v-else-if="stats" class="stats-content">
-        <!-- Overall Performance -->
-        <section class="stats-section">
+        <!-- Overall Performance (Developer Quiz Only) -->
+        <section v-if="isDevQuiz" class="stats-section">
           <h3>📈 Overall Performance</h3>
           <div class="stats-grid">
             <div class="stat-card">
@@ -111,8 +200,26 @@ const getDifficultyLabel = (difficulty: string): string => {
           </div>
         </section>
 
-        <!-- Difficulty Breakdown -->
-        <section class="stats-section">
+        <!-- MBTI Type Result (MBTI Quiz Only) -->
+        <section v-if="isMBTIQuiz && calculatedMBTIType" class="stats-section mbti-result">
+          <h3>🎯 Your Developer Personality Type</h3>
+          <div class="mbti-type-card">
+            <div class="mbti-type-large">{{ calculatedMBTIType }}</div>
+            <div class="mbti-type-name" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
+            <div class="mbti-type-description">
+              Based on your responses, you lean towards this combination of traits
+            </div>
+            <div class="mbti-type-details">
+              {{ getMBTIDescription(calculatedMBTIType) }}
+            </div>
+            <div class="mbti-disclaimer">
+              ⚠️ All data is AI Simulated. AI has guessed the personalities and description for you.
+            </div>
+          </div>
+        </section>
+
+        <!-- Difficulty Breakdown (Developer Quiz) -->
+        <section v-if="isDevQuiz && stats.difficultyBreakdown" class="stats-section">
           <h3>🎯 Performance by Difficulty</h3>
           <div class="difficulty-list">
             <div
@@ -136,8 +243,8 @@ const getDifficultyLabel = (difficulty: string): string => {
           </div>
         </section>
 
-        <!-- Strongest Topics -->
-        <section class="stats-section" v-if="stats.strongestTopics.length > 0">
+        <!-- Strongest Topics (Developer Quiz Only) -->
+        <section class="stats-section" v-if="isDevQuiz && stats.strongestTopics.length > 0">
           <h3>💪 Your Strongest Topics</h3>
           <div class="topic-list">
             <div
@@ -160,8 +267,8 @@ const getDifficultyLabel = (difficulty: string): string => {
           </div>
         </section>
 
-        <!-- Weakest Topics -->
-        <section class="stats-section" v-if="stats.weakestTopics.length > 0">
+        <!-- Weakest Topics (Developer Quiz Only) -->
+        <section class="stats-section" v-if="isDevQuiz && stats.weakestTopics.length > 0">
           <h3>📚 Areas for Improvement</h3>
           <div class="topic-list">
             <div
@@ -185,8 +292,8 @@ const getDifficultyLabel = (difficulty: string): string => {
           </div>
         </section>
 
-        <!-- All Topics -->
-        <section class="stats-section" v-if="stats.tagPerformance.length > 0">
+        <!-- All Topics (Developer Quiz Only) -->
+        <section class="stats-section" v-if="isDevQuiz && stats.tagPerformance.length > 0">
           <h3>📖 All Topics Covered</h3>
           <div class="all-topics">
             <div
@@ -411,6 +518,68 @@ h3 {
 .chip-score {
   opacity: 0.8;
   font-size: 0.8rem;
+}
+
+/* MBTI Type Result Card */
+.mbti-result {
+  background: linear-gradient(135deg, rgba(97, 218, 251, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+  border: 2px solid rgba(97, 218, 251, 0.3);
+}
+
+.mbti-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.mbti-type-large {
+  font-size: 4rem;
+  font-weight: bold;
+  color: #61dafb;
+  letter-spacing: 0.5rem;
+  text-shadow: 0 0 20px rgba(97, 218, 251, 0.5);
+}
+
+.mbti-type-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #a855f7;
+  text-align: center;
+  line-height: 1.4;
+}
+
+.mbti-type-description {
+  font-size: 0.95rem;
+  color: #ccc;
+  text-align: center;
+  font-style: italic;
+  margin-bottom: 1rem;
+}
+
+.mbti-type-details {
+  font-size: 1rem;
+  color: #e0e0e0;
+  text-align: center;
+  line-height: 1.8;
+  max-width: 700px;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  border-left: 3px solid #a855f7;
+}
+
+.mbti-disclaimer {
+  font-size: 0.85rem;
+  color: #fbbf24;
+  text-align: center;
+  font-style: italic;
+  margin-top: 1.5rem;
+  padding: 0.75rem;
+  background: rgba(251, 191, 36, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
 }
 
 /* Scrollbar styling */

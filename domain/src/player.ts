@@ -22,8 +22,8 @@ export class Player {
         }
     }
 
-    public hasPlayerWon(): boolean {
-        return this.totalQuestionsAnswered >= 10;
+    public hasPlayerWon(totalQuestionsNeeded: number = 10): boolean {
+        return this.totalQuestionsAnswered >= totalQuestionsNeeded;
     }
 
     public addCorrectAnswer(questionMmr: number): void {

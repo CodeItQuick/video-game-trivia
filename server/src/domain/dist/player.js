@@ -21,8 +21,8 @@ class Player {
             this.place = this.place - 12;
         }
     }
-    hasPlayerWon() {
-        return this.totalQuestionsAnswered >= 10;
+    hasPlayerWon(totalQuestionsNeeded = 10) {
+        return this.totalQuestionsAnswered >= totalQuestionsNeeded;
     }
     addCorrectAnswer(questionMmr) {
         this.correctAnswers++;

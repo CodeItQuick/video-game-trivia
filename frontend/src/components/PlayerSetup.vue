@@ -1,15 +1,18 @@
-﻿<script setup lang="ts">
+﻿﻿<script setup lang="ts">
 import SimpleForm from './components/simpleForm.vue';
 
 const props = defineProps<{
   gameInstance: boolean;
   sessionId: string;
   hostAddress: string;
+  questionerType: 'developer' | 'mbti';
 }>();
 
 const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
+
+const quizTitle = props.questionerType === 'mbti' ? 'MBTI Personality Quiz' : 'Senior Developer Quiz';
 
 const playerFields = [
   {
@@ -36,9 +39,9 @@ const handleSubmit = async (formData: Record<string, string | number>) => {
   <div class="flex p-1 justify-center">
     <SimpleForm
       v-if="gameInstance"
-      title="Enter Your Name"
+      :title="`Enter Your Name - ${quizTitle}`"
       :fields="playerFields"
-      submit-button-text="Begin Developer Quiz"
+      :submit-button-text="`Begin ${quizTitle}`"
       :grid-columns="1"
       button-alignment="right"
       @submit="handleSubmit"

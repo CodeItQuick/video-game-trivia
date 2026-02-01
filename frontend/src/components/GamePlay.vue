@@ -6,12 +6,14 @@ const props = defineProps<{
   initialPlayer: string;
   sessionId: string;
   hostAddress: string;
+  questionerType: 'developer' | 'mbti';
 }>();
 
 const emit = defineEmits<{
   gameOver: [winner: string, finalMMR: number];
 }>();
 
+const quizTitle = props.questionerType === 'mbti' ? 'MBTI Personality Quiz' : 'Developer Quiz';
 
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
@@ -20,6 +22,7 @@ const currentTags = ref<string[]>([]);
 const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
+const totalQuestionsNeeded = ref(props.questionerType === 'mbti' ? 16 : 10);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 const wrongAnswerDetails = ref<{
@@ -37,6 +40,7 @@ const askQuestion = async () => {
   currentQuestion.value = askQuestionResponse?.question || '';
   currentTags.value = askQuestionResponse?.tags || [];
   totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
+  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || (props.questionerType === 'mbti' ? 16 : 10);
   currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
   currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
 };
@@ -85,9 +89,9 @@ watch(turn, async () => {
 
 <template>
   <div class="p-4">
-    <h1 class="text-3xl font-bold mb-4">Developer Quiz - {{ currentPlayer }}</h1>
-    <div class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
-      <span>Questions: {{ totalQuestionsAnswered }}/10</span>
+    <h1 class="text-3xl font-bold mb-4">{{ quizTitle }} - {{ currentPlayer }}</h1>
+    <div v-if="questionerType === 'developer'" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
+      <span>Questions: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }}</span>
       <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
       <span class="text-blue-400 font-bold">MMR: {{ currentPlayerMMR }}</span>
     </div>
@@ -97,8 +101,8 @@ watch(turn, async () => {
       v-if="currentCategory !== 'Default Category' && turn === 'start'"
       class="my-4"
     >
-      <!-- Display Tags as Badges -->
-      <div v-if="currentTags.length > 0" class="flex flex-wrap gap-2 mb-4">
+      <!-- Display Tags as Badges (only for developer quiz, not MBTI) -->
+      <div v-if="currentTags.length > 0 && questionerType === 'developer'" class="flex flex-wrap gap-2 mb-4">
         <span
           v-for="tag in currentTags"
           :key="tag"
@@ -127,7 +131,8 @@ watch(turn, async () => {
 
     <!-- End Turn Button and Result -->
     <div v-if="turn === 'answered'" class="my-4">
-      <div
+      <!-- Show feedback only for Developer Quiz -->
+      <div v-if="questionerType === 'developer'"
         class="p-4 rounded mb-4"
         :class="{
           'bg-green-500 bg-opacity-30': correctAnswer === true,
@@ -136,18 +141,18 @@ watch(turn, async () => {
         }"
       >
         <span v-if="correctAnswer === true">
-          Correct! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+          Correct! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
         </span>
         <span v-else-if="correctAnswer === 'partial'">
-          Partially Correct (50%)! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+          Partially Correct (50%)! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
         </span>
         <span v-else>
-          Wrong! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+          Wrong! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
         </span>
       </div>
 
-      <!-- Show Wrong Answer Details -->
-      <div v-if="wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+      <!-- Show Wrong Answer Details only for Developer Quiz -->
+      <div v-if="questionerType === 'developer' && wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
         <h3
           class="text-xl font-bold mb-3"
           :class="wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? 'text-orange-400' : 'text-red-400'"

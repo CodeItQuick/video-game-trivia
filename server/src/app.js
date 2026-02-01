@@ -33,21 +33,24 @@ function getSession(sessionId) {
     return sessions.get(sessionId);
 }
 
-function createSession(sessionId) {
+function createSession(sessionId, questionerType = 'developer') {
     const session = {
-        game: new Game(),
+        game: new Game(undefined, undefined, questionerType),
         winner: false,
-        correctAnswer: null
+        correctAnswer: null,
+        questionerType: questionerType
     };
     sessions.set(sessionId, session);
     return session;
 }
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
-    createSession(sessionId);
+    const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
+    createSession(sessionId, questionerType);
     reply.send({
         gameInstanceMade: true,
-        sessionId
+        sessionId,
+        questionerType
     })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
@@ -125,8 +128,9 @@ fastify.get('/api/ask-question', async function (request, reply) {
         ...question,
         currentPlayer: currentPlayer?.name,
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered || 0,
+        totalQuestionsNeeded: session.game.getTotalQuestionsNeeded(),
         currentPlayerCoins: currentPlayer?.correctAnswers || 0,
-        currentPlayerMMR: currentPlayer?.mmr || 2000
+        currentPlayerMMR: currentPlayer?.mmr || 2000,
     })
 });
 
@@ -234,6 +238,7 @@ fastify.get('/api/statistics', async function (request, reply) {
     const strongestTopics = stats.getStrongestTopics(5);
     const weakestTopics = stats.getWeakestTopics(5);
     const difficultyBreakdown = stats.getDifficultyBreakdown();
+    const categoryBreakdown = stats.getCategoryBreakdown();
 
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
@@ -245,6 +250,8 @@ fastify.get('/api/statistics', async function (request, reply) {
         strongestTopics,
         weakestTopics,
         difficultyBreakdown,
+        categoryBreakdown,
+        questionerType: session.questionerType,
         attempts: stats.getAttempts()
     });
 });

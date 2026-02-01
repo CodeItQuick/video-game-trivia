@@ -1,22 +1,30 @@
-﻿<template>
+﻿﻿<template>
   <div class="game-lobby flex flex-col">
     <div class="flex m-4 justify-end mx-auto">
       <SimpleCard
-        :title="gameInstance ? 'Game Lobby' : 'Are You a Senior Developer?'"
-        :description="!gameInstance ? 'Test your developer knowledge! Answer 10 questions to complete the quiz and earn your MMR ranking.' : ''"
+        :title="gameInstance ? 'Game Lobby' : 'Choose Your Quiz'"
+        :description="!gameInstance ? 'Select which quiz you would like to take and test your knowledge!' : ''"
         :show-read-more="false"
         :show-header="true"
       >
       </SimpleCard>
     </div>
-    <div class="flex m-4 justify-end mx-auto">
+
+    <!-- Quiz Type Selection -->
+    <div v-if="!gameInstance" class="flex flex-col gap-4 m-4 mx-auto max-w-md">
       <button
-        v-if="!gameInstance"
         type="button"
-        @click="requestNewInstance"
-        class="px-8 py-2.5 leading-5 text-white transition-colors duration-300 transform bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:bg-gray-600"
+        @click="requestNewInstance('developer')"
+        class="px-8 py-4 text-lg leading-5 text-white transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:bg-blue-700"
       >
-        Start Developer Quiz
+        📊 Senior Developer Quiz
+      </button>
+      <button
+        type="button"
+        @click="requestNewInstance('mbti')"
+        class="px-8 py-4 text-lg leading-5 text-white transition-colors duration-300 transform bg-purple-600 rounded-md hover:bg-purple-700 focus:outline-none focus:bg-purple-700"
+      >
+        🧠 MBTI Personality Quiz
       </button>
     </div>
   </div>
@@ -31,15 +39,15 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [sessionId: string];
+  gameCreated: [sessionId: string, questionerType: string];
 }>();
 
-const requestNewInstance = async () => {
-  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/`).then(x => x.json());
+const requestNewInstance = async (questionerType: 'developer' | 'mbti') => {
+  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/?questioner_type=${questionerType}`).then(x => x.json());
   console.log(gameInstanceResponse);
 
   if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
-    emit('gameCreated', gameInstanceResponse.sessionId);
+    emit('gameCreated', gameInstanceResponse.sessionId, questionerType);
   }
 };
 </script>

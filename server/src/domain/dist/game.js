@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.Game = void 0;
 const turn_1 = require("./turn");
 const questioner_1 = require("./questioner");
+const mbti_questioner_1 = require("./mbti-questioner");
 const displayMessages_1 = require("./displayMessages");
 const statistics_1 = require("./statistics");
 /**
@@ -10,8 +11,10 @@ const statistics_1 = require("./statistics");
  */
 class Game {
     turn = new turn_1.Turn();
-    questioner = new questioner_1.Questioner();
+    questioner;
     statistics = new statistics_1.Statistics();
+    questionerType;
+    totalQuestionsNeeded; // 10 for developer, 16 for MBTI
     console;
     _displayMessages;
     currentQuestionDifficulty = 'hard'; // Start at senior level
@@ -20,9 +23,19 @@ class Game {
     lastQuestionAnswers = [];
     lastCorrectAnswerIndex = -1;
     lastAnswerOrdering = [];
-    constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages()) {
+    constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages(), questionerType = 'developer') {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
+        this.questionerType = questionerType;
+        // Set total questions needed based on questioner type
+        this.totalQuestionsNeeded = questionerType === 'mbti' ? 16 : 10;
+        // Instantiate the appropriate questioner based on type
+        if (questionerType === 'mbti') {
+            this.questioner = new mbti_questioner_1.MBTIQuestioner();
+        }
+        else {
+            this.questioner = new questioner_1.Questioner();
+        }
     }
     add(name) {
         this.turn.addPlayer(name);
@@ -137,24 +150,34 @@ class Game {
         if (currentPlayer === undefined) {
             return ['', [], false];
         }
-        // Use adaptive difficulty instead of board position
-        // Map difficulty to board position (0=easy, 1=medium, 2=hard, 3=extreme)
-        let boardPositionForQuestion;
-        if (this.currentQuestionDifficulty === 'easy') {
-            boardPositionForQuestion = 0;
-        }
-        else if (this.currentQuestionDifficulty === 'medium') {
-            boardPositionForQuestion = 1;
-        }
-        else if (this.currentQuestionDifficulty === 'hard') {
-            boardPositionForQuestion = 2;
+        let category;
+        let question;
+        let fourChoices = Math.floor(Math.random() * 24);
+        if (this.questionerType === 'mbti') {
+            // MBTI questioner doesn't use difficulty levels - it uses balanced distribution
+            const mbtiQuestioner = this.questioner;
+            question = mbtiQuestioner.displayQuestionAndAnswers(fourChoices) || [];
+            category = mbtiQuestioner.displayCategory();
         }
         else {
-            boardPositionForQuestion = 3;
+            // Developer questioner uses adaptive difficulty
+            let boardPositionForQuestion;
+            if (this.currentQuestionDifficulty === 'easy') {
+                boardPositionForQuestion = 0;
+            }
+            else if (this.currentQuestionDifficulty === 'medium') {
+                boardPositionForQuestion = 1;
+            }
+            else if (this.currentQuestionDifficulty === 'hard') {
+                boardPositionForQuestion = 2;
+            }
+            else {
+                boardPositionForQuestion = 3;
+            }
+            const devQuestioner = this.questioner;
+            category = devQuestioner.displayCategory(boardPositionForQuestion);
+            question = devQuestioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
         }
-        const category = this.questioner.displayCategory(boardPositionForQuestion);
-        let fourChoices = Math.floor(Math.random() * 24);
-        const question = this.questioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
         // Get the current question's MMR
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
         // Store question details for potential wrong answer display
@@ -182,7 +205,7 @@ class Game {
         if (currentPlayer === undefined) {
             return false;
         }
-        return currentPlayer.hasPlayerWon();
+        return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
     currentPlayer() {
         return this.turn.retrieveCurrentPlayer();
@@ -199,6 +222,12 @@ class Game {
             answers: this.lastQuestionAnswers,
             correctAnswerIndex: this.lastCorrectAnswerIndex
         };
+    }
+    getQuestionerType() {
+        return this.questionerType;
+    }
+    getTotalQuestionsNeeded() {
+        return this.totalQuestionsNeeded;
     }
 }
 exports.Game = Game;

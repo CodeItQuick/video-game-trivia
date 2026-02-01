@@ -11,7 +11,7 @@ import UserProfile from './UserProfile.vue';
 defineProps<{ msg: string }>()
 
 // API host address
-const hostAddress = false ? 'http://localhost:3000' : '';
+const hostAddress = true ? 'http://localhost:3000' : '';
 
 // Page navigation state
 const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
@@ -23,6 +23,7 @@ const currentPlayer = ref('Jeff');
 const winner = ref('');
 const finalMMR = ref(0);
 const sessionId = ref<string>('');
+const questionerType = ref<'developer' | 'mbti'>('developer');
 
 // Navigation items for the navbar
 const navItems = [
@@ -35,9 +36,10 @@ const activeNavItem = computed(() => {
   return currentPage.value;
 });
 
-const onGameCreated = (newSessionId: string) => {
+const onGameCreated = (newSessionId: string, newQuestionerType: string) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
+  questionerType.value = newQuestionerType as 'developer' | 'mbti';
 };
 
 const onPlayersAdded = (playerName: string) => {
@@ -58,6 +60,7 @@ const onRestart = () => {
   winner.value = '';
   finalMMR.value = 0;
   sessionId.value = '';
+  questionerType.value = 'developer';
 };
 
 // Handle navbar item clicks for navigation
@@ -105,6 +108,7 @@ const handleBackToGame = () => {
             :game-instance="gameInstance"
             :session-id="sessionId"
             :host-address="hostAddress"
+            :questioner-type="questionerType"
             @players-added="onPlayersAdded"
           />
 
@@ -114,6 +118,7 @@ const handleBackToGame = () => {
             :initial-player="currentPlayer"
             :session-id="sessionId"
             :host-address="hostAddress"
+            :questioner-type="questionerType"
             @game-over="onGameOver"
           />
 
@@ -124,6 +129,7 @@ const handleBackToGame = () => {
             :final-mmr="finalMMR"
             :session-id="sessionId"
             :host-address="hostAddress"
+            :questioner-type="questionerType"
             @restart="onRestart"
           />
         </div>

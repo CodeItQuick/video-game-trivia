@@ -3,7 +3,7 @@
  */
 export interface QuestionAttempt {
     question: string;
-    difficulty: 'easy' | 'medium' | 'hard' | 'extreme';
+    category: string; // Changed from difficulty to category to support both quiz types
     tags: string[];
     correct: boolean;
     mmrChange: number;
@@ -16,19 +16,26 @@ export interface TagPerformance {
     percentage: number;
 }
 
+export interface CategoryPerformance {
+    category: string;
+    correct: number;
+    total: number;
+    percentage: number;
+}
+
 export class Statistics {
     private attempts: QuestionAttempt[] = [];
 
     public recordAttempt(
         question: string,
-        difficulty: 'easy' | 'medium' | 'hard' | 'extreme',
+        category: string, // Can be difficulty level or MBTI dimension
         tags: string[],
         correct: boolean,
         mmrChange: number
     ): void {
         this.attempts.push({
             question,
-            difficulty,
+            category,
             tags,
             correct,
             mmrChange
@@ -94,23 +101,44 @@ export class Statistics {
             .slice(0, limit);
     }
 
-    public getDifficultyBreakdown(): { [key: string]: { correct: number; total: number; percentage: number } } {
-        const breakdown: { [key: string]: { correct: number; total: number } } = {
-            easy: { correct: 0, total: 0 },
-            medium: { correct: 0, total: 0 },
-            hard: { correct: 0, total: 0 },
-            extreme: { correct: 0, total: 0 }
-        };
+    public getCategoryBreakdown(): CategoryPerformance[] {
+        const categoryMap = new Map<string, { correct: number; total: number }>();
 
         this.attempts.forEach(attempt => {
-            breakdown[attempt.difficulty].total++;
+            const current = categoryMap.get(attempt.category) || { correct: 0, total: 0 };
+            current.total++;
             if (attempt.correct) {
-                breakdown[attempt.difficulty].correct++;
+                current.correct++;
+            }
+            categoryMap.set(attempt.category, current);
+        });
+
+        return Array.from(categoryMap.entries())
+            .map(([category, stats]) => ({
+                category,
+                correct: stats.correct,
+                total: stats.total,
+                percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
+            }))
+            .sort((a, b) => b.total - a.total); // Sort by frequency
+    }
+
+    // Legacy method for backward compatibility with developer quiz
+    public getDifficultyBreakdown(): { [key: string]: { correct: number; total: number; percentage: number } } {
+        const breakdown: { [key: string]: { correct: number; total: number } } = {};
+
+        this.attempts.forEach(attempt => {
+            if (!breakdown[attempt.category]) {
+                breakdown[attempt.category] = { correct: 0, total: 0 };
+            }
+            breakdown[attempt.category].total++;
+            if (attempt.correct) {
+                breakdown[attempt.category].correct++;
             }
         });
 
-        return Object.entries(breakdown).reduce((acc, [difficulty, stats]) => {
-            acc[difficulty] = {
+        return Object.entries(breakdown).reduce((acc, [category, stats]) => {
+            acc[category] = {
                 ...stats,
                 percentage: stats.total > 0 ? (stats.correct / stats.total) * 100 : 0
             };
