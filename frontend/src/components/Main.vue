@@ -11,7 +11,7 @@ import UserProfile from './UserProfile.vue';
 defineProps<{ msg: string }>()
 
 // API host address
-const hostAddress = true ? 'http://localhost:3000' : '';
+const hostAddress = false ? 'http://localhost:3000' : '';
 
 // Page navigation state
 const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
