@@ -16,6 +16,7 @@ const emit = defineEmits<{
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
+const currentTags = ref<string[]>([]);
 const correctAnswer = ref<boolean | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
@@ -27,6 +28,7 @@ const askQuestion = async () => {
   console.log(askQuestionResponse);
   currentCategory.value = askQuestionResponse?.category || '';
   currentQuestion.value = askQuestionResponse?.question || '';
+  currentTags.value = askQuestionResponse?.tags || [];
   totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
   currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
   currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
@@ -87,7 +89,16 @@ watch(turn, async () => {
       v-if="currentCategory !== 'Default Category' && turn === 'start'"
       class="my-4"
     >
-      <div class="font-bold mb-4">{{ currentCategory }}</div>
+      <!-- Display Tags as Badges -->
+      <div v-if="currentTags.length > 0" class="flex flex-wrap gap-2 mb-4">
+        <span
+          v-for="tag in currentTags"
+          :key="tag"
+          class="px-3 py-1 text-sm font-semibold rounded-full bg-blue-500 bg-opacity-20 text-blue-300 border border-blue-500 border-opacity-40"
+        >
+          {{ tag }}
+        </span>
+      </div>
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>

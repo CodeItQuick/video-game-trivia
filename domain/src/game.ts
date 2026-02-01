@@ -191,4 +191,8 @@ export class Game {
     public getStatistics(): Statistics {
         return this.statistics;
     }
+
+    public getCurrentQuestionTags(): string[] {
+        return this.questioner.getCurrentQuestionTags();
+    }
 }

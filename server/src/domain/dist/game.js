@@ -151,5 +151,8 @@ class Game {
     getStatistics() {
         return this.statistics;
     }
+    getCurrentQuestionTags() {
+        return this.questioner.getCurrentQuestionTags();
+    }
 }
 exports.Game = Game;

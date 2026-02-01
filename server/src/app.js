@@ -112,11 +112,13 @@ fastify.get('/api/ask-question', async function (request, reply) {
         return;
     }
 
-    let question = { category: '', question: '' };
+    let question = { category: '', question: '', tags: [] };
     if (!session.winner) {
         const [askCategory, askQuestion] = session.game.askQuestion();
+        const currentQuestionTags = session.game.getCurrentQuestionTags();
         question.category = askCategory
         question.question = askQuestion;
+        question.tags = currentQuestionTags || [];
     }
     const currentPlayer = session.game.currentPlayer();
     reply.send({
