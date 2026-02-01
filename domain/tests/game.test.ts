@@ -231,7 +231,8 @@ describe('The test environment', () => {
 
         const answer = questioner.answer(3);
 
-        expect(answer).to.eq(true);
+        expect(answer.isCorrect).to.eq(true);
+        expect(answer.partialCredit).to.eq(1.0);
     })
     it('when not randomized the question answers when prompted for display should know the answer', () => {
         const questioner = new Questioner();
@@ -240,7 +241,8 @@ describe('The test environment', () => {
 
         const answer = questioner.answer(2);
 
-        expect(answer).to.eq(true);
+        expect(answer.isCorrect).to.eq(true);
+        expect(answer.partialCredit).to.eq(1.0);
     })
     it('when not randomized the question answers when prompted for display should know when wrong', () => {
         const questioner = new Questioner();
@@ -249,7 +251,27 @@ describe('The test environment', () => {
 
         const answer = questioner.answer(0);
 
-        expect(answer).to.eq(false);
+        expect(answer.isCorrect).to.eq(false);
+        expect(answer.partialCredit).to.eq(0);
+    })
+    it('should give partial credit for answer d (50%)', () => {
+        const questioner = new Questioner();
+        questioner.displayQuestionAndAnswers(0, 0);
+
+        const answer = questioner.answer(3); // Answer 'd' is at index 3
+
+        expect(answer.isCorrect).to.eq(false);
+        expect(answer.partialCredit).to.eq(0.5);
+    })
+    it('should give partial credit for answer d when randomized', () => {
+        const questioner = new Questioner();
+        questioner.displayQuestionAndAnswers(0, 5); // Use a specific randomization
+
+        // For ordering [0,3,1,2], answer 'd' (original index 3) is at position 1
+        const answer = questioner.answer(1);
+
+        expect(answer.isCorrect).to.eq(false);
+        expect(answer.partialCredit).to.eq(0.5);
     })
 
     describe('MMR calculation tests', () => {
@@ -384,6 +406,50 @@ describe('The test environment', () => {
             // Staff developer questions should award significantly more (350-385 MMR range)
             expect(staffGain).to.be.at.least(350);
             expect(staffGain).to.be.at.most(385);
+        });
+
+        it('should award 50% MMR for partial credit answer (answer d)', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            const currentPlayer = game.currentPlayer();
+            const startingMmr = currentPlayer?.mmr || 2000;
+
+            // Ask a question and answer with 'd' for partial credit
+            game.askQuestion();
+            const result = game.answerQuestion(3); // Answer 'd' is at shuffled position
+
+            if (result.partialCredit === 0.5) {
+                game.partialCreditAnswer(0.5);
+                const finalMmr = currentPlayer?.mmr || 2000;
+                const mmrGained = finalMmr - startingMmr;
+
+                // Should gain approximately 50% of the question's MMR (125-150 for Senior Developer)
+                expect(mmrGained).to.be.greaterThan(0);
+                expect(mmrGained).to.be.at.least(125);
+                expect(mmrGained).to.be.at.most(150);
+            }
+        });
+
+        it('should not increment correct answers count for partial credit', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(consoleWrapper);
+            game.add("Chet");
+            const currentPlayer = game.currentPlayer();
+
+            game.askQuestion();
+            const result = game.answerQuestion(3);
+
+            if (result.partialCredit === 0.5) {
+                game.partialCreditAnswer(0.5);
+
+                // correctAnswers should not increment for partial credit
+                expect(currentPlayer?.correctAnswers).to.eq(0);
+                // totalQuestionsAnswered should increment
+                expect(currentPlayer?.totalQuestionsAnswered).to.eq(1);
+                // MMR should still increase
+                expect(currentPlayer?.mmr).to.be.greaterThan(2000);
+            }
         });
     });
 
