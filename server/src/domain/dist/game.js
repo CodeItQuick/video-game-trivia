@@ -16,6 +16,10 @@ class Game {
     _displayMessages;
     currentQuestionDifficulty = 'hard'; // Start at senior level
     currentQuestionMmr = 100;
+    lastQuestionText = '';
+    lastQuestionAnswers = [];
+    lastCorrectAnswerIndex = -1;
+    lastAnswerOrdering = [];
     constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages()) {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
@@ -129,6 +133,17 @@ class Game {
         const question = this.questioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
         // Get the current question's MMR
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
+        // Store question details for potential wrong answer display
+        this.lastQuestionText = question[0] || '';
+        this.lastQuestionAnswers = [
+            question[1] || '',
+            question[2] || '',
+            question[3] || '',
+            question[4] || ''
+        ];
+        this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
+        // Find which index in the shuffled answers is the correct one (originally index 2)
+        this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.console.log(category);
         this.console.log(question?.[0] || '');
         return [category, question, false];
@@ -153,6 +168,13 @@ class Game {
     }
     getCurrentQuestionTags() {
         return this.questioner.getCurrentQuestionTags();
+    }
+    getLastQuestionDetails() {
+        return {
+            questionText: this.lastQuestionText,
+            answers: this.lastQuestionAnswers,
+            correctAnswerIndex: this.lastCorrectAnswerIndex
+        };
     }
 }
 exports.Game = Game;

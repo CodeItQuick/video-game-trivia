@@ -119,4 +119,8 @@ export class Questioner {
     public getCurrentQuestion(): Question | undefined {
         return this.currentQuestion;
     }
+
+    public getCurrentAnswerOrdering(): number[] {
+        return this.randIdx[this.currentQuestionIdxOrdering];
+    }
 }

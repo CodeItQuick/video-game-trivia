@@ -116,5 +116,8 @@ class Questioner {
     getCurrentQuestion() {
         return this.currentQuestion;
     }
+    getCurrentAnswerOrdering() {
+        return this.randIdx[this.currentQuestionIdxOrdering];
+    }
 }
 exports.Questioner = Questioner;

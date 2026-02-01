@@ -17,6 +17,10 @@ export class Game {
     private _displayMessages: DisplayMessages;
     private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'hard';  // Start at senior level
     private currentQuestionMmr: number = 100;
+    private lastQuestionText: string = '';
+    private lastQuestionAnswers: string[] = [];
+    private lastCorrectAnswerIndex: number = -1;
+    private lastAnswerOrdering: number[] = [];
 
     constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages()) {
         this.console = consoleWrapper;
@@ -163,6 +167,18 @@ export class Game {
         // Get the current question's MMR
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
 
+        // Store question details for potential wrong answer display
+        this.lastQuestionText = question[0] || '';
+        this.lastQuestionAnswers = [
+            question[1] || '',
+            question[2] || '',
+            question[3] || '',
+            question[4] || ''
+        ];
+        this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
+        // Find which index in the shuffled answers is the correct one (originally index 2)
+        this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
+
         this.console.log(category);
         this.console.log(question?.[0] || '');
 
@@ -194,5 +210,17 @@ export class Game {
 
     public getCurrentQuestionTags(): string[] {
         return this.questioner.getCurrentQuestionTags();
+    }
+
+    public getLastQuestionDetails(): {
+        questionText: string;
+        answers: string[];
+        correctAnswerIndex: number;
+    } {
+        return {
+            questionText: this.lastQuestionText,
+            answers: this.lastQuestionAnswers,
+            correctAnswerIndex: this.lastCorrectAnswerIndex
+        };
     }
 }

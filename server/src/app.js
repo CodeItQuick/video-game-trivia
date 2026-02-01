@@ -151,6 +151,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
         return;
     }
 
+    let wrongAnswerDetails = null;
+
     if (!session.winner) {
         if (session.game.answerQuestion(answerIdx)) {
             session.correctAnswer = true;
@@ -164,6 +166,15 @@ fastify.get('/api/answer-question', async function (request, reply) {
             session.correctAnswer = false;
             session.game.wrongAnswer();
             session.winner = session.game.currentPlayerWon(); // Check winner after wrong answer too
+
+            // Get question details for wrong answer
+            const questionDetails = session.game.getLastQuestionDetails();
+            wrongAnswerDetails = {
+                questionText: questionDetails.questionText,
+                answers: questionDetails.answers,
+                userAnswerIndex: answerIdx,
+                correctAnswerIndex: questionDetails.correctAnswerIndex
+            };
         }
     }
 
@@ -175,7 +186,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
         currentPlayerCoins: currentPlayer?.correctAnswers,
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered,
         currentPlayerMMR: currentPlayer?.mmr,
-        correctAnswer: session.correctAnswer
+        correctAnswer: session.correctAnswer,
+        wrongAnswerDetails
     })
 });
 

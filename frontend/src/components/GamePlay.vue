@@ -22,6 +22,12 @@ const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
+const wrongAnswerDetails = ref<{
+  questionText: string;
+  answers: string[];
+  userAnswerIndex: number;
+  correctAnswerIndex: number;
+} | null>(null);
 
 const askQuestion = async () => {
   const askQuestionResponse = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`).then(x => x.json());
@@ -46,6 +52,7 @@ const answerQuestion = async (answerIdx: number) => {
   currentPlayer.value = answerQuestionResponse?.currentPlayer;
   turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
+  wrongAnswerDetails.value = answerQuestionResponse?.wrongAnswerDetails || null;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
   totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
   currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
@@ -128,6 +135,31 @@ watch(turn, async () => {
           : `Wrong! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
         }}
       </div>
+
+      <!-- Show Wrong Answer Details -->
+      <div v-if="!correctAnswer && wrongAnswerDetails" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+        <h3 class="text-xl font-bold mb-3 text-red-400">Question Review</h3>
+        <p class="mb-4 text-lg">{{ wrongAnswerDetails.questionText }}</p>
+
+        <div class="space-y-2">
+          <div
+            v-for="(answer, index) in wrongAnswerDetails.answers"
+            :key="index"
+            class="p-3 rounded flex items-start gap-2"
+            :class="{
+              'bg-green-500 bg-opacity-20 border-2 border-green-500': index === wrongAnswerDetails.correctAnswerIndex,
+              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === wrongAnswerDetails.userAnswerIndex && index !== wrongAnswerDetails.correctAnswerIndex,
+              'bg-white bg-opacity-5': index !== wrongAnswerDetails.correctAnswerIndex && index !== wrongAnswerDetails.userAnswerIndex
+            }"
+          >
+            <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)'][index] }}</span>
+            <span class="flex-1">{{ answer }}</span>
+            <span v-if="index === wrongAnswerDetails.correctAnswerIndex" class="text-green-400 font-bold">✓ Correct</span>
+            <span v-if="index === wrongAnswerDetails.userAnswerIndex && index !== wrongAnswerDetails.correctAnswerIndex" class="text-red-400 font-bold">✗ Your Answer</span>
+          </div>
+        </div>
+      </div>
+
       <button
         class="px-6 py-3 bg-gray-600 text-white hover:bg-gray-700 border border-gray-600 rounded transition-colors"
         type="button"
