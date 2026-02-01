@@ -97,6 +97,9 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
+        // Track streaks - partial credit counts as correct
+        currentPlayer.consecutiveCorrect++;
+        currentPlayer.consecutiveWrong = 0;
         const mmrBefore = currentPlayer.mmr;
         // Award partial MMR based on credit percentage
         const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
@@ -109,8 +112,6 @@ class Game {
         }
         this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
         // Adjust difficulty based on performance (partial credit counts as correct)
-        currentPlayer.consecutiveCorrect++;
-        currentPlayer.consecutiveWrong = 0;
         this.adjustDifficulty(currentPlayer);
     }
     correctAnswer() {
