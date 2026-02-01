@@ -42,4 +42,11 @@ export class Player {
         // Deduct 50% (1/2) of what they would have earned
         this.mmr -= questionMmr / 2;
     }
+
+    public addPartialCredit(partialMmr: number): void {
+        this.totalQuestionsAnswered++;
+        // Don't increment correctAnswers for partial credit
+        // MMR is already calculated as partial
+        this.mmr += partialMmr;
+    }
 }

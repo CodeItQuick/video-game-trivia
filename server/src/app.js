@@ -154,7 +154,10 @@ fastify.get('/api/answer-question', async function (request, reply) {
     let wrongAnswerDetails = null;
 
     if (!session.winner) {
-        if (session.game.answerQuestion(answerIdx)) {
+        const result = session.game.answerQuestion(answerIdx);
+
+        if (result.isCorrect) {
+            // Fully correct answer
             session.correctAnswer = true;
             session.game.correctAnswer();
             session.winner = session.game.currentPlayerWon();
@@ -162,10 +165,30 @@ fastify.get('/api/answer-question', async function (request, reply) {
                 session.game.movePlayer(Math.floor(Math.random() * 10))
             }
             console.log('correct')
+        } else if (result.partialCredit > 0) {
+            // Partial credit (50% for answer 'd')
+            session.correctAnswer = 'partial';
+            session.game.partialCreditAnswer(result.partialCredit);
+            session.winner = session.game.currentPlayerWon();
+            if (!session.winner) {
+                session.game.movePlayer(Math.floor(Math.random() * 10))
+            }
+            console.log('partial credit')
+
+            // Get question details for partial credit
+            const questionDetails = session.game.getLastQuestionDetails();
+            wrongAnswerDetails = {
+                questionText: questionDetails.questionText,
+                answers: questionDetails.answers,
+                userAnswerIndex: answerIdx,
+                correctAnswerIndex: questionDetails.correctAnswerIndex,
+                partialCredit: result.partialCredit
+            };
         } else {
+            // Completely wrong
             session.correctAnswer = false;
             session.game.wrongAnswer();
-            session.winner = session.game.currentPlayerWon(); // Check winner after wrong answer too
+            session.winner = session.game.currentPlayerWon();
 
             // Get question details for wrong answer
             const questionDetails = session.game.getLastQuestionDetails();
@@ -173,7 +196,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
                 questionText: questionDetails.questionText,
                 answers: questionDetails.answers,
                 userAnswerIndex: answerIdx,
-                correctAnswerIndex: questionDetails.correctAnswerIndex
+                correctAnswerIndex: questionDetails.correctAnswerIndex,
+                partialCredit: 0
             };
         }
     }

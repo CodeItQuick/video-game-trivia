@@ -105,7 +105,20 @@ class Questioner {
         return "";
     }
     answer(guess) {
-        return 2 === this.randIdx[this.currentQuestionIdxOrdering][guess];
+        const correctIndex = 2; // 'c' is always the correct answer originally
+        const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
+        if (guessedOriginalIndex === correctIndex) {
+            // Fully correct
+            return { isCorrect: true, partialCredit: 1.0 };
+        }
+        else if (guessedOriginalIndex === 3) {
+            // Answer 'd' is 50% correct
+            return { isCorrect: false, partialCredit: 0.5 };
+        }
+        else {
+            // Answers 'a' and 'b' are wrong
+            return { isCorrect: false, partialCredit: 0 };
+        }
     }
     getCurrentQuestionMmr() {
         return this.currentQuestion?.mmr() || 100;

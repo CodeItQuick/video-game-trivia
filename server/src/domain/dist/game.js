@@ -39,7 +39,8 @@ class Game {
         this.console.log(this._displayMessages.displayPlayerLocation(currentPlayer.name, currentPlayer.place));
     }
     answerQuestion(guess) {
-        return this.questioner.answer(guess);
+        const result = this.questioner.answer(guess);
+        return result;
     }
     adjustDifficulty(currentPlayer) {
         // Move up if 2 correct in a row
@@ -88,6 +89,28 @@ class Game {
         }
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
         // Adjust difficulty based on performance
+        this.adjustDifficulty(currentPlayer);
+    }
+    partialCreditAnswer(creditPercentage) {
+        this.console.log('Question was partially answered correctly');
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
+        if (currentPlayer === undefined) {
+            return;
+        }
+        const mmrBefore = currentPlayer.mmr;
+        // Award partial MMR based on credit percentage
+        const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
+        currentPlayer.addPartialCredit(partialMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+        // Record statistics - partial credit counts as correct for tracking
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+        }
+        this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
+        // Adjust difficulty based on performance (partial credit counts as correct)
+        currentPlayer.consecutiveCorrect++;
+        currentPlayer.consecutiveWrong = 0;
         this.adjustDifficulty(currentPlayer);
     }
     correctAnswer() {

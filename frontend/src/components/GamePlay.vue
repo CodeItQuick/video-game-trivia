@@ -17,7 +17,7 @@ const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
 const currentTags = ref<string[]>([]);
-const correctAnswer = ref<boolean | undefined>(undefined);
+const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
 const currentPlayerMMR = ref(2000);
@@ -27,6 +27,7 @@ const wrongAnswerDetails = ref<{
   answers: string[];
   userAnswerIndex: number;
   correctAnswerIndex: number;
+  partialCredit?: number;
 } | null>(null);
 
 const askQuestion = async () => {
@@ -128,17 +129,31 @@ watch(turn, async () => {
     <div v-if="turn === 'answered'" class="my-4">
       <div
         class="p-4 rounded mb-4"
-        :class="correctAnswer ? 'bg-green-500 bg-opacity-30' : 'bg-red-500 bg-opacity-30'"
+        :class="{
+          'bg-green-500 bg-opacity-30': correctAnswer === true,
+          'bg-orange-500 bg-opacity-30': correctAnswer === 'partial',
+          'bg-red-500 bg-opacity-30': correctAnswer === false
+        }"
       >
-        {{ correctAnswer
-          ? `Correct! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
-          : `Wrong! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
-        }}
+        <span v-if="correctAnswer === true">
+          Correct! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+        </span>
+        <span v-else-if="correctAnswer === 'partial'">
+          Partially Correct (50%)! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+        </span>
+        <span v-else>
+          Wrong! {{ totalQuestionsAnswered }}/10 questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
+        </span>
       </div>
 
       <!-- Show Wrong Answer Details -->
-      <div v-if="!correctAnswer && wrongAnswerDetails" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
-        <h3 class="text-xl font-bold mb-3 text-red-400">Question Review</h3>
+      <div v-if="wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+        <h3
+          class="text-xl font-bold mb-3"
+          :class="wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? 'text-orange-400' : 'text-red-400'"
+        >
+          Question Review{{ wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? ' - Partial Credit' : '' }}
+        </h3>
         <p class="mb-4 text-lg">{{ wrongAnswerDetails.questionText }}</p>
 
         <div class="space-y-2">
@@ -148,14 +163,18 @@ watch(turn, async () => {
             class="p-3 rounded flex items-start gap-2"
             :class="{
               'bg-green-500 bg-opacity-20 border-2 border-green-500': index === wrongAnswerDetails.correctAnswerIndex,
-              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === wrongAnswerDetails.userAnswerIndex && index !== wrongAnswerDetails.correctAnswerIndex,
+              'bg-orange-500 bg-opacity-20 border-2 border-orange-500': index === wrongAnswerDetails.userAnswerIndex && wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0,
+              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === wrongAnswerDetails.userAnswerIndex && (!wrongAnswerDetails.partialCredit || wrongAnswerDetails.partialCredit === 0),
               'bg-white bg-opacity-5': index !== wrongAnswerDetails.correctAnswerIndex && index !== wrongAnswerDetails.userAnswerIndex
             }"
           >
             <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)'][index] }}</span>
             <span class="flex-1">{{ answer }}</span>
-            <span v-if="index === wrongAnswerDetails.correctAnswerIndex" class="text-green-400 font-bold">✓ Correct</span>
-            <span v-if="index === wrongAnswerDetails.userAnswerIndex && index !== wrongAnswerDetails.correctAnswerIndex" class="text-red-400 font-bold">✗ Your Answer</span>
+            <span v-if="index === wrongAnswerDetails.correctAnswerIndex" class="text-green-400 font-bold">✓ Correct (100%)</span>
+            <span v-else-if="index === wrongAnswerDetails.userAnswerIndex && wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0" class="text-orange-400 font-bold">
+              ≈ Your Answer ({{ Math.round(wrongAnswerDetails.partialCredit * 100) }}%)
+            </span>
+            <span v-else-if="index === wrongAnswerDetails.userAnswerIndex" class="text-red-400 font-bold">✗ Your Answer (0%)</span>
           </div>
         </div>
       </div>

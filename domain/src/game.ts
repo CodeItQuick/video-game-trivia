@@ -48,8 +48,9 @@ export class Game {
         this.console.log(this._displayMessages.displayPlayerLocation(currentPlayer.name, currentPlayer.place));
     }
 
-    public answerQuestion(guess: number): boolean {
-        return this.questioner.answer(guess);
+    public answerQuestion(guess: number): { isCorrect: boolean; partialCredit: number } {
+        const result = this.questioner.answer(guess);
+        return result;
     }
 
     private adjustDifficulty(currentPlayer: Player): void {
@@ -108,6 +109,40 @@ export class Game {
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
 
         // Adjust difficulty based on performance
+        this.adjustDifficulty(currentPlayer);
+    }
+
+    public partialCreditAnswer(creditPercentage: number): void {
+        this.console.log('Question was partially answered correctly');
+
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
+        if (currentPlayer === undefined) {
+            return;
+        }
+
+        const mmrBefore = currentPlayer.mmr;
+        // Award partial MMR based on credit percentage
+        const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
+        currentPlayer.addPartialCredit(partialMmr);
+        const mmrChange = currentPlayer.mmr - mmrBefore;
+
+        // Record statistics - partial credit counts as correct for tracking
+        const currentQuestion = this.questioner.getCurrentQuestion();
+        if (currentQuestion) {
+            this.statistics.recordAttempt(
+                currentQuestion.message(),
+                this.currentQuestionDifficulty,
+                currentQuestion.tags(),
+                true,
+                mmrChange
+            );
+        }
+
+        this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
+
+        // Adjust difficulty based on performance (partial credit counts as correct)
+        currentPlayer.consecutiveCorrect++;
+        currentPlayer.consecutiveWrong = 0;
         this.adjustDifficulty(currentPlayer);
     }
 
