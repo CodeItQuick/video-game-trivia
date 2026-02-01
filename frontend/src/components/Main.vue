@@ -10,6 +10,9 @@ import UserProfile from './UserProfile.vue';
 
 defineProps<{ msg: string }>()
 
+// API host address
+const hostAddress = true ? 'http://localhost:3000' : '';
+
 // Page navigation state
 const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
 
@@ -92,6 +95,7 @@ const handleBackToGame = () => {
           <GameLobby
             v-if="!gameInstance && !playersAdded && !gameOver"
             :game-instance="gameInstance"
+            :host-address="hostAddress"
             @game-created="onGameCreated"
           />
 
@@ -100,6 +104,7 @@ const handleBackToGame = () => {
             v-if="gameInstance && !playersAdded && !gameOver"
             :game-instance="gameInstance"
             :session-id="sessionId"
+            :host-address="hostAddress"
             @players-added="onPlayersAdded"
           />
 
@@ -108,6 +113,7 @@ const handleBackToGame = () => {
             v-if="gameInstance && playersAdded && !gameOver"
             :initial-player="currentPlayer"
             :session-id="sessionId"
+            :host-address="hostAddress"
             @game-over="onGameOver"
           />
 
@@ -117,6 +123,7 @@ const handleBackToGame = () => {
             :current-player="winner"
             :final-mmr="finalMMR"
             :session-id="sessionId"
+            :host-address="hostAddress"
             @restart="onRestart"
           />
         </div>

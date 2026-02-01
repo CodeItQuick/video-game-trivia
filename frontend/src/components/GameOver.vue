@@ -6,6 +6,7 @@ const props = defineProps<{
   currentPlayer: string;
   finalMmr: number;
   sessionId: string;
+  hostAddress: string;
 }>();
 
 const emit = defineEmits<{
@@ -13,7 +14,6 @@ const emit = defineEmits<{
 }>();
 
 const showStatistics = ref(false);
-const hostAddress = false ? 'http://localhost:3000': '';
 
 const getRankName = (mmr: number): string => {
   if (mmr < 2000) return 'Learning the Basics';
@@ -29,7 +29,7 @@ const getRankName = (mmr: number): string => {
 
 
 const requestNewInstance = async () => {
-  const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json());
+  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/`).then(x => x.json());
   console.log(gameInstanceResponse);
 
   if (gameInstanceResponse?.gameInstanceMade) {
@@ -81,6 +81,7 @@ const requestNewInstance = async () => {
     <Statistics
       :show="showStatistics"
       :session-id="props.sessionId"
+      :host-address="props.hostAddress"
       @close="showStatistics = false"
     />
   </div>

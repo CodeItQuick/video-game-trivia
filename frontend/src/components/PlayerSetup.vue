@@ -4,13 +4,12 @@ import SimpleForm from './components/simpleForm.vue';
 const props = defineProps<{
   gameInstance: boolean;
   sessionId: string;
+  hostAddress: string;
 }>();
 
 const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
-
-const hostAddress = false ? 'http://localhost:3000': '';
 
 const playerFields = [
   {
@@ -25,7 +24,7 @@ const playerFields = [
 
 const handleSubmit = async (formData: Record<string, string | number>) => {
   const playerName = formData.playerName as string;
-  const playersAddedResponse = await fetch(`${hostAddress}/api/create-new-game?playerOne=${playerName}&session_id=${props.sessionId}`).then(x => x.json());
+  const playersAddedResponse = await fetch(`${props.hostAddress}/api/create-new-game?playerOne=${playerName}&session_id=${props.sessionId}`).then(x => x.json());
 
   if (playersAddedResponse?.newGameCreated) {
     emit('playersAdded', playerName);

@@ -34,6 +34,7 @@ interface StatisticsData {
 const props = defineProps<{
   show: boolean;
   sessionId: string;
+  hostAddress: string;
 }>();
 
 const emit = defineEmits<{
@@ -42,12 +43,11 @@ const emit = defineEmits<{
 
 const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
-const hostAddress = false ? 'http://localhost:3000' : '';
 
 const fetchStatistics = async () => {
   try {
     loading.value = true;
-    stats.value = await fetch(`${hostAddress}/api/statistics?session_id=${props.sessionId}`)
+    stats.value = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`)
         .then(x => x.json());
   } catch (error) {
     console.error('Error fetching statistics:', error);

@@ -5,13 +5,13 @@ import ButtonGroup from './components/buttonGroup.vue';
 const props = defineProps<{
   initialPlayer: string;
   sessionId: string;
+  hostAddress: string;
 }>();
 
 const emit = defineEmits<{
   gameOver: [winner: string, finalMMR: number];
 }>();
 
-const hostAddress = false ? 'http://localhost:3000': '';
 
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
@@ -23,7 +23,7 @@ const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 
 const askQuestion = async () => {
-  const askQuestionResponse = await fetch(`${hostAddress}/api/ask-question?session_id=${props.sessionId}`).then(x => x.json());
+  const askQuestionResponse = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`).then(x => x.json());
   console.log(askQuestionResponse);
   currentCategory.value = askQuestionResponse?.category || '';
   currentQuestion.value = askQuestionResponse?.question || '';
@@ -33,7 +33,7 @@ const askQuestion = async () => {
 };
 
 const answerQuestion = async (answerIdx: number) => {
-  const answerQuestionResponse = await fetch(`${hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`).then(x => x.json());
+  const answerQuestionResponse = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`).then(x => x.json());
   console.log(answerQuestionResponse);
 
   if (answerQuestionResponse?.gameOver) {
@@ -51,7 +51,7 @@ const answerQuestion = async (answerIdx: number) => {
 
 
 const endTurn = async () => {
-  const rotatedPlayer = await fetch(`${hostAddress}/api/end-turn?session_id=${props.sessionId}`).then(x => x.json());
+  const rotatedPlayer = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`).then(x => x.json());
 
   currentPlayer.value = rotatedPlayer?.currentPlayer;
   correctAnswer.value = rotatedPlayer.correctAnswer;

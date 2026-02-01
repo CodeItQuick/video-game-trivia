@@ -25,18 +25,17 @@
 <script setup lang="ts">
 import SimpleCard from './components/simpleCard.vue';
 
-defineProps<{
+const props = defineProps<{
   gameInstance: boolean;
+  hostAddress: string;
 }>();
 
 const emit = defineEmits<{
   gameCreated: [sessionId: string];
 }>();
 
-const hostAddress = false ? 'http://localhost:3000': '';
-
 const requestNewInstance = async () => {
-  const gameInstanceResponse = await fetch(`${hostAddress}/api/`).then(x => x.json());
+  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/`).then(x => x.json());
   console.log(gameInstanceResponse);
 
   if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
