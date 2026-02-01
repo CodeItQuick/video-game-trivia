@@ -98,7 +98,6 @@ const getDifficultyLabel = (difficulty: string): string => {
     extreme: '🔴 Staff Developer'
   };
 
-
   // If it's a known developer difficulty, use that
   if (developerLabels[difficulty]) {
     return developerLabels[difficulty];
@@ -106,6 +105,21 @@ const getDifficultyLabel = (difficulty: string): string => {
 
   // Otherwise return the category as-is (for MBTI dimensions)
   return difficulty;
+};
+
+const getMBTIDimensionLabel = (dimension: string): string => {
+  const mbtiLabels: { [key: string]: string } = {
+    'Extraversion': '🗣️ E - Extraversion',
+    'Introversion': '🤫 I - Introversion',
+    'Sensing': '👁️ S - Sensing',
+    'Intuition': '💡 N - Intuition',
+    'Thinking': '🧠 T - Thinking',
+    'Feeling': '❤️ F - Feeling',
+    'Judging': '📋 J - Judging',
+    'Perceiving': '🎲 P - Perceiving'
+  };
+
+  return mbtiLabels[dimension] || dimension;
 };
 
 
@@ -232,9 +246,58 @@ const getMBTIDescription = (mbtiType: string): string => {
           </div>
         </section>
 
+        <!-- MBTI Dimension Breakdown (MBTI Quiz) -->
+        <section v-if="isMBTIQuiz && stats.mbtiCategoryScores" class="stats-section">
+          <h3>🧠 Performance by MBTI Dimension</h3>
+          <div class="difficulty-list">
+            <div
+              v-for="[dimension, scores] in Object.entries(stats.mbtiCategoryScores)"
+              :key="dimension"
+              class="difficulty-item"
+            >
+              <div class="difficulty-header">
+                <span class="difficulty-name">{{ getMBTIDimensionLabel(dimension) }}</span>
+                <span class="difficulty-score">{{ scores.correct }}/{{ scores.total }}</span>
+              </div>
+              <div class="progress-bar">
+                <div
+                  class="progress-fill"
+                  :class="getPerformanceClass(scores.total > 0 ? (scores.correct / scores.total) * 100 : 0)"
+                  :style="{ width: `${scores.total > 0 ? (scores.correct / scores.total) * 100 : 0}%` }"
+                ></div>
+              </div>
+              <div class="difficulty-percentage">{{ scores.total > 0 ? ((scores.correct / scores.total) * 100).toFixed(1) : 0 }}%</div>
+            </div>
+          </div>
+        </section>
+
         <!-- Strongest Topics (Developer Quiz Only) -->
         <section class="stats-section" v-if="isDevQuiz && stats.strongestTopics.length > 0">
           <h3>💪 Your Strongest Topics</h3>
+          <div class="topic-list">
+            <div
+              v-for="topic in stats.strongestTopics"
+              :key="topic.tag"
+              class="topic-item"
+            >
+              <div class="topic-info">
+                <span class="topic-name">{{ topic.tag }}</span>
+                <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+              </div>
+              <div class="progress-bar small">
+                <div
+                  class="progress-fill performance-excellent"
+                  :style="{ width: `${topic.percentage}%` }"
+                ></div>
+              </div>
+              <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Strongest Topics (MBTI Quiz) -->
+        <section class="stats-section" v-if="isMBTIQuiz && stats.strongestTopics.length > 0">
+          <h3>💪 Your Strongest Areas</h3>
           <div class="topic-list">
             <div
               v-for="topic in stats.strongestTopics"
@@ -281,9 +344,50 @@ const getMBTIDescription = (mbtiType: string): string => {
           </div>
         </section>
 
+        <!-- Weakest Topics (MBTI Quiz) -->
+        <section class="stats-section" v-if="isMBTIQuiz && stats.weakestTopics.length > 0">
+          <h3>📚 Areas to Explore</h3>
+          <div class="topic-list">
+            <div
+              v-for="topic in stats.weakestTopics"
+              :key="topic.tag"
+              class="topic-item"
+            >
+              <div class="topic-info">
+                <span class="topic-name">{{ topic.tag }}</span>
+                <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+              </div>
+              <div class="progress-bar small">
+                <div
+                  class="progress-fill"
+                  :class="getPerformanceClass(topic.percentage)"
+                  :style="{ width: `${topic.percentage}%` }"
+                ></div>
+              </div>
+              <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+            </div>
+          </div>
+        </section>
+
         <!-- All Topics (Developer Quiz Only) -->
         <section class="stats-section" v-if="isDevQuiz && stats.tagPerformance.length > 0">
           <h3>📖 All Topics Covered</h3>
+          <div class="all-topics">
+            <div
+              v-for="topic in stats.tagPerformance"
+              :key="topic.tag"
+              class="topic-chip"
+              :class="getPerformanceClass(topic.percentage)"
+            >
+              <span class="chip-name">{{ topic.tag }}</span>
+              <span class="chip-score">{{ topic.correct }}/{{ topic.total }}</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- All Topics (MBTI Quiz) -->
+        <section class="stats-section" v-if="isMBTIQuiz && stats.tagPerformance.length > 0">
+          <h3>📖 All Question Categories</h3>
           <div class="all-topics">
             <div
               v-for="topic in stats.tagPerformance"
