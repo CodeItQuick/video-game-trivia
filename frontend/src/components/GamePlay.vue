@@ -74,23 +74,23 @@ watch(turn, async () => {
 </script>
 
 <template>
-  <div class="game-play">
-    <h1>Developer Quiz - {{ currentPlayer }}</h1>
-    <div class="score-display">
+  <div class="p-4">
+    <h1 class="text-3xl font-bold mb-4">Developer Quiz - {{ currentPlayer }}</h1>
+    <div class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
       <span>Questions: {{ totalQuestionsAnswered }}/10</span>
       <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
-      <span class="mmr">MMR: {{ currentPlayerMMR }}</span>
+      <span class="text-blue-400 font-bold">MMR: {{ currentPlayerMMR }}</span>
     </div>
 
     <!-- Question Display -->
     <div
       v-if="currentCategory !== 'Default Category' && turn === 'start'"
-      class="question-section"
+      class="my-4"
     >
-      <div class="category">{{ currentCategory }}</div>
+      <div class="font-bold mb-4">{{ currentCategory }}</div>
 
-      <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" class="question-content">
-        <h3>{{ currentQuestion[0] }}</h3>
+      <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
+        <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
         <ButtonGroup
             :buttons="[
               { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
@@ -107,92 +107,24 @@ watch(turn, async () => {
     </div>
 
     <!-- End Turn Button and Result -->
-    <div v-if="turn === 'answered'" class="turn-result">
-      <div class="result-message" :class="{ 'correct-answer': correctAnswer, 'wrong-answer': !correctAnswer }">
+    <div v-if="turn === 'answered'" class="my-4">
+      <div
+        class="p-4 rounded mb-4"
+        :class="correctAnswer ? 'bg-green-500 bg-opacity-30' : 'bg-red-500 bg-opacity-30'"
+      >
         {{ correctAnswer
           ? `Correct! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
           : `Wrong! ${totalQuestionsAnswered}/10 questions answered (${currentPlayerCoins} correct) - MMR: ${currentPlayerMMR}`
         }}
       </div>
-      <button class="bg-gray-600 text-white hover:bg-gray-700 border-gray-600" type="button" @click="endTurn">Next Question</button>
+      <button
+        class="px-6 py-3 bg-gray-600 text-white hover:bg-gray-700 border border-gray-600 rounded transition-colors"
+        type="button"
+        @click="endTurn"
+      >
+        Next Question
+      </button>
     </div>
   </div>
 </template>
-
-<style scoped>
-.game-play {
-  padding: 1rem;
-}
-
-.score-display {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem;
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-  margin-bottom: 1rem;
-  font-size: 1.1rem;
-}
-
-.score-display .mmr {
-  color: #61dafb;
-  font-weight: bold;
-}
-
-.question-section {
-  margin: 1rem 0;
-}
-
-.category {
-  font-weight: bold;
-  margin-bottom: 1rem;
-}
-
-.question-content h3 {
-  margin-bottom: 1rem;
-}
-
-.answer-option {
-  padding: 0.5rem;
-  margin: 0.25rem 0;
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
-}
-
-.answer-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin: 1rem 0;
-}
-
-.answer-buttons button {
-  padding: 0.75rem;
-}
-
-
-.turn-result {
-  margin: 1rem 0;
-}
-
-.result-message {
-  padding: 1rem;
-  border-radius: 4px;
-  margin-bottom: 1rem;
-}
-
-.result-message.correct-answer {
-  background-color: rgba(0, 255, 0, 0.3);
-}
-
-.result-message.wrong-answer {
-  background-color: rgba(255, 0, 0, 0.3);
-}
-
-.turn-result button {
-  padding: 0.75rem 1.5rem;
-}
-</style>
 
