@@ -2,46 +2,46 @@
 export default [
     {
         question: "You are more interested in:",
-        a: "Facts and details",
-        b: "Proven methods",
-        c: "Possibilities and potential",
-        d: "Innovation and future trends",
+        a: "Implementation details",
+        b: "Established best practices",
+        c: "Future tech trends and possibilities",
+        d: "Experimental new architectures",
         mmr: 100,
         tags: ["Intuition", "Interest Focus", "Future Orientation"]
     },
     {
-        question: "When reading, you tend to:",
-        a: "Focus on the literal meaning",
-        b: "Remember specific details",
-        c: "Think about underlying themes and meanings",
-        d: "Imagine how concepts connect",
+        question: "When reading technical docs, you tend to:",
+        a: "Follow the examples literally",
+        b: "Memorize the API signatures",
+        c: "Think about broader use cases",
+        d: "Connect concepts across systems",
         mmr: 100,
         tags: ["Intuition", "Reading Style", "Interpretation"]
     },
     {
         question: "You prefer conversations about:",
-        a: "Current events and facts",
-        b: "Practical matters",
-        c: "Theories and abstract ideas",
-        d: "Future possibilities",
+        a: "Current sprint tickets",
+        b: "Concrete implementation plans",
+        c: "System design philosophy",
+        d: "Where the industry is headed",
         mmr: 100,
         tags: ["Intuition", "Conversation Topics", "Abstract Thinking"]
     },
     {
-        question: "When starting a project, you:",
-        a: "Follow established guidelines",
-        b: "Work with what's proven",
-        c: "Imagine all the possibilities first",
-        d: "Think about innovative approaches",
+        question: "When starting a new feature, you:",
+        a: "Follow the existing patterns",
+        b: "Stick with what works",
+        c: "Consider all architectural options first",
+        d: "Explore cutting-edge approaches",
         mmr: 100,
         tags: ["Intuition", "Project Approach", "Innovation"]
     },
     {
         question: "You are inspired by:",
-        a: "Real-world applications",
-        b: "Practical solutions",
-        c: "Theoretical concepts and patterns",
-        d: "Novel ideas and connections",
+        a: "Working production code",
+        b: "Practical solutions to real problems",
+        c: "Elegant abstractions and patterns",
+        d: "Paradigm shifts and new ideas",
         mmr: 100,
         tags: ["Intuition", "Inspiration Source", "Conceptual Thinking"]
     }

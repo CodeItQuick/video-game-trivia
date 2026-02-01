@@ -4,46 +4,46 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = [
     {
         question: "You like to:",
-        a: "Have everything planned out",
-        b: "Stick to a schedule",
-        c: "Keep your options open and be flexible",
-        d: "Adapt to whatever comes up",
+        a: "Have sprints planned weeks ahead",
+        b: "Stick to the roadmap",
+        c: "Keep backlog flexible and adapt",
+        d: "Change priorities as needed",
         mmr: 100,
         tags: ["Perceiving", "Flexibility", "Spontaneity"]
     },
     {
-        question: "When working on a deadline, you:",
-        a: "Start early and work steadily",
-        b: "Follow a detailed schedule",
-        c: "Work best under pressure at the last minute",
-        d: "Let inspiration strike when it will",
+        question: "When facing a deadline, you:",
+        a: "Start early with a detailed plan",
+        b: "Follow your project schedule",
+        c: "Do your best work in crunch time",
+        d: "Let creativity strike when it will",
         mmr: 100,
         tags: ["Perceiving", "Time Management", "Deadlines"]
     },
     {
         question: "You prefer:",
-        a: "Clear decisions and closure",
-        b: "Finalized plans",
-        c: "Exploring different options",
-        d: "Staying open to new information",
+        a: "Finalized technical decisions",
+        b: "Locked-in architectures",
+        c: "Exploring different approaches",
+        d: "Staying open to refactoring",
         mmr: 100,
         tags: ["Perceiving", "Decision Style", "Openness"]
     },
     {
-        question: "Your approach to life is more:",
-        a: "Structured and planned",
-        b: "Organized and scheduled",
-        c: "Spontaneous and adaptable",
-        d: "Go with the flow",
+        question: "Your approach to coding is more:",
+        a: "Structured with clear specs",
+        b: "Organized and planned",
+        c: "Spontaneous and experimental",
+        d: "Iterative and adaptive",
         mmr: 100,
         tags: ["Perceiving", "Life Approach", "Adaptability"]
     },
     {
         question: "You feel energized when:",
-        a: "Everything is organized",
-        b: "Plans are set",
-        c: "New possibilities emerge",
-        d: "Things are spontaneous",
+        a: "Everything follows the plan",
+        b: "Architecture is decided",
+        c: "New ideas emerge unexpectedly",
+        d: "Requirements pivot suddenly",
         mmr: 100,
         tags: ["Perceiving", "Energy", "Spontaneity"]
     }
