@@ -6,7 +6,7 @@ const props = defineProps<{
   currentPlayer: string;
   finalMmr: number;
   sessionId: string;
-}>();F
+}>();
 
 const emit = defineEmits<{
   restart: [];
