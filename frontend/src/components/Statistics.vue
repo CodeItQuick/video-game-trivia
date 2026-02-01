@@ -38,6 +38,8 @@ interface StatisticsData {
   };
   categoryBreakdown?: CategoryPerformance[];
   questionerType?: 'developer' | 'mbti';
+  mbtiPersonalityType?: string;
+  mbtiCategoryScores?: { [key: string]: { correct: number; total: number } };
 }
 
 const props = defineProps<{
@@ -57,23 +59,10 @@ const loading = ref(true);
 const isDevQuiz = computed(() => props.questionerType === 'developer');
 const isMBTIQuiz = computed(() => props.questionerType === 'mbti');
 
-// Calculate MBTI type based on which dimensions were answered more
+// Use MBTI type from the API response
 const calculatedMBTIType = computed(() => {
-  if (!stats.value?.categoryBreakdown) return '';
-
-  const categories = stats.value.categoryBreakdown;
-  const categoryMap = categories.reduce((acc, cat) => {
-    acc[cat.category] = cat.total;
-    return acc;
-  }, {} as { [key: string]: number });
-
-  // Determine each dimension (choose the one with more questions asked)
-  const eVsI = (categoryMap['Extraversion'] || 0) >= (categoryMap['Introversion'] || 0) ? 'E' : 'I';
-  const sVsN = (categoryMap['Sensing'] || 0) >= (categoryMap['Intuition'] || 0) ? 'S' : 'N';
-  const tVsF = (categoryMap['Thinking'] || 0) >= (categoryMap['Feeling'] || 0) ? 'T' : 'F';
-  const jVsP = (categoryMap['Judging'] || 0) >= (categoryMap['Perceiving'] || 0) ? 'J' : 'P';
-
-  return `${eVsI}${sVsN}${tVsF}${jVsP}`;
+  if (!stats.value?.mbtiPersonalityType) return '';
+  return stats.value.mbtiPersonalityType;
 });
 
 const fetchStatistics = async () => {
@@ -123,22 +112,22 @@ const getDifficultyLabel = (difficulty: string): string => {
 // Map each of the 16 MBTI types to funny senior developer names with famous coders
 const getMBTITypeName = (mbtiType: string): string => {
   const typeNames: { [key: string]: string } = {
-    'INTJ': '🏰 The Architect - "I Refactored Everything"\nFamous INTJs: Elon Musk, Larry Page, Mark Zuckerberg',
-    'INTP': '🔬 The Logician - "But Have You Considered..."\nFamous INTPs: Bill Gates, Linus Torvalds, Richard Stallman',
-    'ENTJ': '⚔️ The Commander - "Let\'s Scale This Now"\nFamous ENTJs: Steve Jobs, Jeff Bezos, Margaret Hamilton',
-    'ENTP': '🎪 The Debater - "What If We Rewrote It In Rust?"\nFamous ENTPs: Steve Wozniak, Kevin Mitnick, Mark Cuban',
-    'INFJ': '🔮 The Advocate - "Think of the Users"\nFamous INFJs: Ada Lovelace, Dennis Ritchie, Martin Luther King Jr.',
-    'INFP': '🎨 The Mediator - "Code Should Be Beautiful"\nFamous INFPs: Tim Berners-Lee, Bjarne Stroustrup, Aaron Swartz',
-    'ENFJ': '🌟 The Protagonist - "Let\'s Ship This Together"\nFamous ENFJs: Sheryl Sandberg, John Carmack, Susan Wojcicki',
-    'ENFP': '🎉 The Campaigner - "I Have 47 Side Projects"\nFamous ENFPs: DHH (David Heinemeier Hansson), Pieter Levels, Sahil Lavingia',
-    'ISTJ': '📚 The Logistician - "It\'s In The Documentation"\nFamous ISTJs: Grace Hopper, Donald Knuth, Jeff Dean',
-    'ISFJ': '🛡️ The Defender - "Legacy Code Needs Love Too"\nFamous ISFJs: Brian Kernighan, Tim Cook, Satya Nadella',
-    'ESTJ': '👔 The Executive - "Production Is Down"\nFamous ESTJs: Larry Ellison, Ginni Rometty, Michael Dell',
-    'ESFJ': '🤝 The Consul - "How Can I Help The Team?"\nFamous ESFJs: Marissa Mayer, Meg Whitman, Paul Allen',
-    'ISTP': '🔧 The Virtuoso - "I\'ll Fix It In Prod"\nFamous ISTPs: Guido van Rossum, Ken Thompson, Fabrice Bellard',
-    'ISFP': '🎭 The Adventurer - "Let\'s Try This New Framework"\nFamous ISFPs: Bram Cohen, Drew Houston, Daniel Ek',
-    'ESTP': '🏃 The Entrepreneur - "Move Fast, Break Things"\nFamous ESTPs: Jack Dorsey, Travis Kalanick, Palmer Luckey',
-    'ESFP': '🎤 The Entertainer - "Demo Time!"\nFamous ESFPs: Gary Vaynerchuk, Casey Neistat, Marcus Brownlee'
+    'INTJ': '🏰 The Architect - "I Refactored Everything"',
+    'INTP': '🔬 The Logician - "But Have You Considered..."',
+    'ENTJ': '⚔️ The Commander - "Let\'s Scale This Now"',
+    'ENTP': '🎪 The Debater - "What If We Rewrote It In Rust?"',
+    'INFJ': '🔮 The Advocate - "Think of the Users"',
+    'INFP': '🎨 The Mediator - "Code Should Be Beautiful"',
+    'ENFJ': '🌟 The Protagonist - "Let\'s Ship This Together"',
+    'ENFP': '🎉 The Campaigner - "I Have 47 Side Projects"',
+    'ISTJ': '📚 The Logistician - "It\'s In The Documentation"',
+    'ISFJ': '🛡️ The Defender - "Legacy Code Needs Love Too"',
+    'ESTJ': '👔 The Executive - "Production Is Down"',
+    'ESFJ': '🤝 The Consul - "How Can I Help The Team?"',
+    'ISTP': '🔧 The Virtuoso - "I\'ll Fix It In Prod"',
+    'ISFP': '🎭 The Adventurer - "Let\'s Try This New Framework"',
+    'ESTP': '🏃 The Entrepreneur - "Move Fast, Break Things"',
+    'ESFP': '🎤 The Entertainer - "Demo Time!"'
   };
 
   return typeNames[mbtiType] || mbtiType;

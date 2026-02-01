@@ -215,7 +215,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered,
         currentPlayerMMR: currentPlayer?.mmr,
         correctAnswer: session.correctAnswer,
-        wrongAnswerDetails
+        wrongAnswerDetails,
+        mbtiPersonalityType: session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined
     })
 });
 
@@ -240,6 +241,10 @@ fastify.get('/api/statistics', async function (request, reply) {
     const difficultyBreakdown = stats.getDifficultyBreakdown();
     const categoryBreakdown = stats.getCategoryBreakdown();
 
+    // Get MBTI-specific data if it's an MBTI quiz
+    const mbtiPersonalityType = session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined;
+    const mbtiCategoryScores = session.questionerType === 'mbti' ? Object.fromEntries(session.game.getMBTICategoryScores()) : undefined;
+
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
         correctAnswers: stats.getCorrectAnswers(),
@@ -252,6 +257,8 @@ fastify.get('/api/statistics', async function (request, reply) {
         difficultyBreakdown,
         categoryBreakdown,
         questionerType: session.questionerType,
+        mbtiPersonalityType,
+        mbtiCategoryScores,
         attempts: stats.getAttempts()
     });
 });

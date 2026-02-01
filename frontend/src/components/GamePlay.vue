@@ -22,7 +22,7 @@ const currentTags = ref<string[]>([]);
 const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
-const totalQuestionsNeeded = ref(props.questionerType === 'mbti' ? 16 : 10);
+const totalQuestionsNeeded = ref(props.questionerType === 'mbti' ? 24 : 10);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 const wrongAnswerDetails = ref<{
@@ -40,7 +40,7 @@ const askQuestion = async () => {
   currentQuestion.value = askQuestionResponse?.question || '';
   currentTags.value = askQuestionResponse?.tags || [];
   totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
-  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || (props.questionerType === 'mbti' ? 16 : 10);
+  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || (props.questionerType === 'mbti' ? 24 : 10);
   currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
   currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
 };

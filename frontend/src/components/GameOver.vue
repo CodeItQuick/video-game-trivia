@@ -60,20 +60,9 @@ onMounted(async () => {
     try {
       const stats = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`).then(x => x.json());
 
-      if (stats.categoryBreakdown) {
-        const categories = stats.categoryBreakdown;
-        const categoryMap = categories.reduce((acc: any, cat: any) => {
-          acc[cat.category] = cat.total;
-          return acc;
-        }, {});
-
-        // Determine each dimension
-        const eVsI = (categoryMap['Extraversion'] || 0) >= (categoryMap['Introversion'] || 0) ? 'E' : 'I';
-        const sVsN = (categoryMap['Sensing'] || 0) >= (categoryMap['Intuition'] || 0) ? 'S' : 'N';
-        const tVsF = (categoryMap['Thinking'] || 0) >= (categoryMap['Feeling'] || 0) ? 'T' : 'F';
-        const jVsP = (categoryMap['Judging'] || 0) >= (categoryMap['Perceiving'] || 0) ? 'J' : 'P';
-
-        mbtiType.value = `${eVsI}${sVsN}${tVsF}${jVsP}`;
+      // Use the MBTI personality type calculated by the game server
+      if (stats.mbtiPersonalityType) {
+        mbtiType.value = stats.mbtiPersonalityType;
       }
     } catch (error) {
       console.error('Error fetching MBTI type:', error);
@@ -119,7 +108,7 @@ const requestNewInstance = async () => {
 
     <!-- MBTI Quiz Result -->
     <div v-if="isMBTIQuiz">
-      <p class="text-xl my-4">You completed the MBTI Personality Quiz by answering 16 questions!</p>
+      <p class="text-xl my-4">You completed the MBTI Personality Quiz by answering 24 questions!</p>
 
       <div class="my-8 p-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border-2 border-purple-500/30">
         <p class="text-base text-gray-400 mb-4">Your Personality Type:</p>

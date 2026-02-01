@@ -14,7 +14,7 @@ class Game {
     questioner;
     statistics = new statistics_1.Statistics();
     questionerType;
-    totalQuestionsNeeded; // 10 for developer, 16 for MBTI
+    totalQuestionsNeeded; // 10 for developer, 24 for MBTI
     console;
     _displayMessages;
     currentQuestionDifficulty = 'hard'; // Start at senior level
@@ -23,15 +23,27 @@ class Game {
     lastQuestionAnswers = [];
     lastCorrectAnswerIndex = -1;
     lastAnswerOrdering = [];
+    // MBTI-specific tracking
+    mbtiCategoryScores = new Map();
+    currentMBTICategory = '';
     constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages(), questionerType = 'developer') {
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
         this.questionerType = questionerType;
         // Set total questions needed based on questioner type
-        this.totalQuestionsNeeded = questionerType === 'mbti' ? 16 : 10;
+        this.totalQuestionsNeeded = questionerType === 'mbti' ? 24 : 10;
         // Instantiate the appropriate questioner based on type
         if (questionerType === 'mbti') {
             this.questioner = new mbti_questioner_1.MBTIQuestioner();
+            // Initialize MBTI category tracking
+            this.mbtiCategoryScores.set('Extraversion', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Introversion', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Sensing', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Intuition', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Thinking', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Feeling', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Judging', { correct: 0, total: 0 });
+            this.mbtiCategoryScores.set('Perceiving', { correct: 0, total: 0 });
         }
         else {
             this.questioner = new questioner_1.Questioner();
@@ -91,6 +103,14 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
+        // Track MBTI category performance
+        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
+            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
+            if (categoryScore) {
+                categoryScore.total++;
+                // correct stays the same (wrong answer)
+            }
+        }
         const mmrBefore = currentPlayer.mmr;
         // Deduct penalty MMR (50% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionMmr);
@@ -98,11 +118,13 @@ class Game {
         // Record statistics
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), false, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), false, mmrChange);
         }
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
-        // Adjust difficulty based on performance
-        this.adjustDifficulty(currentPlayer);
+        // Adjust difficulty based on performance (only for developer quiz)
+        if (this.questionerType === 'developer') {
+            this.adjustDifficulty(currentPlayer);
+        }
     }
     partialCreditAnswer(creditPercentage) {
         this.console.log('Question was partially answered correctly');
@@ -110,9 +132,19 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
-        // Track streaks - partial credit counts as correct
-        currentPlayer.consecutiveCorrect++;
-        currentPlayer.consecutiveWrong = 0;
+        // Track streaks - partial credit counts as correct (only for developer quiz)
+        if (this.questionerType === 'developer') {
+            currentPlayer.consecutiveCorrect++;
+            currentPlayer.consecutiveWrong = 0;
+        }
+        // Track MBTI category performance (partial credit counts as correct)
+        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
+            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
+            if (categoryScore) {
+                categoryScore.correct++;
+                categoryScore.total++;
+            }
+        }
         const mmrBefore = currentPlayer.mmr;
         // Award partial MMR based on credit percentage
         const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
@@ -121,11 +153,13 @@ class Game {
         // Record statistics - partial credit counts as correct for tracking
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
         }
         this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
-        // Adjust difficulty based on performance (partial credit counts as correct)
-        this.adjustDifficulty(currentPlayer);
+        // Adjust difficulty based on performance (only for developer quiz)
+        if (this.questionerType === 'developer') {
+            this.adjustDifficulty(currentPlayer);
+        }
     }
     correctAnswer() {
         this.console.log("Answer was correct!!!!");
@@ -133,17 +167,27 @@ class Game {
         if (currentPlayer === undefined) {
             return;
         }
+        // Track MBTI category performance
+        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
+            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
+            if (categoryScore) {
+                categoryScore.correct++;
+                categoryScore.total++;
+            }
+        }
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
         // Record statistics
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
         }
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr));
-        // Adjust difficulty based on performance
-        this.adjustDifficulty(currentPlayer);
+        // Adjust difficulty based on performance (only for developer quiz)
+        if (this.questionerType === 'developer') {
+            this.adjustDifficulty(currentPlayer);
+        }
     }
     askQuestion() {
         let currentPlayer = this.turn.retrieveCurrentPlayer();
@@ -158,6 +202,11 @@ class Game {
             const mbtiQuestioner = this.questioner;
             question = mbtiQuestioner.displayQuestionAndAnswers(fourChoices) || [];
             category = mbtiQuestioner.displayCategory();
+            // Extract the MBTI category name from the display category (e.g., "MBTI: Extraversion" -> "Extraversion")
+            const categoryMatch = category.match(/MBTI: (.+)/);
+            if (categoryMatch && categoryMatch[1]) {
+                this.currentMBTICategory = categoryMatch[1];
+            }
         }
         else {
             // Developer questioner uses adaptive difficulty
@@ -228,6 +277,28 @@ class Game {
     }
     getTotalQuestionsNeeded() {
         return this.totalQuestionsNeeded;
+    }
+    getMBTIPersonalityType() {
+        if (this.questionerType !== 'mbti') {
+            return '';
+        }
+        // Determine each dimension based on correct answers
+        const eScore = this.mbtiCategoryScores.get('Extraversion')?.correct || 0;
+        const iScore = this.mbtiCategoryScores.get('Introversion')?.correct || 0;
+        const sScore = this.mbtiCategoryScores.get('Sensing')?.correct || 0;
+        const nScore = this.mbtiCategoryScores.get('Intuition')?.correct || 0;
+        const tScore = this.mbtiCategoryScores.get('Thinking')?.correct || 0;
+        const fScore = this.mbtiCategoryScores.get('Feeling')?.correct || 0;
+        const jScore = this.mbtiCategoryScores.get('Judging')?.correct || 0;
+        const pScore = this.mbtiCategoryScores.get('Perceiving')?.correct || 0;
+        const eVsI = eScore > iScore ? 'E' : 'I';
+        const sVsN = sScore > nScore ? 'S' : 'N';
+        const tVsF = tScore > fScore ? 'T' : 'F';
+        const jVsP = jScore > pScore ? 'J' : 'P';
+        return `${eVsI}${sVsN}${tVsF}${jVsP}`;
+    }
+    getMBTICategoryScores() {
+        return new Map(this.mbtiCategoryScores);
     }
 }
 exports.Game = Game;
