@@ -336,16 +336,16 @@ const getMBTIDescription = (mbtiType: string): string => {
               </div>
               <div class="dimension-description">{{ dimension.description }}</div>
               <div class="scale-bar">
-                <div class="scale-left">{{ dimension.dimension.split('/')[1] }}</div>
+                <div class="scale-left">{{ dimension.dimension.split('/')[0] }}</div>
                 <div class="scale-center">
                   <div class="scale-track">
-                    <div class="scale-marker" :style="{ left: `${getScalePosition(dimension.score)}%` }">
+                    <div class="scale-marker" :style="{ right: `${getScalePosition(dimension.score)}%` }">
                       <div class="marker-dot"></div>
                       <div class="marker-label">{{ dimension.letter }}</div>
                     </div>
                   </div>
                 </div>
-                <div class="scale-right">{{ dimension.dimension.split('/')[0] }}</div>
+                <div class="scale-right">{{ dimension.dimension.split('/')[1] }}</div>
               </div>
             </div>
           </div>
