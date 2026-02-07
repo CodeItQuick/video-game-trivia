@@ -5,14 +5,14 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MBTIQuestioner = void 0;
 const question_1 = require("./question");
-const extraversion_1 = __importDefault(require("./mbti_questions/extraversion"));
-const introversion_1 = __importDefault(require("./mbti_questions/introversion"));
-const sensing_1 = __importDefault(require("./mbti_questions/sensing"));
-const intuition_1 = __importDefault(require("./mbti_questions/intuition"));
-const thinking_1 = __importDefault(require("./mbti_questions/thinking"));
-const feeling_1 = __importDefault(require("./mbti_questions/feeling"));
-const judging_1 = __importDefault(require("./mbti_questions/judging"));
-const perceiving_1 = __importDefault(require("./mbti_questions/perceiving"));
+const extraversion_1 = __importDefault(require("./dev_personality_questions/extraversion"));
+const introversion_1 = __importDefault(require("./dev_personality_questions/introversion"));
+const sensing_1 = __importDefault(require("./dev_personality_questions/sensing"));
+const intuition_1 = __importDefault(require("./dev_personality_questions/intuition"));
+const thinking_1 = __importDefault(require("./dev_personality_questions/thinking"));
+const feeling_1 = __importDefault(require("./dev_personality_questions/feeling"));
+const judging_1 = __importDefault(require("./dev_personality_questions/judging"));
+const perceiving_1 = __importDefault(require("./dev_personality_questions/perceiving"));
 /**
  * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
  * - E/I (Extraversion/Introversion)
