@@ -213,7 +213,9 @@ export class MBTIQuestioner {
 
     public displayQuestionAndAnswers(randIdxOrdering: number = 0):
         [string | undefined, string | undefined, string | undefined, string | undefined, string | undefined] | undefined {
-        this.currentQuestionIdxOrdering = randIdxOrdering;
+        // For MBTI, we don't randomize answers since the order matters (Likert scale)
+        // The parameter is kept for compatibility but not used
+        this.currentQuestionIdxOrdering = 0;
 
         // Select next category ensuring equal distribution
         const category = this.selectNextCategory();
@@ -226,12 +228,13 @@ export class MBTIQuestioner {
 
         this.currentQuestion = question;
 
+        // Return answers in order (0, 1, 2, 3) - no randomization for Likert scale
         return [
             question.message(),
-            question.answer(this.randIdx[this.currentQuestionIdxOrdering][0]),
-            question.answer(this.randIdx[this.currentQuestionIdxOrdering][1]),
-            question.answer(this.randIdx[this.currentQuestionIdxOrdering][2]),
-            question.answer(this.randIdx[this.currentQuestionIdxOrdering][3])
+            question.answer(0),
+            question.answer(1),
+            question.answer(2),
+            question.answer(3)
         ];
     }
 
@@ -310,7 +313,8 @@ export class MBTIQuestioner {
     }
 
     public getCurrentAnswerOrdering(): number[] {
-        return this.randIdx[this.currentQuestionIdxOrdering];
+        // MBTI questions are not randomized - always return natural order
+        return [0, 1, 2, 3];
     }
 
     /**

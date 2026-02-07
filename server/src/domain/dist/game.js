@@ -162,11 +162,11 @@ class Game {
         }
         let category;
         let question;
-        let fourChoices = Math.floor(Math.random() * 24);
         if (this.questionerType === 'mbti') {
-            // MBTI questioner doesn't use difficulty levels - it uses balanced distribution
+            // MBTI questioner doesn't use difficulty levels or randomization - it uses balanced distribution
+            // Pass 0 (no randomization) since MBTI uses Likert scale where order matters
             const mbtiQuestioner = this.questioner;
-            question = mbtiQuestioner.displayQuestionAndAnswers(fourChoices) || [];
+            question = mbtiQuestioner.displayQuestionAndAnswers(0) || [];
             category = mbtiQuestioner.displayCategory();
             // Extract the MBTI category name from the display category (e.g., "MBTI: Extraversion" -> "Extraversion")
             const categoryMatch = category.match(/MBTI: (.+)/);
@@ -175,7 +175,7 @@ class Game {
             }
         }
         else {
-            // Developer questioner uses adaptive difficulty
+            // Developer questioner uses adaptive difficulty and handles its own answer randomization
             let boardPositionForQuestion;
             if (this.currentQuestionDifficulty === 'easy') {
                 boardPositionForQuestion = 0;
@@ -189,6 +189,8 @@ class Game {
             else {
                 boardPositionForQuestion = 3;
             }
+            // Let the Questioner generate its own random ordering
+            const fourChoices = Math.floor(Math.random() * 24);
             const devQuestioner = this.questioner;
             category = devQuestioner.displayCategory(boardPositionForQuestion);
             question = devQuestioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
