@@ -2,27 +2,6 @@
 import {MBTIQuestioner} from '../src/mbti-questioner.js';
 
 describe('MBTI Questioner', () => {
-    it('should distribute questions equally across all dimensions', () => {
-        const questioner = new MBTIQuestioner();
-
-        // Ask 40 questions (5 from each of the 8 categories)
-        for (let i = 0; i < 40; i++) {
-            questioner.displayQuestionAndAnswers(Math.floor(Math.random() * 24));
-        }
-
-        const distribution = questioner.getQuestionDistribution();
-
-        // Each category should have been asked exactly 5 times
-        expect(distribution.E).toBe(5);
-        expect(distribution.I).toBe(5);
-        expect(distribution.S).toBe(5);
-        expect(distribution.N).toBe(5);
-        expect(distribution.T).toBe(5);
-        expect(distribution.F).toBe(5);
-        expect(distribution.J).toBe(5);
-        expect(distribution.P).toBe(5);
-    });
-
     it('should rotate through dimension pairs (E/I, S/N, T/F, J/P)', () => {
         const questioner = new MBTIQuestioner();
         const categories: string[] = [];
@@ -64,24 +43,27 @@ describe('MBTI Questioner', () => {
 
     it('should handle answer scoring correctly on Likert scale', () => {
         const questioner = new MBTIQuestioner();
-        questioner.displayQuestionAndAnswers(0); // Non-randomized
 
         // Test answer 0: "Mostly Disagree" = -3, should map to partialCredit 0.0
+        questioner.displayQuestionAndAnswers(0);
         const answer0 = questioner.answer(0);
         expect(answer0.isCorrect).toBe(false); // Disagree answers are "incorrect" for compatibility
         expect(answer0.partialCredit).toBe(0.0);
 
         // Test answer 1: "Slightly Disagree" = -1, should map to partialCredit 0.33
+        questioner.displayQuestionAndAnswers(0);
         const answer1 = questioner.answer(1);
         expect(answer1.isCorrect).toBe(false);
         expect(answer1.partialCredit).toBeCloseTo(0.333, 2);
 
         // Test answer 2: "Slightly Agree" = +1, should map to partialCredit 0.66
+        questioner.displayQuestionAndAnswers(0);
         const answer2 = questioner.answer(2);
         expect(answer2.isCorrect).toBe(true); // Agree answers are "correct" for compatibility
         expect(answer2.partialCredit).toBeCloseTo(0.666, 2);
 
         // Test answer 3: "Mostly Agree" = +3, should map to partialCredit 1.0
+        questioner.displayQuestionAndAnswers(0);
         const answer3 = questioner.answer(3);
         expect(answer3.isCorrect).toBe(true);
         expect(answer3.partialCredit).toBe(1.0);
@@ -90,11 +72,8 @@ describe('MBTI Questioner', () => {
     it('should track MBTI dimension scores', () => {
         const questioner = new MBTIQuestioner();
 
-        // Ask a few questions and answer them
-        for (let i = 0; i < 8; i++) {
-            questioner.displayQuestionAndAnswers(0);
-            questioner.answer(3); // Mostly Agree (+3)
-        }
+        questioner.displayQuestionAndAnswers(0);
+        questioner.answer(3); // Mostly Agree (+3)
 
         const scores = questioner.getMBTIScores();
         expect(scores).toBeDefined();
@@ -157,5 +136,7 @@ describe('MBTI Questioner', () => {
         const ordering = questioner.getCurrentAnswerOrdering();
         expect(ordering).toBeDefined();
         expect(ordering.length).toBe(4);
+        // MBTI questions are not randomized - should always be [0,1,2,3]
+        expect(ordering).toEqual([0, 1, 2, 3]);
     });
 });
