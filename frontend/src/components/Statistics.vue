@@ -21,6 +21,13 @@ interface CategoryPerformance {
   percentage: number;
 }
 
+interface MBTIScores {
+  EI: number;  // Extraversion (+) vs Introversion (-)
+  NS: number;  // Intuition (+) vs Sensing (-)
+  TF: number;  // Thinking (+) vs Feeling (-)
+  JP: number;  // Judging (+) vs Perceiving (-)
+}
+
 interface StatisticsData {
   totalAttempts: number;
   correctAnswers: number;
@@ -39,7 +46,7 @@ interface StatisticsData {
   categoryBreakdown?: CategoryPerformance[];
   questionerType?: 'developer' | 'mbti';
   mbtiPersonalityType?: string;
-  mbtiCategoryScores?: { [key: string]: { correct: number; total: number } };
+  mbtiScores?: MBTIScores;
 }
 
 const props = defineProps<{
@@ -63,6 +70,76 @@ const isMBTIQuiz = computed(() => props.questionerType === 'mbti');
 const calculatedMBTIType = computed(() => {
   if (!stats.value?.mbtiPersonalityType) return '';
   return stats.value.mbtiPersonalityType;
+});
+
+// Calculate MBTI dimension data from scale scores
+const mbtiDimensionData = computed(() => {
+  if (!stats.value?.mbtiScores) return [];
+
+  const scores = stats.value.mbtiScores;
+
+  // Each dimension can range theoretically from -infinity to +infinity based on number of questions
+  // But we'll normalize to a percentage for visualization
+  // For display, we'll show which side of the spectrum they lean towards
+
+  return [
+    {
+      dimension: 'E/I',
+      score: scores.EI,
+      label: scores.EI >= 0 ? 'Extraversion' : 'Introversion',
+      emoji: scores.EI >= 0 ? '🗣️' : '🤫',
+      letter: scores.EI >= 0 ? 'E' : 'I',
+      percentage: Math.abs(scores.EI),
+      tendency: scores.EI > 0 ? 'Extraverted' : scores.EI < 0 ? 'Introverted' : 'Balanced',
+      description: scores.EI > 0
+        ? 'You gain energy from external interaction and collaboration'
+        : scores.EI < 0
+          ? 'You recharge through solitude and deep, focused work'
+          : 'You balance social interaction with independent work'
+    },
+    {
+      dimension: 'N/S',
+      score: scores.NS,
+      label: scores.NS >= 0 ? 'Intuition' : 'Sensing',
+      emoji: scores.NS >= 0 ? '💡' : '👁️',
+      letter: scores.NS >= 0 ? 'N' : 'S',
+      percentage: Math.abs(scores.NS),
+      tendency: scores.NS > 0 ? 'Intuitive' : scores.NS < 0 ? 'Sensing' : 'Balanced',
+      description: scores.NS > 0
+        ? 'You focus on patterns, possibilities, and big-picture thinking'
+        : scores.NS < 0
+          ? 'You prefer concrete facts, details, and practical solutions'
+          : 'You balance abstract thinking with practical implementation'
+    },
+    {
+      dimension: 'T/F',
+      score: scores.TF,
+      label: scores.TF >= 0 ? 'Thinking' : 'Feeling',
+      emoji: scores.TF >= 0 ? '🧠' : '❤️',
+      letter: scores.TF >= 0 ? 'T' : 'F',
+      percentage: Math.abs(scores.TF),
+      tendency: scores.TF > 0 ? 'Thinking' : scores.TF < 0 ? 'Feeling' : 'Balanced',
+      description: scores.TF > 0
+        ? 'You make decisions based on logic, objectivity, and technical merit'
+        : scores.TF < 0
+          ? 'You prioritize values, empathy, and team harmony in decisions'
+          : 'You balance logical analysis with people considerations'
+    },
+    {
+      dimension: 'J/P',
+      score: scores.JP,
+      label: scores.JP >= 0 ? 'Judging' : 'Perceiving',
+      emoji: scores.JP >= 0 ? '📋' : '🎲',
+      letter: scores.JP >= 0 ? 'J' : 'P',
+      percentage: Math.abs(scores.JP),
+      tendency: scores.JP > 0 ? 'Judging' : scores.JP < 0 ? 'Perceiving' : 'Balanced',
+      description: scores.JP > 0
+        ? 'You prefer structure, planning, and decisive action'
+        : scores.JP < 0
+          ? 'You thrive with flexibility, spontaneity, and keeping options open'
+          : 'You balance planning with adaptability'
+    }
+  ];
 });
 
 const fetchStatistics = async () => {
@@ -107,19 +184,15 @@ const getDifficultyLabel = (difficulty: string): string => {
   return difficulty;
 };
 
-const getMBTIDimensionLabel = (dimension: string): string => {
-  const mbtiLabels: { [key: string]: string } = {
-    'Extraversion': '🗣️ E - Extraversion',
-    'Introversion': '🤫 I - Introversion',
-    'Sensing': '👁️ S - Sensing',
-    'Intuition': '💡 N - Intuition',
-    'Thinking': '🧠 T - Thinking',
-    'Feeling': '❤️ F - Feeling',
-    'Judging': '📋 J - Judging',
-    'Perceiving': '🎲 P - Perceiving'
-  };
-
-  return mbtiLabels[dimension] || dimension;
+// Calculate position on scale from -100 to +100 (or actual score range)
+// Maps score to percentage from 0% (left/negative) to 100% (right/positive)
+const getScalePosition = (score: number): number => {
+  // For a balanced view, we'll use a max range of ±60 for visualization
+  // This means scores beyond ±60 will be at the edges
+  const maxRange = 60;
+  const clampedScore = Math.max(-maxRange, Math.min(maxRange, score));
+  // Convert from [-maxRange, +maxRange] to [0, 100]
+  return ((clampedScore + maxRange) / (maxRange * 2)) * 100;
 };
 
 
@@ -247,26 +320,33 @@ const getMBTIDescription = (mbtiType: string): string => {
         </section>
 
         <!-- MBTI Dimension Breakdown (MBTI Quiz) -->
-        <section v-if="isMBTIQuiz && stats.mbtiCategoryScores" class="stats-section">
-          <h3>🧠 Performance by MBTI Dimension</h3>
-          <div class="difficulty-list">
+        <section v-if="isMBTIQuiz && mbtiDimensionData.length > 0" class="stats-section">
+          <h3>🧠 Your Personality Dimensions</h3>
+          <div class="mbti-dimensions-list">
             <div
-              v-for="[dimension, scores] in Object.entries(stats.mbtiCategoryScores)"
-              :key="dimension"
-              class="difficulty-item"
+              v-for="dimension in mbtiDimensionData"
+              :key="dimension.dimension"
+              class="mbti-dimension-item"
             >
-              <div class="difficulty-header">
-                <span class="difficulty-name">{{ getMBTIDimensionLabel(dimension) }}</span>
-                <span class="difficulty-score">{{ scores.correct }}/{{ scores.total }}</span>
+              <div class="dimension-header">
+                <span class="dimension-name">{{ dimension.emoji }} {{ dimension.dimension }}</span>
+                <span class="dimension-tendency" :class="`tendency-${dimension.letter.toLowerCase()}`">
+                  {{ dimension.tendency }} ({{ dimension.score >= 0 ? '+' : '' }}{{ dimension.score }})
+                </span>
               </div>
-              <div class="progress-bar">
-                <div
-                  class="progress-fill"
-                  :class="getPerformanceClass(scores.total > 0 ? (scores.correct / scores.total) * 100 : 0)"
-                  :style="{ width: `${scores.total > 0 ? (scores.correct / scores.total) * 100 : 0}%` }"
-                ></div>
+              <div class="dimension-description">{{ dimension.description }}</div>
+              <div class="scale-bar">
+                <div class="scale-left">{{ dimension.dimension.split('/')[1] }}</div>
+                <div class="scale-center">
+                  <div class="scale-track">
+                    <div class="scale-marker" :style="{ left: `${getScalePosition(dimension.score)}%` }">
+                      <div class="marker-dot"></div>
+                      <div class="marker-label">{{ dimension.letter }}</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="scale-right">{{ dimension.dimension.split('/')[0] }}</div>
               </div>
-              <div class="difficulty-percentage">{{ scores.total > 0 ? ((scores.correct / scores.total) * 100).toFixed(1) : 0 }}%</div>
             </div>
           </div>
         </section>
@@ -692,5 +772,145 @@ h3 {
 
 .statistics-modal::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.3);
+}
+
+/* MBTI Dimension Scale Styles */
+.mbti-dimensions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.mbti-dimension-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  border-left: 3px solid rgba(97, 218, 251, 0.5);
+}
+
+.dimension-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dimension-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #61dafb;
+}
+
+.dimension-tendency {
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-weight: 500;
+}
+
+.tendency-e, .tendency-n, .tendency-t, .tendency-j {
+  background: rgba(97, 218, 251, 0.2);
+  color: #61dafb;
+}
+
+.tendency-i, .tendency-s, .tendency-f, .tendency-p {
+  background: rgba(168, 85, 247, 0.2);
+  color: #a855f7;
+}
+
+.dimension-description {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.5;
+}
+
+.scale-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.scale-left, .scale-right {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #a855f7;
+  min-width: 20px;
+  text-align: center;
+}
+
+.scale-right {
+  color: #61dafb;
+}
+
+.scale-center {
+  flex: 1;
+  position: relative;
+}
+
+.scale-track {
+  height: 8px;
+  background: linear-gradient(90deg,
+    rgba(168, 85, 247, 0.3) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(97, 218, 251, 0.3) 100%
+  );
+  border-radius: 4px;
+  position: relative;
+}
+
+.scale-track::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateX(-50%);
+}
+
+.scale-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.marker-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #61dafb, #a855f7);
+  border: 3px solid #1a1a2e;
+  box-shadow: 0 0 10px rgba(97, 218, 251, 0.5);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(97, 218, 251, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(97, 218, 251, 0.8);
+  }
+}
+
+.marker-label {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  margin-top: 0.5rem;
 }
 </style>

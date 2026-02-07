@@ -1,4 +1,6 @@
 ﻿<script setup lang="ts">
+import { ref, onMounted } from 'vue';
+
 interface FormField {
   id: string;
   label: string;
@@ -179,11 +181,4 @@ const getButtonAlignmentClass = () => {
     </form>
   </section>
 </template>
-
-<script lang="ts">
-import { ref, onMounted } from 'vue';
-export default {
-  name: 'SimpleForm'
-};
-</script>
 

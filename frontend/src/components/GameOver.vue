@@ -71,12 +71,8 @@ onMounted(async () => {
 });
 
 const requestNewInstance = async () => {
-  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/`).then(x => x.json());
-  console.log(gameInstanceResponse);
-
-  if (gameInstanceResponse?.gameInstanceMade) {
-    emit('restart');
-  }
+  // Simply emit restart to go back to quiz selection lobby
+  emit('restart');
 };
 </script>
 

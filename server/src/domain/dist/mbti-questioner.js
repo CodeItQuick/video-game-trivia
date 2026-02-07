@@ -5,14 +5,10 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MBTIQuestioner = void 0;
 const question_1 = require("./question");
-const extraversion_1 = __importDefault(require("./dev_personality_questions/extraversion"));
-const introversion_1 = __importDefault(require("./dev_personality_questions/introversion"));
-const sensing_1 = __importDefault(require("./dev_personality_questions/sensing"));
-const intuition_1 = __importDefault(require("./dev_personality_questions/intuition"));
-const thinking_1 = __importDefault(require("./dev_personality_questions/thinking"));
-const feeling_1 = __importDefault(require("./dev_personality_questions/feeling"));
-const judging_1 = __importDefault(require("./dev_personality_questions/judging"));
-const perceiving_1 = __importDefault(require("./dev_personality_questions/perceiving"));
+const intro_extra_questions_1 = __importDefault(require("./dev_personality_questions/intro_extra_questions"));
+const intuition_sensing_questions_1 = __importDefault(require("./dev_personality_questions/intuition_sensing_questions"));
+const feeling_thinking_questions_1 = __importDefault(require("./dev_personality_questions/feeling_thinking_questions"));
+const judging_perceiving_questions_1 = __importDefault(require("./dev_personality_questions/judging_perceiving_questions"));
 /**
  * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
  * - E/I (Extraversion/Introversion)
@@ -38,41 +34,66 @@ class MBTIQuestioner {
     };
     // Track which dimension pairs we've asked from (to ensure rotation)
     dimensionRotation = 0; // 0 = E/I, 1 = S/N, 2 = T/F, 3 = J/P
+    // Track MBTI dimension scores
+    // Positive scores indicate: Extraversion, Intuition, Thinking, Judging
+    // Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
+    mbtiScores = {
+        EI: 0, // Extraversion (+) vs Introversion (-)
+        NS: 0, // Intuition (+) vs Sensing (-)
+        TF: 0, // Thinking (+) vs Feeling (-)
+        JP: 0 // Judging (+) vs Perceiving (-)
+    };
     constructor() {
         this.loadQuestions();
     }
     loadQuestions() {
-        // Load Extraversion questions
-        for (const q of extraversion_1.default) {
-            this.eQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
+        // Standard answers for Likert scale: Mostly Disagree, Slightly Disagree, Slightly Agree, Mostly Agree
+        const standardAnswers = [
+            'Mostly Disagree',
+            'Slightly Disagree',
+            'Slightly Agree',
+            'Mostly Agree'
+        ];
+        // Load Introversion/Extraversion questions
+        for (const q of intro_extra_questions_1.default) {
+            const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
+            // Check tags to determine if it's an extraversion or introversion question
+            if (q.tags.includes('extraversion')) {
+                this.eQuestions.push(question);
+            }
+            else if (q.tags.includes('introversion')) {
+                this.iQuestions.push(question);
+            }
         }
-        // Load Introversion questions
-        for (const q of introversion_1.default) {
-            this.iQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
+        // Load Intuition/Sensing questions
+        for (const q of intuition_sensing_questions_1.default) {
+            const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
+            if (q.tags.includes('intuition')) {
+                this.nQuestions.push(question);
+            }
+            else if (q.tags.includes('sensing')) {
+                this.sQuestions.push(question);
+            }
         }
-        // Load Sensing questions
-        for (const q of sensing_1.default) {
-            this.sQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
+        // Load Thinking/Feeling questions
+        for (const q of feeling_thinking_questions_1.default) {
+            const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
+            if (q.tags.includes('thinking')) {
+                this.tQuestions.push(question);
+            }
+            else if (q.tags.includes('feeling')) {
+                this.fQuestions.push(question);
+            }
         }
-        // Load Intuition questions
-        for (const q of intuition_1.default) {
-            this.nQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
-        }
-        // Load Thinking questions
-        for (const q of thinking_1.default) {
-            this.tQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
-        }
-        // Load Feeling questions
-        for (const q of feeling_1.default) {
-            this.fQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
-        }
-        // Load Judging questions
-        for (const q of judging_1.default) {
-            this.jQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
-        }
-        // Load Perceiving questions
-        for (const q of perceiving_1.default) {
-            this.pQuestions.push(new question_1.Question(q.question, [q.a, q.b, q.c, q.d], q.mmr, q.tags));
+        // Load Judging/Perceiving questions
+        for (const q of judging_perceiving_questions_1.default) {
+            const question = new question_1.Question(q.question, standardAnswers, 100, q.tags);
+            if (q.tags.includes('judging')) {
+                this.jQuestions.push(question);
+            }
+            else if (q.tags.includes('perceiving')) {
+                this.pQuestions.push(question);
+            }
         }
     }
     randIdx = [
@@ -210,20 +231,43 @@ class MBTIQuestioner {
         return `MBTI: ${categoryNames[this.currentCategory]}`;
     }
     answer(guess) {
-        const correctIndex = 2; // 'c' is always the correct answer originally
-        const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
-        if (guessedOriginalIndex === correctIndex) {
-            // Fully correct
-            return { isCorrect: true, partialCredit: 1.0 };
+        // Map answer indices to scores: 0 = -3, 1 = -1, 2 = +1, 3 = +3
+        const answerScores = [-3, -1, 1, 3];
+        const score = answerScores[guess];
+        // Update MBTI scores based on current category
+        if (this.currentCategory) {
+            switch (this.currentCategory) {
+                case 'E':
+                    this.mbtiScores.EI += score; // Positive = more Extraversion
+                    break;
+                case 'I':
+                    this.mbtiScores.EI -= score; // Negative = more Introversion
+                    break;
+                case 'N':
+                    this.mbtiScores.NS += score; // Positive = more Intuition
+                    break;
+                case 'S':
+                    this.mbtiScores.NS -= score; // Negative = more Sensing
+                    break;
+                case 'T':
+                    this.mbtiScores.TF += score; // Positive = more Thinking
+                    break;
+                case 'F':
+                    this.mbtiScores.TF -= score; // Negative = more Feeling
+                    break;
+                case 'J':
+                    this.mbtiScores.JP += score; // Positive = more Judging
+                    break;
+                case 'P':
+                    this.mbtiScores.JP -= score; // Negative = more Perceiving
+                    break;
+            }
         }
-        else if (guessedOriginalIndex === 3) {
-            // Answer 'd' is 50% correct
-            return { isCorrect: false, partialCredit: 0.5 };
-        }
-        else {
-            // Answers 'a' and 'b' are wrong
-            return { isCorrect: false, partialCredit: 0 };
-        }
+        // For compatibility, we still return isCorrect and partialCredit
+        // In MBTI context, there's no "correct" answer, so we calculate based on agreement level
+        const partialCredit = (score + 3) / 6; // Normalize -3 to +3 into 0 to 1
+        const isCorrect = guess >= 2; // Answers 2 and 3 (agree) considered "correct" for compatibility
+        return { isCorrect, partialCredit };
     }
     getCurrentQuestionMmr() {
         return this.currentQuestion?.mmr() || 100;
@@ -244,17 +288,22 @@ class MBTIQuestioner {
         return { ...this.questionCounts };
     }
     /**
-     * Calculate MBTI type based on question responses
-     * This would track answers and determine the personality type
+     * Get the raw MBTI dimension scores
+     * Positive scores indicate: Extraversion, Intuition, Thinking, Judging
+     * Negative scores indicate: Introversion, Sensing, Feeling, Perceiving
+     */
+    getMBTIScores() {
+        return { ...this.mbtiScores };
+    }
+    /**
+     * Calculate MBTI type based on accumulated scores from question responses
      */
     calculateMBTIType() {
-        // This will be implemented to track which dimension the user leans towards
-        // For now, return a placeholder
-        const eVsI = this.questionCounts.E > this.questionCounts.I ? 'E' : 'I';
-        const sVsN = this.questionCounts.S > this.questionCounts.N ? 'S' : 'N';
-        const tVsF = this.questionCounts.T > this.questionCounts.F ? 'T' : 'F';
-        const jVsP = this.questionCounts.J > this.questionCounts.P ? 'J' : 'P';
-        return `${eVsI}${sVsN}${tVsF}${jVsP}`;
+        const eVsI = this.mbtiScores.EI >= 0 ? 'E' : 'I';
+        const nVsS = this.mbtiScores.NS >= 0 ? 'N' : 'S';
+        const tVsF = this.mbtiScores.TF >= 0 ? 'T' : 'F';
+        const jVsP = this.mbtiScores.JP >= 0 ? 'J' : 'P';
+        return `${eVsI}${nVsS}${tVsF}${jVsP}`;
     }
 }
 exports.MBTIQuestioner = MBTIQuestioner;

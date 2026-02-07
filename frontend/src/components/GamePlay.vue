@@ -90,10 +90,18 @@ watch(turn, async () => {
 <template>
   <div class="p-4">
     <h1 class="text-3xl font-bold mb-4">{{ quizTitle }} - {{ currentPlayer }}</h1>
+
+    <!-- Developer Quiz Progress -->
     <div v-if="questionerType === 'developer'" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
       <span>Questions: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }}</span>
       <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
       <span class="text-blue-400 font-bold">MMR: {{ currentPlayerMMR }}</span>
+    </div>
+
+    <!-- MBTI Quiz Progress -->
+    <div v-if="questionerType === 'mbti'" class="flex justify-between items-center p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded mb-4 text-lg border border-purple-500/30">
+      <span>Progress: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions</span>
+      <span class="text-purple-400 font-bold">🧠 Personality Assessment</span>
     </div>
 
     <!-- Question Display -->

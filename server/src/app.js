@@ -243,7 +243,7 @@ fastify.get('/api/statistics', async function (request, reply) {
 
     // Get MBTI-specific data if it's an MBTI quiz
     const mbtiPersonalityType = session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined;
-    const mbtiCategoryScores = session.questionerType === 'mbti' ? Object.fromEntries(session.game.getMBTICategoryScores()) : undefined;
+    const mbtiScores = session.questionerType === 'mbti' ? session.game.getMBTIScores() : undefined;
 
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
@@ -258,7 +258,7 @@ fastify.get('/api/statistics', async function (request, reply) {
         categoryBreakdown,
         questionerType: session.questionerType,
         mbtiPersonalityType,
-        mbtiCategoryScores,
+        mbtiScores,
         attempts: stats.getAttempts()
     });
 });

@@ -27,8 +27,7 @@ export class Game {
     private lastCorrectAnswerIndex: number = -1;
     private lastAnswerOrdering: number[] = [];
 
-    // MBTI-specific tracking
-    private mbtiCategoryScores: Map<string, { correct: number; total: number }> = new Map();
+    // MBTI-specific tracking (only for display purposes)
     private currentMBTICategory: string = '';
 
     constructor(consoleWrapper: ConsoleWrapper | typeof console = console, displayMessages: DisplayMessages = new DisplayMessages(), questionerType: QuestionerType = 'developer') {
@@ -42,16 +41,6 @@ export class Game {
         // Instantiate the appropriate questioner based on type
         if (questionerType === 'mbti') {
             this.questioner = new MBTIQuestioner();
-
-            // Initialize MBTI category tracking
-            this.mbtiCategoryScores.set('Extraversion', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Introversion', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Sensing', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Intuition', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Thinking', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Feeling', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Judging', { correct: 0, total: 0 });
-            this.mbtiCategoryScores.set('Perceiving', { correct: 0, total: 0 });
         } else {
             this.questioner = new Questioner();
         }
@@ -119,15 +108,6 @@ export class Game {
             return;
         }
 
-        // Track MBTI category performance
-        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
-            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
-            if (categoryScore) {
-                categoryScore.total++;
-                // correct stays the same (wrong answer)
-            }
-        }
-
         const mmrBefore = currentPlayer.mmr;
         // Deduct penalty MMR (50% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionMmr);
@@ -167,15 +147,6 @@ export class Game {
             currentPlayer.consecutiveWrong = 0;
         }
 
-        // Track MBTI category performance (partial credit counts as correct)
-        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
-            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
-            if (categoryScore) {
-                categoryScore.correct++;
-                categoryScore.total++;
-            }
-        }
-
         const mmrBefore = currentPlayer.mmr;
         // Award partial MMR based on credit percentage
         const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
@@ -209,14 +180,6 @@ export class Game {
             return;
         }
 
-        // Track MBTI category performance
-        if (this.questionerType === 'mbti' && this.currentMBTICategory) {
-            const categoryScore = this.mbtiCategoryScores.get(this.currentMBTICategory);
-            if (categoryScore) {
-                categoryScore.correct++;
-                categoryScore.total++;
-            }
-        }
 
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
@@ -355,25 +318,16 @@ export class Game {
             return '';
         }
 
-        // Determine each dimension based on correct answers
-        const eScore = this.mbtiCategoryScores.get('Extraversion')?.correct || 0;
-        const iScore = this.mbtiCategoryScores.get('Introversion')?.correct || 0;
-        const sScore = this.mbtiCategoryScores.get('Sensing')?.correct || 0;
-        const nScore = this.mbtiCategoryScores.get('Intuition')?.correct || 0;
-        const tScore = this.mbtiCategoryScores.get('Thinking')?.correct || 0;
-        const fScore = this.mbtiCategoryScores.get('Feeling')?.correct || 0;
-        const jScore = this.mbtiCategoryScores.get('Judging')?.correct || 0;
-        const pScore = this.mbtiCategoryScores.get('Perceiving')?.correct || 0;
-
-        const eVsI = eScore > iScore ? 'E' : 'I';
-        const sVsN = sScore > nScore ? 'S' : 'N';
-        const tVsF = tScore > fScore ? 'T' : 'F';
-        const jVsP = jScore > pScore ? 'J' : 'P';
-
-        return `${eVsI}${sVsN}${tVsF}${jVsP}`;
+        const mbtiQuestioner = this.questioner as MBTIQuestioner;
+        return mbtiQuestioner.calculateMBTIType();
     }
 
-    public getMBTICategoryScores(): Map<string, { correct: number; total: number }> {
-        return new Map(this.mbtiCategoryScores);
+    public getMBTIScores(): { EI: number; NS: number; TF: number; JP: number } | null {
+        if (this.questionerType !== 'mbti') {
+            return null;
+        }
+
+        const mbtiQuestioner = this.questioner as MBTIQuestioner;
+        return mbtiQuestioner.getMBTIScores();
     }
 }

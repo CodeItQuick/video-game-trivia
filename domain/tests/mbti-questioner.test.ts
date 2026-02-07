@@ -62,21 +62,67 @@ describe('MBTI Questioner', () => {
         expect(question?.[4]).toBeDefined(); // Answer d
     });
 
-    it('should handle answer checking correctly', () => {
+    it('should handle answer scoring correctly on Likert scale', () => {
         const questioner = new MBTIQuestioner();
         questioner.displayQuestionAndAnswers(0); // Non-randomized
 
-        const correctAnswer = questioner.answer(2); // Answer 'c' is correct
-        expect(correctAnswer.isCorrect).toBe(true);
-        expect(correctAnswer.partialCredit).toBe(1.0);
+        // Test answer 0: "Mostly Disagree" = -3, should map to partialCredit 0.0
+        const answer0 = questioner.answer(0);
+        expect(answer0.isCorrect).toBe(false); // Disagree answers are "incorrect" for compatibility
+        expect(answer0.partialCredit).toBe(0.0);
 
-        const partialAnswer = questioner.answer(3); // Answer 'd' is partial
-        expect(partialAnswer.isCorrect).toBe(false);
-        expect(partialAnswer.partialCredit).toBe(0.5);
+        // Test answer 1: "Slightly Disagree" = -1, should map to partialCredit 0.33
+        const answer1 = questioner.answer(1);
+        expect(answer1.isCorrect).toBe(false);
+        expect(answer1.partialCredit).toBeCloseTo(0.333, 2);
 
-        const wrongAnswer = questioner.answer(0); // Answer 'a' is wrong
-        expect(wrongAnswer.isCorrect).toBe(false);
-        expect(wrongAnswer.partialCredit).toBe(0);
+        // Test answer 2: "Slightly Agree" = +1, should map to partialCredit 0.66
+        const answer2 = questioner.answer(2);
+        expect(answer2.isCorrect).toBe(true); // Agree answers are "correct" for compatibility
+        expect(answer2.partialCredit).toBeCloseTo(0.666, 2);
+
+        // Test answer 3: "Mostly Agree" = +3, should map to partialCredit 1.0
+        const answer3 = questioner.answer(3);
+        expect(answer3.isCorrect).toBe(true);
+        expect(answer3.partialCredit).toBe(1.0);
+    });
+
+    it('should track MBTI dimension scores', () => {
+        const questioner = new MBTIQuestioner();
+
+        // Ask a few questions and answer them
+        for (let i = 0; i < 8; i++) {
+            questioner.displayQuestionAndAnswers(0);
+            questioner.answer(3); // Mostly Agree (+3)
+        }
+
+        const scores = questioner.getMBTIScores();
+        expect(scores).toBeDefined();
+        expect(scores.EI).toBeDefined();
+        expect(scores.NS).toBeDefined();
+        expect(scores.TF).toBeDefined();
+        expect(scores.JP).toBeDefined();
+
+        // After answering with "Mostly Agree" to all questions,
+        // scores should be non-zero (some positive or negative depending on question category)
+        const totalScore = Math.abs(scores.EI) + Math.abs(scores.NS) + Math.abs(scores.TF) + Math.abs(scores.JP);
+        expect(totalScore).toBeGreaterThan(0);
+    });
+
+    it('should calculate MBTI personality type from scores', () => {
+        const questioner = new MBTIQuestioner();
+
+        // Answer some questions to build up scores
+        for (let i = 0; i < 24; i++) {
+            questioner.displayQuestionAndAnswers(0);
+            questioner.answer(2); // Slightly Agree
+        }
+
+        const mbtiType = questioner.calculateMBTIType();
+        expect(mbtiType).toBeDefined();
+        expect(mbtiType.length).toBe(4);
+        // Should be a valid MBTI type format (e.g., "INTJ", "ESFP")
+        expect(mbtiType).toMatch(/^[EI][NS][TF][JP]$/);
     });
 
     it('should provide category information', () => {
