@@ -1,17 +1,14 @@
 <script setup lang="ts">
 
 import {ref, computed} from "vue";
-import Navbar from './components/navbar.vue';
-import GameLobby from './GameLobby.vue';
-import PlayerSetup from './PlayerSetup.vue';
-import GamePlay from './GamePlay.vue';
-import GameOver from './GameOver.vue';
-import UserProfile from './UserProfile.vue';
+import Navbar from '../components/Navbar.vue';
+import GameLobby from '../features/lobby/GameLobby.vue';
+import PlayerSetup from '../features/player-setup/PlayerSetup.vue';
+import GamePlay from '../features/gameplay/GamePlay.vue';
+import GameOver from '../features/game-over/GameOver.vue';
+import UserProfile from '../features/user-profile/UserProfile.vue';
 
-defineProps<{ msg: string }>()
-
-// API host address
-const hostAddress = true ? 'http://localhost:3000' : '';
+const props = defineProps<{ msg: string; hostAddress: string }>()
 
 // Page navigation state
 const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
@@ -98,7 +95,7 @@ const handleBackToGame = () => {
           <GameLobby
             v-if="!gameInstance && !playersAdded && !gameOver"
             :game-instance="gameInstance"
-            :host-address="hostAddress"
+            :host-address="props.hostAddress"
             @game-created="onGameCreated"
           />
 
@@ -107,7 +104,7 @@ const handleBackToGame = () => {
             v-if="gameInstance && !playersAdded && !gameOver"
             :game-instance="gameInstance"
             :session-id="sessionId"
-            :host-address="hostAddress"
+            :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @players-added="onPlayersAdded"
           />
@@ -117,7 +114,7 @@ const handleBackToGame = () => {
             v-if="gameInstance && playersAdded && !gameOver"
             :initial-player="currentPlayer"
             :session-id="sessionId"
-            :host-address="hostAddress"
+            :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @game-over="onGameOver"
           />
@@ -128,7 +125,7 @@ const handleBackToGame = () => {
             :current-player="winner"
             :final-mmr="finalMMR"
             :session-id="sessionId"
-            :host-address="hostAddress"
+            :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @restart="onRestart"
           />

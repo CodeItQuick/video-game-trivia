@@ -1,9 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import GameLobby from '../src/components/GameLobby.vue';
+import GameLobby from '../src/features/lobby/GameLobby.vue';
 
 // Stub the SimpleCard child so tests focus only on GameLobby behaviour
-vi.mock('../src/components/components/simpleCard.vue', () => ({
+vi.mock('../src/components/SimpleCard.vue', () => ({
   default: {
     name: 'SimpleCard',
     props: ['title', 'description', 'showReadMore', 'showHeader'],

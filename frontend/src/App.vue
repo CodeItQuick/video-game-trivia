@@ -1,7 +1,9 @@
 <script setup lang="ts">
-import Main from './components/Main.vue'
+import GamePage from './pages/GamePage.vue'
+
+const hostAddress = 'http://localhost:3000';
 </script>
 
 <template>
-  <Main msg="Developer Knowledge Quiz" />
+  <GamePage msg="Developer Knowledge Quiz" :host-address="hostAddress" />
 </template>

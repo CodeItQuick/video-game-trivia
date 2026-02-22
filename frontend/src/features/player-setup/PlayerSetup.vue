@@ -1,5 +1,5 @@
 ﻿﻿<script setup lang="ts">
-import SimpleForm from './components/simpleForm.vue';
+import SimpleForm from '../../components/SimpleForm.vue';
 
 const props = defineProps<{
   gameInstance: boolean;

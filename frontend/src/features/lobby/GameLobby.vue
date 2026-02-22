@@ -31,7 +31,7 @@
 </template>
 
 <script setup lang="ts">
-import SimpleCard from './components/simpleCard.vue';
+import SimpleCard from '../../components/SimpleCard.vue';
 
 const props = defineProps<{
   gameInstance: boolean;

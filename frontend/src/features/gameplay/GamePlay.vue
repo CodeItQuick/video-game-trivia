@@ -1,6 +1,6 @@
 ﻿<script setup lang="ts">
 import { ref, watch } from 'vue';
-import ButtonGroup from './components/buttonGroup.vue';
+import ButtonGroup from '../../components/ButtonGroup.vue';
 
 const props = defineProps<{
   initialPlayer: string;
