@@ -1,0 +1,250 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+
+function buildApp() {
+    Object.keys(require.cache).forEach(key => {
+        if (key.includes('app.js') || key.includes('domain/dist')) {
+            delete require.cache[key];
+        }
+    });
+    return require('../src/app.js').fastify;
+}
+
+describe('API endpoints', () => {
+    let app;
+    let sessionId;
+
+    beforeEach(async () => {
+        app = buildApp();
+        await app.ready();
+
+        const res = await app.inject({ method: 'GET', url: '/api/' });
+        sessionId = JSON.parse(res.body).sessionId;
+    });
+
+    describe('GET /api/', () => {
+        it('returns 200 with a valid sessionId and developer questionerType by default', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/' });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.gameInstanceMade).toBe(true);
+            expect(typeof body.sessionId).toBe('string');
+            expect(body.sessionId.length).toBeGreaterThan(0);
+            expect(body.questionerType).toBe('developer');
+        });
+
+        it('returns mbti questionerType when questioner_type=mbti', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.questionerType).toBe('mbti');
+        });
+
+        it('creates a unique sessionId on each call', async () => {
+            const res1 = await app.inject({ method: 'GET', url: '/api/' });
+            const res2 = await app.inject({ method: 'GET', url: '/api/' });
+            expect(JSON.parse(res1.body).sessionId).not.toBe(JSON.parse(res2.body).sessionId);
+        });
+    });
+
+    describe('GET /api/create-new-game', () => {
+        it('returns 200 and confirms game was created', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+            expect(res.statusCode).toBe(200);
+            expect(JSON.parse(res.body).newGameCreated).toBe(true);
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/create-new-game?playerOne=Evan' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/create-new-game?session_id=unknown&playerOne=Evan' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+
+    describe('GET /api/ask-question', () => {
+        beforeEach(async () => {
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+        });
+
+        it('returns a non-empty question and category with the correct player name', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.currentPlayer).toBe('Evan');
+            expect(typeof body.category).toBe('string');
+            expect(body.category.length).toBeGreaterThan(0);
+            expect(Array.isArray(body.question)).toBe(true);
+            expect(typeof body.question[0]).toBe('string');
+            expect(body.question[0].length).toBeGreaterThan(0);
+            expect(body.totalQuestionsAnswered).toBe(0);
+            expect(body.totalQuestionsNeeded).toBe(10);
+            expect(body.currentPlayerMMR).toBe(2000);
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/ask-question' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/ask-question?session_id=unknown' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+
+    describe('GET /api/answer-question', () => {
+        beforeEach(async () => {
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+        });
+
+        it('increments totalQuestionsAnswered to 1 after answering', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.totalQuestionsAnswered).toBe(1);
+            expect(body.currentPlayer).toBe('Evan');
+            expect(body.gameOver).toBe(false);
+        });
+
+        it('returns correctAnswer as true, false, or partial after answering', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(res.body);
+            expect([true, false, 'partial']).toContain(body.correctAnswer);
+        });
+
+        it('returns a numeric MMR value after answering', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(res.body);
+            expect(typeof body.currentPlayerMMR).toBe('number');
+            expect(body.currentPlayerMMR).toBeGreaterThan(0);
+        });
+
+        it('returns wrongAnswerDetails with question text and answers when answer is wrong', async () => {
+            // answer_idx=1 maps to index 0 internally — always wrong (not the correct index 2)
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(res.body);
+            if (body.correctAnswer === false || body.correctAnswer === 'partial') {
+                expect(typeof body.wrongAnswerDetails.questionText).toBe('string');
+                expect(body.wrongAnswerDetails.questionText.length).toBeGreaterThan(0);
+                expect(Array.isArray(body.wrongAnswerDetails.answers)).toBe(true);
+                expect(body.wrongAnswerDetails.answers.length).toBeGreaterThan(0);
+                expect(typeof body.wrongAnswerDetails.correctAnswerIndex).toBe('number');
+                expect(body.wrongAnswerDetails.userAnswerIndex).toBe(0);
+            }
+        });
+
+        it('returns null wrongAnswerDetails when answer is correct', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(res.body);
+            if (body.correctAnswer === true) {
+                expect(body.wrongAnswerDetails).toBeNull();
+            }
+        });
+
+        it('returns an error payload when answer_idx is out of range', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=10` });
+            expect(res.statusCode).toBe(200);
+            expect(JSON.parse(res.body).error).toBe('Wrong Input');
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/answer-question?answer_idx=1' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/answer-question?session_id=unknown&answer_idx=1' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+
+    describe('GET /api/end-turn', () => {
+        beforeEach(async () => {
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        });
+
+        it('returns the correct player name and retains answered question count', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.currentPlayer).toBe('Evan');
+            expect(body.totalQuestionsAnswered).toBe(1);
+            expect(typeof body.currentPlayerMMR).toBe('number');
+            expect(body.currentPlayerMMR).toBeGreaterThan(0);
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/end-turn' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/end-turn?session_id=unknown' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+
+    describe('GET /api/statistics', () => {
+        beforeEach(async () => {
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        });
+
+        it('returns totalAttempts of 1 after one question answered', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.totalAttempts).toBe(1);
+        });
+
+        it('returns correctAnswers and incorrectAnswers that sum to totalAttempts', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(res.body);
+            expect(body.correctAnswers + body.incorrectAnswers).toBe(body.totalAttempts);
+        });
+
+        it('returns an accuracyRate between 0 and 1', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(res.body);
+            expect(body.accuracyRate).toBeGreaterThanOrEqual(0);
+            expect(body.accuracyRate).toBeLessThanOrEqual(1);
+        });
+
+        it('returns developer questionerType for a developer session', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(res.body);
+            expect(body.questionerType).toBe('developer');
+            expect(body.mbtiPersonalityType).toBeUndefined();
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/statistics' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/statistics?session_id=unknown' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+});

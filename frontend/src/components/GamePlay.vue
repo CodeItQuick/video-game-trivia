@@ -123,6 +123,22 @@ watch(turn, async () => {
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
         <ButtonGroup
+            v-if="currentCategory === 'The category is Senior Developer'"
+            :buttons="[
+              { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
+              { id: '2', label: `(b) ${currentQuestion[2]}`, variant: 'primary' },
+              { id: '3', label: `(c) ${currentQuestion[3]}`, variant: 'primary' },
+              { id: '4', label: `(d) ${currentQuestion[4]}`, variant: 'primary' },
+              { id: '5', label: `(e) ${currentQuestion[5]}`, variant: 'primary' },
+              { id: '6', label: `(f) ${currentQuestion[6]}`, variant: 'primary' }
+            ]"
+            direction="vertical"
+            max-width="max-w-2xl"
+            gap="gap-y-3"
+            @button-click="(id: string) => answerQuestion(Number(id))"
+        />
+        <ButtonGroup
+            v-else
             :buttons="[
               { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
               { id: '2', label: `(b) ${currentQuestion[2]}`, variant: 'primary' },
@@ -181,7 +197,7 @@ watch(turn, async () => {
               'bg-white bg-opacity-5': index !== wrongAnswerDetails.correctAnswerIndex && index !== wrongAnswerDetails.userAnswerIndex
             }"
           >
-            <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)'][index] }}</span>
+            <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)', '(e)', '(f)'][index] }}</span>
             <span class="flex-1">{{ answer }}</span>
             <span v-if="index === wrongAnswerDetails.correctAnswerIndex" class="text-green-400 font-bold">✓ Correct (100%)</span>
             <span v-else-if="index === wrongAnswerDetails.userAnswerIndex && wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0" class="text-orange-400 font-bold">
