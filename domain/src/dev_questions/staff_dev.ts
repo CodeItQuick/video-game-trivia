@@ -5,6 +5,8 @@
         b: 'To avoid involvement',
         c: 'To facilitate consensus while ensuring technical alignment across teams',
         d: 'To guide architecture discussions without mandating solutions',
+        e: 'To write all the code for the architecture themselves',
+        f: 'To delegate all architectural decisions to junior engineers',
         mmr: 350,
         tags: ["Strategic Architecture & Systems Design", "Technical Leadership & Influence"]
     },
@@ -14,6 +16,8 @@
         b: 'Never address debt',
         c: 'Balance against business value and risk using metrics and stakeholder input',
         d: 'Quantify impact and prioritize by business criticality',
+        e: 'Wait for customers to complain before addressing debt',
+        f: 'Only fix debt that developers find personally interesting',
         mmr: 360,
         tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
@@ -23,6 +27,8 @@
         b: 'Avoid documenting ideas',
         c: 'Build consensus through data, prototypes, and collaborative problem-solving',
         d: 'Demonstrate value through examples and trusted relationships',
+        e: 'Complain publicly about decisions you disagree with',
+        f: 'Secretly build alternatives and reveal them only when finished',
         mmr: 370,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -32,6 +38,8 @@
         b: 'No standards ever',
         c: 'Define principles and guardrails while allowing team-specific implementations',
         d: 'Create shared standards with flexibility for local context',
+        e: 'Force every team to use a different tech stack to encourage diversity',
+        f: 'Let the sales team decide the architecture based on client requests',
         mmr: 380,
         tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
@@ -41,6 +49,8 @@
         b: 'Choose cheapest option',
         c: 'Assess total cost of ownership, strategic differentiation, and organizational capability',
         d: 'Evaluate whether building provides competitive advantage',
+        e: 'Only buy solutions if the vendor provides a dedicated account manager',
+        f: 'Build in-house only if the programming language is currently trending',
         mmr: 365,
         tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
@@ -50,6 +60,8 @@
         b: 'Ignore conflicts entirely',
         c: 'Facilitate structured decision-making with clear criteria and stakeholder alignment',
         d: 'Create objective evaluation framework for comparing approaches',
+        e: 'Let them debate until one person gives up from exhaustion',
+        f: 'Flip a coin to decide the outcome quickly',
         mmr: 355,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -59,6 +71,8 @@
         b: 'Focus only on speed',
         c: 'Planning for graceful degradation and operational simplicity',
         d: 'Designing for failure modes and recovery',
+        e: 'Ensuring every single request takes exactly the same amount of time',
+        f: 'Using only the newest alpha-release database technologies',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -68,6 +82,8 @@
         b: 'Leadership dictates all',
         c: 'Evolve them iteratively with input from practitioners and clear rationale',
         d: 'Collaborate with teams to create living documents',
+        e: 'Never document standards so they remain fully flexible',
+        f: 'Hire consultants to write standards without talking to engineers',
         mmr: 365,
         tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
@@ -77,6 +93,8 @@
         b: 'Predict future perfectly',
         c: 'To align technical capabilities with business objectives over time',
         d: 'To enable business outcomes through technology choices',
+        e: 'To ensure developers never have to learn new skills',
+        f: 'To maximize the cloud infrastructure bill to show scale',
         mmr: 380,
         tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
@@ -86,6 +104,8 @@
         b: 'Just invite to meetings',
         c: 'Guide them through real strategic decisions with increasing responsibility',
         d: 'Delegate ownership of initiatives with coaching',
+        e: 'Assign them reading materials but never let them make decisions',
+        f: 'Constantly override their decisions to show them how it\'s done',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -95,6 +115,8 @@
         b: 'Hide work until done',
         c: 'Build coalition through incremental demonstrations and feedback loops',
         d: 'Start with pilot projects to prove viability',
+        e: 'Only announce changes after the old system has been shut down',
+        f: 'Wait until everyone complains about the old system before proposing anything',
         mmr: 370,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -104,6 +126,8 @@
         b: 'Only executive requests',
         c: 'Optimize for maximum leverage and strategic platform evolution',
         d: 'Prioritize features with broadest impact and reusability',
+        e: 'Ignore all requests and only build what the platform team wants',
+        f: 'Make product teams bid against each other for priority',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -113,6 +137,8 @@
         b: 'Manual testing only',
         c: 'Designing systems and processes that make the right thing easy',
         d: 'Building guardrails into tooling and infrastructure',
+        e: 'Firing developers who introduce bugs into production',
+        f: 'Requiring management approval for every single line of code',
         mmr: 375,
         tags: ["Platform & Developer Experience", "Culture & Team Effectiveness"]
     },
@@ -122,6 +148,8 @@
         b: 'Never touch legacy',
         c: 'Incremental migration with clear business value at each step',
         d: 'Strangler fig pattern with parallel operation',
+        e: 'Just rename the servers and claim it is modernized',
+        f: 'Force customers to migrate manually to a completely different product',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
@@ -131,6 +159,8 @@
         b: 'Just fix quickly',
         c: 'Coordinated communication and learning from failures',
         d: 'Clear escalation paths and blameless postmortems',
+        e: 'Hiding the incident from executives and customers',
+        f: 'Ensuring developers are paged for every minor warning',
         mmr: 360,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -140,6 +170,8 @@
         b: 'Quarterly presentations only',
         c: 'Through stories, demos, and incremental wins that build momentum',
         d: 'With consistent messaging adapted to different audiences',
+        e: 'Keep it a secret among staff engineers so others aren\'t distracted',
+        f: 'Print out source code and tape it to the office walls',
         mmr: 365,
         tags: ["Communications & Stakeholder Management", "Technical Leadership & Influence"]
     },
@@ -149,6 +181,8 @@
         b: 'Just minimize costs',
         c: 'Data consistency and conflict resolution across regions',
         d: 'Ensuring low-latency while maintaining data integrity',
+        e: 'Choosing the correct timezone for the server clocks',
+        f: 'Making sure developers travel to all regions equally',
         mmr: 385,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -158,6 +192,8 @@
         b: 'Copy industry leaders',
         c: 'Assess cognitive load, operational complexity, and strategic value',
         d: 'Measure team productivity impact and maintenance burden',
+        e: 'Always choose the technology that requires the most expensive licenses',
+        f: 'Let a random number generator decide the tech stack for each project',
         mmr: 370,
         tags: ["Organization Strategy & Planning", "Platform & Developer Experience"]
     },
@@ -167,6 +203,8 @@
         b: 'Just hire well',
         c: 'Model desired behaviors and reinforce through systems and practices',
         d: 'Lead by example with visible commitment to values',
+        e: 'Punish anyone who doesn\'t participate in after-hours social events',
+        f: 'Ignore culture and focus purely on lines of code written',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
@@ -176,6 +214,8 @@
         b: 'Guess at bottlenecks',
         c: 'Identify bottlenecks through data and optimize for business impact',
         d: 'Profile production workloads and optimize critical paths',
+        e: 'Just upgrade the server hardware instead of profiling code',
+        f: 'Rewrite all slow code in assembly language',
         mmr: 360,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -185,6 +225,8 @@
         b: 'Copy competitor SLOs',
         c: 'Balance customer expectations, cost, and organizational capability',
         d: 'Define error budgets based on user tolerance',
+        e: 'Set SLOs incredibly low so they are never breached',
+        f: 'Refuse to set SLOs because systems are inherently unpredictable',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -194,6 +236,8 @@
         b: 'Just weekly meetings',
         c: 'Create shared ownership with clear interfaces and communication patterns',
         d: 'Establish working agreements and shared objectives',
+        e: 'Put everyone in one massive Slack channel and hope for the best',
+        f: 'Only allow managers to talk to managers from other teams',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -203,6 +247,8 @@
         b: 'Features first only',
         c: 'Long-term evolvability and backward compatibility',
         d: 'Designing for extension without modification',
+        e: 'Using obscure naming conventions to confuse external users',
+        f: 'Changing the API structure randomly to keep consumers alert',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -212,6 +258,8 @@
         b: 'React when broken',
         c: 'Design for elasticity with monitoring and automated scaling',
         d: 'Build headroom with graceful degradation strategies',
+        e: 'Limit user signups to match current server capacity',
+        f: 'Only buy servers when the site is actively down',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -221,6 +269,8 @@
         b: 'What team knows',
         c: 'Access patterns, consistency requirements, and operational expertise',
         d: 'Data model fit and scalability requirements',
+        e: 'Pick whichever database has the coolest logo on their website',
+        f: 'Use both for every single query just to be safe',
         mmr: 365,
         tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
@@ -230,6 +280,8 @@
         b: 'Never mention debt',
         c: 'Frame in terms of business risk, velocity impact, and opportunity cost',
         d: 'Translate to business metrics like time-to-market',
+        e: 'Blame previous developers for all current problems',
+        f: 'Tell them it\'s just a normal part of agile methodology',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
@@ -239,6 +291,8 @@
         b: 'Just run hackathons',
         c: 'Reduce friction for experimentation and celebrate learning from failures',
         d: 'Allocate dedicated time for exploration projects',
+        e: 'Force every team to use AI regardless of the use case',
+        f: 'Only allow the founders to come up with new ideas',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
@@ -248,6 +302,8 @@
         b: 'Ignore vendor risks',
         c: 'Abstract critical dependencies and assess switching costs against value',
         d: 'Maintain portability for strategic components',
+        e: 'Sign lifelong contracts to get the best possible discount',
+        f: 'Switch vendors every 6 months to avoid getting too attached',
         mmr: 370,
         tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
@@ -257,6 +313,8 @@
         b: 'Denormalize everything',
         c: 'Aligning with access patterns while managing consistency',
         d: 'Optimizing for read patterns and query performance',
+        e: 'Storing all data as huge unparsed JSON blobs in a single column',
+        f: 'Ignoring data types and storing everything as strings',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design"]
     },
@@ -266,6 +324,8 @@
         b: 'Make all optional',
         c: 'Automated checks with clear rationale and escape hatches',
         d: 'Shift-left with tooling and pre-commit hooks',
+        e: 'Yell at developers publicly during sprint reviews for violations',
+        f: 'Only enforce standards on Fridays',
         mmr: 360,
         tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
@@ -275,6 +335,8 @@
         b: 'Avoid collaboration',
         c: 'Asynchronous-first communication with intentional synchronous touchpoints',
         d: 'Written communication with timezone-aware meeting schedules',
+        e: 'Force everyone to stay on an open video call 8 hours a day',
+        f: 'Never meet and only communicate via cryptic code comments',
         mmr: 355,
         tags: ["Culture & Team Effectiveness", "Communications & Stakeholder Management"]
     },
@@ -284,6 +346,8 @@
         b: 'Wait for failures',
         c: 'Define key indicators tied to business outcomes and user experience',
         d: 'Instrument critical paths with distributed tracing',
+        e: 'Only log errors and ignore success metrics entirely',
+        f: 'Print all logs physically to a dedicated room full of printers',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -293,6 +357,8 @@
         b: 'Just standardize tech',
         c: 'Balancing autonomy with consistency and preventing fragmentation',
         d: 'Creating boundaries without stifling innovation',
+        e: 'Ensuring every microservice is written by a different developer',
+        f: 'Making sure services never talk to each other to maintain isolation',
         mmr: 375,
         tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
@@ -302,6 +368,8 @@
         b: 'Just trust internal',
         c: 'Implement defense in depth with zero-trust principles',
         d: 'Verify every request and encrypt all traffic',
+        e: 'Disable security checks in production to improve latency',
+        f: 'Only worry about security if a breach has already happened',
         mmr: 380,
         tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
@@ -311,6 +379,8 @@
         b: 'Document complexity',
         c: 'Remove features and consolidate responsibilities',
         d: 'Simplify through deletion and consolidation',
+        e: 'Rewrite everything in an esoteric language only you understand',
+        f: 'Hide all the complexity behind a single God object',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Technical Leadership & Influence"]
     },
@@ -320,6 +390,8 @@
         b: 'Just team metrics',
         c: 'Adoption rate and velocity improvement for product teams',
         d: 'Measure developer productivity and satisfaction',
+        e: 'Count how many internal meetings the platform team attends',
+        f: 'Evaluate based on how shiny the new internal portal looks',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -329,6 +401,8 @@
         b: 'Just hire experts',
         c: 'Design systems that are easy to understand and debug',
         d: 'Build for debuggability and disaster recovery',
+        e: 'Never write runbooks so operators must memorize all procedures',
+        f: 'Assume the system will never crash so operations are unnecessary',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -338,6 +412,8 @@
         b: 'Follow market trends',
         c: 'Connect technical initiatives to business outcomes with flexibility',
         d: 'Align with business goals while maintaining agility',
+        e: 'Let the newest intern decide the entire roadmap for the year',
+        f: 'Base all roadmap decisions purely on what competitors are doing today',
         mmr: 365,
         tags: ["Organization Strategy & Planning", "Communications & Stakeholder Management"]
     },
@@ -347,6 +423,8 @@
         b: 'Just restrict access',
         c: 'Design for regulatory compliance across jurisdictions from the start',
         d: 'Data residency and privacy-by-design principles',
+        e: 'Store all user data openly in public GitHub repositories',
+        f: 'Only encrypt passwords and leave everything else in plain text',
         mmr: 375,
         tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
@@ -356,6 +434,8 @@
         b: 'Just check tech stack',
         c: 'Assess architecture, technical debt, and integration complexity',
         d: 'Evaluate technical risks and integration costs',
+        e: 'Only look at the UI and assume the backend is fine',
+        f: 'Refuse to do due diligence because it\'s a business decision anyway',
         mmr: 380,
         tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
@@ -365,6 +445,8 @@
         b: 'Only when blocking',
         c: 'Track debt as risk and prioritize based on impact and strategic direction',
         d: 'Maintain debt inventory and prioritize by business value',
+        e: 'Declare bankruptcy and rewrite all software from scratch yearly',
+        f: 'Create a spreadsheet for technical debt but never actually look at it',
         mmr: 370,
         tags: ["Risk Management & Governance", "Communications & Stakeholder Management"]
     },
@@ -374,6 +456,8 @@
         b: 'Use current metrics',
         c: 'Tiered based on business criticality and user impact',
         d: 'Define error budgets aligned with customer expectations',
+        e: 'Always demand 100% uptime for even experimental features',
+        f: 'Never set targets because users should be grateful it works at all',
         mmr: 365,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -383,6 +467,8 @@
         b: 'Many major versions',
         c: 'Minimizing breaking changes while enabling evolution',
         d: 'Support multiple versions with graceful deprecation',
+        e: 'Just change the API randomly and let clients figure it out',
+        f: 'Never version APIs; break things and force clients to adapt instantly',
         mmr: 360,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -392,6 +478,8 @@
         b: 'Compromise on everything',
         c: 'Address concerns with data and identify win-win solutions',
         d: 'Listen to objections and find mutual benefits',
+        e: 'Fire anyone who questions your architectural brilliance',
+        f: 'Give up entirely at the first sign of minor pushback',
         mmr: 365,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -401,6 +489,8 @@
         b: 'Just create tickets',
         c: 'Building shared understanding and systemic improvements',
         d: 'Focus on process improvements not individual blame',
+        e: 'Making them as brief as possible to avoid dwelling on failure',
+        f: 'Hiding all details so executives don\'t get worried',
         mmr: 360,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -410,6 +500,8 @@
         b: 'Just add more tests',
         c: 'Focus on contract tests and production verification',
         d: 'Shift to integration tests and observability',
+        e: 'Stop writing tests entirely because it slows down feature development',
+        f: 'Only test locally on developers\' personal machines',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
@@ -419,6 +511,8 @@
         b: 'Catch bugs only',
         c: 'Share knowledge and improve design thinking across teams',
         d: 'Foster learning and raise design standards',
+        e: 'Publicly humiliate developers who propose bad designs',
+        f: 'Provide a venue to complain about existing technical debt',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Strategic Architecture & Systems Design"]
     },
@@ -428,6 +522,8 @@
         b: 'Test once annually',
         c: 'Design for failure with continuous chaos engineering',
         d: 'Practice failure scenarios through game days',
+        e: 'Just keep a printed copy of the source code in a fireproof safe',
+        f: 'Only plan for alien invasions and ignore mundane server failures',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -437,6 +533,8 @@
         b: 'Give staff engineers veto',
         c: 'Establish clear principles and delegate with accountability',
         d: 'Distribute decisions through RFC process',
+        e: 'Require the CEO to approve every library update',
+        f: 'Let every developer do whatever they want with zero oversight',
         mmr: 370,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -446,6 +544,8 @@
         b: 'Innovate ignore cost',
         c: 'Make cost visible and empower teams to make informed tradeoffs',
         d: 'Create cost awareness and budget accountability',
+        e: 'Always choose the absolute cheapest option even if it breaks daily',
+        f: 'Spend unlimited money because venture capital is infinite',
         mmr: 365,
         tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
@@ -455,6 +555,8 @@
         b: 'Just schema design',
         c: 'Maintaining causality and handling eventual consistency',
         d: 'Event ordering and at-least-once delivery',
+        e: 'Using email to transport events between microservices',
+        f: 'Assuming network latency is zero and will never fail',
         mmr: 380,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -464,6 +566,8 @@
         b: 'Schedule refactor sprints',
         c: 'Design systems and incentives that naturally resist entropy',
         d: 'Build quality into development workflow',
+        e: 'Fine developers out of their salary for introducing technical debt',
+        f: 'Only hire "rockstar" developers who never write bad code',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Culture & Team Effectiveness"]
     },
@@ -473,6 +577,8 @@
         b: 'Just licensing costs',
         c: 'Operational complexity and data consistency across systems',
         d: 'Managing multiple database technologies',
+        e: 'Remembering all the different database passwords',
+        f: 'Explaining to stakeholders why you need so many databases',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -482,6 +588,8 @@
         b: 'Just technical output',
         c: 'Impact on team effectiveness and organizational capability',
         d: 'Multiplier effect on team productivity',
+        e: 'By how many buzzwords they use in management meetings',
+        f: 'Measure the number of hours they stay logged in after work',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -491,6 +599,8 @@
         b: 'Detailed contracts only',
         c: 'Design for loose coupling with clear ownership and SLAs',
         d: 'Define service contracts and communication protocols',
+        e: 'Force all teams to share a single giant database without schemas',
+        f: 'Tell teams to never talk to each other under any circumstances',
         mmr: 365,
         tags: ["Strategic Architecture & Systems Design", "Communications & Stakeholder Management"]
     },
@@ -500,6 +610,8 @@
         b: 'One per table',
         c: 'Aligned with domain boundaries and team ownership',
         d: 'Follow business domain and bounded contexts',
+        e: 'Ensure every service is exactly 1000 lines of code long',
+        f: 'Divide services purely based on which developer wrote the code',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
@@ -509,6 +621,8 @@
         b: 'Just feature parity',
         c: 'Enabling self-service while preventing misuse',
         d: 'Developer experience with appropriate constraints',
+        e: 'Making the API responses as huge as possible',
+        f: 'Requiring XML parsing for all modern endpoints',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -518,6 +632,8 @@
         b: 'Pivot completely daily',
         c: 'Maintain strategic direction while adjusting tactics',
         d: 'Keep long-term vision flexible on short-term paths',
+        e: 'Abandon all long-term projects every time a competitor launches a feature',
+        f: 'Only change strategy when directed by a viral tweet',
         mmr: 365,
         tags: ["Organization Strategy & Planning", "Technical Leadership & Influence"]
     },
@@ -527,6 +643,8 @@
         b: 'Just better tooling',
         c: 'Invest in reducing coupling and improving modularity',
         d: 'Continuous refactoring and architectural hygiene',
+        e: 'Demand developers work weekends to maintain the same pace',
+        f: 'Stop adding features and only fix bugs forever',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -536,6 +654,8 @@
         b: 'Never change anything',
         c: 'Assess strategically and integrate incrementally',
         d: 'Evaluate impact and plan phased modernization',
+        e: 'Fire all the original developers so nobody remembers the debt',
+        f: 'Keep it entirely separate forever and never integrate',
         mmr: 375,
         tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
@@ -545,6 +665,8 @@
         b: 'Just minimize costs',
         c: 'Compliance while maintaining operational simplicity',
         d: 'Meeting legal requirements with data sovereignty',
+        e: 'Ignore the laws entirely until you get fined',
+        f: 'Host personal data on developers\' laptops to avoid cloud costs',
         mmr: 370,
         tags: ["Risk Management & Governance", "Strategic Architecture & Systems Design"]
     },
@@ -554,6 +676,8 @@
         b: 'Mirror all clouds',
         c: 'Abstract infrastructure with portability where strategic',
         d: 'Use cloud-agnostic tools for critical workloads',
+        e: 'Manually copy files between different cloud providers daily',
+        f: 'Only use hybrid cloud for the marketing buzzword value',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -563,6 +687,8 @@
         b: 'Only system design',
         c: 'Assess problem-solving, communication, and architectural judgment',
         d: 'Evaluate systems thinking and collaboration skills',
+        e: 'Ask trick questions to make the candidate feel inferior',
+        f: 'Hire based purely on where they went to university',
         mmr: 360,
         tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
@@ -572,6 +698,8 @@
         b: 'Just compromise always',
         c: 'Define clear criteria and make decision transparent',
         d: 'Create objective scoring framework',
+        e: 'Reject all proposals to maintain the status quo indefinitely',
+        f: 'Let marketing decide based on what sounds coolest',
         mmr: 365,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -581,6 +709,8 @@
         b: 'Maximum flexibility only',
         c: 'Make the right thing easy and the wrong thing hard',
         d: 'Enable developers with guardrails',
+        e: 'Require 10 layers of manual approval for every self-service action',
+        f: 'Make the UI so confusing that nobody ever uses it',
         mmr: 370,
         tags: ["Platform & Developer Experience"]
     },
@@ -590,6 +720,8 @@
         b: 'Industry benchmarks only',
         c: 'Derived from user experience requirements and business SLAs',
         d: 'Based on customer expectations and contracts',
+        e: 'Set baselines based on performance during absolute zero traffic',
+        f: 'Never establish baselines to avoid disappointing anyone',
         mmr: 365,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -599,6 +731,8 @@
         b: 'Just add processes',
         c: 'Maintaining communication efficiency and shared context',
         d: 'Preserving culture through intentional practices',
+        e: 'Adding middle management layers as rapidly as possible',
+        f: 'Forcing everyone into open-plan offices to "increase collaboration"',
         mmr: 370,
         tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
@@ -608,6 +742,8 @@
         b: 'Just count bugs',
         c: 'System reliability, velocity, and learning culture',
         d: 'Outcome metrics and continuous learning',
+        e: 'Measure lines of code produced per week per developer',
+        f: 'By how late the teams stay at the office on Fridays',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Reliability & Operations at Scale"]
     },
@@ -617,6 +753,8 @@
         b: 'Too many people',
         c: 'Balancing inclusivity with decisiveness',
         d: 'Making timely decisions with broad input',
+        e: 'Ensuring nobody\'s feelings are ever hurt during technical debates',
+        f: 'Finding enough meeting rooms for endless discussions',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Communications & Stakeholder Management"]
     },
@@ -626,6 +764,8 @@
         b: 'Just let it evolve',
         c: 'Define vision with iterative steps and checkpoints',
         d: 'Set direction with incremental milestones',
+        e: 'Tear everything down and start over completely every 2 years',
+        f: 'Ignore architecture entirely and just ship fast',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
@@ -635,6 +775,8 @@
         b: 'Just shared tools',
         c: 'Clear interfaces and shared goals',
         d: 'Well-defined contracts and common objectives',
+        e: 'Require teams to write daily progress reports to each other',
+        f: 'Force teams to compete for resources to build character',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -644,6 +786,8 @@
         b: 'Just ship features',
         c: 'Make incremental progress toward vision while delivering value',
         d: 'Advance long-term goals through near-term wins',
+        e: 'Deliver terrible code fast and promise to fix it in the vision later',
+        f: 'Keep the vision secret so delivery isn\'t distracted',
         mmr: 370,
         tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
@@ -653,6 +797,8 @@
         b: 'Just transformation logic',
         c: 'Idempotency and recoverability from failures',
         d: 'Retry logic and exactly-once processing',
+        e: 'Writing complex custom parsers instead of standard libraries',
+        f: 'Discarding failed records immediately without logging them',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -662,6 +808,8 @@
         b: 'Just hire for fit',
         c: 'Reinforce values through systems, practices, and visible leadership',
         d: 'Model values in hiring and promotion decisions',
+        e: 'Give everyone a company t-shirt and consider culture solved',
+        f: 'Fire older employees to maintain a startup vibe',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
@@ -671,6 +819,8 @@
         b: 'Just cost allocation',
         c: 'Balancing isolation with operational simplicity',
         d: 'Data separation without operational burden',
+        e: 'Mix all tenant data in one table without any tenant ID columns',
+        f: 'Only support multi-tenancy for users paying premium enterprise rates',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -680,6 +830,8 @@
         b: 'Split by headcount',
         c: 'Tag resources and allocate based on actual usage',
         d: 'Showback metrics with chargeback options',
+        e: 'Hide all costs so engineers don\'t worry about money',
+        f: 'Deduct infrastructure costs directly from developers\' paychecks',
         mmr: 360,
         tags: ["Organization Strategy & Planning", "Risk Management & Governance"]
     },
@@ -689,6 +841,8 @@
         b: 'Just verbal updates',
         c: 'Visual dashboards tied to business metrics',
         d: 'Quantified impact with remediation roadmap',
+        e: 'Complain constantly about debt but never propose solutions',
+        f: 'Use debt as an excuse for every single missed deadline',
         mmr: 365,
         tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
@@ -698,6 +852,8 @@
         b: 'Never use service mesh',
         c: 'Evaluate against specific pain points and adopt incrementally',
         d: 'Solve concrete problems not adopt technology',
+        e: 'Only use service mesh because a blog post said it was cool',
+        f: 'Build your own custom service mesh from scratch in C++',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Organization Strategy & Planning"]
     },
@@ -707,6 +863,8 @@
         b: 'Maximum features',
         c: 'Simple, focused responsibilities with clear ownership',
         d: 'Single responsibility per gateway layer',
+        e: 'Bypass the gateway entirely for important internal services',
+        f: 'Make the gateway a massive monolith maintained by one person',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
@@ -716,6 +874,8 @@
         b: 'Tribal knowledge only',
         c: 'Living service catalogs with automated discovery',
         d: 'Automated service graph generation and updates',
+        e: 'Keep dependencies in a spreadsheet that is updated yearly',
+        f: 'Draw them on a whiteboard and tell people not to erase it',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
@@ -725,6 +885,8 @@
         b: 'Cancel all meetings',
         c: 'Clarify decision rights and default to async communication',
         d: 'Document decisions and use written updates',
+        e: 'Only invite managers to meetings and exclude all engineers',
+        f: 'Make all meetings mandatory but forbid anyone from speaking',
         mmr: 355,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -734,6 +896,8 @@
         b: 'Just trust everyone',
         c: 'Automated tooling with clear exceptions process',
         d: 'Build enforcement into CI/CD pipelines',
+        e: 'Publicly shame engineers who violate standards on Slack',
+        f: 'Write 500-page style guides and test employees on them',
         mmr: 370,
         tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
@@ -743,6 +907,8 @@
         b: 'Just implementation',
         c: 'Balancing flexibility with simplicity',
         d: 'Anticipating needs without over-abstracting',
+        e: 'Writing code so abstract it literally does nothing by default',
+        f: 'Ensuring extensibility is only available to premium users',
         mmr: 365,
         tags: ["Strategic Architecture & Systems Design"]
     },
@@ -752,6 +918,8 @@
         b: 'Follow market trends',
         c: 'Strategic leverage and adoption potential',
         d: 'Value delivery and ecosystem maturity',
+        e: 'Only build things that the platform engineers find fun',
+        f: 'Prioritize strictly alphabetically by feature name',
         mmr: 370,
         tags: ["Organization Strategy & Planning", "Platform & Developer Experience"]
     },
@@ -761,6 +929,8 @@
         b: 'Just detailed SLAs',
         c: 'Aligning on mutual success and maintaining open communication',
         d: 'Shared accountability and transparency',
+        e: 'Treating vendors with extreme hostility to negotiate better prices',
+        f: 'Ignoring vendor advice entirely because you know better',
         mmr: 360,
         tags: ["Organization Strategy & Planning", "Communications & Stakeholder Management"]
     },
@@ -770,6 +940,8 @@
         b: 'Just schema checks',
         c: 'Contract testing and data lineage tracking',
         d: 'Schema validation and data observability',
+        e: 'Manually review every database row entered by users',
+        f: 'Delete any data that looks slightly malformed without warning',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -779,6 +951,8 @@
         b: 'Just minimize costs',
         c: 'Fair access while protecting service stability',
         d: 'Prevent abuse without hurting legitimate users',
+        e: 'Rate limit based entirely on how much the user complains',
+        f: 'Never rate limit APIs because cloud scale is infinite',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
@@ -788,6 +962,8 @@
         b: 'Just error rates',
         c: 'User-facing SLIs aligned with business outcomes',
         d: 'Customer experience metrics and availability',
+        e: 'Define health as simply "server responds to ping"',
+        f: 'Base health entirely on how stressed the on-call engineer looks',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -797,6 +973,8 @@
         b: 'Stop all features',
         c: 'Strategic strangler pattern with measured progress',
         d: 'Incremental extraction with business value',
+        e: 'Abandon the monolith and build a totally separate competitor app internally',
+        f: 'Just add more RAM to the monolith server to handle the debt',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -806,6 +984,8 @@
         b: 'Just rewrite everything',
         c: 'Prioritize by business value and technical feasibility',
         d: 'Assess workloads for lift-shift vs replatform',
+        e: 'Only migrate the databases and leave applications on-premise',
+        f: 'Move back and forth between clouds every year to stay agile',
         mmr: 370,
         tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
@@ -815,6 +995,8 @@
         b: 'Test all scenarios',
         c: 'Building confidence through controlled experiments',
         d: 'Progressive failure injection with hypotheses',
+        e: 'Only run chaos experiments on Friday afternoons',
+        f: 'Using chaos engineering to secretly fire underperforming servers',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -824,6 +1006,8 @@
         b: 'Force training only',
         c: 'Templates, examples, and feedback culture',
         d: 'Documentation champions and peer review',
+        e: 'Ban engineers from writing and mandate video tutorials only',
+        f: 'Require all documentation to be written in perfect iambic pentameter',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -833,6 +1017,8 @@
         b: 'Just write runbooks',
         c: 'Clear roles and blameless culture',
         d: 'Incident commander model and postmortems',
+        e: 'Denying an incident is happening until it resolves itself naturally',
+        f: 'Paging the CEO for every single incident to ensure visibility',
         mmr: 365,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -842,6 +1028,8 @@
         b: 'Keep flags forever',
         c: 'Lifecycle management with automated cleanup',
         d: 'Expiration policies and removal tracking',
+        e: 'Store all feature flags in a single massive hardcoded switch statement',
+        f: 'Use feature flags to randomly toggle features on and off for fun',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Risk Management & Governance"]
     },
@@ -851,6 +1039,8 @@
         b: 'Just modern tools',
         c: 'Removing friction from common workflows',
         d: 'Fast feedback loops and low cognitive load',
+        e: 'Buying expensive ergonomic chairs for everyone',
+        f: 'Ensuring developers never have to talk to customers directly',
         mmr: 365,
         tags: ["Platform & Developer Experience"]
     },
@@ -860,6 +1050,8 @@
         b: 'Just code comments',
         c: 'Architecture Decision Records with context and rationale',
         d: 'ADRs capturing trade-offs and alternatives considered',
+        e: 'Keep all decisions in a single 1000-page Google Doc',
+        f: 'Document them on napkins and store them in a shoebox',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Strategic Architecture & Systems Design"]
     },
@@ -869,6 +1061,8 @@
         b: 'Just latency',
         c: 'State management and exactly-once semantics',
         d: 'Windowing and out-of-order event handling',
+        e: 'Ensuring the stream graphics look cool on the monitoring dashboard',
+        f: 'Limiting the stream so it doesn\'t overflow the database buffer',
         mmr: 380,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -878,6 +1072,8 @@
         b: 'Just gradual rollout',
         c: 'Dark traffic and parallel runs with metrics comparison',
         d: 'Shadow mode and incremental cutover',
+        e: 'Ask a junior developer if the new system looks okay',
+        f: 'Validate by waiting to see if angry tweets increase',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -887,6 +1083,8 @@
         b: 'Never modify schemas',
         c: 'Backward compatible changes with expand-contract pattern',
         d: 'Additive changes with graceful rollback',
+        e: 'Just drop and recreate the tables if data is lost it\'s fine',
+        f: 'Store everything as unstructured JSON so schemas aren\'t needed',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -896,6 +1094,8 @@
         b: 'Just uptime percent',
         c: 'Product team velocity and satisfaction',
         d: 'Developer productivity and platform usage',
+        e: 'Count how many new microservices the platform team launches weekly',
+        f: 'Measure success by how thick the platform documentation manual is',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -905,6 +1105,8 @@
         b: 'Just reduce code',
         c: 'Making systems easy to understand and debug',
         d: 'Prioritizing debuggability and operational clarity',
+        e: 'Removing all logs so operators aren\'t overwhelmed by information',
+        f: 'Ensuring operations only need to push one big red button',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -914,6 +1116,8 @@
         b: 'Just be smartest',
         c: 'Consistent delivery and helping others succeed',
         d: 'Earning credibility through results and support',
+        e: 'Constantly correcting people\'s grammar in technical documents',
+        f: 'Threatening to quit unless your ideas are implemented',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -923,6 +1127,8 @@
         b: 'Just pair program',
         c: 'Progressively responsible tasks with mentorship',
         d: 'Graduated ownership with coaching support',
+        e: 'Make them fix legacy bugs for their entire first year',
+        f: 'Force them to re-interview with the team before touching code',
         mmr: 355,
         tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
@@ -932,6 +1138,8 @@
         b: 'Just major versions',
         c: 'Long deprecation periods with clear migration paths',
         d: 'Multi-version support during transitions',
+        e: 'Email all clients the night before the breaking change goes live',
+        f: 'Deny the change is breaking and blame client implementation',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
@@ -941,6 +1149,8 @@
         b: 'Just control costs',
         c: 'Enabling innovation while managing risk',
         d: 'Balancing autonomy with consistency',
+        e: 'Ensuring platform engineers have ultimate power over product teams',
+        f: 'Creating maximum bureaucracy for any infrastructure request',
         mmr: 370,
         tags: ["Risk Management & Governance", "Platform & Developer Experience"]
     },
@@ -950,6 +1160,8 @@
         b: 'Test backups yearly',
         c: 'Regular partial tests with game days',
         d: 'Chaos engineering and failover drills',
+        e: 'Test DR by randomly pulling power cords in the datacenter',
+        f: 'Only test disaster recovery when an actual disaster is happening',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -959,6 +1171,8 @@
         b: 'Just do code reviews',
         c: 'Asking questions that develop problem-solving skills',
         d: 'Coaching through guided discovery',
+        e: 'Doing all the work for them so they see how it\'s done properly',
+        f: 'Berating them for mistakes so they learn faster',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -968,6 +1182,8 @@
         b: 'Just perfect reliability',
         c: 'Circuit breakers and graceful degradation',
         d: 'Bulkheads and failure isolation patterns',
+        e: 'Implement infinite retries for all failed service calls',
+        f: 'Make all services synchronous so failures fail immediately',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -977,6 +1193,8 @@
         b: 'Just feature count',
         c: 'Operational maturity and team expertise',
         d: 'Team capability and operational requirements',
+        e: 'Choose whatever the newest tutorial video recommends',
+        f: 'Pick the database with the cheapest enterprise license',
         mmr: 370,
         tags: ["Organization Strategy & Planning", "Strategic Architecture & Systems Design"]
     },
@@ -986,6 +1204,8 @@
         b: 'Just high-level overview',
         c: 'Business impact first with supporting technical details',
         d: 'Lead with outcomes and recommendations',
+        e: 'Use maximum jargon to prove your technical superiority',
+        f: 'Refuse to present to executives because they wouldn\'t understand',
         mmr: 365,
         tags: ["Communications & Stakeholder Management"]
     },
@@ -995,6 +1215,8 @@
         b: 'Just skill gaps',
         c: 'Emergent behavior from interactions',
         d: 'Non-linear effects across components',
+        e: 'Explaining the complexity to junior developers',
+        f: 'Finding a drawing tool big enough for the architecture diagram',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -1004,6 +1226,8 @@
         b: 'Just bottom-up only',
         c: 'Collaborative working groups with clear decision process',
         d: 'RFC process with stakeholder input',
+        e: 'Let the most aggressive engineer write all the standards',
+        f: 'Adopt standards from large tech companies without considering context',
         mmr: 360,
         tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
@@ -1013,6 +1237,8 @@
         b: 'Only end-to-end tests',
         c: 'Contract tests and production monitoring',
         d: 'API contracts with synthetic monitoring',
+        e: 'Rely solely on manual testing by QA engineers before release',
+        f: 'Skip testing entirely and just fix bugs when users complain',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -1022,6 +1248,8 @@
         b: 'Just API volume',
         c: 'Value delivered and team satisfaction',
         d: 'Developer happiness and business outcomes',
+        e: 'By forcing teams to adopt it and counting compliance',
+        f: 'Measure how many presentations you give about the platform',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1031,6 +1259,8 @@
         b: 'Just route differently',
         c: 'Actionable alerts tied to customer impact',
         d: 'High signal-to-noise ratio alerts',
+        e: 'Mute all alerts and check dashboards manually once a day',
+        f: 'Create a separate email folder for alerts and never look at it',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -1040,6 +1270,8 @@
         b: 'Just quarterly meetings',
         c: 'Regular updates with clear connection to daily work',
         d: 'Continuous context through multiple channels',
+        e: 'Write a 100-page manifesto and require a quiz to read it',
+        f: 'Assume they will figure it out by reading the codebase',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Technical Leadership & Influence"]
     },
@@ -1049,6 +1281,8 @@
         b: 'Just provide examples',
         c: 'Enable successful integration with minimal support',
         d: 'Self-service onboarding for developers',
+        e: 'To meet an arbitrary compliance requirement for documentation',
+        f: 'Show off how complex the internal database schema is',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Communications & Stakeholder Management"]
     },
@@ -1058,6 +1292,8 @@
         b: 'Team using it most',
         c: 'Clear accountability for reliability and evolution',
         d: 'End-to-end responsibility for service lifecycle',
+        e: 'The newest person on the team automatically owns all legacy services',
+        f: 'Ownership changes daily to keep everyone on their toes',
         mmr: 370,
         tags: ["Culture & Team Effectiveness", "Reliability & Operations at Scale"]
     },
@@ -1067,6 +1303,8 @@
         b: 'Just pay more',
         c: 'Reducing toil and meaningful escalation policies',
         d: 'Automation and reasonable workload',
+        e: 'Make one person do it permanently so others don\'t have to',
+        f: 'Never go on-call and just let the system break at night',
         mmr: 365,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -1076,6 +1314,8 @@
         b: 'Never include debt',
         c: 'Explicitly identify and communicate impact',
         d: 'Surface hidden costs to stakeholders',
+        e: 'Always multiply the estimate by 10 to account for technical debt secretly',
+        f: 'Refuse to provide estimates until all technical debt is eliminated',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
@@ -1085,6 +1325,8 @@
         b: 'Just cache warming',
         c: 'Consistency guarantees matching business requirements',
         d: 'TTL strategy aligned with data freshness needs',
+        e: 'Clear the entire cache every 5 minutes just to be safe',
+        f: 'Only invalidate caches when a user explicitly calls a "refresh" endpoint',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -1094,6 +1336,8 @@
         b: 'Just team knowledge',
         c: 'End-to-end tracing with request flow analysis',
         d: 'Profiling production workloads under load',
+        e: 'Rewrite everything in Rust and assume bottlenecks are gone',
+        f: 'Wait for the database to crash to find the bottleneck',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -1103,6 +1347,8 @@
         b: 'Just rich data',
         c: 'Evolvability and backward compatibility',
         d: 'Schema versioning and additive changes only',
+        e: 'Send raw database row dumps as events to save serialization time',
+        f: 'Use entirely unstructured text and let consumers parse it with regex',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Platform & Developer Experience"]
     },
@@ -1112,6 +1358,8 @@
         b: 'Stay manual always',
         c: 'Focus on high-frequency, high-risk operations',
         d: 'Automate painful repetitive tasks first',
+        e: 'Only automate tasks that the manager personally finds annoying',
+        f: 'Automate exclusively in obscure, unmaintainable bash scripts',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1121,6 +1369,8 @@
         b: 'Just technical info',
         c: 'Clear status and impact for different audiences',
         d: 'Timely updates tailored to stakeholders',
+        e: 'Remain completely silent until the incident is fully resolved',
+        f: 'Blame a third-party vendor immediately to deflect attention',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Reliability & Operations at Scale"]
     },
@@ -1130,6 +1380,8 @@
         b: 'Just verbal agreements',
         c: 'Versioned specifications with automated testing',
         d: 'OpenAPI specs with contract tests',
+        e: 'Change them constantly to ensure teams are staying agile',
+        f: 'Keep them in a locked PDF file that requires permission to view',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -1139,6 +1391,8 @@
         b: 'Just longer QA',
         c: 'Small, frequent deployments with quick rollback',
         d: 'Progressive rollout with feature flags',
+        e: 'Deploy directly to production from a developer\'s laptop',
+        f: 'Never deploy on Fridays, Thursdays, or Wednesdays',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -1148,6 +1402,8 @@
         b: 'Just maximize metrics',
         c: 'Focus on actionable signals tied to business SLOs',
         d: 'Sample high-cardinality data strategically',
+        e: 'Turn off all monitoring to save money completely',
+        f: 'Store logs in a text file and delete it every hour',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -1157,6 +1413,8 @@
         b: 'Just cost only',
         c: 'Abstraction complexity versus cloud-specific optimization',
         d: 'Portable abstractions vs native features',
+        e: 'Remembering which web portal to log into for each service',
+        f: 'Paying multiple massive egress data bills every month',
         mmr: 380,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -1166,6 +1424,8 @@
         b: 'Just compare teams',
         c: 'System improvement and learning',
         d: 'Continuous improvement not evaluation',
+        e: 'Use them strictly to determine annual bonuses',
+        f: 'Ignore them entirely because metrics are always flawed',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
@@ -1175,6 +1435,8 @@
         b: 'Just avoid failures',
         c: 'Design for failure and graceful degradation',
         d: 'Assume failure and design recovery paths',
+        e: 'Add infinite loops of retry logic for every network call',
+        f: 'Make everything a massive monolith to avoid network issues entirely',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -1184,6 +1446,8 @@
         b: 'Just email once',
         c: 'Long runway with migration support and clear timeline',
         d: 'Multi-phase sunset with active migration help',
+        e: 'Put a tiny banner at the bottom of the documentation page',
+        f: 'Call individual developers at 3 AM to tell them the news',
         mmr: 370,
         tags: ["Communications & Stakeholder Management", "Platform & Developer Experience"]
     },
@@ -1193,6 +1457,8 @@
         b: 'Just match industry',
         c: 'Predictable patterns across your organization',
         d: 'Design guidelines and style guides',
+        e: 'Ensure every endpoint returns a completely different data structure',
+        f: 'Use a random mix of REST, GraphQL, and SOAP',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Strategic Architecture & Systems Design"]
     },
@@ -1202,6 +1468,8 @@
         b: 'Just maximum always',
         c: 'Elastic scaling with safety buffers and load shedding',
         d: 'Graceful degradation under extreme load',
+        e: 'Ignore them because they are rare by definition',
+        f: 'Just turn the website off during high traffic events',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -1211,6 +1479,8 @@
         b: 'Just set standards',
         c: 'Multiplying productivity across product teams',
         d: 'Force multipliers for engineering org',
+        e: 'Create mandatory training videos that take hours to watch',
+        f: 'Act as a gatekeeper that must approve every single tool choice',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1220,6 +1490,8 @@
         b: 'Just follow gut',
         c: 'Make reversible decisions quickly, irreversible decisions carefully',
         d: 'Two-way doors fast, one-way doors slow',
+        e: 'Flip a coin and commit 100% to whatever it lands on',
+        f: 'Ask ChatGPT to make the decision for you',
         mmr: 365,
         tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
@@ -1229,6 +1501,8 @@
         b: 'Just detailed blueprints',
         c: 'Shared principles and patterns with clear rationale',
         d: 'Living architecture guidelines and reviews',
+        e: 'Fire anyone who suggests a different architectural pattern',
+        f: 'Only allow one person in the company to make architectural choices',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Communications & Stakeholder Management"]
     },
@@ -1238,6 +1512,8 @@
         b: 'Just accept costs',
         c: 'Right-size based on actual usage patterns and load testing',
         d: 'Match resources to actual workloads',
+        e: 'Switch to the absolute cheapest cloud provider every 6 months',
+        f: 'Host production on old laptops in the office closet',
         mmr: 365,
         tags: ["Organization Strategy & Planning", "Reliability & Operations at Scale"]
     },
@@ -1247,6 +1523,8 @@
         b: 'Just bug tracking',
         c: 'Continuous visibility through dashboards and team discussions',
         d: 'Track and communicate debt actively',
+        e: 'Print out technical debt lists and tape them to developers\' desks',
+        f: 'Only mention technical debt when a project is behind schedule',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Risk Management & Governance"]
     },
@@ -1256,6 +1534,8 @@
         b: 'Just innovation always',
         c: 'Separate channels for stable and experimental features',
         d: 'Alpha/beta/GA tiers with SLAs',
+        e: 'Force everyone to use beta features in production to test them',
+        f: 'Build a new platform every year to ensure maximum innovation',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1265,6 +1545,8 @@
         b: 'Just assistive tech',
         c: 'Building accessibility into platform and design systems',
         d: 'Shift-left with built-in compliance',
+        e: 'Assume standard HTML tags are good enough and do nothing else',
+        f: 'Only make the login page accessible and ignore the rest',
         mmr: 375,
         tags: ["Platform & Developer Experience", "Risk Management & Governance"]
     },
@@ -1274,6 +1556,8 @@
         b: 'Just code comments',
         c: 'Progressive disclosure from high-level to detailed views',
         d: 'Layered diagrams with drill-down capability',
+        e: 'Tell them to read the entire codebase from start to finish',
+        f: 'Draw it on a whiteboard once and erase it immediately',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -1283,6 +1567,8 @@
         b: 'Just feature freeze',
         c: 'Incremental migration with metrics and rollback capability',
         d: 'Strangler pattern with parallel operation',
+        e: 'Do it in secret over the weekend without telling anyone',
+        f: 'Delegate it entirely to summer interns',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -1292,6 +1578,8 @@
         b: 'Just technical skills',
         c: 'Multiple paths valuing different types of impact',
         d: 'IC and management tracks with equivalence',
+        e: 'Base progression entirely on years of service at the company',
+        f: 'Make it a mysterious process that nobody understands',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Organization Strategy & Planning"]
     },
@@ -1301,6 +1589,8 @@
         b: 'Just minimal overhead',
         c: 'Correlation across service boundaries with sampling',
         d: 'Request flow visibility with tail-based sampling',
+        e: 'Only implement tracing for services that are currently failing',
+        f: 'Require developers to manually pass trace IDs in query parameters',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -1310,6 +1600,8 @@
         b: 'As high as possible',
         c: 'Based on customer needs with margin for dependencies',
         d: 'Derived from downstream requirements plus buffer',
+        e: 'Set them so low that they are literally impossible to breach',
+        f: 'Don\'t set SLAs, just tell people the platform is "best effort"',
         mmr: 365,
         tags: ["Reliability & Operations at Scale", "Organization Strategy & Planning"]
     },
@@ -1319,6 +1611,8 @@
         b: 'Just create content',
         c: 'Making information discoverable and kept current',
         d: 'Findability and freshness of documentation',
+        e: 'Forcing people to attend weekly multi-hour knowledge sharing seminars',
+        f: 'Preventing people from hoarding knowledge to protect their jobs',
         mmr: 360,
         tags: ["Communications & Stakeholder Management", "Culture & Team Effectiveness"]
     },
@@ -1328,6 +1622,8 @@
         b: 'Just formal training',
         c: 'Increasing scope with mentorship and feedback',
         d: 'Delegation with coaching and growth projects',
+        e: 'Give them the title but no actual authority or responsibilities',
+        f: 'Tell them to just "be more of a leader" without specific guidance',
         mmr: 370,
         tags: ["Technical Leadership & Influence", "Culture & Team Effectiveness"]
     },
@@ -1337,6 +1633,8 @@
         b: 'Just revenue focus',
         c: 'Fair access while protecting system stability',
         d: 'Quota allocation preventing abuse',
+        e: 'Ban IP addresses permanently after a single limit violation',
+        f: 'Make limits completely random to keep clients guessing',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Reliability & Operations at Scale"]
     },
@@ -1346,6 +1644,8 @@
         b: 'Just full integration',
         c: 'Tiered checks reflecting actual dependency health',
         d: 'Shallow and deep checks with circuit breakers',
+        e: 'Always return 200 OK regardless of actual system state',
+        f: 'Only check if the CPU temperature is below 90 degrees',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Strategic Architecture & Systems Design"]
     },
@@ -1355,6 +1655,8 @@
         b: 'Just years worked',
         c: 'Consistent delivery and helping others succeed',
         d: 'Track record of results and good decisions',
+        e: 'Criticize everyone else\'s code loudly during code reviews',
+        f: 'Write code that is so complicated nobody else can understand it',
         mmr: 360,
         tags: ["Technical Leadership & Influence"]
     },
@@ -1364,6 +1666,8 @@
         b: 'Just minimal retention',
         c: 'Balance compliance, cost, and analytical value',
         d: 'Legal requirements with business needs',
+        e: 'Delete everything older than 30 days to save on database costs',
+        f: 'Let individual developers decide what data they want to keep',
         mmr: 365,
         tags: ["Risk Management & Governance", "Organization Strategy & Planning"]
     },
@@ -1373,6 +1677,8 @@
         b: 'Just ensure compliance',
         c: 'Knowledge sharing and identifying risks early',
         d: 'Learning and risk mitigation',
+        e: 'Provide an arena for senior engineers to argue about minor details',
+        f: 'Create a massive backlog of unapproved designs to slow down work',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
@@ -1382,6 +1688,8 @@
         b: 'Just platform vision',
         c: 'Strategic roadmap informed by customer feedback',
         d: 'Vision balanced with user requirements',
+        e: 'Build exactly what the loudest customer wants immediately',
+        f: 'Never evolve the platform to ensure 100% backwards compatibility forever',
         mmr: 365,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1391,6 +1699,8 @@
         b: 'Just blame people',
         c: 'Understanding systemic factors and contributing conditions',
         d: 'Five whys to underlying causes',
+        e: 'Declare the root cause to be "human error" and move on quickly',
+        f: 'Blame temporary network glitches that can\'t be proven',
         mmr: 370,
         tags: ["Reliability & Operations at Scale", "Culture & Team Effectiveness"]
     },
@@ -1400,6 +1710,8 @@
         b: 'Just total flexibility',
         c: 'Standards for commodity, flexibility for differentiation',
         d: 'Paved roads for common paths',
+        e: 'Allow complete anarchy so everyone can be as innovative as possible',
+        f: 'Only allow innovation on weekends and holidays',
         mmr: 365,
         tags: ["Risk Management & Governance", "Culture & Team Effectiveness"]
     },
@@ -1409,6 +1721,8 @@
         b: 'Just team size',
         c: 'Domain boundaries and change patterns',
         d: 'Bounded contexts and team ownership',
+        e: 'Ensure every service name starts with a different letter of the alphabet',
+        f: 'Make boundaries based on which programming language is used',
         mmr: 375,
         tags: ["Strategic Architecture & Systems Design", "Culture & Team Effectiveness"]
     },
@@ -1418,6 +1732,8 @@
         b: 'Just service count',
         c: 'Coupling, cognitive load, and operational burden',
         d: 'Cyclomatic complexity and dependencies',
+        e: 'Measure how long it takes a new hire to make their first commit',
+        f: 'Weigh the printed source code on a scale',
         mmr: 370,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"]
     },
@@ -1427,6 +1743,8 @@
         b: 'Just minimal logs',
         c: 'Balance compliance needs with storage costs and privacy',
         d: 'Regulatory requirements with data protection',
+        e: 'Only log actions taken by administrators, not regular users',
+        f: 'Store audit logs in plain text on a publicly accessible server',
         mmr: 365,
         tags: ["Risk Management & Governance"]
     },
@@ -1436,6 +1754,8 @@
         b: 'Just ignore them',
         c: 'Maintain strategic focus while adapting tactics',
         d: 'Hold vision while adjusting execution',
+        e: 'Pivot the entire company strategy every time a competitor launches something',
+        f: 'Deny the competitors exist and refuse to look at their products',
         mmr: 370,
         tags: ["Organization Strategy & Planning", "Technical Leadership & Influence"]
     },
@@ -1445,6 +1765,8 @@
         b: 'Just test more',
         c: 'Strong engineering culture and automated guardrails',
         d: 'Quality built into process not inspected in',
+        e: 'Threaten to fire anyone who introduces a bug during crunch time',
+        f: 'Mandate mandatory overtime until quality improves',
         mmr: 375,
         tags: ["Culture & Team Effectiveness", "Platform & Developer Experience"]
     },
@@ -1454,6 +1776,8 @@
         b: 'Just meetings',
         c: 'Balance of technical work, mentorship, and strategic influence',
         d: 'Leverage through others and systems',
+        e: 'Writing code in isolation without talking to anyone',
+        f: 'Micromanaging junior developers\' syntax choices',
         mmr: 360,
         tags: ["Technical Leadership & Influence", "Organization Strategy & Planning"]
     },
@@ -1463,6 +1787,8 @@
         b: 'Just change control',
         c: 'Defense in depth with multiple failure prevention layers',
         d: 'Redundancy and progressive rollout',
+        e: 'Require the CEO to personally approve every deployment',
+        f: 'Only deploy code written by the most senior engineer',
         mmr: 375,
         tags: ["Reliability & Operations at Scale", "Risk Management & Governance"]
     },
@@ -1472,6 +1798,8 @@
         b: 'Just adoption rate',
         c: 'Self-service capability and operational stability',
         d: 'Developer experience and reliability metrics',
+        e: 'By how many marketing buzzwords it can honestly claim to support',
+        f: 'Ask the platform team if they feel mature',
         mmr: 370,
         tags: ["Platform & Developer Experience", "Organization Strategy & Planning"]
     },
@@ -1481,6 +1809,8 @@
         b: 'Just timezones',
         c: 'Balancing local requirements with global consistency',
         d: 'Data sovereignty with unified experience',
+        e: 'Translating all code comments into multiple languages',
+        f: 'Making sure the UI colors look good in every country',
         mmr: 380,
         tags: ["Strategic Architecture & Systems Design", "Risk Management & Governance"]
     },
@@ -1490,6 +1820,8 @@
         b: 'Just annual reviews',
         c: 'Consistently applied in decisions and recognition',
         d: 'Modeled in actions and rewarded explicitly',
+        e: 'Force everyone to recite them at the start of every daily standup',
+        f: 'Fire anyone who questions any aspect of the stated values',
         mmr: 365,
         tags: ["Culture & Team Effectiveness", "Technical Leadership & Influence"]
     },
@@ -1499,6 +1831,8 @@
         b: 'Just great engineers',
         c: 'Systems that make excellence easy and sustainable',
         d: 'Pit of success not path to failure',
+        e: 'Constantly berating developers for minor imperfections',
+        f: 'Never allowing any new technologies to be introduced',
         mmr: 370,
         tags: ["Culture & Team Effectiveness", "Platform & Developer Experience"]
     }

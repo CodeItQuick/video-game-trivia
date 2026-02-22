@@ -5,6 +5,8 @@
         b: 'High Text Machine Language',
         c: 'Hypertext Markup Language',
         d: 'Hyperlink and Text Markup Language',
+        e: 'Home Tool Markup Language',
+        f: 'Hyper Text Media Language',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -14,6 +16,8 @@
         b: 'To manage database connections',
         c: 'To style and layout web pages',
         d: 'To control page appearance',
+        e: 'To create server-side logic',
+        f: 'To structure web content',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -23,6 +27,8 @@
         b: '<!-- html comment -->',
         c: '//',
         d: '-- double dash',
+        e: '# hash symbol',
+        f: '% percent sign',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -32,6 +38,8 @@
         b: 'Automated Programming Integration',
         c: 'Application Programming Interface',
         d: 'Application Protocol Interface',
+        e: 'Applied Program Instruction',
+        f: 'Abstract Programming Integration',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -41,6 +49,8 @@
         b: 'Creating project documentation',
         c: 'Version control',
         d: 'Code collaboration',
+        e: 'Testing applications',
+        f: 'Deploying websites',
         mmr: 70,
         tags: ["Developer Tools & Workflow"]
     },
@@ -50,6 +60,8 @@
         b: 'The <link> element',
         c: '<a>',
         d: '<url>',
+        e: '<href>',
+        f: '<hyperlink>',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -59,6 +71,8 @@
         b: 'Simple Query Language',
         c: 'Structured Query Language',
         d: 'Sequential Query Language',
+        e: 'System Query Language',
+        f: 'Standardized Query Logic',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -68,6 +82,8 @@
         b: 'Django web framework',
         c: 'React',
         d: 'Node.js',
+        e: 'Ruby on Rails',
+        f: 'Laravel',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -77,6 +93,8 @@
         b: 'variable x = 5; keyword',
         c: 'let x = 5;',
         d: 'var x = 5;',
+        e: 'dim x = 5;',
+        f: 'int x = 5;',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -86,6 +104,8 @@
         b: 'Java Standard Object Notation',
         c: 'JavaScript Object Notation',
         d: 'JavaScript Serialized Notation',
+        e: 'Java Oriented Structured Notation',
+        f: 'JavaScript Open Network',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -95,6 +115,8 @@
         b: 'The POST method retrieves',
         c: 'GET',
         d: 'READ',
+        e: 'RETRIEVE',
+        f: 'SELECT',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -104,6 +126,8 @@
         b: 'To create navigation menus',
         c: 'To contain metadata and links to resources',
         d: 'To store page configuration',
+        e: 'To define the page title only',
+        f: 'To create the header section',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -113,6 +137,8 @@
         b: 'The number type',
         c: 'array',
         d: 'function',
+        e: 'object',
+        f: 'class',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -122,6 +148,8 @@
         b: 'Using # for classes',
         c: '.classname',
         d: 'class.classname',
+        e: '@classname',
+        f: '*classname',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -131,6 +159,8 @@
         b: 'git start command',
         c: 'git init',
         d: 'git create',
+        e: 'git new',
+        f: 'git begin',
         mmr: 65,
         tags: ["Developer Tools & Workflow"]
     },
@@ -140,6 +170,8 @@
         b: 'Data Object Management',
         c: 'Document Object Model',
         d: 'Document Oriented Model',
+        e: 'Dynamic Object Model',
+        f: 'Data Oriented Management',
         mmr: 55,
         tags: ["DOM & Browser APIs"]
     },
@@ -149,6 +181,8 @@
         b: 'The -> pointer symbol',
         c: '.',
         d: '[]',
+        e: '::',
+        f: '->',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -158,6 +192,8 @@
         b: 'New Project Module creator',
         c: 'Node Package Manager',
         d: 'Node Project Manager',
+        e: 'Node Programming Manager',
+        f: 'New Package Module',
         mmr: 70,
         tags: ["Developer Tools & Workflow"]
     },
@@ -167,6 +203,8 @@
         b: 'The <javascript> tag',
         c: '<script>',
         d: '<code>',
+        e: '<js>',
+        f: '<include>',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -176,6 +214,8 @@
         b: 'Using def keyword',
         c: 'function myFunction() {}',
         d: 'func myFunction() {}',
+        e: 'method myFunction() {}',
+        f: 'fn myFunction() {}',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -185,6 +225,8 @@
         b: 'The text-color property',
         c: 'color',
         d: 'text',
+        e: 'font-color',
+        f: 'text-style',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -194,6 +236,8 @@
         b: 'Internet Development Environment',
         c: 'Integrated Development Environment',
         d: 'Interactive Development Environment',
+        e: 'Internal Development Engine',
+        f: 'Integrated Design Environment',
         mmr: 55,
         tags: ["Developer Tools & Workflow"]
     },
@@ -203,6 +247,8 @@
         b: 'Using array() function call',
         c: 'let arr = [1, 2, 3];',
         d: 'let arr = Array(1, 2, 3);',
+        e: 'let arr = {1, 2, 3};',
+        f: 'let arr = new List(1, 2, 3);',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -212,6 +258,8 @@
         b: 'To define image dimensions',
         c: 'To provide alternative text for screen readers',
         d: 'To describe image for accessibility',
+        e: 'To set image alignment',
+        f: 'To add image title',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -221,6 +269,8 @@
         b: 'The double equals operator',
         c: '===',
         d: '==',
+        e: '=',
+        f: 'equals',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -230,6 +280,8 @@
         b: 'Using <css> tag',
         c: '<link rel="stylesheet" href="styles.css">',
         d: '<style src="styles.css">',
+        e: '<include type="css" href="styles.css">',
+        f: '<stylesheet src="styles.css">',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -239,6 +291,8 @@
         b: 'git stage files command',
         c: 'git add',
         d: 'git commit',
+        e: 'git push',
+        f: 'git include',
         mmr: 65,
         tags: ["Developer Tools & Workflow"]
     },
@@ -248,6 +302,8 @@
         b: 'Writes to system log files',
         c: 'Outputs information to the console',
         d: 'Prints to terminal',
+        e: 'Saves data to database',
+        f: 'Displays alert messages',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Developer Tools & Workflow"]
     },
@@ -257,6 +313,8 @@
         b: 'The <ol> ordered list',
         c: '<ul>',
         d: '<list>',
+        e: '<ulist>',
+        f: '<unordered>',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -266,6 +324,8 @@
         b: 'To skip to next function',
         c: 'To send a value back from the function',
         d: 'To output function result',
+        e: 'To loop back to start',
+        f: 'To break the function',
         mmr: 60,
         tags: ["Core Programming Concepts"]
     },
@@ -275,6 +335,8 @@
         b: 'The padding property',
         c: 'margin',
         d: 'spacing',
+        e: 'gap',
+        f: 'offset',
         mmr: 50,
         tags: ["Styling & Layout"]
     },
@@ -284,6 +346,8 @@
         b: 'The 192.168.1.1 address',
         c: '127.0.0.1',
         d: '0.0.0.0',
+        e: '10.0.0.1',
+        f: '255.255.255.0',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Developer Tools & Workflow"]
     },
@@ -293,6 +357,8 @@
         b: 'The let variable keyword',
         c: 'const',
         d: 'final',
+        e: 'constant',
+        f: 'immutable',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -302,6 +368,8 @@
         b: 'if x equals 5 then',
         c: 'if (x == 5) {}',
         d: 'if (x === 5) then {}',
+        e: 'if x == 5: {}',
+        f: 'if [x == 5] {}',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -311,6 +379,8 @@
         b: 'The <h6> smallest heading',
         c: '<h1>',
         d: '<head>',
+        e: '<heading>',
+        f: '<h0>',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -320,6 +390,8 @@
         b: 'div, span, section elements',
         c: 'content, padding, border, margin',
         d: 'width, height, padding, margin',
+        e: 'top, right, bottom, left',
+        f: 'inner, outer, border, spacing',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -329,6 +401,8 @@
         b: 'The append() array method',
         c: 'push()',
         d: 'append()',
+        e: 'insert()',
+        f: 'add()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -338,6 +412,8 @@
         b: 'To add navigation title',
         c: 'To set the browser tab/window title',
         d: 'To define page heading',
+        e: 'To create page header',
+        f: 'To set document name',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -347,6 +423,8 @@
         b: 'The centimeter unit',
         c: 'px',
         d: 'em',
+        e: 'pt',
+        f: 'all of the above',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -356,6 +434,8 @@
         b: 'Skips current iteration only',
         c: 'Exits the loop entirely',
         d: 'Stops loop execution',
+        e: 'Restarts the loop',
+        f: 'Continues to next loop',
         mmr: 60,
         tags: ["Core Programming Concepts"]
     },
@@ -365,6 +445,8 @@
         b: '404',
         c: '200',
         d: '201',
+        e: '302',
+        f: '500',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -374,6 +456,8 @@
         b: 'To declare variable',
         c: 'To refer to the current object',
         d: 'To reference parent scope',
+        e: 'To create new instance',
+        f: 'To access global scope',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -383,6 +467,8 @@
         b: 'text-weight',
         c: 'font-weight: bold',
         d: 'font-style: bold',
+        e: 'text-bold',
+        f: 'bold: true',
         mmr: 45,
         tags: ["Styling & Layout"]
     },
@@ -392,6 +478,8 @@
         b: 'A backup system',
         c: 'A storage location for project files and history',
         d: 'A code storage system',
+        e: 'A file server',
+        f: 'A cloud storage service',
         mmr: 60,
         tags: ["Developer Tools & Workflow"]
     },
@@ -401,6 +489,8 @@
         b: 'foreach',
         c: 'for',
         d: 'while',
+        e: 'loop',
+        f: 'iterate',
         mmr: 55,
         tags: ["Core Programming Concepts"]
     },
@@ -410,6 +500,8 @@
         b: '// comment',
         c: '/* comment */',
         d: '# comment',
+        e: '<!-- comment -->',
+        f: '-- comment',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -419,6 +511,8 @@
         b: 'class',
         c: 'id',
         d: 'key',
+        e: 'name',
+        f: 'unique',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -428,6 +522,8 @@
         b: 'Create, Remove, Display',
         c: 'Create, Read, Update, Delete',
         d: 'Create, Retrieve, Update, Delete',
+        e: 'Create, Remove, Update, Destroy',
+        f: 'Copy, Read, Update, Delete',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -437,6 +533,8 @@
         b: 'toLower()',
         c: 'toLowerCase()',
         d: 'toSmallCase()',
+        e: 'lower()',
+        f: 'lowerCase()',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -446,6 +544,8 @@
         b: 'To define structure',
         c: 'To specify which version of HTML is being used',
         d: 'To declare document type',
+        e: 'To set page encoding',
+        f: 'To import libraries',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -455,6 +555,8 @@
         b: 'align',
         c: 'text-align',
         d: 'alignment',
+        e: 'align-text',
+        f: 'text-position',
         mmr: 40,
         tags: ["Styling & Layout"]
     },
@@ -464,6 +566,8 @@
         b: '443',
         c: '80',
         d: '8080',
+        e: '8000',
+        f: '3000',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -473,6 +577,8 @@
         b: '&',
         c: '+',
         d: '.',
+        e: '++',
+        f: 'concat',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -482,6 +588,8 @@
         b: 'To create container',
         c: 'To define a division or section',
         d: 'To create page blocks',
+        e: 'To divide tables',
+        f: 'To separate paragraphs',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -491,6 +599,8 @@
         b: 'git save',
         c: 'git commit',
         d: 'git push',
+        e: 'git store',
+        f: 'git record',
         mmr: 65,
         tags: ["Developer Tools & Workflow"]
     },
@@ -500,6 +610,8 @@
         b: 'Logs errors',
         c: 'Pauses code execution for debugging',
         d: 'Creates breakpoint',
+        e: 'Starts debugging mode',
+        f: 'Opens developer tools',
         mmr: 70,
         tags: ["Developer Tools & Workflow"]
     },
@@ -509,6 +621,8 @@
         b: '<lb>',
         c: '<br>',
         d: '<newline>',
+        e: '<break>',
+        f: '<line>',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -518,6 +632,8 @@
         b: '.idname',
         c: '#idname',
         d: '@idname',
+        e: '&idname',
+        f: '*idname',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -527,6 +643,8 @@
         b: 'remove()',
         c: 'pop()',
         d: 'shift()',
+        e: 'delete()',
+        f: 'removeLast()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -536,6 +654,8 @@
         b: 'To improve SEO',
         c: 'To give meaning to the structure of web content',
         d: 'To describe content purpose',
+        e: 'To style content',
+        f: 'To speed up loading',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -545,6 +665,8 @@
         b: 'bg-color',
         c: 'background-color',
         d: 'bgcolor',
+        e: 'back-color',
+        f: 'color-background',
         mmr: 40,
         tags: ["Styling & Layout"]
     },
@@ -554,6 +676,8 @@
         b: 'New Array',
         c: 'Not a Number',
         d: 'No Available Number',
+        e: 'Null and None',
+        f: 'Not a Name',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -563,6 +687,8 @@
         b: 'css',
         c: 'style',
         d: 'class',
+        e: 'styles',
+        f: 'inline',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -572,6 +698,8 @@
         b: 'To make decisions',
         c: 'To repeat code a specific number of times',
         d: 'To iterate through arrays',
+        e: 'To create functions',
+        f: 'To handle errors',
         mmr: 55,
         tags: ["Core Programming Concepts"]
     },
@@ -581,6 +709,8 @@
         b: 'toInt()',
         c: 'parseInt()',
         d: 'Number()',
+        e: 'int()',
+        f: 'convertInt()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -590,6 +720,8 @@
         b: 'let obj = (name)',
         c: 'let obj = {name: "John"}',
         d: 'let obj = [name: "John"]',
+        e: 'let obj = <name: "John">',
+        f: 'let obj = new {name: "John"}',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -599,6 +731,8 @@
         b: 'margin',
         c: 'padding',
         d: 'border',
+        e: 'spacing',
+        f: 'inner-space',
         mmr: 50,
         tags: ["Styling & Layout"]
     },
@@ -608,6 +742,8 @@
         b: 'To format text',
         c: 'To collect user input',
         d: 'To submit data',
+        e: 'To create tables',
+        f: 'To display data',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -617,6 +753,8 @@
         b: '&',
         c: '&&',
         d: 'AND',
+        e: 'and',
+        f: '||',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -626,6 +764,8 @@
         b: 'Unified Locator',
         c: 'Uniform Resource Locator',
         d: 'Universal Resource Locator',
+        e: 'Unique Resource Link',
+        f: 'Universal Reference Link',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -635,6 +775,8 @@
         b: '<row>',
         c: '<tr>',
         d: '<td>',
+        e: '<trow>',
+        f: '<table-row>',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -644,6 +786,8 @@
         b: 'To end loop',
         c: 'To specify code to run if condition is false',
         d: 'To handle alternative cases',
+        e: 'To create new conditions',
+        f: 'To exit functions',
         mmr: 50,
         tags: ["Core Programming Concepts"]
     },
@@ -653,6 +797,8 @@
         b: 'text-size',
         c: 'font-size',
         d: 'size',
+        e: 'text-scale',
+        f: 'font-scale',
         mmr: 40,
         tags: ["Styling & Layout"]
     },
@@ -662,6 +808,8 @@
         b: 'A function',
         c: 'A container for storing data values',
         d: 'A data placeholder',
+        e: 'A loop structure',
+        f: 'A constant value',
         mmr: 45,
         tags: ["Core Programming Concepts"]
     },
@@ -671,6 +819,8 @@
         b: 'size()',
         c: 'length',
         d: 'count',
+        e: 'strlen()',
+        f: 'getLength()',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -680,6 +830,8 @@
         b: 'To display output',
         c: 'To create an input field for user data',
         d: 'To define form fields',
+        e: 'To show text',
+        f: 'To create buttons',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -689,6 +841,8 @@
         b: 'text-style',
         c: 'font-style: italic',
         d: 'text-italic: true',
+        e: 'font-italic',
+        f: 'style-italic',
         mmr: 45,
         tags: ["Styling & Layout"]
     },
@@ -698,6 +852,8 @@
         b: 'Exits loop',
         c: 'Skips to the next iteration',
         d: 'Restarts the loop',
+        e: 'Pauses the loop',
+        f: 'Breaks the loop',
         mmr: 60,
         tags: ["Core Programming Concepts"]
     },
@@ -707,6 +863,8 @@
         b: 'git state',
         c: 'git status',
         d: 'git info',
+        e: 'git show',
+        f: 'git check',
         mmr: 60,
         tags: ["Developer Tools & Workflow"]
     },
@@ -716,6 +874,8 @@
         b: 'function myFunc[param]',
         c: 'function myFunc(param) {}',
         d: 'function myFunc{param}',
+        e: 'function myFunc<param>',
+        f: 'function myFunc:param',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -725,6 +885,8 @@
         b: '<image>',
         c: '<img>',
         d: '<pic>',
+        e: '<photo>',
+        f: '<picture>',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -734,6 +896,8 @@
         b: 'Checks type',
         c: 'Returns the data type of a variable',
         d: 'Checks variable type',
+        e: 'Converts data types',
+        f: 'Validates types',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -743,6 +907,8 @@
         b: 'show',
         c: 'display',
         d: 'visibility',
+        e: 'visible',
+        f: 'hidden',
         mmr: 50,
         tags: ["Styling & Layout"]
     },
@@ -752,6 +918,8 @@
         b: 'To test code',
         c: 'To handle errors',
         d: 'To trap exceptions',
+        e: 'To debug code',
+        f: 'To validate input',
         mmr: 70,
         tags: ["Core Programming Concepts"]
     },
@@ -761,6 +929,8 @@
         b: 'prepend()',
         c: 'unshift()',
         d: 'push()',
+        e: 'addFirst()',
+        f: 'insertFirst()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -770,6 +940,8 @@
         b: 'POST',
         c: 'GET',
         d: 'SUBMIT',
+        e: 'PUT',
+        f: 'SEND',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -779,6 +951,8 @@
         b: '<para>',
         c: '<p>',
         d: '<text>',
+        e: '<paragraph>',
+        f: '<pg>',
         mmr: 40,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -788,6 +962,8 @@
         b: 'To add animations',
         c: 'To create flexible layouts',
         d: 'To arrange items flexibly',
+        e: 'To style text',
+        f: 'To create grids',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -797,6 +973,8 @@
         b: '!=',
         c: '!==',
         d: '<>',
+        e: '=/=',
+        f: '!eq',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -806,6 +984,8 @@
         b: 'Styles clicked',
         c: 'Styles elements when mouse is over them',
         d: 'Styles on mouse interaction',
+        e: 'Styles on focus',
+        f: 'Styles on click',
         mmr: 55,
         tags: ["Styling & Layout", "DOM & Browser APIs"]
     },
@@ -815,6 +995,8 @@
         b: 'concat()',
         c: 'join()',
         d: 'combine()',
+        e: 'merge()',
+        f: 'toString()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -824,6 +1006,8 @@
         b: 'To add link',
         c: 'To create a clickable button',
         d: 'To add interactive control',
+        e: 'To submit forms',
+        f: 'To create input fields',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -833,6 +1017,8 @@
         b: 'outline',
         c: 'border',
         d: 'frame',
+        e: 'edge',
+        f: 'line',
         mmr: 40,
         tags: ["Styling & Layout"]
     },
@@ -842,6 +1028,8 @@
         b: 'The array size',
         c: 'The position of an element in the array',
         d: 'The element number',
+        e: 'The array length',
+        f: 'The element value',
         mmr: 50,
         tags: ["Core Programming Concepts"]
     },
@@ -851,6 +1039,8 @@
         b: 'title',
         c: 'alt',
         d: 'text',
+        e: 'caption',
+        f: 'description',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -860,6 +1050,8 @@
         b: 'Creates instance',
         c: 'Creates a new object instance',
         d: 'Allocates new object',
+        e: 'Declares new variable',
+        f: 'Defines new class',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -869,6 +1061,8 @@
         b: 'layer',
         c: 'z-index',
         d: 'stack-order',
+        e: 'depth',
+        f: 'order',
         mmr: 60,
         tags: ["Styling & Layout"]
     },
@@ -878,6 +1072,8 @@
         b: 'To handle async',
         c: 'To be executed after another function completes',
         d: 'To handle function results',
+        e: 'To return values',
+        f: 'To loop through data',
         mmr: 75,
         tags: ["Core Programming Concepts"]
     },
@@ -887,6 +1083,8 @@
         b: 'stringify()',
         c: 'toString()',
         d: 'toText()',
+        e: 'asString()',
+        f: 'convertString()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -896,6 +1094,8 @@
         b: 'To add caption',
         c: 'To define a label for an input element',
         d: 'To describe form fields',
+        e: 'To create text',
+        f: 'To name forms',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -905,6 +1105,8 @@
         b: 'round',
         c: 'border-radius',
         d: 'corner-radius',
+        e: 'roundness',
+        f: 'curve',
         mmr: 50,
         tags: ["Styling & Layout"]
     },
@@ -914,6 +1116,8 @@
         b: 'Sorts array',
         c: 'Adds or removes elements',
         d: 'Modifies array contents',
+        e: 'Splits array',
+        f: 'Joins arrays',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -923,6 +1127,8 @@
         b: '200',
         c: '404',
         d: '400',
+        e: '500',
+        f: '403',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -932,6 +1138,8 @@
         b: 'To create section',
         c: 'To inline-style a part of text',
         d: 'To group inline elements',
+        e: 'To create paragraphs',
+        f: 'To add line breaks',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Styling & Layout"]
     },
@@ -941,6 +1149,8 @@
         b: '+=1',
         c: '++',
         d: 'incr',
+        e: '+1',
+        f: 'increment',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -950,6 +1160,8 @@
         b: 'To set source',
         c: 'To specify the source file path',
         d: 'To define resource location',
+        e: 'To link stylesheets',
+        f: 'To import scripts',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -959,6 +1171,8 @@
         b: 'text-spacing',
         c: 'line-height',
         d: 'line-space',
+        e: 'line-spacing',
+        f: 'row-height',
         mmr: 55,
         tags: ["Styling & Layout"]
     },
@@ -968,6 +1182,8 @@
         b: 'Sorts array',
         c: 'Creates a new array with elements that pass a test',
         d: 'Selects matching elements',
+        e: 'Removes duplicates',
+        f: 'Searches array',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -977,6 +1193,8 @@
         b: '<dropdown>',
         c: '<select>',
         d: '<option>',
+        e: '<list>',
+        f: '<menu>',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -986,6 +1204,8 @@
         b: 'To filter array',
         c: 'To create a new array by transforming each element',
         d: 'To iterate and transform',
+        e: 'To sort array',
+        f: 'To combine arrays',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -995,6 +1215,8 @@
         b: 'pointer',
         c: 'cursor',
         d: 'mouse',
+        e: 'hand',
+        f: 'arrow',
         mmr: 50,
         tags: ["Styling & Layout", "DOM & Browser APIs"]
     },
@@ -1004,6 +1226,8 @@
         b: 'To load faster',
         c: 'To make websites work on different screen sizes',
         d: 'To optimize for mobile',
+        e: 'To improve SEO',
+        f: 'To add animations',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1013,6 +1237,8 @@
         b: 'strip()',
         c: 'trim()',
         d: 'clean()',
+        e: 'removeSpaces()',
+        f: 'trimWhitespace()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1022,6 +1248,8 @@
         b: 'Validates input',
         c: 'Pre-selects a checkbox or radio button',
         d: 'Sets default selection',
+        e: 'Enables input',
+        f: 'Marks as complete',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1031,6 +1259,8 @@
         b: 'text-style',
         c: 'text-decoration',
         d: 'decoration',
+        e: 'underline',
+        f: 'text-format',
         mmr: 50,
         tags: ["Styling & Layout"]
     },
@@ -1040,6 +1270,8 @@
         b: 'To decrease size',
         c: 'To reduce an array to a single value',
         d: 'To combine array elements',
+        e: 'To filter elements',
+        f: 'To minimize array',
         mmr: 75,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1049,6 +1281,8 @@
         b: '<nl>',
         c: '<ol>',
         d: '<ul>',
+        e: '<nlist>',
+        f: '<numberedlist>',
         mmr: 45,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1058,6 +1292,8 @@
         b: 'Creates async code',
         c: 'Declares an asynchronous function',
         d: 'Creates promise function',
+        e: 'Makes code run faster',
+        f: 'Enables multithreading',
         mmr: 80,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1067,6 +1303,8 @@
         b: 'size',
         c: 'width',
         d: 'w',
+        e: 'dimension',
+        f: 'wide',
         mmr: 40,
         tags: ["Styling & Layout"]
     },
@@ -1076,6 +1314,8 @@
         b: 'To count elements',
         c: 'To return the first element that matches a condition',
         d: 'To search for values',
+        e: 'To find all matches',
+        f: 'To locate index',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1085,6 +1325,8 @@
         b: 'mandatory',
         c: 'required',
         d: 'mustfill',
+        e: 'needed',
+        f: 'force',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1094,6 +1336,8 @@
         b: 'Create animations',
         c: 'Create two-dimensional layouts',
         d: 'Create grid structures',
+        e: 'Create tables',
+        f: 'Create flexboxes',
         mmr: 75,
         tags: ["Styling & Layout"]
     },
@@ -1103,6 +1347,8 @@
         b: 'contains()',
         c: 'includes()',
         d: 'has()',
+        e: 'exists()',
+        f: 'find()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1112,6 +1358,8 @@
         b: 'To add button',
         c: 'To define navigation links',
         d: 'To create menu',
+        e: 'To create header',
+        f: 'To add sidebar',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1121,6 +1369,8 @@
         b: 'transparent',
         c: 'opacity',
         d: 'alpha',
+        e: 'transparency',
+        f: 'visibility',
         mmr: 55,
         tags: ["Styling & Layout"]
     },
@@ -1130,6 +1380,8 @@
         b: 'Counts elements',
         c: 'Tests if all elements pass a condition',
         d: 'Validates all elements',
+        e: 'Loops through array',
+        f: 'Checks each element',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1139,6 +1391,8 @@
         b: '<bottom>',
         c: '<footer>',
         d: '<foot>',
+        e: '<end>',
+        f: '<base>',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1148,6 +1402,8 @@
         b: 'To change colors',
         c: 'To animate changes to CSS properties',
         d: 'To create smooth effects',
+        e: 'To add movement',
+        f: 'To transform elements',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1157,6 +1413,8 @@
         b: 'backward()',
         c: 'reverse()',
         d: 'flip()',
+        e: 'invert()',
+        f: 'turnAround()',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1166,6 +1424,8 @@
         b: 'Sets hint',
         c: 'Displays hint text in input field',
         d: 'Shows example text',
+        e: 'Sets default value',
+        f: 'Creates label',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1175,6 +1435,8 @@
         b: 'align-items',
         c: 'justify-content',
         d: 'align-content',
+        e: 'flex-align',
+        f: 'main-align',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1184,6 +1446,8 @@
         b: 'Checks elements',
         c: 'Tests if at least one element passes a condition',
         d: 'Finds matching elements',
+        e: 'Counts some elements',
+        f: 'Selects partial array',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1193,6 +1457,8 @@
         b: '<content>',
         c: '<main>',
         d: '<body>',
+        e: '<article>',
+        f: '<section>',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1202,6 +1468,8 @@
         b: 'To play media',
         c: 'To apply styles based on device characteristics',
         d: 'To detect screen size',
+        e: 'To load images',
+        f: 'To optimize performance',
         mmr: 75,
         tags: ["Styling & Layout"]
     },
@@ -1211,6 +1479,8 @@
         b: 'order()',
         c: 'sort()',
         d: 'arrange()',
+        e: 'organize()',
+        f: 'sequence()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1220,6 +1490,8 @@
         b: 'Hides element',
         c: 'Disables an input element',
         d: 'Makes element inactive',
+        e: 'Removes element',
+        f: 'Locks element',
         mmr: 50,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1229,6 +1501,8 @@
         b: 'justify-content',
         c: 'align-items',
         d: 'align-content',
+        e: 'cross-align',
+        f: 'flex-cross',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1238,6 +1512,8 @@
         b: 'Cuts array',
         c: 'Returns a shallow copy of a portion of an array',
         d: 'Extracts array section',
+        e: 'Removes elements',
+        f: 'Splits array',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1247,6 +1523,8 @@
         b: '<content>',
         c: '<article>',
         d: '<post>',
+        e: '<blog>',
+        f: '<story>',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1256,6 +1534,8 @@
         b: 'To change colors',
         c: 'To apply 2D or 3D transformations',
         d: 'To modify element shape',
+        e: 'To animate elements',
+        f: 'To resize elements',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1265,6 +1545,8 @@
         b: 'findIndex()',
         c: 'indexOf()',
         d: 'getIndex()',
+        e: 'locate()',
+        f: 'position()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1274,6 +1556,8 @@
         b: 'Hides input',
         c: 'Makes the input field read-only',
         d: 'Prevents editing',
+        e: 'Disables input',
+        f: 'Locks field',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1283,6 +1567,8 @@
         b: 'direction',
         c: 'flex-direction',
         d: 'flex-flow',
+        e: 'item-direction',
+        f: 'flex-align',
         mmr: 65,
         tags: ["Styling & Layout"]
     },
@@ -1292,6 +1578,8 @@
         b: 'Counts elements',
         c: 'Merges two or more arrays',
         d: 'Combines multiple arrays',
+        e: 'Adds elements',
+        f: 'Joins strings',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1301,6 +1589,8 @@
         b: '<div>',
         c: '<section>',
         d: '<segment>',
+        e: '<part>',
+        f: '<block>',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1310,6 +1600,8 @@
         b: 'To create borders',
         c: 'To add shadow effects to elements',
         d: 'To create drop shadows',
+        e: 'To add blur',
+        f: 'To create depth',
         mmr: 60,
         tags: ["Styling & Layout"]
     },
@@ -1319,6 +1611,8 @@
         b: 'typeof',
         c: 'Array.isArray()',
         d: 'isArray()',
+        e: 'checkArray()',
+        f: 'instanceof Array',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1328,6 +1622,8 @@
         b: 'Sets max width',
         c: 'Limits the number of characters',
         d: 'Restricts character count',
+        e: 'Controls input size',
+        f: 'Sets field length',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1337,6 +1633,8 @@
         b: 'wrap',
         c: 'flex-wrap',
         d: 'wrap-items',
+        e: 'item-wrap',
+        f: 'flex-break',
         mmr: 65,
         tags: ["Styling & Layout"]
     },
@@ -1346,6 +1644,8 @@
         b: 'Adds elements',
         c: 'Fills elements with a static value',
         d: 'Populates with value',
+        e: 'Replaces all items',
+        f: 'Creates full array',
         mmr: 65,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1355,6 +1655,8 @@
         b: '<side>',
         c: '<aside>',
         d: '<sidebar>',
+        e: '<extra>',
+        f: '<secondary>',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1364,6 +1666,8 @@
         b: 'To load images',
         c: 'To create keyframe-based animations',
         d: 'To animate with steps',
+        e: 'To add transitions',
+        f: 'To move elements',
         mmr: 75,
         tags: ["Styling & Layout"]
     },
@@ -1373,6 +1677,8 @@
         b: 'new Array[]',
         c: 'Array(length)',
         d: 'new Array(length)',
+        e: 'createArray(length)',
+        f: 'makeArray(length)',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1382,6 +1688,8 @@
         b: 'Auto-fills forms',
         c: 'Enables or disables autocomplete',
         d: 'Controls form completion',
+        e: 'Validates input',
+        f: 'Suggests values',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1391,6 +1699,8 @@
         b: 'position',
         c: 'order',
         d: 'sequence',
+        e: 'index',
+        f: 'rank',
         mmr: 65,
         tags: ["Styling & Layout"]
     },
@@ -1400,6 +1710,8 @@
         b: 'Removes elements',
         c: 'Flattens nested arrays',
         d: 'Unnests array layers',
+        e: 'Combines arrays',
+        f: 'Simplifies structure',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1409,6 +1721,8 @@
         b: '<top>',
         c: '<header>',
         d: '<head>',
+        e: '<heading>',
+        f: '<banner>',
         mmr: 55,
         tags: ["Web Fundamentals & Syntax"]
     },
@@ -1418,6 +1732,8 @@
         b: 'A local server',
         c: 'A way to store data in the browser',
         d: 'Client-side data storage',
+        e: 'A database',
+        f: 'A cache system',
         mmr: 70,
         tags: ["DOM & Browser APIs"]
     },
@@ -1427,6 +1743,8 @@
         b: 'duplicate()',
         c: 'repeat()',
         d: 'replicate()',
+        e: 'multiply()',
+        f: 'copy()',
         mmr: 60,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     },
@@ -1436,6 +1754,8 @@
         b: 'Adds styling',
         c: 'Specifies a regex for input validation',
         d: 'Validates with expression',
+        e: 'Creates template',
+        f: 'Sets format',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "DOM & Browser APIs"]
     },
@@ -1445,6 +1765,8 @@
         b: 'flex-expand',
         c: 'flex-grow',
         d: 'grow',
+        e: 'expand',
+        f: 'flex-size',
         mmr: 70,
         tags: ["Styling & Layout"]
     },
@@ -1454,6 +1776,8 @@
         b: 'Imports arrays',
         c: 'Creates an array from an array-like object',
         d: 'Converts to array',
+        e: 'Clones arrays',
+        f: 'Generates arrays',
         mmr: 70,
         tags: ["Web Fundamentals & Syntax", "Core Programming Concepts"]
     }

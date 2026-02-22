@@ -7,6 +7,8 @@ const seniorDevQuestions = [
         b: 'To minimize complexity',
         c: 'To align software design with business domain',
         d: 'To model software around core business concepts',
+        e: 'To guarantee faster deployment cycles',
+        f: 'To eliminate the need for QA testing',
         mmr: 250,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -16,6 +18,8 @@ const seniorDevQuestions = [
         b: 'Speed versus accuracy',
         c: 'You can only guarantee two of: Consistency, Availability, Partition tolerance',
         d: 'In network partitions, choose between consistency and availability',
+        e: 'Bandwidth versus storage capacity',
+        f: 'Cost versus user experience',
         mmr: 280,
         tags: ["Distributed Systems & Scalability"]
     },
@@ -25,6 +29,8 @@ const seniorDevQuestions = [
         b: 'To restrict API rates',
         c: 'To define clear boundaries where domain models apply',
         d: 'To separate different business domains with explicit boundaries',
+        e: 'To limit the number of microservices',
+        f: 'To define network security boundaries',
         mmr: 270,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -34,6 +40,8 @@ const seniorDevQuestions = [
         b: 'Choreography needs brokers',
         c: 'Orchestration has central control, choreography uses event-driven coordination',
         d: 'Orchestration uses coordinator, choreography relies on decentralized events',
+        e: 'Orchestration requires a database, choreography does not',
+        f: 'Orchestration is synchronous, choreography is purely manual',
         mmr: 290,
         tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
@@ -43,6 +51,8 @@ const seniorDevQuestions = [
         b: 'Reduced storage needs',
         c: 'Complete audit trail and ability to rebuild state',
         d: 'Immutable history allowing temporal queries and replay',
+        e: 'It completely eliminates database locks',
+        f: 'It reduces the complexity of data querying',
         mmr: 285,
         tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
@@ -52,6 +62,8 @@ const seniorDevQuestions = [
         b: 'Hardening security',
         c: 'Gradually migrating legacy systems',
         d: 'Replacing old systems piece by piece',
+        e: 'Shutting down rogue processes automatically',
+        f: 'Limiting network traffic from malicious IPs',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
@@ -61,6 +73,8 @@ const seniorDevQuestions = [
         b: 'To reduce latency',
         c: 'To manage distributed transactions with compensating actions',
         d: 'To coordinate long-running business processes across services',
+        e: 'To aggregate logs from multiple services',
+        f: 'To provide real-time user metrics',
         mmr: 295,
         tags: ["Distributed Systems & Scalability", "Microservices & Service Communication"]
     },
@@ -70,6 +84,8 @@ const seniorDevQuestions = [
         b: 'Database timing limits',
         c: 'When order of operations matters and creates hidden dependencies',
         d: 'When execution sequence creates implicit dependencies',
+        e: 'When systems share the same database clock',
+        f: 'When deployment times are strictly synchronized',
         mmr: 265,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -79,6 +95,8 @@ const seniorDevQuestions = [
         b: 'Handling storage space',
         c: 'Maintaining agreement in presence of failures and network partitions',
         d: 'Achieving consistency while tolerating node failures',
+        e: 'They require excessive disk space on all nodes',
+        f: 'They cannot work over wireless networks',
         mmr: 300,
         tags: ["Distributed Systems & Scalability"]
     },
@@ -88,6 +106,8 @@ const seniorDevQuestions = [
         b: 'To cache API calls',
         c: 'To ensure reliable event publishing in distributed systems',
         d: 'To atomically update database and publish events',
+        e: 'To store email notifications offline',
+        f: 'To backup database schemas hourly',
         mmr: 285,
         tags: ["Data Management & Persistence", "Resilience & Reliability", "Integration & Messaging"]
     },
@@ -97,6 +117,8 @@ const seniorDevQuestions = [
         b: 'Their vendor support',
         c: 'When conflicts are detected and handled',
         d: 'Pessimistic locks immediately, optimistic checks at commit',
+        e: 'Pessimistic assumes network works, optimistic assumes failure',
+        f: 'Pessimistic uses TCP, optimistic uses UDP',
         mmr: 270,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -106,6 +128,8 @@ const seniorDevQuestions = [
         b: 'Simplified deployment',
         c: 'Isolates business logic from external dependencies',
         d: 'Enables testing without external systems',
+        e: 'It forces the use of six different components',
+        f: 'It ensures maximum database throughput',
         mmr: 275,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -115,6 +139,8 @@ const seniorDevQuestions = [
         b: 'CPU throttling method',
         c: 'Flow control mechanism to prevent overwhelming consumers',
         d: 'Signaling mechanism when consumers cannot keep up',
+        e: 'It compresses data over slow networks',
+        f: 'It forces synchronous execution of threads',
         mmr: 280,
         tags: ["Resilience & Reliability", "Observability & Performance"]
     },
@@ -124,6 +150,8 @@ const seniorDevQuestions = [
         b: 'To minimize storage',
         c: 'To enforce invariants and control access to domain entities',
         d: 'To serve as consistency boundary for entity clusters',
+        e: 'To connect to root DNS servers directly',
+        f: 'To provide administrative access to the database',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
@@ -133,6 +161,8 @@ const seniorDevQuestions = [
         b: 'Throughput measures volume',
         c: 'Latency is time per request, throughput is requests per time',
         d: 'Latency measures delay, throughput measures capacity',
+        e: 'Latency is for CPU, throughput is for memory',
+        f: 'Latency is infinite, throughput is finite',
         mmr: 260,
         tags: ["Observability & Performance"]
     },
@@ -142,6 +172,8 @@ const seniorDevQuestions = [
         b: 'Increased costs',
         c: 'Handling temporary inconsistent states in application logic',
         d: 'Designing applications tolerant of stale data',
+        e: 'Eliminating network latency entirely',
+        f: 'Preventing users from making read requests',
         mmr: 285,
         tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
@@ -151,6 +183,8 @@ const seniorDevQuestions = [
         b: 'To enhance security',
         c: 'To translate between different domain models',
         d: 'To protect domain model from external system influences',
+        e: 'To encrypt passwords before database insertion',
+        f: 'To block SQL injection attacks automatically',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -160,6 +194,8 @@ const seniorDevQuestions = [
         b: 'Reduced storage needs',
         c: 'Optimized read and write models separately',
         d: 'Independent scaling of queries and commands',
+        e: 'It automatically generates REST endpoints',
+        f: 'It removes the need for object-relational mapping',
         mmr: 290,
         tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
@@ -169,6 +205,8 @@ const seniorDevQuestions = [
         b: 'A specialized deploy method',
         c: 'Isolating resources to prevent cascading failures',
         d: 'Partitioning resources to contain failures',
+        e: 'Combining all services into a single monolith',
+        f: 'Storing backups on redundant tape drives',
         mmr: 285,
         tags: ["Resilience & Reliability", "Microservices & Service Communication"]
     },
@@ -178,6 +216,8 @@ const seniorDevQuestions = [
         b: 'To monitor storage use',
         c: 'To track requests across service boundaries',
         d: 'To correlate requests across distributed systems',
+        e: 'To identify physical wire locations in data centers',
+        f: 'To backup user data incrementally',
         mmr: 275,
         tags: ["Observability & Performance"]
     },
@@ -187,6 +227,8 @@ const seniorDevQuestions = [
         b: 'Slow query speeds',
         c: 'Maintaining consistency across service databases',
         d: 'Achieving data consistency without shared databases',
+        e: 'Finding database drivers for each service',
+        f: 'Writing SQL queries for NoSQL databases',
         mmr: 290,
         tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
@@ -196,6 +238,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To extend functionality without modifying main application',
         d: 'To deploy helper processes alongside main container',
+        e: 'To add wheels to server racks',
+        f: 'To run background virus scans',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Deployment & Operations (DevOps)"]
     },
@@ -205,6 +249,8 @@ const seniorDevQuestions = [
         b: 'Faster app performance',
         c: 'Predictable deployments and easier rollbacks',
         d: 'Eliminates configuration drift and state management',
+        e: 'It prevents any future code updates',
+        f: 'It makes the hardware physically immutable',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -214,6 +260,8 @@ const seniorDevQuestions = [
         b: 'To test performance',
         c: 'To proactively discover system weaknesses',
         d: 'To build confidence in system resilience',
+        e: 'To cause permanent data loss',
+        f: 'To randomly fire employees',
         mmr: 285,
         tags: ["Resilience & Reliability"]
     },
@@ -223,6 +271,8 @@ const seniorDevQuestions = [
         b: 'Varying cost levels',
         c: 'Horizontal splits rows, vertical splits columns',
         d: 'Horizontal shards data, vertical decomposes tables',
+        e: 'Horizontal is for memory, vertical is for disk',
+        f: 'Horizontal uses SQL, vertical uses NoSQL',
         mmr: 265,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -232,6 +282,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To prevent cascading failures by failing fast',
         d: 'To stop calling failing services temporarily',
+        e: 'To physically cut power to servers',
+        f: 'To block all internet access automatically',
         mmr: 280,
         tags: ["Resilience & Reliability"]
     },
@@ -241,6 +293,8 @@ const seniorDevQuestions = [
         b: 'Slow network speeds',
         c: 'Cache invalidation and consistency',
         d: 'Coordinating cache updates across nodes',
+        e: 'Finding enough RAM to hold the entire internet',
+        f: 'Using tape drives for fast retrieval',
         mmr: 275,
         tags: ["Distributed Systems & Scalability", "Observability & Performance"]
     },
@@ -250,6 +304,8 @@ const seniorDevQuestions = [
         b: 'To store app data',
         c: 'To offload common client connectivity tasks',
         d: 'To proxy network calls with additional functionality',
+        e: 'To negotiate API contracts with third parties',
+        f: 'To automatically translate languages in transit',
         mmr: 280,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -259,6 +315,8 @@ const seniorDevQuestions = [
         b: 'Lower infrastructure costs',
         c: 'Using optimal database for each service need',
         d: 'Matching storage technology to data characteristics',
+        e: 'Writing code in ten different programming languages',
+        f: 'Storing data on floppy disks exclusively',
         mmr: 275,
         tags: ["Data Management & Persistence", "Microservices & Service Communication"]
     },
@@ -268,6 +326,8 @@ const seniorDevQuestions = [
         b: 'To deploy services',
         c: 'To manage service-to-service communication',
         d: 'To provide infrastructure for inter-service networking',
+        e: 'To physically wire servers together',
+        f: 'To block internal network traffic completely',
         mmr: 290,
         tags: ["Microservices & Service Communication", "Deployment & Operations (DevOps)"]
     },
@@ -277,6 +337,8 @@ const seniorDevQuestions = [
         b: 'High storage needs',
         c: 'Debugging and tracing event flows',
         d: 'Understanding system behavior from events',
+        e: 'Finding a fast enough hard drive',
+        f: 'Writing SQL for event streams',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Observability & Performance"]
     },
@@ -286,6 +348,8 @@ const seniorDevQuestions = [
         b: 'To conserve bandwidth',
         c: 'To handle transient failures without overwhelming services',
         d: 'To recover from temporary failures gracefully',
+        e: 'To crash the server faster',
+        f: 'To infinitely retry without limits',
         mmr: 270,
         tags: ["Resilience & Reliability"]
     },
@@ -295,6 +359,8 @@ const seniorDevQuestions = [
         b: 'Different tool needs',
         c: 'Reactive responds to issues, proactive predicts them',
         d: 'Reactive waits for alerts, proactive anticipates problems',
+        e: 'Reactive uses more CPU, proactive uses more memory',
+        f: 'Reactive is for testing, proactive is for production',
         mmr: 265,
         tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
@@ -304,6 +370,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Decoupling deployment from release',
         d: 'Enabling gradual feature rollouts and A/B testing',
+        e: 'Making code run 10x faster automatically',
+        f: 'Completely eliminating bugs',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -313,6 +381,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage needs',
         c: 'To make incompatible interfaces work together',
         d: 'To convert one interface to match another',
+        e: 'To physically plug cables into servers',
+        f: 'To supply power to the database',
         mmr: 260,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -322,6 +392,8 @@ const seniorDevQuestions = [
         b: 'Increased storage costs',
         c: 'Maintaining backward and forward compatibility',
         d: 'Supporting multiple schema versions simultaneously',
+        e: 'Finding the right ORM to use',
+        f: 'Deleting old columns as quickly as possible',
         mmr: 280,
         tags: ["Data Management & Persistence"]
     },
@@ -331,6 +403,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To trace requests across distributed systems',
         d: 'To link related operations in distributed flows',
+        e: 'To encrypt data in transit',
+        f: 'To compress log files automatically',
         mmr: 270,
         tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
@@ -340,6 +414,8 @@ const seniorDevQuestions = [
         b: 'Reduced infrastructure costs',
         c: 'Automated production releases without manual approval',
         d: 'Every commit goes to production automatically',
+        e: 'It completely bypasses QA testing',
+        f: 'It ensures perfect code quality',
         mmr: 275,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -349,6 +425,8 @@ const seniorDevQuestions = [
         b: 'To improve security',
         c: 'To pre-compute and cache query results',
         d: 'To store denormalized read-optimized data',
+        e: 'To make the database look prettier',
+        f: 'To hide data from unauthorized users',
         mmr: 275,
         tags: ["Data Management & Persistence", "Observability & Performance"]
     },
@@ -358,6 +436,8 @@ const seniorDevQuestions = [
         b: 'Large storage needs',
         c: 'Handling lock holder failures and deadlocks',
         d: 'Ensuring lock safety across network partitions',
+        e: 'Finding enough keys for the locks',
+        f: 'Storing lock files on floppy disks',
         mmr: 290,
         tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
@@ -367,6 +447,8 @@ const seniorDevQuestions = [
         b: 'To cache responses',
         c: 'To aggregate multiple service calls into single request',
         d: 'To reduce client-server round trips',
+        e: 'To store data physically closer to the user',
+        f: 'To encrypt data at rest',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Observability & Performance"]
     },
@@ -376,6 +458,8 @@ const seniorDevQuestions = [
         b: 'Improved performance',
         c: 'Zero-downtime deployments with instant rollback',
         d: 'Switch traffic between environments instantly',
+        e: 'Changing the CSS colors of the application',
+        f: 'Deploying code to the ocean floor',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -385,6 +469,8 @@ const seniorDevQuestions = [
         b: 'To cache messages',
         c: 'To handle large messages by storing payload separately',
         d: 'To reduce message size with external storage',
+        e: 'To write messages on physical paper',
+        f: 'To delete messages immediately',
         mmr: 285,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -394,6 +480,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Coordinator failure and resource locking',
         d: 'Blocking behavior reducing availability',
+        e: 'It runs too fast for disks to catch up',
+        f: 'It requires a specialized hardware token',
         mmr: 295,
         tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
@@ -403,6 +491,8 @@ const seniorDevQuestions = [
         b: 'To improve security',
         c: 'To enable parallel message processing',
         d: 'To scale message consumption horizontally',
+        e: 'To make consumers fight each other',
+        f: 'To reduce the number of messages sent',
         mmr: 275,
         tags: ["Integration & Messaging", "Distributed Systems & Scalability"]
     },
@@ -412,6 +502,8 @@ const seniorDevQuestions = [
         b: 'Lower storage costs',
         c: 'Service independence and loose coupling',
         d: 'Each service owns its data model',
+        e: 'You can use Excel as a database',
+        f: 'There is only one database password to remember',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
@@ -421,6 +513,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To coordinate distributed tasks with single coordinator',
         d: 'To designate one node as active coordinator',
+        e: 'To hold a democratic vote for president',
+        f: 'To randomly assign tasks to users',
         mmr: 290,
         tags: ["Distributed Systems & Scalability", "System Architecture & Design Patterns"]
     },
@@ -430,6 +524,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Synchronizing counters across nodes',
         d: 'Maintaining accurate counts without central state',
+        e: 'Counting past 1 million is impossible',
+        f: 'Finding a fast enough abacus',
         mmr: 285,
         tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
@@ -439,6 +535,8 @@ const seniorDevQuestions = [
         b: 'To minimize storage',
         c: 'To process high-priority messages first',
         d: 'To order messages by importance',
+        e: 'To make the queue physically taller',
+        f: 'To ignore low-priority users entirely',
         mmr: 270,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -448,6 +546,8 @@ const seniorDevQuestions = [
         b: 'Improved app performance',
         c: 'Consistent environments and isolation',
         d: 'Package dependencies with application',
+        e: 'It makes the code run on bare metal faster',
+        f: 'It removes the need for an operating system',
         mmr: 265,
         tags: ["Deployment & Operations (DevOps)", "Microservices & Service Communication"]
     },
@@ -457,6 +557,8 @@ const seniorDevQuestions = [
         b: 'To cache workflow',
         c: 'To coordinate distributed workflow steps',
         d: 'To manage resilient distributed workflows',
+        e: 'To fire human agents automatically',
+        f: 'To replace the operating system scheduler',
         mmr: 295,
         tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability", "Resilience & Reliability"]
     },
@@ -466,6 +568,8 @@ const seniorDevQuestions = [
         b: 'Persistent performance issues',
         c: 'Cold starts and state management',
         d: 'Initialization latency and statelessness constraints',
+        e: 'There are literally no servers involved',
+        f: 'They require you to physically insert a coin',
         mmr: 280,
         tags: ["Deployment & Operations (DevOps)", "Observability & Performance"]
     },
@@ -475,6 +579,8 @@ const seniorDevQuestions = [
         b: 'To reduce coupling',
         c: 'To process data through series of transformations',
         d: 'To compose processing pipelines from reusable components',
+        e: 'To filter out unwanted IP addresses',
+        f: 'To pipe data into a black hole',
         mmr: 270,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -484,6 +590,8 @@ const seniorDevQuestions = [
         b: 'Reduced storage needs',
         c: 'Complete audit trail and temporal queries',
         d: 'Rebuild state from event history',
+        e: 'Delete all events to save space',
+        f: 'Print out events on paper',
         mmr: 290,
         tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
@@ -493,6 +601,8 @@ const seniorDevQuestions = [
         b: 'To cache security tokens',
         c: 'To provide limited direct access to resources',
         d: 'To generate time-limited access tokens',
+        e: 'To park physical cars at a hotel',
+        f: 'To give full admin access to everyone',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -502,6 +612,8 @@ const seniorDevQuestions = [
         b: 'High storage costs',
         c: 'Eventual consistency and additional cost',
         d: 'Maintaining consistency with base table',
+        e: 'Translating the database to a new language',
+        f: 'Moving the database physically',
         mmr: 275,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -511,6 +623,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage needs',
         c: 'To delegate authentication to external providers',
         d: 'To enable single sign-on across systems',
+        e: 'To start a government federation',
+        f: 'To prevent users from ever logging out',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -520,6 +634,8 @@ const seniorDevQuestions = [
         b: 'Reduced network speed',
         c: 'Clients request exactly the data they need',
         d: 'Flexible queries preventing over-fetching',
+        e: 'Replacing all relational databases',
+        f: 'Executing code directly on the client',
         mmr: 270,
         tags: ["Integration & Messaging"]
     },
@@ -529,6 +645,8 @@ const seniorDevQuestions = [
         b: 'To improve security',
         c: 'To enable efficient queries on non-primary keys',
         d: 'To create alternate access paths for queries',
+        e: 'To print the entire database',
+        f: 'To physically index books in a library',
         mmr: 280,
         tags: ["Data Management & Persistence", "Observability & Performance"]
     },
@@ -538,6 +656,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Network latency and data shuffling',
         d: 'Moving data across network boundaries',
+        e: 'Joining physical servers with cables',
+        f: 'Translating SQL to French',
         mmr: 290,
         tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
@@ -547,6 +667,8 @@ const seniorDevQuestions = [
         b: 'To cache requests',
         c: 'To protect applications by validating requests',
         d: 'To act as security front door',
+        e: 'To keep dogs out of the server room',
+        f: 'To manually approve every network request',
         mmr: 275,
         tags: ["Resilience & Reliability", "System Architecture & Design Patterns"]
     },
@@ -556,6 +678,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Reproducible and version-controlled infrastructure',
         d: 'Treating infrastructure like software artifacts',
+        e: 'Hiding servers inside code repositories',
+        f: 'Writing data center blueprints in Python',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -565,6 +689,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To load data into cache on demand',
         d: 'Application manages cache directly',
+        e: 'The database caches queries automatically',
+        f: 'Storing data in an off-site physical location',
         mmr: 270,
         tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
@@ -574,6 +700,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Maintaining accuracy across concurrent updates',
         d: 'Achieving correctness without coordination overhead',
+        e: 'Using a physical tally counter',
+        f: 'Counting sheep to sleep',
         mmr: 285,
         tags: ["Distributed Systems & Scalability"]
     },
@@ -583,6 +711,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To verify application availability and responsiveness',
         d: 'To enable external health checks',
+        e: 'To call an ambulance if the server crashes',
+        f: 'To check the temperature of the CPU manually',
         mmr: 265,
         tags: ["Observability & Performance", "Resilience & Reliability"]
     },
@@ -592,6 +722,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Decoupling and resilience to failures',
         d: 'Temporal decoupling of components',
+        e: 'It completely eliminates network latency',
+        f: 'It ensures messages arrive instantly',
         mmr: 275,
         tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
@@ -601,6 +733,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To partition data horizontally for scalability',
         d: 'To distribute data across multiple nodes',
+        e: 'To break a database into physical shards of glass',
+        f: 'To merge all tables into one',
         mmr: 280,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -610,6 +744,8 @@ const seniorDevQuestions = [
         b: 'Large storage needs',
         c: 'Securing inter-service communication',
         d: 'Implementing defense in depth across services',
+        e: 'Building a moat around the data center',
+        f: 'Writing passwords on sticky notes',
         mmr: 285,
         tags: ["Microservices & Service Communication", "Resilience & Reliability"]
     },
@@ -619,6 +755,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To deliver static assets efficiently via CDN',
         d: 'To offload static content to edge locations',
+        e: 'To host websites on floppy disks',
+        f: 'To prevent any dynamic code from ever running',
         mmr: 260,
         tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
@@ -628,6 +766,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Incremental migration with reduced risk',
         d: 'Replacing legacy systems piece by piece',
+        e: 'Choking the network to limit traffic',
+        f: 'Hiding legacy code in a dark room',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
@@ -637,6 +777,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To control resource consumption',
         d: 'To prevent resource exhaustion',
+        e: 'To physically choke the CPU',
+        f: 'To make the internet slower on purpose',
         mmr: 270,
         tags: ["Resilience & Reliability"]
     },
@@ -646,6 +788,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Maintaining ACID properties across services',
         d: 'Achieving atomicity without blocking',
+        e: 'Mailing a check across the country',
+        f: 'Using a single database for the whole world',
         mmr: 295,
         tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
@@ -655,6 +799,8 @@ const seniorDevQuestions = [
         b: 'To reduce complexity',
         c: 'To separate read and write concerns',
         d: 'To use different models for updates and queries',
+        e: 'To never write any data ever again',
+        f: 'To force all users to use a CLI',
         mmr: 290,
         tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
@@ -664,6 +810,8 @@ const seniorDevQuestions = [
         b: 'Reduced network speed',
         c: 'Aggregating data from multiple services',
         d: 'Joining data without database joins',
+        e: 'Writing a song about APIs',
+        f: 'Merging all endpoints into a single giant endpoint',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
@@ -673,6 +821,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To undo effects of failed distributed operations',
         d: 'To implement rollback for saga transactions',
+        e: 'To pay users for bugs they find',
+        f: 'To manually undo every action with SQL',
         mmr: 290,
         tags: ["Distributed Systems & Scalability", "Resilience & Reliability"]
     },
@@ -682,6 +832,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Handling late-arriving and out-of-order data',
         d: 'Managing event time vs processing time',
+        e: 'Drinking enough water while coding',
+        f: 'Catching fish in the data stream',
         mmr: 285,
         tags: ["Data Management & Persistence", "Integration & Messaging"]
     },
@@ -691,6 +843,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To manage configuration separately from code',
         d: 'To centralize config across deployments',
+        e: 'To put configuration on a public website',
+        f: 'To delete configuration entirely',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
@@ -700,6 +854,8 @@ const seniorDevQuestions = [
         b: 'Reduced memory use',
         c: 'Thread-safety and predictable behavior',
         d: 'Eliminating race conditions',
+        e: 'Making data indestructible physically',
+        f: 'Never allowing users to change their passwords',
         mmr: 275,
         tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
@@ -709,6 +865,8 @@ const seniorDevQuestions = [
         b: 'To store service data',
         c: 'To route requests to appropriate service',
         d: 'To direct traffic based on request attributes',
+        e: 'To physically build a gate at the office',
+        f: 'To block all traffic permanently',
         mmr: 270,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -718,6 +876,8 @@ const seniorDevQuestions = [
         b: 'Complex security risks',
         c: 'Application complexity handling temporary inconsistency',
         d: 'Designing for stale reads and conflicts',
+        e: 'Convincing users that wrong data is right',
+        f: 'Refreshing the page until the data is correct',
         mmr: 285,
         tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
@@ -727,6 +887,8 @@ const seniorDevQuestions = [
         b: 'To simplify codebase',
         c: 'To optimize resource utilization',
         d: 'To reduce infrastructure costs through sharing',
+        e: 'To melt all servers into a single giant computer',
+        f: 'To fire the DevOps team',
         mmr: 275,
         tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
@@ -736,6 +898,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Optimized APIs for specific client needs',
         d: 'Custom API per UI without backend changes',
+        e: 'Giving the frontend developers root database access',
+        f: 'Writing backend code in HTML',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
@@ -745,6 +909,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To enable event-driven communication',
         d: 'To decouple publishers from consumers',
+        e: 'To sell magazines online',
+        f: 'To force consumers to watch ads',
         mmr: 270,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -754,6 +920,8 @@ const seniorDevQuestions = [
         b: 'Limited network speed',
         c: 'Correlating events across multiple services',
         d: 'Reconstructing request flow across boundaries',
+        e: 'Finding bugs in other people’s code remotely',
+        f: 'Sending error logs via postal mail',
         mmr: 280,
         tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
@@ -763,6 +931,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To scale reads and provide redundancy',
         d: 'To enable read replicas and failover',
+        e: 'To create an actual cult following',
+        f: 'To make one server do all the work while others watch',
         mmr: 275,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -772,6 +942,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Isolating domain model from external systems',
         d: 'Preventing legacy system pollution',
+        e: 'Paying bribes to bad data',
+        f: 'Filtering out curse words from the database',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -781,6 +953,8 @@ const seniorDevQuestions = [
         b: 'To reduce latency',
         c: 'To process related messages in order',
         d: 'To maintain ordering for correlated messages',
+        e: 'To drive trucks in a line',
+        f: 'To process messages exactly at midnight',
         mmr: 290,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -790,6 +964,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Network latency and consistency trade-offs',
         d: 'Balancing latency with data consistency',
+        e: 'Translating data between languages',
+        f: 'Digging tunnels for fiber optic cables',
         mmr: 285,
         tags: ["Distributed Systems & Scalability", "Data Management & Persistence"]
     },
@@ -799,6 +975,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To change behavior without redeployment',
         d: 'To update configuration dynamically at runtime',
+        e: 'To reboot servers automatically every hour',
+        f: 'To rewrite source code while the app is running',
         mmr: 275,
         tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
@@ -808,6 +986,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Clear communication of breaking changes',
         d: 'Structured version numbers indicating compatibility',
+        e: 'Naming versions after animals',
+        f: 'Using random strings for every release',
         mmr: 260,
         tags: ["Integration & Messaging", "Deployment & Operations (DevOps)"]
     },
@@ -817,6 +997,8 @@ const seniorDevQuestions = [
         b: 'To reduce coupling',
         c: 'To inform systems of state changes',
         d: 'To broadcast state changes asynchronously',
+        e: 'To wake up developers at 3 AM',
+        f: 'To send text messages to users for every click',
         mmr: 270,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -826,6 +1008,8 @@ const seniorDevQuestions = [
         b: 'Large storage needs',
         c: 'Data isolation and tenant customization',
         d: 'Balancing shared resources with isolation',
+        e: 'Renting out empty office space',
+        f: 'Allowing multiple users to share a single keyboard',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
@@ -835,6 +1019,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To deploy multiple independent copies',
         d: 'To create isolated deployment units per tenant',
+        e: 'To physically print letters on envelopes',
+        f: 'To collect postage fees for network packets',
         mmr: 280,
         tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
@@ -844,6 +1030,8 @@ const seniorDevQuestions = [
         b: 'Improved performance',
         c: 'Early detection of integration issues',
         d: 'Frequent merging catches conflicts quickly',
+        e: 'Math becomes easier to solve',
+        f: 'You never have to test code again',
         mmr: 265,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -853,6 +1041,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To handle long-running operations',
         d: 'To enable non-blocking request processing',
+        e: 'To reply to emails a week late',
+        f: 'To completely ignore user requests',
         mmr: 280,
         tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
@@ -862,6 +1052,8 @@ const seniorDevQuestions = [
         b: 'Complex security risks',
         c: 'Query complexity and performance',
         d: 'Interpreting unstructured data at query time',
+        e: 'Reading books without an index',
+        f: 'Writing data to a black hole',
         mmr: 280,
         tags: ["Data Management & Persistence"]
     },
@@ -871,6 +1063,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To deploy identical stacks in multiple regions',
         d: 'To provide low-latency global access',
+        e: 'To replicate databases automatically',
+        f: 'To manage cloud resources',
         mmr: 285,
         tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
@@ -880,6 +1074,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Proactive issue detection and capacity planning',
         d: 'Observing system health before failures occur',
+        e: 'Watching servers through a security camera',
+        f: 'Hiring a security guard for the data center',
         mmr: 270,
         tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     },
@@ -889,6 +1085,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To pre-aggregate data for fast queries',
         d: 'To store denormalized query results',
+        e: 'To make the UI look more material',
+        f: 'To print database schemas on paper',
         mmr: 280,
         tags: ["Data Management & Persistence", "Observability & Performance"]
     },
@@ -898,6 +1096,8 @@ const seniorDevQuestions = [
         b: 'High storage costs',
         c: 'Query complexity and N+1 problems',
         d: 'Resolving nested queries efficiently',
+        e: 'Drawing graphs on a whiteboard',
+        f: 'Writing mathematical proofs',
         mmr: 275,
         tags: ["Integration & Messaging", "Observability & Performance"]
     },
@@ -907,6 +1107,8 @@ const seniorDevQuestions = [
         b: 'To cache security keys',
         c: 'To provide time-limited direct access',
         d: 'To generate temporary access tokens for resources',
+        e: 'To park physical cars at a hotel',
+        f: 'To give full admin access to everyone',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -916,6 +1118,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Independent scaling without shared resources',
         d: 'Each node operates autonomously',
+        e: 'To hide all data from users',
+        f: 'To store data physically closer to the user',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
@@ -925,6 +1129,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To coordinate services through events',
         d: 'To enable decentralized service coordination',
+        e: 'To force everyone to dance',
+        f: 'To remove databases completely',
         mmr: 285,
         tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
@@ -934,6 +1140,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Data retention and aggregation strategies',
         d: 'Managing high-volume time-stamped data efficiently',
+        e: 'Predicting the future perfectly',
+        f: 'Traveling back in time',
         mmr: 280,
         tags: ["Data Management & Persistence"]
     },
@@ -943,6 +1151,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To prevent resource exhaustion',
         d: 'To limit consumption rates',
+        e: 'To physically choke the CPU',
+        f: 'To make the internet slower on purpose',
         mmr: 270,
         tags: ["Resilience & Reliability"]
     },
@@ -952,6 +1162,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Managing distributed transactions without locks',
         d: 'Coordinating long-running business processes',
+        e: 'Writing epic fantasy novels',
+        f: 'Deleting the entire database',
         mmr: 295,
         tags: ["Distributed Systems & Scalability", "Microservices & Service Communication"]
     },
@@ -961,6 +1173,8 @@ const seniorDevQuestions = [
         b: 'To cache app data',
         c: 'To offload common client tasks',
         d: 'To proxy connections with additional features',
+        e: 'To negotiate API contracts with third parties',
+        f: 'To automatically translate languages in transit',
         mmr: 280,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -970,6 +1184,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Clock synchronization and ordering events',
         d: 'Achieving consensus on event ordering',
+        e: 'Traveling faster than light',
+        f: 'Stopping time completely',
         mmr: 290,
         tags: ["Distributed Systems & Scalability"]
     },
@@ -979,6 +1195,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To move shared functionality to gateway',
         d: 'To centralize cross-cutting concerns',
+        e: 'To delete data at the edge',
+        f: 'To block all incoming traffic',
         mmr: 275,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -988,6 +1206,8 @@ const seniorDevQuestions = [
         b: 'Improved performance',
         c: 'Risk-free rollback capability',
         d: 'Instant traffic switching between environments',
+        e: 'Changing the CSS colors of the application',
+        f: 'Deploying code to the ocean floor',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -997,6 +1217,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To buffer requests and smooth load',
         d: 'To absorb traffic spikes',
+        e: 'To flatten the internet',
+        f: 'To delete messages permanently',
         mmr: 280,
         tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
@@ -1006,6 +1228,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Volume, velocity, and correlation',
         d: 'Processing massive log streams in real-time',
+        e: 'Printing all logs on a dot matrix printer',
+        f: 'Deleting logs as fast as they arrive',
         mmr: 275,
         tags: ["Observability & Performance"]
     },
@@ -1015,6 +1239,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To manage resilient distributed workflows',
         d: 'To orchestrate fault-tolerant work steps',
+        e: 'To fire human agents automatically',
+        f: 'To replace the operating system scheduler',
         mmr: 295,
         tags: ["System Architecture & Design Patterns", "Resilience & Reliability"]
     },
@@ -1024,6 +1250,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Using best language for each problem',
         d: 'Leveraging language-specific strengths',
+        e: 'Speaking ten languages at the office',
+        f: 'Using a different language for every line of code',
         mmr: 275,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -1033,6 +1261,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To isolate failures to prevent cascades',
         d: 'To partition resources for fault isolation',
+        e: 'Combining all services into a single monolith',
+        f: 'Storing backups on redundant tape drives',
         mmr: 285,
         tags: ["Resilience & Reliability"]
     },
@@ -1042,6 +1272,8 @@ const seniorDevQuestions = [
         b: 'Large storage needs',
         c: 'Cold starts and execution limits',
         d: 'Initialization latency and timeout constraints',
+        e: 'There are literally no servers involved',
+        f: 'They require you to physically insert a coin',
         mmr: 280,
         tags: ["Deployment & Operations (DevOps)", "Observability & Performance"]
     },
@@ -1051,6 +1283,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To persist events as source of truth',
         d: 'To append immutable event history',
+        e: 'To delete old records automatically',
+        f: 'To store events on paper',
         mmr: 290,
         tags: ["Data Management & Persistence", "System Architecture & Design Patterns"]
     },
@@ -1060,6 +1294,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Reproducibility and version control',
         d: 'Automating infrastructure provisioning',
+        e: 'Hiding servers inside code repositories',
+        f: 'Writing data center blueprints in Python',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -1069,6 +1305,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To handle transient failures gracefully',
         d: 'To avoid overwhelming failing services',
+        e: 'To crash the server faster',
+        f: 'To infinitely retry without limits',
         mmr: 270,
         tags: ["Resilience & Reliability"]
     },
@@ -1078,6 +1316,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Data consistency and latency',
         d: 'Balancing replication lag with availability',
+        e: 'Finding the right timezone to deploy in',
+        f: 'Translating UI to different languages',
         mmr: 285,
         tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
@@ -1087,6 +1327,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To decompose complex processing into stages',
         d: 'To chain transformations sequentially',
+        e: 'To filter out unwanted IP addresses',
+        f: 'To pipe data into a black hole',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1096,6 +1338,8 @@ const seniorDevQuestions = [
         b: 'Improved performance',
         c: 'Cross-cutting concerns without code changes',
         d: 'Deploying helper functionality alongside apps',
+        e: 'To add wheels to server racks',
+        f: 'To run background virus scans',
         mmr: 280,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -1105,6 +1349,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To encapsulate requests as objects',
         d: 'To enable request queuing and undo operations',
+        e: 'To write shell scripts in Java',
+        f: 'To force all users to use a CLI',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1114,6 +1360,8 @@ const seniorDevQuestions = [
         b: 'Limited bandwidth',
         c: 'Latency and resource scheduling',
         d: 'Managing large-scale job orchestration',
+        e: 'Baking a batch of cookies',
+        f: 'Waiting for jobs to run over a dial-up connection',
         mmr: 275,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -1123,6 +1371,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To pre-load cache before traffic',
         d: 'To populate cache proactively',
+        e: 'To wrap servers in blankets',
+        f: 'To use the CPU to generate heat',
         mmr: 270,
         tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
@@ -1132,6 +1382,8 @@ const seniorDevQuestions = [
         b: 'Reduced storage needs',
         c: 'Durability and crash recovery',
         d: 'Ensuring transaction durability through logging',
+        e: 'Writing logs on paper before typing them',
+        f: 'Deleting logs automatically to save space',
         mmr: 285,
         tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
@@ -1141,6 +1393,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To enable parallel message processing',
         d: 'To scale message consumption horizontally',
+        e: 'To make consumers fight each other',
+        f: 'To reduce the number of messages sent',
         mmr: 275,
         tags: ["Integration & Messaging", "Distributed Systems & Scalability"]
     },
@@ -1150,6 +1404,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Zero-downtime and rollback safety',
         d: 'Evolving schemas without service interruption',
+        e: 'Migrating servers to a new building',
+        f: 'Switching from relational to NoSQL weekly',
         mmr: 280,
         tags: ["Data Management & Persistence", "Deployment & Operations (DevOps)"]
     },
@@ -1159,6 +1415,8 @@ const seniorDevQuestions = [
         b: 'To store message claims',
         c: 'To handle large message payloads',
         d: 'To store payload externally with reference',
+        e: 'To write messages on physical paper',
+        f: 'To delete messages immediately',
         mmr: 285,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -1168,6 +1426,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Service autonomy and loose coupling',
         d: 'Each service owns its data schema',
+        e: 'You can use Excel as a database',
+        f: 'There is only one database password to remember',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Data Management & Persistence"]
     },
@@ -1177,6 +1437,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To coordinate distributed activities',
         d: 'To designate single active coordinator',
+        e: 'To hold a democratic vote for president',
+        f: 'To randomly assign tasks to users',
         mmr: 290,
         tags: ["Distributed Systems & Scalability", "System Architecture & Design Patterns"]
     },
@@ -1186,6 +1448,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Maintaining multiple versions and migration',
         d: 'Supporting backwards compatibility across versions',
+        e: 'Running out of numbers to use',
+        f: 'Forcing users to upgrade every day',
         mmr: 275,
         tags: ["Integration & Messaging", "Deployment & Operations (DevOps)"]
     },
@@ -1195,6 +1459,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To process critical messages first',
         d: 'To order messages by importance',
+        e: 'To load balance messages',
+        f: 'To compress message data',
         mmr: 270,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -1204,6 +1470,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Testability and framework independence',
         d: 'Isolating business logic from infrastructure',
+        e: 'It forces the use of six different components',
+        f: 'It ensures maximum database throughput',
         mmr: 280,
         tags: ["System Architecture & Design Patterns"]
     },
@@ -1213,6 +1481,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To combine multiple service calls',
         d: 'To reduce client-server round trips',
+        e: 'To store data physically closer to the user',
+        f: 'To encrypt data at rest',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Observability & Performance"]
     },
@@ -1222,6 +1492,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Non-idempotent operations and side effects',
         d: 'Handling external system interactions during replay',
+        e: 'Watching events on a TV screen',
+        f: 'Deleting events after viewing them',
         mmr: 290,
         tags: ["Data Management & Persistence", "Resilience & Reliability"]
     },
@@ -1231,6 +1503,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To delegate authentication to trusted providers',
         d: 'To enable single sign-on across systems',
+        e: 'To start a government federation',
+        f: 'To prevent users from ever logging out',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1240,6 +1514,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Gradual rollout with early issue detection',
         d: 'Testing production with limited user exposure',
+        e: 'Deploying birds into the server room',
+        f: 'Testing only on internet explorer',
         mmr: 275,
         tags: ["Deployment & Operations (DevOps)"]
     },
@@ -1249,6 +1525,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To centralize configuration management',
         d: 'To separate config from application code',
+        e: 'To put configuration on a public website',
+        f: 'To delete configuration entirely',
         mmr: 270,
         tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
@@ -1258,6 +1536,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Handling dynamic topology changes',
         d: 'Tracking ephemeral service instances',
+        e: 'Finding new services to buy online',
+        f: 'Listening to the network with a stethoscope',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Distributed Systems & Scalability"]
     },
@@ -1267,6 +1547,8 @@ const seniorDevQuestions = [
         b: 'To cache app data',
         c: 'To validate and sanitize requests',
         d: 'To act as security checkpoint',
+        e: 'To keep dogs out of the server room',
+        f: 'To manually approve every network request',
         mmr: 275,
         tags: ["Resilience & Reliability", "System Architecture & Design Patterns"]
     },
@@ -1276,6 +1558,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Protecting domain model from external changes',
         d: 'Translating between different domain models',
+        e: 'Paying bribes to bad data',
+        f: 'Filtering out curse words from the database',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1285,6 +1569,8 @@ const seniorDevQuestions = [
         b: 'To encrypt app data',
         c: 'To provide temporary direct access',
         d: 'To generate time-limited resource tokens',
+        e: 'To park physical cars at a hotel',
+        f: 'To give full admin access to everyone',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1294,6 +1580,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Achieving agreement with failures',
         d: 'Balancing consistency with availability',
+        e: 'Making everyone agree on a single coding style',
+        f: 'Voting on which database is the best',
         mmr: 300,
         tags: ["Distributed Systems & Scalability"]
     },
@@ -1303,6 +1591,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To ensure ordered message processing',
         d: 'To maintain ordering for correlated messages',
+        e: 'To drive trucks in a line',
+        f: 'To process messages exactly at midnight',
         mmr: 290,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -1312,6 +1602,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Linear scalability without contention',
         d: 'Each node scales independently',
+        e: 'To hide all data from users',
+        f: 'To store data physically closer to the user',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Distributed Systems & Scalability"]
     },
@@ -1321,6 +1613,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To change settings without restart',
         d: 'To update configuration dynamically',
+        e: 'To reboot servers automatically every hour',
+        f: 'To rewrite source code while the app is running',
         mmr: 275,
         tags: ["Deployment & Operations (DevOps)", "System Architecture & Design Patterns"]
     },
@@ -1330,6 +1624,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Managing backpressure and complexity',
         d: 'Coordinating asynchronous data flows',
+        e: 'Ignoring all errors automatically',
+        f: 'Making the UI blink randomly',
         mmr: 285,
         tags: ["System Architecture & Design Patterns", "Resilience & Reliability"]
     },
@@ -1339,6 +1635,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To scale by replicating entire stacks',
         d: 'To create isolated tenant deployments',
+        e: 'To physically print letters on envelopes',
+        f: 'To collect postage fees for network packets',
         mmr: 280,
         tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
@@ -1348,6 +1646,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Loose coupling and scalability',
         d: 'Asynchronous communication between services',
+        e: 'Hosting a party for microservices',
+        f: 'Sending physical letters between servers',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Integration & Messaging"]
     },
@@ -1357,6 +1657,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To deploy across multiple geographic regions',
         d: 'To provide low-latency global access',
+        e: 'To hide servers in underground caves',
+        f: 'To collect precious rocks',
         mmr: 285,
         tags: ["Deployment & Operations (DevOps)", "Distributed Systems & Scalability"]
     },
@@ -1366,6 +1668,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Eventual consistency between read and write models',
         d: 'Synchronizing separate read and write stores',
+        e: 'Keeping the UI perfectly in sync with the mouse',
+        f: 'Making sure all clocks show the same time',
         mmr: 290,
         tags: ["System Architecture & Design Patterns", "Data Management & Persistence"]
     },
@@ -1375,6 +1679,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To verify service health and availability',
         d: 'To enable automated health checks',
+        e: 'To call an ambulance if the server crashes',
+        f: 'To check the temperature of the CPU manually',
         mmr: 265,
         tags: ["Observability & Performance", "Resilience & Reliability"]
     },
@@ -1384,6 +1690,8 @@ const seniorDevQuestions = [
         b: 'Enhanced security',
         c: 'Tailored APIs for different clients',
         d: 'Custom backend per UI without generic API',
+        e: 'Giving the frontend developers root database access',
+        f: 'Writing backend code in HTML',
         mmr: 280,
         tags: ["Microservices & Service Communication", "Integration & Messaging"]
     },
@@ -1393,6 +1701,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To optimize resource utilization',
         d: 'To reduce infrastructure through sharing',
+        e: 'To melt all servers into a single giant computer',
+        f: 'To fire the DevOps team',
         mmr: 275,
         tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
@@ -1402,6 +1712,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Correlation and aggregation at scale',
         d: 'Linking logs across service boundaries',
+        e: 'Printing logs on a dot matrix printer',
+        f: 'Selling log data to advertisers',
         mmr: 280,
         tags: ["Observability & Performance", "Distributed Systems & Scalability"]
     },
@@ -1411,6 +1723,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To optimize read queries',
         d: 'To denormalize data for query performance',
+        e: 'To make the UI look more material',
+        f: 'To print database schemas on paper',
         mmr: 285,
         tags: ["Data Management & Persistence", "Observability & Performance"]
     },
@@ -1420,6 +1734,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Incremental replacement with minimal risk',
         d: 'Migrating piece-by-piece without big bang',
+        e: 'Choking the network to limit traffic',
+        f: 'Hiding legacy code in a dark room',
         mmr: 280,
         tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
@@ -1429,6 +1745,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To decouple event producers from consumers',
         d: 'To enable one-to-many event distribution',
+        e: 'To sell magazines online',
+        f: 'To force consumers to watch ads',
         mmr: 270,
         tags: ["Integration & Messaging", "System Architecture & Design Patterns"]
     },
@@ -1438,6 +1756,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Testing interactions and end-to-end scenarios',
         d: 'Verifying behavior across service boundaries',
+        e: 'Making sure the CPU doesn’t overheat',
+        f: 'Writing 100% test coverage for every file',
         mmr: 285,
         tags: ["Microservices & Service Communication", "Resilience & Reliability"]
     },
@@ -1447,6 +1767,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To handle long-running operations asynchronously',
         d: 'To enable non-blocking request processing',
+        e: 'To reply to emails a week late',
+        f: 'To completely ignore user requests',
         mmr: 280,
         tags: ["Integration & Messaging", "Resilience & Reliability"]
     },
@@ -1456,6 +1778,8 @@ const seniorDevQuestions = [
         b: 'Reduced costs',
         c: 'Portable and scalable cloud-native applications',
         d: 'Building apps suited for cloud platforms',
+        e: 'Creating an app that takes exactly 12 seconds to run',
+        f: 'Writing code using only 12 functions',
         mmr: 275,
         tags: ["System Architecture & Design Patterns", "Deployment & Operations (DevOps)"]
     },
@@ -1465,6 +1789,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To partition data for horizontal scaling',
         d: 'To distribute data across multiple databases',
+        e: 'To break a database into physical shards of glass',
+        f: 'To merge all tables into one',
         mmr: 280,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -1474,6 +1800,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU use',
         c: 'Cache coherence and invalidation',
         d: 'Coordinating cache updates across nodes',
+        e: 'Finding enough RAM to hold the entire internet',
+        f: 'Using tape drives for fast retrieval',
         mmr: 280,
         tags: ["Distributed Systems & Scalability", "Observability & Performance"]
     },
@@ -1483,6 +1811,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To centralize cross-cutting concerns',
         d: 'To move shared functionality to gateway',
+        e: 'To delete data at the edge',
+        f: 'To block all incoming traffic',
         mmr: 275,
         tags: ["Microservices & Service Communication", "System Architecture & Design Patterns"]
     },
@@ -1492,6 +1822,8 @@ const seniorDevQuestions = [
         b: 'Reduced storage needs',
         c: 'Efficient queries on alternate keys',
         d: 'Creating secondary access paths',
+        e: 'To print the entire database',
+        f: 'To physically index books in a library',
         mmr: 280,
         tags: ["Data Management & Persistence", "Observability & Performance"]
     },
@@ -1501,6 +1833,8 @@ const seniorDevQuestions = [
         b: 'To reduce costs',
         c: 'To control consumption and prevent overload',
         d: 'To limit request rates',
+        e: 'To physically choke the CPU',
+        f: 'To make the internet slower on purpose',
         mmr: 270,
         tags: ["Resilience & Reliability"]
     },
@@ -1510,6 +1844,8 @@ const seniorDevQuestions = [
         b: 'Excessive CPU load',
         c: 'Operational complexity and data consistency',
         d: 'Managing multiple database technologies',
+        e: 'Translating the database to ten different human languages',
+        f: 'Using a different database for every single user',
         mmr: 285,
         tags: ["Data Management & Persistence", "Distributed Systems & Scalability"]
     },
@@ -1519,6 +1855,8 @@ const seniorDevQuestions = [
         b: 'To reduce storage',
         c: 'To load cache on-demand from data store',
         d: 'Application manages cache directly',
+        e: 'The database caches queries automatically',
+        f: 'Storing data in an off-site physical location',
         mmr: 270,
         tags: ["Observability & Performance", "System Architecture & Design Patterns"]
     },
@@ -1528,6 +1866,8 @@ const seniorDevQuestions = [
         b: 'Improved performance',
         c: 'Understanding system behavior from outputs',
         d: 'Inferring internal state from external signals',
+        e: 'Watching the server blink its lights',
+        f: 'Listening to the hard drive spin',
         mmr: 280,
         tags: ["Observability & Performance", "Deployment & Operations (DevOps)"]
     }

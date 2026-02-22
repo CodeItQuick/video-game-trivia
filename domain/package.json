@@ -5,13 +5,17 @@
   "scripts": {
     "start": "ts-node --project tsconfig.json src/index.ts",
     "test": "vitest",
-    "build": "tsc"
-  },
-  "dependencies": {
+    "build": "tsc",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.3.3",
+    "@eslint/js": "^10.0.1",
     "@types/node": "^24.10.4",
     "@types/prompt-sync": "^4.2.3",
+    "@typescript-eslint/eslint-plugin": "^8.56.0",
+    "@typescript-eslint/parser": "^8.56.0",
     "@vitest/coverage-v8": "^4.0.16",
     "@vue/tsconfig": "^0.8.1",
     "ts-node": "^10.9.2",

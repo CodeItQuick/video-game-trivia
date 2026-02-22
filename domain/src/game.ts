@@ -207,7 +207,7 @@ export class Game {
 
 
     public askQuestion(): [string, (string | undefined)[], boolean] {
-        let currentPlayer = this.turn.retrieveCurrentPlayer();
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return ['', [], false];
         }

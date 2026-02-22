@@ -5,6 +5,8 @@
         b: 'NoSQL is newer',
         c: 'SQL uses structured schemas while NoSQL is schema-flexible',
         d: 'SQL requires predefined schemas while NoSQL allows flexible structures',
+        e: 'SQL only works with relational data',
+        f: 'NoSQL cannot handle transactions',
         mmr: 150,
         tags: ["Database & Data Persistence"]
     },
@@ -14,6 +16,8 @@
         b: 'To optimize speed',
         c: 'To decouple components and improve testability',
         d: 'To invert control and reduce tight coupling',
+        e: 'To inject security features',
+        f: 'To manage memory allocation',
         mmr: 160,
         tags: ["Architecture & Design Patterns", "Testing & Quality Assurance"]
     },
@@ -23,6 +27,8 @@
         b: 'Secure Operations',
         c: 'Single Responsibility Principle',
         d: 'Separation of Concerns Principle',
+        e: 'Scalable Software',
+        f: 'Structured Objects',
         mmr: 155,
         tags: ["Architecture & Design Patterns"]
     },
@@ -32,6 +38,8 @@
         b: 'Authorization first',
         c: 'Authentication verifies identity, authorization verifies permissions',
         d: 'Authentication proves who you are, authorization grants access rights',
+        e: 'Authentication is for users, authorization is for systems',
+        f: 'Authorization happens before authentication',
         mmr: 145,
         tags: ["API Design & Communication"]
     },
@@ -41,6 +49,8 @@
         b: 'A scope pattern',
         c: 'A function that has access to its outer scope even after the outer function returns',
         d: 'A function that maintains lexical scope after parent function execution',
+        e: 'A way to encapsulate private variables',
+        f: 'A callback function pattern',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -50,6 +60,8 @@
         b: 'To isolate apps',
         c: 'To package applications with their dependencies for consistent deployment',
         d: 'To create isolated environments with bundled dependencies',
+        e: 'To virtualize hardware resources',
+        f: 'To compile code for production',
         mmr: 170,
         tags: ["DevOps & Infrastructure"]
     },
@@ -59,6 +71,8 @@
         b: 'Create Alter Purge',
         c: 'Consistency, Availability, Partition tolerance',
         d: 'You can only guarantee two of: Consistency, Availability, Partition tolerance',
+        e: 'Caching, Authentication, Performance',
+        f: 'Consensus, Aggregation, Persistence',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -68,6 +82,8 @@
         b: 'PATCH is faster',
         c: 'PUT replaces entire resource, PATCH partially updates it',
         d: 'PUT requires full representation, PATCH allows partial modifications',
+        e: 'PUT is idempotent, PATCH is not',
+        f: 'PATCH creates new resources, PUT updates',
         mmr: 150,
         tags: ["API Design & Communication"]
     },
@@ -77,6 +93,8 @@
         b: 'Storing values',
         c: 'Caching function results to avoid repeated calculations',
         d: 'A technique to store expensive function outputs',
+        e: 'A memory management strategy',
+        f: 'A data compression technique',
         mmr: 165,
         tags: ["Performance & Optimization"]
     },
@@ -86,6 +104,8 @@
         b: 'To manage traffic',
         c: 'To distribute network traffic across multiple servers',
         d: 'To route incoming requests among available servers',
+        e: 'To balance database queries',
+        f: 'To optimize CPU usage',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
@@ -95,6 +115,8 @@
         b: 'Promise.race() old',
         c: 'Promise.all() waits for all promises, Promise.race() resolves when the first promise settles',
         d: 'Promise.all() requires all to complete, Promise.race() returns first finished',
+        e: 'Promise.race() only handles errors',
+        f: 'Promise.all() is faster than Promise.race()',
         mmr: 170,
         tags: ["Concurrency & Async Programming"]
     },
@@ -104,6 +126,8 @@
         b: 'To organize data',
         c: 'To improve query performance by creating data structures for faster lookups',
         d: 'To create auxiliary structures that speed up data retrieval',
+        e: 'To compress database tables',
+        f: 'To enforce data integrity',
         mmr: 155,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -113,6 +137,8 @@
         b: 'A notification system',
         c: 'A pattern where objects subscribe to and receive notifications from a subject',
         d: 'A pattern enabling publish-subscribe event handling',
+        e: 'A monitoring tool for performance',
+        f: 'A singleton design pattern',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -122,6 +148,8 @@
         b: 'localStorage older',
         c: 'Cookies are sent with HTTP requests, localStorage is client-side only',
         d: 'Cookies auto-transmit to server, localStorage stays in browser',
+        e: 'localStorage has unlimited storage',
+        f: 'Cookies are more secure than localStorage',
         mmr: 150,
         tags: ["API Design & Communication"]
     },
@@ -131,6 +159,8 @@
         b: 'A timing issue',
         c: 'When multiple processes access shared resources concurrently causing unpredictable results',
         d: 'When execution order affects outcome due to concurrent access',
+        e: 'A performance optimization technique',
+        f: 'When threads compete for CPU time',
         mmr: 175,
         tags: ["Concurrency & Async Programming"]
     },
@@ -140,6 +170,8 @@
         b: 'To handle requests',
         c: 'To process requests before they reach route handlers',
         d: 'To intercept and transform requests/responses',
+        e: 'To manage authentication only',
+        f: 'To compress data packets',
         mmr: 160,
         tags: ["Architecture & Design Patterns", "API Design & Communication"]
     },
@@ -149,6 +181,8 @@
         b: 'Interfaces deprecated',
         c: 'Abstract classes can have implementation, interfaces define contracts only',
         d: 'Abstract classes provide partial implementation, interfaces specify signatures',
+        e: 'Interfaces support multiple inheritance',
+        f: 'Abstract classes are only in Java',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -158,6 +192,8 @@
         b: 'When processes block',
         c: 'When two or more processes wait indefinitely for each other to release resources',
         d: 'When circular dependencies prevent any progress',
+        e: 'When threads execute too slowly',
+        f: 'When a process runs forever',
         mmr: 180,
         tags: ["Concurrency & Async Programming"]
     },
@@ -167,6 +203,8 @@
         b: 'To manage connections',
         c: 'To reuse database connections for better performance',
         d: 'To maintain a cache of reusable connections',
+        e: 'To encrypt database connections',
+        f: 'To limit concurrent users',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -176,6 +214,8 @@
         b: 'Vertical is newer',
         c: 'Horizontal adds more machines, vertical increases resources of existing machines',
         d: 'Horizontal scales out with servers, vertical scales up with power',
+        e: 'Vertical scaling adds more databases',
+        f: 'Horizontal scaling is only for cloud',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
@@ -185,6 +225,8 @@
         b: 'To control execution',
         c: 'To limit the rate at which a function is called',
         d: 'To delay execution until activity stops',
+        e: 'To optimize memory usage',
+        f: 'To handle async errors',
         mmr: 170,
         tags: ["Performance & Optimization"]
     },
@@ -194,6 +236,8 @@
         b: 'A communication layer',
         c: 'An infrastructure layer that handles service-to-service communication',
         d: 'A dedicated proxy layer managing inter-service networking',
+        e: 'A monitoring tool for services',
+        f: 'A load balancing algorithm',
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
@@ -203,6 +247,8 @@
         b: 'Pessimistic deprecated',
         c: 'Optimistic assumes conflicts are rare, pessimistic locks resources immediately',
         d: 'Optimistic validates before commit, pessimistic prevents concurrent access',
+        e: 'Pessimistic is only for databases',
+        f: 'Optimistic never has conflicts',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -212,6 +258,8 @@
         b: 'To forward requests',
         c: 'To sit in front of web servers and forward client requests',
         d: 'To act as intermediary receiving requests for backend servers',
+        e: 'To encrypt all traffic',
+        f: 'To block malicious users',
         mmr: 165,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"]
     },
@@ -221,6 +269,8 @@
         b: 'A class pattern',
         c: 'A pattern that restricts instantiation of a class to one instance',
         d: 'A pattern ensuring only one object exists',
+        e: 'A pattern for single-threaded apps',
+        f: 'A database connection pattern',
         mmr: 160,
         tags: ["Architecture & Design Patterns"]
     },
@@ -230,6 +280,8 @@
         b: 'Data synchronizes',
         c: 'Data becomes consistent over time if no new updates are made',
         d: 'Replicas converge to same state given enough time',
+        e: 'Data is never consistent',
+        f: 'Consistency happens immediately',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -239,6 +291,8 @@
         b: 'To cache content',
         c: 'To distribute content across geographically dispersed servers for faster delivery',
         d: 'To serve static assets from edge locations',
+        e: 'To compress all images',
+        f: 'To manage user sessions',
         mmr: 155,
         tags: ["Performance & Optimization", "DevOps & Infrastructure"]
     },
@@ -248,6 +302,8 @@
         b: 'Stateless older',
         c: 'Stateful maintains session data, stateless does not retain client state between requests',
         d: 'Stateful remembers previous interactions, stateless treats each request independently',
+        e: 'Stateless cannot scale horizontally',
+        f: 'Stateful never uses databases',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"]
     },
@@ -257,6 +313,8 @@
         b: 'A creation pattern',
         c: 'A pattern that provides an interface for creating objects without specifying exact classes',
         d: 'A pattern delegating object instantiation to subclasses',
+        e: 'A singleton variant pattern',
+        f: 'A pattern for factory classes only',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -266,6 +324,8 @@
         b: 'To buffer messages',
         c: 'To enable asynchronous communication between services',
         d: 'To decouple services with buffered messaging',
+        e: 'To store logs permanently',
+        f: 'To compress data packets',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Concurrency & Async Programming"]
     },
@@ -275,6 +335,8 @@
         b: 'Cookies more secure',
         c: 'Tokens are stateless and can be used across domains, cookies are stateful',
         d: 'Tokens enable stateless auth across domains, cookies require server sessions',
+        e: 'Cookies expire faster than tokens',
+        f: 'Tokens cannot be revoked',
         mmr: 170,
         tags: ["API Design & Communication"]
     },
@@ -284,6 +346,8 @@
         b: 'An algorithm pattern',
         c: 'A pattern that defines a family of algorithms and makes them interchangeable',
         d: 'A pattern encapsulating algorithms enabling runtime selection',
+        e: 'A singleton for algorithms',
+        f: 'A factory for strategies',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -293,6 +357,8 @@
         b: 'To structure data',
         c: 'To organize data to reduce redundancy and improve integrity',
         d: 'To eliminate redundancy through structured decomposition',
+        e: 'To speed up queries',
+        f: 'To compress table sizes',
         mmr: 160,
         tags: ["Database & Data Persistence"]
     },
@@ -302,6 +368,8 @@
         b: 'An API callback',
         c: 'An HTTP callback that sends real-time data to other applications',
         d: 'An event-driven HTTP callback for application integration',
+        e: 'A database trigger',
+        f: 'A cron job scheduler',
         mmr: 155,
         tags: ["API Design & Communication"]
     },
@@ -311,6 +379,8 @@
         b: 'Deep deprecated',
         c: 'Shallow copies references, deep copies create independent copies of nested objects',
         d: 'Shallow duplicates references, deep clones entire object tree',
+        e: 'Deep copy uses more memory',
+        f: 'Shallow copy modifies original',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -320,6 +390,8 @@
         b: 'To group operations',
         c: 'To group operations that must succeed or fail together atomically',
         d: 'To ensure ACID properties for grouped operations',
+        e: 'To speed up queries',
+        f: 'To lock all tables',
         mmr: 170,
         tags: ["Database & Data Persistence"]
     },
@@ -329,6 +401,8 @@
         b: 'An interface converter',
         c: 'A pattern that allows incompatible interfaces to work together',
         d: 'A pattern converting one interface to another',
+        e: 'A wrapper for legacy code',
+        f: 'A bridge between classes',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -338,6 +412,8 @@
         b: 'To handle failures',
         c: 'To prevent cascading failures by stopping calls to failing services',
         d: 'To detect failures and prevent further calls temporarily',
+        e: 'To restart failed services',
+        f: 'To balance load automatically',
         mmr: 185,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -347,6 +423,8 @@
         b: 'Hashing newer',
         c: 'Encryption is reversible, hashing is one-way',
         d: 'Encryption uses keys for reversibility, hashing produces irreversible digests',
+        e: 'Hashing is more secure',
+        f: 'Encryption stores passwords',
         mmr: 160,
         tags: ["API Design & Communication"]
     },
@@ -356,6 +434,8 @@
         b: 'A behavior pattern',
         c: 'A pattern that adds behavior to objects dynamically without altering their structure',
         d: 'A pattern wrapping objects to add functionality',
+        e: 'A subclassing alternative',
+        f: 'An adapter variant',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -365,6 +445,8 @@
         b: 'To manage size',
         c: 'To determine which items to evict when cache is full',
         d: 'To implement eviction policies for cache management',
+        e: 'To compress cached data',
+        f: 'To encrypt cache entries',
         mmr: 175,
         tags: ["Performance & Optimization"]
     },
@@ -374,6 +456,8 @@
         b: 'Asynchronous older',
         c: 'Synchronous waits for replication to complete, asynchronous does not',
         d: 'Synchronous blocks until replicated, asynchronous continues immediately',
+        e: 'Asynchronous is more reliable',
+        f: 'Synchronous uses less bandwidth',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
@@ -383,6 +467,8 @@
         b: 'A request pattern',
         c: 'A pattern that encapsulates requests as objects',
         d: 'A pattern converting requests into standalone objects',
+        e: 'A queue management pattern',
+        f: 'A strategy for commands',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -392,6 +478,8 @@
         b: 'To throttle requests',
         c: 'To control the number of requests a client can make in a time period',
         d: 'To enforce request quotas per client',
+        e: 'To prevent DDoS attacks',
+        f: 'To reduce server costs',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"]
     },
@@ -401,6 +489,8 @@
         b: 'Stubbing deprecated',
         c: 'Mocks verify interactions, stubs provide canned responses',
         d: 'Mocks assert behavior, stubs return predetermined values',
+        e: 'Stubs are for unit tests only',
+        f: 'Mocks cannot fail tests',
         mmr: 170,
         tags: ["Testing & Quality Assurance"]
     },
@@ -410,6 +500,8 @@
         b: 'A data access pattern',
         c: 'A pattern that mediates between domain and data mapping layers',
         d: 'A pattern abstracting data access logic',
+        e: 'A database connection pool',
+        f: 'An ORM implementation',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
@@ -419,6 +511,8 @@
         b: 'To reduce risk',
         c: 'To minimize downtime by running two identical production environments',
         d: 'To enable zero-downtime deployments via environment switching',
+        e: 'To test in production',
+        f: 'To balance server load',
         mmr: 175,
         tags: ["DevOps & Infrastructure"]
     },
@@ -428,6 +522,8 @@
         b: 'GraphQL faster',
         c: 'REST uses fixed endpoints, GraphQL allows clients to request specific data',
         d: 'REST defines multiple endpoints, GraphQL uses single endpoint with queries',
+        e: 'GraphQL only works with databases',
+        f: 'REST cannot handle nested data',
         mmr: 170,
         tags: ["API Design & Communication"]
     },
@@ -437,6 +533,8 @@
         b: 'An access control pattern',
         c: 'A pattern that provides a surrogate or placeholder for another object',
         d: 'A pattern controlling access through intermediary',
+        e: 'A caching mechanism',
+        f: 'A security wrapper',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -446,6 +544,8 @@
         b: 'To partition data',
         c: 'To horizontally partition data across multiple databases',
         d: 'To distribute data across servers by partition key',
+        e: 'To compress database files',
+        f: 'To replicate data globally',
         mmr: 180,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
@@ -455,6 +555,8 @@
         b: 'Consistent results',
         c: 'Operations that produce the same result regardless of how many times they are called',
         d: 'Operations safe to retry without side effects',
+        e: 'Fast API responses',
+        f: 'Stateless operations only',
         mmr: 175,
         tags: ["API Design & Communication"]
     },
@@ -464,6 +566,8 @@
         b: 'A request handling pattern',
         c: 'A pattern where request is passed along a chain of handlers',
         d: 'A pattern enabling sequential request processing',
+        e: 'A linked list implementation',
+        f: 'A command queue pattern',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -473,6 +577,8 @@
         b: 'To simplify queries',
         c: 'To create virtual tables based on queries',
         d: 'To present precomputed query results',
+        e: 'To backup data tables',
+        f: 'To index columns faster',
         mmr: 160,
         tags: ["Database & Data Persistence"]
     },
@@ -482,6 +588,8 @@
         b: 'UDP newer',
         c: 'TCP is connection-oriented and reliable, UDP is connectionless and faster',
         d: 'TCP guarantees delivery with acknowledgments, UDP sends without confirmation',
+        e: 'UDP is more secure',
+        f: 'TCP uses less bandwidth',
         mmr: 165,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -491,6 +599,8 @@
         b: 'An algorithm pattern',
         c: 'A pattern that defines algorithm skeleton in base class with steps implemented by subclasses',
         d: 'A pattern establishing algorithm structure with customizable steps',
+        e: 'A factory method variant',
+        f: 'A strategy alternative',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -500,6 +610,8 @@
         b: 'To execute logic',
         c: 'To execute precompiled SQL code on the database server',
         d: 'To run business logic directly in database',
+        e: 'To backup database tables',
+        f: 'To create table indexes',
         mmr: 165,
         tags: ["Database & Data Persistence"]
     },
@@ -509,6 +621,8 @@
         b: 'Inheritance newer',
         c: 'Composition builds objects by combining others, inheritance creates hierarchies',
         d: 'Composition favors has-a relationships, inheritance uses is-a relationships',
+        e: 'Inheritance is more flexible',
+        f: 'Composition requires less code',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -518,6 +632,8 @@
         b: 'A behavior pattern',
         c: 'A pattern where object behavior changes when its internal state changes',
         d: 'A pattern enabling context-dependent behavior',
+        e: 'A singleton for state management',
+        f: 'A strategy variant',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -527,6 +643,8 @@
         b: 'To manage changes',
         c: 'To maintain backward compatibility while evolving APIs',
         d: 'To support multiple API versions simultaneously',
+        e: 'To deprecate old endpoints',
+        f: 'To increase API performance',
         mmr: 160,
         tags: ["API Design & Communication"]
     },
@@ -536,6 +654,8 @@
         b: 'Black-box deprecated',
         c: 'White-box tests internal structure, black-box tests functionality without knowing internals',
         d: 'White-box requires code knowledge, black-box tests from user perspective',
+        e: 'White-box is faster',
+        f: 'Black-box finds more bugs',
         mmr: 165,
         tags: ["Testing & Quality Assurance"]
     },
@@ -545,6 +665,8 @@
         b: 'An algorithm pattern',
         c: 'A pattern that separates algorithms from objects they operate on',
         d: 'A pattern enabling operations on object structures without modifying classes',
+        e: 'A traversal optimization',
+        f: 'An iterator variant',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -554,6 +676,8 @@
         b: 'To automate actions',
         c: 'To automatically execute code in response to database events',
         d: 'To invoke procedures on INSERT, UPDATE, DELETE',
+        e: 'To backup data automatically',
+        f: 'To optimize queries',
         mmr: 165,
         tags: ["Database & Data Persistence"]
     },
@@ -563,6 +687,8 @@
         b: 'localStorage oldest',
         c: 'Cookies sent to server, sessionStorage per-tab, localStorage persistent',
         d: 'Cookies auto-send to server, sessionStorage tab-bound, localStorage permanent',
+        e: 'sessionStorage has more capacity',
+        f: 'Cookies are more secure',
         mmr: 160,
         tags: ["API Design & Communication"]
     },
@@ -572,6 +698,8 @@
         b: 'A communication pattern',
         c: 'A pattern that reduces coupling by centralizing complex communications',
         d: 'A pattern coordinating interactions through central hub',
+        e: 'A pub-sub implementation',
+        f: 'An observer variant',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -581,6 +709,8 @@
         b: 'VMs lightweight',
         c: 'Containers share OS kernel, VMs include full OS',
         d: 'Containers virtualize at OS level, VMs virtualize hardware',
+        e: 'VMs start faster',
+        f: 'Containers use more resources',
         mmr: 175,
         tags: ["DevOps & Infrastructure"]
     },
@@ -590,6 +720,8 @@
         b: 'A cross-origin policy',
         c: 'A security mechanism that allows or restricts cross-origin requests',
         d: 'A browser security feature controlling domain access',
+        e: 'A cookie management system',
+        f: 'An encryption protocol',
         mmr: 165,
         tags: ["API Design & Communication"]
     },
@@ -599,6 +731,8 @@
         b: 'A state capture pattern',
         c: 'A pattern that captures and restores object state',
         d: 'A pattern enabling undo functionality',
+        e: 'A snapshot strategy',
+        f: 'A backup mechanism',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -608,6 +742,8 @@
         b: 'To link tables',
         c: 'To enforce referential integrity between tables',
         d: 'To create relationships and constraints',
+        e: 'To index columns faster',
+        f: 'To compress table data',
         mmr: 155,
         tags: ["Database & Data Persistence"]
     },
@@ -617,6 +753,8 @@
         b: 'JWT a protocol',
         c: 'OAuth is an authorization framework, JWT is a token format',
         d: 'OAuth defines authorization flow, JWT encodes claims',
+        e: 'JWT handles authentication only',
+        f: 'OAuth is stateless',
         mmr: 175,
         tags: ["API Design & Communication"]
     },
@@ -626,6 +764,8 @@
         b: 'A language pattern',
         c: 'A pattern that interprets sentences in a language',
         d: 'A pattern implementing grammar rules for DSLs',
+        e: 'A compiler optimization',
+        f: 'A parser generator',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -635,6 +775,8 @@
         b: 'To control rate',
         c: 'To limit request rate to prevent abuse',
         d: 'To enforce usage quotas over time windows',
+        e: 'To compress responses',
+        f: 'To cache frequently accessed data',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"]
     },
@@ -644,6 +786,8 @@
         b: 'Unit tests deprecated',
         c: 'Unit tests test individual components, integration tests test component interactions',
         d: 'Unit tests isolate single units, integration tests verify combined behavior',
+        e: 'Integration tests run in production',
+        f: 'Unit tests require databases',
         mmr: 160,
         tags: ["Testing & Quality Assurance"]
     },
@@ -653,6 +797,8 @@
         b: 'A memory pattern',
         c: 'A pattern that shares common data to reduce memory usage',
         d: 'A pattern using intrinsic state sharing',
+        e: 'A caching strategy',
+        f: 'A compression technique',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
@@ -662,6 +808,8 @@
         b: 'To optimize queries',
         c: 'To speed up query filtering and searching',
         d: 'To enable quick record lookups',
+        e: 'To enforce data constraints',
+        f: 'To normalize tables',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -671,6 +819,8 @@
         b: 'Monolithic faster',
         c: 'Microservices split app into independent services, monolithic is single codebase',
         d: 'Microservices decompose into services, monolithic unified application',
+        e: 'Monolithic scales better',
+        f: 'Microservices are simpler',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"]
     },
@@ -680,6 +830,8 @@
         b: 'A decoupling pattern',
         c: 'A pattern that decouples abstraction from implementation',
         d: 'A pattern separating interface from implementation',
+        e: 'An adapter variant',
+        f: 'A proxy alternative',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -689,6 +841,8 @@
         b: 'To configure connections',
         c: 'To specify parameters needed to connect to a database',
         d: 'To provide server, credentials, and database info',
+        e: 'To encrypt database queries',
+        f: 'To optimize connection speed',
         mmr: 150,
         tags: ["Database & Data Persistence"]
     },
@@ -698,6 +852,8 @@
         b: 'Strong deprecated',
         c: 'Strong guarantees immediate consistency, eventual allows temporary inconsistency',
         d: 'Strong ensures synchronous updates, eventual tolerates lag',
+        e: 'Eventual is more reliable',
+        f: 'Strong uses less bandwidth',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -707,6 +863,8 @@
         b: 'A tree pattern',
         c: 'A pattern that treats individual objects and compositions uniformly',
         d: 'A pattern creating tree structures of objects',
+        e: 'A recursive structure',
+        f: 'A hierarchical builder',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -716,6 +874,8 @@
         b: 'To parameterize queries',
         c: 'To prevent SQL injection and improve performance',
         d: 'To precompile queries for security',
+        e: 'To format query results',
+        f: 'To cache database connections',
         mmr: 165,
         tags: ["Database & Data Persistence", "API Design & Communication"]
     },
@@ -725,6 +885,8 @@
         b: 'Deep newer',
         c: 'Shallow updates URL without full page load, deep linking goes to specific content',
         d: 'Shallow navigates without reload, deep links to nested routes',
+        e: 'Deep linking uses more memory',
+        f: 'Shallow routing is deprecated',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -734,6 +896,8 @@
         b: 'An object pattern',
         c: 'A pattern that constructs complex objects step by step',
         d: 'A pattern separating construction from representation',
+        e: 'A factory variant',
+        f: 'A prototype alternative',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -743,6 +907,8 @@
         b: 'To process data',
         c: 'To Extract, Transform, and Load data between systems',
         d: 'To migrate and process data pipelines',
+        e: 'To backup databases',
+        f: 'To compress data files',
         mmr: 175,
         tags: ["Database & Data Persistence"]
     },
@@ -752,6 +918,8 @@
         b: 'Client-side faster',
         c: 'Server-side renders on server, client-side renders in browser',
         d: 'Server-side generates HTML on server, client-side uses JavaScript',
+        e: 'Client-side is more secure',
+        f: 'Server-side uses less bandwidth',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
@@ -761,6 +929,8 @@
         b: 'A cloning pattern',
         c: 'A pattern that creates objects by cloning prototypes',
         d: 'A pattern using copying instead of construction',
+        e: 'A factory alternative',
+        f: 'A singleton variant',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -770,6 +940,8 @@
         b: 'To ensure reliability',
         c: 'To ensure reliable transaction processing',
         d: 'To guarantee Atomicity, Consistency, Isolation, Durability',
+        e: 'To speed up queries',
+        f: 'To compress data',
         mmr: 170,
         tags: ["Database & Data Persistence"]
     },
@@ -779,6 +951,8 @@
         b: 'Declarative faster',
         c: 'Imperative describes how, declarative describes what',
         d: 'Imperative focuses on steps, declarative on outcomes',
+        e: 'Declarative is always better',
+        f: 'Imperative uses less memory',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -788,6 +962,8 @@
         b: 'A simplification pattern',
         c: 'A pattern that provides simplified interface to complex subsystem',
         d: 'A pattern hiding complexity behind simple interface',
+        e: 'An adapter variant',
+        f: 'A proxy alternative',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -797,6 +973,8 @@
         b: 'To cache results',
         c: 'To store query results physically for faster access',
         d: 'To precompute and persist query results',
+        e: 'To normalize data',
+        f: 'To create backups',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -806,6 +984,8 @@
         b: 'Optimistic deprecated',
         c: 'Pessimistic waits for server, optimistic updates immediately',
         d: 'Pessimistic blocks until confirmation, optimistic assumes success',
+        e: 'Optimistic never rolls back',
+        f: 'Pessimistic caches responses',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
@@ -815,6 +995,8 @@
         b: 'A factory variation',
         c: 'A pattern that creates families of related objects',
         d: 'A pattern providing interface for creating product families',
+        e: 'A builder alternative',
+        f: 'A prototype extension',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -824,6 +1006,8 @@
         b: 'To optimize reads',
         c: 'To improve read performance by adding redundancy',
         d: 'To trade storage for query speed',
+        e: 'To compress tables',
+        f: 'To enforce constraints',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -833,6 +1017,8 @@
         b: 'VMs lightweight',
         c: 'VMs provide stronger isolation with separate OS instances',
         d: 'VMs use hypervisor-level isolation, containers share kernel',
+        e: 'Containers are more secure',
+        f: 'VMs share resources better',
         mmr: 175,
         tags: ["DevOps & Infrastructure"]
     },
@@ -842,6 +1028,8 @@
         b: 'A collection pattern',
         c: 'A pattern that provides sequential access to elements without exposing structure',
         d: 'A pattern enabling traversal without revealing internals',
+        e: 'A foreach implementation',
+        f: 'An array abstraction',
         mmr: 165,
         tags: ["Architecture & Design Patterns"]
     },
@@ -851,6 +1039,8 @@
         b: 'To prevent hangs',
         c: 'To prevent indefinite waiting for database connections',
         d: 'To release resources after inactivity',
+        e: 'To speed up queries',
+        f: 'To limit concurrent users',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -860,6 +1050,8 @@
         b: '2PC deprecated',
         c: 'Saga uses compensating transactions, 2PC uses locking',
         d: 'Saga coordinates with events, 2PC blocks with locks',
+        e: '2PC is more scalable',
+        f: 'Saga is synchronous only',
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"]
     },
@@ -869,6 +1061,8 @@
         b: 'Abstracting dependencies',
         c: 'High-level modules should not depend on low-level modules',
         d: 'Both should depend on abstractions',
+        e: 'Always inject dependencies',
+        f: 'Never use interfaces',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -878,6 +1072,8 @@
         b: 'To monitor status',
         c: 'To verify service availability and readiness',
         d: 'To enable automated failure detection',
+        e: 'To restart services automatically',
+        f: 'To balance load',
         mmr: 170,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
@@ -887,6 +1083,8 @@
         b: 'Vertical automatic',
         c: 'HPA adds more pods, vertical increases pod resources',
         d: 'HPA scales out replicas, vertical scales up capacity',
+        e: 'Vertical is faster',
+        f: 'HPA modifies pod specs',
         mmr: 175,
         tags: ["DevOps & Infrastructure"]
     },
@@ -896,6 +1094,8 @@
         b: 'A default pattern',
         c: 'A pattern that uses object with neutral behavior instead of null',
         d: 'A pattern providing safe default instead of null checks',
+        e: 'An optional type wrapper',
+        f: 'A singleton variant',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -905,6 +1105,8 @@
         b: 'To enhance performance',
         c: 'To improve query execution time and resource usage',
         d: 'To minimize execution cost and latency',
+        e: 'To compress results',
+        f: 'To encrypt queries',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -914,6 +1116,8 @@
         b: 'Asynchronous older',
         c: 'Synchronous blocks waiting for response, asynchronous continues execution',
         d: 'Synchronous blocks caller, asynchronous returns immediately',
+        e: 'Asynchronous is stateless',
+        f: 'Synchronous uses callbacks',
         mmr: 160,
         tags: ["API Design & Communication", "Concurrency & Async Programming"]
     },
@@ -923,6 +1127,8 @@
         b: 'A resource pattern',
         c: 'A pattern that reuses objects to avoid expensive creation',
         d: 'A pattern maintaining reusable object cache',
+        e: 'A memory management technique',
+        f: 'A garbage collection strategy',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
@@ -932,6 +1138,8 @@
         b: 'To route requests',
         c: 'To provide single entry point and manage cross-cutting concerns',
         d: 'To centralize routing, auth, and rate limiting',
+        e: 'To cache all responses',
+        f: 'To compress data',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "API Design & Communication"]
     },
@@ -941,6 +1149,8 @@
         b: 'Cold deprecated',
         c: 'Hot shares execution, cold creates new execution per subscriber',
         d: 'Hot broadcasts to all, cold creates private execution',
+        e: 'Cold is synchronous only',
+        f: 'Hot requires more memory',
         mmr: 180,
         tags: ["Concurrency & Async Programming"]
     },
@@ -950,6 +1160,8 @@
         b: 'A business pattern',
         c: 'A pattern that encapsulates business rules into reusable objects',
         d: 'A pattern enabling composable business logic',
+        e: 'A validation framework',
+        f: 'A query builder',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -959,6 +1171,8 @@
         b: 'To ensure durability',
         c: 'To ensure durability by logging changes before applying them',
         d: 'To provide crash recovery through persistent log',
+        e: 'To speed up writes',
+        f: 'To compress transactions',
         mmr: 180,
         tags: ["Database & Data Persistence"]
     },
@@ -968,6 +1182,8 @@
         b: 'RPC stateless',
         c: 'REST is resource-oriented, RPC is action-oriented',
         d: 'REST uses nouns and HTTP methods, RPC uses verbs',
+        e: 'RPC is always faster',
+        f: 'REST cannot handle updates',
         mmr: 170,
         tags: ["API Design & Communication"]
     },
@@ -977,6 +1193,8 @@
         b: 'A deferred pattern',
         c: 'A pattern that delays object creation until first use',
         d: 'A pattern deferring instantiation until needed',
+        e: 'A caching strategy',
+        f: 'A memory leak preventer',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"]
     },
@@ -986,6 +1204,8 @@
         b: 'To distribute reads',
         c: 'To scale read operations and improve availability',
         d: 'To offload queries from primary database',
+        e: 'To encrypt data',
+        f: 'To compress tables',
         mmr: 170,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
@@ -995,6 +1215,8 @@
         b: 'Immutable deprecated',
         c: 'Mutable can be changed, immutable cannot be modified',
         d: 'Mutable allows in-place changes, immutable requires copying',
+        e: 'Immutable uses more memory',
+        f: 'Mutable is thread-safe',
         mmr: 160,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1004,6 +1226,8 @@
         b: 'A value pattern',
         c: 'A pattern for handling monetary values with currency',
         d: 'A pattern combining amount with currency unit',
+        e: 'A decimal wrapper',
+        f: 'A financial calculator',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1013,6 +1237,8 @@
         b: 'To optimize performance',
         c: 'To cache query results for faster repeated access',
         d: 'To avoid recomputing identical queries',
+        e: 'To normalize tables',
+        f: 'To encrypt results',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1022,6 +1248,8 @@
         b: 'Pessimistic newer',
         c: 'Optimistic checks conflicts at commit, pessimistic prevents conflicts upfront',
         d: 'Optimistic validates before save, pessimistic locks immediately',
+        e: 'Pessimistic is stateless',
+        f: 'Optimistic never fails',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -1031,6 +1259,8 @@
         b: 'A polymorphic pattern',
         c: 'A pattern that handles special cases with polymorphism instead of conditionals',
         d: 'A pattern replacing conditionals with subclasses',
+        e: 'A null object variant',
+        f: 'An exception handler',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1040,6 +1270,8 @@
         b: 'To improve scalability',
         c: 'To divide large tables for better performance and manageability',
         d: 'To distribute data across multiple storage units',
+        e: 'To backup data',
+        f: 'To encrypt columns',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1049,6 +1281,8 @@
         b: 'Load balancing deprecated',
         c: 'Discovery finds services, load balancing distributes traffic',
         d: 'Discovery maintains service registry, load balancing routes requests',
+        e: 'Load balancing is client-side only',
+        f: 'Discovery caches all responses',
         mmr: 175,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -1058,6 +1292,8 @@
         b: 'A state pattern',
         c: 'A pattern that stores state changes as sequence of events',
         d: 'A pattern persisting events instead of current state',
+        e: 'An audit log implementation',
+        f: 'A message queue system',
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
@@ -1067,6 +1303,8 @@
         b: 'To optimize storage',
         c: 'To reclaim space and update statistics',
         d: 'To defragment and compact database files',
+        e: 'To backup tables',
+        f: 'To reindex columns',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1076,6 +1314,8 @@
         b: 'Webhooks slower',
         c: 'Polling requests updates periodically, webhooks push updates when they occur',
         d: 'Polling pulls on schedule, webhooks notify on events',
+        e: 'Webhooks use more bandwidth',
+        f: 'Polling is more reliable',
         mmr: 165,
         tags: ["API Design & Communication"]
     },
@@ -1085,6 +1325,8 @@
         b: 'A migration pattern',
         c: 'A pattern for gradually replacing legacy systems',
         d: 'A pattern incrementally migrating to new system',
+        e: 'A blue-green deployment',
+        f: 'A rollback strategy',
         mmr: 180,
         tags: ["Architecture & Design Patterns", "DevOps & Infrastructure"]
     },
@@ -1094,6 +1336,8 @@
         b: 'To control access',
         c: 'To prevent concurrent modifications and ensure consistency',
         d: 'To serialize access during transactions',
+        e: 'To backup tables',
+        f: 'To optimize queries',
         mmr: 165,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -1103,6 +1347,8 @@
         b: 'Active-passive faster',
         c: 'Active-active runs on multiple nodes, active-passive has standby nodes',
         d: 'Active-active load-balances across nodes, active-passive uses backup',
+        e: 'Active-passive is more reliable',
+        f: 'Active-active requires less hardware',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"]
     },
@@ -1112,6 +1358,8 @@
         b: 'A command pattern',
         c: 'A pattern that separates read and write operations',
         d: 'A pattern using different models for reads and writes',
+        e: 'A repository variant',
+        f: 'An event sourcing requirement',
         mmr: 185,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1121,6 +1369,8 @@
         b: 'To manage concurrency',
         c: 'To control how transaction changes are visible to other transactions',
         d: 'To define visibility and locking behavior',
+        e: 'To encrypt data',
+        f: 'To partition tables',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -1130,6 +1380,8 @@
         b: 'Reverse older',
         c: 'Forward proxies for clients, reverse proxies for servers',
         d: 'Forward hides clients, reverse hides servers',
+        e: 'Reverse proxies cache only',
+        f: 'Forward proxies load balance',
         mmr: 170,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"]
     },
@@ -1139,6 +1391,8 @@
         b: 'A registry pattern',
         c: 'A pattern that provides central registry for locating services',
         d: 'A pattern maintaining service directory',
+        e: 'A dependency injection variant',
+        f: 'A factory alternative',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1148,6 +1402,8 @@
         b: 'To manage behavior',
         c: 'To configure pool size, timeouts, and connection lifecycle',
         d: 'To define min/max connections and idle timeout',
+        e: 'To encrypt connections',
+        f: 'To load balance queries',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1157,6 +1413,8 @@
         b: 'Process pool faster',
         c: 'Thread pool uses threads, process pool uses separate processes',
         d: 'Thread pool shares memory, process pool isolates memory',
+        e: 'Process pool is always safer',
+        f: 'Thread pool uses more CPU',
         mmr: 175,
         tags: ["Concurrency & Async Programming"]
     },
@@ -1166,6 +1424,8 @@
         b: 'A transaction pattern',
         c: 'A pattern that maintains list of objects affected by transaction',
         d: 'A pattern tracking changes for batch commit',
+        e: 'A repository extension',
+        f: 'A session manager',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
@@ -1175,6 +1435,8 @@
         b: 'To analyze queries',
         c: 'To show how database executes queries for optimization',
         d: 'To reveal execution strategy and cost',
+        e: 'To format query output',
+        f: 'To validate SQL syntax',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1184,6 +1446,8 @@
         b: 'Causal deprecated',
         c: 'Causal preserves cause-effect relationships, eventual does not',
         d: 'Causal guarantees ordering of related operations',
+        e: 'Eventual is always faster',
+        f: 'Causal requires timestamps',
         mmr: 185,
         tags: ["Distributed Systems & Microservices"]
     },
@@ -1193,6 +1457,8 @@
         b: 'A polymorphism pattern',
         c: 'A pattern that uses two polymorphic dispatches',
         d: 'A pattern enabling dynamic binding twice',
+        e: 'A visitor variant',
+        f: 'A command extension',
         mmr: 180,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1202,6 +1468,8 @@
         b: 'To enable recovery',
         c: 'To enable point-in-time recovery and replication',
         d: 'To preserve transaction logs for PITR',
+        e: 'To compress databases',
+        f: 'To encrypt data',
         mmr: 180,
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"]
     },
@@ -1211,6 +1479,8 @@
         b: 'Deployments stateful',
         c: 'StatefulSets maintain persistent identity, Deployments do not',
         d: 'StatefulSets provide stable network IDs, Deployments ephemeral',
+        e: 'Deployments are faster',
+        f: 'StatefulSets cannot scale',
         mmr: 180,
         tags: ["DevOps & Infrastructure"]
     },
@@ -1220,6 +1490,8 @@
         b: 'A caching pattern',
         c: 'A pattern that ensures each object loaded from database only once',
         d: 'A pattern maintaining in-memory object registry',
+        e: 'A singleton for entities',
+        f: 'A repository cache',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
@@ -1229,6 +1501,8 @@
         b: 'To flush data',
         c: 'To write dirty pages to disk and mark recovery point',
         d: 'To persist uncommitted changes periodically',
+        e: 'To backup databases',
+        f: 'To optimize indexes',
         mmr: 175,
         tags: ["Database & Data Persistence"]
     },
@@ -1238,6 +1512,8 @@
         b: 'Fan-in deprecated',
         c: 'Fan-out broadcasts to multiple consumers, fan-in aggregates from multiple sources',
         d: 'Fan-out distributes messages, fan-in collects responses',
+        e: 'Fan-in uses more memory',
+        f: 'Fan-out requires queues',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"]
     },
@@ -1247,6 +1523,8 @@
         b: 'A persistence pattern',
         c: 'A pattern that moves data between objects and database',
         d: 'A pattern translating between domain and persistence',
+        e: 'An ORM implementation',
+        f: 'A repository variant',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"]
     },
@@ -1256,6 +1534,8 @@
         b: 'To restrict access',
         c: 'To control which rows users can access',
         d: 'To filter rows based on user policies',
+        e: 'To partition tables',
+        f: 'To index rows faster',
         mmr: 175,
         tags: ["Database & Data Persistence"]
     },
@@ -1265,6 +1545,8 @@
         b: 'Canary faster',
         c: 'Blue-green switches completely, canary gradually rolls out',
         d: 'Blue-green instant cutover, canary percentage-based rollout',
+        e: 'Canary uses more resources',
+        f: 'Blue-green requires downtime',
         mmr: 175,
         tags: ["DevOps & Infrastructure"]
     },
@@ -1274,6 +1556,8 @@
         b: 'An extensibility pattern',
         c: 'A pattern that adds functionality without modifying original class',
         d: 'A pattern attaching new behavior dynamically',
+        e: 'A decorator variant',
+        f: 'An adapter extension',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1283,6 +1567,8 @@
         b: 'To guide optimizer',
         c: 'To influence query optimizer decisions',
         d: 'To override default optimization strategies',
+        e: 'To format results',
+        f: 'To validate syntax',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1292,6 +1578,8 @@
         b: 'Callbacks newer',
         c: 'Async/await provides cleaner syntax and better error handling',
         d: 'Async/await avoids callback hell with synchronous-looking code',
+        e: 'Callbacks are more reliable',
+        f: 'Async/await uses more memory',
         mmr: 165,
         tags: ["Concurrency & Async Programming"]
     },
@@ -1301,6 +1589,8 @@
         b: 'A metadata pattern',
         c: 'An interface with no methods used to mark classes',
         d: 'An interface providing type metadata without behavior',
+        e: 'A tagging mechanism',
+        f: 'An annotation alternative',
         mmr: 170,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1310,6 +1600,8 @@
         b: 'To improve reliability',
         c: 'To handle transient failures and improve reliability',
         d: 'To recover from network glitches automatically',
+        e: 'To load balance connections',
+        f: 'To encrypt retries',
         mmr: 165,
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"]
     },
@@ -1319,6 +1611,8 @@
         b: 'Forced safer',
         c: 'Graceful completes pending work, forced terminates immediately',
         d: 'Graceful drains connections, forced kills processes',
+        e: 'Forced preserves state',
+        f: 'Graceful loses data',
         mmr: 170,
         tags: ["DevOps & Infrastructure"]
     },
@@ -1328,6 +1622,8 @@
         b: 'A collaboration pattern',
         c: 'A pattern where multiple systems work on shared data structure',
         d: 'A pattern enabling knowledge sources to solve problems cooperatively',
+        e: 'A shared memory approach',
+        f: 'A message passing system',
         mmr: 180,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1337,6 +1633,8 @@
         b: 'To prevent blocking',
         c: 'To prevent long-running queries from blocking resources',
         d: 'To cancel queries exceeding time limit',
+        e: 'To optimize queries',
+        f: 'To cache results',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1346,6 +1644,8 @@
         b: 'Database newer',
         c: 'Application caching is in app memory, database caching is in DBMS',
         d: 'Application layer caches results, database layer caches pages',
+        e: 'Database caching is distributed',
+        f: 'Application caching persists longer',
         mmr: 170,
         tags: ["Performance & Optimization", "Architecture & Design Patterns"]
     },
@@ -1355,6 +1655,8 @@
         b: 'A thread pattern',
         c: 'A pattern that provides separate storage for each thread',
         d: 'A pattern enabling thread-local variables',
+        e: 'A synchronization mechanism',
+        f: 'A thread pool strategy',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
@@ -1364,6 +1666,8 @@
         b: 'To maintain health',
         c: 'To automatically reclaim storage and update statistics',
         d: 'To prevent bloat through automated maintenance',
+        e: 'To backup tables',
+        f: 'To compress data',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1373,6 +1677,8 @@
         b: 'Batch deprecated',
         c: 'N+1 causes multiple queries, batch loading fetches data efficiently',
         d: 'N+1 generates queries per item, batch loads in single query',
+        e: 'Batch loading is slower',
+        f: 'N+1 uses less memory',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"]
     },
@@ -1382,6 +1688,8 @@
         b: 'A data pattern',
         c: 'A pattern that processes data through series of processing steps',
         d: 'A pattern chaining transformations sequentially',
+        e: 'A streaming approach',
+        f: 'A queue implementation',
         mmr: 175,
         tags: ["Architecture & Design Patterns"]
     },
@@ -1391,6 +1699,8 @@
         b: 'To configure durability',
         c: 'To specify acknowledgment level for write operations',
         d: 'To define replication guarantee for writes',
+        e: 'To optimize writes',
+        f: 'To validate data',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
@@ -1400,6 +1710,8 @@
         b: 'Version stamps deprecated',
         c: 'Version stamps are a technique to implement optimistic concurrency',
         d: 'Version stamps detect conflicts, optimistic concurrency is strategy',
+        e: 'Version stamps lock rows',
+        f: 'Optimistic concurrency uses timestamps only',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -1409,6 +1721,8 @@
         b: 'A guard pattern',
         c: 'A pattern that prevents operation if object is in inappropriate state',
         d: 'A pattern refusing execution when preconditions fail',
+        e: 'A retry mechanism',
+        f: 'A fallback strategy',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
@@ -1418,6 +1732,8 @@
         b: 'To configure consistency',
         c: 'To specify consistency level for read operations',
         d: 'To define data freshness requirements',
+        e: 'To optimize reads',
+        f: 'To cache queries',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"]
     },
@@ -1427,6 +1743,8 @@
         b: 'Optimistic faster',
         c: 'Pessimistic locks immediately, optimistic checks at save',
         d: 'Pessimistic prevents edits, optimistic validates on commit',
+        e: 'Optimistic never fails',
+        f: 'Pessimistic is stateless',
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices", "Concurrency & Async Programming"]
     },
@@ -1436,6 +1754,8 @@
         b: 'An execution pattern',
         c: 'A pattern that controls when operations execute',
         d: 'A pattern managing task execution timing',
+        e: 'A cron job framework',
+        f: 'A timer implementation',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"]
     },
@@ -1445,6 +1765,8 @@
         b: 'To simplify locking',
         c: 'To lock larger portions of data for simplicity',
         d: 'To reduce overhead with fewer locks',
+        e: 'To improve performance',
+        f: 'To prevent deadlocks',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     },
@@ -1454,6 +1776,8 @@
         b: 'Explicit automatic',
         c: 'Implicit is automatic by system, explicit is manual by developer',
         d: 'Implicit uses database defaults, explicit requires code',
+        e: 'Explicit is always safer',
+        f: 'Implicit is deprecated',
         mmr: 170,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"]
     }

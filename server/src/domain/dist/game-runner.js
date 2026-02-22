@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.prompt = exports.GameRunner = void 0;
+exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
 const question_1 = require("./question");
@@ -36,22 +36,25 @@ const gamePrompter = {
         return numberPrompt;
     },
     async promptQuestion(category) {
-        let question = new question_1.Question('', ['a', 'b', 'c', 'd']);
+        let question = new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         if (category === 'pop') {
-            question = this.popQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd']);
+            question = this.popQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'science') {
-            question = this.scienceQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd']);
+            question = this.scienceQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'sports') {
-            question = this.sportsQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd']);
+            question = this.sportsQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'rock') {
-            question = this.rockQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd']);
+            question = this.rockQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         return question;
     }
 };
+const rl = node_readline_1.default.createInterface({ input: process.stdin, output: process.stdout });
+const prompt = (query) => new Promise((resolve) => rl.question(query, resolve));
+exports.prompt = prompt;
 class GameRunner {
     static async main(consoleWrapper = console, runner = gamePrompter) {
         const game = new game_js_1.Game(consoleWrapper);
@@ -69,11 +72,9 @@ class GameRunner {
         let winner = false;
         while (!winner) {
             const answerIdx = await runner.promptAnswer(0, 4, "answer");
-            // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
             if (!answerIdx) {
                 break;
             }
-            // asking the question, and then also determining if they answered correctly or not
             runner.promptQuestion(game.askQuestion()[0]);
             console.log("ANSWER: ", answerIdx);
             if (+answerIdx === 3) {
@@ -100,7 +101,6 @@ class GameRunner {
     static async answerQuestion(game, runner) {
         let winner = false;
         const answerIdx = await runner.promptAnswer(0, 4, "answer");
-        // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
         if (!answerIdx) {
             return winner;
         }
@@ -124,6 +124,3 @@ class GameRunner {
     }
 }
 exports.GameRunner = GameRunner;
-const rl = node_readline_1.default.createInterface({ input: process.stdin, output: process.stdout });
-const prompt = (query) => new Promise((resolve) => rl.question(query, resolve));
-exports.prompt = prompt;

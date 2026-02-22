@@ -10,7 +10,7 @@ const gamePrompter = {
     sportsQuestions: [] as Question[],
     rockQuestions: [] as Question[],
     async promptNames(numberOfPlayers: number) {
-        let playerNames: string[] = [];
+        const playerNames: string[] = [];
         let playerIdx = 0;
         while (playerNames.length < numberOfPlayers) {
             playerNames.push(await prompt(`What is the name of the ${playerIdx + 1} player? `) as string);
@@ -33,92 +33,51 @@ const gamePrompter = {
         return numberPrompt;
     },
     async promptQuestion(category: string) {
-        let question: Question = new Question('', ['a', 'b', 'c', 'd']);
+        let question: Question = new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         if (category === 'pop') {
-            question = this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            question = this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'science') {
-            question = this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            question = this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'sports') {
-            question = this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            question = this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'rock') {
-            question = this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            question = this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
-
         return question;
     }
 }
 
-type RunnerType = {
-    names: string[];
-    numPlayers: number[];
-    answers: number[];
-    popQuestions: Question[];
-    scienceQuestions: Question[];
-    sportsQuestions: Question[];
-    rockQuestions: Question[];
-    promptNames(_numberOfPlayers: number): string[];
-    promptNumber(_lowerBound: number, _upperBound: number, _queryName: string): number;
-    promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): number;
-    promptQuestion(category: string): Promise<Question>;
-} | {
-    popQuestions: Question[];
-    scienceQuestions: Question[];
-    sportsQuestions: Question[];
-    rockQuestions: Question[];
-    promptNames(numberOfPlayers: number): Promise<string[]>;
-    promptNumber(lowerBound?: number, upperBound?: number, queryName?: string): Promise<number>;
-    promptAnswer(lowerBound?: number, upperBound?: number, queryName?: string): Promise<number>;
-    promptQuestion(category: string): Promise<Question>;
-};
+const rl = readline.createInterface({input: process.stdin, output: process.stdout})
+export const prompt = (query: string) =>
+    new Promise((resolve) => rl.question(query, resolve));
 
 export class GameRunner {
-
     public static async main(consoleWrapper: ConsoleWrapper | typeof console = console,
-                             runner: {
-                                 names: string[];
-                                 numPlayers: number[];
-                                 answers: number[];
-                                 rockQuestions: Question[];
-                                 scienceQuestions: Question[];
-                                 sportsQuestions: Question[];
-                                 popQuestions: Question[];
-                                 promptNames(_numberOfPlayers: number): any;
-                                 promptNumber(_lowerBound: number, _upperBound: number, _queryName: string): any;
-                                 promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string): any;
-                                 promptQuestion(category: string): Promise<Question>;
-                             } | typeof gamePrompter = gamePrompter): Promise<[RunnerType, Game]> {
+                             runner: typeof gamePrompter = gamePrompter): Promise<[any, Game]> {
         const game = new Game(consoleWrapper);
-
         return [runner, game];
     }
 
-    static async createNewGame(runner: RunnerType, game: Game) {
-        let numberOfPlayers = await runner.promptNumber(0, 4, `player`);
-
-        let playerNames = await runner.promptNames(numberOfPlayers);
-
+    static async createNewGame(runner: any, game: Game) {
+        const numberOfPlayers = await runner.promptNumber(0, 4, `player`);
+        const playerNames = await runner.promptNames(numberOfPlayers);
         for (const player of playerNames) {
             game.add(player);
         }
-
         return true;
     }
 
-    public static async takeTurnsIn(game: Game, runner: RunnerType) {
+    public static async takeTurnsIn(game: Game, runner: any) {
         let winner: boolean = false;
         while (!winner) {
             const answerIdx = await runner.promptAnswer(0, 4, "answer");
-            // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
             if (!answerIdx) {
                 break;
             }
-
-            // asking the question, and then also determining if they answered correctly or not
             runner.promptQuestion(game.askQuestion()[0]);
-
             console.log("ANSWER: ", answerIdx)
             if (+answerIdx === 3) {
                 game.correctAnswer()
@@ -129,32 +88,26 @@ export class GameRunner {
             } else {
                 game.wrongAnswer();
             }
-
             winner = game.currentPlayerWon();
             if (!winner) {
                 game.rotatePlayer()
             }
         }
-
         return winner;
     }
 
-    public static async askQuestion(game: Game, runner: RunnerType) {
+    public static async askQuestion(game: Game) {
         const [category, question] = game.askQuestion();
-
         return [{ category, question }, undefined];
     }
 
-    public static async answerQuestion(game: Game, runner: RunnerType) {
+    public static async answerQuestion(game: Game, runner: any) {
         let winner: boolean = false;
         const answerIdx = await runner.promptAnswer(0, 4, "answer");
-        // exit the loop on undefined input since this is the end of the answers, keep the game running in the process
         if (!answerIdx) {
             return winner;
         }
         console.log("ANSWER: ", answerIdx)
-
-
         if (+answerIdx === 3) {
             game.correctAnswer()
             winner = game.currentPlayerWon();
@@ -164,20 +117,11 @@ export class GameRunner {
         } else {
             game.wrongAnswer();
         }
-
         winner = game.currentPlayerWon();
-
         if (!winner) {
             game.rotatePlayer()
         }
         const currentPlayer = game.currentPlayer();
-
         return [winner, currentPlayer];
     }
 }
-
-const rl = readline.createInterface({input: process.stdin, output: process.stdout})
-export const prompt = (query: string) =>
-    new Promise((resolve) => rl.question(query, resolve));
-
-  

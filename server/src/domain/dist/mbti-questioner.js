@@ -52,7 +52,7 @@ class MBTIQuestioner {
             'Mostly Disagree',
             'Slightly Disagree',
             'Slightly Agree',
-            'Mostly Agree'
+            'Mostly Agree', '', ''
         ];
         // Load Introversion/Extraversion questions
         for (const q of intro_extra_questions_1.default) {
@@ -198,23 +198,24 @@ class MBTIQuestioner {
     }
     displayQuestionAndAnswers(randIdxOrdering = 0) {
         // For MBTI, we don't randomize answers since the order matters (Likert scale)
-        // The parameter is kept for compatibility but not used
         this.currentQuestionIdxOrdering = 0;
         // Select next category ensuring equal distribution
         const category = this.selectNextCategory();
         this.currentCategory = category;
         const question = this.getQuestionFromCategory(category);
         if (!question) {
-            return undefined;
+            return ["", "", "", "", "", "", ""];
         }
         this.currentQuestion = question;
-        // Return answers in order (0, 1, 2, 3) - no randomization for Likert scale
+        // Return answers in order (0, 1, 2, 3, 4, 5) - for MBTI, only first four are meaningful
         return [
-            question.message(),
-            question.answer(0),
-            question.answer(1),
-            question.answer(2),
-            question.answer(3)
+            question.message() || "",
+            question.answer(0) || "",
+            question.answer(1) || "",
+            question.answer(2) || "",
+            question.answer(3) || "",
+            question.answer(4) || "",
+            question.answer(5) || ""
         ];
     }
     displayCategory() {
@@ -283,7 +284,7 @@ class MBTIQuestioner {
     }
     getCurrentAnswerOrdering() {
         // MBTI questions are not randomized - always return natural order
-        return [0, 1, 2, 3];
+        return [0, 1, 2, 3, 4, 5];
     }
     /**
      * Get the distribution of questions asked so far

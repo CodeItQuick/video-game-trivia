@@ -13,42 +13,34 @@ const runner = {
     scienceQuestions: [] as Question[],
     sportsQuestions: [] as Question[],
     popQuestions: [] as Question[],
-    promptNames(_numberOfPlayers: number){
+    promptNames(){
         return this.names;
     },
-    promptNumber(_lowerBound: number, _upperBound: number, _queryName: string){
+    promptNumber(){
         return this.numPlayers.shift() || 1;
     },
-    promptAnswer(_lowerBound: number, _upperBound: number, _queryName: string){
+    promptAnswer(){
         return this.answers.shift() || 3;
     },
     promptQuestion(category: string) {
         if (category === 'pop') {
-            return this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            return this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'science') {
-            return this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            return this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'sports') {
-            return this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            return this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
         if (category === 'rock') {
-            return this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd']);
+            return this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
         }
 
-        return new Question('', ['a', 'b', 'c', 'd']);
+        return new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
     }
 };
 
 describe('The test environment', () => {
-    it('should pass', () => {
-        expect(true).to.be.true;
-    });
-
-    it("should access game", function () {
-        expect(GameRunner).to.not.be.undefined;
-    });
-
     it("should run a successful game", async () => {
         const consoleWrapper = new ConsoleWrapper()
         runner.names = ["Jeff", "Evan", "Chet"]
@@ -65,9 +57,9 @@ describe('The test environment', () => {
             await GameRunner.takeTurnsIn(game, gameRunner);
         }
 
-        const messages = consoleWrapper.getMessages()
-        expect(consoleWrapper.getMessages()[messages.length - 1]).to.include("correct answers")
-    })
+        const messages = consoleWrapper.getMessages();
+        expect(messages[messages.length - 1]).to.include("correct answers");
+    });
 
     it('when player added game should record player number', () => {
         const consoleWrapper = new ConsoleWrapper();
@@ -79,7 +71,7 @@ describe('The test environment', () => {
         expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
     });
 
-    for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
+    for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) { /* Using forEach to iterate */
         it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} starting at Senior Developer`, () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(consoleWrapper);
@@ -213,7 +205,6 @@ describe('The test environment', () => {
         }
 
         const winner = game.currentPlayerWon();
-
         expect(winner).to.eq(true);
     });
     it('should randomize the question answers when prompted for display', () => {
@@ -222,15 +213,21 @@ describe('The test environment', () => {
         const question = questioner
             .displayQuestionAndAnswers(0, 1);
 
-        expect(question[0].length).to.be.at.least(5);
+        expect(question.length).to.eq(7);
+        expect(question[1]).to.exist;
+        expect(question[2]).to.exist;
+        expect(question[3]).to.exist;
+        expect(question[4]).to.exist;
+        expect(question[5]).to.exist;
+        expect(question[6]).to.exist;
     })
     it('when randomized the question answers when prompted for display should know the answer', () => {
         const questioner = new Questioner();
-        questioner
-            .displayQuestionAndAnswers(0, 1);
-
-        const answer = questioner.answer(3);
-
+        const ordering = 1; // Use the same ordering as before
+        questioner.displayQuestionAndAnswers(0, ordering);
+        // The correct answer is always the original index 2 ('c')
+        const correctIdx = questioner.randIdx[ordering].indexOf(2);
+        const answer = questioner.answer(correctIdx);
         expect(answer.isCorrect).to.eq(true);
         expect(answer.partialCredit).to.eq(1.0);
     })
@@ -265,11 +262,11 @@ describe('The test environment', () => {
     })
     it('should give partial credit for answer d when randomized', () => {
         const questioner = new Questioner();
-        questioner.displayQuestionAndAnswers(0, 5); // Use a specific randomization
-
-        // For ordering [0,3,1,2], answer 'd' (original index 3) is at position 1
-        const answer = questioner.answer(1);
-
+        const ordering = 5; // Use a specific randomization
+        questioner.displayQuestionAndAnswers(0, ordering);
+        // Partial credit is for original index 3 ('d')
+        const partialIdx = questioner.randIdx[ordering].indexOf(3);
+        const answer = questioner.answer(partialIdx);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0.5);
     })

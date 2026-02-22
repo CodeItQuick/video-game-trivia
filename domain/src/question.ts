@@ -1,11 +1,11 @@
 ﻿// value type
 export class Question {
     private _message: string;
-    private _answers: [string, string, string, string];
+    private _answers: [string, string, string, string, string, string];
     private _mmr: number;
     private _tags: string[];
 
-    constructor(message: string, answers: [string, string, string, string], mmr: number = 100, tags: string[] = []) {
+    constructor(message: string, answers: [string, string, string, string, string, string], mmr: number = 100, tags: string[] = []) {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;

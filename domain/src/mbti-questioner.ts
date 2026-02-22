@@ -21,7 +21,7 @@ export class MBTIQuestioner {
     private jQuestions: Array<Question> = new Array<Question>(); // Judging questions
     private pQuestions: Array<Question> = new Array<Question>(); // Perceiving questions
 
-    private currentQuestionIdxOrdering: number = 0;
+    
     private currentQuestion: Question | undefined;
     private currentCategory: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' | undefined;
 
@@ -49,11 +49,11 @@ export class MBTIQuestioner {
 
     private loadQuestions(): void {
         // Standard answers for Likert scale: Mostly Disagree, Slightly Disagree, Slightly Agree, Mostly Agree
-        const standardAnswers: [string, string, string, string] = [
+        const standardAnswers: [string, string, string, string, string, string] = [
             'Mostly Disagree',
             'Slightly Disagree',
             'Slightly Agree',
-            'Mostly Agree'
+            'Mostly Agree', '', ''
         ];
 
         // Load Introversion/Extraversion questions
@@ -212,10 +212,8 @@ export class MBTIQuestioner {
     }
 
     public displayQuestionAndAnswers(randIdxOrdering: number = 0):
-        [string | undefined, string | undefined, string | undefined, string | undefined, string | undefined] | undefined {
+        [string, string, string, string, string, string, string] {
         // For MBTI, we don't randomize answers since the order matters (Likert scale)
-        // The parameter is kept for compatibility but not used
-        this.currentQuestionIdxOrdering = 0;
 
         // Select next category ensuring equal distribution
         const category = this.selectNextCategory();
@@ -223,18 +221,20 @@ export class MBTIQuestioner {
 
         const question = this.getQuestionFromCategory(category);
         if (!question) {
-            return undefined;
+            return ["", "", "", "", "", "", ""];
         }
 
         this.currentQuestion = question;
 
-        // Return answers in order (0, 1, 2, 3) - no randomization for Likert scale
+        // Return answers in order (0, 1, 2, 3, 4, 5) - for MBTI, only first four are meaningful
         return [
-            question.message(),
-            question.answer(0),
-            question.answer(1),
-            question.answer(2),
-            question.answer(3)
+            question.message() || "",
+            question.answer(0) || "",
+            question.answer(1) || "",
+            question.answer(2) || "",
+            question.answer(3) || "",
+            question.answer(4) || "",
+            question.answer(5) || ""
         ];
     }
 
@@ -314,7 +314,7 @@ export class MBTIQuestioner {
 
     public getCurrentAnswerOrdering(): number[] {
         // MBTI questions are not randomized - always return natural order
-        return [0, 1, 2, 3];
+        return [0, 1, 2, 3, 4, 5];
     }
 
     /**
