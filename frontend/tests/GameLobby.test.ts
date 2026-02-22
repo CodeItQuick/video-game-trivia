@@ -1,0 +1,249 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { mount, flushPromises } from '@vue/test-utils';
+import GameLobby from '../src/components/GameLobby.vue';
+
+// Stub the SimpleCard child so tests focus only on GameLobby behaviour
+vi.mock('../src/components/components/simpleCard.vue', () => ({
+  default: {
+    name: 'SimpleCard',
+    props: ['title', 'description', 'showReadMore', 'showHeader'],
+    template: '<div data-testid="simple-card" :data-title="title" :data-description="description" />',
+  },
+}));
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+const HOST = 'http://localhost:3000';
+
+const mountLobby = (gameInstance = false) =>
+  mount(GameLobby, {
+    props: { gameInstance, hostAddress: HOST },
+  });
+
+const mockFetchSuccess = (sessionId: string) => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      json: () => Promise.resolve({ gameInstanceMade: true, sessionId }),
+    }),
+  );
+};
+
+const mockFetchGameNotMade = () => {
+  vi.stubGlobal(
+    'fetch',
+    vi.fn().mockResolvedValue({
+      json: () => Promise.resolve({ gameInstanceMade: false, sessionId: null }),
+    }),
+  );
+};
+
+// ---------------------------------------------------------------------------
+// Rendering – no active game instance
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – rendering when no game instance exists', () => {
+  it('renders the quiz selection buttons when gameInstance is false', () => {
+    const wrapper = mountLobby(false);
+    expect(wrapper.findAll('button')).toHaveLength(2);
+  });
+
+  it('renders the Senior Developer Quiz button', () => {
+    const wrapper = mountLobby(false);
+    const buttons = wrapper.findAll('button');
+    expect(buttons.some(b => b.text().includes('Senior Developer Quiz'))).toBe(true);
+  });
+
+  it('renders the MBTI Personality Quiz button', () => {
+    const wrapper = mountLobby(false);
+    const buttons = wrapper.findAll('button');
+    expect(buttons.some(b => b.text().includes('MBTI Personality Quiz'))).toBe(true);
+  });
+
+  it('passes "Choose Your Quiz" as the SimpleCard title when no game instance', () => {
+    const wrapper = mountLobby(false);
+    const card = wrapper.findComponent({ name: 'SimpleCard' });
+    expect(card.props('title')).toBe('Choose Your Quiz');
+  });
+
+  it('passes a non-empty description to SimpleCard when no game instance', () => {
+    const wrapper = mountLobby(false);
+    const card = wrapper.findComponent({ name: 'SimpleCard' });
+    expect((card.props('description') as string).length).toBeGreaterThan(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Rendering – active game instance
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – rendering when a game instance is active', () => {
+  it('hides the quiz selection buttons when gameInstance is true', () => {
+    const wrapper = mountLobby(true);
+    expect(wrapper.findAll('button')).toHaveLength(0);
+  });
+
+  it('passes "Game Lobby" as the SimpleCard title when a game instance exists', () => {
+    const wrapper = mountLobby(true);
+    const card = wrapper.findComponent({ name: 'SimpleCard' });
+    expect(card.props('title')).toBe('Game Lobby');
+  });
+
+  it('passes an empty description to SimpleCard when a game instance exists', () => {
+    const wrapper = mountLobby(true);
+    const card = wrapper.findComponent({ name: 'SimpleCard' });
+    expect(card.props('description')).toBe('');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Backend API call – fetch URL construction
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – fetch call on button click', () => {
+  beforeEach(() => {
+    mockFetchSuccess('session-1');
+  });
+
+  it('calls fetch when the developer button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+  });
+
+  it('calls fetch when the MBTI button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[1]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+  });
+
+  it('calls fetch with the developer questioner_type param', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      `${HOST}/api/?questioner_type=developer`,
+    );
+  });
+
+  it('calls fetch with the mbti questioner_type param', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[1]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      `${HOST}/api/?questioner_type=mbti`,
+    );
+  });
+
+  it('uses the hostAddress prop in the fetch URL', async () => {
+    const wrapper = mount(GameLobby, {
+      props: { gameInstance: false, hostAddress: 'https://custom.host' },
+    });
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      'https://custom.host/api/?questioner_type=developer',
+    );
+  });
+});
+
+// ---------------------------------------------------------------------------
+// gameCreated emission – successful backend response
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – gameCreated event on successful backend response', () => {
+  beforeEach(() => {
+    mockFetchSuccess('session-abc');
+  });
+
+  it('emits gameCreated after a successful developer quiz request', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('gameCreated')).toBeTruthy();
+  });
+
+  it('emits gameCreated with the sessionId from the backend – developer', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    const [sessionId] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(sessionId).toBe('session-abc');
+  });
+
+  it('emits gameCreated with questionerType "developer" when the developer button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(questionerType).toBe('developer');
+  });
+
+  it('emits gameCreated with the sessionId from the backend – mbti', async () => {
+    mockFetchSuccess('session-xyz');
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[1]?.trigger('click');
+    await flushPromises();
+    const [sessionId] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(sessionId).toBe('session-xyz');
+  });
+
+  it('emits gameCreated with questionerType "mbti" when the MBTI button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[1]?.trigger('click');
+    await flushPromises();
+    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(questionerType).toBe('mbti');
+  });
+
+  it('emits gameCreated exactly once per button click', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('gameCreated')).toHaveLength(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// gameCreated NOT emitted – backend says game was not made
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – gameCreated NOT emitted when backend fails', () => {
+  it('does not emit gameCreated when gameInstanceMade is false', async () => {
+    mockFetchGameNotMade();
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('gameCreated')).toBeFalsy();
+  });
+
+  it('does not emit gameCreated when the backend returns no sessionId', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: null }),
+      }),
+    );
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('gameCreated')).toBeFalsy();
+  });
+
+  it('does not emit gameCreated when the backend returns an empty object', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        json: () => Promise.resolve({}),
+      }),
+    );
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[0]?.trigger('click');
+    await flushPromises();
+    expect(wrapper.emitted('gameCreated')).toBeFalsy();
+  });
+});

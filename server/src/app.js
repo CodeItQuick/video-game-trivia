@@ -43,6 +43,20 @@ function createSession(sessionId, questionerType = 'developer') {
     sessions.set(sessionId, session);
     return session;
 }
+function requireSession(request, reply) {
+    const sessionId = request.query?.session_id;
+    if (!sessionId) {
+        reply.code(400).send({ error: 'session_id is required' });
+        return null;
+    }
+    const session = getSession(sessionId);
+    if (!session) {
+        reply.code(404).send({ error: 'Session not found' });
+        return null;
+    }
+    return session;
+}
+
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
     const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
@@ -54,17 +68,8 @@ fastify.get('/api/', async function (request, reply) {
     })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
-    const sessionId = request.query?.session_id;
-    if (!sessionId) {
-        reply.code(400).send({ error: 'session_id is required' });
-        return;
-    }
-
-    const session = getSession(sessionId);
-    if (!session) {
-        reply.code(404).send({ error: 'Session not found' });
-        return;
-    }
+    const session = requireSession(request, reply);
+    if (!session) return;
 
     session.winner = session.game.currentPlayerWon();
 
@@ -84,36 +89,16 @@ fastify.get('/api/end-turn', async function (request, reply) {
     })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
-    const sessionId = request.query?.session_id;
     const playerOne = request.query?.playerOne || "Jeff";
-
-    if (!sessionId) {
-        reply.code(400).send({ error: 'session_id is required' });
-        return;
-    }
-
-    const session = getSession(sessionId);
-    if (!session) {
-        reply.code(404).send({ error: 'Session not found' });
-        return;
-    }
+    const session = requireSession(request, reply);
+    if (!session) return;
 
     session.game.add(playerOne);
     reply.send({newGameCreated: true})
 })
 fastify.get('/api/ask-question', async function (request, reply) {
-    const sessionId = request.query?.session_id;
-
-    if (!sessionId) {
-        reply.code(400).send({ error: 'session_id is required' });
-        return;
-    }
-
-    const session = getSession(sessionId);
-    if (!session) {
-        reply.code(404).send({ error: 'Session not found' });
-        return;
-    }
+    const session = requireSession(request, reply);
+    if (!session) return;
 
     let question = { category: '', question: '', tags: [] };
     if (!session.winner) {
@@ -135,19 +120,9 @@ fastify.get('/api/ask-question', async function (request, reply) {
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
-    const sessionId = request.query?.session_id;
+    const session = requireSession(request, reply);
+    if (!session) return;
     let answerIdx = request.query?.answer_idx - 1;
-
-    if (!sessionId) {
-        reply.code(400).send({ error: 'session_id is required' });
-        return;
-    }
-
-    const session = getSession(sessionId);
-    if (!session) {
-        reply.code(404).send({ error: 'Session not found' });
-        return;
-    }
 
     console.log(answerIdx)
     if (answerIdx === undefined || answerIdx === null || answerIdx < 0 || answerIdx > 5) {
@@ -161,25 +136,22 @@ fastify.get('/api/answer-question', async function (request, reply) {
         const result = session.game.answerQuestion(answerIdx);
 
         if (result.isCorrect) {
-            // Fully correct answer
             session.correctAnswer = true;
             session.game.correctAnswer();
-            session.winner = session.game.currentPlayerWon();
-            if (!session.winner) {
-                session.game.movePlayer(Math.floor(Math.random() * 10))
-            }
-            console.log('correct')
         } else if (result.partialCredit > 0) {
-            // Partial credit (50% for answer 'd')
             session.correctAnswer = 'partial';
             session.game.partialCreditAnswer(result.partialCredit);
-            session.winner = session.game.currentPlayerWon();
-            if (!session.winner) {
-                session.game.movePlayer(Math.floor(Math.random() * 10))
-            }
-            console.log('partial credit')
+        } else {
+            session.correctAnswer = false;
+            session.game.wrongAnswer();
+        }
 
-            // Get question details for partial credit
+        session.winner = session.game.currentPlayerWon();
+        if (!session.winner) {
+            session.game.movePlayer(Math.floor(Math.random() * 10));
+        }
+
+        if (!result.isCorrect) {
             const questionDetails = session.game.getLastQuestionDetails();
             wrongAnswerDetails = {
                 questionText: questionDetails.questionText,
@@ -187,21 +159,6 @@ fastify.get('/api/answer-question', async function (request, reply) {
                 userAnswerIndex: answerIdx,
                 correctAnswerIndex: questionDetails.correctAnswerIndex,
                 partialCredit: result.partialCredit
-            };
-        } else {
-            // Completely wrong
-            session.correctAnswer = false;
-            session.game.wrongAnswer();
-            session.winner = session.game.currentPlayerWon();
-
-            // Get question details for wrong answer
-            const questionDetails = session.game.getLastQuestionDetails();
-            wrongAnswerDetails = {
-                questionText: questionDetails.questionText,
-                answers: questionDetails.answers,
-                userAnswerIndex: answerIdx,
-                correctAnswerIndex: questionDetails.correctAnswerIndex,
-                partialCredit: 0
             };
         }
     }
@@ -221,29 +178,11 @@ fastify.get('/api/answer-question', async function (request, reply) {
 });
 
 fastify.get('/api/statistics', async function (request, reply) {
-    const sessionId = request.query?.session_id;
-
-    if (!sessionId) {
-        reply.code(400).send({ error: 'session_id is required' });
-        return;
-    }
-
-    const session = getSession(sessionId);
-    if (!session) {
-        reply.code(404).send({ error: 'Session not found' });
-        return;
-    }
+    const session = requireSession(request, reply);
+    if (!session) return;
 
     const stats = session.game.getStatistics();
-    const tagPerformance = stats.getTagPerformance();
-    const strongestTopics = stats.getStrongestTopics(5);
-    const weakestTopics = stats.getWeakestTopics(5);
-    const difficultyBreakdown = stats.getDifficultyBreakdown();
-    const categoryBreakdown = stats.getCategoryBreakdown();
-
-    // Get MBTI-specific data if it's an MBTI quiz
-    const mbtiPersonalityType = session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined;
-    const mbtiScores = session.questionerType === 'mbti' ? session.game.getMBTIScores() : undefined;
+    const isMbti = session.questionerType === 'mbti';
 
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
@@ -251,14 +190,14 @@ fastify.get('/api/statistics', async function (request, reply) {
         incorrectAnswers: stats.getIncorrectAnswers(),
         accuracyRate: stats.getAccuracyRate(),
         totalMmrGained: stats.getTotalMmrGained(),
-        tagPerformance,
-        strongestTopics,
-        weakestTopics,
-        difficultyBreakdown,
-        categoryBreakdown,
+        tagPerformance: stats.getTagPerformance(),
+        strongestTopics: stats.getStrongestTopics(5),
+        weakestTopics: stats.getWeakestTopics(5),
+        difficultyBreakdown: stats.getDifficultyBreakdown(),
+        categoryBreakdown: stats.getCategoryBreakdown(),
         questionerType: session.questionerType,
-        mbtiPersonalityType,
-        mbtiScores,
+        mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
+        mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
         attempts: stats.getAttempts()
     });
 });

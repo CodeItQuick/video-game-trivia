@@ -1,4 +1,4 @@
-﻿﻿<template>
+﻿<template>
   <div class="game-lobby flex flex-col">
     <div class="flex m-4 justify-end mx-auto">
       <SimpleCard
