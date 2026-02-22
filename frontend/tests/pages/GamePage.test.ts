@@ -1,11 +1,11 @@
 import { describe, it, expect, vi } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import Main from '../src/pages/GamePage.vue';
+import Main from '../../src/pages/GamePage.vue';
 
 // Stub every child so tests only exercise Main.vue's own state machine.
 // Each stub declares the same emits as its real counterpart so we can
 // trigger them from test code.
-vi.mock('../src/features/lobby/GameLobby.vue', () => ({
+vi.mock('../../src/features/lobby/GameLobby.vue', () => ({
   default: {
     name: 'GameLobby',
     props: ['gameInstance', 'hostAddress'],
@@ -14,7 +14,7 @@ vi.mock('../src/features/lobby/GameLobby.vue', () => ({
   },
 }));
 
-vi.mock('../src/features/player-setup/PlayerSetup.vue', () => ({
+vi.mock('../../src/features/player-setup/PlayerSetup.vue', () => ({
   default: {
     name: 'PlayerSetup',
     props: ['gameInstance', 'sessionId', 'hostAddress', 'questionerType'],
@@ -23,7 +23,7 @@ vi.mock('../src/features/player-setup/PlayerSetup.vue', () => ({
   },
 }));
 
-vi.mock('../src/features/gameplay/GamePlay.vue', () => ({
+vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
     props: ['initialPlayer', 'sessionId', 'hostAddress', 'questionerType'],
@@ -32,7 +32,7 @@ vi.mock('../src/features/gameplay/GamePlay.vue', () => ({
   },
 }));
 
-vi.mock('../src/features/game-over/GameOver.vue', () => ({
+vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
     props: ['currentPlayer', 'finalMmr', 'sessionId', 'hostAddress', 'questionerType'],
@@ -41,7 +41,7 @@ vi.mock('../src/features/game-over/GameOver.vue', () => ({
   },
 }));
 
-vi.mock('../src/features/user-profile/UserProfile.vue', () => ({
+vi.mock('../../src/features/user-profile/UserProfile.vue', () => ({
   default: {
     name: 'UserProfile',
     emits: ['back'],
@@ -49,7 +49,7 @@ vi.mock('../src/features/user-profile/UserProfile.vue', () => ({
   },
 }));
 
-vi.mock('../src/components/Navbar.vue', () => ({
+vi.mock('../../src/components/Navbar.vue', () => ({
   default: {
     name: 'Navbar',
     props: ['items', 'activeItem'],

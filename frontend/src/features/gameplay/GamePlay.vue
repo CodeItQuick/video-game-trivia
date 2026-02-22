@@ -1,19 +1,21 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 import { ref, watch } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   initialPlayer: string;
   sessionId: string;
   hostAddress: string;
-  questionerType: 'developer' | 'mbti';
+  questionerType: string;
 }>();
 
 const emit = defineEmits<{
   gameOver: [winner: string, finalMMR: number];
 }>();
 
-const quizTitle = props.questionerType === 'mbti' ? 'MBTI Personality Quiz' : 'Developer Quiz';
+const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0];
+const quizTitle = quizDefinition.label;
 
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
@@ -22,7 +24,7 @@ const currentTags = ref<string[]>([]);
 const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
-const totalQuestionsNeeded = ref(props.questionerType === 'mbti' ? 24 : 10);
+const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
 const wrongAnswerDetails = ref<{
@@ -40,7 +42,7 @@ const askQuestion = async () => {
   currentQuestion.value = askQuestionResponse?.question || '';
   currentTags.value = askQuestionResponse?.tags || [];
   totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
-  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || (props.questionerType === 'mbti' ? 24 : 10);
+  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
   currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
   currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
 };
@@ -218,4 +220,3 @@ watch(turn, async () => {
     </div>
   </div>
 </template>
-

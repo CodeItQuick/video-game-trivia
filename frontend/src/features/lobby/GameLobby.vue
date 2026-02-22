@@ -13,18 +13,13 @@
     <!-- Quiz Type Selection -->
     <div v-if="!gameInstance" class="flex flex-col gap-4 m-4 mx-auto max-w-md">
       <button
+        v-for="quiz in quizRegistry"
+        :key="quiz.id"
         type="button"
-        @click="requestNewInstance('developer')"
-        class="px-8 py-4 text-lg leading-5 text-white transition-colors duration-300 transform bg-blue-600 rounded-md hover:bg-blue-700 focus:outline-none focus:bg-blue-700"
+        @click="requestNewInstance(quiz.questionerType)"
+        :class="`px-8 py-4 text-lg leading-5 text-white transition-colors duration-300 transform ${quiz.buttonColor} rounded-md focus:outline-none`"
       >
-        📊 Senior Developer Quiz
-      </button>
-      <button
-        type="button"
-        @click="requestNewInstance('mbti')"
-        class="px-8 py-4 text-lg leading-5 text-white transition-colors duration-300 transform bg-purple-600 rounded-md hover:bg-purple-700 focus:outline-none focus:bg-purple-700"
-      >
-        🧠 MBTI Personality Quiz
+        {{ quiz.emoji }} {{ quiz.label }}
       </button>
     </div>
   </div>
@@ -32,6 +27,7 @@
 
 <script setup lang="ts">
 import SimpleCard from '../../components/SimpleCard.vue';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   gameInstance: boolean;
@@ -42,7 +38,7 @@ const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string];
 }>();
 
-const requestNewInstance = async (questionerType: 'developer' | 'mbti') => {
+const requestNewInstance = async (questionerType: string) => {
   const gameInstanceResponse = await fetch(`${props.hostAddress}/api/?questioner_type=${questionerType}`).then(x => x.json());
   console.log(gameInstanceResponse);
 

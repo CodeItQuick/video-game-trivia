@@ -7,6 +7,7 @@ import PlayerSetup from '../features/player-setup/PlayerSetup.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
+import { quizRegistry } from '../quiz-registry/quiz-registry';
 
 const props = defineProps<{ msg: string; hostAddress: string }>()
 
@@ -20,7 +21,7 @@ const currentPlayer = ref('Jeff');
 const winner = ref('');
 const finalMMR = ref(0);
 const sessionId = ref<string>('');
-const questionerType = ref<'developer' | 'mbti'>('developer');
+const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
 // Navigation items for the navbar
 const navItems = [
@@ -36,7 +37,7 @@ const activeNavItem = computed(() => {
 const onGameCreated = (newSessionId: string, newQuestionerType: string) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
-  questionerType.value = newQuestionerType as 'developer' | 'mbti';
+  questionerType.value = newQuestionerType;
 };
 
 const onPlayersAdded = (playerName: string) => {
@@ -57,7 +58,7 @@ const onRestart = () => {
   winner.value = '';
   finalMMR.value = 0;
   sessionId.value = '';
-  questionerType.value = 'developer';
+  questionerType.value = quizRegistry[0]?.id || '';
 };
 
 // Handle navbar item clicks for navigation

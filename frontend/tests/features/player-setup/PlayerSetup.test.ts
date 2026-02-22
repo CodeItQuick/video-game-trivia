@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import PlayerSetup from '../src/features/player-setup/PlayerSetup.vue';
+import PlayerSetup from '../../../src/features/player-setup/PlayerSetup.vue';
 
 // Stub SimpleForm so tests drive PlayerSetup behaviour directly,
 // without depending on SimpleForm's internal DOM or submit mechanics.
-vi.mock('../src/components/SimpleForm.vue', () => ({
+vi.mock('../../../src/components/SimpleForm.vue', () => ({
   default: {
     name: 'SimpleForm',
     props: ['title', 'fields', 'submitButtonText', 'gridColumns', 'buttonAlignment'],

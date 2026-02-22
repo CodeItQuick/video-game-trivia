@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import GamePlay from '../src/features/gameplay/GamePlay.vue';
+import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
 
 // Stub ButtonGroup so tests drive answer selection via emits,
 // without depending on ButtonGroup's internal DOM.
-vi.mock('../src/components/ButtonGroup.vue', () => ({
+vi.mock('../../../src/components/ButtonGroup.vue', () => ({
   default: {
     name: 'ButtonGroup',
     props: ['buttons', 'direction', 'maxWidth', 'gap'],

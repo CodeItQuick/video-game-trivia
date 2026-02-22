@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
-import Statistics from '../src/features/game-over/Statistics.vue';
+import Statistics from '../../../src/features/game-over/Statistics.vue';
 
 // ---------------------------------------------------------------------------
 // Helpers

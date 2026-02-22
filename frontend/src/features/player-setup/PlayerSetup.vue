@@ -1,18 +1,20 @@
-﻿﻿<script setup lang="ts">
+<script setup lang="ts">
 import SimpleForm from '../../components/SimpleForm.vue';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   gameInstance: boolean;
   sessionId: string;
   hostAddress: string;
-  questionerType: 'developer' | 'mbti';
+  questionerType: string;
 }>();
 
 const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
 
-const quizTitle = props.questionerType === 'mbti' ? 'MBTI Personality Quiz' : 'Senior Developer Quiz';
+const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0];
+const quizTitle = quizDefinition.label;
 
 const playerFields = [
   {
@@ -51,4 +53,3 @@ const handleSubmit = async (formData: Record<string, string | number>) => {
 
 <style scoped>
 </style>
-
