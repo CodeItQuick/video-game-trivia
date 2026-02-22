@@ -91,14 +91,15 @@ export class Questioner {
         arr.splice(randQuestionIdx, 1);
 
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
+        const q = this.currentQuestion!;
         return [
-            arr[randQuestionIdx] && arr[randQuestionIdx].message() || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[0]) || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[1]) || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[2]) || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[3]) || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[4]) || "",
-            arr[randQuestionIdx] && arr[randQuestionIdx].answer(idxs[5]) || ""
+            q.message(),
+            q.answer(idxs[0]),
+            q.answer(idxs[1]),
+            q.answer(idxs[2]),
+            q.answer(idxs[3]),
+            q.answer(idxs[4]),
+            q.answer(idxs[5])
         ];
     }
 
@@ -119,8 +120,6 @@ export class Questioner {
             return { isCorrect: true, partialCredit: 1.0 };
         } else if (guessedOriginalIndex === 3) {
             return { isCorrect: false, partialCredit: 0.5 };
-        } else if (guessedOriginalIndex === 4 || guessedOriginalIndex === 5) {
-            return { isCorrect: false, partialCredit: 0 };
         } else {
             return { isCorrect: false, partialCredit: 0 };
         }

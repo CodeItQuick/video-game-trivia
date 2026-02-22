@@ -44,120 +44,47 @@ export class MBTIQuestioner {
     };
 
     constructor() {
-        this.loadQuestions();
-    }
-
-    private loadQuestions(): void {
-        // Standard answers for Likert scale: Mostly Disagree, Slightly Disagree, Slightly Agree, Mostly Agree
         const standardAnswers: [string, string, string, string, string, string] = [
-            'Mostly Disagree',
-            'Slightly Disagree',
-            'Slightly Agree',
-            'Mostly Agree', '', ''
+            'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', ''
         ];
 
-        // Load Introversion/Extraversion questions
-        for (const q of introExtraversionQuestions) {
-            const question = new Question(q.question, standardAnswers, 100, q.tags);
+        const tagToPool: Record<string, Question[]> = {
+            extraversion: this.eQuestions,
+            introversion: this.iQuestions,
+            intuition: this.nQuestions,
+            sensing: this.sQuestions,
+            thinking: this.tQuestions,
+            feeling: this.fQuestions,
+            judging: this.jQuestions,
+            perceiving: this.pQuestions,
+        };
 
-            // Check tags to determine if it's an extraversion or introversion question
-            if (q.tags.includes('extraversion')) {
-                this.eQuestions.push(question);
-            } else if (q.tags.includes('introversion')) {
-                this.iQuestions.push(question);
-            }
-        }
+        const allSources = [
+            introExtraversionQuestions,
+            intuitionSensingQuestions,
+            feelingThinkingQuestions,
+            judgingPerceivingQuestions,
+        ];
 
-        // Load Intuition/Sensing questions
-        for (const q of intuitionSensingQuestions) {
-            const question = new Question(q.question, standardAnswers, 100, q.tags);
-
-            if (q.tags.includes('intuition')) {
-                this.nQuestions.push(question);
-            } else if (q.tags.includes('sensing')) {
-                this.sQuestions.push(question);
-            }
-        }
-
-        // Load Thinking/Feeling questions
-        for (const q of feelingThinkingQuestions) {
-            const question = new Question(q.question, standardAnswers, 100, q.tags);
-
-            if (q.tags.includes('thinking')) {
-                this.tQuestions.push(question);
-            } else if (q.tags.includes('feeling')) {
-                this.fQuestions.push(question);
-            }
-        }
-
-        // Load Judging/Perceiving questions
-        for (const q of judgingPerceivingQuestions) {
-            const question = new Question(q.question, standardAnswers, 100, q.tags);
-
-            if (q.tags.includes('judging')) {
-                this.jQuestions.push(question);
-            } else if (q.tags.includes('perceiving')) {
-                this.pQuestions.push(question);
+        for (const source of allSources) {
+            for (const q of source) {
+                const question = new Question(q.question, standardAnswers, 100, q.tags);
+                const matchedTag = q.tags.find(tag => tag in tagToPool);
+                if (matchedTag) tagToPool[matchedTag].push(question);
             }
         }
     }
-
-    private randIdx = [
-        [0,1,2,3],
-        [0,1,3,2],
-        [0,2,1,3],
-        [0,2,3,1],
-        [0,3,1,2],
-        [0,3,2,1],
-        [1,0,2,3],
-        [1,0,3,2],
-        [1,2,0,3],
-        [1,2,3,0],
-        [1,3,0,2],
-        [1,3,2,0],
-        [2,0,1,3],
-        [2,0,3,1],
-        [2,1,0,3],
-        [2,1,3,0],
-        [2,3,0,1],
-        [2,3,1,0],
-        [3,0,1,2],
-        [3,0,2,1],
-        [3,1,0,2],
-        [3,1,2,0],
-        [3,2,0,1],
-        [3,2,1,0]
-    ];
 
     /**
      * Selects the next category to ask from, ensuring equal distribution
      * across all 4 MBTI dimensions (E/I, S/N, T/F, J/P)
      */
     private selectNextCategory(): 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P' {
-        // Rotate through the 4 dimension pairs
-        let categoryPair: ('E' | 'I')[] | ('S' | 'N')[] | ('T' | 'F')[] | ('J' | 'P')[];
-
-        switch (this.dimensionRotation % 4) {
-            case 0:
-                categoryPair = ['E', 'I'];
-                break;
-            case 1:
-                categoryPair = ['S', 'N'];
-                break;
-            case 2:
-                categoryPair = ['T', 'F'];
-                break;
-            case 3:
-                categoryPair = ['J', 'P'];
-                break;
-            default:
-                categoryPair = ['E', 'I'];
-        }
+        const dimensionPairs: [string, string][] = [['E', 'I'], ['S', 'N'], ['T', 'F'], ['J', 'P']];
+        const [option1, option2] = dimensionPairs[this.dimensionRotation % 4] as ['E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P', 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'];
 
         this.dimensionRotation++;
 
-        // Within the pair, choose the one with fewer questions asked
-        const [option1, option2] = categoryPair;
         if (this.questionCounts[option1] <= this.questionCounts[option2]) {
             this.questionCounts[option1]++;
             return option1;
@@ -171,34 +98,14 @@ export class MBTIQuestioner {
      * Get a question from the specified category
      */
     private getQuestionFromCategory(category: 'E' | 'I' | 'S' | 'N' | 'T' | 'F' | 'J' | 'P'): Question | undefined {
-        let questionPool: Array<Question>;
+        const categoryToPool: Record<string, Question[]> = {
+            E: this.eQuestions, I: this.iQuestions,
+            S: this.sQuestions, N: this.nQuestions,
+            T: this.tQuestions, F: this.fQuestions,
+            J: this.jQuestions, P: this.pQuestions,
+        };
 
-        switch (category) {
-            case 'E':
-                questionPool = this.eQuestions;
-                break;
-            case 'I':
-                questionPool = this.iQuestions;
-                break;
-            case 'S':
-                questionPool = this.sQuestions;
-                break;
-            case 'N':
-                questionPool = this.nQuestions;
-                break;
-            case 'T':
-                questionPool = this.tQuestions;
-                break;
-            case 'F':
-                questionPool = this.fQuestions;
-                break;
-            case 'J':
-                questionPool = this.jQuestions;
-                break;
-            case 'P':
-                questionPool = this.pQuestions;
-                break;
-        }
+        const questionPool = categoryToPool[category];
 
         if (questionPool.length === 0) {
             return undefined;
@@ -258,44 +165,22 @@ export class MBTIQuestioner {
     }
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
-        // Map answer indices to scores: 0 = -3, 1 = -1, 2 = +1, 3 = +3
         const answerScores = [-3, -1, 1, 3];
         const score = answerScores[guess];
 
-        // Update MBTI scores based on current category
         if (this.currentCategory) {
-            switch (this.currentCategory) {
-                case 'E':
-                    this.mbtiScores.EI += score; // Positive = more Extraversion
-                    break;
-                case 'I':
-                    this.mbtiScores.EI -= score; // Negative = more Introversion
-                    break;
-                case 'N':
-                    this.mbtiScores.NS += score; // Positive = more Intuition
-                    break;
-                case 'S':
-                    this.mbtiScores.NS -= score; // Negative = more Sensing
-                    break;
-                case 'T':
-                    this.mbtiScores.TF += score; // Positive = more Thinking
-                    break;
-                case 'F':
-                    this.mbtiScores.TF -= score; // Negative = more Feeling
-                    break;
-                case 'J':
-                    this.mbtiScores.JP += score; // Positive = more Judging
-                    break;
-                case 'P':
-                    this.mbtiScores.JP -= score; // Negative = more Perceiving
-                    break;
-            }
+            const categoryDimension: Record<string, keyof typeof this.mbtiScores> = {
+                E: 'EI', I: 'EI', N: 'NS', S: 'NS', T: 'TF', F: 'TF', J: 'JP', P: 'JP'
+            };
+            const categorySign: Record<string, number> = {
+                E: 1, I: -1, N: 1, S: -1, T: 1, F: -1, J: 1, P: -1
+            };
+            const dimension = categoryDimension[this.currentCategory];
+            this.mbtiScores[dimension] += categorySign[this.currentCategory] * score;
         }
 
-        // For compatibility, we still return isCorrect and partialCredit
-        // In MBTI context, there's no "correct" answer, so we calculate based on agreement level
-        const partialCredit = (score + 3) / 6; // Normalize -3 to +3 into 0 to 1
-        const isCorrect = guess >= 2; // Answers 2 and 3 (agree) considered "correct" for compatibility
+        const partialCredit = (score + 3) / 6;
+        const isCorrect = guess >= 2;
 
         return { isCorrect, partialCredit };
     }
