@@ -13,7 +13,7 @@ const gamePrompter = {
     sportsQuestions: [],
     rockQuestions: [],
     async promptNames(numberOfPlayers) {
-        let playerNames = [];
+        const playerNames = [];
         let playerIdx = 0;
         while (playerNames.length < numberOfPlayers) {
             playerNames.push(await (0, exports.prompt)(`What is the name of the ${playerIdx + 1} player? `));
@@ -61,8 +61,8 @@ class GameRunner {
         return [runner, game];
     }
     static async createNewGame(runner, game) {
-        let numberOfPlayers = await runner.promptNumber(0, 4, `player`);
-        let playerNames = await runner.promptNames(numberOfPlayers);
+        const numberOfPlayers = await runner.promptNumber(0, 4, `player`);
+        const playerNames = await runner.promptNames(numberOfPlayers);
         for (const player of playerNames) {
             game.add(player);
         }
@@ -94,7 +94,7 @@ class GameRunner {
         }
         return winner;
     }
-    static async askQuestion(game, runner) {
+    static async askQuestion(game) {
         const [category, question] = game.askQuestion();
         return [{ category, question }, undefined];
     }

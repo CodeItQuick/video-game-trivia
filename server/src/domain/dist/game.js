@@ -156,7 +156,7 @@ class Game {
         }
     }
     askQuestion() {
-        let currentPlayer = this.turn.retrieveCurrentPlayer();
+        const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return ['', [], false];
         }
@@ -190,7 +190,9 @@ class Game {
                 boardPositionForQuestion = 3;
             }
             // Let the Questioner generate its own random ordering
-            const fourChoices = Math.floor(Math.random() * 24);
+            const isHard = boardPositionForQuestion === 2;
+            const totalOrderings = isHard ? 28 : 24;
+            const fourChoices = Math.floor(Math.random() * totalOrderings);
             const devQuestioner = this.questioner;
             category = devQuestioner.displayCategory(boardPositionForQuestion);
             question = devQuestioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
@@ -203,7 +205,8 @@ class Game {
             question[1] || '',
             question[2] || '',
             question[3] || '',
-            question[4] || ''
+            question[4] || '',
+            ...(this.currentQuestionDifficulty === 'hard' ? [question[5] || '', question[6] || ''] : [])
         ];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         // Find which index in the shuffled answers is the correct one (originally index 2)

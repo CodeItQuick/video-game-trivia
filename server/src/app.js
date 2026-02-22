@@ -150,7 +150,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     }
 
     console.log(answerIdx)
-    if (answerIdx === undefined || answerIdx === null || answerIdx < 0 || answerIdx > 3) {
+    if (answerIdx === undefined || answerIdx === null || answerIdx < 0 || answerIdx > 5) {
         reply.send({ error: 'Wrong Input' });
         return;
     }

@@ -203,13 +203,6 @@ export class MBTIQuestioner {
     }
 
     /**
-     * Get the distribution of questions asked so far
-     */
-    public getQuestionDistribution(): Record<string, number> {
-        return { ...this.questionCounts };
-    }
-
-    /**
      * Get the raw MBTI dimension scores
      * Positive scores indicate: Extraversion, Intuition, Thinking, Judging
      * Negative scores indicate: Introversion, Sensing, Feeling, Perceiving

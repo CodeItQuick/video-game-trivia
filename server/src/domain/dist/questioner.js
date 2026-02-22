@@ -49,24 +49,19 @@ class Questioner {
     ];
     constructor() {
         const numberOfQuestions = Math.min(junior_dev_1.default.length, mid_level_dev_1.default.length, senior_dev_1.default.length, staff_dev_1.default.length, 160);
-        for (let i = 0; i < numberOfQuestions; i++) {
-            if (junior_dev_1.default[i]) {
-                this.easy.push(new question_1.Question(junior_dev_1.default[i].question, [junior_dev_1.default[i].a, junior_dev_1.default[i].b, junior_dev_1.default[i].c, junior_dev_1.default[i].d, junior_dev_1.default[i].e, junior_dev_1.default[i].f], junior_dev_1.default[i].mmr ?? 100, junior_dev_1.default[i].tags ?? []));
-            }
-            if (mid_level_dev_1.default[i]) {
-                this.medium.push(new question_1.Question(mid_level_dev_1.default[i].question, [mid_level_dev_1.default[i].a, mid_level_dev_1.default[i].b, mid_level_dev_1.default[i].c, mid_level_dev_1.default[i].d, mid_level_dev_1.default[i].e, mid_level_dev_1.default[i].f], mid_level_dev_1.default[i].mmr ?? 200, mid_level_dev_1.default[i].tags ?? []));
-            }
-            if (senior_dev_1.default[i]) {
-                this.hard.push(new question_1.Question(senior_dev_1.default[i].question, [senior_dev_1.default[i].a, senior_dev_1.default[i].b, senior_dev_1.default[i].c, senior_dev_1.default[i].d, senior_dev_1.default[i].e, senior_dev_1.default[i].f], senior_dev_1.default[i].mmr ?? 300, senior_dev_1.default[i].tags ?? []));
-            }
-            if (staff_dev_1.default[i]) {
-                this.extreme.push(new question_1.Question(staff_dev_1.default[i].question, [staff_dev_1.default[i].a, staff_dev_1.default[i].b, staff_dev_1.default[i].c, staff_dev_1.default[i].d, staff_dev_1.default[i].e, staff_dev_1.default[i].f], staff_dev_1.default[i].mmr ?? 400, staff_dev_1.default[i].tags ?? []));
-            }
-        }
+        this.easy = this.loadQuestions(junior_dev_1.default, 100, numberOfQuestions);
+        this.medium = this.loadQuestions(mid_level_dev_1.default, 200, numberOfQuestions);
+        this.hard = this.loadQuestions(senior_dev_1.default, 300, numberOfQuestions);
+        this.extreme = this.loadQuestions(staff_dev_1.default, 400, numberOfQuestions);
+    }
+    loadQuestions(rawList, defaultMmr, limit) {
+        return rawList.slice(0, limit).map(raw => this.toQuestion(raw, defaultMmr));
+    }
+    toQuestion(raw, defaultMmr) {
+        return new question_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f], raw.mmr ?? defaultMmr, raw.tags ?? []);
     }
     displayQuestionAndAnswers(playerBoardPosition, randIdxOrdering = 0) {
         this.currentQuestionIdxOrdering = randIdxOrdering;
-        let question;
         let arr;
         if (playerBoardPosition % 4 === 0)
             arr = this.easy;
@@ -80,18 +75,18 @@ class Questioner {
             return ["", "", "", "", "", "", ""];
         }
         const randQuestionIdx = Math.floor(Math.random() * arr.length);
-        question = arr[randQuestionIdx];
-        this.currentQuestion = question;
+        this.currentQuestion = arr[randQuestionIdx];
         arr.splice(randQuestionIdx, 1);
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
+        const q = this.currentQuestion;
         return [
-            question && question.message() || "",
-            question && question.answer(idxs[0]) || "",
-            question && question.answer(idxs[1]) || "",
-            question && question.answer(idxs[2]) || "",
-            question && question.answer(idxs[3]) || "",
-            question && question.answer(idxs[4]) || "",
-            question && question.answer(idxs[5]) || ""
+            q.message(),
+            q.answer(idxs[0]),
+            q.answer(idxs[1]),
+            q.answer(idxs[2]),
+            q.answer(idxs[3]),
+            q.answer(idxs[4]),
+            q.answer(idxs[5])
         ];
     }
     displayCategory(playerBoardPosition) {
@@ -111,9 +106,6 @@ class Questioner {
         }
         else if (guessedOriginalIndex === 3) {
             return { isCorrect: false, partialCredit: 0.5 };
-        }
-        else if (guessedOriginalIndex === 4 || guessedOriginalIndex === 5) {
-            return { isCorrect: false, partialCredit: 0 };
         }
         else {
             return { isCorrect: false, partialCredit: 0 };
