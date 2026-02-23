@@ -7,4 +7,7 @@ export const mbtiQuizDefinition: QuizDefinition = {
   buttonColor: 'bg-purple-600 hover:bg-purple-700 focus:bg-purple-700',
   totalQuestions: 24,
   questionerType: 'mbti',
+  showTags: false,
+  answerStyle: 'likert',
+  autoAdvance: true,
 };

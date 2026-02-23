@@ -147,10 +147,6 @@ fastify.get('/api/answer-question', async function (request, reply) {
         }
 
         session.winner = session.game.currentPlayerWon();
-        if (!session.winner) {
-            session.game.movePlayer(Math.floor(Math.random() * 10));
-        }
-
         if (!result.isCorrect) {
             const questionDetails = session.game.getLastQuestionDetails();
             wrongAnswerDetails = {

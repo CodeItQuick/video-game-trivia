@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { ref, watch, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
@@ -14,7 +14,8 @@ const emit = defineEmits<{
   gameOver: [winner: string, finalMMR: number];
 }>();
 
-const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0];
+const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
+const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
 const quizTitle = quizDefinition.label;
 
 const currentPlayer = ref(props.initialPlayer);
@@ -57,12 +58,18 @@ const answerQuestion = async (answerIdx: number) => {
   }
 
   currentPlayer.value = answerQuestionResponse?.currentPlayer;
-  turn.value = 'answered';
   correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
   wrongAnswerDetails.value = answerQuestionResponse?.wrongAnswerDetails || null;
   currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
   totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
   currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
+
+  if (quizDefinition.autoAdvance) {
+    await endTurn();
+    await askQuestion();
+  } else {
+    turn.value = 'answered';
+  }
 };
 
 
@@ -71,7 +78,6 @@ const endTurn = async () => {
 
   currentPlayer.value = rotatedPlayer?.currentPlayer;
   correctAnswer.value = rotatedPlayer.correctAnswer;
-  totalQuestionsAnswered.value = rotatedPlayer?.totalQuestionsAnswered || 0;
   currentPlayerCoins.value = rotatedPlayer?.currentPlayerCoins || 0;
   currentPlayerMMR.value = rotatedPlayer?.currentPlayerMMR || 2000;
   turn.value = 'start';
@@ -93,15 +99,15 @@ watch(turn, async () => {
   <div class="p-4">
     <h1 class="text-3xl font-bold mb-4">{{ quizTitle }} - {{ currentPlayer }}</h1>
 
-    <!-- Developer Quiz Progress -->
-    <div v-if="questionerType === 'developer'" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
+    <!-- Multiple Choice Progress -->
+    <div v-if="isMultipleChoice" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
       <span>Questions: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }}</span>
       <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
       <span class="text-blue-400 font-bold">MMR: {{ currentPlayerMMR }}</span>
     </div>
 
-    <!-- MBTI Quiz Progress -->
-    <div v-if="questionerType === 'mbti'" class="flex justify-between items-center p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded mb-4 text-lg border border-purple-500/30">
+    <!-- Likert Scale Progress -->
+    <div v-if="!isMultipleChoice" class="flex justify-between items-center p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded mb-4 text-lg border border-purple-500/30">
       <span>Progress: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions</span>
       <span class="text-purple-400 font-bold">🧠 Personality Assessment</span>
     </div>
@@ -112,7 +118,7 @@ watch(turn, async () => {
       class="my-4"
     >
       <!-- Display Tags as Badges (only for developer quiz, not MBTI) -->
-      <div v-if="currentTags.length > 0 && questionerType === 'developer'" class="flex flex-wrap gap-2 mb-4">
+      <div v-if="currentTags.length > 0 && quizDefinition.showTags" class="flex flex-wrap gap-2 mb-4">
         <span
           v-for="tag in currentTags"
           :key="tag"
@@ -158,7 +164,7 @@ watch(turn, async () => {
     <!-- End Turn Button and Result -->
     <div v-if="turn === 'answered'" class="my-4">
       <!-- Show feedback only for Developer Quiz -->
-      <div v-if="questionerType === 'developer'"
+      <div v-if="isMultipleChoice"
         class="p-4 rounded mb-4"
         :class="{
           'bg-green-500 bg-opacity-30': correctAnswer === true,
@@ -178,7 +184,7 @@ watch(turn, async () => {
       </div>
 
       <!-- Show Wrong Answer Details only for Developer Quiz -->
-      <div v-if="questionerType === 'developer' && wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+      <div v-if="isMultipleChoice && wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
         <h3
           class="text-xl font-bold mb-3"
           :class="wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? 'text-orange-400' : 'text-red-400'"
@@ -211,6 +217,7 @@ watch(turn, async () => {
       </div>
 
       <button
+        v-if="!quizDefinition.autoAdvance"
         class="px-6 py-3 bg-gray-600 text-white hover:bg-gray-700 border border-gray-600 rounded transition-colors"
         type="button"
         @click="endTurn"

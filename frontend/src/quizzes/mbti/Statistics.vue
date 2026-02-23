@@ -221,3 +221,239 @@ const getMBTIDescription = (mbtiType: string): string => {
     </div>
   </section>
 </template>
+
+<style scoped>
+/* ── Shared section / topic / progress styles ── */
+.stats-section {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.topic-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.topic-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topic-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.topic-score {
+  font-size: 0.85rem;
+  color: #a0aec0;
+}
+
+.topic-percentage {
+  font-size: 0.8rem;
+  color: #a0aec0;
+  text-align: right;
+}
+
+.progress-bar {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.progress-bar.small {
+  height: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 5px;
+  transition: width 0.4s ease;
+}
+
+.performance-excellent { background: #68d391; }
+.performance-good      { background: #63b3ed; }
+.performance-average   { background: #f6ad55; }
+.performance-poor      { background: #fc8181; }
+
+.all-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.topic-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.topic-chip.performance-excellent { background: rgba(104, 211, 145, 0.2); color: #68d391; }
+.topic-chip.performance-good      { background: rgba(99, 179, 237, 0.2);  color: #63b3ed; }
+.topic-chip.performance-average   { background: rgba(246, 173, 85, 0.2);  color: #f6ad55; }
+.topic-chip.performance-poor      { background: rgba(252, 129, 129, 0.2); color: #fc8181; }
+
+.chip-score {
+  opacity: 0.75;
+}
+
+/* ── MBTI-specific styles ── */
+.mbti-result {
+  text-align: center;
+}
+
+.mbti-type-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mbti-type-large {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #61dafb;
+  letter-spacing: 0.2rem;
+}
+
+.mbti-type-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.mbti-type-description {
+  font-size: 0.9rem;
+  color: #a0aec0;
+}
+
+.mbti-type-details {
+  font-size: 0.85rem;
+  color: #cbd5e0;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.mbti-disclaimer {
+  font-size: 0.75rem;
+  color: #718096;
+  margin-top: 0.5rem;
+}
+
+.mbti-dimensions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mbti-dimension-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.dimension-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.dimension-name {
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.dimension-tendency {
+  font-size: 0.9rem;
+  color: #a0aec0;
+}
+
+.dimension-description {
+  font-size: 0.85rem;
+  color: #a0aec0;
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
+.scale-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.scale-left,
+.scale-right {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #cbd5e0;
+  width: 1.5rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.scale-center {
+  flex: 1;
+}
+
+.scale-track {
+  position: relative;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.scale-track::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 2px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 1px;
+}
+
+.scale-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.marker-dot {
+  width: 16px;
+  height: 16px;
+  background: #61dafb;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 0 6px rgba(97, 218, 251, 0.6);
+}
+
+.marker-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #61dafb;
+  margin-top: 4px;
+}
+</style>

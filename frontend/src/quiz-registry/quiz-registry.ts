@@ -8,6 +8,9 @@ export interface QuizDefinition {
   buttonColor: string;
   totalQuestions: number;
   questionerType: string;
+  showTags: boolean;
+  answerStyle: 'multiple-choice' | 'likert';
+  autoAdvance: boolean;
 }
 
 export const quizRegistry: QuizDefinition[] = [

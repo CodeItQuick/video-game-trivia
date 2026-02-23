@@ -13,7 +13,7 @@ const emit = defineEmits<{
   playersAdded: [playerName: string];
 }>();
 
-const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0];
+const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
 const quizTitle = quizDefinition.label;
 
 const playerFields = [

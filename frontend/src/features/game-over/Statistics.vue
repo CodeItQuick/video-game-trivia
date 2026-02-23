@@ -83,6 +83,7 @@ watch(() => props.show, (newValue) => {
   overflow-y: auto;
   position: relative;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  color: white;
 }
 
 .close-button {
