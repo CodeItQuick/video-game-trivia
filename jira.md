@@ -584,51 +584,51 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 
 ## Summary Table
 
-| ID | Title | Epic | Priority |
-|----|-------|------|----------|
-| QUIZ-001 | Fix `accuracyRate` contract mismatch | E1 Bug Fixes | P0 |
-| QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 |
-| QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 |
-| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 |
-| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 |
-| QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind | E2 Tech Debt | P2 |
-| QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 |
-| QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 |
-| QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 |
-| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 |
-| QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 |
-| QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 |
-| QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 |
-| QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 |
-| QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 |
-| QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 |
-| QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 |
-| QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 |
-| QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 |
-| QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 |
-| QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 |
-| QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 |
-| QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 |
-| QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 |
-| QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 |
-| QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 |
-| QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 |
-| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 |
-| QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 |
-| QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 |
-| QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 |
-| QUIZ-032 | Add shareable results link on Game Over screen | E6 Candidate UX | P0 |
-| QUIZ-033 | Collect candidate name and email before quiz | E6 Candidate UX | P1 |
-| QUIZ-034 | Prevent back-navigation and refresh mid-quiz | E6 Candidate UX | P2 |
-| QUIZ-035 | Implement simple API key authentication for HR endpoints | E7 HR Dashboard | P0 |
-| QUIZ-036 | Build HR results dashboard page | E7 HR Dashboard | P1 |
-| QUIZ-037 | Add cohort comparison view to the dashboard | E7 HR Dashboard | P2 |
-| QUIZ-038 | Add aggregate statistics per quiz type | E7 HR Dashboard | P3 |
-| QUIZ-039 | Move question answers out of client-side response | E8 Anti-Cheat | P1 |
-| QUIZ-040 | Add server-side per-question time enforcement | E8 Anti-Cheat | P2 |
-| QUIZ-041 | Implement User Profile page with real data | E9 User Profile | P2 |
-| QUIZ-042 | Add MMR trend chart to User Profile | E9 User Profile | P3 |
-| QUIZ-043 | Add environment config for API host addresses | E10 Infrastructure | P1 |
-| QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 |
-| QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 |
+| ID | Title | Epic | Priority | Complete? |
+|----|-------|------|----------|-----------|
+| QUIZ-001 | Fix `accuracyRate` contract mismatch | E1 Bug Fixes | P0 | Yes       |
+| QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 | Yes         |
+| QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 | No        |
+| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 | No        |
+| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 | No        |
+| QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind | E2 Tech Debt | P2 | No        |
+| QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | No        |
+| QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | No        |
+| QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 | No        |
+| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | No        |
+| QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | No        |
+| QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | No        |
+| QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | No        |
+| QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | No        |
+| QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 | No        |
+| QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
+| QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 | No        |
+| QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | No        |
+| QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | No        |
+| QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | No        |
+| QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 | No        |
+| QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 | No        |
+| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 | No        |
+| QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 | No        |
+| QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 | No        |
+| QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 | No        |
+| QUIZ-032 | Add shareable results link on Game Over screen | E6 Candidate UX | P0 | No        |
+| QUIZ-033 | Collect candidate name and email before quiz | E6 Candidate UX | P1 | No        |
+| QUIZ-034 | Prevent back-navigation and refresh mid-quiz | E6 Candidate UX | P2 | No        |
+| QUIZ-035 | Implement simple API key authentication for HR endpoints | E7 HR Dashboard | P0 | No        |
+| QUIZ-036 | Build HR results dashboard page | E7 HR Dashboard | P1 | No        |
+| QUIZ-037 | Add cohort comparison view to the dashboard | E7 HR Dashboard | P2 | No        |
+| QUIZ-038 | Add aggregate statistics per quiz type | E7 HR Dashboard | P3 | No        |
+| QUIZ-039 | Move question answers out of client-side response | E8 Anti-Cheat | P1 | No        |
+| QUIZ-040 | Add server-side per-question time enforcement | E8 Anti-Cheat | P2 | No        |
+| QUIZ-041 | Implement User Profile page with real data | E9 User Profile | P2 | No        |
+| QUIZ-042 | Add MMR trend chart to User Profile | E9 User Profile | P3 | No        |
+| QUIZ-043 | Add environment config for API host addresses | E10 Infrastructure | P1 | No        |
+| QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 | No        |
+| QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 | No        |
 | QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 |

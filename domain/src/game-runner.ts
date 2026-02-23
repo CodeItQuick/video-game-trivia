@@ -2,13 +2,8 @@ import readline from 'node:readline';
 
 import {Game} from './game.js';
 import {ConsoleWrapper} from "./consoleWrapper";
-import {Question} from "./question";
 
 const gamePrompter = {
-    popQuestions: [] as Question[],
-    scienceQuestions: [] as Question[],
-    sportsQuestions: [] as Question[],
-    rockQuestions: [] as Question[],
     async promptNames(numberOfPlayers: number) {
         const playerNames: string[] = [];
         let playerIdx = 0;
@@ -31,22 +26,6 @@ const gamePrompter = {
             numberPrompt = await prompt(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `) as number;
         }
         return numberPrompt;
-    },
-    async promptQuestion(category: string) {
-        let question: Question = new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        if (category === 'pop') {
-            question = this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'science') {
-            question = this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'sports') {
-            question = this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'rock') {
-            question = this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        return question;
     }
 }
 
@@ -70,6 +49,23 @@ export class GameRunner {
         return true;
     }
 
+    private static evaluateAnswer(game: Game, answerIdx: number): boolean {
+        console.log("ANSWER: ", answerIdx);
+        const result = game.answerQuestion(answerIdx);
+        if (result.isCorrect) {
+            game.correctAnswer();
+        } else if (result.partialCredit > 0) {
+            game.partialCreditAnswer(result.partialCredit);
+        } else {
+            game.wrongAnswer();
+        }
+        const winner = game.currentPlayerWon();
+        if (!winner) {
+            game.rotatePlayer();
+        }
+        return winner;
+    }
+
     public static async takeTurnsIn(game: Game, runner: any) {
         let winner: boolean = false;
         while (!winner) {
@@ -77,21 +73,8 @@ export class GameRunner {
             if (!answerIdx) {
                 break;
             }
-            runner.promptQuestion(game.askQuestion()[0]);
-            console.log("ANSWER: ", answerIdx)
-            if (+answerIdx === 3) {
-                game.correctAnswer()
-                winner = game.currentPlayerWon();
-                if (!winner) {
-                    game.movePlayer(Math.floor(Math.random() * 10))
-                }
-            } else {
-                game.wrongAnswer();
-            }
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.rotatePlayer()
-            }
+            game.askQuestion();
+            winner = GameRunner.evaluateAnswer(game, answerIdx);
         }
         return winner;
     }
@@ -102,25 +85,11 @@ export class GameRunner {
     }
 
     public static async answerQuestion(game: Game, runner: any) {
-        let winner: boolean = false;
         const answerIdx = await runner.promptAnswer(0, 4, "answer");
         if (!answerIdx) {
-            return winner;
+            return false;
         }
-        console.log("ANSWER: ", answerIdx)
-        if (+answerIdx === 3) {
-            game.correctAnswer()
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.movePlayer(Math.floor(Math.random() * 10))
-            }
-        } else {
-            game.wrongAnswer();
-        }
-        winner = game.currentPlayerWon();
-        if (!winner) {
-            game.rotatePlayer()
-        }
+        const winner = GameRunner.evaluateAnswer(game, answerIdx);
         const currentPlayer = game.currentPlayer();
         return [winner, currentPlayer];
     }

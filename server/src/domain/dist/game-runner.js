@@ -6,12 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.GameRunner = exports.prompt = void 0;
 const node_readline_1 = __importDefault(require("node:readline"));
 const game_js_1 = require("./game.js");
-const question_1 = require("./question");
 const gamePrompter = {
-    popQuestions: [],
-    scienceQuestions: [],
-    sportsQuestions: [],
-    rockQuestions: [],
     async promptNames(numberOfPlayers) {
         const playerNames = [];
         let playerIdx = 0;
@@ -34,22 +29,6 @@ const gamePrompter = {
             numberPrompt = await (0, exports.prompt)(`Which ${queryName}s do you pick? from ${lowerBound} to ${upperBound} supported: `);
         }
         return numberPrompt;
-    },
-    async promptQuestion(category) {
-        let question = new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        if (category === 'pop') {
-            question = this.popQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'science') {
-            question = this.scienceQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'sports') {
-            question = this.sportsQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'rock') {
-            question = this.rockQuestions.shift() || new question_1.Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        return question;
     }
 };
 const rl = node_readline_1.default.createInterface({ input: process.stdin, output: process.stdout });
@@ -68,6 +47,24 @@ class GameRunner {
         }
         return true;
     }
+    static evaluateAnswer(game, answerIdx) {
+        console.log("ANSWER: ", answerIdx);
+        const result = game.answerQuestion(answerIdx);
+        if (result.isCorrect) {
+            game.correctAnswer();
+        }
+        else if (result.partialCredit > 0) {
+            game.partialCreditAnswer(result.partialCredit);
+        }
+        else {
+            game.wrongAnswer();
+        }
+        const winner = game.currentPlayerWon();
+        if (!winner) {
+            game.rotatePlayer();
+        }
+        return winner;
+    }
     static async takeTurnsIn(game, runner) {
         let winner = false;
         while (!winner) {
@@ -75,22 +72,8 @@ class GameRunner {
             if (!answerIdx) {
                 break;
             }
-            runner.promptQuestion(game.askQuestion()[0]);
-            console.log("ANSWER: ", answerIdx);
-            if (+answerIdx === 3) {
-                game.correctAnswer();
-                winner = game.currentPlayerWon();
-                if (!winner) {
-                    game.movePlayer(Math.floor(Math.random() * 10));
-                }
-            }
-            else {
-                game.wrongAnswer();
-            }
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.rotatePlayer();
-            }
+            game.askQuestion();
+            winner = GameRunner.evaluateAnswer(game, answerIdx);
         }
         return winner;
     }
@@ -99,26 +82,11 @@ class GameRunner {
         return [{ category, question }, undefined];
     }
     static async answerQuestion(game, runner) {
-        let winner = false;
         const answerIdx = await runner.promptAnswer(0, 4, "answer");
         if (!answerIdx) {
-            return winner;
+            return false;
         }
-        console.log("ANSWER: ", answerIdx);
-        if (+answerIdx === 3) {
-            game.correctAnswer();
-            winner = game.currentPlayerWon();
-            if (!winner) {
-                game.movePlayer(Math.floor(Math.random() * 10));
-            }
-        }
-        else {
-            game.wrongAnswer();
-        }
-        winner = game.currentPlayerWon();
-        if (!winner) {
-            game.rotatePlayer();
-        }
+        const winner = GameRunner.evaluateAnswer(game, answerIdx);
         const currentPlayer = game.currentPlayer();
         return [winner, currentPlayer];
     }

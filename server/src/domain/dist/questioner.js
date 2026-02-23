@@ -60,14 +60,14 @@ class Questioner {
     toQuestion(raw, defaultMmr) {
         return new question_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f], raw.mmr ?? defaultMmr, raw.tags ?? []);
     }
-    displayQuestionAndAnswers(playerBoardPosition, randIdxOrdering = 0) {
+    displayQuestionAndAnswers(difficulty, randIdxOrdering = 0) {
         this.currentQuestionIdxOrdering = randIdxOrdering;
         let arr;
-        if (playerBoardPosition % 4 === 0)
+        if (difficulty === 'easy')
             arr = this.easy;
-        else if (playerBoardPosition % 4 === 1)
+        else if (difficulty === 'medium')
             arr = this.medium;
-        else if (playerBoardPosition % 4 === 2)
+        else if (difficulty === 'hard')
             arr = this.hard;
         else
             arr = this.extreme;
@@ -89,12 +89,12 @@ class Questioner {
             q.answer(idxs[5])
         ];
     }
-    displayCategory(playerBoardPosition) {
-        switch (playerBoardPosition % 4) {
-            case 0: return "The category is Junior Developer";
-            case 1: return "The category is Mid-Level Developer";
-            case 2: return "The category is Senior Developer";
-            case 3: return "The category is Staff Developer";
+    displayCategory(difficulty) {
+        switch (difficulty) {
+            case 'easy': return "The category is Junior Developer";
+            case 'medium': return "The category is Mid-Level Developer";
+            case 'hard': return "The category is Senior Developer";
+            case 'extreme': return "The category is Staff Developer";
             default: return "";
         }
     }

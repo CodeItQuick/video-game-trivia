@@ -1,25 +1,16 @@
 ﻿/**
- * The current Player, able to move itself on the board (? should it be able to?) and determine if he's won
+ * The current Player, able to determine if they've won
  */
 export class Player {
     public name: string;
     public mmr: number = 2000;  // Start at 2000 MMR (standard starting MMR)
     public correctAnswers: number = 0;
     public totalQuestionsAnswered: number = 0;
-    public place: number = 0;
     public consecutiveCorrect: number = 0;
     public consecutiveWrong: number = 0;
 
     constructor(name: string) {
         this.name = name;
-    }
-
-
-    public movePlayer(roll: number): void {
-        this.place = this.place + roll;
-        if (this.place > 12) {
-            this.place = this.place - 12;
-        }
     }
 
     public hasPlayerWon(totalQuestionsNeeded: number = 10): boolean {

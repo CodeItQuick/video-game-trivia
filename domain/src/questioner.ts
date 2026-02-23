@@ -72,14 +72,14 @@ export class Questioner {
     }
 
     public displayQuestionAndAnswers(
-        playerBoardPosition: number,
+        difficulty: 'easy' | 'medium' | 'hard' | 'extreme',
         randIdxOrdering: number = 0
     ): [string, string, string, string, string, string, string] {
         this.currentQuestionIdxOrdering = randIdxOrdering;
         let arr: Question[];
-        if (playerBoardPosition % 4 === 0) arr = this.easy;
-        else if (playerBoardPosition % 4 === 1) arr = this.medium;
-        else if (playerBoardPosition % 4 === 2) arr = this.hard;
+        if (difficulty === 'easy') arr = this.easy;
+        else if (difficulty === 'medium') arr = this.medium;
+        else if (difficulty === 'hard') arr = this.hard;
         else arr = this.extreme;
 
         if (arr.length === 0) {
@@ -103,12 +103,12 @@ export class Questioner {
         ];
     }
 
-    public displayCategory(playerBoardPosition: number): string {
-        switch (playerBoardPosition % 4) {
-            case 0: return "The category is Junior Developer";
-            case 1: return "The category is Mid-Level Developer";
-            case 2: return "The category is Senior Developer";
-            case 3: return "The category is Staff Developer";
+    public displayCategory(difficulty: 'easy' | 'medium' | 'hard' | 'extreme'): string {
+        switch (difficulty) {
+            case 'easy': return "The category is Junior Developer";
+            case 'medium': return "The category is Mid-Level Developer";
+            case 'hard': return "The category is Senior Developer";
+            case 'extreme': return "The category is Staff Developer";
             default: return "";
         }
     }

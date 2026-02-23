@@ -44,18 +44,8 @@ class Game {
         this.console.log(name + " was added");
         this.console.log(this._displayMessages.displayPlayerNumber(this.turn.numberOfPlayers()));
     }
-    movePlayer(roll) {
-        this.console.log(this._displayMessages.displayRollPlayerMessage(roll));
-        const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
-            return;
-        }
-        currentPlayer?.movePlayer(roll);
-        this.console.log(this._displayMessages.displayPlayerLocation(currentPlayer.name, currentPlayer.place));
-    }
     answerQuestion(guess) {
-        const result = this.questioner.answer(guess);
-        return result;
+        return this.questioner.answer(guess);
     }
     adjustDifficulty(currentPlayer) {
         // Move up if 2 correct in a row
@@ -176,26 +166,12 @@ class Game {
         }
         else {
             // Developer questioner uses adaptive difficulty and handles its own answer randomization
-            let boardPositionForQuestion;
-            if (this.currentQuestionDifficulty === 'easy') {
-                boardPositionForQuestion = 0;
-            }
-            else if (this.currentQuestionDifficulty === 'medium') {
-                boardPositionForQuestion = 1;
-            }
-            else if (this.currentQuestionDifficulty === 'hard') {
-                boardPositionForQuestion = 2;
-            }
-            else {
-                boardPositionForQuestion = 3;
-            }
-            // Let the Questioner generate its own random ordering
-            const isHard = boardPositionForQuestion === 2;
-            const totalOrderings = isHard ? 28 : 24;
+            const hasSixAnswers = this.currentQuestionDifficulty === 'hard' || this.currentQuestionDifficulty === 'extreme';
+            const totalOrderings = hasSixAnswers ? 28 : 24;
             const fourChoices = Math.floor(Math.random() * totalOrderings);
             const devQuestioner = this.questioner;
-            category = devQuestioner.displayCategory(boardPositionForQuestion);
-            question = devQuestioner.displayQuestionAndAnswers(boardPositionForQuestion, fourChoices) || [];
+            category = devQuestioner.displayCategory(this.currentQuestionDifficulty);
+            question = devQuestioner.displayQuestionAndAnswers(this.currentQuestionDifficulty, fourChoices) || [];
         }
         // Get the current question's MMR
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();

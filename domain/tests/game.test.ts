@@ -9,10 +9,6 @@ const runner = {
     names: [] as string[],
     numPlayers: [] as number[],
     answers: [] as number[],
-    rockQuestions: [] as Question[],
-    scienceQuestions: [] as Question[],
-    sportsQuestions: [] as Question[],
-    popQuestions: [] as Question[],
     promptNames(){
         return this.names;
     },
@@ -22,20 +18,7 @@ const runner = {
     promptAnswer(){
         return this.answers.shift() || 3;
     },
-    promptQuestion(category: string) {
-        if (category === 'pop') {
-            return this.popQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'science') {
-            return this.scienceQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'sports') {
-            return this.sportsQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-        if (category === 'rock') {
-            return this.rockQuestions.shift() || new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
-        }
-
+    promptQuestion() {
         return new Question('', ['a', 'b', 'c', 'd', 'e', 'f']);
     }
 };
@@ -46,10 +29,6 @@ describe('The test environment', () => {
         runner.names = ["Jeff", "Evan", "Chet"]
         runner.numPlayers = [3];
         runner.answers = [4, 3, 3, 3, 3, 3, 3, 3];
-        runner.rockQuestions = [] as Question[];
-        runner.scienceQuestions = [] as Question[];
-        runner.sportsQuestions = [] as Question[];
-        runner.popQuestions = [] as Question[];
 
         const [gameRunner, game] = await GameRunner.main(consoleWrapper, runner);
         await GameRunner.createNewGame(gameRunner, game);
@@ -58,7 +37,7 @@ describe('The test environment', () => {
         }
 
         const messages = consoleWrapper.getMessages();
-        expect(messages[messages.length - 1]).to.include("correct answers");
+        expect(messages.some(m => m.includes("correct answers"))).to.eq(true);
     });
 
     it('when player added game should record player number', () => {
@@ -71,52 +50,27 @@ describe('The test environment', () => {
         expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
     });
 
-    for (const rollNumber of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) { /* Using forEach to iterate */
-        it(`when one player game rolled a ${rollNumber} should return new location is ${rollNumber} starting at Senior Developer`, () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
-            game.add("Chet")
-            game.rotatePlayer();
-            game.askQuestion()
-            game.correctAnswer();
+    it('when two player game should change player and give second player correct answer credit', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(consoleWrapper);
+        game.add("Chet");
+        game.add("Pat");
+        game.askQuestion();
+        game.correctAnswer();
+        game.currentPlayerWon();
+        game.rotatePlayer()
+        game.askQuestion();
 
-            game.movePlayer(rollNumber);
+        game.correctAnswer();
 
-            expect(consoleWrapper.getMessages()[0]).to.be.eq("Chet was added");
-            expect(consoleWrapper.getMessages()[1]).to.be.eq("They are player number 1");
-            // Game starts at Senior Developer (hard) difficulty
-            expect(consoleWrapper.getMessages()[2]).to.be.eq(`The category is Senior Developer`);
-            expect(consoleWrapper.getMessages()[4]).to.be.eq(`Answer was correct!!!!`);
-            expect(consoleWrapper.getMessages()[5]).to.include(`Chet now has 1/1 correct answers`);
-            expect(consoleWrapper.getMessages()[5]).to.include(`MMR:`);
-            expect(consoleWrapper.getMessages()[6]).to.be.eq(`They have rolled a ${rollNumber}`);
-            expect(consoleWrapper.getMessages()[7]).to.be.eq(`Chet's new location is ${rollNumber}`);
-        });
-    }
-
-    for (const rollNumber of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]) {
-        it(`when two player game rolled a ${rollNumber} should change player and give second player correct answer credit`, () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
-            game.add("Chet");
-            game.add("Pat");
-            game.askQuestion();
-            game.correctAnswer();
-            game.currentPlayerWon();
-            game.rotatePlayer()
-            game.askQuestion();
-
-            game.correctAnswer();
-
-            // After first correct answer, still at Senior Developer
-            // After second correct (2 in a row for Chet), difficulty moved to Staff Developer
-            // But Pat is a different player, so Pat starts fresh at Senior Developer
-            expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Senior Developer`);
-            expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
-            expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
-            expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
-        });
-    }
+        // After first correct answer, still at Senior Developer
+        // After second correct (2 in a row for Chet), difficulty moved to Staff Developer
+        // But Pat is a different player, so Pat starts fresh at Senior Developer
+        expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Senior Developer`);
+        expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
+        expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
+        expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
+    });
 
     it('when one player game after game roll wrongAnswer should deduct MMR penalty', () => {
         const consoleWrapper = new ConsoleWrapper();
