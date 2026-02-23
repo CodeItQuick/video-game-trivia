@@ -221,11 +221,11 @@ describe('API endpoints', () => {
             expect(body.correctAnswers + body.incorrectAnswers).toBe(body.totalAttempts);
         });
 
-        it('returns an accuracyRate between 0 and 1', async () => {
+        it('returns an accuracyRate between 0 and 100', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
             const body = JSON.parse(res.body);
             expect(body.accuracyRate).toBeGreaterThanOrEqual(0);
-            expect(body.accuracyRate).toBeLessThanOrEqual(1);
+            expect(body.accuracyRate).toBeLessThanOrEqual(100);
         });
 
         it('returns developer questionerType for a developer session', async () => {

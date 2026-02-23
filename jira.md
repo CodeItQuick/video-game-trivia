@@ -1,0 +1,634 @@
+# Jira Backlog — HR Assessment Platform
+
+> **Product Vision:** A self-serve quiz platform for HR teams to assess candidates and employees across technical ability, soft skills, and personality dimensions. Candidates complete a structured quiz; results are stored, shareable, and comparable across cohorts.
+
+---
+
+## Epics
+
+| ID | Epic | Description |
+|----|------|-------------|
+| E1 | Bug Fixes | Correct broken or inconsistent behaviour in the existing codebase |
+| E2 | Tech Debt | Clean up leftover code, dead code, and structural inconsistencies |
+| E3 | Question Banks | Author and load questions for all planned quizzes |
+| E4 | New Quizzes | Build domain + frontend for the remaining 8 quiz types |
+| E5 | Persistence & Backend | Store results beyond the in-memory session |
+| E6 | Candidate Experience | Improve the flow a candidate goes through during assessment |
+| E7 | HR Dashboard | Give hiring managers a way to view, compare, and act on results |
+| E8 | Security & Anti-Cheat | Protect assessment integrity |
+| E9 | User Profile & History | Per-user historical scores and trends over time |
+| E10 | Infrastructure | Deployment, scalability, environment management |
+
+---
+
+## E1 — Bug Fixes
+
+### QUIZ-001 · Fix `accuracyRate` contract mismatch between server and test
+**Type:** Bug | **Priority:** P0
+
+`Statistics.getAccuracyRate()` returns a value in the range 0–100, but the server test asserts `toBeLessThanOrEqual(1)`, implying the contract should be 0.0–1.0. One side is wrong and both are being exercised live.
+
+**Acceptance Criteria:**
+- Decide whether `accuracyRate` is a ratio (0–1) or a percentage (0–100)
+- Make `Statistics.getAccuracyRate()`, the server response, and all display code consistent
+- All existing tests pass
+
+---
+
+### QUIZ-002 · Remove dead board-game movement code
+**Type:** Bug | **Priority:** P1
+
+`Player.movePlayer()`, `Player.place`, and `Game.movePlayer()` are vestiges of the original Trivial Pursuit board game. `player.place` is written to on every correct answer but never read by anything in the web UI. The board position is also used by `Questioner.displayQuestionAndAnswers()` to select difficulty, but that role has since been taken over by `Game.currentQuestionDifficulty`. The two usages are in conflict.
+
+**Acceptance Criteria:**
+- `Player.place` and `movePlayer` are removed or clearly isolated as unused
+- `Questioner.displayQuestionAndAnswers` takes an explicit difficulty enum, not a board position integer
+- No test or behaviour changes
+
+---
+
+### QUIZ-003 · Handle fetch errors on the frontend
+**Type:** Bug | **Priority:** P1
+
+Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, and `GamePage.vue` has no `.catch()` handler. A network failure or non-2xx response silently leaves the UI in a broken state with no feedback to the user.
+
+**Acceptance Criteria:**
+- All fetch calls handle errors and surface a user-readable message
+- A retry option is shown where appropriate (e.g., failed question load)
+- No unhandled promise rejections in the browser console
+
+---
+
+### QUIZ-004 · Remove orphaned celebrity MBTI questioner from server dist
+**Type:** Bug | **Priority:** P2
+
+`server/src/domain/dist/celebrity-mbti-questioner.js` and its associated question files exist in the compiled server output but have no source files in the `domain` package. They are dead compiled artifacts that will cause confusion.
+
+**Acceptance Criteria:**
+- The orphaned `celebrity-mbti-questioner.js` and `celebrity_personality_questions/` files are deleted from `server/src/domain/dist/`
+- A note is added in `README.md` or a comment explaining that the celebrity quiz is a future planned feature, not a current one
+
+---
+
+## E2 — Tech Debt
+
+### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
+**Type:** Tech Debt | **Priority:** P1
+
+`GamePlay.vue` still contains `v-if="questionerType === 'developer'"` and `v-if="questionerType === 'mbti'"` in its template for progress bars, answer tags, and feedback visibility. These are the last remaining hardcoded branches outside the quiz registry pattern.
+
+**Acceptance Criteria:**
+- Progress bar config, tag display, and feedback visibility are driven by fields on the `QuizDefinition` (e.g., `showTags: boolean`, `showProgressBar: boolean`, `answerStyle: 'multiple-choice' | 'likert'`)
+- No `questionerType === 'x'` string comparisons remain in `GamePlay.vue`
+- All existing tests pass
+
+---
+
+### QUIZ-006 · Replace `Statistics.vue` modal inline styles with Tailwind
+**Type:** Tech Debt | **Priority:** P2
+
+`Statistics.vue` uses a `<style scoped>` block with custom CSS for its modal overlay, close button, and scrollbar. The rest of the app uses Tailwind exclusively. This creates inconsistency and makes theming harder.
+
+**Acceptance Criteria:**
+- All styles in `Statistics.vue` are converted to Tailwind utility classes
+- The `<style scoped>` block is empty or removed
+- Visual appearance is unchanged
+
+---
+
+### QUIZ-007 · Add server-side session TTL / cleanup
+**Type:** Tech Debt | **Priority:** P2
+
+Sessions are stored in a `Map` that grows indefinitely. Long-running server instances will accumulate stale sessions and leak memory.
+
+**Acceptance Criteria:**
+- Sessions expire after a configurable idle TTL (default: 2 hours)
+- A lightweight background cleanup runs periodically (e.g., every 30 minutes)
+- Session count is logged at cleanup time
+
+---
+
+### QUIZ-008 · Clean up dead code in `game-runner.ts`
+**Type:** Tech Debt | **Priority:** P3
+
+`game-runner.ts` still references `popQuestions`, `scienceQuestions`, `sportsQuestions`, `rockQuestions` — categories from the original board game that no longer exist. `GameRunner.takeTurnsIn` also uses `if (+answerIdx === 3)` which was the original hardcoded correct answer index.
+
+**Acceptance Criteria:**
+- Dead question category fields are removed
+- `takeTurnsIn` is updated to use `game.answerQuestion()` and check `result.isCorrect`
+- All domain tests pass
+
+---
+
+### QUIZ-009 · Extract `QuestionerType` from `game.ts` into the domain's own registry concept
+**Type:** Tech Debt | **Priority:** P3
+
+`game.ts` still declares `export type QuestionerType = 'developer' | 'mbti'` and has `if (questionerType === 'mbti')` branches throughout. As new quizzes are added, this union type and these branches will need updating. The domain should accept any string `questionerType` and use a questioner factory rather than inline conditionals.
+
+**Acceptance Criteria:**
+- A `QuestionerFactory` (or equivalent) maps questioner type strings to questioner instances
+- `Game` receives a questioner instance via constructor injection, not a string it branches on
+- `QuestionerType` union type is either removed or lives in the factory, not `Game`
+- All domain and server tests pass
+
+---
+
+## E3 — Question Banks
+
+### QUIZ-010 · Author System Design question bank (40+ questions)
+**Type:** Content | **Priority:** P1
+
+Questions covering: distributed systems, CAP theorem, database selection, caching strategies, API design, scalability patterns, load balancing, microservices vs monolith trade-offs.
+
+**Format:** Same 6-answer format as `senior_dev.ts`. Difficulty tiers: architect / principal / staff / distinguished.
+
+**Acceptance Criteria:**
+- Minimum 40 questions across 4 difficulty tiers (10 each)
+- Each question has at least 2 relevant `tags`
+- Questions are loaded and served by a `SystemDesignQuestioner`
+
+---
+
+### QUIZ-011 · Author DevOps & Cloud question bank (40+ questions)
+**Type:** Content | **Priority:** P1
+
+Questions covering: CI/CD pipelines, container orchestration (Kubernetes), cloud provider services (AWS/Azure/GCP), infrastructure-as-code, observability, incident management.
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-012 · Author Agile & Team Practices question bank (40+ questions)
+**Type:** Content | **Priority:** P2
+
+Questions covering: scrum ceremonies, sprint planning, kanban flow, estimation techniques, retrospective formats, team health metrics, delivery metrics (cycle time, DORA).
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-013 · Author Security Awareness question bank (40+ questions)
+**Type:** Content | **Priority:** P2
+
+Questions covering: OWASP Top 10, secure coding practices, authentication/authorisation patterns, common CVE patterns, encryption fundamentals, supply chain security.
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-014 · Author Data Structures & Algorithms question bank (40+ questions)
+**Type:** Content | **Priority:** P2
+
+Questions covering: time/space complexity, sorting algorithms, trees/graphs, dynamic programming, common interview patterns.
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-015 · Author Frontend Specialisation question bank (40+ questions)
+**Type:** Content | **Priority:** P2
+
+Questions covering: accessibility (WCAG), browser rendering pipeline, performance optimisation, modern CSS, web APIs, framework-agnostic component architecture.
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-016 · Author Code Quality & Clean Code question bank (40+ questions)
+**Type:** Content | **Priority:** P3
+
+Questions covering: SOLID principles, refactoring patterns, code smells, test-driven development, design patterns, coupling/cohesion.
+
+**Acceptance Criteria:**
+- Same format and criteria as QUIZ-010
+
+---
+
+### QUIZ-017 · Author Leadership & Communication Style personality bank (24+ questions)
+**Type:** Content | **Priority:** P2
+
+A Likert-scale personality assessment (like MBTI) focused on leadership and communication preferences. Dimensions: Directive vs Facilitative, Analytical vs Intuitive, Task-Focused vs People-Focused, Assertive vs Collaborative.
+
+**Acceptance Criteria:**
+- Minimum 24 questions (6 per dimension)
+- Compatible with `MBTIQuestioner`-style Likert scoring
+
+---
+
+## E4 — New Quizzes
+
+### QUIZ-018 · Build System Design Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-010, QUIZ-009
+
+**Acceptance Criteria:**
+- `SystemDesignQuestioner` class follows same interface as `Questioner`
+- `system-design-quiz.definition.ts` registered in `quizRegistry`
+- `src/quizzes/system-design/GameOver.vue` and `Statistics.vue` show relevant breakdowns (architecture patterns, scalability topics)
+- Quiz appears in lobby with correct label, emoji, and colour
+- All existing tests still pass; new unit tests cover the questioner and definition
+
+---
+
+### QUIZ-019 · Build DevOps & Cloud Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-011, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for DevOps domain.
+
+---
+
+### QUIZ-020 · Build Agile & Team Practices Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-012, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for Agile domain.
+
+---
+
+### QUIZ-021 · Build Security Awareness Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-013, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for Security domain.
+
+---
+
+### QUIZ-022 · Build Data Structures & Algorithms Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-014, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for DSA domain.
+
+---
+
+### QUIZ-023 · Build Frontend Specialisation Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-015, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for Frontend domain.
+
+---
+
+### QUIZ-024 · Build Code Quality & Clean Code Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-016, QUIZ-009
+
+**Acceptance Criteria:** Same structure as QUIZ-018 for Clean Code domain.
+
+---
+
+### QUIZ-025 · Build Leadership & Communication Style Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-017, QUIZ-009
+
+**Acceptance Criteria:**
+- Reuses Likert-scale scoring mechanism from `MBTIQuestioner`
+- Produces a leadership style result (e.g., "Directive Analyst") at game over
+- `leadership-quiz.definition.ts` registered in `quizRegistry`
+
+---
+
+## E5 — Persistence & Backend
+
+### QUIZ-026 · Design and implement session result storage
+**Type:** Feature | **Priority:** P0
+
+Currently all session data lives in a `Map` in memory and is lost on server restart. Results must be persisted to enable sharing, comparison, and historical reporting.
+
+**Acceptance Criteria:**
+- When a session ends (game over reached), the full statistics payload is written to a persistent store (database or file, TBD)
+- The stored record includes: session ID, questioner type, player name, timestamp, full `StatisticsData` payload
+- Data survives a server restart
+- Existing API contracts are unchanged
+
+---
+
+### QUIZ-027 · Choose and integrate a persistence layer
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-026
+
+Decide and implement the storage backend. Options: SQLite (simplest, single-file, no infrastructure), PostgreSQL (if multi-instance deployment is needed), or DynamoDB (if staying AWS/Netlify serverless).
+
+**Acceptance Criteria:**
+- A migration or seed script creates the required schema
+- `app.js` session result writes go through a repository abstraction (not direct DB calls)
+- Local development works without any cloud dependency (SQLite or Docker Compose)
+
+---
+
+### QUIZ-028 · Add `GET /api/results/:sessionId` endpoint
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-026
+
+A public, read-only endpoint that returns the stored statistics for a completed session by its ID. This is the shareable link backbone.
+
+**Acceptance Criteria:**
+- Returns the full statistics payload for a completed session
+- Returns 404 if session ID is unknown or not yet completed
+- No authentication required (the session ID is the secret)
+- Server tests cover happy path and 404
+
+---
+
+### QUIZ-029 · Add `GET /api/results?quizType=&limit=` list endpoint
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-027
+
+An authenticated endpoint that lists completed sessions, filterable by quiz type, date range, and player name. This powers the HR dashboard.
+
+**Acceptance Criteria:**
+- Returns paginated results (default page size: 20)
+- Supports `quizType`, `playerName`, `from`, `to` query params
+- Requires an API key header (simple key auth for now — see QUIZ-035)
+- Server tests cover filtering and pagination
+
+---
+
+## E6 — Candidate Experience
+
+### QUIZ-030 · Add quiz selection description / preview before starting
+**Type:** Feature | **Priority:** P1
+
+The lobby currently shows only a button per quiz. Candidates need enough context to know what they are about to take — estimated time, what the score measures, and how many questions.
+
+**Acceptance Criteria:**
+- Each quiz button expands or links to a description card showing: estimated duration, question count, what the result measures, and example question type
+- Description content is driven by a new `description` field on `QuizDefinition`
+- No backend changes required
+
+---
+
+### QUIZ-031 · Show a per-question timer
+**Type:** Feature | **Priority:** P1
+
+For a hiring context, time pressure is part of the assessment. There is currently no timer at all.
+
+**Acceptance Criteria:**
+- Each question displays a countdown timer (configurable per quiz, e.g., 60s for technical, 30s for personality)
+- When the timer expires, the question is recorded as unanswered / wrong and the game advances
+- The time taken per question is included in the statistics payload
+- `QuizDefinition` has a `secondsPerQuestion: number` field
+
+---
+
+### QUIZ-032 · Add a shareable results link on the Game Over screen
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-028
+
+After a quiz ends, the candidate should be able to copy a link to share their results with a hiring manager.
+
+**Acceptance Criteria:**
+- Game Over screen shows a "Copy Results Link" button
+- The link is `<host>/results/<sessionId>` and resolves to a static results page
+- A new `ResultsPage.vue` fetches from `GET /api/results/:sessionId` and renders the same statistics component used at game over
+- The link works even after the server has been restarted (requires QUIZ-026)
+
+---
+
+### QUIZ-033 · Allow candidate to enter their name and email before the quiz
+**Type:** Feature | **Priority:** P1
+
+`PlayerSetup.vue` currently only collects a name. For HR use, a candidate email is needed to tie results to a real person across sessions.
+
+**Acceptance Criteria:**
+- Player setup form collects `name` and `email` (email optional, validated if provided)
+- Both are stored in the session record and returned in the results payload
+- Email is displayed on the results page and in the HR dashboard list
+
+---
+
+### QUIZ-034 · Prevent back-navigation and page refresh mid-quiz
+**Type:** Feature | **Priority:** P2
+
+A candidate can currently navigate away, refresh, or open dev tools to restart with a fresh session. For a fair assessment this should be discouraged.
+
+**Acceptance Criteria:**
+- A `beforeunload` warning is shown if the user attempts to navigate away mid-quiz
+- If a session ID is in `sessionStorage` and the corresponding server session is still active, the user is offered the option to resume rather than start over
+- The warning is not shown on the Game Over screen
+
+---
+
+## E7 — HR Dashboard
+
+### QUIZ-035 · Implement simple API key authentication for HR endpoints
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-029
+
+The result listing and future HR-only endpoints need access control. A simple API key scheme (a long random string set via environment variable) is sufficient for V1.
+
+**Acceptance Criteria:**
+- All HR endpoints (QUIZ-029 and anything under `/api/hr/*`) require an `X-API-Key` header
+- The key is configured via `HR_API_KEY` environment variable
+- Returns 401 if the header is missing or incorrect
+- Server tests cover auth enforcement
+
+---
+
+### QUIZ-036 · Build HR results dashboard page
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-029, QUIZ-035
+
+A new page in the frontend (`/dashboard`) visible only when an HR API key is configured, listing all completed sessions with filters and summary stats per candidate.
+
+**Acceptance Criteria:**
+- Table view: player name, email, quiz type, date, final MMR, accuracy rate, result link
+- Filter by quiz type and date range
+- Clicking a row opens the full results for that session (reuses `ResultsPage.vue` from QUIZ-032)
+- The API key is stored in `localStorage` and sent with each dashboard request
+
+---
+
+### QUIZ-037 · Add cohort comparison view to the dashboard
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-036
+
+HR teams want to compare multiple candidates who took the same quiz. The dashboard should support selecting N sessions of the same quiz type and displaying a side-by-side comparison.
+
+**Acceptance Criteria:**
+- Checkbox selection on dashboard table rows
+- "Compare Selected" button appears when 2–5 rows of the same quiz type are selected
+- Comparison view shows: MMR, accuracy, strongest/weakest topics per candidate side by side
+- Export to CSV button for the comparison view
+
+---
+
+### QUIZ-038 · Add aggregate statistics per quiz type to dashboard
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-036
+
+Show rolled-up statistics across all completed sessions of a given quiz — average MMR, score distribution histogram, most-missed questions, average accuracy by topic tag.
+
+**Acceptance Criteria:**
+- A new `GET /api/hr/aggregate?quizType=` endpoint returns rolled-up stats
+- Dashboard has a "Quiz Analytics" tab showing this data
+- Minimum 5 completed sessions before aggregate data is shown
+
+---
+
+## E8 — Security & Anti-Cheat
+
+### QUIZ-039 · Move question answers out of the client-side response
+**Type:** Feature | **Priority:** P1
+
+Currently the full question and all answers (including the correct one, as position index 2 in the original array) are sent to the frontend. A motivated candidate could inspect network traffic to find the correct answer.
+
+**Acceptance Criteria:**
+- The correct answer index is never sent to the client before an answer is submitted
+- The client submits its chosen answer index; the server evaluates correctness
+- `wrongAnswerDetails` (which reveals the correct index) is only returned after the answer is submitted, never before
+- This is already the case for the answer evaluation — verify and document that no other response leaks correctness
+
+---
+
+### QUIZ-040 · Add server-side per-question time enforcement
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-031
+
+The client-side timer (QUIZ-031) can be bypassed by pausing execution or submitting after the timer fires client-side. The server should reject answers submitted beyond the allowed window.
+
+**Acceptance Criteria:**
+- The server records the timestamp when a question is asked
+- If `answer-question` is called more than `secondsPerQuestion + 5s` after `ask-question`, the answer is treated as a timeout (wrong, no partial credit)
+- Server returns a `{ timedOut: true }` flag in the response when this happens
+
+---
+
+## E9 — User Profile & History
+
+### QUIZ-041 · Implement User Profile page with real data
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-026, QUIZ-027
+
+`UserProfile.vue` currently displays entirely mocked hardcoded values. It needs to load real historical data for a player by email or persistent player ID.
+
+**Acceptance Criteria:**
+- If a player email is stored in `localStorage` (set after QUIZ-033), the profile page fetches that player's historical sessions from a new `GET /api/player/:email/history` endpoint
+- Displays: total quizzes taken, average accuracy per quiz type, MMR trend over time (line chart), best and worst topics across all sessions
+- The mock data refs are removed
+
+---
+
+### QUIZ-042 · Add MMR trend chart to User Profile
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-041
+
+A line chart showing MMR score over time across the player's quiz history, broken down by quiz type.
+
+**Acceptance Criteria:**
+- Chart is rendered using a lightweight charting library (e.g., Chart.js via `vue-chartjs`)
+- One line per quiz type the player has taken
+- Tooltip shows date, quiz type, and MMR on hover
+
+---
+
+## E10 — Infrastructure
+
+### QUIZ-043 · Add environment configuration for local vs production host addresses
+**Type:** Feature | **Priority:** P1
+
+`hostAddress` is currently passed as a prop from `App.vue` and relies on a hardcoded check or environment detection. As the app grows this needs to be a proper environment variable.
+
+**Acceptance Criteria:**
+- `VITE_API_BASE_URL` environment variable drives the API base URL in the frontend
+- `.env.example` documents all required env vars
+- Local dev defaults to `http://localhost:3000`; production uses the Netlify/Vercel URL
+
+---
+
+### QUIZ-044 · Set up a CI pipeline with test and build gates
+**Type:** Feature | **Priority:** P1
+
+There is currently no automated CI. PRs can merge with broken tests or a failing TypeScript build.
+
+**Acceptance Criteria:**
+- GitHub Actions (or equivalent) workflow runs on every PR
+- Steps: `npm test -- --run` (domain), `npm test -- --run` (frontend), `npm run build` (frontend), `npm run eslint`
+- PR is blocked from merging if any step fails
+- Badge in `README.md` shows current build status
+
+---
+
+### QUIZ-045 · Add database migration tooling
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-027
+
+Once a persistence layer is chosen, schema changes need to be managed safely across environments.
+
+**Acceptance Criteria:**
+- A migration tool (e.g., `node-migrate`, `db-migrate`, or Knex migrations) is set up
+- `npm run migrate` applies pending migrations
+- `npm run migrate:rollback` undoes the last migration
+- CI pipeline runs migrations against a test database before running server tests
+
+---
+
+### QUIZ-046 · Add production-ready logging and error tracking
+**Type:** Feature | **Priority:** P2
+
+The server uses Fastify's built-in logger (`logger: true`) but there is no structured error tracking, alerting, or log aggregation.
+
+**Acceptance Criteria:**
+- Unhandled errors are caught and logged with request context (session ID, route, query params — excluding PII)
+- An error tracking integration is configured (e.g., Sentry free tier)
+- Log level is configurable via `LOG_LEVEL` environment variable
+- Sensitive fields (player email) are scrubbed from logs
+
+---
+
+## Summary Table
+
+| ID | Title | Epic | Priority |
+|----|-------|------|----------|
+| QUIZ-001 | Fix `accuracyRate` contract mismatch | E1 Bug Fixes | P0 |
+| QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 |
+| QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 |
+| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 |
+| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 |
+| QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind | E2 Tech Debt | P2 |
+| QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 |
+| QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 |
+| QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 |
+| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 |
+| QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 |
+| QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 |
+| QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 |
+| QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 |
+| QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 |
+| QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 |
+| QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 |
+| QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 |
+| QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 |
+| QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 |
+| QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 |
+| QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 |
+| QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 |
+| QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 |
+| QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 |
+| QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 |
+| QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 |
+| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 |
+| QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 |
+| QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 |
+| QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 |
+| QUIZ-032 | Add shareable results link on Game Over screen | E6 Candidate UX | P0 |
+| QUIZ-033 | Collect candidate name and email before quiz | E6 Candidate UX | P1 |
+| QUIZ-034 | Prevent back-navigation and refresh mid-quiz | E6 Candidate UX | P2 |
+| QUIZ-035 | Implement simple API key authentication for HR endpoints | E7 HR Dashboard | P0 |
+| QUIZ-036 | Build HR results dashboard page | E7 HR Dashboard | P1 |
+| QUIZ-037 | Add cohort comparison view to the dashboard | E7 HR Dashboard | P2 |
+| QUIZ-038 | Add aggregate statistics per quiz type | E7 HR Dashboard | P3 |
+| QUIZ-039 | Move question answers out of client-side response | E8 Anti-Cheat | P1 |
+| QUIZ-040 | Add server-side per-question time enforcement | E8 Anti-Cheat | P2 |
+| QUIZ-041 | Implement User Profile page with real data | E9 User Profile | P2 |
+| QUIZ-042 | Add MMR trend chart to User Profile | E9 User Profile | P3 |
+| QUIZ-043 | Add environment config for API host addresses | E10 Infrastructure | P1 |
+| QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 |
+| QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 |
+| QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 |
