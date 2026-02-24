@@ -66,7 +66,6 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 
 **Acceptance Criteria:**
 - The orphaned `celebrity-mbti-questioner.js` and `celebrity_personality_questions/` files are deleted from `server/src/domain/dist/`
-- A note is added in `README.md` or a comment explaining that the celebrity quiz is a future planned feature, not a current one
 
 ---
 
@@ -587,9 +586,9 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | ID | Title | Epic | Priority | Complete? |
 |----|-------|------|----------|-----------|
 | QUIZ-001 | Fix `accuracyRate` contract mismatch | E1 Bug Fixes | P0 | Yes       |
-| QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 | Yes         |
-| QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 | No        |
-| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 | No        |
+| QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 | No        |
 | QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind | E2 Tech Debt | P2 | No        |
 | QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | No        |
