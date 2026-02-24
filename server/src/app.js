@@ -198,7 +198,7 @@ fastify.get('/api/statistics', async function (request, reply) {
     });
 });
 
-module.exports = { fastify };
+module.exports = fastify;
 
 // called directly i.e. "node app"
 if (require.main === module) {
