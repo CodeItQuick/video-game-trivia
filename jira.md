@@ -589,7 +589,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-002 | Remove dead board-game movement code | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-003 | Handle fetch errors on the frontend | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-004 | Remove orphaned celebrity MBTI questioner dist files | E1 Bug Fixes | P2 | Yes       |
-| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 | No        |
+| QUIZ-005 | Remove hardcoded `questionerType` checks from `GamePlay.vue` | E2 Tech Debt | P1 | Yes       |
 | QUIZ-006 | Replace `Statistics.vue` modal inline styles with Tailwind | E2 Tech Debt | P2 | No        |
 | QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | No        |
 | QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | No        |
