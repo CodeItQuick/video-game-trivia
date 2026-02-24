@@ -1,3 +1,4 @@
+import type { Component } from 'vue';
 import { developerQuizDefinition } from '../quizzes/developer/developer-quiz.definition';
 import { mbtiQuizDefinition } from '../quizzes/mbti/mbti-quiz.definition';
 
@@ -11,6 +12,9 @@ export interface QuizDefinition {
   showTags: boolean;
   answerStyle: 'multiple-choice' | 'likert';
   autoAdvance: boolean;
+  answerCount: number;
+  gameOverComponent: Component;
+  statisticsComponent: Component;
 }
 
 export const quizRegistry: QuizDefinition[] = [

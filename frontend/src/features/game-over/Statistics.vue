@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
-import DeveloperStatistics from '../../quizzes/developer/Statistics.vue';
-import MbtiStatistics from '../../quizzes/mbti/Statistics.vue';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   show: boolean;
@@ -19,10 +18,7 @@ const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
 
-const quizStatsComponent = computed(() => {
-  if (props.questionerType === 'mbti') return MbtiStatistics;
-  return DeveloperStatistics;
-});
+const quizDefinition = computed(() => quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!);
 
 const fetchStatistics = async () => {
   error.value = null;
@@ -66,7 +62,7 @@ watch(() => props.show, (newValue) => {
       </div>
 
       <div v-else-if="stats" class="stats-content">
-        <component :is="quizStatsComponent" :stats="stats" />
+        <component :is="quizDefinition.statisticsComponent" :stats="stats" />
       </div>
     </div>
   </div>

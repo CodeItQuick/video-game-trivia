@@ -238,7 +238,7 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     expect(wrapper.text()).not.toContain('personality');
   });
 
-  it('renders 6-button layout when category is "The category is Senior Developer"', async () => {
+  it('renders 6-button layout for developer quiz', async () => {
     const wrapper = await mountAndFlush(
       {},
       { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'd', 'e', 'f'] },
@@ -247,9 +247,9 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     expect(buttons).toHaveLength(6);
   });
 
-  it('renders 4-button layout for other categories', async () => {
+  it('renders 4-button layout for mbti quiz', async () => {
     const wrapper = await mountAndFlush(
-      {},
+      { questionerType: 'mbti' },
       { category: 'The category is General', question: ['Q?', 'a', 'b', 'c', 'd'] },
     );
     const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);

@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue';
 import Statistics from './Statistics.vue';
-import DeveloperGameOver from '../../quizzes/developer/GameOver.vue';
-import MbtiGameOver from '../../quizzes/mbti/GameOver.vue';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   currentPlayer: string;
@@ -18,10 +17,7 @@ const emit = defineEmits<{
 
 const showStatistics = ref(false);
 
-const quizResultComponent = computed(() => {
-  if (props.questionerType === 'mbti') return MbtiGameOver;
-  return DeveloperGameOver;
-});
+const quizDefinition = computed(() => quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!);
 
 const requestNewInstance = () => {
   emit('restart');
@@ -33,7 +29,7 @@ const requestNewInstance = () => {
     <h1 class="text-3xl font-bold mb-4">Game Over! Congratulations {{ currentPlayer }}!</h1>
 
     <component
-      :is="quizResultComponent"
+      :is="quizDefinition.gameOverComponent"
       :final-mmr="finalMmr"
       :session-id="sessionId"
       :host-address="hostAddress"

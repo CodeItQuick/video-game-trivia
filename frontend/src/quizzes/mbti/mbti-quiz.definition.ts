@@ -1,4 +1,6 @@
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
+import MbtiGameOver from './GameOver.vue';
+import MbtiStatistics from './Statistics.vue';
 
 export const mbtiQuizDefinition: QuizDefinition = {
   id: 'mbti',
@@ -10,4 +12,7 @@ export const mbtiQuizDefinition: QuizDefinition = {
   showTags: false,
   answerStyle: 'likert',
   autoAdvance: true,
+  answerCount: 4,
+  gameOverComponent: MbtiGameOver,
+  statisticsComponent: MbtiStatistics,
 };

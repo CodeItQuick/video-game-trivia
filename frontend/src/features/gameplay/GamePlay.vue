@@ -171,28 +171,11 @@ watch(turn, async () => {
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
         <ButtonGroup
-            v-if="currentCategory === 'The category is Senior Developer'"
-            :buttons="[
-              { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
-              { id: '2', label: `(b) ${currentQuestion[2]}`, variant: 'primary' },
-              { id: '3', label: `(c) ${currentQuestion[3]}`, variant: 'primary' },
-              { id: '4', label: `(d) ${currentQuestion[4]}`, variant: 'primary' },
-              { id: '5', label: `(e) ${currentQuestion[5]}`, variant: 'primary' },
-              { id: '6', label: `(f) ${currentQuestion[6]}`, variant: 'primary' }
-            ]"
-            direction="vertical"
-            max-width="max-w-2xl"
-            gap="gap-y-3"
-            @button-click="(id: string) => answerQuestion(Number(id))"
-        />
-        <ButtonGroup
-            v-else
-            :buttons="[
-              { id: '1', label: `(a) ${currentQuestion[1]}`, variant: 'primary' },
-              { id: '2', label: `(b) ${currentQuestion[2]}`, variant: 'primary' },
-              { id: '3', label: `(c) ${currentQuestion[3]}`, variant: 'primary' },
-              { id: '4', label: `(d) ${currentQuestion[4]}`, variant: 'primary' }
-            ]"
+            :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
+              id: String(i + 1),
+              label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
+              variant: 'primary' as const
+            }))"
             direction="vertical"
             max-width="max-w-2xl"
             gap="gap-y-3"
