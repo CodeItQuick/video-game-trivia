@@ -7,6 +7,7 @@ const props = defineProps<{
 }>();
 
 const mbtiType = ref<string>('');
+const error = ref<string | null>(null);
 
 const getMBTITypeName = (type: string): string => {
   const typeNames: { [key: string]: string } = {
@@ -30,23 +31,39 @@ const getMBTITypeName = (type: string): string => {
   return typeNames[type] || type;
 };
 
-onMounted(async () => {
+const fetchMBTIType = async () => {
+  error.value = null;
   try {
-    const stats = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`).then(x => x.json());
+    const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const stats = await response.json();
     if (stats.mbtiPersonalityType) {
       mbtiType.value = stats.mbtiPersonalityType;
     }
-  } catch (error) {
-    console.error('Error fetching MBTI type:', error);
+  } catch (e) {
+    error.value = 'Failed to load your personality type. Please try again.';
   }
-});
+};
+
+onMounted(fetchMBTIType);
 </script>
 
 <template>
   <div>
     <p class="text-xl my-4">You completed the MBTI Personality Quiz by answering 24 questions!</p>
 
-    <div class="my-8 p-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border-2 border-purple-500/30">
+    <div v-if="error" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+      <span>{{ error }}</span>
+      <button
+        type="button"
+        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        @click="fetchMBTIType"
+      >
+        Retry
+      </button>
+    </div>
+
+    <div v-else class="my-8 p-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border-2 border-purple-500/30">
       <p class="text-base text-gray-400 mb-4">Your Personality Type:</p>
       <p class="text-6xl font-bold my-4 text-purple-400 tracking-widest">{{ mbtiType || '...' }}</p>
       <p class="text-2xl font-bold mt-4 text-pink-400">

@@ -41,6 +41,7 @@ const mockFetchSuccess = () => {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
+      ok: true,
       json: () => Promise.resolve({ newGameCreated: true }),
     }),
   );
@@ -50,6 +51,7 @@ const mockFetchFailure = () => {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
+      ok: true,
       json: () => Promise.resolve({ newGameCreated: false }),
     }),
   );
@@ -224,6 +226,7 @@ describe('PlayerSetup – playersAdded NOT emitted when backend fails', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
+        ok: true,
         json: () => Promise.resolve({}),
       }),
     );

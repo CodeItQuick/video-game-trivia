@@ -7,7 +7,7 @@ const crypto = require('node:crypto');
 const fastify = Fastify({
     logger: true
 })
-const originHost = process.env.NETLIFY_ENV ? 'https://video-game-trivia.vercel.app/': '*'
+const originHost = process.env.NETLIFY_ENV ? 'https://video-game-trivia.vercel.app/': '*';
 fastify.register(cors, {
     origin: originHost
 })

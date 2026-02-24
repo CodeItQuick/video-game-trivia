@@ -12,6 +12,16 @@
 
     <!-- Quiz Type Selection -->
     <div v-if="!gameInstance" class="flex flex-col gap-4 m-4 mx-auto max-w-md">
+      <div v-if="error" class="flex items-center justify-between p-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+        <span>{{ error }}</span>
+        <button
+          type="button"
+          class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+          @click="error = null"
+        >
+          Dismiss
+        </button>
+      </div>
       <button
         v-for="quiz in quizRegistry"
         :key="quiz.id"
@@ -28,6 +38,7 @@
 <script setup lang="ts">
 import SimpleCard from '../../components/SimpleCard.vue';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import { ref } from 'vue';
 
 const props = defineProps<{
   gameInstance: boolean;
@@ -38,12 +49,20 @@ const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string];
 }>();
 
-const requestNewInstance = async (questionerType: string) => {
-  const gameInstanceResponse = await fetch(`${props.hostAddress}/api/?questioner_type=${questionerType}`).then(x => x.json());
-  console.log(gameInstanceResponse);
+const error = ref<string | null>(null);
 
-  if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
-    emit('gameCreated', gameInstanceResponse.sessionId, questionerType);
+const requestNewInstance = async (questionerType: string) => {
+  try {
+    const response = await fetch(`${props.hostAddress}/api/?questioner_type=${questionerType}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const gameInstanceResponse = await response.json();
+    console.log(gameInstanceResponse);
+
+    if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
+      emit('gameCreated', gameInstanceResponse.sessionId, questionerType);
+    }
+  } catch (e) {
+    error.value = 'Failed to start game. Please try again.';
   }
 };
 </script>

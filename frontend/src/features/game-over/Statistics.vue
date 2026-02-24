@@ -17,6 +17,7 @@ const emit = defineEmits<{
 
 const stats = ref<StatisticsData | null>(null);
 const loading = ref(true);
+const error = ref<string | null>(null);
 
 const quizStatsComponent = computed(() => {
   if (props.questionerType === 'mbti') return MbtiStatistics;
@@ -24,12 +25,14 @@ const quizStatsComponent = computed(() => {
 });
 
 const fetchStatistics = async () => {
+  error.value = null;
   try {
     loading.value = true;
-    stats.value = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`)
-      .then(x => x.json());
-  } catch (error) {
-    console.error('Error fetching statistics:', error);
+    const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    stats.value = await response.json();
+  } catch (e) {
+    error.value = 'Failed to load statistics. Please try again.';
   } finally {
     loading.value = false;
   }
@@ -50,6 +53,17 @@ watch(() => props.show, (newValue) => {
       <h2>📊 Performance Statistics</h2>
 
       <div v-if="loading" class="loading">Loading statistics...</div>
+
+      <div v-else-if="error" class="flex items-center justify-between p-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+        <span>{{ error }}</span>
+        <button
+          type="button"
+          class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+          @click="fetchStatistics"
+        >
+          Retry
+        </button>
+      </div>
 
       <div v-else-if="stats" class="stats-content">
         <component :is="quizStatsComponent" :stats="stats" />

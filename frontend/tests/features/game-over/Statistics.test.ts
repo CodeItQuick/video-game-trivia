@@ -63,7 +63,7 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
 const mockFetch = (data: Record<string, unknown>) => {
   vi.stubGlobal(
     'fetch',
-    vi.fn().mockResolvedValue({ json: () => Promise.resolve(data) }),
+    vi.fn().mockResolvedValue({ ok: true, json: () => Promise.resolve(data) }),
   );
 };
 

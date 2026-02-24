@@ -26,6 +26,7 @@ const mockFetchSuccess = (sessionId: string) => {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
+      ok: true,
       json: () => Promise.resolve({ gameInstanceMade: true, sessionId }),
     }),
   );
@@ -35,6 +36,7 @@ const mockFetchGameNotMade = () => {
   vi.stubGlobal(
     'fetch',
     vi.fn().mockResolvedValue({
+      ok: true,
       json: () => Promise.resolve({ gameInstanceMade: false, sessionId: null }),
     }),
   );
@@ -225,6 +227,7 @@ describe('GameLobby – gameCreated NOT emitted when backend fails', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn().mockResolvedValue({
+        ok: true,
         json: () => Promise.resolve({ gameInstanceMade: true, sessionId: null }),
       }),
     );

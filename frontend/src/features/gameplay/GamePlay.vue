@@ -35,52 +35,75 @@ const wrongAnswerDetails = ref<{
   correctAnswerIndex: number;
   partialCredit?: number;
 } | null>(null);
+const questionError = ref<string | null>(null);
+const actionError = ref<string | null>(null);
 
 const askQuestion = async () => {
-  const askQuestionResponse = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`).then(x => x.json());
-  console.log(askQuestionResponse);
-  currentCategory.value = askQuestionResponse?.category || '';
-  currentQuestion.value = askQuestionResponse?.question || '';
-  currentTags.value = askQuestionResponse?.tags || [];
-  totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
-  totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
-  currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
-  currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
+  questionError.value = null;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/ask-question?session_id=${props.sessionId}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const askQuestionResponse = await response.json();
+    console.log(askQuestionResponse);
+    currentCategory.value = askQuestionResponse?.category || '';
+    currentQuestion.value = askQuestionResponse?.question || '';
+    currentTags.value = askQuestionResponse?.tags || [];
+    totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
+    totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
+    currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
+    currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
+  } catch (e) {
+    questionError.value = 'Failed to load question. Please try again.';
+  }
 };
 
 const answerQuestion = async (answerIdx: number) => {
-  const answerQuestionResponse = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`).then(x => x.json());
-  console.log(answerQuestionResponse);
+  actionError.value = null;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const answerQuestionResponse = await response.json();
+    console.log(answerQuestionResponse);
 
-  if (answerQuestionResponse?.gameOver) {
-    emit('gameOver', answerQuestionResponse?.currentPlayer, answerQuestionResponse?.currentPlayerMMR || 0);
-    return;
-  }
+    if (answerQuestionResponse?.gameOver) {
+      emit('gameOver', answerQuestionResponse?.currentPlayer, answerQuestionResponse?.currentPlayerMMR || 0);
+      return;
+    }
 
-  currentPlayer.value = answerQuestionResponse?.currentPlayer;
-  correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
-  wrongAnswerDetails.value = answerQuestionResponse?.wrongAnswerDetails || null;
-  currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
-  totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
-  currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
+    currentPlayer.value = answerQuestionResponse?.currentPlayer;
+    correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
+    wrongAnswerDetails.value = answerQuestionResponse?.wrongAnswerDetails || null;
+    currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
+    totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
+    currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
 
-  if (quizDefinition.autoAdvance) {
-    await endTurn();
-    await askQuestion();
-  } else {
-    turn.value = 'answered';
+    if (quizDefinition.autoAdvance) {
+      await endTurn();
+      await askQuestion();
+    } else {
+      turn.value = 'answered';
+    }
+  } catch (e) {
+    actionError.value = 'Failed to submit answer. Please try again.';
   }
 };
 
 
 const endTurn = async () => {
-  const rotatedPlayer = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`).then(x => x.json());
+  actionError.value = null;
+  try {
+    const response = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const rotatedPlayer = await response.json();
 
-  currentPlayer.value = rotatedPlayer?.currentPlayer;
-  correctAnswer.value = rotatedPlayer.correctAnswer;
-  currentPlayerCoins.value = rotatedPlayer?.currentPlayerCoins || 0;
-  currentPlayerMMR.value = rotatedPlayer?.currentPlayerMMR || 2000;
-  turn.value = 'start';
+    currentPlayer.value = rotatedPlayer?.currentPlayer;
+    correctAnswer.value = rotatedPlayer.correctAnswer;
+    currentPlayerCoins.value = rotatedPlayer?.currentPlayerCoins || 0;
+    currentPlayerMMR.value = rotatedPlayer?.currentPlayerMMR || 2000;
+    turn.value = 'start';
+  } catch (e) {
+    actionError.value = 'Failed to advance turn. Please try again.';
+  }
 };
 
 // Initialize question when component mounts
@@ -98,6 +121,23 @@ watch(turn, async () => {
 <template>
   <div class="p-4">
     <h1 class="text-3xl font-bold mb-4">{{ quizTitle }} - {{ currentPlayer }}</h1>
+
+    <!-- Question load error with retry -->
+    <div v-if="questionError" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+      <span>{{ questionError }}</span>
+      <button
+        type="button"
+        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        @click="askQuestion"
+      >
+        Retry
+      </button>
+    </div>
+
+    <!-- Action error (answer / end-turn) -->
+    <div v-if="actionError" class="p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+      {{ actionError }}
+    </div>
 
     <!-- Multiple Choice Progress -->
     <div v-if="isMultipleChoice" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">

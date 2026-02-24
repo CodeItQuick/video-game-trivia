@@ -78,7 +78,7 @@ const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
     vi.fn().mockImplementation(() => {
       const response = responses[call] ?? responses[responses.length - 1];
       call++;
-      return Promise.resolve({ json: () => Promise.resolve(response) });
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(response) });
     }),
   );
 };
