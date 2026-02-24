@@ -198,7 +198,12 @@ fastify.get('/api/statistics', async function (request, reply) {
     });
 });
 
-module.exports = fastify;
+const handler = async function handler(req, res) {
+    await fastify.ready();
+    fastify.server.emit('request', req, res);
+};
+handler.fastify = fastify;
+module.exports = handler;
 
 // called directly i.e. "node app"
 if (require.main === module) {

@@ -9,7 +9,7 @@ function buildApp() {
             delete require.cache[key];
         }
     });
-    return require('../src/app.js');
+    return require('../src/app.js').fastify;
 }
 
 describe('API endpoints', () => {
