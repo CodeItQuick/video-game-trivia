@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { StatisticsData } from '../statistics-types';
-import { getPerformanceClass } from '../statistics-types';
+import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
 
 defineProps<{
   stats: StatisticsData;
@@ -19,225 +19,107 @@ const getDifficultyLabel = (difficulty: string): string => {
 
 <template>
   <!-- Overall Performance -->
-  <section class="stats-section">
-    <h3>📈 Overall Performance</h3>
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
-        <div class="stat-label">Questions Answered</div>
+  <section class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📈 Overall Performance</h3>
+    <div class="grid grid-cols-3 gap-4">
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+        <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
+        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Questions Answered</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value">{{ stats.accuracyRate.toFixed(1) }}%</div>
-        <div class="stat-label">Accuracy Rate</div>
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+        <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.accuracyRate.toFixed(1) }}%</div>
+        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Accuracy Rate</div>
       </div>
-      <div class="stat-card">
-        <div class="stat-value" :class="stats.totalMmrGained >= 0 ? 'positive' : 'negative'">
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+        <div
+          :id="stats.totalMmrGained >= 0 ? 'mmr-value-positive' : 'mmr-value-negative'"
+          class="text-[1.75rem] font-bold"
+          :class="stats.totalMmrGained >= 0 ? 'text-[#68d391]' : 'text-[#fc8181]'"
+        >
           {{ stats.totalMmrGained >= 0 ? '+' : '' }}{{ stats.totalMmrGained }}
         </div>
-        <div class="stat-label">Total MMR Change</div>
+        <div class="text-[0.8rem] text-[#a0aec0] mt-1">Total MMR Change</div>
       </div>
     </div>
   </section>
 
   <!-- Difficulty Breakdown -->
-  <section v-if="stats.difficultyBreakdown" class="stats-section">
-    <h3>🎯 Performance by Difficulty</h3>
-    <div class="difficulty-list">
+  <section v-if="stats.difficultyBreakdown" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Performance by Difficulty</h3>
+    <div class="flex flex-col gap-3">
       <div
         v-for="[difficulty, data] in Object.entries(stats.difficultyBreakdown)"
         :key="difficulty"
-        class="difficulty-item"
+        class="flex flex-col gap-1"
       >
-        <div class="difficulty-header">
-          <span class="difficulty-name">{{ getDifficultyLabel(difficulty) }}</span>
-          <span class="difficulty-score">{{ data.correct }}/{{ data.total }}</span>
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-[0.95rem]">{{ getDifficultyLabel(difficulty) }}</span>
+          <span class="text-[0.85rem] text-[#a0aec0]">{{ data.correct }}/{{ data.total }}</span>
         </div>
-        <div class="progress-bar">
+        <div class="h-[10px] bg-white/10 rounded-[5px] overflow-hidden">
           <div
-            class="progress-fill"
-            :class="getPerformanceClass(data.percentage)"
+            class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
+            :class="getPerformanceFillClass(data.percentage)"
             :style="{ width: `${data.percentage}%` }"
           ></div>
         </div>
-        <div class="difficulty-percentage">{{ data.percentage.toFixed(1) }}%</div>
+        <div class="text-[0.8rem] text-[#a0aec0] text-right">{{ data.percentage.toFixed(1) }}%</div>
       </div>
     </div>
   </section>
 
   <!-- Strongest Topics -->
-  <section v-if="stats.strongestTopics.length > 0" class="stats-section">
-    <h3>💪 Your Strongest Topics</h3>
-    <div class="topic-list">
-      <div v-for="topic in stats.strongestTopics" :key="topic.tag" class="topic-item">
-        <div class="topic-info">
-          <span class="topic-name">{{ topic.tag }}</span>
-          <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+  <section v-if="stats.strongestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">💪 Your Strongest Topics</h3>
+    <div class="flex flex-col gap-3">
+      <div v-for="topic in stats.strongestTopics" :key="topic.tag" class="flex flex-col gap-1">
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
+          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="progress-bar small">
-          <div class="progress-fill performance-excellent" :style="{ width: `${topic.percentage}%` }"></div>
+        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-[#68d391]" :style="{ width: `${topic.percentage}%` }"></div>
         </div>
-        <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- Weakest Topics -->
-  <section v-if="stats.weakestTopics.length > 0" class="stats-section">
-    <h3>📚 Areas for Improvement</h3>
-    <div class="topic-list">
-      <div v-for="topic in stats.weakestTopics" :key="topic.tag" class="topic-item">
-        <div class="topic-info">
-          <span class="topic-name">{{ topic.tag }}</span>
-          <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+  <section v-if="stats.weakestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📚 Areas for Improvement</h3>
+    <div class="flex flex-col gap-3">
+      <div v-for="topic in stats.weakestTopics" :key="topic.tag" class="flex flex-col gap-1">
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
+          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="progress-bar small">
+        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
           <div
-            class="progress-fill"
-            :class="getPerformanceClass(topic.percentage)"
+            class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
+            :class="getPerformanceFillClass(topic.percentage)"
             :style="{ width: `${topic.percentage}%` }"
           ></div>
         </div>
-        <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- All Topics -->
-  <section v-if="stats.tagPerformance.length > 0" class="stats-section">
-    <h3>📖 All Topics Covered</h3>
-    <div class="all-topics">
+  <section v-if="stats.tagPerformance.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📖 All Topics Covered</h3>
+    <div class="flex flex-wrap gap-2">
       <div
         v-for="topic in stats.tagPerformance"
         :key="topic.tag"
-        class="topic-chip"
-        :class="getPerformanceClass(topic.percentage)"
+        :id="`topic-chip-${topic.tag}`"
+        class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
+        :class="getPerformanceChipClass(topic.percentage)"
       >
-        <span class="chip-name">{{ topic.tag }}</span>
-        <span class="chip-score">{{ topic.correct }}/{{ topic.total }}</span>
+        <span :id="`chip-name-${topic.tag}`">{{ topic.tag }}</span>
+        <span class="opacity-75">{{ topic.correct }}/{{ topic.total }}</span>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.stats-section {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  padding: 1.25rem;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-}
-
-.stat-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-  padding: 1rem;
-  text-align: center;
-}
-
-.stat-value {
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #61dafb;
-}
-
-.stat-value.positive { color: #68d391; }
-.stat-value.negative { color: #fc8181; }
-
-.stat-label {
-  font-size: 0.8rem;
-  color: #a0aec0;
-  margin-top: 0.25rem;
-}
-
-.difficulty-list,
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.difficulty-item,
-.topic-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.difficulty-header,
-.topic-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.difficulty-name,
-.topic-name {
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
-.difficulty-score,
-.topic-score {
-  font-size: 0.85rem;
-  color: #a0aec0;
-}
-
-.difficulty-percentage,
-.topic-percentage {
-  font-size: 0.8rem;
-  color: #a0aec0;
-  text-align: right;
-}
-
-.progress-bar {
-  height: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.progress-bar.small {
-  height: 6px;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.4s ease;
-}
-
-.performance-excellent { background: #68d391; }
-.performance-good      { background: #63b3ed; }
-.performance-average   { background: #f6ad55; }
-.performance-poor      { background: #fc8181; }
-
-.all-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.topic-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.topic-chip.performance-excellent { background: rgba(104, 211, 145, 0.2); color: #68d391; }
-.topic-chip.performance-good      { background: rgba(99, 179, 237, 0.2);  color: #63b3ed; }
-.topic-chip.performance-average   { background: rgba(246, 173, 85, 0.2);  color: #f6ad55; }
-.topic-chip.performance-poor      { background: rgba(252, 129, 129, 0.2); color: #fc8181; }
-
-.chip-score {
-  opacity: 0.75;
-}
-</style>

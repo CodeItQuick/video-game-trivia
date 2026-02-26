@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import type { StatisticsData } from '../statistics-types';
-import { getPerformanceClass } from '../statistics-types';
+import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
 
 const props = defineProps<{
   stats: StatisticsData;
@@ -118,342 +118,114 @@ const getMBTIDescription = (mbtiType: string): string => {
 
 <template>
   <!-- MBTI Type Result -->
-  <section v-if="calculatedMBTIType" class="stats-section mbti-result">
-    <h3>🎯 Your Developer Personality Type</h3>
-    <div class="mbti-type-card">
-      <div class="mbti-type-large">{{ calculatedMBTIType }}</div>
-      <div class="mbti-type-name" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
-      <div class="mbti-type-description">
+  <section v-if="calculatedMBTIType" class="bg-white/5 rounded-lg p-5 text-center">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Your Developer Personality Type</h3>
+    <div class="bg-white/5 rounded-lg p-6 flex flex-col gap-3">
+      <div id="mbti-type-large" class="text-[3rem] font-extrabold text-[#61dafb] tracking-[0.2rem]">{{ calculatedMBTIType }}</div>
+      <div class="text-[1.2rem] font-semibold text-[#e2e8f0]" style="white-space: pre-line;">{{ getMBTITypeName(calculatedMBTIType) }}</div>
+      <div class="text-[0.9rem] text-[#a0aec0]">
         Based on your responses, you lean towards this combination of traits
       </div>
-      <div class="mbti-type-details">
+      <div class="text-[0.85rem] text-[#cbd5e0] leading-relaxed text-left">
         {{ getMBTIDescription(calculatedMBTIType) }}
       </div>
-      <div class="mbti-disclaimer">
+      <div class="text-[0.75rem] text-[#718096] mt-2">
         ⚠️ All data is AI Simulated. AI has guessed the personalities and description for you.
       </div>
     </div>
   </section>
 
   <!-- MBTI Dimension Breakdown -->
-  <section v-if="mbtiDimensionData.length > 0" class="stats-section">
-    <h3>🧠 Your Personality Dimensions</h3>
-    <div class="mbti-dimensions-list">
+  <section v-if="mbtiDimensionData.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🧠 Your Personality Dimensions</h3>
+    <div class="flex flex-col gap-6">
       <div
         v-for="dimension in mbtiDimensionData"
         :key="dimension.dimension"
-        class="mbti-dimension-item"
+        class="bg-white/5 rounded-lg p-4"
       >
-        <div class="dimension-header">
-          <span class="dimension-name">{{ dimension.emoji }} {{ dimension.dimension }}</span>
-          <span class="dimension-tendency" :class="`tendency-${dimension.letter.toLowerCase()}`">
+        <div class="flex justify-between items-center mb-2">
+          <span class="font-semibold text-base">{{ dimension.emoji }} {{ dimension.dimension }}</span>
+          <span
+            class="text-[0.9rem] text-[#a0aec0]"
+            :class="`tendency-${dimension.letter.toLowerCase()}`"
+          >
             {{ dimension.tendency }} ({{ dimension.score >= 0 ? '+' : '' }}{{ dimension.score }})
           </span>
         </div>
-        <div class="dimension-description">{{ dimension.description }}</div>
-        <div class="scale-bar">
-          <div class="scale-left">{{ dimension.dimension.split('/')[0] }}</div>
-          <div class="scale-center">
-            <div class="scale-track">
-              <div class="scale-marker" :style="{ right: `${getScalePosition(dimension.score)}%` }">
-                <div class="marker-dot"></div>
-                <div class="marker-label">{{ dimension.letter }}</div>
+        <div class="text-[0.85rem] text-[#a0aec0] mb-3 leading-normal">{{ dimension.description }}</div>
+        <div class="flex items-center gap-3">
+          <div class="font-bold text-[0.9rem] text-[#cbd5e0] w-6 text-center shrink-0">{{ dimension.dimension.split('/')[0] }}</div>
+          <div class="flex-1">
+            <div
+              class="relative h-2 bg-white/15 rounded after:content-[''] after:absolute after:left-1/2 after:top-1/2 after:-translate-x-1/2 after:-translate-y-1/2 after:w-0.5 after:h-4 after:bg-white/30 after:rounded-[1px]"
+            >
+              <div
+                class="absolute top-1/2 translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-0.5"
+                :style="{ right: `${getScalePosition(dimension.score)}%` }"
+              >
+                <div class="w-4 h-4 bg-[#61dafb] rounded-full border-2 border-white shadow-[0_0_6px_rgba(97,218,251,0.6)]"></div>
+                <div class="text-xs font-bold text-[#61dafb] mt-1">{{ dimension.letter }}</div>
               </div>
             </div>
           </div>
-          <div class="scale-right">{{ dimension.dimension.split('/')[1] }}</div>
+          <div class="font-bold text-[0.9rem] text-[#cbd5e0] w-6 text-center shrink-0">{{ dimension.dimension.split('/')[1] }}</div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- Strongest Areas -->
-  <section v-if="stats.strongestTopics.length > 0" class="stats-section">
-    <h3>💪 Your Strongest Areas</h3>
-    <div class="topic-list">
-      <div v-for="topic in stats.strongestTopics" :key="topic.tag" class="topic-item">
-        <div class="topic-info">
-          <span class="topic-name">{{ topic.tag }}</span>
-          <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+  <section v-if="stats.strongestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">💪 Your Strongest Areas</h3>
+    <div class="flex flex-col gap-3">
+      <div v-for="topic in stats.strongestTopics" :key="topic.tag" class="flex flex-col gap-1">
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
+          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="progress-bar small">
-          <div class="progress-fill performance-excellent" :style="{ width: `${topic.percentage}%` }"></div>
+        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
+          <div class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out bg-[#68d391]" :style="{ width: `${topic.percentage}%` }"></div>
         </div>
-        <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- Areas to Explore -->
-  <section v-if="stats.weakestTopics.length > 0" class="stats-section">
-    <h3>📚 Areas to Explore</h3>
-    <div class="topic-list">
-      <div v-for="topic in stats.weakestTopics" :key="topic.tag" class="topic-item">
-        <div class="topic-info">
-          <span class="topic-name">{{ topic.tag }}</span>
-          <span class="topic-score">{{ topic.correct }}/{{ topic.total }}</span>
+  <section v-if="stats.weakestTopics.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📚 Areas to Explore</h3>
+    <div class="flex flex-col gap-3">
+      <div v-for="topic in stats.weakestTopics" :key="topic.tag" class="flex flex-col gap-1">
+        <div class="flex justify-between items-center">
+          <span class="font-medium text-[0.95rem]">{{ topic.tag }}</span>
+          <span class="text-[0.85rem] text-[#a0aec0]">{{ topic.correct }}/{{ topic.total }}</span>
         </div>
-        <div class="progress-bar small">
+        <div class="h-[6px] bg-white/10 rounded-[5px] overflow-hidden">
           <div
-            class="progress-fill"
-            :class="getPerformanceClass(topic.percentage)"
+            class="h-full rounded-[5px] transition-[width] duration-[400ms] ease-in-out"
+            :class="getPerformanceFillClass(topic.percentage)"
             :style="{ width: `${topic.percentage}%` }"
           ></div>
         </div>
-        <span class="topic-percentage">{{ topic.percentage.toFixed(0) }}%</span>
+        <span class="text-[0.8rem] text-[#a0aec0] text-right">{{ topic.percentage.toFixed(0) }}%</span>
       </div>
     </div>
   </section>
 
   <!-- All Question Categories -->
-  <section v-if="stats.tagPerformance.length > 0" class="stats-section">
-    <h3>📖 All Question Categories</h3>
-    <div class="all-topics">
+  <section v-if="stats.tagPerformance.length > 0" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📖 All Question Categories</h3>
+    <div class="flex flex-wrap gap-2">
       <div
         v-for="topic in stats.tagPerformance"
         :key="topic.tag"
-        class="topic-chip"
-        :class="getPerformanceClass(topic.percentage)"
+        class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
+        :class="getPerformanceChipClass(topic.percentage)"
       >
-        <span class="chip-name">{{ topic.tag }}</span>
-        <span class="chip-score">{{ topic.correct }}/{{ topic.total }}</span>
+        <span>{{ topic.tag }}</span>
+        <span class="opacity-75">{{ topic.correct }}/{{ topic.total }}</span>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-/* ── Shared section / topic / progress styles ── */
-.stats-section {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  padding: 1.25rem;
-}
-
-.topic-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.topic-item {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.topic-info {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.topic-name {
-  font-weight: 500;
-  font-size: 0.95rem;
-}
-
-.topic-score {
-  font-size: 0.85rem;
-  color: #a0aec0;
-}
-
-.topic-percentage {
-  font-size: 0.8rem;
-  color: #a0aec0;
-  text-align: right;
-}
-
-.progress-bar {
-  height: 10px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-.progress-bar.small {
-  height: 6px;
-}
-
-.progress-fill {
-  height: 100%;
-  border-radius: 5px;
-  transition: width 0.4s ease;
-}
-
-.performance-excellent { background: #68d391; }
-.performance-good      { background: #63b3ed; }
-.performance-average   { background: #f6ad55; }
-.performance-poor      { background: #fc8181; }
-
-.all-topics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.topic-chip {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
-  border-radius: 9999px;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-.topic-chip.performance-excellent { background: rgba(104, 211, 145, 0.2); color: #68d391; }
-.topic-chip.performance-good      { background: rgba(99, 179, 237, 0.2);  color: #63b3ed; }
-.topic-chip.performance-average   { background: rgba(246, 173, 85, 0.2);  color: #f6ad55; }
-.topic-chip.performance-poor      { background: rgba(252, 129, 129, 0.2); color: #fc8181; }
-
-.chip-score {
-  opacity: 0.75;
-}
-
-/* ── MBTI-specific styles ── */
-.mbti-result {
-  text-align: center;
-}
-
-.mbti-type-card {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-}
-
-.mbti-type-large {
-  font-size: 3rem;
-  font-weight: 800;
-  color: #61dafb;
-  letter-spacing: 0.2rem;
-}
-
-.mbti-type-name {
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: #e2e8f0;
-}
-
-.mbti-type-description {
-  font-size: 0.9rem;
-  color: #a0aec0;
-}
-
-.mbti-type-details {
-  font-size: 0.85rem;
-  color: #cbd5e0;
-  line-height: 1.6;
-  text-align: left;
-}
-
-.mbti-disclaimer {
-  font-size: 0.75rem;
-  color: #718096;
-  margin-top: 0.5rem;
-}
-
-.mbti-dimensions-list {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.mbti-dimension-item {
-  background: rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
-  padding: 1rem;
-}
-
-.dimension-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.5rem;
-}
-
-.dimension-name {
-  font-weight: 600;
-  font-size: 1rem;
-}
-
-.dimension-tendency {
-  font-size: 0.9rem;
-  color: #a0aec0;
-}
-
-.dimension-description {
-  font-size: 0.85rem;
-  color: #a0aec0;
-  margin-bottom: 0.75rem;
-  line-height: 1.5;
-}
-
-.scale-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.scale-left,
-.scale-right {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: #cbd5e0;
-  width: 1.5rem;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-.scale-center {
-  flex: 1;
-}
-
-.scale-track {
-  position: relative;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 4px;
-}
-
-.scale-track::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 2px;
-  height: 16px;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 1px;
-}
-
-.scale-marker {
-  position: absolute;
-  top: 50%;
-  transform: translate(50%, -50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-}
-
-.marker-dot {
-  width: 16px;
-  height: 16px;
-  background: #61dafb;
-  border-radius: 50%;
-  border: 2px solid white;
-  box-shadow: 0 0 6px rgba(97, 218, 251, 0.6);
-}
-
-.marker-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #61dafb;
-  margin-top: 4px;
-}
-</style>

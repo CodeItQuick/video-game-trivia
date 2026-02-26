@@ -42,13 +42,26 @@ watch(() => props.show, (newValue) => {
 </script>
 
 <template>
-  <div v-if="show" class="statistics-overlay" @click="emit('close')">
-    <div class="statistics-modal" @click.stop>
-      <button class="close-button" @click="emit('close')">✕</button>
+  <div
+    id="statistics-overlay"
+    v-if="show"
+    class="fixed inset-0 bg-black/80 flex items-center justify-center z-[1000] p-4"
+    @click="emit('close')"
+  >
+    <div
+      id="statistics-modal"
+      class="bg-[#1a1a2e] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-white [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-white/30"
+      @click.stop
+    >
+      <button
+        id="close-button"
+        class="absolute top-4 right-4 bg-white/10 hover:bg-white/20 border-none text-white text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
+        @click="emit('close')"
+      >✕</button>
 
-      <h2>📊 Performance Statistics</h2>
+      <h2 class="mt-0 mb-6 text-[#61dafb] text-[2rem]">📊 Performance Statistics</h2>
 
-      <div v-if="loading" class="loading">Loading statistics...</div>
+      <div v-if="loading" class="text-center p-8 text-[#ccc]">Loading statistics...</div>
 
       <div v-else-if="error" class="flex items-center justify-between p-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
         <span>{{ error }}</span>
@@ -61,88 +74,9 @@ watch(() => props.show, (newValue) => {
         </button>
       </div>
 
-      <div v-else-if="stats" class="stats-content">
+      <div v-else-if="stats" class="flex flex-col gap-8">
         <component :is="quizDefinition.statisticsComponent" :stats="stats" />
       </div>
     </div>
   </div>
 </template>
-
-<style scoped>
-.statistics-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  padding: 1rem;
-}
-
-.statistics-modal {
-  background-color: #1a1a2e;
-  border-radius: 12px;
-  padding: 2rem;
-  max-width: 800px;
-  width: 100%;
-  max-height: 90vh;
-  overflow-y: auto;
-  position: relative;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
-  color: white;
-}
-
-.close-button {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
-  color: white;
-  font-size: 1.5rem;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background 0.2s;
-}
-
-.close-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-h2 {
-  margin-top: 0;
-  margin-bottom: 1.5rem;
-  color: #61dafb;
-  font-size: 2rem;
-}
-
-h3 {
-  margin-top: 0;
-  margin-bottom: 1rem;
-  color: #fff;
-  font-size: 1.3rem;
-}
-
-.loading {
-  text-align: center;
-  padding: 2rem;
-  color: #ccc;
-}
-
-.stats-content {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
-}
-
-.statistics-modal::-webkit-scrollbar { width: 8px; }
-.statistics-modal::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.05); border-radius: 4px; }
-.statistics-modal::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
-.statistics-modal::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
-</style>

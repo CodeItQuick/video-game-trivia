@@ -52,3 +52,17 @@ export const getPerformanceClass = (percentage: number): string => {
   if (percentage >= 40) return 'performance-average';
   return 'performance-poor';
 };
+
+export const getPerformanceFillClass = (percentage: number): string => {
+  if (percentage >= 80) return 'bg-[#68d391]';
+  if (percentage >= 60) return 'bg-[#63b3ed]';
+  if (percentage >= 40) return 'bg-[#f6ad55]';
+  return 'bg-[#fc8181]';
+};
+
+export const getPerformanceChipClass = (percentage: number): string => {
+  if (percentage >= 80) return 'bg-[rgba(104,211,145,0.2)] text-[#68d391]';
+  if (percentage >= 60) return 'bg-[rgba(99,179,237,0.2)] text-[#63b3ed]';
+  if (percentage >= 40) return 'bg-[rgba(246,173,85,0.2)] text-[#f6ad55]';
+  return 'bg-[rgba(252,129,129,0.2)] text-[#fc8181]';
+};

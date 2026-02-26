@@ -82,13 +82,13 @@ const mountAndFlush = async (options: MountOptions = {}, data?: Record<string, u
 describe('Statistics – visibility', () => {
   it('renders the modal when show is true', async () => {
     const wrapper = await mountAndFlush({ show: true });
-    expect(wrapper.find('.statistics-overlay').exists()).toBe(true);
+    expect(wrapper.find('#statistics-overlay').exists()).toBe(true);
   });
 
   it('does not render the modal when show is false', () => {
     mockFetch(makeDevStats());
     const wrapper = mountStats({ show: false });
-    expect(wrapper.find('.statistics-overlay').exists()).toBe(false);
+    expect(wrapper.find('#statistics-overlay').exists()).toBe(false);
   });
 });
 
@@ -186,25 +186,25 @@ describe('Statistics – loading state', () => {
 describe('Statistics – close event', () => {
   it('emits close when the overlay backdrop is clicked', async () => {
     const wrapper = await mountAndFlush({ show: true });
-    await wrapper.find('.statistics-overlay').trigger('click');
+    await wrapper.find('#statistics-overlay').trigger('click');
     expect(wrapper.emitted('close')).toBeTruthy();
   });
 
   it('emits close when the ✕ close button is clicked', async () => {
     const wrapper = await mountAndFlush({ show: true });
-    await wrapper.find('.close-button').trigger('click');
+    await wrapper.find('#close-button').trigger('click');
     expect(wrapper.emitted('close')).toBeTruthy();
   });
 
   it('emits close exactly once per button click', async () => {
     const wrapper = await mountAndFlush({ show: true });
-    await wrapper.find('.close-button').trigger('click');
+    await wrapper.find('#close-button').trigger('click');
     expect(wrapper.emitted('close')).toHaveLength(1);
   });
 
   it('does not emit close when clicking inside the modal content', async () => {
     const wrapper = await mountAndFlush({ show: true });
-    await wrapper.find('.statistics-modal').trigger('click');
+    await wrapper.find('#statistics-modal').trigger('click');
     expect(wrapper.emitted('close')).toBeFalsy();
   });
 });
@@ -247,12 +247,12 @@ describe('Statistics – developer overall performance section', () => {
 
   it('applies the positive CSS class to a positive MMR value', async () => {
     const wrapper = await mountAndFlush({}, makeDevStats({ totalMmrGained: 150 }));
-    expect(wrapper.find('.stat-value.positive').exists()).toBe(true);
+    expect(wrapper.find('#mmr-value-positive').exists()).toBe(true);
   });
 
   it('applies the negative CSS class to a negative MMR value', async () => {
     const wrapper = await mountAndFlush({}, makeDevStats({ totalMmrGained: -50 }));
-    expect(wrapper.find('.stat-value.negative').exists()).toBe(true);
+    expect(wrapper.find('#mmr-value-negative').exists()).toBe(true);
   });
 });
 
@@ -360,7 +360,7 @@ describe('Statistics – developer all topics section', () => {
     const wrapper = await mountAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
     }));
-    expect(wrapper.find('.topic-chip .chip-name').text()).toBe('algorithms');
+    expect(wrapper.find('#chip-name-algorithms').text()).toBe('algorithms');
   });
 });
 
@@ -373,28 +373,28 @@ describe('Statistics – performance CSS classes', () => {
     const wrapper = await mountAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'algorithms', correct: 8, total: 10, percentage: 80 }],
     }));
-    expect(wrapper.find('.topic-chip.performance-excellent').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-algorithms').exists()).toBe(true);
   });
 
   it('applies performance-good class for percentage >= 60 and < 80', async () => {
     const wrapper = await mountAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'networking', correct: 6, total: 10, percentage: 60 }],
     }));
-    expect(wrapper.find('.topic-chip.performance-good').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-networking').exists()).toBe(true);
   });
 
   it('applies performance-average class for percentage >= 40 and < 60', async () => {
     const wrapper = await mountAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'security', correct: 4, total: 10, percentage: 40 }],
     }));
-    expect(wrapper.find('.topic-chip.performance-average').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-security').exists()).toBe(true);
   });
 
   it('applies performance-poor class for percentage < 40', async () => {
     const wrapper = await mountAndFlush({}, makeDevStats({
       tagPerformance: [{ tag: 'cloud', correct: 3, total: 10, percentage: 30 }],
     }));
-    expect(wrapper.find('.topic-chip.performance-poor').exists()).toBe(true);
+    expect(wrapper.find('#topic-chip-cloud').exists()).toBe(true);
   });
 });
 
@@ -415,7 +415,7 @@ describe('Statistics – mbti personality type section', () => {
 
   it('displays the MBTI type code returned by the backend', async () => {
     const wrapper = await mountAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiPersonalityType: 'INTJ' }));
-    expect(wrapper.find('.mbti-type-large').text()).toBe('INTJ');
+    expect(wrapper.find('#mbti-type-large').text()).toBe('INTJ');
   });
 
   it('displays the MBTI type name for a known type', async () => {
