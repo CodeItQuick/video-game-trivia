@@ -75,4 +75,12 @@ describe('SessionStore', () => {
             );
         });
     });
+
+    describe('startCleanupInterval()', () => {
+        it('returns an interval handle that can be cleared', () => {
+            const handle = store.startCleanupInterval();
+            expect(handle).toBeDefined();
+            clearInterval(handle);
+        });
+    });
 });

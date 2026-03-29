@@ -46,6 +46,12 @@ class SessionStore {
         );
     }
 
+    startCleanupInterval() {
+        const handle = setInterval(this.cleanup.bind(this), this.#cleanupInterval);
+        handle.unref();
+        return handle;
+    }
+
     get size() {
         return this.#sessions.size;
     }
