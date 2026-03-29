@@ -1,0 +1,40 @@
+const { Game } = require('./domain/dist/game');
+
+class SessionStore {
+    #sessions = new Map();
+    #ttl;
+    #cleanupInterval;
+    #logger;
+
+    constructor({ ttl, cleanupInterval, logger } = {}) {
+        this.#ttl = ttl ?? (Number(process.env.SESSION_TTL_MS) || 7_200_000);
+        this.#cleanupInterval = cleanupInterval ?? (Number(process.env.SESSION_CLEANUP_INTERVAL_MS) || 1_800_000);
+        this.#logger = logger ?? console;
+    }
+
+    create(sessionId, questionerType = 'developer') {
+        const session = {
+            game: new Game(undefined, undefined, questionerType),
+            winner: false,
+            correctAnswer: null,
+            questionerType,
+            createdAt: Date.now()
+        };
+        this.#sessions.set(sessionId, session);
+        return session;
+    }
+
+    get(sessionId) {
+        return this.#sessions.get(sessionId);
+    }
+
+    delete(sessionId) {
+        this.#sessions.delete(sessionId);
+    }
+
+    get size() {
+        return this.#sessions.size;
+    }
+}
+
+module.exports = { SessionStore };
