@@ -3,6 +3,7 @@ import introExtraversionQuestions from "./dev_personality_questions/intro_extra_
 import intuitionSensingQuestions from "./dev_personality_questions/intuition_sensing_questions";
 import feelingThinkingQuestions from "./dev_personality_questions/feeling_thinking_questions";
 import judgingPerceivingQuestions from "./dev_personality_questions/judging_perceiving_questions";
+import {IQuestioner} from "./questioner-interface.js";
 
 /**
  * MBTI Questioner that distributes questions equally across all 4 MBTI dimensions:
@@ -11,7 +12,9 @@ import judgingPerceivingQuestions from "./dev_personality_questions/judging_perc
  * - T/F (Thinking/Feeling)
  * - J/P (Judging/Perceiving)
  */
-export class MBTIQuestioner {
+export class MBTIQuestioner implements IQuestioner {
+    readonly totalQuestionsNeeded = 24;
+
     private eQuestions: Array<Question> = new Array<Question>(); // Extraversion questions
     private iQuestions: Array<Question> = new Array<Question>(); // Introversion questions
     private sQuestions: Array<Question> = new Array<Question>(); // Sensing questions
@@ -200,6 +203,36 @@ export class MBTIQuestioner {
     public getCurrentAnswerOrdering(): number[] {
         // MBTI questions are not randomized - always return natural order
         return [0, 1, 2, 3, 4, 5];
+    }
+
+    public getCurrentCategory(): string {
+        if (!this.currentCategory) return '';
+        const categoryNames: Record<string, string> = {
+            E: 'Extraversion', I: 'Introversion',
+            S: 'Sensing',      N: 'Intuition',
+            T: 'Thinking',     F: 'Feeling',
+            J: 'Judging',      P: 'Perceiving'
+        };
+        return categoryNames[this.currentCategory] ?? '';
+    }
+
+    public getAnswerCount(): number {
+        return 4;
+    }
+
+    public onAnswerResult(
+        _consecutiveCorrect: number,
+        _consecutiveWrong: number
+    ): { resetCorrect: boolean; resetWrong: boolean } {
+        return { resetCorrect: false, resetWrong: false };
+    }
+
+    public getPersonalityType(): string | null {
+        return this.calculateMBTIType();
+    }
+
+    public getPersonalityScores(): { EI: number; NS: number; TF: number; JP: number } | null {
+        return this.getMBTIScores();
     }
 
     /**
