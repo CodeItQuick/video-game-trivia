@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -37,6 +37,42 @@ describe('SessionStore', () => {
             store.create('a', 'developer');
             store.create('b', 'developer');
             expect(store.size).toBe(2);
+        });
+    });
+
+    describe('cleanup()', () => {
+        it('removes sessions older than the TTL', () => {
+            store.create('old', 'developer');
+            store.get('old').createdAt = Date.now() - 1001; // expire it
+            store.cleanup();
+            expect(store.get('old')).toBeUndefined();
+        });
+
+        it('keeps sessions newer than the TTL', () => {
+            store.create('fresh', 'developer');
+            store.cleanup();
+            expect(store.get('fresh')).toBeDefined();
+        });
+
+        it('removes only expired sessions when both exist', () => {
+            store.create('old', 'developer');
+            store.create('fresh', 'developer');
+            store.get('old').createdAt = Date.now() - 1001;
+            store.cleanup();
+            expect(store.get('old')).toBeUndefined();
+            expect(store.get('fresh')).toBeDefined();
+        });
+
+        it('logs the number of removed and remaining sessions', () => {
+            const mockLogger = { info: vi.fn() };
+            const s = new SessionStore({ ttl: 1000, cleanupInterval: 99_999_999, logger: mockLogger });
+            s.create('old', 'developer');
+            s.create('fresh', 'developer');
+            s.get('old').createdAt = Date.now() - 1001;
+            s.cleanup();
+            expect(mockLogger.info).toHaveBeenCalledWith(
+                '[session-cleanup] removed 1 expired sessions, 1 remaining'
+            );
         });
     });
 });

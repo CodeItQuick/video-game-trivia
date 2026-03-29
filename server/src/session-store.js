@@ -32,6 +32,20 @@ class SessionStore {
         this.#sessions.delete(sessionId);
     }
 
+    cleanup() {
+        const now = Date.now();
+        let removed = 0;
+        for (const [id, session] of this.#sessions) {
+            if (now - session.createdAt > this.#ttl) {
+                this.#sessions.delete(id);
+                removed++;
+            }
+        }
+        this.#logger.info(
+            `[session-cleanup] removed ${removed} expired sessions, ${this.#sessions.size} remaining`
+        );
+    }
+
     get size() {
         return this.#sessions.size;
     }
