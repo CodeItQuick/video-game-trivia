@@ -1,7 +1,7 @@
-﻿const Fastify = require('fastify');
+const Fastify = require('fastify');
 const cors = require('@fastify/cors');
 const FastifyStatic = require('@fastify/static');
-const {Game} = require("./domain/dist/game");
+const { SessionStore } = require('./session-store');
 const crypto = require('node:crypto');
 
 const fastify = Fastify({
@@ -23,33 +23,20 @@ fastify.register(FastifyStatic, {
 });
 
 // Session management
-const sessions = new Map();
+const store = new SessionStore({ logger: fastify.log });
+store.startCleanupInterval();
 
 function generateSessionId() {
     return crypto.randomUUID();
 }
 
-function getSession(sessionId) {
-    return sessions.get(sessionId);
-}
-
-function createSession(sessionId, questionerType = 'developer') {
-    const session = {
-        game: new Game(undefined, undefined, questionerType),
-        winner: false,
-        correctAnswer: null,
-        questionerType: questionerType
-    };
-    sessions.set(sessionId, session);
-    return session;
-}
 function requireSession(request, reply) {
     const sessionId = request.query?.session_id;
     if (!sessionId) {
         reply.code(400).send({ error: 'session_id is required' });
         return null;
     }
-    const session = getSession(sessionId);
+    const session = store.get(sessionId);
     if (!session) {
         reply.code(404).send({ error: 'Session not found' });
         return null;
@@ -60,7 +47,7 @@ function requireSession(request, reply) {
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
     const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
-    createSession(sessionId, questionerType);
+    store.create(sessionId, questionerType);
     reply.send({
         gameInstanceMade: true,
         sessionId,
@@ -203,6 +190,7 @@ const handler = async function handler(req, res) {
     fastify.server.emit('request', req, res);
 };
 handler.fastify = fastify;
+handler.sessionStore = store;
 module.exports = handler;
 
 // called directly i.e. "node app"
