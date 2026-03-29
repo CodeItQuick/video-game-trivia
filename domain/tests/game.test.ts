@@ -42,7 +42,7 @@ describe('The test environment', () => {
 
     it('when player added game should record player number', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
 
         game.add("Chet");
 
@@ -52,7 +52,7 @@ describe('The test environment', () => {
 
     it('when two player game should change player and give second player correct answer credit', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
         game.add("Pat");
         game.askQuestion();
@@ -74,7 +74,7 @@ describe('The test environment', () => {
 
     it('when one player game after game roll wrongAnswer should deduct MMR penalty', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
         game.add("Pat");
         game.askQuestion();
@@ -92,7 +92,7 @@ describe('The test environment', () => {
 
     it('when two player game after game roll wrongAnswer should deduct MMR penalty', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
         game.add("Pat")
         game.askQuestion();
@@ -112,7 +112,7 @@ describe('The test environment', () => {
 
     it('when one player game after game roll wasCorrectlyAnswered should give player MMR', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
         game.rotatePlayer();
         game.askQuestion();
@@ -127,7 +127,7 @@ describe('The test environment', () => {
     });
     it('when two player game after game roll wasCorrectlyAnswered should give player MMR', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet")
         game.add("Pat")
         game.askQuestion();
@@ -145,7 +145,7 @@ describe('The test environment', () => {
     });
     it('when one player game after 10 total questions answered should end game', () => {
         const consoleWrapper = new ConsoleWrapper();
-        const game = new Game(consoleWrapper);
+        const game = new Game(new Questioner(), consoleWrapper);
         game.add("Chet");
 
         // Answer 10 questions total (mix of correct and wrong)
@@ -223,7 +223,7 @@ describe('The test environment', () => {
     describe('MMR calculation tests', () => {
         it('should award correct MMR when player answers correctly', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.askQuestion();
             game.correctAnswer();
@@ -240,7 +240,7 @@ describe('The test environment', () => {
 
         it('should deduct 50% MMR penalty when player answers incorrectly', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.askQuestion();
             game.wrongAnswer();
@@ -256,7 +256,7 @@ describe('The test environment', () => {
 
         it('should award different MMR for different difficulty questions', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
             const startingMmr = currentPlayer?.mmr || 2000;
@@ -280,7 +280,7 @@ describe('The test environment', () => {
         });
         it('should accumulate MMR correctly over multiple correct answers', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.rotatePlayer();
 
@@ -306,7 +306,7 @@ describe('The test environment', () => {
 
         it('should track correct answers count independently of MMR', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.rotatePlayer();
 
@@ -329,7 +329,7 @@ describe('The test environment', () => {
 
         it('should handle Staff Developer (extreme) difficulty questions with higher MMR values', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             const currentPlayer = game.currentPlayer();
@@ -356,7 +356,7 @@ describe('The test environment', () => {
 
         it('should award 50% MMR for partial credit answer (answer d)', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
             const startingMmr = currentPlayer?.mmr || 2000;
@@ -379,7 +379,7 @@ describe('The test environment', () => {
 
         it('should not increment correct answers count for partial credit', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
 
@@ -402,7 +402,7 @@ describe('The test environment', () => {
     describe('Adaptive difficulty tests', () => {
         it('should start at Senior Developer (hard) difficulty', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.askQuestion();
 
@@ -412,7 +412,7 @@ describe('The test environment', () => {
 
         it('should move up one level after 2 correct answers in a row', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             // First question at Senior Developer
@@ -433,7 +433,7 @@ describe('The test environment', () => {
 
         it('should move down one level after 3 wrong answers in a row', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             // Start at Senior Developer, get 3 wrong
@@ -454,7 +454,7 @@ describe('The test environment', () => {
 
         it('should stay at same level with mixed results', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             // Start at Senior Developer
@@ -475,7 +475,7 @@ describe('The test environment', () => {
 
         it('should not move up beyond Staff Developer (extreme)', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             // Get to Staff Developer
@@ -500,7 +500,7 @@ describe('The test environment', () => {
 
         it('should not move down beyond Junior Developer (easy)', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
             // Get down to Junior Developer from Senior (need 3 wrong to drop to Mid, then 3 more to drop to Junior)
@@ -527,7 +527,7 @@ describe('The test environment', () => {
 
         it('should reset consecutive correct counter after difficulty increases', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
 
@@ -543,7 +543,7 @@ describe('The test environment', () => {
 
         it('should reset consecutive wrong counter after difficulty decreases', () => {
             const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(consoleWrapper);
+            const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
 

@@ -36,7 +36,8 @@ export const prompt = (query: string) =>
 export class GameRunner {
     public static async main(consoleWrapper: ConsoleWrapper | typeof console = console,
                              runner: typeof gamePrompter = gamePrompter): Promise<[any, Game]> {
-        const game = new Game(consoleWrapper);
+        const { Questioner } = await import('./questioner.js');
+        const game = new Game(new Questioner(), consoleWrapper);
         return [runner, game];
     }
 
