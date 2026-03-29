@@ -17,6 +17,7 @@ const judging_perceiving_questions_1 = __importDefault(require("./dev_personalit
  * - J/P (Judging/Perceiving)
  */
 class MBTIQuestioner {
+    totalQuestionsNeeded = 24;
     eQuestions = new Array(); // Extraversion questions
     iQuestions = new Array(); // Introversion questions
     sQuestions = new Array(); // Sensing questions
@@ -173,6 +174,29 @@ class MBTIQuestioner {
     getCurrentAnswerOrdering() {
         // MBTI questions are not randomized - always return natural order
         return [0, 1, 2, 3, 4, 5];
+    }
+    getCurrentCategory() {
+        if (!this.currentCategory)
+            return '';
+        const categoryNames = {
+            E: 'Extraversion', I: 'Introversion',
+            S: 'Sensing', N: 'Intuition',
+            T: 'Thinking', F: 'Feeling',
+            J: 'Judging', P: 'Perceiving'
+        };
+        return categoryNames[this.currentCategory] ?? '';
+    }
+    getAnswerCount() {
+        return 4;
+    }
+    onAnswerResult(_consecutiveCorrect, _consecutiveWrong) {
+        return { resetCorrect: false, resetWrong: false };
+    }
+    getPersonalityType() {
+        return this.calculateMBTIType();
+    }
+    getPersonalityScores() {
+        return this.getMBTIScores();
     }
     /**
      * Get the raw MBTI dimension scores

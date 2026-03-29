@@ -1,4 +1,5 @@
 const { Game } = require('./domain/dist/game');
+const { QuestionerFactory } = require('./domain/dist/questioner-factory');
 
 class SessionStore {
     #sessions = new Map();
@@ -13,8 +14,9 @@ class SessionStore {
     }
 
     create(sessionId, questionerType = 'developer') {
+        const questioner = QuestionerFactory.create(questionerType);
         const session = {
-            game: new Game(undefined, undefined, questionerType),
+            game: new Game(questioner),
             winner: false,
             correctAnswer: null,
             questionerType,

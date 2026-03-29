@@ -1,43 +1,29 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Game = void 0;
-const turn_1 = require("./turn");
-const questioner_1 = require("./questioner");
-const mbti_questioner_1 = require("./mbti-questioner");
-const displayMessages_1 = require("./displayMessages");
-const statistics_1 = require("./statistics");
+const turn_js_1 = require("./turn.js");
+const displayMessages_js_1 = require("./displayMessages.js");
+const statistics_js_1 = require("./statistics.js");
 /**
  * Responsibility: Keeps track of the current game state
  */
 class Game {
-    turn = new turn_1.Turn();
+    turn = new turn_js_1.Turn();
     questioner;
-    statistics = new statistics_1.Statistics();
-    questionerType;
-    totalQuestionsNeeded; // 10 for developer, 24 for MBTI
+    statistics = new statistics_js_1.Statistics();
+    totalQuestionsNeeded;
     console;
     _displayMessages;
-    currentQuestionDifficulty = 'hard'; // Start at senior level
     currentQuestionMmr = 100;
     lastQuestionText = '';
     lastQuestionAnswers = [];
     lastCorrectAnswerIndex = -1;
     lastAnswerOrdering = [];
-    // MBTI-specific tracking (only for display purposes)
-    currentMBTICategory = '';
-    constructor(consoleWrapper = console, displayMessages = new displayMessages_1.DisplayMessages(), questionerType = 'developer') {
+    constructor(questioner, consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages()) {
+        this.questioner = questioner;
         this.console = consoleWrapper;
         this._displayMessages = displayMessages;
-        this.questionerType = questionerType;
-        // Set total questions needed based on questioner type
-        this.totalQuestionsNeeded = questionerType === 'mbti' ? 24 : 10;
-        // Instantiate the appropriate questioner based on type
-        if (questionerType === 'mbti') {
-            this.questioner = new mbti_questioner_1.MBTIQuestioner();
-        }
-        else {
-            this.questioner = new questioner_1.Questioner();
-        }
+        this.totalQuestionsNeeded = questioner.totalQuestionsNeeded;
     }
     add(name) {
         this.turn.addPlayer(name);
@@ -47,145 +33,83 @@ class Game {
     answerQuestion(guess) {
         return this.questioner.answer(guess);
     }
-    adjustDifficulty(currentPlayer) {
-        // Move up if 2 correct in a row
-        if (currentPlayer.consecutiveCorrect >= 2) {
-            if (this.currentQuestionDifficulty === 'easy') {
-                this.currentQuestionDifficulty = 'medium';
-            }
-            else if (this.currentQuestionDifficulty === 'medium') {
-                this.currentQuestionDifficulty = 'hard';
-            }
-            else if (this.currentQuestionDifficulty === 'hard') {
-                this.currentQuestionDifficulty = 'extreme';
-            }
-            // Reset streak after difficulty change
-            currentPlayer.consecutiveCorrect = 0;
-        }
-        // Move down if 3 wrong in a row
-        else if (currentPlayer.consecutiveWrong >= 3) {
-            if (this.currentQuestionDifficulty === 'extreme') {
-                this.currentQuestionDifficulty = 'hard';
-            }
-            else if (this.currentQuestionDifficulty === 'hard') {
-                this.currentQuestionDifficulty = 'medium';
-            }
-            else if (this.currentQuestionDifficulty === 'medium') {
-                this.currentQuestionDifficulty = 'easy';
-            }
-            // Reset streak after difficulty change
-            currentPlayer.consecutiveWrong = 0;
-        }
-    }
     wrongAnswer() {
         this.console.log('Question was incorrectly answered');
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
+        if (currentPlayer === undefined)
             return;
-        }
         const mmrBefore = currentPlayer.mmr;
-        // Deduct penalty MMR (50% of what they would have earned)
         currentPlayer.deductPenalty(this.currentQuestionMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
-        // Record statistics
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), false, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), false, mmrChange);
         }
-        this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.currentQuestionDifficulty));
-        // Adjust difficulty based on performance (only for developer quiz)
-        if (this.questionerType === 'developer') {
-            this.adjustDifficulty(currentPlayer);
-        }
+        this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.questioner.getCurrentCategory()));
+        const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
+        if (r.resetCorrect)
+            currentPlayer.consecutiveCorrect = 0;
+        if (r.resetWrong)
+            currentPlayer.consecutiveWrong = 0;
     }
     partialCreditAnswer(creditPercentage) {
         this.console.log('Question was partially answered correctly');
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
+        if (currentPlayer === undefined)
             return;
-        }
-        // Track streaks - partial credit counts as correct (only for developer quiz)
-        if (this.questionerType === 'developer') {
-            currentPlayer.consecutiveCorrect++;
-            currentPlayer.consecutiveWrong = 0;
-        }
+        currentPlayer.consecutiveCorrect++;
+        currentPlayer.consecutiveWrong = 0;
         const mmrBefore = currentPlayer.mmr;
-        // Award partial MMR based on credit percentage
         const partialMmr = Math.round(this.currentQuestionMmr * creditPercentage);
         currentPlayer.addPartialCredit(partialMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
-        // Record statistics - partial credit counts as correct for tracking
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange);
         }
         this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
-        // Adjust difficulty based on performance (only for developer quiz)
-        if (this.questionerType === 'developer') {
-            this.adjustDifficulty(currentPlayer);
-        }
+        const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
+        if (r.resetCorrect)
+            currentPlayer.consecutiveCorrect = 0;
+        if (r.resetWrong)
+            currentPlayer.consecutiveWrong = 0;
     }
     correctAnswer() {
         this.console.log("Answer was correct!!!!");
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
+        if (currentPlayer === undefined)
             return;
-        }
         const mmrBefore = currentPlayer.mmr;
         currentPlayer.addCorrectAnswer(this.currentQuestionMmr);
         const mmrChange = currentPlayer.mmr - mmrBefore;
-        // Record statistics
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questionerType === 'mbti' ? this.currentMBTICategory : this.currentQuestionDifficulty, currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange);
         }
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr));
-        // Adjust difficulty based on performance (only for developer quiz)
-        if (this.questionerType === 'developer') {
-            this.adjustDifficulty(currentPlayer);
-        }
+        const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
+        if (r.resetCorrect)
+            currentPlayer.consecutiveCorrect = 0;
+        if (r.resetWrong)
+            currentPlayer.consecutiveWrong = 0;
     }
     askQuestion() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
         if (currentPlayer === undefined) {
             return ['', [], false];
         }
-        let category;
-        let question;
-        if (this.questionerType === 'mbti') {
-            // MBTI questioner doesn't use difficulty levels or randomization - it uses balanced distribution
-            // Pass 0 (no randomization) since MBTI uses Likert scale where order matters
-            const mbtiQuestioner = this.questioner;
-            question = mbtiQuestioner.displayQuestionAndAnswers(0) || [];
-            category = mbtiQuestioner.displayCategory();
-            // Extract the MBTI category name from the display category (e.g., "MBTI: Extraversion" -> "Extraversion")
-            const categoryMatch = category.match(/MBTI: (.+)/);
-            if (categoryMatch && categoryMatch[1]) {
-                this.currentMBTICategory = categoryMatch[1];
-            }
-        }
-        else {
-            // Developer questioner uses adaptive difficulty and handles its own answer randomization
-            const hasSixAnswers = this.currentQuestionDifficulty === 'hard' || this.currentQuestionDifficulty === 'extreme';
-            const totalOrderings = hasSixAnswers ? 28 : 24;
-            const fourChoices = Math.floor(Math.random() * totalOrderings);
-            const devQuestioner = this.questioner;
-            category = devQuestioner.displayCategory(this.currentQuestionDifficulty);
-            question = devQuestioner.displayQuestionAndAnswers(this.currentQuestionDifficulty, fourChoices) || [];
-        }
-        // Get the current question's MMR
+        const question = this.questioner.displayQuestionAndAnswers() || [];
+        const category = this.questioner.displayCategory();
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
-        // Store question details for potential wrong answer display
         this.lastQuestionText = question[0] || '';
         this.lastQuestionAnswers = [
             question[1] || '',
             question[2] || '',
             question[3] || '',
             question[4] || '',
-            ...(this.currentQuestionDifficulty === 'hard' ? [question[5] || '', question[6] || ''] : [])
+            ...(this.questioner.getAnswerCount() === 6 ? [question[5] || '', question[6] || ''] : [])
         ];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
-        // Find which index in the shuffled answers is the correct one (originally index 2)
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.console.log(category);
         this.console.log(question?.[0] || '');
@@ -198,9 +122,8 @@ class Game {
     // Code Smell: middleman - but moving it would be worse
     currentPlayerWon() {
         const currentPlayer = this.turn.retrieveCurrentPlayer();
-        if (currentPlayer === undefined) {
+        if (currentPlayer === undefined)
             return false;
-        }
         return currentPlayer.hasPlayerWon(this.totalQuestionsNeeded);
     }
     currentPlayer() {
@@ -219,25 +142,14 @@ class Game {
             correctAnswerIndex: this.lastCorrectAnswerIndex
         };
     }
-    getQuestionerType() {
-        return this.questionerType;
-    }
     getTotalQuestionsNeeded() {
         return this.totalQuestionsNeeded;
     }
     getMBTIPersonalityType() {
-        if (this.questionerType !== 'mbti') {
-            return '';
-        }
-        const mbtiQuestioner = this.questioner;
-        return mbtiQuestioner.calculateMBTIType();
+        return this.questioner.getPersonalityType() ?? '';
     }
     getMBTIScores() {
-        if (this.questionerType !== 'mbti') {
-            return null;
-        }
-        const mbtiQuestioner = this.questioner;
-        return mbtiQuestioner.getMBTIScores();
+        return this.questioner.getPersonalityScores();
     }
 }
 exports.Game = Game;

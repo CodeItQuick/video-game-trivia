@@ -4,11 +4,11 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Questioner = void 0;
-const question_1 = require("./question");
-const junior_dev_1 = __importDefault(require("./dev_questions/junior_dev"));
-const mid_level_dev_1 = __importDefault(require("./dev_questions/mid_level_dev"));
-const senior_dev_1 = __importDefault(require("./dev_questions/senior_dev"));
-const staff_dev_1 = __importDefault(require("./dev_questions/staff_dev"));
+const question_js_1 = require("./question.js");
+const junior_dev_js_1 = __importDefault(require("./dev_questions/junior_dev.js"));
+const mid_level_dev_js_1 = __importDefault(require("./dev_questions/mid_level_dev.js"));
+const senior_dev_js_1 = __importDefault(require("./dev_questions/senior_dev.js"));
+const staff_dev_js_1 = __importDefault(require("./dev_questions/staff_dev.js"));
 // entity, has behaviour
 class Questioner {
     easy = [];
@@ -17,6 +17,8 @@ class Questioner {
     extreme = [];
     currentQuestionIdxOrdering = 0;
     currentQuestion;
+    currentQuestionDifficulty = 'hard';
+    totalQuestionsNeeded = 10;
     randIdx = [
         [0, 1, 2, 3, 4, 5],
         [0, 1, 2, 3, 5, 4],
@@ -48,26 +50,32 @@ class Questioner {
         [1, 5, 0, 4, 2, 3]
     ];
     constructor() {
-        const numberOfQuestions = Math.min(junior_dev_1.default.length, mid_level_dev_1.default.length, senior_dev_1.default.length, staff_dev_1.default.length, 160);
-        this.easy = this.loadQuestions(junior_dev_1.default, 100, numberOfQuestions);
-        this.medium = this.loadQuestions(mid_level_dev_1.default, 200, numberOfQuestions);
-        this.hard = this.loadQuestions(senior_dev_1.default, 300, numberOfQuestions);
-        this.extreme = this.loadQuestions(staff_dev_1.default, 400, numberOfQuestions);
+        const numberOfQuestions = Math.min(junior_dev_js_1.default.length, mid_level_dev_js_1.default.length, senior_dev_js_1.default.length, staff_dev_js_1.default.length, 160);
+        this.easy = this.loadQuestions(junior_dev_js_1.default, 100, numberOfQuestions);
+        this.medium = this.loadQuestions(mid_level_dev_js_1.default, 200, numberOfQuestions);
+        this.hard = this.loadQuestions(senior_dev_js_1.default, 300, numberOfQuestions);
+        this.extreme = this.loadQuestions(staff_dev_js_1.default, 400, numberOfQuestions);
     }
     loadQuestions(rawList, defaultMmr, limit) {
         return rawList.slice(0, limit).map(raw => this.toQuestion(raw, defaultMmr));
     }
     toQuestion(raw, defaultMmr) {
-        return new question_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f], raw.mmr ?? defaultMmr, raw.tags ?? []);
+        return new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f], raw.mmr ?? defaultMmr, raw.tags ?? []);
     }
-    displayQuestionAndAnswers(difficulty, randIdxOrdering = 0) {
-        this.currentQuestionIdxOrdering = randIdxOrdering;
+    // Optional params kept for backward compatibility during transition;
+    // when called with no args the questioner uses its own internal difficulty.
+    displayQuestionAndAnswers(difficulty, randIdxOrdering) {
+        const diff = difficulty ?? this.currentQuestionDifficulty;
+        const hasSixAnswers = diff === 'hard' || diff === 'extreme';
+        const totalOrderings = hasSixAnswers ? 28 : 24;
+        const ordering = randIdxOrdering ?? Math.floor(Math.random() * totalOrderings);
+        this.currentQuestionIdxOrdering = ordering;
         let arr;
-        if (difficulty === 'easy')
+        if (diff === 'easy')
             arr = this.easy;
-        else if (difficulty === 'medium')
+        else if (diff === 'medium')
             arr = this.medium;
-        else if (difficulty === 'hard')
+        else if (diff === 'hard')
             arr = this.hard;
         else
             arr = this.extreme;
@@ -90,7 +98,8 @@ class Questioner {
         ];
     }
     displayCategory(difficulty) {
-        switch (difficulty) {
+        const diff = difficulty ?? this.currentQuestionDifficulty;
+        switch (diff) {
             case 'easy': return "The category is Junior Developer";
             case 'medium': return "The category is Mid-Level Developer";
             case 'hard': return "The category is Senior Developer";
@@ -98,6 +107,38 @@ class Questioner {
             default: return "";
         }
     }
+    getCurrentCategory() {
+        return this.currentQuestionDifficulty;
+    }
+    getAnswerCount() {
+        const d = this.currentQuestionDifficulty;
+        return (d === 'hard' || d === 'extreme') ? 6 : 4;
+    }
+    onAnswerResult(consecutiveCorrect, consecutiveWrong) {
+        let resetCorrect = false;
+        let resetWrong = false;
+        if (consecutiveCorrect >= 2) {
+            if (this.currentQuestionDifficulty === 'easy')
+                this.currentQuestionDifficulty = 'medium';
+            else if (this.currentQuestionDifficulty === 'medium')
+                this.currentQuestionDifficulty = 'hard';
+            else if (this.currentQuestionDifficulty === 'hard')
+                this.currentQuestionDifficulty = 'extreme';
+            resetCorrect = true;
+        }
+        else if (consecutiveWrong >= 3) {
+            if (this.currentQuestionDifficulty === 'extreme')
+                this.currentQuestionDifficulty = 'hard';
+            else if (this.currentQuestionDifficulty === 'hard')
+                this.currentQuestionDifficulty = 'medium';
+            else if (this.currentQuestionDifficulty === 'medium')
+                this.currentQuestionDifficulty = 'easy';
+            resetWrong = true;
+        }
+        return { resetCorrect, resetWrong };
+    }
+    getPersonalityType() { return null; }
+    getPersonalityScores() { return null; }
     answer(guess) {
         const correctIndex = 2;
         const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
