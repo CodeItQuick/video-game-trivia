@@ -164,8 +164,7 @@ describe('The test environment', () => {
     it('should randomize the question answers when prompted for display', () => {
         const questioner = new Questioner();
 
-        const question = questioner
-            .displayQuestionAndAnswers(0, 1);
+        const question = questioner.displayQuestionAndAnswers();
 
         expect(question.length).to.eq(7);
         expect(question[1]).to.exist;
@@ -177,49 +176,45 @@ describe('The test environment', () => {
     })
     it('when randomized the question answers when prompted for display should know the answer', () => {
         const questioner = new Questioner();
-        const ordering = 1; // Use the same ordering as before
-        questioner.displayQuestionAndAnswers(0, ordering);
-        // The correct answer is always the original index 2 ('c')
-        const correctIdx = questioner.randIdx[ordering].indexOf(2);
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const correctIdx = ordering.indexOf(2);
         const answer = questioner.answer(correctIdx);
         expect(answer.isCorrect).to.eq(true);
         expect(answer.partialCredit).to.eq(1.0);
     })
     it('when not randomized the question answers when prompted for display should know the answer', () => {
         const questioner = new Questioner();
-        questioner
-            .displayQuestionAndAnswers(0, 0);
-
-        const answer = questioner.answer(2);
-
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const correctIdx = ordering.indexOf(2);
+        const answer = questioner.answer(correctIdx);
         expect(answer.isCorrect).to.eq(true);
         expect(answer.partialCredit).to.eq(1.0);
     })
     it('when not randomized the question answers when prompted for display should know when wrong', () => {
         const questioner = new Questioner();
-        questioner
-            .displayQuestionAndAnswers(0, 0);
-
-        const answer = questioner.answer(0);
-
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const wrongIdx = ordering.indexOf(0);
+        const answer = questioner.answer(wrongIdx);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0);
     })
     it('should give partial credit for answer d (50%)', () => {
         const questioner = new Questioner();
-        questioner.displayQuestionAndAnswers(0, 0);
-
-        const answer = questioner.answer(3); // Answer 'd' is at index 3
-
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const partialIdx = ordering.indexOf(3);
+        const answer = questioner.answer(partialIdx);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0.5);
     })
     it('should give partial credit for answer d when randomized', () => {
         const questioner = new Questioner();
-        const ordering = 5; // Use a specific randomization
-        questioner.displayQuestionAndAnswers(0, ordering);
-        // Partial credit is for original index 3 ('d')
-        const partialIdx = questioner.randIdx[ordering].indexOf(3);
+        questioner.displayQuestionAndAnswers();
+        const ordering = questioner.getCurrentAnswerOrdering();
+        const partialIdx = ordering.indexOf(3);
         const answer = questioner.answer(partialIdx);
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0.5);

@@ -1,17 +1,21 @@
-import {Question} from "./question";
-import easyQuestions from "./dev_questions/junior_dev";
-import mediumQuestions from "./dev_questions/mid_level_dev";
-import hardQuestions from "./dev_questions/senior_dev";
-import extremeQuestions from "./dev_questions/staff_dev";
+import {Question} from "./question.js";
+import easyQuestions from "./dev_questions/junior_dev.js";
+import mediumQuestions from "./dev_questions/mid_level_dev.js";
+import hardQuestions from "./dev_questions/senior_dev.js";
+import extremeQuestions from "./dev_questions/staff_dev.js";
+import {IQuestioner} from "./questioner-interface.js";
 
 // entity, has behaviour
-export class Questioner {
+export class Questioner implements IQuestioner {
     private easy: Question[] = [];
     private medium: Question[] = [];
     private hard: Question[] = [];
     private extreme: Question[] = [];
     private currentQuestionIdxOrdering = 0;
     private currentQuestion?: Question;
+    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'hard';
+
+    readonly totalQuestionsNeeded = 10;
 
     readonly randIdx: number[][] = [
         [0,1,2,3,4,5],
@@ -71,15 +75,22 @@ export class Questioner {
         );
     }
 
+    // Optional params kept for backward compatibility during transition;
+    // when called with no args the questioner uses its own internal difficulty.
     public displayQuestionAndAnswers(
-        difficulty: 'easy' | 'medium' | 'hard' | 'extreme',
-        randIdxOrdering: number = 0
+        difficulty?: 'easy' | 'medium' | 'hard' | 'extreme',
+        randIdxOrdering?: number
     ): [string, string, string, string, string, string, string] {
-        this.currentQuestionIdxOrdering = randIdxOrdering;
+        const diff = difficulty ?? this.currentQuestionDifficulty;
+        const hasSixAnswers = diff === 'hard' || diff === 'extreme';
+        const totalOrderings = hasSixAnswers ? 28 : 24;
+        const ordering = randIdxOrdering ?? Math.floor(Math.random() * totalOrderings);
+        this.currentQuestionIdxOrdering = ordering;
+
         let arr: Question[];
-        if (difficulty === 'easy') arr = this.easy;
-        else if (difficulty === 'medium') arr = this.medium;
-        else if (difficulty === 'hard') arr = this.hard;
+        if (diff === 'easy') arr = this.easy;
+        else if (diff === 'medium') arr = this.medium;
+        else if (diff === 'hard') arr = this.hard;
         else arr = this.extreme;
 
         if (arr.length === 0) {
@@ -103,8 +114,9 @@ export class Questioner {
         ];
     }
 
-    public displayCategory(difficulty: 'easy' | 'medium' | 'hard' | 'extreme'): string {
-        switch (difficulty) {
+    public displayCategory(difficulty?: 'easy' | 'medium' | 'hard' | 'extreme'): string {
+        const diff = difficulty ?? this.currentQuestionDifficulty;
+        switch (diff) {
             case 'easy': return "The category is Junior Developer";
             case 'medium': return "The category is Mid-Level Developer";
             case 'hard': return "The category is Senior Developer";
@@ -112,6 +124,38 @@ export class Questioner {
             default: return "";
         }
     }
+
+    public getCurrentCategory(): string {
+        return this.currentQuestionDifficulty;
+    }
+
+    public getAnswerCount(): number {
+        const d = this.currentQuestionDifficulty;
+        return (d === 'hard' || d === 'extreme') ? 6 : 4;
+    }
+
+    public onAnswerResult(
+        consecutiveCorrect: number,
+        consecutiveWrong: number
+    ): { resetCorrect: boolean; resetWrong: boolean } {
+        let resetCorrect = false;
+        let resetWrong = false;
+        if (consecutiveCorrect >= 2) {
+            if (this.currentQuestionDifficulty === 'easy') this.currentQuestionDifficulty = 'medium';
+            else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'hard';
+            else if (this.currentQuestionDifficulty === 'hard') this.currentQuestionDifficulty = 'extreme';
+            resetCorrect = true;
+        } else if (consecutiveWrong >= 3) {
+            if (this.currentQuestionDifficulty === 'extreme') this.currentQuestionDifficulty = 'hard';
+            else if (this.currentQuestionDifficulty === 'hard') this.currentQuestionDifficulty = 'medium';
+            else if (this.currentQuestionDifficulty === 'medium') this.currentQuestionDifficulty = 'easy';
+            resetWrong = true;
+        }
+        return { resetCorrect, resetWrong };
+    }
+
+    public getPersonalityType(): string | null { return null; }
+    public getPersonalityScores(): null { return null; }
 
     answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const correctIndex = 2;
