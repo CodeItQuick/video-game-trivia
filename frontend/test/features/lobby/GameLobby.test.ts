@@ -163,15 +163,6 @@ describe('GameLobby – fetch call on button click', () => {
     );
   });
 
-  it('emits gameCreated with questionerType "system-design" when the system-design button is clicked', async () => {
-    mockFetchSuccess('session-sd');
-    const wrapper = mountLobby();
-    await wrapper.findAll('button')[2]?.trigger('click');
-    await flushPromises();
-    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
-    expect(questionerType).toBe('system-design');
-  });
-
   it('uses the hostAddress prop in the fetch URL', async () => {
     const wrapper = mount(GameLobby, {
       props: { gameInstance: false, hostAddress: 'https://custom.host' },
@@ -231,6 +222,15 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
     await flushPromises();
     const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
     expect(questionerType).toBe('mbti');
+  });
+
+  it('emits gameCreated with questionerType "system-design" when the system-design button is clicked', async () => {
+    mockFetchSuccess('session-sd');
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[2]?.trigger('click');
+    await flushPromises();
+    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(questionerType).toBe('system-design');
   });
 
   it('emits gameCreated exactly once per button click', async () => {
