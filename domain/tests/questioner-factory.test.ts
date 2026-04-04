@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { QuestionerFactory } from '../src/questioner-factory.js';
 import { Questioner } from '../src/questioner.js';
 import { MBTIQuestioner } from '../src/mbti-questioner.js';
+import { SystemDesignQuestioner } from '../src/system-design-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -27,5 +28,15 @@ describe('QuestionerFactory', () => {
     it('mbti questioner has totalQuestionsNeeded of 24', () => {
         const q = QuestionerFactory.create('mbti');
         expect(q.totalQuestionsNeeded).toBe(24);
+    });
+
+    it('creates a SystemDesignQuestioner for system-design type', () => {
+        const q = QuestionerFactory.create('system-design');
+        expect(q).toBeInstanceOf(SystemDesignQuestioner);
+    });
+
+    it('system-design questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('system-design');
+        expect(q.totalQuestionsNeeded).toBe(10);
     });
 });
