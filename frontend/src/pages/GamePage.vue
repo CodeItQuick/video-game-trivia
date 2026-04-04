@@ -25,7 +25,7 @@ const questionerType = ref<string>(quizRegistry[0]?.id || '');
 
 // Navigation items for the navbar
 const navItems = [
-  { id: 'developer-quiz', label: 'Are You a Senior Developer?' },
+  { id: 'developer-quiz', label: 'Developer Quizzes' },
   // { id: 'user-profile', label: 'User Profile' },
 ];
 
