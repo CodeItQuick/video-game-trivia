@@ -49,7 +49,7 @@ const mockFetchGameNotMade = () => {
 describe('GameLobby – rendering when no game instance exists', () => {
   it('renders the quiz selection buttons when gameInstance is false', () => {
     const wrapper = mountLobby(false);
-    expect(wrapper.findAll('button')).toHaveLength(2);
+    expect(wrapper.findAll('button')).toHaveLength(3);
   });
 
   it('renders the Senior Developer Quiz button', () => {
@@ -62,6 +62,12 @@ describe('GameLobby – rendering when no game instance exists', () => {
     const wrapper = mountLobby(false);
     const buttons = wrapper.findAll('button');
     expect(buttons.some(b => b.text().includes('MBTI Personality Quiz'))).toBe(true);
+  });
+
+  it('renders the System Design Quiz button', () => {
+    const wrapper = mountLobby(false);
+    const buttons = wrapper.findAll('button');
+    expect(buttons.some(b => b.text().includes('System Design Quiz'))).toBe(true);
   });
 
   it('passes "Choose Your Quiz" as the SimpleCard title when no game instance', () => {
@@ -139,6 +145,31 @@ describe('GameLobby – fetch call on button click', () => {
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
       `${HOST}/api/?questioner_type=mbti`,
     );
+  });
+
+  it('calls fetch when the system-design button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[2]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+  });
+
+  it('calls fetch with the system-design questioner_type param', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[2]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      `${HOST}/api/?questioner_type=system-design`,
+    );
+  });
+
+  it('emits gameCreated with questionerType "system-design" when the system-design button is clicked', async () => {
+    mockFetchSuccess('session-sd');
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[2]?.trigger('click');
+    await flushPromises();
+    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(questionerType).toBe('system-design');
   });
 
   it('uses the hostAddress prop in the fetch URL', async () => {
