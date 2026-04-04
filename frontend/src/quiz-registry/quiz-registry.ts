@@ -2,6 +2,7 @@ import type { Component } from 'vue';
 import { developerQuizDefinition } from '../quizzes/developer/developer-quiz.definition';
 import { mbtiQuizDefinition } from '../quizzes/mbti/mbti-quiz.definition';
 import { systemDesignQuizDefinition } from '../quizzes/system-design/system-design-quiz.definition';
+import { devopsQuizDefinition } from '../quizzes/devops/devops-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -22,4 +23,5 @@ export const quizRegistry: QuizDefinition[] = [
   developerQuizDefinition,
   mbtiQuizDefinition,
   systemDesignQuizDefinition,
+  devopsQuizDefinition,
 ];
