@@ -8,7 +8,7 @@ export type RawQuestion = {
     tags?: string[];
 };
 
-type CategoryLabels = {
+export type CategoryLabels = {
     easy: string;
     medium: string;
     hard: string;
@@ -27,7 +27,7 @@ export class TieredQuestioner implements IQuestioner {
 
     readonly totalQuestionsNeeded = 10;
 
-    readonly randIdx: number[][] = [
+    protected readonly randIdx: number[][] = [
         [0,1,2,3,4,5],
         [0,1,2,3,5,4],
         [0,1,2,4,3,5],
@@ -87,8 +87,12 @@ export class TieredQuestioner implements IQuestioner {
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
         const diff = this.currentQuestionDifficulty;
         const hasSixAnswers = diff === 'hard' || diff === 'extreme';
-        const totalOrderings = hasSixAnswers ? 28 : 24;
-        this.currentQuestionIdxOrdering = Math.floor(Math.random() * totalOrderings);
+        if (hasSixAnswers) {
+            this.currentQuestionIdxOrdering = Math.floor(Math.random() * 28);
+        } else {
+            const fourAnswerOrderings = [0, 1, 2, 3, 4, 5, 6, 7, 10, 13, 16, 17, 18, 19, 22];
+            this.currentQuestionIdxOrdering = fourAnswerOrderings[Math.floor(Math.random() * fourAnswerOrderings.length)];
+        }
 
         let arr: Question[];
         if (diff === 'easy') arr = this.easy;
