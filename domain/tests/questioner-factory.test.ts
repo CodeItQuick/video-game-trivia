@@ -3,6 +3,7 @@ import { QuestionerFactory } from '../src/questioner-factory.js';
 import { Questioner } from '../src/questioner.js';
 import { MBTIQuestioner } from '../src/mbti-questioner.js';
 import { SystemDesignQuestioner } from '../src/system-design-questioner.js';
+import { DevOpsQuestioner } from '../src/devops-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -37,6 +38,16 @@ describe('QuestionerFactory', () => {
 
     it('system-design questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('system-design');
+        expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates a DevOpsQuestioner for devops type', () => {
+        const q = QuestionerFactory.create('devops');
+        expect(q).toBeInstanceOf(DevOpsQuestioner);
+    });
+
+    it('devops questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('devops');
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 });

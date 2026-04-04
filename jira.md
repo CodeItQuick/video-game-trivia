@@ -602,7 +602,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 | No        |
 | QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
 | QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 | No        |
-| QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | No        |
+| QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | No        |
 | QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | No        |
