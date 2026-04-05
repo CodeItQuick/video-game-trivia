@@ -6,6 +6,7 @@ import { devopsQuizDefinition } from '../quizzes/devops/devops-quiz.definition';
 import { agileQuizDefinition } from '../quizzes/agile/agile-quiz.definition';
 import { securityQuizDefinition } from '../quizzes/security/security-quiz.definition';
 import { dsaQuizDefinition } from '../quizzes/dsa/dsa-quiz.definition';
+import { frontendQuizDefinition } from '../quizzes/frontend-specialisation/frontend-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -30,4 +31,5 @@ export const quizRegistry: QuizDefinition[] = [
   agileQuizDefinition,
   securityQuizDefinition,
   dsaQuizDefinition,
+  frontendQuizDefinition,
 ];
