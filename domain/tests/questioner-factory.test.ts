@@ -6,6 +6,7 @@ import { SystemDesignQuestioner } from '../src/system-design-questioner.js';
 import { DevOpsQuestioner } from '../src/devops-questioner.js';
 import { AgileQuestioner } from '../src/agile-questioner.js';
 import { SecurityQuestioner } from '../src/security-questioner.js';
+import { DSAQuestioner } from '../src/dsa-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -36,6 +37,16 @@ describe('QuestionerFactory', () => {
     it('creates a SystemDesignQuestioner for system-design type', () => {
         const q = QuestionerFactory.create('system-design');
         expect(q).toBeInstanceOf(SystemDesignQuestioner);
+    });
+
+    it('creates a DSAQuestioner for dsa type', () => {
+        const q = QuestionerFactory.create('dsa');
+        expect(q).toBeInstanceOf(DSAQuestioner);
+    });
+
+    it('dsa questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('dsa');
+        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('system-design questioner has totalQuestionsNeeded of 10', () => {
