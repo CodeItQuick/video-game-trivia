@@ -169,7 +169,7 @@ Questions covering: scrum ceremonies, sprint planning, kanban flow, estimation t
 ---
 
 ### QUIZ-013 · Author Security Awareness question bank (40+ questions)
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 
 Questions covering: OWASP Top 10, secure coding practices, authentication/authorisation patterns, common CVE patterns, encryption fundamentals, supply chain security.
 
@@ -251,7 +251,7 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 ---
 
 ### QUIZ-021 · Build Security Awareness Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-013, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for Security domain.
@@ -597,7 +597,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | Yes       |
-| QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | No        |
+| QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | No        |
 | QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 | No        |
 | QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
@@ -605,7 +605,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 | Yes       |
-| QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | No        |
