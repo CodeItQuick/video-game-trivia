@@ -149,7 +149,7 @@ Questions covering: distributed systems, CAP theorem, database selection, cachin
 ---
 
 ### QUIZ-011 · Author DevOps & Cloud question bank (40+ questions)
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 
 Questions covering: CI/CD pipelines, container orchestration (Kubernetes), cloud provider services (AWS/Azure/GCP), infrastructure-as-code, observability, incident management.
 
@@ -235,7 +235,7 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 ---
 
 ### QUIZ-019 · Build DevOps & Cloud Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-011, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for DevOps domain.
@@ -595,7 +595,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | Yes       |
-| QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | No        |
+| QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | No        |
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | No        |
 | QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | No        |
@@ -603,7 +603,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
 | QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 | No        |
 | QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | Yes       |
-| QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | No        |
+| QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | No        |
