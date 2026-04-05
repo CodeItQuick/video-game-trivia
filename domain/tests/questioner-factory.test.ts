@@ -8,6 +8,8 @@ import { AgileQuestioner } from '../src/agile-questioner.js';
 import { SecurityQuestioner } from '../src/security-questioner.js';
 import { DSAQuestioner } from '../src/dsa-questioner.js';
 
+import { FrontendQuestioner } from '../src/frontend-questioner.js';
+
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
         const q = QuestionerFactory.create('developer');
@@ -77,6 +79,16 @@ describe('QuestionerFactory', () => {
     it('creates a SecurityQuestioner for questionerType "security"', () => {
         const questioner = QuestionerFactory.create('security');
         expect(questioner).toBeInstanceOf(SecurityQuestioner);
+    });
+
+    it('creates a FrontendQuestioner for frontend type', () => {
+        const q = QuestionerFactory.create('frontend');
+        expect(q).toBeInstanceOf(FrontendQuestioner);
+    });
+
+    it('frontend questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('frontend');
+        expect(q.totalQuestionsNeeded).toBe(10);
     });
 
     it('creates different SecurityQuestioner instances each time', () => {
