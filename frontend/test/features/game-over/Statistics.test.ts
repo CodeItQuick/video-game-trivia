@@ -13,7 +13,7 @@ interface MountOptions {
   show?: boolean;
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security';
+  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'dsa';
 }
 
 const mountStats = ({
