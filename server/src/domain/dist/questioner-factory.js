@@ -8,6 +8,7 @@ const devops_questioner_js_1 = require("./devops-questioner.js");
 const agile_questioner_js_1 = require("./agile-questioner.js");
 const security_questioner_js_1 = require("./security-questioner.js");
 const dsa_questioner_js_1 = require("./dsa-questioner.js");
+const frontend_questioner_js_1 = require("./frontend-questioner.js");
 class QuestionerFactory {
     static create(questionerType) {
         if (questionerType === 'mbti')
@@ -22,6 +23,8 @@ class QuestionerFactory {
             return new security_questioner_js_1.SecurityQuestioner();
         if (questionerType === 'dsa')
             return new dsa_questioner_js_1.DSAQuestioner();
+        if (questionerType === 'frontend')
+            return new frontend_questioner_js_1.FrontendQuestioner();
         return new questioner_js_1.Questioner();
     }
 }
