@@ -4,6 +4,7 @@ import { MBTIQuestioner } from './mbti-questioner.js';
 import { SystemDesignQuestioner } from './system-design-questioner.js';
 import { DevOpsQuestioner } from './devops-questioner.js';
 import { AgileQuestioner } from './agile-questioner.js';
+import { SecurityQuestioner } from './security-questioner.js';
 
 export type QuestionerType = string;
 
@@ -13,6 +14,7 @@ export class QuestionerFactory {
         if (questionerType === 'system-design') return new SystemDesignQuestioner();
         if (questionerType === 'devops') return new DevOpsQuestioner();
         if (questionerType === 'agile') return new AgileQuestioner();
+        if (questionerType === 'security') return new SecurityQuestioner();
         return new Questioner();
     }
 }
