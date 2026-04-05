@@ -179,7 +179,7 @@ Questions covering: OWASP Top 10, secure coding practices, authentication/author
 ---
 
 ### QUIZ-014 · Author Data Structures & Algorithms question bank (40+ questions)
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 
 Questions covering: time/space complexity, sorting algorithms, trees/graphs, dynamic programming, common interview patterns.
 
@@ -259,7 +259,7 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 ---
 
 ### QUIZ-022 · Build Data Structures & Algorithms Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-014, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for DSA domain.
@@ -598,7 +598,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
-| QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | No        |
+| QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 | No        |
 | QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
 | QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 | No        |
@@ -606,7 +606,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-020 | Build Agile & Team Practices Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | Yes       |
-| QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | No        |
 | QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 | No        |
