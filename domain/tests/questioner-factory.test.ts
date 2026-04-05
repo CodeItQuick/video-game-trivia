@@ -4,6 +4,7 @@ import { Questioner } from '../src/questioner.js';
 import { MBTIQuestioner } from '../src/mbti-questioner.js';
 import { SystemDesignQuestioner } from '../src/system-design-questioner.js';
 import { DevOpsQuestioner } from '../src/devops-questioner.js';
+import { AgileQuestioner } from '../src/agile-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -48,6 +49,16 @@ describe('QuestionerFactory', () => {
 
     it('devops questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('devops');
+        expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates an AgileQuestioner for agile type', () => {
+        const q = QuestionerFactory.create('agile');
+        expect(q).toBeInstanceOf(AgileQuestioner);
+    });
+
+    it('agile questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('agile');
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 });
