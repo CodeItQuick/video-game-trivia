@@ -6,5 +6,5 @@ const hostAddress = 'https://video-game-trivia.vercel.app/';
 </script>
 
 <template>
-  <GamePage msg="Developer Knowledge Quiz" :host-address="hostAddress" />
+  <GamePage :host-address="hostAddress" />
 </template>

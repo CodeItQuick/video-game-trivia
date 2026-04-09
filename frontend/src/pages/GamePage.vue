@@ -9,7 +9,7 @@ import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
 
-const props = defineProps<{ msg: string; hostAddress: string }>()
+const props = defineProps<{ hostAddress: string }>()
 
 // Page navigation state
 const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
@@ -88,8 +88,6 @@ const handleBackToGame = () => {
     <!-- Main content area -->
     <div class="flex-1">
       <div class="container mx-auto px-4 py-8">
-        <h1 class="text-3xl font-bold text-center mb-8">{{ msg }}</h1>
-
         <!-- Game Section -->
         <div v-if="currentPage === 'developer-quiz'" class="card">
           <!-- Game Lobby Screen -->
