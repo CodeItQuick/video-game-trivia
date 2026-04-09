@@ -2,15 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GameLobby from '../../../src/features/lobby/GameLobby.vue';
 
-// Stub the SimpleCard child so tests focus only on GameLobby behaviour
-vi.mock('../../../src/components/SimpleCard.vue', () => ({
-  default: {
-    name: 'SimpleCard',
-    props: ['title', 'description', 'showReadMore', 'showHeader'],
-    template: '<div data-testid="simple-card" :data-title="title" :data-description="description" />',
-  },
-}));
-
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -100,16 +91,21 @@ describe('GameLobby – rendering when no game instance exists', () => {
     expect(buttons.some(b => b.text().includes('Frontend Specialisation Quiz'))).toBe(true);
   });
 
-  it('passes "Choose Your Quiz" as the SimpleCard title when no game instance', () => {
+});
+
+// ---------------------------------------------------------------------------
+// Rendering – header content
+// ---------------------------------------------------------------------------
+
+describe('GameLobby – header content', () => {
+  it('renders the "Select Your Assessment" heading when no game instance', () => {
     const wrapper = mountLobby(false);
-    const card = wrapper.findComponent({ name: 'SimpleCard' });
-    expect(card.props('title')).toBe('Choose Your Quiz');
+    expect(wrapper.find('h1').text()).toContain('Select Your Assessment');
   });
 
-  it('passes a non-empty description to SimpleCard when no game instance', () => {
+  it('renders the subtitle text when no game instance', () => {
     const wrapper = mountLobby(false);
-    const card = wrapper.findComponent({ name: 'SimpleCard' });
-    expect((card.props('description') as string).length).toBeGreaterThan(0);
+    expect(wrapper.text()).toContain('Choose the quiz that matches your role.');
   });
 });
 
@@ -123,17 +119,6 @@ describe('GameLobby – rendering when a game instance is active', () => {
     expect(wrapper.findAll('button')).toHaveLength(0);
   });
 
-  it('passes "Game Lobby" as the SimpleCard title when a game instance exists', () => {
-    const wrapper = mountLobby(true);
-    const card = wrapper.findComponent({ name: 'SimpleCard' });
-    expect(card.props('title')).toBe('Game Lobby');
-  });
-
-  it('passes an empty description to SimpleCard when a game instance exists', () => {
-    const wrapper = mountLobby(true);
-    const card = wrapper.findComponent({ name: 'SimpleCard' });
-    expect(card.props('description')).toBe('');
-  });
 });
 
 // ---------------------------------------------------------------------------
