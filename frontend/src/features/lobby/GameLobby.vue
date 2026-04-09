@@ -165,10 +165,10 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   align-items: center;
   justify-content: space-between;
   padding: 12px 16px;
-  background-color: #fef2f2;
-  border: 1px solid #fca5a5;
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
   border-radius: 8px;
-  color: #b91c1c;
+  color: var(--color-error-text);
   font-family: var(--font-body);
   font-size: 0.9rem;
 }
@@ -176,7 +176,7 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 .error-dismiss {
   margin-left: 16px;
   padding: 4px 12px;
-  background-color: #dc2626;
+  background-color: var(--color-error-action);
   color: white;
   border: none;
   border-radius: 6px;
@@ -187,7 +187,7 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 }
 
 .error-dismiss:hover {
-  background-color: #b91c1c;
+  background-color: var(--color-error-action-hover);
 }
 
 /* ── Card ── */
@@ -310,19 +310,6 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 
 @keyframes lobby-spin {
   to { transform: rotate(360deg); }
-}
-
-/* ── Screen reader only ── */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border-width: 0;
 }
 
 /* ── Responsive ── */

@@ -11,6 +11,11 @@
   --color-text-secondary: #6B7280;
   --font-heading: 'Libre Baskerville', Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
+  --color-error-bg: #fef2f2;
+  --color-error-border: #fca5a5;
+  --color-error-text: #b91c1c;
+  --color-error-action: #dc2626;
+  --color-error-action-hover: #b91c1c;
 }
 
 body {
