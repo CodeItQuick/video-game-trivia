@@ -12,7 +12,7 @@ const fastify = Fastify({
 
 // Register the @fastify/static plugin
 fastify.register(FastifyStatic, {
-    root: join(__dirname, '../../frontend/dist'),
+    root: join(__dirname, '../public'),
     prefix: '/', // serve the static files from the root URL
 });
 
