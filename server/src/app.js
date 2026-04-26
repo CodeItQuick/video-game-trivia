@@ -16,10 +16,6 @@ fastify.register(FastifyStatic, {
     prefix: '/', // serve the static files from the root URL
 });
 
-fastify.setNotFoundHandler((request, reply) => {
-    reply.sendFile('index.html');
-});
-
 // Session management
 const store = new SessionStore({ logger: fastify.log });
 store.startCleanupInterval();
