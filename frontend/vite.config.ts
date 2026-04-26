@@ -14,6 +14,9 @@ export default defineConfig({
   optimizeDeps: {
     include: ['reka-ui'],
   },
+  // build: {
+  //   outDir: '../server/public'
+  // }
   // test: {
   //   environment: 'jsdom',
   //   globals: true,

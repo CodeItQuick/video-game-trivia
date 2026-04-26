@@ -1,24 +1,18 @@
-const Fastify = require('fastify');
-const cors = require('@fastify/cors');
-const FastifyStatic = require('@fastify/static');
-const { SessionStore } = require('./session-store');
+const {join} = require("node:path");
 const crypto = require('node:crypto');
+
+const Fastify = require('fastify');
+const FastifyStatic = require('@fastify/static');
+
+const { SessionStore } = require('./session-store');
 
 const fastify = Fastify({
     logger: true
 })
-const originHost = process.env.NETLIFY_ENV ? 'https://video-game-trivia.vercel.app/': '*';
-fastify.register(cors, {
-    origin: originHost
-})
-
-// Determine the absolute path to your 'dist' folder
-// Assuming your server.js is in the root directory
-const distPath = __dirname + '/dist';
 
 // Register the @fastify/static plugin
 fastify.register(FastifyStatic, {
-    root: distPath,
+    root: join(__dirname, '../../frontend/dist'),
     prefix: '/', // serve the static files from the root URL
 });
 
