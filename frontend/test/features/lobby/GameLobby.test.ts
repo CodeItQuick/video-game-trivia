@@ -40,7 +40,7 @@ const mockFetchGameNotMade = () => {
 describe('GameLobby – rendering when no game instance exists', () => {
   it('renders the quiz selection buttons when gameInstance is false', () => {
     const wrapper = mountLobby(false);
-    expect(wrapper.findAll('button')).toHaveLength(8);
+    expect(wrapper.findAll('button')).toHaveLength(9);
   });
 
   it('renders the Senior Developer Quiz button', () => {
