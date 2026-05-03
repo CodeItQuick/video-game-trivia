@@ -7,6 +7,7 @@ import { AgileQuestioner } from './agile-questioner.js';
 import { SecurityQuestioner } from './security-questioner.js';
 import { DSAQuestioner } from './dsa-questioner.js';
 import { FrontendQuestioner } from './frontend-questioner.js';
+import { CodeQualityQuestioner } from './code-quality-questioner.js';
 
 export type QuestionerType = string;
 
@@ -19,6 +20,7 @@ export class QuestionerFactory {
         if (questionerType === 'security') return new SecurityQuestioner();
         if (questionerType === 'dsa') return new DSAQuestioner();
         if (questionerType === 'frontend') return new FrontendQuestioner();
+        if (questionerType === 'code-quality') return new CodeQualityQuestioner();
         return new Questioner();
     }
 }
