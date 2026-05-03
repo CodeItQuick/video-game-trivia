@@ -91,6 +91,12 @@ describe('GameLobby – rendering when no game instance exists', () => {
     expect(buttons.some(b => b.text().includes('Frontend Specialisation Quiz'))).toBe(true);
   });
 
+  it('renders the Code Quality & Clean Code Quiz button', () => {
+    const wrapper = mountLobby(false);
+    const buttons = wrapper.findAll('button');
+    expect(buttons.some(b => b.text().includes('Code Quality & Clean Code Quiz'))).toBe(true);
+  });
+
 });
 
 // ---------------------------------------------------------------------------
@@ -258,6 +264,22 @@ describe('GameLobby – fetch call on button click', () => {
     );
   });
 
+  it('calls fetch when the code-quality button is clicked', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[8]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledOnce();
+  });
+
+  it('calls fetch with the code-quality questioner_type param', async () => {
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[8]?.trigger('click');
+    await flushPromises();
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      `${HOST}/api/?questioner_type=code-quality`,
+    );
+  });
+
   it('uses the hostAddress prop in the fetch URL', async () => {
     const wrapper = mount(GameLobby, {
       props: { gameInstance: false, hostAddress: 'https://custom.host' },
@@ -371,6 +393,15 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
     await flushPromises();
     const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
     expect(questionerType).toBe('frontend');
+  });
+
+  it('emits gameCreated with questionerType "code-quality" when the code-quality button is clicked', async () => {
+    mockFetchSuccess('session-cq');
+    const wrapper = mountLobby();
+    await wrapper.findAll('button')[8]?.trigger('click');
+    await flushPromises();
+    const [, questionerType] = wrapper.emitted('gameCreated')![0] as [string, string];
+    expect(questionerType).toBe('code-quality');
   });
 
   it('emits gameCreated exactly once per button click', async () => {
