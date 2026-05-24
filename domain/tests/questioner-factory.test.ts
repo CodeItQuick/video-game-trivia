@@ -9,6 +9,7 @@ import { SecurityQuestioner } from '../src/security-questioner.js';
 import { DSAQuestioner } from '../src/dsa-questioner.js';
 
 import { FrontendQuestioner } from '../src/frontend-questioner.js';
+import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -95,5 +96,15 @@ describe('QuestionerFactory', () => {
         const q1 = QuestionerFactory.create('security');
         const q2 = QuestionerFactory.create('security');
         expect(q1).not.toBe(q2);
+    });
+
+    it('creates a CodeQualityQuestioner for code-quality type', () => {
+        const q = QuestionerFactory.create('code-quality');
+        expect(q).toBeInstanceOf(CodeQualityQuestioner);
+    });
+
+    it('code-quality questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('code-quality');
+        expect(q.totalQuestionsNeeded).toBe(10);
     });
 });

@@ -1,0 +1,22 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.CodeQualityQuestioner = void 0;
+const tiered_questioner_js_1 = require("./tiered-questioner.js");
+const code_reviewer_js_1 = __importDefault(require("./code_quality_questions/code_reviewer.js"));
+const clean_coder_js_1 = __importDefault(require("./code_quality_questions/clean_coder.js"));
+const software_craftsperson_js_1 = __importDefault(require("./code_quality_questions/software_craftsperson.js"));
+const principal_engineer_js_1 = __importDefault(require("./code_quality_questions/principal_engineer.js"));
+class CodeQualityQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    constructor() {
+        super(code_reviewer_js_1.default, clean_coder_js_1.default, software_craftsperson_js_1.default, principal_engineer_js_1.default, {
+            easy: 'The category is Code Quality (Code Reviewer)',
+            medium: 'The category is Code Quality (Clean Coder)',
+            hard: 'The category is Code Quality (Software Craftsperson)',
+            extreme: 'The category is Code Quality (Principal Engineer)'
+        });
+    }
+}
+exports.CodeQualityQuestioner = CodeQualityQuestioner;
