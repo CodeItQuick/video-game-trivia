@@ -219,6 +219,18 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 
 ---
 
+### QUIZ-047 · Author Software Testing Practices self-assessment bank (24+ questions)
+**Type:** Content | **Priority:** P2
+
+A Likert-scale self-assessment (same style as QUIZ-017, MBTI-compatible) that profiles a candidate's testing philosophy and habits rather than scoring right/wrong knowledge. Dimensions: Manual vs Automated (testing strategy preference), TDD vs Test-After (when tests get written relative to code), Unit-Focused vs Integration-Focused (where testing effort concentrates), Coverage-Driven vs Risk-Based (what determines what gets tested).
+
+**Acceptance Criteria:**
+- Minimum 24 questions (6 per dimension)
+- Compatible with `MBTIQuestioner`-style Likert scoring
+- Each question is worded as a statement about testing habits/preferences (e.g., "I write my tests before implementing the behaviour they cover"), not a factual quiz question
+
+---
+
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
@@ -290,6 +302,19 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 - Reuses Likert-scale scoring mechanism from `MBTIQuestioner`
 - Produces a leadership style result (e.g., "Directive Analyst") at game over
 - `leadership-quiz.definition.ts` registered in `quizRegistry`
+
+---
+
+### QUIZ-048 · Build Software Testing Practices Quiz (domain + frontend)
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-047, QUIZ-009
+
+**Acceptance Criteria:**
+- `TestingPracticesQuestioner` reuses the Likert-scale scoring mechanism from `MBTIQuestioner`
+- Produces a testing-style result at game over (e.g., "Automated TDD Advocate") derived from the four dimension scores
+- `testing-practices-quiz.definition.ts` registered in `quizRegistry`
+- Quiz appears in lobby with correct label, emoji, and colour
+- All existing tests still pass; new unit tests cover the questioner and definition
 
 ---
 
@@ -630,4 +655,6 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-043 | Add environment config for API host addresses | E10 Infrastructure | P1 | No        |
 | QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 | No        |
 | QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 | No        |
-| QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 |
+| QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 | No        |
+| QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | No        |
+| QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | No        |

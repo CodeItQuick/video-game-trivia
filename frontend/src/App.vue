@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import GamePage from './pages/GamePage.vue'
 
-const hostAddress = '';
+const hostAddress = import.meta.env.DEV ? 'http://localhost:3000' : '';
 </script>
 
 <template>

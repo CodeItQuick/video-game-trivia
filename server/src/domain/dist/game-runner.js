@@ -31,8 +31,10 @@ const gamePrompter = {
         return numberPrompt;
     }
 };
-const rl = node_readline_1.default.createInterface({ input: process.stdin, output: process.stdout });
-const prompt = (query) => new Promise((resolve) => rl.question(query, resolve));
+const prompt = (query) => new Promise((resolve) => {
+    const rl = node_readline_1.default.createInterface({ input: process.stdin, output: process.stdout });
+    rl.question(query, (ans) => { rl.close(); resolve(ans); });
+});
 exports.prompt = prompt;
 class GameRunner {
     static async main(consoleWrapper = console, runner = gamePrompter) {

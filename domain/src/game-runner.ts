@@ -29,9 +29,11 @@ const gamePrompter = {
     }
 }
 
-const rl = readline.createInterface({input: process.stdin, output: process.stdout})
 export const prompt = (query: string) =>
-    new Promise((resolve) => rl.question(query, resolve));
+    new Promise((resolve) => {
+        const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+        rl.question(query, (ans) => { rl.close(); resolve(ans); });
+    });
 
 export class GameRunner {
     public static async main(consoleWrapper: ConsoleWrapper | typeof console = console,

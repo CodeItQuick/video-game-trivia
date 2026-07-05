@@ -3,12 +3,20 @@ const crypto = require('node:crypto');
 
 const Fastify = require('fastify');
 const FastifyStatic = require('@fastify/static');
+const FastifyCors = require('@fastify/cors');
 
 const { SessionStore } = require('./session-store');
 
 const fastify = Fastify({
     logger: true
 })
+
+// Register the @fastify/cors plugin (dev only, restricted to the local frontend)
+if (process.env.NODE_ENV.trim() === 'dev') {
+    fastify.register(FastifyCors, {
+        origin: 'http://localhost:5173',
+    });
+}
 
 // Register the @fastify/static plugin
 fastify.register(FastifyStatic, {
