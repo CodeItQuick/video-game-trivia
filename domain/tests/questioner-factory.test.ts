@@ -10,6 +10,7 @@ import { DSAQuestioner } from '../src/dsa-questioner.js';
 
 import { FrontendQuestioner } from '../src/frontend-questioner.js';
 import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
+import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -105,6 +106,16 @@ describe('QuestionerFactory', () => {
 
     it('code-quality questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('code-quality');
+        expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates a SoftwareTestingQuestioner for software-testing type', () => {
+        const q = QuestionerFactory.create('software-testing');
+        expect(q).toBeInstanceOf(SoftwareTestingQuestioner);
+    });
+
+    it('software-testing questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('software-testing');
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 });
