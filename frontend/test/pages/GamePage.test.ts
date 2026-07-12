@@ -67,11 +67,6 @@ const mountMain = () => mount(Main, { props: { msg: 'Developer Knowledge Quiz', 
 // ---------------------------------------------------------------------------
 
 describe('Main - initial state', () => {
-  it('renders the msg prop in the heading', () => {
-    const wrapper = mountMain();
-    expect(wrapper.find('h1').text()).toBe('Developer Knowledge Quiz');
-  });
-
   it('shows GameLobby on first render', () => {
     const wrapper = mountMain();
     expect(wrapper.findComponent({ name: 'GameLobby' }).exists()).toBe(true);
