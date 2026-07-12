@@ -1,0 +1,16 @@
+import { TieredQuestioner } from './tiered-questioner.js';
+import juniorTesterQuestions from './software_testing_questions/junior_tester.js';
+import midTesterQuestions from './software_testing_questions/mid_tester.js';
+import seniorTesterQuestions from './software_testing_questions/senior_tester.js';
+import staffTesterQuestions from './software_testing_questions/staff_tester.js';
+
+export class SoftwareTestingQuestioner extends TieredQuestioner {
+    constructor() {
+        super(juniorTesterQuestions, midTesterQuestions, seniorTesterQuestions, staffTesterQuestions, {
+            easy:    'The category is Software Testing (Junior Tester)',
+            medium:  'The category is Software Testing (QA Engineer)',
+            hard:    'The category is Software Testing (Senior Tester)',
+            extreme: 'The category is Software Testing (Staff Tester)'
+        });
+    }
+}
