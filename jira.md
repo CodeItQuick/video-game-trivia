@@ -219,15 +219,13 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 
 ---
 
-### QUIZ-047 · Author Software Testing Practices self-assessment bank (24+ questions)
+### QUIZ-047 · Author Software Testing Practices question bank (40+ questions)
 **Type:** Content | **Priority:** P2
 
-A Likert-scale self-assessment (same style as QUIZ-017, MBTI-compatible) that profiles a candidate's testing philosophy and habits rather than scoring right/wrong knowledge. Dimensions: Manual vs Automated (testing strategy preference), TDD vs Test-After (when tests get written relative to code), Unit-Focused vs Integration-Focused (where testing effort concentrates), Coverage-Driven vs Risk-Based (what determines what gets tested).
+Questions covering: unit vs integration vs e2e testing, TDD/red-green-refactor, mocking and test doubles, test coverage metrics, flaky test causes and fixes, assertion design, testing pyramids, CI test strategy.
 
 **Acceptance Criteria:**
-- Minimum 24 questions (6 per dimension)
-- Compatible with `MBTIQuestioner`-style Likert scoring
-- Each question is worded as a statement about testing habits/preferences (e.g., "I write my tests before implementing the behaviour they cover"), not a factual quiz question
+- Same format and criteria as QUIZ-010
 
 ---
 
@@ -309,12 +307,7 @@ A Likert-scale self-assessment (same style as QUIZ-017, MBTI-compatible) that pr
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-047, QUIZ-009
 
-**Acceptance Criteria:**
-- `TestingPracticesQuestioner` reuses the Likert-scale scoring mechanism from `MBTIQuestioner`
-- Produces a testing-style result at game over (e.g., "Automated TDD Advocate") derived from the four dimension scores
-- `testing-practices-quiz.definition.ts` registered in `quizRegistry`
-- Quiz appears in lobby with correct label, emoji, and colour
-- All existing tests still pass; new unit tests cover the questioner and definition
+**Acceptance Criteria:** Same structure as QUIZ-018 for Testing Practices domain.
 
 ---
 
