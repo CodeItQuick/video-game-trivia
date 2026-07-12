@@ -1,0 +1,18 @@
+import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
+import SoftwareTestingGameOver from './GameOver.vue';
+import SoftwareTestingStatistics from './Statistics.vue';
+
+export const softwareTestingQuizDefinition: QuizDefinition = {
+  id: 'software-testing',
+  label: 'Software Testing Practices Quiz',
+  emoji: '🧪',
+  buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700',
+  totalQuestions: 10,
+  questionerType: 'software-testing',
+  showTags: true,
+  answerStyle: 'multiple-choice',
+  autoAdvance: false,
+  answerCount: 6,
+  gameOverComponent: SoftwareTestingGameOver,
+  statisticsComponent: SoftwareTestingStatistics,
+};
