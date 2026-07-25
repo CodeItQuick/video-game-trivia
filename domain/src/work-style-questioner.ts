@@ -1,9 +1,24 @@
+import { Question } from './question.js';
+import { IQuestioner } from './questioner-interface.js';
+import { workStyleBank } from './work_style_questions/index.js';
 import {
     WorkStyleRawQuestion,
     WorkStyleFactorTag,
     WORK_STYLE_FACTORS,
+    WORK_STYLE_FACTOR_LABELS,
     QUESTIONS_PER_FACTOR,
 } from './work_style_questions/work-style-question.js';
+
+const LIKERT_ANSWERS: [string, string, string, string, string, string] = [
+    'Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree', ''
+];
+
+const EMPTY_DISPLAY: [string, string, string, string, string, string, string] =
+    ['', '', '', '', '', '', ''];
+
+// A 3-question factor scores 3 (all opposed) to 15 (all in favour).
+const MIN_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * 1;
+const MAX_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * 5;
 
 /**
  * Returns a shuffled copy of the input, leaving the input untouched.
@@ -61,4 +76,146 @@ export function interleaveByFactor(drawn: WorkStyleRawQuestion[]): WorkStyleRawQ
     }
 
     return ordered;
+}
+interface DrawnQuestion {
+    question: Question;
+    factor: WorkStyleFactorTag;
+    reverseScored: boolean;
+}
+
+/**
+ * A nine-factor work-style survey. Unlike the technical quizzes there is no
+ * correct answer and no MMR — every answer is weighted 1-5 and accumulated
+ * into its factor's raw score, then normalised to 0-100 for display.
+ */
+export class WorkStyleQuestioner implements IQuestioner {
+    readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
+
+    private readonly drawn: DrawnQuestion[];
+    private nextQuestionIndex = 0;
+    private currentQuestion: DrawnQuestion | undefined;
+    private readonly rawScores: Record<WorkStyleFactorTag, number>;
+
+    constructor() {
+        this.drawn = interleaveByFactor(drawThreePerFactor(workStyleBank)).map(raw => ({
+            question: new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
+            factor: raw.factor,
+            reverseScored: raw.reverseScored,
+        }));
+
+        this.rawScores = WORK_STYLE_FACTORS.reduce((scores, factor) => {
+            scores[factor] = 0;
+            return scores;
+        }, {} as Record<WorkStyleFactorTag, number>);
+    }
+
+    public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
+        const next = this.drawn[this.nextQuestionIndex];
+        if (!next) {
+            return [...EMPTY_DISPLAY];
+        }
+
+        this.nextQuestionIndex++;
+        this.currentQuestion = next;
+
+        return [
+            next.question.message(),
+            next.question.answer(0) ?? '',
+            next.question.answer(1) ?? '',
+            next.question.answer(2) ?? '',
+            next.question.answer(3) ?? '',
+            next.question.answer(4) ?? '',
+            next.question.answer(5) ?? '',
+        ];
+    }
+
+    public displayCategory(): string {
+        const factor = this.currentQuestion?.factor;
+        return factor ? `Work Style: ${WORK_STYLE_FACTOR_LABELS[factor]}` : 'Work Style';
+    }
+
+    /**
+     * Records the answer against its factor. Guess 0-4 maps to weight 1-5;
+     * reverse-scored questions are inverted so agreement counts against the
+     * factor. Partial credit is never zero, so every answer advances the game
+     * through Player.addPartialCredit rather than the penalty path.
+     */
+    public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
+        const weight = guess + 1;
+
+        if (this.currentQuestion) {
+            const effectiveWeight = this.currentQuestion.reverseScored ? 6 - weight : weight;
+            this.rawScores[this.currentQuestion.factor] += effectiveWeight;
+        }
+
+        return { isCorrect: false, partialCredit: weight / 5 };
+    }
+
+    public onAnswerResult(): { resetCorrect: boolean; resetWrong: boolean } {
+        return { resetCorrect: false, resetWrong: false };
+    }
+
+    public getCurrentQuestion(): Question | undefined {
+        return this.currentQuestion?.question;
+    }
+
+    // A survey moves no MMR. Note this cannot delegate to Question.mmr()
+    // because the existing `|| 100` fallback treats a zero MMR as missing.
+    public getCurrentQuestionMmr(): number {
+        return 0;
+    }
+
+    public getCurrentQuestionTags(): string[] {
+        return this.currentQuestion ? [this.currentQuestion.factor] : [];
+    }
+
+    public getCurrentAnswerOrdering(): number[] {
+        return [0, 1, 2, 3, 4, 5];
+    }
+
+    public getCurrentCategory(): string {
+        const factor = this.currentQuestion?.factor;
+        return factor ? WORK_STYLE_FACTOR_LABELS[factor] : '';
+    }
+
+    public getAnswerCount(): number {
+        return 5;
+    }
+
+    public getPersonalityType(): string | null {
+        const scores = this.getPersonalityScores();
+        if (!scores) return null;
+
+        const strongest = WORK_STYLE_FACTORS.reduce((best, factor) =>
+            (scores[factor] ?? 0) > (scores[best] ?? 0) ? factor : best
+        );
+        return WORK_STYLE_FACTOR_LABELS[strongest];
+    }
+
+    /**
+     * The nine-factor profile, each normalised from its raw 3-15 range to
+     * 0-100 so factors are comparable regardless of which questions were drawn.
+     */
+    public getPersonalityScores(): Record<string, number> | null {
+        const range = MAX_RAW_FACTOR_SCORE - MIN_RAW_FACTOR_SCORE;
+        return WORK_STYLE_FACTORS.reduce((profile, factor) => {
+            const raw = this.rawScores[factor];
+            profile[factor] = Math.round(((raw - MIN_RAW_FACTOR_SCORE) / range) * 100);
+            return profile;
+        }, {} as Record<string, number>);
+    }
+
+    // --- Test and presentation helpers ---
+
+    public getCurrentFactor(): WorkStyleFactorTag | undefined {
+        return this.currentQuestion?.factor;
+    }
+
+    public isCurrentQuestionReverseScored(): boolean {
+        return this.currentQuestion?.reverseScored ?? false;
+    }
+
+    public getDrawnQuestionTexts(): string[] {
+        return this.drawn.map(drawn => drawn.question.message());
+    }
 }
