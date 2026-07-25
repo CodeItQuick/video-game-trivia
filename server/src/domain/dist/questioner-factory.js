@@ -11,6 +11,7 @@ const dsa_questioner_js_1 = require("./dsa-questioner.js");
 const frontend_questioner_js_1 = require("./frontend-questioner.js");
 const code_quality_questioner_js_1 = require("./code-quality-questioner.js");
 const software_testing_questioner_js_1 = require("./software-testing-questioner.js");
+const work_style_questioner_js_1 = require("./work-style-questioner.js");
 class QuestionerFactory {
     static create(questionerType) {
         if (questionerType === 'mbti')
@@ -31,6 +32,8 @@ class QuestionerFactory {
             return new code_quality_questioner_js_1.CodeQualityQuestioner();
         if (questionerType === 'software-testing')
             return new software_testing_questioner_js_1.SoftwareTestingQuestioner();
+        if (questionerType === 'work-style')
+            return new work_style_questioner_js_1.WorkStyleQuestioner();
         return new questioner_js_1.Questioner();
     }
 }
