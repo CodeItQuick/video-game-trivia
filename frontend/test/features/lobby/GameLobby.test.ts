@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GameLobby from '../../../src/features/lobby/GameLobby.vue';
+import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -38,9 +39,9 @@ const mockFetchGameNotMade = () => {
 // ---------------------------------------------------------------------------
 
 describe('GameLobby – rendering when no game instance exists', () => {
-  it('renders the quiz selection buttons when gameInstance is false', () => {
+  it('renders one quiz selection button per registered quiz when gameInstance is false', () => {
     const wrapper = mountLobby(false);
-    expect(wrapper.findAll('button')).toHaveLength(10);
+    expect(wrapper.findAll('button')).toHaveLength(quizRegistry.length);
   });
 
   it('renders the Senior Developer Quiz button', () => {
