@@ -127,6 +127,34 @@ describe('WorkStyleQuestioner', () => {
         expect(questioner.answer(0).partialCredit).toBeGreaterThan(0);
     });
 
+    it('orders exactly five answer indices, 0 through 4', () => {
+        expect(new WorkStyleQuestioner().getCurrentAnswerOrdering()).toEqual([0, 1, 2, 3, 4]);
+    });
+
+    it('clamps a guess beyond the five-point scale instead of over-scoring', () => {
+        // Upstream validation allows indices up to 5 for six-answer quizzes;
+        // a weight of 6 would push a factor past its 15-point maximum.
+        const questioner = new WorkStyleQuestioner();
+        for (let i = 0; i < 27; i++) {
+            questioner.displayQuestionAndAnswers();
+            questioner.answer(questioner.isCurrentQuestionReverseScored() ? 0 : 5);
+        }
+        for (const score of Object.values(questioner.getPersonalityScores() as Record<string, number>)) {
+            expect(score).toBe(100);
+        }
+    });
+
+    it('clamps a negative guess instead of under-scoring', () => {
+        const questioner = new WorkStyleQuestioner();
+        for (let i = 0; i < 27; i++) {
+            questioner.displayQuestionAndAnswers();
+            questioner.answer(questioner.isCurrentQuestionReverseScored() ? 4 : -1);
+        }
+        for (const score of Object.values(questioner.getPersonalityScores() as Record<string, number>)) {
+            expect(score).toBe(0);
+        }
+    });
+
     it('scores every factor at 100 when all answers favour the factor', () => {
         const questioner = new WorkStyleQuestioner();
         for (let i = 0; i < 27; i++) {
