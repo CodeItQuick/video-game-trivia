@@ -230,7 +230,7 @@ Questions covering: unit vs integration vs e2e testing, TDD/red-green-refactor, 
 ---
 
 ### QUIZ-049 · Author Work Style & Character Traits question bank (95 questions)
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 
 The authoring half of a nine-factor work-style self-assessment. The bank holds 95 questions; any single sitting draws only 27 of them (see QUIZ-050), so the bank exists to give variety across repeat sittings and across candidates in the same cohort.
 
@@ -358,7 +358,7 @@ Sample questions per factor (see `9-questions-example.md` for the full seed set)
 ---
 
 ### QUIZ-050 · Build Work Style & Character Traits Survey (domain + frontend)
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-049, QUIZ-009
 
 A survey rather than a scored quiz — there is no MMR and no right answer. The result is a nine-factor profile showing where the candidate sits on each trait.
@@ -720,5 +720,5 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 | No        |
 | QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | No        |
 | QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | No        |
-| QUIZ-049 | Author Work Style & Character Traits question bank (95) | E3 Question Banks | P2 | No        |
-| QUIZ-050 | Build Work Style & Character Traits Survey (27 per sitting) | E4 New Quizzes | P2 | No        |
+| QUIZ-049 | Author Work Style & Character Traits question bank (95) | E3 Question Banks | P2 | Yes       |
+| QUIZ-050 | Build Work Style & Character Traits Survey (27 per sitting) | E4 New Quizzes | P2 | Yes       |
