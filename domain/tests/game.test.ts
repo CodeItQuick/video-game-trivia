@@ -4,6 +4,7 @@ import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
 import {Questioner} from "../src/questioner";
+import {MBTIQuestioner} from "../src/mbti-questioner.js";
 
 const runner = {
     names: [] as string[],
@@ -561,3 +562,25 @@ describe('The test environment', () => {
     });
 });
 
+
+describe('Game personality passthroughs', () => {
+    it('exposes a generic personality profile for mbti', () => {
+        const game = new Game(new MBTIQuestioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        game.answerQuestion(3);
+
+        const profile = game.getPersonalityScores();
+        expect(profile).not.toBeNull();
+        expect(Object.keys(profile as Record<string, number>)).toContain('EI');
+    });
+
+    it('exposes a generic personality type for mbti', () => {
+        const game = new Game(new MBTIQuestioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        game.answerQuestion(3);
+
+        expect(game.getPersonalityType()).toHaveLength(4);
+    });
+});

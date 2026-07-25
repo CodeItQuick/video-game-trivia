@@ -146,9 +146,15 @@ class Game {
         return this.totalQuestionsNeeded;
     }
     getMBTIPersonalityType() {
-        return this.questioner.getPersonalityType() ?? '';
+        return this.getPersonalityType();
     }
     getMBTIScores() {
+        return this.getPersonalityScores();
+    }
+    getPersonalityType() {
+        return this.questioner.getPersonalityType() ?? '';
+    }
+    getPersonalityScores() {
         return this.questioner.getPersonalityScores();
     }
 }

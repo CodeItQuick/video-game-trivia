@@ -215,10 +215,18 @@ export class Game {
     }
 
     public getMBTIPersonalityType(): string {
+        return this.getPersonalityType();
+    }
+
+    public getMBTIScores(): Record<string, number> | null {
+        return this.getPersonalityScores();
+    }
+
+    public getPersonalityType(): string {
         return this.questioner.getPersonalityType() ?? '';
     }
 
-    public getMBTIScores(): { EI: number; NS: number; TF: number; JP: number } | null {
+    public getPersonalityScores(): Record<string, number> | null {
         return this.questioner.getPersonalityScores();
     }
 }
