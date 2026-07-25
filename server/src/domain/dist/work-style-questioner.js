@@ -6,13 +6,20 @@ exports.interleaveByFactor = interleaveByFactor;
 const question_js_1 = require("./question.js");
 const index_js_1 = require("./work_style_questions/index.js");
 const work_style_question_js_1 = require("./work_style_questions/work-style-question.js");
-const LIKERT_ANSWERS = [
-    'Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree', ''
+// A five-point Likert scale: guess index 0-4 maps to weight 1-5.
+const LIKERT_SCALE_LABELS = [
+    'Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree'
 ];
+const LIKERT_OPTION_COUNT = LIKERT_SCALE_LABELS.length;
+const LOWEST_WEIGHT = 1;
+const HIGHEST_WEIGHT = LIKERT_OPTION_COUNT;
+// Question stores a fixed six-answer tuple; a five-point scale leaves the
+// last slot empty.
+const LIKERT_ANSWERS = [...LIKERT_SCALE_LABELS, ''];
 const EMPTY_DISPLAY = ['', '', '', '', '', '', ''];
 // A 3-question factor scores 3 (all opposed) to 15 (all in favour).
-const MIN_RAW_FACTOR_SCORE = work_style_question_js_1.QUESTIONS_PER_FACTOR * 1;
-const MAX_RAW_FACTOR_SCORE = work_style_question_js_1.QUESTIONS_PER_FACTOR * 5;
+const MIN_RAW_FACTOR_SCORE = work_style_question_js_1.QUESTIONS_PER_FACTOR * LOWEST_WEIGHT;
+const MAX_RAW_FACTOR_SCORE = work_style_question_js_1.QUESTIONS_PER_FACTOR * HIGHEST_WEIGHT;
 /**
  * Returns a shuffled copy of the input, leaving the input untouched.
  */
@@ -102,7 +109,7 @@ class WorkStyleQuestioner {
             next.question.answer(2) ?? '',
             next.question.answer(3) ?? '',
             next.question.answer(4) ?? '',
-            next.question.answer(5) ?? '',
+            '', // the sixth answer slot is unused by a five-point scale
         ];
     }
     displayCategory() {
@@ -114,14 +121,21 @@ class WorkStyleQuestioner {
      * reverse-scored questions are inverted so agreement counts against the
      * factor. Partial credit is never zero, so every answer advances the game
      * through Player.addPartialCredit rather than the penalty path.
+     *
+     * The guess is clamped to the scale: callers upstream validate against the
+     * six-answer multiple-choice range, which is wider than this scale, and an
+     * out-of-range weight would push a factor past its maximum raw score.
      */
     answer(guess) {
-        const weight = guess + 1;
+        const selected = Math.min(Math.max(guess, 0), LIKERT_OPTION_COUNT - 1);
+        const weight = selected + LOWEST_WEIGHT;
         if (this.currentQuestion) {
-            const effectiveWeight = this.currentQuestion.reverseScored ? 6 - weight : weight;
+            const effectiveWeight = this.currentQuestion.reverseScored
+                ? LOWEST_WEIGHT + HIGHEST_WEIGHT - weight
+                : weight;
             this.rawScores[this.currentQuestion.factor] += effectiveWeight;
         }
-        return { isCorrect: false, partialCredit: weight / 5 };
+        return { isCorrect: false, partialCredit: weight / HIGHEST_WEIGHT };
     }
     onAnswerResult() {
         return { resetCorrect: false, resetWrong: false };
@@ -137,15 +151,16 @@ class WorkStyleQuestioner {
     getCurrentQuestionTags() {
         return this.currentQuestion ? [this.currentQuestion.factor] : [];
     }
+    // Answers are never shuffled — the Likert order carries the meaning.
     getCurrentAnswerOrdering() {
-        return [0, 1, 2, 3, 4, 5];
+        return LIKERT_SCALE_LABELS.map((_label, index) => index);
     }
     getCurrentCategory() {
         const factor = this.currentQuestion?.factor;
         return factor ? work_style_question_js_1.WORK_STYLE_FACTOR_LABELS[factor] : '';
     }
     getAnswerCount() {
-        return 5;
+        return LIKERT_OPTION_COUNT;
     }
     getPersonalityType() {
         const scores = this.getPersonalityScores();

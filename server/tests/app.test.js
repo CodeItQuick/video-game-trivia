@@ -247,4 +247,79 @@ describe('API endpoints', () => {
             expect(JSON.parse(res.body).error).toBe('Session not found');
         });
     });
+
+    describe('GET /api/statistics for a work-style survey', () => {
+        // answer_idx is 1-based on the wire; 3 is the middle 'Neutral' choice.
+        const NEUTRAL_ANSWER_IDX = 3;
+
+        async function startSurvey() {
+            const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
+            const surveySessionId = JSON.parse(startRes.body).sessionId;
+            // Without a player, Game.askQuestion returns early and never
+            // reaches the questioner, so nothing gets scored.
+            await app.inject({
+                method: 'GET',
+                url: `/api/create-new-game?session_id=${surveySessionId}&playerOne=Evan`
+            });
+            return surveySessionId;
+        }
+
+        async function playFullSurvey() {
+            const surveySessionId = await startSurvey();
+
+            for (let i = 0; i < 27; i++) {
+                await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
+                await app.inject({
+                    method: 'GET',
+                    url: `/api/answer-question?session_id=${surveySessionId}&answer_idx=${NEUTRAL_ANSWER_IDX}`
+                });
+            }
+
+            return surveySessionId;
+        }
+
+        it('needs 27 questions to finish', async () => {
+            const surveySessionId = await startSurvey();
+
+            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
+            expect(JSON.parse(res.body).totalQuestionsNeeded).toBe(27);
+        });
+
+        it('asks a question from a named factor once a player exists', async () => {
+            const surveySessionId = await startSurvey();
+
+            const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
+            const body = JSON.parse(res.body);
+            expect(body.category).toContain('Work Style');
+            expect(body.tags).toHaveLength(1);
+        });
+
+        it('returns a nine-factor profile scored at 50 for a fully neutral sitting', async () => {
+            const surveySessionId = await playFullSurvey();
+
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
+            const body = JSON.parse(res.body);
+
+            expect(body.questionerType).toBe('work-style');
+            expect(Object.keys(body.workStyleProfile)).toHaveLength(9);
+            expect(body.workStyleProfile.patience).toBe(50);
+            expect(body.workStyleProfile['locus-of-control']).toBe(50);
+            expect(typeof body.workStyleTopFactor).toBe('string');
+            expect(body.workStyleTopFactor.length).toBeGreaterThan(0);
+        });
+
+        it('does not award MMR for a survey', async () => {
+            const surveySessionId = await playFullSurvey();
+
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${surveySessionId}` });
+            expect(JSON.parse(res.body).totalMmrGained).toBe(0);
+        });
+
+        it('omits the work-style profile for a developer session', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+            const body = JSON.parse(res.body);
+            expect(body.workStyleProfile).toBeUndefined();
+            expect(body.workStyleTopFactor).toBeUndefined();
+        });
+    });
 });

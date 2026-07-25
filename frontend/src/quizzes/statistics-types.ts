@@ -44,6 +44,9 @@ export interface StatisticsData {
   questionerType?: string;
   mbtiPersonalityType?: string;
   mbtiScores?: MBTIScores;
+  // Nine work-style factor slugs mapped to a normalised 0-100 score.
+  workStyleProfile?: Record<string, number>;
+  workStyleTopFactor?: string;
 }
 
 export const getPerformanceClass = (percentage: number): string => {
