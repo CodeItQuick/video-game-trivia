@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const locusOfControlQuestions = [
     { question: 'Whether or not I get to be a leader depends on my ability.', factor: 'locus-of-control', reverseScored: false },
     { question: 'What happens in my job is decided by me more than by management.', factor: 'locus-of-control', reverseScored: false },
-    { question: 'When I make plans, I am almost certain I can make them work.', factor: 'locus-of-control', reverseScored: false },
+    { question: 'When a project of mine goes well, it is because of how I ran it.', factor: 'locus-of-control', reverseScored: false },
     { question: 'My own choices shape my results more than workplace circumstances do.', factor: 'locus-of-control', reverseScored: false },
     { question: 'I can largely determine what happens in my career.', factor: 'locus-of-control', reverseScored: false },
     { question: 'Getting what I want has little to do with luck.', factor: 'locus-of-control', reverseScored: false },

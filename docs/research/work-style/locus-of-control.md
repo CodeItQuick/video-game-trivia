@@ -97,7 +97,7 @@ single-direction conversion below; their rows show the current text.
 |---|---|---|---|---|---|
 | 1 | Whether or not I get to be a leader depends on my ability. | no | weak | On-construct as an internality item, but "depends on my ability" recruits self-efficacy rather than contingency, and it is not work-anchored. | [13][15][6] |
 | 2 ✎ | What happens in my job is decided by me more than by management. | no | supported | Was *"My life is controlled by accidental happenings"* (reverse, `weak`). Rewritten forward, work-anchored, and onto the **powerful others** dimension, which the bank did not cover at all. | [10][12][7] |
-| 3 | When I make plans, I am almost certain I can make them work. | no | off-construct | This is a confidence-in-own-capability statement — the personal-efficacy contaminant that Rotter's scale is criticised for carrying. | [13][15] |
+| 3 ✎ | When a project of mine goes well, it is because of how I ran it. | no | supported | Was *"When I make plans, I am almost certain I can make them work"* (`off-construct` — a confidence-in-own-capability statement, the personal-efficacy contaminant Rotter's scale is criticised for carrying). Now an outcome attribution: why a work result turned out as it did, rather than whether the respondent can execute. Complements item 9, which attributes failure. | [13][15][6] |
 | 4 ✎ | My own choices shape my results more than workplace circumstances do. | no | supported | Was *"What happens to me is mostly a matter of luck"* (reverse, `weak` for being life-general). Rewritten forward and work-anchored, contrasting own choices with external circumstances. | [7][11] |
 | 5 | I can largely determine what happens in my career. | no | supported | Domain-anchored internality, matching the internality dimension of validated career-domain scales. | [10][6] |
 | 6 | Getting what I want has little to do with luck. | no | weak | Taps the chance dimension but through a negation ("has little to do with") on a forward-scored item — the double-negative reading problem that degrades response accuracy. | [23][26] |
@@ -127,10 +127,30 @@ across all 11. Items 8 and 10 were `supported` and only changed direction. Items
 2 and 4 were `weak` for being life-general, so the rewrite also moved them into
 the work domain [7][11] and closed the powerful-others gap.
 
-**Deliberately not touched.** Items 1, 3, 6, and 7 remain flagged. None is
-reverse-scored, so none was in scope for a single-direction conversion — in
-particular **item 3 is still `off-construct`**, the most serious finding in this
-note, and it is untouched.
+**Deliberately not touched.** Items 1, 3, 6, and 7 remained flagged after this
+step. None was reverse-scored, so none was in scope for a single-direction
+conversion. Item 3 was handled separately — see below.
+
+## Applied: item 3
+
+Applied 2026-08-08, immediately after the conversion above.
+
+Item 3 was the only `off-construct` row in the note: *"When I make plans, I am
+almost certain I can make them work"* asserts confidence in one's own capability,
+which is self-efficacy — the ease or difficulty of performing a behaviour —
+rather than controllability, which is whether the outcome is up to the actor at
+all [15]. The two do not map onto internal/external as usually assumed [15], and
+absorbing personal efficacy is the specific criticism levelled at Rotter's
+original scale [13].
+
+Replaced with *"When a project of mine goes well, it is because of how I ran
+it."* — an attribution about why a work outcome turned out as it did, which is
+the internal expectancy the construct is defined by [1][3], anchored at work
+[6][7] and self-referent. It pairs with item 9, which makes the same attribution
+for failure; the bank previously had failure attribution with no success
+counterpart.
+
+Verdicts now stand at 8 `supported`, 3 `weak`, 0 `off-construct`.
 
 **Migration state.** `reverseScored` stays on `WorkStyleRawQuestion`: the other
 eight banks still use it and still score correctly. Each converts as its own
@@ -140,16 +160,16 @@ is valid at 0 reverse items or at 3+, never 1-2 — enforced by
 
 ## Still flagged for revision
 
-1. **Item 3 (`off-construct`)** — replace the capability claim with a
-   contingency claim. The item should ask whether outcomes follow from what the
-   respondent does, not whether the respondent is confident they can execute.
-2. **Item 1 (`weak`)** — same drift, milder: re-anchor from "my ability" to
-   outcome contingency, and situate it at work rather than in life at large.
-3. **Item 6 (`weak`)** — remove the embedded negation. Now that the bank is
+Three `weak` rows remain. None is `off-construct`.
+
+1. **Item 1** — the same self-efficacy drift as item 3 but milder: re-anchor
+   from "my ability" to outcome contingency, and situate it at work rather than
+   in life at large. The closest thing to a remaining construct problem.
+2. **Item 6** — remove the embedded negation. Now that the bank is
    single-direction, the fix is to state the internal attribution directly
    rather than negating the external one.
-4. **Item 7 (`weak`)** — make it self-referent, or cut it. As written it is a
-   belief about how the workplace treats people in general.
+3. **Item 7** — make it self-referent, or cut it. As written it is a belief
+   about how the workplace treats people in general.
 
 ## Open questions
 
