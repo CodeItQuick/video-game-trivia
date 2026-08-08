@@ -38,7 +38,7 @@ onMounted(fetchProfile);
 
 <template>
   <div>
-    <p class="text-xl my-4">You completed the Work Style Survey — 27 questions across nine factors.</p>
+    <p class="text-xl my-4">You completed the Work Style Survey — 99 questions across nine factors.</p>
 
     <div
       v-if="error"
@@ -78,7 +78,8 @@ onMounted(fetchProfile);
       </div>
 
       <p class="text-sm text-gray-400 mt-8 italic">
-        Each factor is based on 3 questions, so read these scores as indicative rather than precise.
+        Each factor is based on 11 questions. Everyone answers the same survey, so these scores are
+        comparable between sittings.
       </p>
     </div>
   </div>

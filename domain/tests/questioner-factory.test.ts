@@ -124,8 +124,8 @@ describe('QuestionerFactory', () => {
         expect(q).toBeInstanceOf(WorkStyleQuestioner);
     });
 
-    it('work-style questioner has totalQuestionsNeeded of 27', () => {
+    it('work-style questioner has totalQuestionsNeeded of 99', () => {
         const q = QuestionerFactory.create('work-style');
-        expect(q.totalQuestionsNeeded).toBe(27);
+        expect(q.totalQuestionsNeeded).toBe(99);
     });
 });

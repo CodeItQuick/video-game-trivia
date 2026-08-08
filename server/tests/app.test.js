@@ -267,7 +267,7 @@ describe('API endpoints', () => {
         async function playFullSurvey() {
             const surveySessionId = await startSurvey();
 
-            for (let i = 0; i < 27; i++) {
+            for (let i = 0; i < 99; i++) {
                 await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
                 await app.inject({
                     method: 'GET',
@@ -278,11 +278,11 @@ describe('API endpoints', () => {
             return surveySessionId;
         }
 
-        it('needs 27 questions to finish', async () => {
+        it('needs 99 questions to finish', async () => {
             const surveySessionId = await startSurvey();
 
             const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${surveySessionId}` });
-            expect(JSON.parse(res.body).totalQuestionsNeeded).toBe(27);
+            expect(JSON.parse(res.body).totalQuestionsNeeded).toBe(99);
         });
 
         it('asks a question from a named factor once a player exists', async () => {

@@ -10,5 +10,7 @@ const ownershipQuestions = [
     { question: 'I keep track of what I have promised and to whom.', factor: 'ownership', reverseScored: false },
     { question: 'When something goes wrong on my watch, I tell people before they find out another way.', factor: 'ownership', reverseScored: false },
     { question: 'I consider a task done only when someone else could pick it up cleanly.', factor: 'ownership', reverseScored: false },
+    { question: 'I stay with a handover until the person taking it over is working on their own.', factor: 'ownership', reverseScored: false },
+    { question: 'I let a problem sit when it has not been assigned to anyone.', factor: 'ownership', reverseScored: true },
 ];
 exports.default = ownershipQuestions;

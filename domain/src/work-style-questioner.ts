@@ -26,7 +26,7 @@ const LIKERT_ANSWERS: [string, string, string, string, string, string] =
 const EMPTY_DISPLAY: [string, string, string, string, string, string, string] =
     ['', '', '', '', '', '', ''];
 
-// A 3-question factor scores 3 (all opposed) to 15 (all in favour).
+// An 11-question factor scores 11 (all opposed) to 55 (all in favour).
 const MIN_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * LOWEST_WEIGHT;
 const MAX_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * HIGHEST_WEIGHT;
 
@@ -43,32 +43,20 @@ function shuffled<T>(items: T[]): T[] {
 }
 
 /**
- * Draws QUESTIONS_PER_FACTOR questions at random from each of the nine factor
- * banks. The result is grouped by factor — call interleaveByFactor to spread
- * the factors out before presenting them.
- */
-export function drawThreePerFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
-    const drawn: WorkStyleRawQuestion[] = [];
-    for (const factor of WORK_STYLE_FACTORS) {
-        const forFactor = bank.filter(question => question.factor === factor);
-        drawn.push(...shuffled(forFactor).slice(0, QUESTIONS_PER_FACTOR));
-    }
-    return drawn;
-}
-
-/**
- * Reorders a grouped draw into round-robin factor order, so a candidate never
+ * Orders the whole bank into round-robin factor order, so a candidate never
  * sees two questions from the same factor in a row and cannot pattern-match a
  * factor and answer to a perceived ideal. The factor order is reshuffled each
  * round so the sequence is not identical between sittings.
  *
+ * The input is read but never mutated — the per-factor lists are fresh arrays.
+ *
  * Consecutive-factor collisions can only occur at a round boundary, so a round
  * whose first factor equals the previous round's last factor is rotated by one.
  */
-export function interleaveByFactor(drawn: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
+export function interleaveByFactor(bank: WorkStyleRawQuestion[]): WorkStyleRawQuestion[] {
     const remaining = new Map<WorkStyleFactorTag, WorkStyleRawQuestion[]>();
     for (const factor of WORK_STYLE_FACTORS) {
-        remaining.set(factor, drawn.filter(question => question.factor === factor));
+        remaining.set(factor, shuffled(bank.filter(question => question.factor === factor)));
     }
 
     const ordered: WorkStyleRawQuestion[] = [];
@@ -94,9 +82,13 @@ interface DrawnQuestion {
 }
 
 /**
- * A nine-factor work-style survey. Unlike the technical quizzes there is no
- * correct answer and no MMR — every answer is weighted 1-5 and accumulated
- * into its factor's raw score, then normalised to 0-100 for display.
+ * A nine-factor work-style survey. Every candidate answers the whole bank —
+ * all QUESTIONS_PER_FACTOR questions from each of the nine factors — so scores
+ * are directly comparable between sittings; only the order varies.
+ *
+ * Unlike the technical quizzes there is no correct answer and no MMR: every
+ * answer is weighted 1-5 and accumulated into its factor's raw score, then
+ * normalised to 0-100 for display.
  */
 export class WorkStyleQuestioner implements IQuestioner {
     readonly totalQuestionsNeeded = QUESTIONS_PER_FACTOR * WORK_STYLE_FACTORS.length;
@@ -107,7 +99,7 @@ export class WorkStyleQuestioner implements IQuestioner {
     private readonly rawScores: Record<WorkStyleFactorTag, number>;
 
     constructor() {
-        this.drawn = interleaveByFactor(drawThreePerFactor(workStyleBank)).map(raw => ({
+        this.drawn = interleaveByFactor(workStyleBank).map(raw => ({
             question: new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
             factor: raw.factor,
             reverseScored: raw.reverseScored,

@@ -40,16 +40,6 @@ export const WORK_STYLE_FACTOR_LABELS: Record<WorkStyleFactorTag, string> = {
     'locus-of-control': 'Locus of Control',
 };
 
-export const WORK_STYLE_BANK_SIZES: Record<WorkStyleFactorTag, number> = {
-    'patience': 6,
-    'communication': 15,
-    'cooperation': 16,
-    'do-it-now': 7,
-    'ownership': 9,
-    'perseverance': 14,
-    'attention-to-detail': 11,
-    'openness-to-change': 5,
-    'locus-of-control': 12,
-};
-
-export const QUESTIONS_PER_FACTOR = 3;
+// Every factor bank holds exactly this many questions, and a sitting asks all
+// of them — there is no draw, so every candidate answers the same instrument.
+export const QUESTIONS_PER_FACTOR = 11;

@@ -90,44 +90,66 @@ Two boundaries the label does not draw, and this bank must:
 
 ## Item review
 
+Verdicts are as of the review. Items marked ✎ were changed in the
+single-direction conversion below; their rows show the current text.
+
 | # | Item | Rev | Verdict | Note | Source |
 |---|---|---|---|---|---|
 | 1 | Whether or not I get to be a leader depends on my ability. | no | weak | On-construct as an internality item, but "depends on my ability" recruits self-efficacy rather than contingency, and it is not work-anchored. | [13][15][6] |
-| 2 | My life is controlled by accidental happenings. | yes | weak | Clean chance-dimension item, but life-general in a work instrument — the weaker predictor of work criteria. | [7][11] |
+| 2 ✎ | What happens in my job is decided by me more than by management. | no | supported | Was *"My life is controlled by accidental happenings"* (reverse, `weak`). Rewritten forward, work-anchored, and onto the **powerful others** dimension, which the bank did not cover at all. | [10][12][7] |
 | 3 | When I make plans, I am almost certain I can make them work. | no | off-construct | This is a confidence-in-own-capability statement — the personal-efficacy contaminant that Rotter's scale is criticised for carrying. | [13][15] |
-| 4 | What happens to me is mostly a matter of luck. | yes | weak | Canonical chance item, but life-general rather than work-domain. | [7][11] |
+| 4 ✎ | My own choices shape my results more than workplace circumstances do. | no | supported | Was *"What happens to me is mostly a matter of luck"* (reverse, `weak` for being life-general). Rewritten forward and work-anchored, contrasting own choices with external circumstances. | [7][11] |
 | 5 | I can largely determine what happens in my career. | no | supported | Domain-anchored internality, matching the internality dimension of validated career-domain scales. | [10][6] |
 | 6 | Getting what I want has little to do with luck. | no | weak | Taps the chance dimension but through a negation ("has little to do with") on a forward-scored item — the double-negative reading problem that degrades response accuracy. | [23][26] |
 | 7 | In the long run, people get the respect they deserve at work. | no | weak | Work-anchored but third-person: it states a belief about how the world treats people generally, not about the respondent's own outcome contingency. | [3][4] |
-| 8 | There is little I can do to change the direction my team takes. | yes | supported | Work-anchored helplessness item, matching a dimension validated separately from luck and powerful others. | [10] |
+| 8 ✎ | I can change the direction my team takes when I put in the effort. | no | supported | Was *"There is little I can do to change the direction my team takes"* (reverse). Same helplessness dimension, direction flipped only. | [10] |
 | 9 | When I do not get what I want, it is usually because I did not work hard enough. | no | supported | Effort-contingency attribution, the core internal expectancy — outcomes contingent on own behaviour. | [1][3] |
-| 10 | My success at work depends mainly on being in the right place at the right time. | yes | supported | Work-anchored chance item; strongest form in the bank — domain-specific and squarely on the external dimension. | [5][6] |
+| 10 ✎ | Being in the right place at the right time is a small part of my success. | no | supported | Was *"My success at work depends mainly on being in the right place at the right time"* (reverse). Same work-anchored chance content, direction flipped only. | [5][6] |
 | 11 | I can usually protect my own interests at work. | no | supported | Work-anchored internality about influence over one's own outcomes, consistent with the WLCS's perceived-influence-at-work correlate. | [5] |
 
-**Coverage gap (bank-level, not item-level):** no item in this bank taps the
-**powerful others** dimension — control attributed to bosses, management, or
-other people — despite it being a validated, separately-loading external
-dimension in every multidimensional scale returned [10][12]. Item 8 is the
-nearest, and it is about a team's direction rather than about others' power over
-the respondent.
+**Coverage gap — closed.** At review the bank had no item on the **powerful
+others** dimension (control attributed to bosses, management, or other people),
+despite it loading separately in every multidimensional scale returned [10][12].
+Item 2 now carries it, at no cost to the item count.
 
-## Flagged for revision
+## Applied: single-direction conversion
+
+Applied 2026-08-08 on an explicit instruction to drop reverse scoring.
+
+The evidence (see *What the research supports*): reverse-worded items induce a
+method factor [30][24], mixing directions flaws reliability and unidimensionality
+[25], single-direction scales outperform mixed ones [29], and reverse wording
+failed to prevent response bias while adding inattention and confusion [26]. The
+cost is losing acquiescence control [31] — accepted deliberately here.
+
+All four reverse items became forward items, so `reverseScored` is now `false`
+across all 11. Items 8 and 10 were `supported` and only changed direction. Items
+2 and 4 were `weak` for being life-general, so the rewrite also moved them into
+the work domain [7][11] and closed the powerful-others gap.
+
+**Deliberately not touched.** Items 1, 3, 6, and 7 remain flagged. None is
+reverse-scored, so none was in scope for a single-direction conversion — in
+particular **item 3 is still `off-construct`**, the most serious finding in this
+note, and it is untouched.
+
+**Migration state.** `reverseScored` stays on `WorkStyleRawQuestion`: the other
+eight banks still use it and still score correctly. Each converts as its own
+research note lands; the field comes out once the ninth does. Until then a bank
+is valid at 0 reverse items or at 3+, never 1-2 — enforced by
+`validate-bank.mjs` and by `domain/tests/work-style-bank.test.ts`.
+
+## Still flagged for revision
 
 1. **Item 3 (`off-construct`)** — replace the capability claim with a
    contingency claim. The item should ask whether outcomes follow from what the
    respondent does, not whether the respondent is confident they can execute.
 2. **Item 1 (`weak`)** — same drift, milder: re-anchor from "my ability" to
    outcome contingency, and situate it at work rather than in life at large.
-3. **Items 2 and 4 (`weak`)** — re-anchor to the work domain. Both are sound
-   chance-dimension items in the wrong domain for this instrument.
-4. **Item 6 (`weak`)** — remove the embedded negation on a forward-scored item.
-   State the luck attribution directly and reverse-score it, or state the
-   internal attribution directly.
-5. **Item 7 (`weak`)** — make it self-referent, or cut it. As written it is a
+3. **Item 6 (`weak`)** — remove the embedded negation. Now that the bank is
+   single-direction, the fix is to state the internal attribution directly
+   rather than negating the external one.
+4. **Item 7 (`weak`)** — make it self-referent, or cut it. As written it is a
    belief about how the workplace treats people in general.
-6. **Bank-level** — one of the five revisions above is the natural place to
-   introduce a **powerful others** item, closing the coverage gap without
-   changing the item count.
 
 ## Open questions
 

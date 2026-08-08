@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QUESTIONS_PER_FACTOR = exports.WORK_STYLE_BANK_SIZES = exports.WORK_STYLE_FACTOR_LABELS = exports.WORK_STYLE_FACTORS = void 0;
+exports.QUESTIONS_PER_FACTOR = exports.WORK_STYLE_FACTOR_LABELS = exports.WORK_STYLE_FACTORS = void 0;
 exports.WORK_STYLE_FACTORS = [
     'patience',
     'communication',
@@ -23,15 +23,6 @@ exports.WORK_STYLE_FACTOR_LABELS = {
     'openness-to-change': 'Openness to Change',
     'locus-of-control': 'Locus of Control',
 };
-exports.WORK_STYLE_BANK_SIZES = {
-    'patience': 6,
-    'communication': 15,
-    'cooperation': 16,
-    'do-it-now': 7,
-    'ownership': 9,
-    'perseverance': 14,
-    'attention-to-detail': 11,
-    'openness-to-change': 5,
-    'locus-of-control': 12,
-};
-exports.QUESTIONS_PER_FACTOR = 3;
+// Every factor bank holds exactly this many questions, and a sitting asks all
+// of them — there is no draw, so every candidate answers the same instrument.
+exports.QUESTIONS_PER_FACTOR = 11;

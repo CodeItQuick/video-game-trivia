@@ -7,7 +7,7 @@ export const workStyleQuizDefinition: QuizDefinition = {
   label: 'Work Style & Character Traits',
   emoji: '🧭',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
-  totalQuestions: 27,
+  totalQuestions: 99,
   questionerType: 'work-style',
   showTags: true,
   answerStyle: 'likert',
