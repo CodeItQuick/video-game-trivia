@@ -1,0 +1,150 @@
+---
+name: evidence-based-practice-questions
+description: Use when the technical question banks in domain/src/*_questions/ should test evidence-based practice rather than tool vocabulary — when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
+---
+
+# Evidence-Based Practice Questions
+
+## Overview
+
+The technical banks test whether a candidate can recall what a tool is. Of the
+40 `devops_questions` items, roughly four touch anything the research speaks to;
+the rest ask what a Kubernetes Pod or a Dockerfile is. Meanwhile the things
+actually known to predict delivery performance go untested.
+
+This skill closes that gap by building, one area at a time, a **graded ledger of
+practice claims** — what the literature supports, what it contests, and what is
+widely believed with no support at all. Those grades then drive question
+authoring: findings key the answers, folklore supplies the distractors.
+
+**The ledger is the artifact, not prose.** That is what lets repeated runs
+accumulate. A run reads the previous ledger, advances the area one rung, and
+appends. Prose would either duplicate or be rewritten.
+
+## When to Use
+
+- Asked what the evidence supports about a practice area
+- Deepening an area's evidence base — a second, third, or fourth pass
+- Before authoring or revising questions in an in-scope technical bank
+- Checking whether an existing question rests on folklore
+
+Not for: question *form* — guessability, answer length, tone. That is
+`sharpening-quiz-questions`. Not for work-style items — that is
+`research-backed-questions`.
+
+## The seam with the other two skills
+
+Order of operations is evidence → substance → form.
+
+| This skill | `research-backed-questions` | `sharpening-quiz-questions` |
+|---|---|---|
+| Is this worth testing, per the evidence? | Does this item measure its construct? | Can the answer be guessed from form? |
+| Technical practice areas | `work_style` only | Any `RawQuestion` bank |
+| Claims ledger | Research note | Rewrites |
+
+## Scope
+
+**In, in priority order:** `devops`, `software_testing`, `code_quality`.
+
+**Out permanently:** `dsa` and `frontend` (mathematics and API facts, no
+practice literature), `general_questions` (trivia), `work_style` (owned
+elsewhere), `dev_personality_questions` (MBTI).
+
+**Deferred pending an L1 pass:** `agile`, `security`, `system_design`.
+
+**The rookie tier of every area is out of scope.** Tool vocabulary is the right
+thing to test at the entry tier, and a candidate who has never run a delivery
+pipeline cannot meaningfully hold a belief about what predicts delivery
+performance. For devops the in-scope files are `sre.ts`, `platform.ts` and
+`staff.ts` only.
+
+## Invariants
+
+Check with
+`node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md`.
+
+- **One rung per run.** An area advances L0→L1→L2→L3→L4, never further in a
+  single pass. A run that races to L4 leaves fourteen ungraded claims behind it.
+- **Claim IDs are never reused or renumbered.** Question references point at
+  them. A wrong claim is graded `retired` in place.
+- **No citation that did not come back from a tool call.**
+- **A keyed answer traces to a `strong` or `moderate` claim.** `folklore` and
+  `contested` may not key; `unsupported` may not be used at all.
+- **No `RawQuestion` schema change.** Traceability lives in the ledger's
+  `Questions` column.
+- **`domain/src` is the source.** `server/src/domain/dist/` changes only by
+  running `npm run build` in `domain/`.
+- **Tier files hold exactly 10 questions**, `c` correct and `d` partial credit.
+
+## Process
+
+Work **one area at a time, one level at a time**.
+
+### 1. Read the existing ledger
+
+`docs/research/practice/<area>.md`. Its **Maturity** field says what this run
+does; its **Queries already run** list says what this run may not ask again. If
+no file exists the area is L0 and this run is an L1 landscape pass.
+
+### 2. Research
+
+Follow `references/consensus-queries.md` for the query shape at this level and
+the citation rule. **Two queries at a time** — three rate-limits.
+
+L4 is the exception: it is a mapping pass over the bank, not a research pass.
+
+### 3. Update the ledger
+
+Follow `references/ledger-template.md` for the format and
+`references/grading-rubric.md` for the grades. Append claims, grades and
+boundaries; add a Research log row; append the verbatim queries; update
+**Maturity**; rewrite **Open gaps** for the next run.
+
+### 4. Validate and commit
+
+```bash
+node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md
+```
+
+Commit the ledger.
+
+### 5. Stop
+
+Report new and changed claims. At L4, report the uncovered claims and the
+questions resting on folklore. **Do not open a file in `domain/src/`.**
+
+The default outcome of this skill is a committed ledger and a list of flagged
+questions — nothing else.
+
+### 6. Author questions (only when asked)
+
+One tier file per invocation, prompting between files. Replacing existing
+tool-recall questions is in scope: the tiers are full at 10 questions, so
+evidence-based questions displace rather than accumulate.
+
+Every authored question updates the ledger's `Questions` column with
+`<file>#<index>:<role>`. Then, from `domain/`:
+
+```bash
+npm test -- --run && npm run build && npm run lint
+```
+
+and re-run `validate-ledger.mjs`. Hand off to `sharpening-quiz-questions` for
+the form pass.
+
+## Common Mistakes
+
+- **Citing a paper the connector did not return.** The single failure that makes
+  this skill worse than useless.
+- **Grading something `folklore` after a shallow search.** `folklore` means the
+  literature was consulted and did not back the claim. When the search was thin,
+  the honest grade is `unsupported`.
+- **Advancing two rungs in one run.** Produces a ledger that looks complete and
+  is not.
+- **Repeating a logged query.** The query log exists precisely to prevent this;
+  a run that re-asks the L1 questions at pass three has done nothing.
+- **Writing claims too vague to grade.** "CI is good" cannot be supported or
+  contradicted. "Continuous integration reduces lead time" can.
+- **Authoring questions during a research pass.** Step 6 is separate so a
+  proposed question is read after its justification has been accepted, not
+  alongside it.
