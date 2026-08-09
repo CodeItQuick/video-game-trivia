@@ -206,6 +206,84 @@ test('warns when a strong claim has no question covering it', () => {
     assert.ok(warnings.some(w => w.includes('devops-01')));
 });
 
+test('rejects a strong claim that cites no sources', () => {
+    const ledger = ledgerWith(['| devops-01 | Uncited but strong | strong | — | — | — |']);
+    const { failures } = checkLedger(ledger, { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('devops-01') && f.includes('no sources')));
+});
+
+test('rejects a moderate claim that cites no sources', () => {
+    const ledger = ledgerWith(['| devops-01 | Uncited but moderate | moderate | — | — | — |']);
+    const { failures } = checkLedger(ledger, { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('devops-01') && f.includes('no sources')));
+});
+
+test('rejects two claims keyed to the same question reference', () => {
+    const ledger = ledgerWith([
+        '| devops-01 | First | strong | — | [1] | `sre.ts#3:key` |',
+        '| devops-02 | Second | strong | — | [1] | `sre.ts#3:key` |',
+    ]);
+    const { failures } = checkLedger(ledger, { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('sre.ts#3:key')));
+});
+
+test('allows two claims to reference the same question index in different roles', () => {
+    const ledger = ledgerWith([
+        '| devops-01 | Key claim | strong | — | [1] | `sre.ts#3:key` |',
+        '| devops-02 | Distractor claim | folklore | — | — | `sre.ts#3:distractor` |',
+    ]);
+    const { failures } = checkLedger(ledger, { questionCounts: COUNTS });
+    assert.deepEqual(failures, []);
+});
+
+test('rejects a second pass whose query list did not grow', () => {
+    const text = LEDGER
+        .replace(
+            '| 1 | 2026-08-09 | L2 | 5 | 3 claims |',
+            '| 1 | 2026-08-09 | L1 | 2 | 3 claims |\n| 2 | 2026-08-10 | L2 | 2 | graded |',
+        );
+    const { failures } = checkLedger(parseLedger(text), { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('Queries already run') || f.includes('must grow')));
+});
+
+test('accepts a second pass whose query list grew', () => {
+    const text = LEDGER
+        .replace(
+            '| 1 | 2026-08-09 | L2 | 5 | 3 claims |',
+            '| 1 | 2026-08-09 | L1 | 1 | 3 claims |\n| 2 | 2026-08-10 | L2 | 1 | graded |',
+        )
+        .replace(
+            '- `trunk based development delivery performance`\n',
+            '- `trunk based development delivery performance`\n- `a third distinct query not asked before`\n',
+        );
+    const { failures } = checkLedger(parseLedger(text), { questionCounts: COUNTS });
+    assert.deepEqual(failures, []);
+});
+
+test('rejects maturity that advances more than one rung past the previous pass', () => {
+    const text = LEDGER
+        .replace('- **Maturity:** L2', '- **Maturity:** L4')
+        .replace(
+            '| 1 | 2026-08-09 | L2 | 5 | 3 claims |',
+            '| 1 | 2026-08-09 | L1 | 1 | 3 claims |\n| 2 | 2026-08-10 | L1 | 1 | more |',
+        )
+        .replace(
+            '- `trunk based development delivery performance`\n',
+            '- `trunk based development delivery performance`\n- `a new query for the second pass`\n',
+        );
+    const { failures } = checkLedger(parseLedger(text), { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('one rung')));
+});
+
+test('rejects an empty Open gaps section', () => {
+    const text = LEDGER.replace(
+        '## Open gaps\n\nNothing yet.\n',
+        '## Open gaps\n\n',
+    );
+    const { failures } = checkLedger(parseLedger(text), { questionCounts: COUNTS });
+    assert.ok(failures.some(f => f.includes('Open gaps')));
+});
+
 test('module imports cleanly without process.argv[1]', () => {
     const moduleUrl = new URL('./validate-ledger.mjs', import.meta.url).href;
     const cmd = `import('${moduleUrl}').then(m => console.log(Object.keys(m)))`;

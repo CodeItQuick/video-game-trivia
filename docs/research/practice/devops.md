@@ -46,12 +46,14 @@ Verbatim, so a later pass can target what these did not reach.
 ## Open gaps
 
 Most worth grading first at L2: **devops-01, devops-02, devops-03** — these are the core
-DORA/software-delivery-performance claims that `sre.ts` and `platform.ts` most likely lean on,
-and they have the clearest, most citable empirical backing of the sixteen (large-N survey work
-from the original Forsgren et al. line, plus multiple convergent systematic reviews). **devops-13
-through devops-16** (psychological safety) are the next tier — well-studied in software-specific
-contexts with named-author, moderate-to-high-citation sources, directly relevant to `staff.ts`
-questions about team culture and leadership.
+DORA/software-delivery-performance claims that `sre.ts` and `platform.ts` most likely lean on.
+Of their three sources, only [1] (Forsgren et al., 2015, 25 citations) is a genuinely citable
+anchor. [2] and [3] are venue-weak — both are 0-citation 2025 papers (a desk-research conference
+review and a journal of uncertain standing) — and need corroboration before L2 leans on them for
+anything above `moderate`. The same caution applies to devops-04's sole source [4], a 0-citation
+2026 paper in *American Impact Review*. **devops-13 through devops-16** (psychological safety) are
+the next tier — well-studied in software-specific contexts with named-author, moderate-to-high-
+citation sources, directly relevant to `staff.ts` questions about team culture and leadership.
 
 What the five queries did not reach, and should be targeted next:
 

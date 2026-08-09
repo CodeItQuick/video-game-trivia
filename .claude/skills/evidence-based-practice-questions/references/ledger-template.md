@@ -62,4 +62,7 @@ What the next pass should target, and why.
   and `unsupported`.
 - **Questions** — comma-separated `<file>#<index>:<role>`, role one of `key`,
   `d`, `distractor`. `—` when no question uses the claim. Index is 1-based
-  within the tier file.
+  within the tier file. A question found (at L4) to key a `folklore` or
+  `contested` claim cannot be recorded here — `folklore`/`contested` as `key`
+  is invalid by design and the validator rejects it. Report that defect as
+  prose in `## Open gaps` instead.

@@ -204,7 +204,7 @@ the failure mode is a pass that races to L4 with fourteen ungraded claims.
 | **L1** | Landscape. Enumerate the area's major practice claims. Ungraded, but each one stated precisely enough to be gradable. |
 | **L2** | Graded. Attach an evidence grade and sources to every claim. Add claims discovered while grading. |
 | **L3** | Bounded. For each `strong`/`moderate` claim, find the conditions under which it stops holding — team size, domain, org maturity, regulatory context. Fills the Boundary column. Resolves `contested` rows into their conditions. |
-| **L4** | Question-ready. Map claims to existing bank questions. Report uncovered claims and questions resting on `folklore`. |
+| **L4** | Question-ready. Map claims to existing bank questions. Report uncovered claims and questions resting on `folklore`. A question found to key a `folklore` or `contested` claim cannot be recorded as a `Questions` row — that shape is invalid by design and the validator rejects it — so it is reported as prose in `## Open gaps` instead. |
 
 ## Workflow
 
@@ -327,3 +327,9 @@ so a later reader can see whether the research confirmed it.
 - **Cross-area claims.** Test automation appears in both `devops` and
   `software_testing` evidence. Whether that is one claim referenced twice or two
   claims is unresolved; defer until `software_testing` starts.
+- **Folklore-backed questions aren't tracked between runs.** Routing the L4
+  finding through `## Open gaps` prose keeps the `Questions`-row invariant
+  clean, but it means a folklore-backed question is not structurally tracked
+  in the ledger from one pass to the next; a future diagnostic role (distinct
+  from the three keyable roles) could change that if the loss proves to
+  matter in practice.

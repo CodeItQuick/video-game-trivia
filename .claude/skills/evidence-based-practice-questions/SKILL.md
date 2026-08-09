@@ -111,7 +111,10 @@ Commit the ledger.
 ### 5. Stop
 
 Report new and changed claims. At L4, report the uncovered claims and the
-questions resting on folklore. **Do not open a file in `domain/src/`.**
+questions resting on folklore. A question found to key a `folklore` or
+`contested` claim cannot be recorded as a `Questions` row — that shape is
+invalid by design and the validator rejects it — so record it as prose in
+`## Open gaps` instead. **Do not open a file in `domain/src/`.**
 
 The default outcome of this skill is a committed ledger and a list of flagged
 questions — nothing else.

@@ -103,6 +103,11 @@ function field(text, name) {
     return match ? match[1].replace(/`/g, '').trim() : '';
 }
 
+/** True when a `## Open gaps` section has at least one non-blank line. */
+function hasOpenGaps(lines = []) {
+    return lines.some(line => line.trim().length > 0);
+}
+
 export function parseLedger(text) {
     const found = sections(text);
     return {
@@ -112,6 +117,7 @@ export function parseLedger(text) {
         log: parseLog(found['research log'] ?? []),
         queries: parseQueries(found['research log'] ?? []),
         sources: parseSources(found['sources'] ?? []),
+        hasOpenGaps: hasOpenGaps(found['open gaps'] ?? []),
     };
 }
 
@@ -123,8 +129,11 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
 
 /**
  * Counts questions per bank file, so a ledger cannot point at question 44 of a
- * ten-question tier. `rookie.ts` is excluded — it is out of scope for this
- * skill and a reference to it is a scope error, not a valid target.
+ * ten-question tier. The entry tier of every in-scope area is out of scope for
+ * this skill, and a reference to it is a scope error, not a valid target —
+ * currently that means excluding `rookie.ts` (devops). When `software_testing`
+ * starts, its entry tier is `junior_tester.ts`, which this hard-coded check
+ * will NOT exclude; it will need generalising then.
  */
 export function countQuestions(bankDir) {
     const counts = {};
@@ -142,12 +151,17 @@ export function checkLedger(ledger, { questionCounts }) {
     const declaredSources = new Set(ledger.sources);
     const level = LEVEL(ledger.maturity);
     const seen = new Set();
+    const seenRefs = new Map();
 
     for (const claim of ledger.claims) {
         const where = claim.id || '(missing id)';
 
         if (seen.has(claim.id)) failures.push(`${where}: duplicate claim ID`);
         seen.add(claim.id);
+
+        if (KEYABLE.has(claim.grade) && claim.sources.length === 0) {
+            failures.push(`${where}: grade '${claim.grade}' cites no sources — strong/moderate claims must cite at least one`);
+        }
 
         if (!new RegExp(`^${ledger.area}-\\d{2}$`).test(claim.id)) {
             failures.push(`${where}: ID does not match '<${ledger.area}>-NN'`);
@@ -177,6 +191,15 @@ export function checkLedger(ledger, { questionCounts }) {
             if (!ROLES.has(ref.role)) {
                 failures.push(`${where}: unknown role '${ref.role}' in '${ref.raw}'`);
             }
+
+            if (ref.role === 'key') {
+                const refKey = `${ref.file}#${ref.index}:key`;
+                if (seenRefs.has(refKey)) {
+                    failures.push(`${where}: '${refKey}' is already the keyed reference for ${seenRefs.get(refKey)} — a question may have only one keyed claim`);
+                } else {
+                    seenRefs.set(refKey, where);
+                }
+            }
             if (!(ref.file in questionCounts)) {
                 failures.push(`${where}: '${ref.raw}' points at unknown or out-of-scope bank file '${ref.file}'`);
             } else if (ref.index < 1 || ref.index > questionCounts[ref.file]) {
@@ -197,6 +220,27 @@ export function checkLedger(ledger, { questionCounts }) {
 
     if (ledger.log.length === 0) failures.push('Research log has no passes recorded');
     if (ledger.queries.length === 0) failures.push('No verbatim queries recorded — the next pass cannot avoid repeating them');
+
+    if (ledger.log.length > 1) {
+        const previous = ledger.log[ledger.log.length - 2];
+
+        if (ledger.queries.length <= previous.queries) {
+            failures.push(
+                `Queries already run has ${ledger.queries.length} entries, but pass ${previous.pass} already logged ${previous.queries} — the verbatim query list must grow with each pass, not repeat or shrink`,
+            );
+        }
+
+        const previousLevel = LEVEL(previous.level);
+        if (level > previousLevel + 1) {
+            failures.push(
+                `Maturity is ${ledger.maturity}, but pass ${previous.pass} only reached L${previousLevel} — a single pass may advance at most one rung`,
+            );
+        }
+    }
+
+    if (!ledger.hasOpenGaps) {
+        failures.push("'## Open gaps' is empty — it is what steers the next pass and must say what to target next");
+    }
 
     return { failures, warnings };
 }
