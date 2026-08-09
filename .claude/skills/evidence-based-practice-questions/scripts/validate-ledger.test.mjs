@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { parseLedger, checkLedger } from './validate-ledger.mjs';
 
 const LEDGER = `# DevOps — Practice Evidence
@@ -203,4 +204,13 @@ test('warns when a strong claim has no question covering it', () => {
     const ledger = ledgerWith(['| devops-01 | Claim | strong | — | [1] | — |'], 'L4');
     const { warnings } = checkLedger(ledger, { questionCounts: COUNTS });
     assert.ok(warnings.some(w => w.includes('devops-01')));
+});
+
+test('module imports cleanly without process.argv[1]', () => {
+    const moduleUrl = new URL('./validate-ledger.mjs', import.meta.url).href;
+    const cmd = `import('${moduleUrl}').then(m => console.log(Object.keys(m)))`;
+    const result = execFileSync('node', ['--input-type=module', '-e', cmd], { encoding: 'utf8' });
+    assert.ok(result.includes('parseLedger'));
+    assert.ok(result.includes('checkLedger'));
+    assert.ok(result.includes('countQuestions'));
 });
