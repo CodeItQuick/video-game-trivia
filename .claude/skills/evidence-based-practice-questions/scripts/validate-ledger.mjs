@@ -114,3 +114,126 @@ export function parseLedger(text) {
         sources: parseSources(found['sources'] ?? []),
     };
 }
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
+
+/**
+ * Counts questions per bank file, so a ledger cannot point at question 44 of a
+ * ten-question tier. `rookie.ts` is excluded — it is out of scope for this
+ * skill and a reference to it is a scope error, not a valid target.
+ */
+export function countQuestions(bankDir) {
+    const counts = {};
+    for (const file of readdirSync(bankDir)) {
+        if (!file.endsWith('.ts') || basename(file) === 'rookie.ts') continue;
+        const text = readFileSync(join(bankDir, file), 'utf8');
+        counts[file] = (text.match(/^\s*question:/gm) ?? []).length;
+    }
+    return counts;
+}
+
+export function checkLedger(ledger, { questionCounts }) {
+    const failures = [];
+    const warnings = [];
+    const declaredSources = new Set(ledger.sources);
+    const level = LEVEL(ledger.maturity);
+    const seen = new Set();
+
+    for (const claim of ledger.claims) {
+        const where = claim.id || '(missing id)';
+
+        if (seen.has(claim.id)) failures.push(`${where}: duplicate claim ID`);
+        seen.add(claim.id);
+
+        if (!new RegExp(`^${ledger.area}-\\d{2}$`).test(claim.id)) {
+            failures.push(`${where}: ID does not match '<${ledger.area}>-NN'`);
+        }
+
+        if (claim.grade && !GRADES.has(claim.grade)) {
+            failures.push(`${where}: unknown grade '${claim.grade}'`);
+        }
+        if (!claim.grade && level >= 2) {
+            failures.push(`${where}: ungraded, but the area is at L${level} — L2 means every claim is graded`);
+        }
+        if (level >= 3 && KEYABLE.has(claim.grade) && !claim.boundary) {
+            failures.push(`${where}: no boundary, but the area is at L${level} — L3 means every strong/moderate claim is bounded`);
+        }
+
+        for (const source of claim.sources) {
+            if (!declaredSources.has(source)) {
+                failures.push(`${where}: cites [${source}], which is not in Sources`);
+            }
+        }
+
+        for (const ref of claim.questions) {
+            if (ref.malformed) {
+                failures.push(`${where}: malformed question reference '${ref.raw}'`);
+                continue;
+            }
+            if (!ROLES.has(ref.role)) {
+                failures.push(`${where}: unknown role '${ref.role}' in '${ref.raw}'`);
+            }
+            if (!(ref.file in questionCounts)) {
+                failures.push(`${where}: '${ref.raw}' points at unknown or out-of-scope bank file '${ref.file}'`);
+            } else if (ref.index < 1 || ref.index > questionCounts[ref.file]) {
+                failures.push(`${where}: '${ref.raw}' index ${ref.index} is outside ${ref.file} (1-${questionCounts[ref.file]})`);
+            }
+
+            if (claim.grade === 'unsupported') {
+                failures.push(`${where}: grade 'unsupported' cannot be used in any question role ('${ref.raw}')`);
+            } else if ((ref.role === 'key' || ref.role === 'd') && !KEYABLE.has(claim.grade)) {
+                failures.push(`${where}: grade '${claim.grade}' cannot back role '${ref.role}' — only strong or moderate may be keyed`);
+            }
+        }
+
+        if (level >= 4 && KEYABLE.has(claim.grade) && claim.questions.length === 0) {
+            warnings.push(`${where}: graded '${claim.grade}' but no question covers it`);
+        }
+    }
+
+    if (ledger.log.length === 0) failures.push('Research log has no passes recorded');
+    if (ledger.queries.length === 0) failures.push('No verbatim queries recorded — the next pass cannot avoid repeating them');
+
+    return { failures, warnings };
+}
+
+function main(argv) {
+    const args = argv.slice(2);
+    const ledgerPath = args.find(a => !a.startsWith('--'));
+    if (!ledgerPath) {
+        console.error('Usage: node validate-ledger.mjs <ledger.md> [--bank-dir <dir>]');
+        return 1;
+    }
+    const dirFlag = args.indexOf('--bank-dir');
+    const ledger = parseLedger(readFileSync(ledgerPath, 'utf8'));
+    const bankDir = dirFlag !== -1 ? args[dirFlag + 1] : `domain/src/${ledger.area}_questions`;
+    const { failures, warnings } = checkLedger(ledger, { questionCounts: countQuestions(bankDir) });
+
+    console.log(`Ledger: ${ledgerPath}`);
+    console.log(`Area: ${ledger.area}   Maturity: ${ledger.maturity}   Claims: ${ledger.claims.length}   Passes: ${ledger.log.length}`);
+
+    const byGrade = {};
+    for (const claim of ledger.claims) byGrade[claim.grade || '(ungraded)'] = (byGrade[claim.grade || '(ungraded)'] ?? 0) + 1;
+    console.log('\nGrade                 claims');
+    for (const [grade, count] of Object.entries(byGrade).sort()) {
+        console.log(`${grade.padEnd(20)} ${String(count).padStart(6)}`);
+    }
+
+    if (warnings.length) {
+        console.log(`\nWarnings (${warnings.length}):`);
+        for (const warning of warnings) console.log(`  ${warning}`);
+    }
+    if (failures.length) {
+        console.log(`\nFailures (${failures.length}):`);
+        for (const failure of failures) console.log(`  ${failure}`);
+        return 1;
+    }
+    console.log('\nAll ledger checks passed.');
+    return 0;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));
