@@ -11,7 +11,7 @@
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
 | devops-01 | Continuous delivery practices reduce change failure rates and improve IT performance | | — | [1] | — |
-| devops-02 | Elite CI/CD performers achieve high deployment frequency and low change failure rate simultaneously, rather than trading speed for stability | | — | [2] | — |
+| devops-02 | Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate | | — | [2] | — |
 | devops-03 | Higher DevOps maturity is associated with faster and safer software delivery, with effects moderated by culture, leadership, regulation level, legacy burden, and team scale | | — | [3] | — |
 | devops-04 | Higher technical debt density is associated with degraded deployment frequency, longer lead time for changes, and higher change failure rate | | — | [4] | — |
 | devops-05 | Trunk-based development favors fast-paced projects with experienced, smaller teams, while branch-based development suits larger, less experienced teams better | | — | [5] | — |
@@ -23,7 +23,7 @@
 | devops-11 | DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature | | — | [11] | — |
 | devops-12 | Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature | | — | [12] | — |
 | devops-13 | Psychological safety in agile software teams arises from openness, a no-blame culture, collective decision-making, and leadership ownership — not from team autonomy, technical safety-net practices, or slack time | | — | [13] | — |
-| devops-14 | Autonomy increases psychological safety in software teams, which in turn has a direct effect on team performance and an indirect effect through team reflexivity | | — | [14] | — |
+| devops-14 | In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance | | — | [14] | — |
 | devops-15 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | | — | [15] | — |
 | devops-16 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | | — | [16] | — |
 
@@ -77,6 +77,13 @@ What the five queries did not reach, and should be targeted next:
 - **DevSecOps / security integration** — surfaced repeatedly as a challenge theme in the DevOps
   adoption query but never as a claim with a measured outcome; worth a dedicated query if a
   future bank covers security practice.
+- **Does reflexivity mediate the psychological-safety → performance link (devops-14)?** — the
+  Buvik et al. snippet states psychological safety has a positive effect on team reflexivity and
+  a separate direct effect on team performance, but does not say reflexivity mediates the
+  performance effect. That mediation question was dropped from devops-14 during the fix-round-1
+  correction (it overreached the snippet) rather than folded into a vaguer claim. If mediation is
+  wanted for a question item later, L2 should search for it directly, e.g. `team reflexivity
+  mediates psychological safety team performance`, rather than assume it from this source.
 - **rookie.ts is out of scope** for this ledger per the task brief and was not researched.
 
 ## Sources
