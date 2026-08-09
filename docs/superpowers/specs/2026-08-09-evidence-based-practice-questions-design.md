@@ -62,6 +62,15 @@ engineering — can adjudicate practice claims, and needs its own skill.
 | `work_style` | Owned by `research-backed-questions`. |
 | `dev_personality_questions` | MBTI. Its literature is largely critical of the instrument itself — a different and more awkward problem. |
 
+**Out at the tier level: the rookie tier of every in-scope area.** Tool
+vocabulary is the right thing to test at the entry tier, and evidence-based
+practice questions are largely unanswerable by someone that junior — a candidate
+who has never run a delivery pipeline cannot meaningfully hold a belief about
+what predicts delivery performance. `devops_questions/rookie.ts` is therefore
+never rewritten by this skill, and the L4 pass maps claims only to `sre.ts`,
+`platform.ts` and `staff.ts`. The equivalent entry tier in `software_testing`
+and `code_quality` is excluded on the same grounds when those areas start.
+
 **Deferred, pending evidence:** `agile`, `security`, `system_design`. Team
 effectiveness research is solid and framework claims mostly are not; security is
 largely standards rather than findings; system design is practitioner consensus.
@@ -295,8 +304,9 @@ Exits non-zero on failure, matching `validate-bank.mjs`.
 
 Expected shape of the first pass (L0 → L1), based on the bank sample:
 
-- The bank's 40 questions are almost entirely tool recall, so L4 will report
-  heavy uncovered-claim counts and several `folklore`-backed questions.
+- 30 questions are in scope across `sre.ts`, `platform.ts` and `staff.ts`;
+  `rookie.ts` is excluded. They are almost entirely tool recall, so L4 will
+  report heavy uncovered-claim counts and several `folklore`-backed questions.
 - Candidate claims to enumerate at L1 centre on delivery performance
   (deployment frequency, lead time, change failure rate, restore time), delivery
   practices (trunk-based development, continuous delivery, test automation),
@@ -312,10 +322,6 @@ so a later reader can see whether the research confirmed it.
 
 ## Open questions
 
-- **Does `rookie.ts` belong in scope?** Tool vocabulary is arguably the right
-  thing to test at the rookie tier, and evidence-based practice questions may
-  not be answerable by someone that junior. The L4 pass should decide per tier
-  rather than assuming all four convert.
 - **Grade drift.** Nothing currently forces a re-check of a `strong` claim years
   later. A staleness column may be needed once an area has several passes.
 - **Cross-area claims.** Test automation appears in both `devops` and
