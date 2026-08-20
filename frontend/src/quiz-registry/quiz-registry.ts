@@ -9,6 +9,7 @@ import { dsaQuizDefinition } from '../quizzes/dsa/dsa-quiz.definition';
 import { frontendQuizDefinition } from '../quizzes/frontend-specialisation/frontend-quiz.definition';
 import { codeQualityQuizDefinition } from '../quizzes/code-quality/code-quality-quiz.definition';
 import { softwareTestingQuizDefinition } from '../quizzes/software-testing/software-testing-quiz.definition';
+import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -36,4 +37,5 @@ export const quizRegistry: QuizDefinition[] = [
   frontendQuizDefinition,
   codeQualityQuizDefinition,
   softwareTestingQuizDefinition,
+  workStyleQuizDefinition,
 ];

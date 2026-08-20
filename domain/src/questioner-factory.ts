@@ -9,6 +9,7 @@ import { DSAQuestioner } from './dsa-questioner.js';
 import { FrontendQuestioner } from './frontend-questioner.js';
 import { CodeQualityQuestioner } from './code-quality-questioner.js';
 import { SoftwareTestingQuestioner } from './software-testing-questioner.js';
+import { WorkStyleQuestioner } from './work-style-questioner.js';
 
 export type QuestionerType = string;
 
@@ -23,6 +24,7 @@ export class QuestionerFactory {
         if (questionerType === 'frontend') return new FrontendQuestioner();
         if (questionerType === 'code-quality') return new CodeQualityQuestioner();
         if (questionerType === 'software-testing') return new SoftwareTestingQuestioner();
+        if (questionerType === 'work-style') return new WorkStyleQuestioner();
         return new Questioner();
     }
 }

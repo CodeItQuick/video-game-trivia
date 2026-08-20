@@ -1,0 +1,283 @@
+#!/usr/bin/env node
+// Parses and checks a practice-evidence ledger produced by the
+// evidence-based-practice-questions skill. See references/ledger-template.md
+// for the format and references/grading-rubric.md for the grades.
+//
+// Usage: node validate-ledger.mjs <ledger.md> [--bank-dir domain/src/<area>_questions]
+// Exits non-zero if any check fails.
+
+export const GRADES = new Set([
+    'strong', 'moderate', 'contested', 'folklore', 'unsupported', 'retired',
+]);
+
+export const ROLES = new Set(['key', 'd', 'distractor']);
+
+// Grades permitted to back a keyed or partial-credit answer.
+export const KEYABLE = new Set(['strong', 'moderate']);
+
+const EMPTY_CELL = /^(—|-|)$/;
+
+/**
+ * Splits the document into `## Heading` sections, lower-cased. A `###`
+ * subheading stays inside its parent section, which is how the query list
+ * rides along with the research log.
+ */
+function sections(text) {
+    const found = {};
+    let current = null;
+    for (const line of text.split('\n')) {
+        const heading = line.match(/^##\s+(.+?)\s*$/);
+        if (heading) {
+            current = heading[1].toLowerCase();
+            found[current] = [];
+            continue;
+        }
+        if (current) found[current].push(line);
+    }
+    return found;
+}
+
+/** Markdown table rows as cell arrays, with the `|---|` separator dropped. */
+function tableRows(lines = []) {
+    return lines
+        .filter(line => line.trim().startsWith('|'))
+        .map(line =>
+            line.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(cell => cell.trim()),
+        )
+        .filter(cells => !cells.every(cell => /^:?-+:?$/.test(cell)));
+}
+
+function parseQuestionRef(raw) {
+    const match = raw.match(/^([\w.-]+)#(\d+):(\w+)$/);
+    if (!match) return { raw, malformed: true };
+    return { file: match[1], index: Number(match[2]), role: match[3], raw };
+}
+
+function parseClaims(lines) {
+    const [, ...body] = tableRows(lines);
+    return body.map(cells => {
+        const [id = '', claim = '', grade = '', boundary = '', sources = '', questions = ''] = cells;
+        return {
+            id,
+            claim,
+            grade,
+            boundary: EMPTY_CELL.test(boundary) ? '' : boundary,
+            sources: [...sources.matchAll(/\[(\d+)\]/g)].map(m => Number(m[1])),
+            questions: questions
+                .split(',')
+                .map(ref => ref.trim().replace(/`/g, ''))
+                .filter(ref => !EMPTY_CELL.test(ref))
+                .map(parseQuestionRef),
+        };
+    });
+}
+
+function parseLog(lines) {
+    const [, ...body] = tableRows(lines);
+    return body.map(([pass = '', date = '', level = '', queries = '', added = ''] = []) => ({
+        pass: Number(pass),
+        date,
+        level,
+        queries: Number(queries),
+        added,
+    }));
+}
+
+/** Verbatim queries are the backticked bullets inside the research log. */
+function parseQueries(lines = []) {
+    return lines
+        .map(line => line.match(/^-\s+`(.+)`\s*$/))
+        .filter(Boolean)
+        .map(match => match[1]);
+}
+
+function parseSources(lines = []) {
+    return lines
+        .map(line => line.match(/^(\d+)\.\s+\S/))
+        .filter(Boolean)
+        .map(match => Number(match[1]));
+}
+
+function field(text, name) {
+    const match = text.match(new RegExp(`^-\\s+\\*\\*${name}:\\*\\*\\s*(.+?)\\s*$`, 'm'));
+    return match ? match[1].replace(/`/g, '').trim() : '';
+}
+
+/** True when a `## Open gaps` section has at least one non-blank line. */
+function hasOpenGaps(lines = []) {
+    return lines.some(line => line.trim().length > 0);
+}
+
+export function parseLedger(text) {
+    const found = sections(text);
+    return {
+        area: field(text, 'Area'),
+        maturity: field(text, 'Maturity'),
+        claims: parseClaims(found['claims ledger'] ?? []),
+        log: parseLog(found['research log'] ?? []),
+        queries: parseQueries(found['research log'] ?? []),
+        sources: parseSources(found['sources'] ?? []),
+        hasOpenGaps: hasOpenGaps(found['open gaps'] ?? []),
+    };
+}
+
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, basename } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
+
+/**
+ * Counts questions per bank file, so a ledger cannot point at question 44 of a
+ * ten-question tier. The entry tier of every in-scope area is out of scope for
+ * this skill, and a reference to it is a scope error, not a valid target —
+ * currently that means excluding `rookie.ts` (devops). When `software_testing`
+ * starts, its entry tier is `junior_tester.ts`, which this hard-coded check
+ * will NOT exclude; it will need generalising then.
+ */
+export function countQuestions(bankDir) {
+    const counts = {};
+    for (const file of readdirSync(bankDir)) {
+        if (!file.endsWith('.ts') || basename(file) === 'rookie.ts') continue;
+        const text = readFileSync(join(bankDir, file), 'utf8');
+        counts[file] = (text.match(/^\s*question:/gm) ?? []).length;
+    }
+    return counts;
+}
+
+export function checkLedger(ledger, { questionCounts }) {
+    const failures = [];
+    const warnings = [];
+    const declaredSources = new Set(ledger.sources);
+    const level = LEVEL(ledger.maturity);
+    const seen = new Set();
+    const seenRefs = new Map();
+
+    for (const claim of ledger.claims) {
+        const where = claim.id || '(missing id)';
+
+        if (seen.has(claim.id)) failures.push(`${where}: duplicate claim ID`);
+        seen.add(claim.id);
+
+        if (KEYABLE.has(claim.grade) && claim.sources.length === 0) {
+            failures.push(`${where}: grade '${claim.grade}' cites no sources — strong/moderate claims must cite at least one`);
+        }
+
+        if (!new RegExp(`^${ledger.area}-\\d{2}$`).test(claim.id)) {
+            failures.push(`${where}: ID does not match '<${ledger.area}>-NN'`);
+        }
+
+        if (claim.grade && !GRADES.has(claim.grade)) {
+            failures.push(`${where}: unknown grade '${claim.grade}'`);
+        }
+        if (!claim.grade && level >= 2) {
+            failures.push(`${where}: ungraded, but the area is at L${level} — L2 means every claim is graded`);
+        }
+        if (level >= 3 && KEYABLE.has(claim.grade) && !claim.boundary) {
+            failures.push(`${where}: no boundary, but the area is at L${level} — L3 means every strong/moderate claim is bounded`);
+        }
+
+        for (const source of claim.sources) {
+            if (!declaredSources.has(source)) {
+                failures.push(`${where}: cites [${source}], which is not in Sources`);
+            }
+        }
+
+        for (const ref of claim.questions) {
+            if (ref.malformed) {
+                failures.push(`${where}: malformed question reference '${ref.raw}'`);
+                continue;
+            }
+            if (!ROLES.has(ref.role)) {
+                failures.push(`${where}: unknown role '${ref.role}' in '${ref.raw}'`);
+            }
+
+            if (ref.role === 'key') {
+                const refKey = `${ref.file}#${ref.index}:key`;
+                if (seenRefs.has(refKey)) {
+                    failures.push(`${where}: '${refKey}' is already the keyed reference for ${seenRefs.get(refKey)} — a question may have only one keyed claim`);
+                } else {
+                    seenRefs.set(refKey, where);
+                }
+            }
+            if (!(ref.file in questionCounts)) {
+                failures.push(`${where}: '${ref.raw}' points at unknown or out-of-scope bank file '${ref.file}'`);
+            } else if (ref.index < 1 || ref.index > questionCounts[ref.file]) {
+                failures.push(`${where}: '${ref.raw}' index ${ref.index} is outside ${ref.file} (1-${questionCounts[ref.file]})`);
+            }
+
+            if (claim.grade === 'unsupported') {
+                failures.push(`${where}: grade 'unsupported' cannot be used in any question role ('${ref.raw}')`);
+            } else if ((ref.role === 'key' || ref.role === 'd') && !KEYABLE.has(claim.grade)) {
+                failures.push(`${where}: grade '${claim.grade}' cannot back role '${ref.role}' — only strong or moderate may be keyed`);
+            }
+        }
+
+        if (level >= 4 && KEYABLE.has(claim.grade) && claim.questions.length === 0) {
+            warnings.push(`${where}: graded '${claim.grade}' but no question covers it`);
+        }
+    }
+
+    if (ledger.log.length === 0) failures.push('Research log has no passes recorded');
+    if (ledger.queries.length === 0) failures.push('No verbatim queries recorded — the next pass cannot avoid repeating them');
+
+    if (ledger.log.length > 1) {
+        const previous = ledger.log[ledger.log.length - 2];
+
+        if (ledger.queries.length <= previous.queries) {
+            failures.push(
+                `Queries already run has ${ledger.queries.length} entries, but pass ${previous.pass} already logged ${previous.queries} — the verbatim query list must grow with each pass, not repeat or shrink`,
+            );
+        }
+
+        const previousLevel = LEVEL(previous.level);
+        if (level > previousLevel + 1) {
+            failures.push(
+                `Maturity is ${ledger.maturity}, but pass ${previous.pass} only reached L${previousLevel} — a single pass may advance at most one rung`,
+            );
+        }
+    }
+
+    if (!ledger.hasOpenGaps) {
+        failures.push("'## Open gaps' is empty — it is what steers the next pass and must say what to target next");
+    }
+
+    return { failures, warnings };
+}
+
+function main(argv) {
+    const args = argv.slice(2);
+    const ledgerPath = args.find(a => !a.startsWith('--'));
+    if (!ledgerPath) {
+        console.error('Usage: node validate-ledger.mjs <ledger.md> [--bank-dir <dir>]');
+        return 1;
+    }
+    const dirFlag = args.indexOf('--bank-dir');
+    const ledger = parseLedger(readFileSync(ledgerPath, 'utf8'));
+    const bankDir = dirFlag !== -1 ? args[dirFlag + 1] : `domain/src/${ledger.area}_questions`;
+    const { failures, warnings } = checkLedger(ledger, { questionCounts: countQuestions(bankDir) });
+
+    console.log(`Ledger: ${ledgerPath}`);
+    console.log(`Area: ${ledger.area}   Maturity: ${ledger.maturity}   Claims: ${ledger.claims.length}   Passes: ${ledger.log.length}`);
+
+    const byGrade = {};
+    for (const claim of ledger.claims) byGrade[claim.grade || '(ungraded)'] = (byGrade[claim.grade || '(ungraded)'] ?? 0) + 1;
+    console.log('\nGrade                 claims');
+    for (const [grade, count] of Object.entries(byGrade).sort()) {
+        console.log(`${grade.padEnd(20)} ${String(count).padStart(6)}`);
+    }
+
+    if (warnings.length) {
+        console.log(`\nWarnings (${warnings.length}):`);
+        for (const warning of warnings) console.log(`  ${warning}`);
+    }
+    if (failures.length) {
+        console.log(`\nFailures (${failures.length}):`);
+        for (const failure of failures) console.log(`  ${failure}`);
+        return 1;
+    }
+    console.log('\nAll ledger checks passed.');
+    return 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));

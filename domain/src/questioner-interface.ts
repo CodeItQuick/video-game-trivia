@@ -34,5 +34,7 @@ export interface IQuestioner {
 
     // Personality results — null for non-personality quizzes.
     getPersonalityType(): string | null;
-    getPersonalityScores(): { EI: number; NS: number; TF: number; JP: number } | null;
+    // Personality/profile scores keyed by dimension or factor.
+    // MBTI: { EI, NS, TF, JP }. Work Style: nine factor slugs.
+    getPersonalityScores(): Record<string, number> | null;
 }

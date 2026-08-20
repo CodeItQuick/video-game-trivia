@@ -168,6 +168,7 @@ fastify.get('/api/statistics', async function (request, reply) {
 
     const stats = session.game.getStatistics();
     const isMbti = session.questionerType === 'mbti';
+    const isWorkStyle = session.questionerType === 'work-style';
 
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
@@ -183,6 +184,8 @@ fastify.get('/api/statistics', async function (request, reply) {
         questionerType: session.questionerType,
         mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
         mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
+        workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
+        workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
         attempts: stats.getAttempts()
     });
 });

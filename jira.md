@@ -229,6 +229,50 @@ Questions covering: unit vs integration vs e2e testing, TDD/red-green-refactor, 
 
 ---
 
+### QUIZ-049 · Author Work Style & Character Traits question bank (99 questions)
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+The authoring half of a nine-factor work-style self-assessment. The bank holds 99 questions — 11 per factor — and a sitting asks all of them (see QUIZ-050). Because every candidate answers the same instrument, factor scores are directly comparable between sittings and between candidates in a cohort; only the question order varies.
+
+Each question is a first-person statement or a short situational scenario; answers carry a weighted score rather than being right or wrong (e.g., "You hesitate" = 3, "You refuse" = 1, "You agree immediately" = 5). Every question is tagged with exactly one of the nine factors so results can be rolled up per factor.
+
+**Factors and bank sizes:**
+
+| Tag | Factor | Bank size |
+|-----|--------|-----------|
+| `patience` | Patience | 11 |
+| `communication` | Good Communication Skills | 11 |
+| `cooperation` | Cooperation with Peers | 11 |
+| `do-it-now` | Do It Now Approach | 11 |
+| `ownership` | Responsibility and Ownership | 11 |
+| `perseverance` | Commitment and Perseverance | 11 |
+| `attention-to-detail` | Attention to Detail | 11 |
+| `openness-to-change` | Openness to Change | 11 |
+| `locus-of-control` | Locus of Control | 11 |
+| | **Total** | **99** |
+
+Sample questions per factor (see `9-questions-example.md` for the full seed set):
+- **Patience** — "If you had to share a room with a distant cousin for a week:" / "Your friend arrives 45 minutes late for an appointment:"
+- **Communication** — "I show genuine interest when people are talking to me, whatever the subject may be."
+- **Cooperation** — "When working in a team, I prefer to take up individual assignments."
+- **Do It Now** — "I quickly lose interest in a project once it is up and running."
+- **Ownership** — "I see myself as someone who does a thorough job."
+- **Perseverance** — "I hold my standard even when the deadline is tight."
+- **Attention to Detail** — "I just do not notice the little things that other people do."
+- **Openness to Change** — "I see myself as someone who is curious about many different things."
+- **Locus of Control** — "My life is controlled by accidental happenings."
+
+**Acceptance Criteria:**
+- 99 questions total, exactly 11 in every one of the nine factors
+- Each question carries exactly one factor tag from the nine listed
+- Answers are weighted (not correct/incorrect) — each option has a score contributing to its factor total
+- Every answer set uses the same weight range (1–5), so questions within a factor are directly comparable
+- Reverse-scored questions (e.g., "I see myself as someone who can be somewhat careless") are explicitly flagged so scoring can invert them
+- Every factor carries at least three reverse-scored questions, so a candidate who agrees with everything cannot score high without contradicting themselves
+- Questions are loaded and served by a `WorkStyleQuestioner`
+
+---
+
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
@@ -308,6 +352,28 @@ Questions covering: unit vs integration vs e2e testing, TDD/red-green-refactor, 
 **Depends on:** QUIZ-047, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for Testing Practices domain.
+
+---
+
+### QUIZ-050 · Build Work Style & Character Traits Survey (domain + frontend)
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-049, QUIZ-009
+
+A survey rather than a scored quiz — there is no MMR and no right answer. The result is a nine-factor profile showing where the candidate sits on each trait.
+
+A sitting is **the full 99-question bank — all 11 questions from each of the nine factors — served in a randomised order**. There is no draw, so there is no sampling variance: every candidate answers the same instrument and their profiles can be compared directly. Eleven questions per factor also makes each factor score stable enough to read as a result rather than an indication.
+
+**Acceptance Criteria:**
+- `WorkStyleQuestioner` class follows the same interface as `Questioner`, reusing the Likert/weighted-answer mechanism from `MBTIQuestioner`
+- A sitting is exactly 99 questions: all 11 from each of the nine factor banks
+- Questions are presented interleaved across factors, not grouped in nine blocks, so candidates cannot pattern-match a factor and answer to a perceived ideal — no two consecutive questions share a factor
+- The order is randomised per sitting but fixed once the session starts, so a refresh or resume does not reshuffle
+- `work-style-quiz.definition.ts` registered in `quizRegistry` with `showTags: true` and no MMR progress bar
+- Scoring sums the 11 weighted answers per factor (raw 11–55) and normalises to a 0–100 score per factor
+- `src/quizzes/work-style/GameOver.vue` shows the nine-factor profile with each factor's normalised score and a one-line interpretation
+- `src/quizzes/work-style/Statistics.vue` shows a per-factor breakdown, plus strongest and weakest factors
+- Quiz appears in lobby with correct label, emoji, and colour
+- All existing tests still pass; new unit tests cover the questioner, the factor interleave (including that all nine factors appear in every window of nine), per-factor scoring with reverse-scored questions, and the definition
 
 ---
 
@@ -651,3 +717,5 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 | No        |
 | QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | No        |
 | QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
+| QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |

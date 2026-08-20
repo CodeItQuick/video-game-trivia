@@ -11,6 +11,7 @@ import { DSAQuestioner } from '../src/dsa-questioner.js';
 import { FrontendQuestioner } from '../src/frontend-questioner.js';
 import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
 import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
+import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -117,5 +118,14 @@ describe('QuestionerFactory', () => {
     it('software-testing questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('software-testing');
         expect(q.totalQuestionsNeeded).toBe(10);
+    });
+    it('creates a WorkStyleQuestioner for work-style type', () => {
+        const q = QuestionerFactory.create('work-style');
+        expect(q).toBeInstanceOf(WorkStyleQuestioner);
+    });
+
+    it('work-style questioner has totalQuestionsNeeded of 99', () => {
+        const q = QuestionerFactory.create('work-style');
+        expect(q.totalQuestionsNeeded).toBe(99);
     });
 });

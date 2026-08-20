@@ -1,4 +1,4 @@
-﻿import {Question} from "./question";
+import {Question} from "./question";
 import introExtraversionQuestions from "./dev_personality_questions/intro_extra_questions";
 import intuitionSensingQuestions from "./dev_personality_questions/intuition_sensing_questions";
 import feelingThinkingQuestions from "./dev_personality_questions/feeling_thinking_questions";
@@ -231,7 +231,7 @@ export class MBTIQuestioner implements IQuestioner {
         return this.calculateMBTIType();
     }
 
-    public getPersonalityScores(): { EI: number; NS: number; TF: number; JP: number } | null {
+    public getPersonalityScores(): Record<string, number> | null {
         return this.getMBTIScores();
     }
 

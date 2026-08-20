@@ -2,7 +2,11 @@
   "permissions": {
     "allow": [
       "Bash(npx vitest:*)",
-      "Bash(node .claude/skills/sharpening-quiz-questions/scripts/answer-length-stats.mjs domain/src/software_testing_questions/junior_tester.ts)"
+      "Bash(node .claude/skills/sharpening-quiz-questions/scripts/answer-length-stats.mjs domain/src/software_testing_questions/junior_tester.ts)",
+      "Read(//c/Users/evano/WebstormProjects/trivia-dota-2/domain/**)",
+      "Bash(npm test *)",
+      "Bash(npm run *)",
+      "mcp__claude_ai_Consensus__search"
     ]
   }
 }
