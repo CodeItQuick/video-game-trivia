@@ -91,10 +91,14 @@ development is arguably a `devops` or new-area concern.
 - **Cyclomatic complexity as a maintainability predictor beyond size** —
   `software_craftsperson.ts#8` asserts it matters; nothing here supports or
   contradicts that independent of LOC.
-- **Coverage thresholds and mutation testing** — `clean_coder.ts#9`,
+- ~~**Coverage thresholds and mutation testing**~~ — **resolved 2026-08-22:
+  these belong to `software_testing`, not here.** `clean_coder.ts#9`,
   `principal_engineer.ts#6` and `principal_engineer.ts#10` rest on claims about
-  what coverage does and does not measure. That may belong to `software_testing`
-  rather than here; the boundary needs deciding before either area pursues it.
+  what coverage does and does not measure; those claims are now
+  `software_testing-06` through `software_testing-13` in
+  `docs/research/practice/software_testing.md`. This area should not spend
+  queries on them, and the L4 pass here must assess those three questions
+  against that ledger rather than this one.
 - **Legacy-code practice** — seams, characterisation testing, Strangler Fig and
   the Mikado Method (`principal_engineer.ts#1,3,5,8`) are four questions with no
   claim behind them at all.
