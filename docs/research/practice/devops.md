@@ -2,36 +2,43 @@
 
 - **Area:** `devops`
 - **Banks:** `domain/src/devops_questions/{sre,platform,staff}.ts`
-- **Maturity:** L1
-- **Passes:** 1
-- **Last researched:** 2026-08-09
+- **Maturity:** L2
+- **Passes:** 2
+- **Last researched:** 2026-08-23
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| devops-01 | Continuous delivery practices reduce change failure rates and improve IT performance | | — | [1] | — |
-| devops-02 | Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate | | — | [2] | — |
-| devops-03 | Higher DevOps maturity is associated with faster and safer software delivery, with effects moderated by culture, leadership, regulation level, legacy burden, and team scale | | — | [3] | — |
-| devops-04 | Higher technical debt density is associated with degraded deployment frequency, longer lead time for changes, and higher change failure rate | | — | [4] | — |
-| devops-05 | Trunk-based development favors fast-paced projects with experienced, smaller teams, while branch-based development suits larger, less experienced teams better | | — | [5] | — |
-| devops-06 | Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows | | — | [6] | — |
-| devops-07 | Large tech companies use trunk-based development with feature toggles to avoid branch-merging challenges, though the literature lacks empirical evidence for the benefits and limitations of feature toggles | | — | [7] | — |
-| devops-08 | DevOps adoption improves software delivery speed and software/code quality through more frequent releases | | — | [8] | — |
-| devops-09 | The most commonly reported benefits of DevOps adoption in implementation case studies are faster time-to-market and improved synergy/automation, while reduction in failed changes and security issues are less commonly reported | | — | [9] | — |
-| devops-10 | Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints | | — | [10] | — |
-| devops-11 | DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature | | — | [11] | — |
-| devops-12 | Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature | | — | [12] | — |
-| devops-13 | Psychological safety in agile software teams arises from openness, a no-blame culture, collective decision-making, and leadership ownership — not from team autonomy, technical safety-net practices, or slack time | | — | [13] | — |
-| devops-14 | In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance | | — | [14] | — |
-| devops-15 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | | — | [15] | — |
-| devops-16 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | | — | [16] | — |
+| devops-01 | Continuous delivery practices reduce change failure rates and improve IT performance | strong | — | [1], [17], [20], [21] | — |
+| devops-02 | Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate | moderate | The direction is corroborated by industrial measurement [20], [21], [22] and by continuous-deployment studies at scale [18], [19]; the specific four-metric DORA formulation still rests on a 0-citation source [2] | [2], [18], [19], [20], [21], [22] | — |
+| devops-03 | Higher DevOps maturity is associated with faster and safer software delivery, with effects moderated by culture, leadership, regulation level, legacy burden, and team scale | contested | The moderators are well-corroborated [25], [26]. What is contested is maturity itself as a lever: Marnewick and Langerman [24] question whether DevOps maturity models improve organisational performance at all | [3], [24], [25], [26] | — |
+| devops-04 | Higher technical debt density is associated with degraded deployment frequency, longer lead time for changes, and higher change failure rate | contested | Holds when debt is measured as code quality over files and codebases [30], [31]. Does not hold when measured as normalised SonarQube density against component-level Jira lead time: three studies found little, no, or negative association [27], [28], [29] | [4], [27], [28], [29], [30], [31] | — |
+| devops-05 | Trunk-based development favors fast-paced projects with experienced, smaller teams, while branch-based development suits larger, less experienced teams better | unsupported | The team-size and experience moderation was not reached by any query in either pass. The sole source [5] remains uncorroborated — this is a coverage gap, not a negative finding | [5] | — |
+| devops-06 | Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows | moderate | The corroborating evidence is about branch isolation rather than mainline specifically — see devops-20. What is supported is that long-lived isolation is costly; that mainline is the best answer to it is argued from literature [6], not measured | [6], [37], [38], [39] | — |
+| devops-07 | Large tech companies use trunk-based development with feature toggles to avoid branch-merging challenges, though the literature lacks empirical evidence for the benefits and limitations of feature toggles | retired | Superseded. The "lacks evidence" half was true of the 2020 journal version [7] but the same authors' preprint [32] reports the measured effect, and the toggle literature has since accumulated. Replaced by devops-17 and devops-18 | [7], [32] | — |
+| devops-08 | DevOps adoption improves software delivery speed and software/code quality through more frequent releases | strong | — | [8], [43], [44], [22] | — |
+| devops-09 | The most commonly reported benefits of DevOps adoption in implementation case studies are faster time-to-market and improved synergy/automation, while reduction in failed changes and security issues are less commonly reported | moderate | A claim about what the literature reports, resting on one systematic review [9]; no contradicting synthesis returned | [9] | — |
+| devops-10 | Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints | strong | — | [10], [25], [26] | — |
+| devops-11 | DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature | strong | — | [11] | — |
+| devops-12 | Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature | strong | Converges from three directions: as the top capability [12], as the top critical challenge when absent [25], and as the first CSF grouping [11] | [11], [12], [25] | — |
+| devops-13 | Psychological safety in agile software teams arises from openness, a no-blame culture, collective decision-making, and leadership ownership — not from team autonomy, technical safety-net practices, or slack time | contested | The positive antecedents are consistent across studies. The negative finding on autonomy is directly contradicted by Buvik et al. [14], who find autonomy boosts psychological safety, and by a later systematic review [42] listing team autonomy among the antecedents | [13], [14], [42] | — |
+| devops-14 | In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance | moderate | Two halves with different standing. The psychological-safety-to-performance link is strong and general — see devops-19. The autonomy antecedent is contested against [13] | [14], [42] | — |
+| devops-15 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | moderate | One well-designed industry study (N=217, 38 teams, 5 organisations) reporting norm clarity as a 30% and 71% stronger predictor [15]; no contradiction returned, but not replicated either | [15] | — |
+| devops-16 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | moderate | One large mixed-methods study, 20 interviews plus N=423 survey [16] | [16] | — |
+| devops-17 | Adopting feature toggles reduces average merge effort but increases the average total time needed to fix defects | moderate | Measured across 949 open-source projects in 6 languages [32]. The benefit and the cost are both real and land on different metrics — this is the finding devops-07 said did not exist | [32], [7] | — |
+| devops-18 | Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent | moderate | Consistent across Chrome [33], Python projects where 75% are removed within 49 weeks but not all [34], and Kubernetes/GitLab where removal lags additions by 35% and 13% [35]. Toggle usage patterns also measurably raise code complexity [36] | [33], [34], [35], [36] | — |
+| devops-19 | Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect | strong | The foundational study [40] plus a meta-analysis over 136 samples and ~22,000 individuals [41]. General to work teams, not software-specific — the software-specific extensions are devops-14 and devops-16 | [40], [41] | — |
+| devops-20 | Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts | strong | Roughly 1 in 5 merges conflict, and conflicted code is twice as likely to carry a bug — 26x when manual resolution is needed [37]; 10–20% conflict rate across 2,731 projects [38]; practitioners name isolation duration and communication as the leading factors [39] | [37], [38], [39] | — |
+| devops-21 | Formal change-approval boards reduce change failure rate relative to peer review and automated gating | unsupported | A query aimed directly at this returned requirements-change-management and CAB-automation work, not a test of the claim. One low-citation industry paper reports governance automation and velocity as complementary rather than opposed [45], which is adjacent but not the comparison. The literature consulted was silent — this says nothing about whether the claim is true | [45] | — |
+| devops-22 | Reducing continuous-integration build duration and reducing build breakage can trade off against each other | moderate | Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the "speed and stability rise together" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46] | [23], [46] | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-08-09 | L1 | 5 | 16 claims, ungraded |
+| 2 | 2026-08-23 | L2 | 6 | 16 claims graded, 6 claims added, 30 sources added |
 
 ### Queries already run
 
@@ -42,51 +49,82 @@ Verbatim, so a later pass can target what these did not reach.
 - `trunk based development branching strategy delivery performance`
 - `DevOps adoption outcomes systematic literature review`
 - `psychological safety organizational culture software team performance`
+- `deployment frequency and stability improve together rather than trading off`
+- `DevOps maturity moderated by organizational culture legacy systems regulation`
+- `technical debt reduces deployment frequency increases lead time for changes`
+- `feature toggles branch by abstraction merge conflicts defects empirical evidence`
+- `team norm clarity predicts software developer job satisfaction more than psychological safety`
+- `formal change approval board effect on change failure rate software delivery`
 
 ## Open gaps
 
-Most worth grading first at L2: **devops-01, devops-02, devops-03** — these are the core
-DORA/software-delivery-performance claims that `sre.ts` and `platform.ts` most likely lean on.
-Of their three sources, only [1] (Forsgren et al., 2015, 25 citations) is a genuinely citable
-anchor. [2] and [3] are venue-weak — both are 0-citation 2025 papers (a desk-research conference
-review and a journal of uncertain standing) — and need corroboration before L2 leans on them for
-anything above `moderate`. The same caution applies to devops-04's sole source [4], a 0-citation
-2026 paper in *American Impact Review*. **devops-13 through devops-16** (psychological safety) are
-the next tier — well-studied in software-specific contexts with named-author, moderate-to-high-
-citation sources, directly relevant to `staff.ts` questions about team culture and leadership.
+**Ready to key questions at L4:** devops-01, devops-08, devops-10, devops-11, devops-12, devops-19,
+devops-20. These are the `strong` claims and the only ones that may carry a keyed answer without
+further work.
 
-What the five queries did not reach, and should be targeted next:
+**Grade first at L3** (bounding pass): devops-01 and devops-02 need their boundary found, because
+devops-22 shows the speed/stability story does not hold uniformly — at the CI-build level the two
+measures demonstrably trade off in about a third of projects, while at the delivery level they rise
+together. Where the boundary sits between those two levels is exactly what an L3 pass should
+establish, and it is the single most useful thing left to learn in this area.
 
-- **SRE-specific practices** — no query touched observability, error budgets, blameless
-  postmortems, on-call/incident-response practice, or SLO-setting directly. The `sre.ts` bank
-  likely needs a dedicated L1 query such as `site reliability engineering error budgets incident
-  response empirical study` or `blameless postmortem incident response practice outcomes`.
-- **Platform engineering / internal developer platforms** — DevOps-maturity and DevSecOps
-  results surfaced tooling and IaC as correlates of delivery performance, but no query asked
-  about platform engineering, internal developer platforms, or self-service infrastructure as a
-  named practice; `platform.ts` likely needs its own L1 pass, e.g. `platform engineering internal
-  developer platform adoption outcomes`.
-- **Change-approval process / change failure rate causality** — several results mention change
-  failure rate as an outcome metric, but none directly tested whether heavier change-approval
-  processes reduce or fail to reduce change failure rate (a canonical Accelerate-era claim from
-  the ledger template's own example). This needs a targeted L2 query once devops-01/02 are
-  graded, not assumed from what came back here.
-- **Trunk-based development evidence is thin** — devops-05 through devops-07 rest on a small
-  number of single-study sources (one Brazilian-developer survey, one 2017 literature-based
-  paper, one open-source feature-toggle study that itself says the literature "lacks evidence").
-  This cluster is a candidate for `unsupported` or `folklore` grading rather than `strong` once
-  L2 runs, but that judgment is explicitly deferred to the next pass.
-- **DevSecOps / security integration** — surfaced repeatedly as a challenge theme in the DevOps
-  adoption query but never as a claim with a measured outcome; worth a dedicated query if a
-  future bank covers security practice.
-- **Does reflexivity mediate the psychological-safety → performance link (devops-14)?** — the
-  Buvik et al. snippet states psychological safety has a positive effect on team reflexivity and
-  a separate direct effect on team performance, but does not say reflexivity mediates the
-  performance effect. That mediation question was dropped from devops-14 during the fix-round-1
-  correction (it overreached the snippet) rather than folded into a vaguer claim. If mediation is
-  wanted for a question item later, L2 should search for it directly, e.g. `team reflexivity
-  mediates psychological safety team performance`, rather than assume it from this source.
-- **rookie.ts is out of scope** for this ledger per the task brief and was not researched.
+**The two contested claims are the most valuable question material in the ledger**, because each is a
+place where a confident practitioner is likely to be wrong in a specific direction:
+
+- **devops-04** — practitioners assert technical debt slows delivery as though it were measured.
+  It is measured, and it mostly does not replicate at component level [27], [28], [29]. The
+  code-quality framing [30] survives; the SonarQube-density-versus-lead-time framing does not.
+  Neither half may key an answer while the claim is `contested`.
+- **devops-13 / devops-14** — these two claims disagree with each other about autonomy, and both
+  are in the ledger. An L3 pass should find the boundary rather than picking a winner; the
+  candidate explanation is that Alami [13] measures autonomy as a team-level practice while Buvik
+  [14] measures it as a work-design characteristic, but nothing returned confirms that.
+
+**Retired this pass:** devops-07. Its "the literature lacks evidence" clause was accurate for the
+2020 journal article but the same authors' preprint [32] carries the result, and four further toggle
+studies have landed since. Replaced by devops-17 and devops-18. The ID stays in place and is never
+reused.
+
+**Newly recorded as `unsupported`:** devops-21. The canonical Accelerate-era claim about change
+approval boards was targeted directly this pass and the literature did not answer it either way.
+This is a coverage gap and must not be graded `folklore` on the strength of one query — but it is
+also the claim `staff.ts` would most naturally lean on if a question about change governance is ever
+authored, so it needs a differently-phrased query before that happens.
+
+**No claim in this ledger is graded `folklore` yet.** That is a real weakness for question authoring:
+the grading rubric asks that at least one distractor per authored question be a graded `folklore`
+claim, and this area currently offers none. An L3 pass should deliberately search for the
+widely-asserted devops beliefs that fail to survive contact with the literature — candidates worth
+targeting are "adopting Kubernetes improves delivery performance", "microservices improve delivery
+speed", and "more monitoring reduces incident duration". None of these are claims anyone has entered
+here yet, and all three are things `sre.ts` and `platform.ts` candidates plausibly believe.
+
+Still not reached, carried forward from pass 1:
+
+- **SRE-specific practice** — error budgets, blameless postmortems, on-call practice and SLO-setting
+  still have no query behind them. `platform.ts` now asks about error-budget policy and about what a
+  retrospective should produce, so this gap has grown more urgent since the bank was revised.
+- **Platform engineering / internal developer platforms** — still unqueried as a named practice.
+  `staff.ts` asks directly about the platform-team value proposition.
+- **DevSecOps / security integration** — surfaced as a theme repeatedly across both passes, never as
+  a claim with a measured outcome.
+- **Does reflexivity mediate the psychological-safety to performance link?** — devops-19 now records
+  that *learning behaviour* mediates it in Edmondson's original work [40]. Whether team reflexivity
+  plays the same mediating role in software teams is still not established; Buvik [14] reports the
+  two effects separately without testing mediation.
+- **rookie.ts is out of scope** for this ledger and was not researched.
+
+**Note on the bank:** `domain/src/devops_questions/` was revised on 2026-08-23 by
+`sharpening-quiz-questions`, which converted 34 of 40 stems from definitional recall to scenarios.
+Question indices are unchanged and no `Questions` rows exist yet, so nothing in this ledger is
+invalidated. But several revised questions now assert practice claims rather than defining terms —
+`platform.ts#2` on error-budget policy and `staff.ts#7` on platform-team value are the clearest —
+so the L4 mapping pass should read those two against this ledger with particular care.
+
+**Validator note:** `countQuestions` in `validate-ledger.mjs` still hard-excludes only `rookie.ts`.
+For this area that happens to be correct — devops's entry tier *is* named `rookie.ts` — but the same
+function is wrong for `code_quality` (`code_reviewer.ts`) and `software_testing` (`junior_tester.ts`).
+It must be generalised before any L4 or authoring pass records a `Questions` row in those areas.
 
 ## Sources
 
@@ -106,3 +144,33 @@ What the five queries did not reach, and should be targeted next:
 14. [Psychological Safety in Agile Software Development Teams: Work Design Antecedents and Performance Consequences](https://consensus.app/papers/details/9e975470d49550848f79e955dbb60582/?utm_source=claude_desktop) (M. Buvik et al., 2021, 29 citations, Unknown Journal)
 15. [Psychological Safety and Norm Clarity in Software Engineering Teams](https://consensus.app/papers/details/4f763cd5111d5429bbebc6834044e137/?utm_source=claude_desktop) (Per Lenberg et al., 2018, 47 citations, 2018 IEEE/ACM 11th International Workshop on Cooperative and Human Aspects of Software Engineering (CHASE))
 16. [The role of psychological safety in promoting software quality in agile teams](https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop) (Adam Alami et al., 2024, 23 citations, Empirical Software Engineering)
+17. [Continuous Integration, Delivery and Deployment: A Systematic Review on Approaches, Tools, Challenges and Practices](https://consensus.app/papers/details/10f0a2f9123d5ea4ac5af9c8d85b1f43/?utm_source=claude_desktop) (Mojtaba Shahin et al., 2017, 647 citations, IEEE Access, DOI: 10.1109/access.2017.2685629)
+18. [Continuous Deployment at Facebook and OANDA](https://consensus.app/papers/details/f0fa2281285553bc801876a3b271eb81/?utm_source=claude_desktop) (T. Savor et al., 2016, 171 citations, 2016 IEEE/ACM 38th International Conference on Software Engineering Companion (ICSE-C), DOI: 10.1145/2889160.2889223)
+19. [Continuous deployment of mobile software at facebook (showcase)](https://consensus.app/papers/details/42e1ade6041c5063889e72ddf94efcd5/?utm_source=claude_desktop) (Chuck Rossi et al., 2016, 38 citations, Proceedings of the 2016 24th ACM SIGSOFT International Symposium on Foundations of Software Engineering, DOI: 10.1145/2950290.2994157)
+20. [On the importance of CI/CD practices for database applications](https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop) (Jasmin Fluri et al., 2024, 8 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.2720)
+21. [Measuring the Benefits of CI/CD Practices for Database Application Development](https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop) (Jasmin Fluri et al., 2023, 7 citations, 2023 IEEE/ACM International Conference on Software and System Processes (ICSSP), DOI: 10.1109/icssp59042.2023.00015)
+22. [DevOps Capabilities, Practices, and Challenges: Insights from a Case Study](https://consensus.app/papers/details/d908285b5a2e53929c4c3ce19c57598d/?utm_source=claude_desktop) (Mali Senapathi et al., 2018, 147 citations, Proceedings of the 22nd International Conference on Evaluation and Assessment in Software Engineering 2018, DOI: 10.1145/3210459.3210465)
+23. [Studying the Interplay Between the Durations and Breakages of Continuous Integration Builds](https://consensus.app/papers/details/50cc2dc0ba10571fbadd04bdb6434e9b/?utm_source=claude_desktop) (T. A. Ghaleb et al., 2023, 23 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3222160)
+24. [DevOps and Organizational Performance: The Fallacy of Chasing Maturity](https://consensus.app/papers/details/cb100d8bf5bb5ac99d5bd072eadfab95/?utm_source=claude_desktop) (C. Marnewick et al., 2021, 26 citations, IEEE Software, DOI: 10.1109/ms.2020.3023298)
+25. [Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review](https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop) (Muhammad Shoaib Khan et al., 2022, 77 citations, IEEE Access, DOI: 10.1109/access.2022.3145970)
+26. [Management challenges for DevOps adoption within UK SMEs](https://consensus.app/papers/details/e77558f54ae25c569a9b6f522e5e7af9/?utm_source=claude_desktop) (Stephen D. Jones et al., 2016, 43 citations, Proceedings of the 2nd International Workshop on Quality-Aware DevOps, DOI: 10.1145/2945408.2945410)
+27. [Towards Measuring the Impact of Technical Debt on Lead Time: An Industrial Case Study](https://consensus.app/papers/details/b598b0b262e150bb824086a0b4222f2d/?utm_source=claude_desktop) (Bhuwan Paudel et al., 2024, 3 citations, ArXiv, DOI: 10.48550/arxiv.2406.01578)
+28. [Exploring the Relationship Between Technical Debt and Lead Time: An Industrial Case Study](https://consensus.app/papers/details/2f73b07839395e0d93e865271f572df0/?utm_source=claude_desktop) (Bhuwan Paudel et al., 2025, 2 citations, 2025 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER), DOI: 10.1109/saner64311.2025.00071)
+29. [Technical Debt Impacting Lead-Times: An Exploratory Study](https://consensus.app/papers/details/07b1e24794a35dceb403b816a9b054d2/?utm_source=claude_desktop) (Valentina Lenarduzzi et al., 2021, 6 citations, 2021 47th Euromicro Conference on Software Engineering and Advanced Applications (SEAA), DOI: 10.1109/seaa53835.2021.00032)
+30. [Code Red: The Business Impact of Code Quality - A Quantitative Study of 39 Proprietary Production Codebases](https://consensus.app/papers/details/5c782fd4c19a59cea50dd50bc502d224/?utm_source=claude_desktop) (Adam Tornhill et al., 2022, 47 citations, 2022 IEEE/ACM International Conference on Technical Debt (TechDebt), DOI: 10.1145/3524843.3528091)
+31. [Technical Debt and Firm Performance](https://consensus.app/papers/details/fe524692303a52ac86039c9ada5c3104/?utm_source=claude_desktop) (R. Banker et al., 2020, 23 citations, Manag. Sci., DOI: 10.1287/mnsc.2019.3542)
+32. [How the adoption of feature toggles affects branch merges and defects in open-source projects?](https://consensus.app/papers/details/98842ce0b07d50d0994f9b9a602030e0/?utm_source=claude_desktop) (Eduardo Smil Prutchi et al., 2020, 0 citations, ArXiv)
+33. [Feature Toggles: Practitioner Practices and a Case Study](https://consensus.app/papers/details/b3f2d5f0090c5a12bb3de14281d80f78/?utm_source=claude_desktop) (Md Tajmilur Rahman et al., 2016, 78 citations, 2016 IEEE/ACM 13th Working Conference on Mining Software Repositories (MSR), DOI: 10.1145/2901739.2901745)
+34. [On the Removal of Feature Toggles](https://consensus.app/papers/details/d85f8ed9a0e35aae9f0742db9a59a1ca/?utm_source=claude_desktop) (J. Hoyos et al., 2021, 10 citations, Empirical Software Engineering, DOI: 10.1007/s10664-020-09902-y)
+35. [Feature Toggle Dynamics in Large-Scale Systems: Prevalence, Growth, Lifespan, and Benchmarking](https://consensus.app/papers/details/455d1b78018e5ffaa5c9dfba31864689/?utm_source=claude_desktop) (Xhevahire Tërnava, 2026, 0 citations, ArXiv, DOI: 10.48550/arxiv.2604.15872)
+36. [Feature toggles as code: Heuristics and metrics for structuring feature toggles](https://consensus.app/papers/details/d38d5ae612e75616bf71d6155b751326/?utm_source=claude_desktop) (Rezvan Mahdavi-Hezaveh et al., 2022, 13 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2021.106813)
+37. [An empirical investigation into merge conflicts and their effect on software quality](https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop) (Caius Brindescu et al., 2019, 36 citations, Empirical Software Engineering, DOI: 10.1007/s10664-019-09735-4)
+38. [On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub](https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop) (Gleiph Ghiotto et al., 2020, 81 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2018.2871083)
+39. [Factors that Affect Merge Conflicts: A Software Developers’ Perspective](https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop) (Catarina Costa et al., 2021, 4 citations, Proceedings of the XXXV Brazilian Symposium on Software Engineering, DOI: 10.1145/3474624.3474641)
+40. [Psychological Safety and Learning Behavior in Work Teams](https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop) (A. Edmondson, 1999, 10475 citations, Administrative Science Quarterly, DOI: 10.2307/2666999)
+41. [Psychological Safety: A Meta‐Analytic Review and Extension](https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop) (J. Nightingale et al., 2017, 927 citations, Personnel Psychology, DOI: 10.1111/peps.12183)
+42. [Psychological safety in software workplaces: A systematic literature review](https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop) (Beatriz Santana et al., 2025, 15 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2025.107838)
+43. [DevOps and software quality: A systematic mapping](https://consensus.app/papers/details/f987bba9fb5659fabf7bbf8b8ef0facf/?utm_source=claude_desktop) (A. Mishra et al., 2020, 149 citations, Comput. Sci. Rev., DOI: 10.1016/j.cosrev.2020.100308)
+44. [DevOps in practice: A multiple case study of five companies](https://consensus.app/papers/details/d82dea1c2229508c90466fae781df17e/?utm_source=claude_desktop) (Lucy Ellen Lwakatare et al., 2019, 170 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2019.06.010)
+45. [Unified Release Governance Framework for Enterprise SaaS Platforms: Risk-Gated, Auditable, and Automated End-to-End Release Management](https://consensus.app/papers/details/da31d20a92915e17938c56a2b8720b4d/?utm_source=claude_desktop) (Lalith Chandra Bandaru et al., 2021, 2 citations, International Journal of Innovative Research and Creative Technology, DOI: 10.62970/ijirct.v7.i6.2605038)
+46. [Uncovering the Benefits and Challenges of Continuous Integration Practices](https://consensus.app/papers/details/d8b765ef358f59708eee6a3a606ee9d9/?utm_source=claude_desktop) (Omar Elazhary et al., 2021, 67 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2021.3064953)
