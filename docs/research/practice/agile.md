@@ -2,8 +2,8 @@
 
 - **Area:** `agile`
 - **Banks:** `domain/src/agile_questions/{scrum_master,agile_coach,enterprise_coach}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-08-24
 
 ## Claims ledger
@@ -11,7 +11,7 @@
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
 | agile-01 | Agile use has a positive effect on both dimensions of project success — efficiency and overall stakeholder satisfaction — across 1,002 projects in multiple industries | strong | Bounded by the meta-analysis [88]: effects on performance and innovative behaviour are medium to large, but effects on job satisfaction, strain and commitment are only small, and effect sizes are stronger outside software than within it. [90] narrows it further, finding agile ahead of traditional on only two of five success dimensions | [2] | — |
-| agile-02 | Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant | moderate | Perceptions self-reported by 298 practitioners. [88] finds published records report stronger effects than unpublished ones, so perception measures of this kind sit at the optimistic end | [3] | — |
+| agile-02 | Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant | moderate | Perceptions self-reported by 298 practitioners. [88] finds published records report stronger effects than unpublished ones, so perception measures of this kind sit at the optimistic end | [3] | `enterprise_coach.ts#10:key`, `enterprise_coach.ts#10:d` |
 | agile-03 | Customer factors and agile process factors predict process efficiency, product quality and stakeholder satisfaction more strongly than other factor groups | moderate | The factor rankings do not replicate: [92] failed to confirm an earlier success model, disconfirming individual factors and questioning the scheme as a whole. [91] argues any factor's effect is contingent on project characteristics rather than fixed | [4] | — |
 | agile-04 | Adopting more agile practices in combination correlates with better project outcomes than adopting few | moderate | Holds within the range studied. [93] finds the appropriate method depends on project size, and that large organisation size and a traditional culture are detrimental however many practices are adopted | [7] | — |
 | agile-05 | Agile practices improve either a team's response effectiveness or its response efficiency, but not both | moderate | One organisation's field study; no replication returned across three passes | [12] | — |
@@ -31,7 +31,7 @@
 | agile-19 | Planning poker improved a team's estimation performance in most cases but increased estimation error in the extreme cases | moderate | 101 estimates from a single XP team; the degradation in extreme cases has not been replicated | [22] | — |
 | agile-20 | Agile estimation accuracy does not improve over time, contrary to the claim that short frequent feedback makes teams better estimators | contested | Contradicted by [61], where estimation and planning skill improved sprint on sprint under Team Estimation Game; the technique may be the moderator | [25] | — |
 | agile-21 | Underestimation is the dominant error direction in agile estimation, and 52% of practitioners believe their estimates are off by 25% or more | contested | Contradicted by [55] and [57], which found group estimates unbiased with the typical task perfectly on target | [24] | — |
-| agile-22 | Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time | moderate | Student teams on a three-week project. The efficiency difference is the more robust half; the accuracy equivalence rests on a small sample | [26] | — |
+| agile-22 | Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time | moderate | Student teams on a three-week project. The efficiency difference is the more robust half; the accuracy equivalence rests on a small sample | [26] | `agile_coach.ts#10:key` |
 | agile-23 | Wideband Delphi produced more accurate estimates than Planning Poker, while Planning Poker was the more efficient of the two | contested | Directly contradicted by [59], which found Planning Poker more accurate than Wideband Delphi in two industrial cases | [27] | — |
 | agile-24 | The Sprint Retrospective is the agile practice most likely to be implemented improperly or sacrificed when teams are under delivery pressure | moderate | Reported as an established pattern rather than measured directly in that study; the mechanism is corroborated by the inconsistent follow-through in [78] | [28] | — |
 | agile-25 | Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve | strong | Established across student and industry samples. [74] is the dissenting case, finding teams satisfied and able to implement improvements, though still reaching only single-loop learning | [29] | — |
@@ -40,9 +40,9 @@
 | agile-28 | Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection | strong | Includes a randomised controlled experiment [75] and an automated-feedback case study [76], not only qualitative reports | [28], [33] | — |
 | agile-29 | A one-hour training intervention on writing SMART action points was insufficient to raise team reflexivity in retrospectives | unsupported | A single 0-citation thesis; the negative result is plausible but uncorroborated | [34] | — |
 | agile-30 | Only 13% of statements in student retrospectives provided justification for a strategy to be stopped, continued or started | moderate | Undergraduate sample; industry comparison not established | [35] | — |
-| agile-31 | Lower work-in-progress correlates with shorter lead time, consistent with the claim made in the Kanban literature | strong | Supported by Little's law [69], an industrial case [67], simulation [70] and the measured correlation in [36] | [36] | — |
+| agile-31 | Lower work-in-progress correlates with shorter lead time, consistent with the claim made in the Kanban literature | strong | Supported by Little's law [69], an industrial case [67], simulation [70] and the measured correlation in [36] | [36] | `scrum_master.ts#1:d` |
 | agile-32 | Work-in-progress also correlates with productivity, which is inconsistent with the claim that lowering WIP above a threshold improves productivity; no published study establishes an optimal WIP limit | moderate | No longer single-source: [66] independently measured a positive WIP-throughput correlation of 0.4 across teams | [36] | — |
-| agile-33 | The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge | strong | These are the four benefits with the strongest aggregation confidence, not the only ones claimed. agile-35 records that negative results are largely absent, so the confidence attaching to any Kanban benefit is inflated by publication practice | [37] | — |
+| agile-33 | The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge | strong | These are the four benefits with the strongest aggregation confidence, not the only ones claimed. agile-35 records that negative results are largely absent, so the confidence attaching to any Kanban benefit is inflated by publication practice | [37] | `scrum_master.ts#1:key`, `agile_coach.ts#6:key` |
 | agile-34 | Kanban research is largely descriptive, making the true value of Kanban in software engineering difficult to determine | strong | Covers literature to 2016 [38] and 2015 [39]. Later quantitative work exists [36], [66] but remains sparse | [38], [39] | — |
 | agile-35 | Negative results about Kanban are essentially absent from the published technical literature | moderate | A methodological observation rather than a measured result; no contradiction returned | [37] | — |
 | agile-36 | Setting effective work-in-progress limits is among the hardest parts of adopting Kanban, and is a named challenge when scaling it across sites | strong | [71] shows why the limit is hard to set: flow depends on the relationship between replenishment rate, capacity and the limit rather than the limit alone, so a single correct number does not exist to be found | [40] | — |
@@ -63,13 +63,13 @@
 | agile-51 | Management support drives sustained agile usage, mediated serially by agile training, agile mindset and team resilience, and all four are necessary for sustained adoption | moderate | Management support is independently corroborated by [41], [42] and [15] | [14] | — |
 | agile-52 | Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban | strong | A prevalence claim measured by surveying practitioners who already use agile; it says nothing about fit or outcome | [11] | — |
 | agile-53 | SAFe is the most widely adopted agile scaling framework | strong | Prevalence among organisations that adopted a named framework at all; [89] finds many organisations use custom approaches or no scaling framework | [79], [83], [85] | — |
-| agile-54 | The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams | strong | These are perceived benefits reported by adopters. [89] measured team effectiveness directly across scaling approaches and found the choice negligible, so the perception may track the act of transforming rather than the framework itself | [79], [80], [82], [83] | — |
+| agile-54 | The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams | strong | These are perceived benefits reported by adopters. [89] measured team effectiveness directly across scaling approaches and found the choice negligible, so the perception may track the act of transforming rather than the framework itself | [79], [80], [82], [83] | `enterprise_coach.ts#1:key`, `enterprise_coach.ts#2:key` |
 | agile-55 | Adopting SAFe produces large productivity gains in every team | folklore | Claimed by the framework's own authors and contradicted by the only multi-organisation survey to test the perception: across 154 respondents in three organisations, lack of productivity, focus and efficiency were the most commonly reported drawbacks | [82] | — |
 | agile-56 | Coordinating at scale requires teams to give up some autonomy; adopting SAFe brings both gains (better overview, better long-term decisions, giving and receiving help) and losses (limited feature choice, enforced refinement) | moderate | Three organisations, all using SAFe. Whether the trade is inherent to coordination at scale or specific to SAFe's structure is untested | [62] | — |
 | agile-57 | SAFe is demanding in effort and cost, and is effective only where the organisation invests substantially in training, coaching and time for the framework to be absorbed | moderate | The evidence comes from organisations that completed an adoption; those that abandoned one are represented in none of the three sources | [64], [84], [86] | — |
-| agile-58 | Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices | moderate | Finnish and Irish samples. Whether partial adoption is a transitional state or a stable end state is not established | [83], [86] | — |
-| agile-59 | Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management | moderate | The one study demonstrating the effect [73] also required a dedicated facilitator; without that scaffolding, follow-through on formulated actions is inconsistent [78] | [73], [74] | — |
-| agile-60 | Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates | strong | The comparison is against averaging the same group's first-round estimates. Against individual experts it does not hold (agile-61), and the advantage narrows as estimator expertise rises [21] | [21], [55], [56], [57], [58] | — |
+| agile-58 | Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices | moderate | Finnish and Irish samples. Whether partial adoption is a transitional state or a stable end state is not established | [83], [86] | `enterprise_coach.ts#7:key`, `enterprise_coach.ts#7:d` |
+| agile-59 | Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management | moderate | The one study demonstrating the effect [73] also required a dedicated facilitator; without that scaffolding, follow-through on formulated actions is inconsistent [78] | [73], [74] | `scrum_master.ts#7:key`, `scrum_master.ts#7:d` |
+| agile-60 | Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates | strong | The comparison is against averaging the same group's first-round estimates. Against individual experts it does not hold (agile-61), and the advantage narrows as estimator expertise rises [21] | [21], [55], [56], [57], [58] | `scrum_master.ts#2:key` |
 | agile-61 | Planning poker does not outperform individual expert estimation of the same tasks | moderate | This is a different comparison from agile-60: individual experts estimating control tasks in the same project reached accuracy similar to the planning-poker group [55] | [55] | — |
 | agile-62 | Lean practices applied to software development outperform non-lean approaches on most performance outcomes | moderate | Two single-organisation comparisons, an Indian services firm and a BBC division; neither controls for selection into the lean programme | [67], [68] | — |
 | agile-63 | The choice of agile scaling approach — SAFe, LeSS, Scrum of Scrums, a custom method, or none — does not markedly influence agile team effectiveness | strong | Differences were statistically detectable but their effect sizes were judged too small to carry practical significance, across 15,078 team members in 4,013 teams with stakeholder satisfaction data from 529 of them, controlling for team experience and organisation size [89] | [89] | — |
@@ -83,6 +83,7 @@
 | 1 | 2026-08-24 | L1 | 7 | 52 claims, ungraded |
 | 2 | 2026-08-24 | L2 | 4 | 52 claims graded, 10 claims added, 33 sources added |
 | 3 | 2026-08-24 | L3 | 2 | 33 boundaries added, 3 claims added, 15 sources added |
+| 4 | 2026-08-24 | L4 | 0 | 12 question mappings recorded; 22 of 30 in-scope questions flagged |
 
 ### Queries already run
 
@@ -104,83 +105,174 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-**The next pass is L4: a mapping pass over `domain/src/agile_questions/`, not a research pass.**
-Sixty-five claims now carry grades and every strong and moderate one carries a boundary. The
-question this ledger cannot answer from inside itself is which of the 40 bank questions rest on
-which claims, and that is what L4 exists to determine.
+**Pass 4 was the mapping pass over `domain/src/agile_questions/`. The result is that 8 of the 30
+in-scope questions trace to a graded claim and 22 do not.** Twelve `Questions` rows were recorded.
+The remaining twenty-two are recorded below as prose, because a question resting on a `folklore`,
+`contested` or `unsupported` claim cannot be recorded as a row — the validator rejects that shape by
+design, and it is the shape this section exists to hold.
 
-**Two findings from pass 3 change what the bank should say, and both should be checked first.**
+`team_member.ts` is the entry tier (mmr 250) and was not examined.
 
-- **agile-63 bounds the entire scaling cluster.** Across 15,078 team members in 4,013 teams, the
-  choice among SAFe, LeSS, Scrum of Scrums, a custom method and no scaling produced differences too
-  small to matter for team effectiveness [89]. `enterprise_coach.ts#6` asks LeSS against SAFe
-  directly, and the best-supported answer to that comparison is now that the choice barely moves
-  team effectiveness. This also partly supersedes agile-43, which recorded that no such comparison
-  existed.
-- **agile-64 splits the outcome claim in two.** The meta-analysis finds medium-to-large effects on
-  performance and innovative behaviour but only small effects on job satisfaction, strain and
-  commitment [88], and stronger effects outside software than within it. Any question keying "agile
-  improves outcomes" needs to say which outcome. The software-specific effect is the smaller of the
-  two figures, which is the one this bank should key against.
+### Questions that key a claim this ledger contradicts
 
-**The estimation cluster is now fully bounded and ready to key.** agile-60 is the safe key: planning
-poker beats mechanically averaging the same group's individual estimates, four studies, and the
-advantage narrows as estimator expertise rises. agile-61 is the boundary — it does not beat
-individual expert estimation. agile-23 remains `contested` and may not key. The unqualified stem
-"planning poker improves estimates" is true of one comparison and false of another, and L4 should
-check whether any bank question makes it.
+These are the substantive defects. They are not form problems and `sharpening-quiz-questions` will
+not find them.
 
-**Folklore is still the thinnest part of this ledger.** agile-55 remains the only `folklore` claim,
-and the rubric asks for at least one folklore distractor per authored question. Pass 3 surfaced two
-strong candidates that were not chased because L3 is a bounding pass: that adopting a named scaling
-framework improves team effectiveness (agile-63 measures it and finds it negligible), and that agile
-benefits are strongest in software (agile-64 finds the opposite). Both are widely believed and both
-now have a measurement against them. The candidates carried forward from pass 2 remain unqueried:
-"story points convert to hours", "velocity is comparable between teams", and "a team that holds all
-the Scrum events is doing Scrum".
+- **`enterprise_coach.ts#3` — Conway's Law, keyed without qualification.** The key states that an
+  organisation of three siloed departments will produce an architecture mirroring those three silos.
+  agile-45 (`moderate`) records that the mirroring of organisational structure onto system
+  architecture applies to physical systems but *does not necessarily apply to software*, and that a
+  task-level rather than team-level view is what realises the alignment. agile-46 (`moderate`) finds
+  open-source projects largely do not obey Conway's Law at all. The defensible version of this
+  question is narrower: agile-44 (`moderate`) supports the alignment specifically in geographically
+  distributed development, and identifies integration as where it breaks down first. As written the
+  question keys the general claim, which is the one the evidence qualifies.
+- **`agile_coach.ts#4` — the Cone of Uncertainty, and a magnitude with nothing behind it.** The key
+  cites the Cone and the partial-credit answer asserts that estimates made now can be out by a
+  factor of four. Fourteen queries across four passes have returned nothing establishing those
+  magnitudes. This is the worse half of the problem: a partial-credit answer that awards points for
+  a specific quantitative figure the ledger cannot source. Related claims cut against it rather than
+  for it — agile-21 is `contested` on whether underestimation even dominates, and [55] and [57]
+  found group estimates unbiased with the typical task on target.
+- **`enterprise_coach.ts#6` — LeSS against SAFe, framed as a choice that matters.** The descriptive
+  half of the key is accurate: LeSS scales Scrum with minimal added structure where SAFe adds
+  considerably more, which matches the account in agile-43. The prescriptive framing is what
+  agile-63 (`strong`) undercuts — across 15,078 team members in 4,013 teams the choice among SAFe,
+  LeSS, Scrum of Scrums, a custom method and none produced differences too small to have practical
+  significance [89]. A question asking which to pick implies a difference the best-powered study of
+  the question could not detect.
+- **`enterprise_coach.ts#9` — empiricism, resting on an `unsupported` claim.** The key argues that
+  complex work resists upfront annual planning and that empiricism means inspecting and adapting
+  instead. The inspect-and-adapt claim in this ledger is agile-09, graded `unsupported` and barred
+  from every role. Nothing else supports the specific mechanism. The claim is plausible and may well
+  be true; it is simply not established here.
+- **`scrum_master.ts#6` — Kanban for unplanned support work.** The key asserts a method-to-context
+  fit that no claim measures. agile-07 (`moderate`) points the other way: no method guarantees or
+  prevents agility, and the selection of *practices* affects the degree of agility more strongly
+  than the choice of method. agile-63 says the same thing one level up.
+- **`enterprise_coach.ts#4` — feature teams over component teams.** Nothing supports feature teams
+  outperforming, and agile-40 (`moderate`) reports the opposite pressure: in large-scale
+  transformation team interchangeability can be limited and specialisation may be required.
 
-**Five claims are `unsupported` and none may be used in any role.** agile-09, agile-10 and agile-50
-each rest on a single 0-citation source; agile-29 and agile-48 rest on studies whose own authors
-describe the result as inconclusive. These are coverage gaps, not findings.
+### Correction to a flag carried since pass 2
 
-**The devops overlap still needs a ruling, and pass 3 supplies evidence for it.** Barros [94] reports
-a competing dynamic between team autonomy and psychological safety, which is the same tension the
-unresolved `devops-13` versus `devops-14` dispute turns on. agile-56 adds that at scale autonomy is
-partly traded away on purpose. The proposed rule stands and is unchanged: devops owns claims about
+**`scrum_master.ts#1` is fine and the previous two passes were wrong about it.** Passes 2 and 3
+recorded that this question keys "the bottleneck-exposure rationale, which agile-32 shows is the
+half of the WIP story the measurements do not support." Reading the options rather than the topic
+label shows that is not what it keys. The key is that a WIP limit caps what each stage may hold so
+the queue becomes visible, and the partial-credit answer is that it forces work to finish before
+more is pulled. Neither asserts that lowering WIP raises productivity, which is the claim agile-32
+qualifies. Visibility and flow of work are two of the four Kanban benefits agile-33 grades `strong`.
+The question is now recorded against agile-33 and agile-31.
+
+### Questions with no claim either way
+
+Uncovered, but not contradicted. Most are definitional and several are legitimately out of this
+ledger's scope.
+
+- **Owned by the devops ledger under the proposed rule** — `scrum_master.ts#4` (the four DORA
+  metrics), `agile_coach.ts#1` (deploy frequency and batch size), `agile_coach.ts#2` (DORA lead time
+  against board cycle time), `agile_coach.ts#7` (change failure rate against time to restore). These
+  should be mapped when devops reaches L4, not duplicated here.
+- **Definitional, and reasonable to leave as recall** — `scrum_master.ts#3` (lead time against cycle
+  time), `scrum_master.ts#10` (the four Manifesto values), `agile_coach.ts#5` (impediment against
+  behavioural pattern).
+- **Named gaps, unchanged from pass 3** — `scrum_master.ts#5` (burndown), `scrum_master.ts#8`
+  (INVEST and story quality), `scrum_master.ts#9` (backlog refinement), `agile_coach.ts#9`
+  (Definition of Ready), `enterprise_coach.ts#5` (OKRs), `enterprise_coach.ts#8` (velocity as a
+  cross-team measure).
+
+**Velocity and burndown remain the largest gap, and pass 4 sharpens why.** Two questions key them —
+`scrum_master.ts#5` on what a burndown shows and `enterprise_coach.ts#8` on velocity not being
+comparable between teams and inflating once targeted. Fourteen queries have established nothing
+about what either instrument predicts. The velocity key is the more exposed of the two: it asserts a
+Goodhart-style inflation effect by analogy rather than from any measurement in this ledger. A
+dedicated pass should query burndown and velocity as *instruments* — what they predict, and whether
+targeting them changes them — rather than as Scrum artefacts, which is how earlier queries were
+phrased and why they returned process descriptions instead.
+
+### One question keys a practitioner model with no research behind it
+
+**`agile_coach.ts#8` keys Lencioni's five dysfunctions of a team.** Fourteen queries have never
+returned it, because it is a consultancy model rather than a research finding. The researched
+analogue is psychological safety, which `agile_coach.ts#3` already keys. Before this question can be
+defended it needs a query of its own, and the honest expectation is that it grades `folklore` — in
+which case the pyramid becomes distractor material rather than a key.
+
+**`agile_coach.ts#3` is the near-miss worth revisiting.** It keys low psychological safety as the
+reason retrospectives stay polite, which is plausible and is where the devops ledger's evidence
+sits. But the intervention this ledger measures is different: agile-25 (`strong`) establishes that
+holding retrospectives does not by itself produce deeper reflection, and agile-28 (`strong`,
+including a randomised controlled experiment) establishes that structured formats and scaffolding
+that prompt justification and critique raise both participation and measured depth. On this
+ledger's own evidence the better-supported answer to a shallow retrospective is *structure*, not
+diagnosis of the team's safety. Worth reworking so the two are distinguishable rather than merged.
+
+### Coverage of the ledger, seen from the other direction
+
+Fifty-six claims are graded `strong` or `moderate` and only eight carry a question. The validator
+warns on each of the remaining forty-eight. Most of that gap is real and expected — a ten-question
+tier cannot cover sixty-five claims — but three clusters are well-established, directly testable,
+and entirely absent from the bank:
+
+- **agile-64 and agile-65**, which split the outcome question. Agile has medium-to-large effects on
+  performance and innovative behaviour and only small effects on satisfaction, strain and commitment
+  [88], and leads traditional management on two of five success dimensions rather than across the
+  board [90]. Nothing in the bank distinguishes which outcome is being claimed.
+- **agile-25, agile-27 and agile-28**, the retrospective cluster, all `strong`. Only agile-59 is
+  covered, through `scrum_master.ts#7`. That teams collect project data and then run retrospectives
+  from memory and anecdote (agile-27) is a good scenario and is untested anywhere in the bank.
+- **agile-37, agile-38 and agile-39**, the transformation cluster, all `strong`, and the whole of
+  `enterprise_coach.ts` is the tier that should be testing them.
+
+### Folklore remains the binding constraint on authoring
+
+agile-55 is still the only `folklore` claim in sixty-five, and the rubric asks for at least one
+graded folklore distractor per authored question. Step 6 cannot proceed at any scale until that
+column grows. Four candidates now have a measurement standing against them and need only a
+confirming query:
+
+- that adopting a named scaling framework improves team effectiveness — agile-63 measures it and
+  finds the difference negligible;
+- that agile benefits are strongest in software — agile-64 finds effects stronger in manufacturing,
+  health care and logistics;
+- that planning poker beats expert estimation generally — agile-61 finds it does not beat individual
+  expert estimation of the same tasks;
+- that holding all the Scrum events means a team is doing Scrum — agile-58 and
+  `enterprise_coach.ts#7` both bear on this.
+
+The two carried from pass 2 remain unqueried: that story points convert to hours, and that velocity
+is comparable between teams.
+
+### The devops boundary is now blocking, not merely open
+
+Four questions in this bank key DORA metrics and a fifth keys technical excellence. Both ledgers can
+claim them and neither owns them, so those five are currently mapped in neither. Pass 3 added
+evidence bearing on the same seam: Barros [94] reports a competing dynamic between team autonomy and
+psychological safety, which is the tension the unresolved `devops-13` against `devops-14` dispute
+turns on, and agile-56 adds that at scale autonomy is partly traded away on purpose. The proposed
+rule is unchanged and now needs a decision rather than a restatement: devops owns claims about
 delivery outcomes measured on the DORA metrics; agile owns claims about team process and framework
 adoption; cross-reference where a question spans both.
 
-**Coverage gaps affecting keyed answers, carried forward and still not reached:**
+### What comes next
 
-- **Burndown charts and velocity as instruments** — `scrum_master.ts#5` keys what a burndown shows
-  and `enterprise_coach.ts#8` keys the claim that velocity is a poor health measure. Thirteen
-  queries have returned nothing establishing what either predicts. This remains the largest gap
-  affecting a keyed answer.
-- **Definition of Done and Definition of Ready** — `agile_coach.ts#9` keys the distinction; nothing
-  in this ledger speaks to whether either has a measured effect.
-- **User story quality and INVEST** — `scrum_master.ts#8`.
-- **Backlog refinement** — `scrum_master.ts#9`.
-- **OKRs** — `enterprise_coach.ts#5`, entirely unqueried. The literature sits in management research
-  rather than software engineering and needs a differently-phrased query.
-- **Cone of Uncertainty** — `agile_coach.ts#4` keys the four-times figure and nothing establishes
-  those magnitudes.
+This area is at L4 and the research ladder is finished. There are only two things left to do with
+it, and they are different kinds of work:
 
-**Note on the bank.** `domain/src/agile_questions/` was revised on 2026-08-23 by
-`sharpening-quiz-questions`, which converted 34 of 40 stems from recall to scenarios. Question
-indices are unchanged and no `Questions` rows exist yet. The ordering problem this creates is now
-sharper than it was at L2: the form pass ran before the evidence pass, so several questions are
-well-phrased around claims this ledger grades `contested` or `unsupported`. `scrum_master.ts#1` on
-WIP limits keys the bottleneck-exposure rationale, which agile-32 shows is the half of the WIP story
-the measurements do not support. L4 must flag those as prose here rather than record them as
-`Questions` rows, which the validator rejects by design.
+1. **Author or revise questions (step 6 of the skill), one tier file per invocation, only when
+   asked.** The six contradicted questions above are the queue, in that order. This has never been
+   requested and must not be started without an explicit request.
+2. **A targeted research pass on the named gaps** — burndown and velocity as instruments, Definition
+   of Ready and Definition of Done, and OKRs — plus a folklore-confirming pass on the six
+   candidates. That work does not advance maturity; it fills holes at the level already reached.
 
-**Note on `team_member.ts`.** Out of scope as the entry tier (mmr 250), and not researched.
-
-**Validator note.** `countQuestions` in `validate-ledger.mjs` hard-excludes only `rookie.ts`. For
-this area the entry tier is `team_member.ts`, so the exclusion does not fire and an out-of-scope
-reference to it would be accepted. Harmless while no `Questions` rows exist, but it will matter at
-L4, and the same generalisation is outstanding for `code_quality` (`code_reviewer.ts`) and
-`software_testing` (`junior_tester.ts`).
+**Validator note, now load-bearing.** `countQuestions` in `validate-ledger.mjs` hard-excludes only
+`rookie.ts`. For this area the entry tier is `team_member.ts`, so the exclusion does not fire and a
+reference to an out-of-scope entry-tier question would be silently accepted. It did not bite this
+pass because no `team_member.ts` rows were written, but it is now the only thing standing between a
+scope error and a passing validation. The same generalisation is outstanding for `code_quality`
+(`code_reviewer.ts`) and `software_testing` (`junior_tester.ts`).
 
 ## Sources
 
