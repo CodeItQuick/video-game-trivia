@@ -2,72 +2,83 @@
 
 - **Area:** `agile`
 - **Banks:** `domain/src/agile_questions/{scrum_master,agile_coach,enterprise_coach}.ts`
-- **Maturity:** L1
-- **Passes:** 1
+- **Maturity:** L2
+- **Passes:** 2
 - **Last researched:** 2026-08-24
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| agile-01 | Agile use has a positive effect on both dimensions of project success — efficiency and overall stakeholder satisfaction — across 1,002 projects in multiple industries | | — | [2] | — |
-| agile-02 | Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant | | — | [3] | — |
-| agile-03 | Customer factors and agile process factors predict process efficiency, product quality and stakeholder satisfaction more strongly than other factor groups | | — | [4] | — |
-| agile-04 | Adopting more agile practices in combination correlates with better project outcomes than adopting few | | — | [7] | — |
-| agile-05 | Agile practices improve either a team's response effectiveness or its response efficiency, but not both | | — | [12] | — |
-| agile-06 | Intentional large-scale agile adoption correlates with knowledge sharing, project visibility and coordination effectiveness, and shows no correlation with increased pressure and stress | | — | [8] | — |
-| agile-07 | No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method | | — | [9] | — |
-| agile-08 | Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability | | — | [10] | — |
-| agile-09 | Inspect-and-adapt cycles and iterative development are double-edged: without them most benefits are unrealisable, but excessive execution of them triggers critical issues | | — | [13] | — |
-| agile-10 | Financial effects are not a prominent benefit of agile methods; the benefits accrue mainly to developers, the team, the process, the customer and the product | | — | [13] | — |
-| agile-11 | Scaling agile produces managerial tensions and unintended side effects at the organisational, top-management, middle-management and team levels | | — | [47] | — |
-| agile-12 | Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support | | — | [15] | — |
-| agile-13 | Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events | | — | [17] | — |
-| agile-14 | Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor | | — | [16] | — |
-| agile-15 | The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 studies | | — | [18] | — |
-| agile-16 | Distributed Scrum has no impact, positive or negative, on overall project success | | — | [19] | — |
-| agile-17 | Expert-based estimation — planning poker, analogy and expert judgement — remains the most frequently used approach in agile, with story points the dominant size metric | | — | [20], [23], [24] | — |
-| agile-18 | Planning poker increased over-optimism among inexperienced estimators, while expert groups using it produced estimates closer to actual effort than the statistical combination of their individual estimates | | — | [21] | — |
-| agile-19 | Planning poker improved a team's estimation performance in most cases but increased estimation error in the extreme cases | | — | [22] | — |
-| agile-20 | Agile estimation accuracy does not improve over time, contrary to the claim that short frequent feedback makes teams better estimators | | — | [25] | — |
-| agile-21 | Underestimation is the dominant error direction in agile estimation, and 52% of practitioners believe their estimates are off by 25% or more | | — | [24] | — |
-| agile-22 | Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time | | — | [26] | — |
-| agile-23 | Wideband Delphi produced more accurate estimates than Planning Poker, while Planning Poker was the more efficient of the two | | — | [27] | — |
-| agile-24 | The Sprint Retrospective is the agile practice most likely to be implemented improperly or sacrificed when teams are under delivery pressure | | — | [28] | — |
-| agile-25 | Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve | | — | [29] | — |
-| agile-26 | Retrospective discussions can reflect participants' opinions rather than reality when unsupported by evidence, and some topics recur indefinitely because the team cannot control or resolve them | | — | [30] | — |
-| agile-27 | Teams routinely collect project data but seldom use it systematically in retrospectives, relying instead on memory and anecdote | | — | [31], [32] | — |
-| agile-28 | Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection | | — | [28], [33] | — |
-| agile-29 | A one-hour training intervention on writing SMART action points was insufficient to raise team reflexivity in retrospectives | | — | [34] | — |
-| agile-30 | Only 13% of statements in student retrospectives provided justification for a strategy to be stopped, continued or started | | — | [35] | — |
-| agile-31 | Lower work-in-progress correlates with shorter lead time, consistent with the claim made in the Kanban literature | | — | [36] | — |
-| agile-32 | Work-in-progress also correlates with productivity, which is inconsistent with the claim that lowering WIP above a threshold improves productivity; no published study establishes an optimal WIP limit | | — | [36] | — |
-| agile-33 | The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge | | — | [37] | — |
-| agile-34 | Kanban research is largely descriptive, making the true value of Kanban in software engineering difficult to determine | | — | [38], [39] | — |
-| agile-35 | Negative results about Kanban are essentially absent from the published technical literature | | — | [37] | — |
-| agile-36 | Setting effective work-in-progress limits is among the hardest parts of adopting Kanban, and is a named challenge when scaling it across sites | | — | [40] | — |
-| agile-37 | The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment | | — | [41] | — |
-| agile-38 | Almost 90% of the published large-scale agile transformation literature consists of experience reports rather than academic studies | | — | [41] | — |
-| agile-39 | Company culture, prior agile and lean experience, management support and value unification are key scaling success factors, while resistance to change, aggressive roll-out timeframes, quality assurance concerns and integration with pre-existing non-agile processes are the critical challenges | | — | [42] | — |
-| agile-40 | In a large-scale transformation, team interchangeability can be limited and specialisation may be required; without a common framework and sufficient training and coaching, the implementation lacks common direction | | — | [44] | — |
-| agile-41 | Focusing on initial adoption rather than on normalisation — embedding and sustaining the method — is a main reason large-scale agile transformations fail | | — | [45] | — |
-| agile-42 | About two-thirds of organisational change efforts are judged unsuccessful regardless of the change method used, and agile is unlikely to deliver the expected results for most organisations | | — | [46] | — |
-| agile-43 | Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles | | — | [43] | — |
-| agile-44 | Communication structure and software architecture are aligned in geographically distributed development, and integration is where that alignment breaks down first | | — | [48], [51] | — |
-| agile-45 | The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment | | — | [49] | — |
-| agile-46 | Open-source projects largely do not obey Conway's Law, owing to the scale-free structure of both the module network and the developer network | | — | [50] | — |
-| agile-47 | Among agile teams one organisational structure pattern recurs in over 37% of cases, is characteristic of communities under twelve months old, and carries the highest number of reported architecture smells | | — | [52] | — |
-| agile-48 | A controlled experiment found every treatment group's design ended closer to the ideal architecture than to its own organisational structure, which may contradict Conway's Law | | — | [53] | — |
-| agile-49 | Team autonomy and agile communication contribute to psychological empowerment, which produces innovative team behaviour, which in turn affects project performance | | — | [5] | — |
-| agile-50 | Team autonomy and iterative incremental development are necessary conditions for customer satisfaction rather than merely contributing factors | | — | [6] | — |
-| agile-51 | Management support drives sustained agile usage, mediated serially by agile training, agile mindset and team resilience, and all four are necessary for sustained adoption | | — | [14] | — |
-| agile-52 | Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban | | — | [11] | — |
+| agile-01 | Agile use has a positive effect on both dimensions of project success — efficiency and overall stakeholder satisfaction — across 1,002 projects in multiple industries | strong | — | [2] | — |
+| agile-02 | Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant | moderate | — | [3] | — |
+| agile-03 | Customer factors and agile process factors predict process efficiency, product quality and stakeholder satisfaction more strongly than other factor groups | moderate | — | [4] | — |
+| agile-04 | Adopting more agile practices in combination correlates with better project outcomes than adopting few | moderate | — | [7] | — |
+| agile-05 | Agile practices improve either a team's response effectiveness or its response efficiency, but not both | moderate | — | [12] | — |
+| agile-06 | Intentional large-scale agile adoption correlates with knowledge sharing, project visibility and coordination effectiveness, and shows no correlation with increased pressure and stress | moderate | — | [8] | — |
+| agile-07 | No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method | moderate | — | [9] | — |
+| agile-08 | Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability | moderate | — | [10] | — |
+| agile-09 | Inspect-and-adapt cycles and iterative development are double-edged: without them most benefits are unrealisable, but excessive execution of them triggers critical issues | unsupported | Rests on one 0-citation dissertation [13] with no corroboration returned; a coverage gap, not a negative finding | [13] | — |
+| agile-10 | Financial effects are not a prominent benefit of agile methods; the benefits accrue mainly to developers, the team, the process, the customer and the product | unsupported | Same single source [13]; needs corroboration before anything keys on it | [13] | — |
+| agile-11 | Scaling agile produces managerial tensions and unintended side effects at the organisational, top-management, middle-management and team levels | moderate | Corroborated from three directions: managerial tensions [47], SAFe cost and rigidity [64], and measured autonomy losses [62] | [47] | — |
+| agile-12 | Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support | moderate | One very large validated study (~5,000 developers, 2,000 teams); autonomy and management support are independently corroborated by [17] and [41] | [15] | — |
+| agile-13 | Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events | moderate | — | [17] | — |
+| agile-14 | Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor | moderate | Turnover as a negative is independently corroborated by [17] | [16] | — |
+| agile-15 | The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 studies | moderate | A claim about the state of the evidence rather than about Scrum; the thinness it reports is corroborated by [38] and [81] | [18] | — |
+| agile-16 | Distributed Scrum has no impact, positive or negative, on overall project success | moderate | A case meta-analysis rather than a primary study; no contradicting synthesis returned | [19] | — |
+| agile-17 | Expert-based estimation — planning poker, analogy and expert judgement — remains the most frequently used approach in agile, with story points the dominant size metric | strong | — | [20], [23], [24] | — |
+| agile-18 | Planning poker increased over-optimism among inexperienced estimators, while expert groups using it produced estimates closer to actual effort than the statistical combination of their individual estimates | moderate | Expertise is the boundary. The expert half is corroborated by [55], [56], [57] and [58]; the over-optimism half is a student sample | [21] | — |
+| agile-19 | Planning poker improved a team's estimation performance in most cases but increased estimation error in the extreme cases | moderate | — | [22] | — |
+| agile-20 | Agile estimation accuracy does not improve over time, contrary to the claim that short frequent feedback makes teams better estimators | contested | Contradicted by [61], where estimation and planning skill improved sprint on sprint under Team Estimation Game; the technique may be the moderator | [25] | — |
+| agile-21 | Underestimation is the dominant error direction in agile estimation, and 52% of practitioners believe their estimates are off by 25% or more | contested | Contradicted by [55] and [57], which found group estimates unbiased with the typical task perfectly on target | [24] | — |
+| agile-22 | Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time | moderate | — | [26] | — |
+| agile-23 | Wideband Delphi produced more accurate estimates than Planning Poker, while Planning Poker was the more efficient of the two | contested | Directly contradicted by [59], which found Planning Poker more accurate than Wideband Delphi in two industrial cases | [27] | — |
+| agile-24 | The Sprint Retrospective is the agile practice most likely to be implemented improperly or sacrificed when teams are under delivery pressure | moderate | — | [28] | — |
+| agile-25 | Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve | strong | — | [29] | — |
+| agile-26 | Retrospective discussions can reflect participants' opinions rather than reality when unsupported by evidence, and some topics recur indefinitely because the team cannot control or resolve them | moderate | Follow-through inconsistency independently corroborated by [78] | [30] | — |
+| agile-27 | Teams routinely collect project data but seldom use it systematically in retrospectives, relying instead on memory and anecdote | strong | — | [31], [32] | — |
+| agile-28 | Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection | strong | Includes a randomised controlled experiment [75] and an automated-feedback case study [76], not only qualitative reports | [28], [33] | — |
+| agile-29 | A one-hour training intervention on writing SMART action points was insufficient to raise team reflexivity in retrospectives | unsupported | A single 0-citation thesis; the negative result is plausible but uncorroborated | [34] | — |
+| agile-30 | Only 13% of statements in student retrospectives provided justification for a strategy to be stopped, continued or started | moderate | Undergraduate sample; industry comparison not established | [35] | — |
+| agile-31 | Lower work-in-progress correlates with shorter lead time, consistent with the claim made in the Kanban literature | strong | Supported by Little's law [69], an industrial case [67], simulation [70] and the measured correlation in [36] | [36] | — |
+| agile-32 | Work-in-progress also correlates with productivity, which is inconsistent with the claim that lowering WIP above a threshold improves productivity; no published study establishes an optimal WIP limit | moderate | No longer single-source: [66] independently measured a positive WIP-throughput correlation of 0.4 across teams | [36] | — |
+| agile-33 | The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge | strong | — | [37] | — |
+| agile-34 | Kanban research is largely descriptive, making the true value of Kanban in software engineering difficult to determine | strong | — | [38], [39] | — |
+| agile-35 | Negative results about Kanban are essentially absent from the published technical literature | moderate | A methodological observation rather than a measured result; no contradiction returned | [37] | — |
+| agile-36 | Setting effective work-in-progress limits is among the hardest parts of adopting Kanban, and is a named challenge when scaling it across sites | strong | — | [40] | — |
+| agile-37 | The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment | strong | — | [41] | — |
+| agile-38 | Almost 90% of the published large-scale agile transformation literature consists of experience reports rather than academic studies | strong | Independently corroborated by [81], which found 47 of 52 SAFe adoption cases came from grey literature | [41] | — |
+| agile-39 | Company culture, prior agile and lean experience, management support and value unification are key scaling success factors, while resistance to change, aggressive roll-out timeframes, quality assurance concerns and integration with pre-existing non-agile processes are the critical challenges | strong | — | [42] | — |
+| agile-40 | In a large-scale transformation, team interchangeability can be limited and specialisation may be required; without a common framework and sufficient training and coaching, the implementation lacks common direction | moderate | The "cooking recipe" failure mode is independently corroborated by [85] | [44] | — |
+| agile-41 | Focusing on initial adoption rather than on normalisation — embedding and sustaining the method — is a main reason large-scale agile transformations fail | moderate | Corroborated by [83], where 80% used SAFe yet were still mid-transformation years later | [45] | — |
+| agile-42 | About two-thirds of organisational change efforts are judged unsuccessful regardless of the change method used, and agile is unlikely to deliver the expected results for most organisations | moderate | Drawn from the general organisational-change literature rather than software-specific measurement | [46] | — |
+| agile-43 | Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles | strong | — | [43] | — |
+| agile-44 | Communication structure and software architecture are aligned in geographically distributed development, and integration is where that alignment breaks down first | moderate | — | [48], [51] | — |
+| agile-45 | The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment | moderate | — | [49] | — |
+| agile-46 | Open-source projects largely do not obey Conway's Law, owing to the scale-free structure of both the module network and the developer network | moderate | — | [50] | — |
+| agile-47 | Among agile teams one organisational structure pattern recurs in over 37% of cases, is characteristic of communities under twelve months old, and carries the highest number of reported architecture smells | moderate | — | [52] | — |
+| agile-48 | A controlled experiment found every treatment group's design ended closer to the ideal architecture than to its own organisational structure, which may contradict Conway's Law | unsupported | The authors state the result is inconclusive owing to the small scale of the pilot; it cannot bear weight either way | [53] | — |
+| agile-49 | Team autonomy and agile communication contribute to psychological empowerment, which produces innovative team behaviour, which in turn affects project performance | moderate | Autonomy as a factor is independently corroborated by [15] and [17] | [5] | — |
+| agile-50 | Team autonomy and iterative incremental development are necessary conditions for customer satisfaction rather than merely contributing factors | unsupported | A single 0-citation source making a strong necessary-condition claim; needs replication | [6] | — |
+| agile-51 | Management support drives sustained agile usage, mediated serially by agile training, agile mindset and team resilience, and all four are necessary for sustained adoption | moderate | Management support is independently corroborated by [41], [42] and [15] | [14] | — |
+| agile-52 | Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban | strong | — | [11] | — |
+| agile-53 | SAFe is the most widely adopted agile scaling framework | strong | — | [79], [83], [85] | — |
+| agile-54 | The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams | strong | — | [79], [80], [82], [83] | — |
+| agile-55 | Adopting SAFe produces large productivity gains in every team | folklore | Claimed by the framework's own authors and contradicted by the only multi-organisation survey to test the perception: across 154 respondents in three organisations, lack of productivity, focus and efficiency were the most commonly reported drawbacks | [82] | — |
+| agile-56 | Coordinating at scale requires teams to give up some autonomy; adopting SAFe brings both gains (better overview, better long-term decisions, giving and receiving help) and losses (limited feature choice, enforced refinement) | moderate | — | [62] | — |
+| agile-57 | SAFe is demanding in effort and cost, and is effective only where the organisation invests substantially in training, coaching and time for the framework to be absorbed | moderate | — | [64], [84], [86] | — |
+| agile-58 | Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices | moderate | — | [83], [86] | — |
+| agile-59 | Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management | moderate | The one study demonstrating the effect [73] also required a dedicated facilitator; without that scaffolding, follow-through on formulated actions is inconsistent [78] | [73], [74] | — |
+| agile-60 | Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates | strong | — | [21], [55], [56], [57], [58] | — |
+| agile-61 | Planning poker does not outperform individual expert estimation of the same tasks | moderate | This is a different comparison from agile-60: individual experts estimating control tasks in the same project reached accuracy similar to the planning-poker group [55] | [55] | — |
+| agile-62 | Lean practices applied to software development outperform non-lean approaches on most performance outcomes | moderate | — | [67], [68] | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-08-24 | L1 | 7 | 52 claims, ungraded |
+| 2 | 2026-08-24 | L2 | 4 | 52 claims graded, 10 claims added, 33 sources added |
 
 ### Queries already run
 
@@ -80,74 +91,96 @@ Verbatim, so a later pass can target what these did not reach.
 - `large-scale agile transformation challenges success factors empirical study`
 - `Kanban work in progress limits flow software teams empirical study`
 - `Conway's law organizational structure mirrors software architecture empirical study`
+- `group estimation planning poker versus individual expert judgement accuracy bias`
+- `limiting work in progress improves throughput productivity software development teams`
+- `retrospective action items implemented improve subsequent team performance software`
+- `SAFe Scaled Agile Framework adoption reported outcomes benefits evaluation`
 
 ## Open gaps
 
-**Grade first at L2: the estimation cluster, agile-17 through agile-23.** It is the densest
-concentration of genuine disagreement in this ledger and the one the bank leans on most —
-`scrum_master.ts` keys Planning Poker and `agile_coach.ts` keys T-shirt sizing and the Cone of
-Uncertainty. Planning poker increased over-optimism in one study [21] and increased error in the
-extreme cases in another [22], while a third finds estimation accuracy does not improve with
-experience at all [25]. L2 must decide whether the honest grade for "planning poker improves
-estimates" is `moderate`, `contested`, or something closer to `folklore` once the moderating effect
-of estimator expertise is accounted for.
+**The L3 bounding pass should start with the estimation cluster.** It is now the best-understood
+part of this ledger and the boundary is nearly visible. Three separate comparisons were being
+conflated at L1 and are now separated:
 
-**Second priority: the Kanban WIP pair, agile-31 and agile-32.** These come from the same study [36]
-and point in opposite directions — lower WIP shortens lead time, which the literature predicts, but
-WIP also correlates with productivity, which it does not. The author states plainly that no
-published work establishes an optimal WIP limit. `scrum_master.ts#1` asks what a WIP limit does, and
-its keyed answer currently asserts the bottleneck-exposure rationale without qualification.
+- Planning poker beats **mechanically averaging the same group's individual estimates** — agile-60,
+  `strong`, four independent studies.
+- Planning poker does **not** beat **individual expert estimation of the same tasks** — agile-61,
+  `moderate`, from the control-task arm of the same study.
+- Planning poker against **other group techniques** is unsettled — agile-23 is `contested` because
+  two industrial studies reach opposite conclusions about Wideband Delphi, and agile-22 finds
+  Bucket System and Affinity equally accurate at half the time.
 
-**Overlap with `docs/research/practice/devops.md` must be resolved before either area advances.**
-The devops ledger already holds claims this bank's questions rest on, and they are not duplicated
-here on purpose:
+What L3 must establish is which of these a question should be keyed against. "Planning poker
+improves estimates" is true of one comparison and false of another, and the bank does not currently
+distinguish them.
 
-- **DORA metrics** — `agile_coach.ts` questions 1, 2 and 7 and `scrum_master.ts#4` are all DORA.
-  Those belong to `devops-01`, `devops-02` and `devops-22`. Do not re-enumerate them here.
-- **Psychological safety** — `agile_coach.ts#3`. Covered by `devops-13`, `devops-14`, `devops-16`
-  and `devops-19`, including the unresolved contradiction about whether autonomy promotes it.
-  Note that `agile-49` and `agile-50` in this ledger reach the same territory from the agile
-  literature and *agree* that autonomy matters, which is evidence bearing on the devops dispute.
-  An L2 pass on either area should read the other's autonomy claims.
-- **Technical excellence and delivery speed** — `enterprise_coach.ts#10`. Adjacent to `devops-04`
-  on technical debt, which is `contested`.
+**Second: the two remaining contested pairs.**
 
-A decision is needed on which ledger owns each of these. The cheapest rule is that devops owns any
-claim about *delivery outcomes measured on the DORA metrics*, and agile owns claims about *team
-process and framework adoption*, with cross-references where a question spans both.
+- **agile-20 vs agile-21** — whether estimation accuracy improves with experience, and whether
+  agile estimates are systematically optimistic. Cao finds no improvement over time; Poženel finds
+  skill improving sprint on sprint under a different technique. Moløkken-Østvold twice found group
+  estimates *unbiased*, against Usman's survey finding underestimation dominant. The likely
+  moderator is whether the measurement is of perception or of outcome, and L3 should test that.
+- **agile-45 through agile-48** — Conway's Law. Supported in distributed development, reported not
+  to hold in open source, and a controlled experiment graded `unsupported` because its own authors
+  call it inconclusive. `enterprise_coach.ts#3` keys the mirroring claim without qualification.
 
-**What the seven queries did not reach:**
+**The first `folklore` claim in this ledger is agile-55**, and it is worth protecting. The SAFe
+literature reports transparency and collaboration benefits consistently (agile-54, `strong`), while
+the productivity gains the framework's own authors claim were the *most commonly reported drawback*
+in the only multi-organisation survey to measure the perception. That asymmetry is exactly what a
+distractor should be built from, and it is the only graded folklore this area currently has. The
+grading rubric asks for at least one folklore distractor per authored question, so L3 should look
+for more — candidates worth targeting are "story points convert to hours", "velocity is comparable
+between teams", and "a team that holds all the Scrum events is doing Scrum".
 
-- **Definition of Done and Definition of Ready** — `agile_coach.ts#9` keys the DoR/DoD distinction
-  and nothing here speaks to whether either practice has a measured effect. Needs a dedicated query.
-- **User story quality and INVEST** — `scrum_master.ts#8` keys what makes a story well-formed.
-  Ramesh [10] covers agile requirements engineering broadly but not story structure.
-- **Backlog refinement** — `scrum_master.ts#9`. No query touched it.
-- **Burndown charts and velocity as instruments** — `scrum_master.ts#5` keys what a burndown shows.
-  Nothing returned addresses whether burndown or velocity predict anything, which matters because
-  `enterprise_coach.ts#8` keys the claim that velocity is a poor health measure.
-- **OKRs** — `enterprise_coach.ts#5`. Entirely unqueried; OKR literature sits mostly in management
-  research rather than software engineering and may need a differently-phrased query.
-- **SAFe and LeSS as named frameworks** — Edison [43] compares them but the search did not reach
-  outcome evidence for either individually. `enterprise_coach.ts` has three questions resting on
-  this (1, 2 and 6), making it the largest single uncovered area in the in-scope bank.
-- **Cone of Uncertainty** — `agile_coach.ts#4` keys the 4x figure. Cao [25] bears on estimation over
-  time but nothing returned establishes the cone's specific magnitudes.
+**Five claims are `unsupported` and none of them may be used in any role.** agile-09, agile-10 and
+agile-50 each rest on a single 0-citation source; agile-29 and agile-48 rest on studies whose own
+authors describe the result as inconclusive. These are coverage gaps, not findings. Two of them —
+agile-09 on inspect-and-adapt being double-edged, and agile-50 on autonomy as a necessary condition
+— are interesting enough to be worth a dedicated L3 query rather than being left as they are.
+
+**The devops overlap is still undecided and now matters more.** This ledger's autonomy claims
+(agile-12, agile-49, agile-56) all now carry grades, and they bear directly on the unresolved
+`devops-13` versus `devops-14` dispute about whether autonomy promotes psychological safety. The
+agile evidence sides with autonomy mattering, and agile-56 adds a boundary neither devops claim has:
+at scale, autonomy is partly *traded away* on purpose. A ruling is needed on which ledger owns
+these. The proposed rule stands: devops owns claims about delivery outcomes measured on the DORA
+metrics; agile owns claims about team process and framework adoption; cross-reference where a
+question spans both.
+
+**Still not reached, carried forward from pass 1:**
+
+- **Definition of Done and Definition of Ready** — `agile_coach.ts#9` keys the distinction and
+  nothing in this ledger speaks to whether either has a measured effect.
+- **User story quality and INVEST** — `scrum_master.ts#8`.
+- **Backlog refinement** — `scrum_master.ts#9`.
+- **Burndown charts and velocity as instruments** — `scrum_master.ts#5` keys what a burndown shows,
+  and `enterprise_coach.ts#8` keys the claim that velocity is a poor health measure. Nothing
+  returned across eleven queries establishes what either predicts. This is now the largest gap
+  affecting a keyed answer.
+- **OKRs** — `enterprise_coach.ts#5`, entirely unqueried; the literature sits in management research
+  rather than software engineering and needs a differently-phrased query.
+- **LeSS specifically** — pass 2 filled the SAFe gap but LeSS is still only covered comparatively
+  through agile-43. `enterprise_coach.ts#6` asks LeSS against SAFe directly.
+- **Cone of Uncertainty** — `agile_coach.ts#4` keys the four-times figure and nothing establishes
+  those magnitudes.
 
 **Note on the bank.** `domain/src/agile_questions/` was revised on 2026-08-23 by
 `sharpening-quiz-questions`, which converted 34 of 40 stems from recall to scenarios. Question
-indices are unchanged and no `Questions` rows exist yet, so nothing here is invalidated. But several
-revised questions now assert practice claims rather than defining terms — `enterprise_coach.ts#8` on
-velocity as a health metric and `enterprise_coach.ts#10` on technical excellence are the clearest —
-so the L4 mapping pass should read those against this ledger with particular care.
+indices are unchanged and no `Questions` rows exist yet. Note the ordering problem this creates: the
+form pass ran before the evidence pass, so several questions are now well-phrased around claims this
+ledger grades `contested` or `unsupported`. `scrum_master.ts#1` on WIP limits keys the
+bottleneck-exposure rationale, which agile-32 shows is the half of the WIP story the measurements do
+not support. The L4 mapping pass will need to flag those rather than record them.
 
 **Note on `team_member.ts`.** Out of scope as the entry tier (mmr 250), and not researched.
 
 **Validator note.** `countQuestions` in `validate-ledger.mjs` hard-excludes only `rookie.ts`. For
 this area the entry tier is `team_member.ts`, so the exclusion does not fire and an out-of-scope
-reference to it would be accepted. Harmless at L1 with no `Questions` rows, but the same
-generalisation this needs is already outstanding for `code_quality` (`code_reviewer.ts`) and
-`software_testing` (`junior_tester.ts`).
+reference to it would be accepted. Harmless while no `Questions` rows exist, but the same
+generalisation is outstanding for `code_quality` (`code_reviewer.ts`) and `software_testing`
+(`junior_tester.ts`).
 
 ## Sources
 
@@ -205,3 +238,36 @@ generalisation this needs is already outstanding for `code_quality` (`code_revie
 52. [On the Relationship Between Organizational Structure Patterns and Architecture in Agile Teams](https://consensus.app/papers/details/9127e732b852507892c2bacf8b2cd1f9/?utm_source=claude_desktop) (D. Tamburri et al., 2023, 10 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3150415)
 53. [Impact of Communication Structure on System Design: Towards a Controlled Test of Conway's Law](https://consensus.app/papers/details/3b8affa5ea325c389b7ecad6a605b1c1/?utm_source=claude_desktop) (K. L. Blatter et al., 2013, 4 citations, 2013 3rd International Workshop on Replication in Empirical Software Engineering Research, DOI: 10.1109/reser.2013.13)
 54. [Relationships Between Communication Structure and Software Architecture: An Empirical Investigation of the Conway's Law at the Federal University of Pernambuco](https://consensus.app/papers/details/33d1573b98595615a3e1404ef66a717a/?utm_source=claude_desktop) (Anderson M. De Santana et al., 2013, 11 citations, 2013 3rd International Workshop on Replication in Empirical Software Engineering Research, DOI: 10.1109/reser.2013.18)
+55. [Using planning poker for combining expert estimates in software projects](https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop) (Kjetil Moløkken-Østvold et al., 2008, 109 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2008.03.058)
+56. [Combining Estimates with Planning Poker--An Empirical Study](https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop) (Kjetil Moløkken-Østvold et al., 2007, 38 citations, 2007 Australian Software Engineering Conference (ASWEC 07), DOI: 10.1109/aswec.2007.15)
+57. [Group Processes in Software Effort Estimation](https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop) (Kjetil Moløkken-Østvold et al., 2004, 75 citations, Empirical Software Engineering, DOI: 10.1023/b:emse.0000039882.39206.5a)
+58. [Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus](https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop) (T. Gandomani et al., 2019, 25 citations, 2019 5th Conference on Knowledge Based Engineering and Innovation (KBEI), DOI: 10.1109/kbei.2019.8734960)
+59. [A case study research on software cost estimation using experts estimates, Wideband Delphi, and Planning Poker technique](https://consensus.app/papers/details/4e4b2d86790758eb95cb74e46f5f8cc1/?utm_source=claude_desktop) (T. Gandomani et al., 2014, 20 citations, Unknown Journal)
+60. [A Comparative Analysis of Popular Software Effort Estimation Techniques](https://consensus.app/papers/details/fb794b13bc4a572fbaba37662a140318/?utm_source=claude_desktop) (M. Awais et al., 2023, 1 citations, 2023 International Conference on IT and Industrial Technologies (ICIT), DOI: 10.1109/icit59216.2023.10335868)
+61. [A comparison of the planning poker and team estimation game: a case study in software development capstone project course](https://consensus.app/papers/details/a1a43c54e9cc5a24b7304cb38c929239/?utm_source=claude_desktop) (Marko Poženel et al., 2019, 5 citations, International Journal of Engineering Education)
+62. [Changes to team autonomy in large-scale software development: a multiple case study of Scaled Agile Framework (SAFe) implementations](https://consensus.app/papers/details/791e811a9cb9530d83db5b9ef6442a09/?utm_source=claude_desktop) (Tomas Gustavsson et al., 2022, 26 citations, International Journal of Information Systems and Project Management, DOI: 10.12821/ijispm100102)
+63. [The Benefits and Challenges of Planning Poker in Software Development: Comparison Between Theory and Practice](https://consensus.app/papers/details/a72234aeffed5e469f037609d8b105e2/?utm_source=claude_desktop) (Zhaoyang Zhang, 2017, 2 citations, Unknown Journal)
+64. [Issues in the Adoption of the Scaled Agile Framework](https://consensus.app/papers/details/c95f0b7ce1c05fe5ab740d726cf8f3f5/?utm_source=claude_desktop) (P. Ciancarini et al., 2022, 22 citations, 2022 IEEE/ACM 44th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), DOI: 10.1145/3510457.3513028)
+65. [Playing Planning Poker in Crowds: Human Computation of Software Effort Estimates](https://consensus.app/papers/details/d5b1712b40c95ffb9f5a44b470a150b3/?utm_source=claude_desktop) (Mohammed Alhamed et al., 2021, 16 citations, 2021 IEEE/ACM 43rd International Conference on Software Engineering (ICSE), DOI: 10.1109/icse43902.2021.00014)
+66. [Does Limit on Work-In-Progress (WIP) in Software Development Matter?](https://consensus.app/papers/details/a33a1767572c503f82dc52da000768ae/?utm_source=claude_desktop) (T. Skeie, 2014, 4 citations, Unknown Journal)
+67. [Lean Software Management: BBC Worldwide Case Study](https://consensus.app/papers/details/3b368f94256d5e2ba96470a4c8aba00e/?utm_source=claude_desktop) (Peter J. Middleton et al., 2012, 119 citations, IEEE Transactions on Engineering Management, DOI: 10.1109/tem.2010.2081675)
+68. [Lean principles, learning, and knowledge work: Evidence from a software services provider](https://consensus.app/papers/details/a4bf28a09c3b50cbb3cde1a28a8abf1d/?utm_source=claude_desktop) (Bradley R. Staats et al., 2011, 384 citations, Journal of Operations Management, DOI: 10.1016/j.jom.2010.11.005)
+69. [Making Architecture Visible to Improve Flow Management in Lean Software Development](https://consensus.app/papers/details/f5d6469710be5c8ba1aceda79e5cfcbf/?utm_source=claude_desktop) (R. Nord et al., 2012, 43 citations, IEEE Software, DOI: 10.1109/ms.2012.109)
+70. [Simulation of software maintenance process, with and without a work‐in‐process limit](https://consensus.app/papers/details/38a74fb0918a5dd78163997b5f55850b/?utm_source=claude_desktop) (G. Concas et al., 2013, 32 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.1599)
+71. [An Approach to Optimizing Kanban Board Workflow and Shortening the Project Management Plan](https://consensus.app/papers/details/338fc6bd282255c8be4234bb001b26cc/?utm_source=claude_desktop) (Nadja Damij et al., 2021, 16 citations, IEEE Transactions on Engineering Management, DOI: 10.1109/tem.2021.3120984)
+72. [Systems Thinking Approach to Implementing Kanban: A case study](https://consensus.app/papers/details/39371d1ed2df5bd384890e3b7a03dbb2/?utm_source=claude_desktop) (Mali Senapathi et al., 2020, 31 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.2322)
+73. [The impact of project retrospectives on process improvement initiatives: A case study](https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop) (D. Hayes et al., 2011, 1 citations, 2011 IEEE Long Island Systems, Applications and Technology Conference, DOI: 10.1109/lisat.2011.5784234)
+74. [Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning](https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop) (Alf Magnus Stålesen et al., 2015, 3 citations, Unknown Journal)
+75. [Retrospector: Rapid collaborative reflection to improve collaborative practices](https://consensus.app/papers/details/efccf9638730524d846f89b696ab9031/?utm_source=claude_desktop) (Soya Park et al., 2023, 11 citations, Proceedings of the ACM on Human-Computer Interaction, DOI: 10.1145/3610084)
+76. [Behavior-Driven Dynamics in Agile Development: The Effect of Fast Feedback on Teams](https://consensus.app/papers/details/cae806ada749576a8a70a842e8646e71/?utm_source=claude_desktop) (Fabian Kortum et al., 2019, 20 citations, 2019 IEEE/ACM International Conference on Software and System Processes (ICSSP), DOI: 10.1109/icssp.2019.00015)
+77. [Learning in the Large - An Exploratory Study of Retrospectives in Large-Scale Agile Development](https://consensus.app/papers/details/462e565b0119532e8602670fff9def11/?utm_source=claude_desktop) (Torgeir Dingsøyr et al., 2018, 23 citations, ArXiv, DOI: 10.1007/978-3-319-91602-6_13)
+78. [The Role of the Retrospective Meetings in Detecting, Refactoring and Monitoring Community Smells: A Qualitative Study](https://consensus.app/papers/details/5d4d0892ea7b5395ab7d3466a804648d/?utm_source=claude_desktop) (Carlos Dantas et al., 2025, 0 citations, 2025 IEEE/ACM 18th International Conference on Cooperative and Human Aspects of Software Engineering (CHASE), DOI: 10.1109/chase66643.2025.00021)
+79. [Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners](https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop) (Abheeshta Putta et al., 2021, 16 citations, Proceedings of the 15th ACM / IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM), DOI: 10.1145/3475716.3475788)
+80. [Benefits and Challenges of Adopting SAFe - An Empirical Survey](https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop) (Abheeshta Putta et al., 2021, 10 citations, Unknown Journal, DOI: 10.1007/978-3-030-78098-2_11)
+81. [Benefits and Challenges of Adopting the Scaled Agile Framework (SAFe): Preliminary Results from a Multivocal Literature Review](https://consensus.app/papers/details/1a0ca28ff22d5d20a402f0a456378ed1/?utm_source=claude_desktop) (Abheeshta Putta et al., 2018, 64 citations, Unknown Journal, DOI: 10.1007/978-3-030-03673-7_24)
+82. [Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development](https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop) (Tomas Gustavsson et al., 2019, 6 citations, Unknown Journal)
+83. [SAFe Adoptions in Finland: A Survey Research](https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop) (M. Laanti et al., 2019, 22 citations, Unknown Journal, DOI: 10.1007/978-3-030-30126-2_10)
+84. [Adopting SAFe to Scale Agile in a Globally Distributed Organization](https://consensus.app/papers/details/d9a4f80675e958c79d4bfb7f9b996a0d/?utm_source=claude_desktop) (M. Paasivaara, 2017, 106 citations, 2017 IEEE 12th International Conference on Global Software Engineering (ICGSE), DOI: 10.1109/icgse.2017.15)
+85. [Evolution of the Agile Scaling Frameworks](https://consensus.app/papers/details/fcb0d174062d54a981e60b0e719bf430/?utm_source=claude_desktop) (Ömer Uludağ et al., 2021, 23 citations, Unknown Journal, DOI: 10.1007/978-3-030-78098-2_8)
+86. [Scaling Agile across the Global Organization: An Early Stage Industrial SAFe Self-Assessment](https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop) (M. Razzak et al., 2018, 19 citations, 2018 IEEE/ACM 13th International Conference on Global Software Engineering (ICGSE), DOI: 10.1145/3196369.3196373)
+87. [SAFe transformation in a large financial corporation](https://consensus.app/papers/details/00f40386dcbe5b2c9d583120cfb2ee9e/?utm_source=claude_desktop) (Abheeshta Putta et al., 2023, 6 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10420-w)
