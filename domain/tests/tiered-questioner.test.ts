@@ -28,39 +28,39 @@ function makeQuestioner() {
 }
 
 describe('TieredQuestioner', () => {
-    it('displayCategory() returns hard label at start (starts at hard)', () => {
+    it('displayCategory() returns easy label at start (starts at easy)', () => {
         const q = makeQuestioner();
-        expect(q.displayCategory()).toBe('Hard Label');
+        expect(q.displayCategory()).toBe('Easy Label');
     });
 
-    it('getAnswerCount() returns 6 at hard difficulty (starting difficulty)', () => {
+    it('getAnswerCount() returns 4 at easy difficulty (starting difficulty)', () => {
         const q = makeQuestioner();
-        expect(q.getAnswerCount()).toBe(6);
+        expect(q.getAnswerCount()).toBe(4);
     });
 
-    it('onAnswerResult(2, 0) increases difficulty from hard to extreme and signals resetCorrect', () => {
+    it('onAnswerResult(2, 0) increases difficulty from easy to medium and signals resetCorrect', () => {
         const q = makeQuestioner();
         const result = q.onAnswerResult(2, 0);
         expect(result.resetCorrect).toBe(true);
         expect(result.resetWrong).toBe(false);
-        expect(q.displayCategory()).toBe('Extreme Label');
+        expect(q.displayCategory()).toBe('Medium Label');
     });
 
-    it('onAnswerResult(0, 3) decreases difficulty from hard to medium and signals resetWrong', () => {
+    it('onAnswerResult(0, 3) stays at easy, the lowest difficulty, and signals resetWrong', () => {
         const q = makeQuestioner();
         const result = q.onAnswerResult(0, 3);
         expect(result.resetCorrect).toBe(false);
         expect(result.resetWrong).toBe(true);
-        expect(q.displayCategory()).toBe('Medium Label');
+        expect(q.displayCategory()).toBe('Easy Label');
     });
 
-    it('getAnswerCount() returns 4 after dropping to easy difficulty', () => {
+    it('getAnswerCount() returns 6 after climbing to hard difficulty', () => {
         const q = makeQuestioner();
-        // hard → medium → easy (two drops of 3 wrong each)
-        q.onAnswerResult(0, 3);
-        q.onAnswerResult(0, 3);
-        expect(q.getAnswerCount()).toBe(4);
-        expect(q.displayCategory()).toBe('Easy Label');
+        // easy → medium → hard (two climbs of 2 correct each)
+        q.onAnswerResult(2, 0);
+        q.onAnswerResult(2, 0);
+        expect(q.getAnswerCount()).toBe(6);
+        expect(q.displayCategory()).toBe('Hard Label');
     });
 
     it('totalQuestionsNeeded is 10', () => {

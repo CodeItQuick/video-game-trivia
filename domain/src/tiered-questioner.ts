@@ -22,7 +22,7 @@ export class TieredQuestioner implements IQuestioner {
     private extreme: Question[] = [];
     private currentQuestionIdxOrdering = 0;
     private currentQuestion?: Question;
-    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'hard';
+    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;

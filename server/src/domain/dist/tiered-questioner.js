@@ -9,7 +9,7 @@ class TieredQuestioner {
     extreme = [];
     currentQuestionIdxOrdering = 0;
     currentQuestion;
-    currentQuestionDifficulty = 'hard';
+    currentQuestionDifficulty = 'easy';
     categoryLabels;
     totalQuestionsNeeded = 10;
     randIdx = [

@@ -64,10 +64,10 @@ describe('The test environment', () => {
 
         game.correctAnswer();
 
-        // After first correct answer, still at Senior Developer
-        // After second correct (2 in a row for Chet), difficulty moved to Staff Developer
-        // But Pat is a different player, so Pat starts fresh at Senior Developer
-        expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Senior Developer`);
+        // After first correct answer, still at Junior Developer
+        // After second correct (2 in a row for Chet), difficulty moved to Mid-Level Developer
+        // But Pat is a different player, so Pat starts fresh at Junior Developer
+        expect(consoleWrapper.getMessages()[8]).to.be.eq(`The category is Junior Developer`);
         expect(consoleWrapper.getMessages()[10]).to.be.eq("Answer was correct!!!!");
         expect(consoleWrapper.getMessages()[11]).to.include("Pat now has 1/1 correct answers");
         expect(consoleWrapper.getMessages()[11]).to.include("MMR:");
@@ -234,9 +234,9 @@ describe('The test environment', () => {
 
             // MMR should have increased from 2000
             expect(currentPlayer?.mmr).to.be.greaterThan(startingMmr);
-            // Game starts at Senior Developer (hard) - questions range from 250-300 MMR
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 250);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 300);
+            // Game starts at Junior Developer (easy) - questions range from 40-60 MMR
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr + 40);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr + 60);
         });
 
         it('should deduct 50% MMR penalty when player answers incorrectly', () => {
@@ -249,10 +249,10 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
             expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
-            // Game starts at Senior Developer (250-300 MMR)
-            // Penalty is 50% of question MMR, so 125-150 penalty
-            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 150);
-            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 125);
+            // Game starts at Junior Developer (40-60 MMR)
+            // Penalty is 50% of question MMR, so 20-30 penalty
+            expect(currentPlayer?.mmr).to.be.at.least(startingMmr - 30);
+            expect(currentPlayer?.mmr).to.be.at.most(startingMmr - 20);
         });
 
         it('should award different MMR for different difficulty questions', () => {
@@ -262,22 +262,22 @@ describe('The test environment', () => {
             const currentPlayer = game.currentPlayer();
             const startingMmr = currentPlayer?.mmr || 2000;
 
-            // Get a Senior Developer question (starting difficulty)
+            // Get a Junior Developer question (starting difficulty)
             game.askQuestion();
             game.correctAnswer();
-            const mmrAfterSenior = currentPlayer?.mmr || 2000;
-            const seniorGain = mmrAfterSenior - startingMmr;
+            const mmrAfterJunior = currentPlayer?.mmr || 2000;
+            const juniorGain = mmrAfterJunior - startingMmr;
 
-            // Get 2 correct to move to Staff Developer (extreme)
+            // Get 2 correct to move to Mid-Level Developer (medium)
             game.askQuestion();
             game.correctAnswer();
             game.askQuestion();
             game.correctAnswer();
-            const mmrAfterStaff = currentPlayer?.mmr || 2000;
-            const staffGain = mmrAfterStaff - mmrAfterSenior;
+            const mmrAfterMid = currentPlayer?.mmr || 2000;
+            const midGain = mmrAfterMid - mmrAfterJunior;
 
-            // Staff developer questions should award more than Senior (350-385 vs 250-300)
-            expect(staffGain).to.be.greaterThan(seniorGain);
+            // Mid-Level questions should award more than Junior (145-185 vs 40-60)
+            expect(midGain).to.be.greaterThan(juniorGain);
         });
         it('should accumulate MMR correctly over multiple correct answers', () => {
             const consoleWrapper = new ConsoleWrapper();
@@ -289,8 +289,8 @@ describe('The test environment', () => {
             const startingMmr = 2000;
 
             // Answer 3 questions correctly
-            // First 2 at Senior Developer (250-300 each)
-            // After 2 correct, moves to Staff Developer (350-385)
+            // First 2 at Junior Developer (40-60 each)
+            // After 2 correct, moves to Mid-Level Developer (145-185)
             for (let i = 0; i < 3; i++) {
                 game.askQuestion();
                 game.correctAnswer();
@@ -300,9 +300,9 @@ describe('The test environment', () => {
 
             // Should have gained MMR from all 3 questions
             expect(finalMmr).to.be.greaterThan(startingMmr);
-            // Minimum: 2*250 + 350 = 850, Maximum: 2*300 + 385 = 985
-            expect(finalMmr).to.be.at.least(startingMmr + 850);
-            expect(finalMmr).to.be.at.most(startingMmr + 985);
+            // Minimum: 2*40 + 145 = 225, Maximum: 2*60 + 185 = 305
+            expect(finalMmr).to.be.at.least(startingMmr + 225);
+            expect(finalMmr).to.be.at.most(startingMmr + 305);
         });
 
         it('should track correct answers count independently of MMR', () => {
@@ -335,20 +335,20 @@ describe('The test environment', () => {
 
             const currentPlayer = game.currentPlayer();
 
-            // Answer 2 questions correctly to move from Senior to Staff Developer
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
+            // Answer 6 questions correctly to climb Junior -> Mid-Level -> Senior -> Staff Developer
+            for (let i = 0; i < 6; i++) {
+                game.askQuestion();
+                game.correctAnswer();
+            }
 
-            const mmrAfter2Correct = currentPlayer?.mmr || 2000;
+            const mmrAfter6Correct = currentPlayer?.mmr || 2000;
 
             // Now at Staff Developer difficulty
             game.askQuestion();
             game.correctAnswer();
 
             const mmrAfterStaff = currentPlayer?.mmr || 2000;
-            const staffGain = mmrAfterStaff - mmrAfter2Correct;
+            const staffGain = mmrAfterStaff - mmrAfter6Correct;
 
             // Staff developer questions should award significantly more (350-385 MMR range)
             expect(staffGain).to.be.at.least(350);
@@ -371,10 +371,10 @@ describe('The test environment', () => {
                 const finalMmr = currentPlayer?.mmr || 2000;
                 const mmrGained = finalMmr - startingMmr;
 
-                // Should gain approximately 50% of the question's MMR (125-150 for Senior Developer)
+                // Should gain approximately 50% of the question's MMR (20-30 for Junior Developer)
                 expect(mmrGained).to.be.greaterThan(0);
-                expect(mmrGained).to.be.at.least(125);
-                expect(mmrGained).to.be.at.most(150);
+                expect(mmrGained).to.be.at.least(20);
+                expect(mmrGained).to.be.at.most(30);
             }
         });
 
@@ -401,14 +401,14 @@ describe('The test environment', () => {
     });
 
     describe('Adaptive difficulty tests', () => {
-        it('should start at Senior Developer (hard) difficulty', () => {
+        it('should start at Junior Developer (easy) difficulty', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             game.askQuestion();
 
-            // First question should be Senior Developer
-            expect(consoleWrapper.getMessages()[2]).to.include("Senior Developer");
+            // First question should be Junior Developer
+            expect(consoleWrapper.getMessages()[2]).to.include("Junior Developer");
         });
 
         it('should move up one level after 2 correct answers in a row', () => {
@@ -416,7 +416,7 @@ describe('The test environment', () => {
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
-            // First question at Senior Developer
+            // First question at Junior Developer
             game.askQuestion();
             game.correctAnswer();
 
@@ -424,28 +424,7 @@ describe('The test environment', () => {
             game.askQuestion();
             game.correctAnswer();
 
-            // Third question should be at Staff Developer (moved up)
-            game.askQuestion();
-
-            const messages = consoleWrapper.getMessages();
-            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Staff Developer");
-        });
-
-        it('should move down one level after 3 wrong answers in a row', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-
-            // Start at Senior Developer, get 3 wrong
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-            game.askQuestion();
-            game.wrongAnswer();
-
-            // Fourth question should be at Mid-Level Developer (moved down)
+            // Third question should be at Mid-Level Developer (moved up)
             game.askQuestion();
 
             const messages = consoleWrapper.getMessages();
@@ -453,12 +432,37 @@ describe('The test environment', () => {
             expect(lastCategoryMessage).to.include("Mid-Level Developer");
         });
 
+        it('should move down one level after 3 wrong answers in a row', () => {
+            const consoleWrapper = new ConsoleWrapper();
+            const game = new Game(new Questioner(), consoleWrapper);
+            game.add("Chet");
+
+            // Climb to Mid-Level Developer first, then get 3 wrong
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.correctAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+            game.askQuestion();
+            game.wrongAnswer();
+
+            // Next question should be at Junior Developer (moved down)
+            game.askQuestion();
+
+            const messages = consoleWrapper.getMessages();
+            const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
+            expect(lastCategoryMessage).to.include("Junior Developer");
+        });
+
         it('should stay at same level with mixed results', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
-            // Start at Senior Developer
+            // Start at Junior Developer
             game.askQuestion();
             game.correctAnswer();
             game.askQuestion();
@@ -466,12 +470,12 @@ describe('The test environment', () => {
             game.askQuestion();
             game.correctAnswer();
 
-            // Should still be at Senior Developer (no 2 correct or 3 wrong in a row)
+            // Should still be at Junior Developer (no 2 correct or 3 wrong in a row)
             game.askQuestion();
 
             const messages = consoleWrapper.getMessages();
             const lastCategoryMessage = messages.filter(msg => msg.includes("The category is")).pop();
-            expect(lastCategoryMessage).to.include("Senior Developer");
+            expect(lastCategoryMessage).to.include("Junior Developer");
         });
 
         it('should not move up beyond Staff Developer (extreme)', () => {
@@ -479,11 +483,11 @@ describe('The test environment', () => {
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
-            // Get to Staff Developer
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
+            // Get to Staff Developer (three climbs of 2 correct each)
+            for (let i = 0; i < 6; i++) {
+                game.askQuestion();
+                game.correctAnswer();
+            }
 
             // Now at Staff Developer, get 2 more correct
             game.askQuestion();
@@ -504,13 +508,9 @@ describe('The test environment', () => {
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
-            // Get down to Junior Developer from Senior (need 3 wrong to drop to Mid, then 3 more to drop to Junior)
-            for (let i = 0; i < 6; i++) {
-                game.askQuestion();
-                game.wrongAnswer();
-            }
+            // The game already starts at Junior Developer, the lowest difficulty
 
-            // Now at Junior Developer, get 3 more wrong
+            // Get 3 wrong
             game.askQuestion();
             game.wrongAnswer();
             game.askQuestion();
