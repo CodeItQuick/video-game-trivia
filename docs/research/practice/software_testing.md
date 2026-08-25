@@ -3,7 +3,7 @@
 - **Area:** `software_testing`
 - **Banks:** `domain/src/software_testing_questions/{mid_tester,senior_tester,staff_tester}.ts`
 - **Maturity:** L4
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-08-24
 
 ## Claims ledger
@@ -29,7 +29,7 @@
 | software_testing-17 | Flaky tests erode developer trust in the test suite, and developers who encounter them more often become more likely to ignore genuine test failures | strong | Trust is self-reported in surveys and interviews; no study measures real defects actually missed as a result | [18][22][23] | — |
 | software_testing-18 | Blanket retrying and quarantining are the common industrial response to flakiness, but the effective mitigations reported are root-cause categorisation, stable infrastructure, and explicit team guidelines | contested | Retrying is diagnostically useless and economically rational at once; which response wins depends on rerun cost against investigation cost | [22][23][61][62][66][83] | — |
 | software_testing-19 | Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated | moderate | One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom | [24] | — |
-| software_testing-20 | Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually | moderate | 24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes | [25] | — |
+| software_testing-20 | Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually | moderate | 24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes | [25] | `staff_tester.ts#2:key` |
 | software_testing-21 | Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code | strong | A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells | [26][27][99][100] | `mid_tester.ts#4:key` |
 | software_testing-22 | Test code containing smells is more change- and defect-prone, and the production code exercised by smelly tests is itself more defect-prone | moderate | Correlational: smelly tests may be marking complex production code rather than making it defect-prone | [28][100] | — |
 | software_testing-23 | Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring | strong | Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test | [29][31] | — |
@@ -55,8 +55,8 @@
 | software_testing-43 | Component and service-level tests detect business-logic defects at a substantially higher rate than end-to-end tests and surface them earlier in the pipeline | unsupported | — | — | — |
 | software_testing-44 | A suite should be mostly unit tests because that is the shape the test pyramid prescribes | folklore | — | — | `staff_tester.ts#10:distractor` |
 | software_testing-45 | Developers substantially over-estimate how much they test: they believe they spend half their time testing and spend about a quarter, half do not run tests in the IDE at all, and TDD is not widely practised | strong | Java and C# in four IDEs, measuring IDE activity — testing that happens in CI or outside the IDE is invisible to it | [73] | — |
-| software_testing-46 | A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests | moderate | 61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests | [75][84] | — |
-| software_testing-47 | Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing | moderate | One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one | [61] | — |
+| software_testing-46 | A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests | moderate | 61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests | [75][84] | `staff_tester.ts#3:key` |
+| software_testing-47 | Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing | moderate | One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one | [61] | `staff_tester.ts#3:d` |
 | software_testing-48 | Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases | moderate | Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate | [65][102] | — |
 | software_testing-49 | Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix | moderate | Six proprietary projects; "no reduction" is measured within a bounded rerun budget | [64] | — |
 | software_testing-50 | Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find | moderate | Generated tests without maintained oracles, compared against manual testing under a time limit | [77][78] | — |
@@ -65,7 +65,7 @@
 | software_testing-53 | Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size | strong | A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime | [104][105] | — |
 | software_testing-54 | What is being built dominates the technique: in TDD experiments the task, and how finely the task description is broken down, predict quality more strongly than the development approach does | strong | Established in experiments that deliberately varied the task; it bounds experiments rather than describing long-lived production work | [106][107][108][109] | — |
 | software_testing-55 | Results from subjects inexperienced in TDD do not generalise to practitioners of it: experts conform to the cycle more closely, run shorter cycles and write higher-coverage tests | moderate | Quasi-experiments with small expert samples; experience is measured as exposure, not as demonstrated skill | [110][111][114] | — |
-| software_testing-56 | Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns | moderate | Python projects; an average across tests whose individual flip rates vary by orders of magnitude | [19] | — |
+| software_testing-56 | Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns | moderate | Python projects; an average across tests whose individual flip rates vary by orders of magnitude | [19] | `staff_tester.ts#2:d` |
 | software_testing-57 | Flakiness is a property of the environment as much as of the test: across one ecosystem 70% of unit tests were flaky in some projects while remaining stable in others | unsupported | — | — | — |
 | software_testing-58 | The test-smell catalogue is partly an artefact of Java and JUnit: under a framework with better fixture reuse the fixture-related smells largely disappear | moderate | One language and framework pair across 164 projects; the smells that survive the change are the ones the framework does not address | [99] | — |
 | software_testing-59 | Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51% | moderate | Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured | [30][101] | — |
@@ -74,6 +74,8 @@
 | software_testing-62 | Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more | strong | Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score | [89][94] | — |
 | software_testing-63 | Prioritisation is governed by the constraints it runs under: the time budget, the faultiness level and the test granularity determine which technique wins, and static techniques do better than expected on time-aware metrics | strong | Java programs under simulated time budgets; class-level and method-level granularity do not agree on the effectiveness metric | [91][92] | — |
 | software_testing-64 | Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low | strong | Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost | [95][96] | `staff_tester.ts#6:key` |
+| software_testing-65 | Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written | folklore | — | — | `staff_tester.ts#2:distractor`, `staff_tester.ts#3:distractor` |
+| software_testing-66 | A test that has failed intermittently is untrustworthy and should be deleted or permanently quarantined | folklore | — | — | `staff_tester.ts#2:distractor` |
 
 ## Research log
 
@@ -83,6 +85,7 @@
 | 2 | 2026-08-24 | L2 | 4 | 39 claims graded, 13 claims added, 35 sources added |
 | 3 | 2026-08-24 | L3 | 4 | 45 boundaries added, 12 claims added, 2 regrades, 31 sources added |
 | 4 | 2026-08-24 | L4 | 0 | 17 question mappings recorded; 18 of 30 in-scope questions flagged |
+| 5 | 2026-08-25 | L4 | 0 | staff_tester.ts: 1 question rewritten, 1 replaced; 2 folklore claims added, 7 rows |
 
 ### Queries already run
 
@@ -201,16 +204,59 @@ larger in industry than academia). `-45` — that developers believe they test h
 their time and test a quarter — is untested and is the most directly
 self-assessing claim in the ledger.
 
-### If the next pass authors questions
+### Authored on 2026-08-25 — `staff_tester.ts` only
 
-Ranked by evidence strength against bank absence: `-53`/`-54` (TDD, replacing
-nothing — the bank has no TDD question above `mid_tester.ts#2`), `-45`,
-`-46`/`-47` (what a CI failure actually means), `-61`/`-62` (why the coverage
-number behaves as it does), `-23` (smells arrive at first commit), `-63`
-(prioritisation is governed by its constraints). Each has a folklore or
-contested neighbour to draw distractors from, which `-41` and `-44` alone cannot
-supply for seven questions — **more folklore claims are the binding constraint on
-authoring, not more findings.**
+**`#2` rewritten.** The retry question keyed contested `-18` and marked a true
+statement wrong. The scenario is kept and narrowed to a triage decision a staff
+engineer actually makes — ten fixes of budget, thousands of tests. It now keys
+`-20` (flaky failures cluster; 75% share a root cause with others), takes partial
+credit on `-56` (ranking by rerun evidence is defensible and expensive — 170 runs
+for 95% confidence), and two of its four distractors are graded folklore, `-65`
+and `-66`. The retry position `-47` supports is no longer marked wrong; it is
+simply not the best use of ten fixes.
+
+**`#3` replaced.** The canary-purpose question was definitional and sits on the
+`devops` side of this ledger's own undecided boundary. `#9` remains as the
+production-testing representative and is the better-formed of the two, since it
+asks what is traded rather than what a canary is. The replacement keys `-46`
+(most CI red is not a defect: 18% of executions fail, 13% of those flaky, 26% of
+the non-flaky from broken or obsolete tests), with `-47` as partial credit —
+rerunning to sort real from flaky is cheap and right as far as it goes, and
+misses obsolete tests entirely — and `-65` as a distractor.
+
+**Two folklore claims were added to make this possible**, `-65` (flakiness is an
+infrastructure-capacity problem) and `-66` (a test that has ever flaked should be
+deleted or quarantined). Both were searched across three flakiness queries and
+not backed: `-19` found infrastructure *load* uncorrelated with flakiness rate,
+and Hashemi found over 80% of flaky tests are fixed rather than removed. This is
+the L4 finding acted on — folklore, not findings, was the binding constraint.
+
+Uncovered keyable claims fell from 45 to 41. **Eight of the ten staff questions
+now trace to a claim.** `#4` (distributed race conditions), `#8` (a test that
+fails at midnight UTC) and `#9` are the three that do not, and none of them was
+touched: `#8` waits on the missing clock-and-randomness flakiness claim, `#4` and
+`#9` on the `devops` boundary. Neither is a defect in the question.
+
+**Form was not addressed.** Hand `staff_tester.ts` to `sharpening-quiz-questions`
+before considering this tier done — in both authored questions `c` is the longest
+option, which is exactly the guessability tell that skill exists to remove.
+
+### If a later pass authors more questions
+
+Ranked by evidence strength against bank absence, with `-46`/`-47` now spent:
+`-53`/`-54` (TDD — the bank still has no TDD question above `mid_tester.ts#2`,
+and `-54` is the strongest self-assessment claim in the ledger), `-45`,
+`-61`/`-62` (why the coverage number behaves as it does), `-23` (smells arrive at
+first commit), `-63` (prioritisation is governed by its constraints).
+
+`senior_tester.ts` is the natural next file: it holds two of the six defective
+keys (`#2` the pyramid, `#9` the E2E trade-off) and its `#3` is the template to
+copy. `mid_tester.ts#10` (boundary values) is the other outstanding defect, and
+it needs a claim before it can be re-keyed — the belief that bugs cluster at
+input edges should be searched for directly and graded, whichever way it lands.
+
+Folklore now stands at four claims. That is enough for roughly four more
+authored questions before the same constraint binds again.
 
 **Validator fix applied this pass:** `countQuestions` no longer hard-codes
 `rookie.ts`. Entry tiers are now listed per area in `ENTRY_TIERS` and looked up

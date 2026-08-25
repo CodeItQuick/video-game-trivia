@@ -11,26 +11,26 @@ const staffTesterQuestions = [
         tags: ['Contract Testing', 'Test Strategy']
     },
     {
-        question: 'Your org has thousands of tests and dozens flake on any given day. Blanket retries keep the pipeline green, but nobody actually knows why they fail. What should happen instead?',
-        a: 'Increase the retry count further until failures stop appearing',
-        b: 'Delete any test that has ever flaked, regardless of cause',
-        c: 'Track failure patterns by test and runner, then quarantine and investigate causes',
-        d: 'Quarantine the worst offenders so the signal turns honest',
-        e: 'Nothing — retries are an acceptable permanent solution at this scale',
-        f: 'Switch the entire org to a different test framework',
+        question: 'Thousands of tests, dozens flaking on any given day, and enough budget to properly fix ten of them this quarter. How do you pick the ten?',
+        a: 'Take the ten that fail most often, since frequency is the best proxy for cost',
+        b: 'Provision faster CI runners first — flakiness is an infrastructure problem',
+        c: 'Group them by which ones fail together — flaky tests cluster, so ten shared causes beat ten tests',
+        d: 'Rerun the suspects enough times to rank them, then work down the list',
+        e: 'Delete or permanently quarantine anything that has ever flaked',
+        f: 'Raise the retry count until the pipeline stops going red, then revisit next quarter',
         mmr: 400,
         tags: ['Flaky Tests', 'Test Reliability']
     },
     {
-        question: 'You\'re about to ship a risky change to a payments service used by millions. What\'s the point of routing it to 1% of production traffic first instead of going straight to 100%?',
-        a: 'It\'s required by most cloud providers for payment-related deploys',
-        b: 'It makes the deploy itself faster to complete',
-        c: 'Limiting blast radius while observing real behaviour before a full rollout',
-        d: 'A small share of users absorbs the risk you cannot pre-test',
-        e: 'It replaces the need for any pre-production testing entirely',
-        f: 'It\'s mainly about spreading server load evenly during the deploy',
+        question: 'Your pipeline goes red often enough that people have stopped reading it. Before spending a penny on fixing tests, what do you need to know?',
+        a: 'How much more CI hardware it would take for the failures to stop',
+        b: 'Which teams own the most failing tests, so the work can be assigned',
+        c: 'What the red actually is — most failures are not defects in the code under test',
+        d: 'Rerun everything once; whatever passes the second time was never a defect',
+        e: 'Nothing to find out — a red pipeline means something is broken',
+        f: 'Which tests are noisiest, so they can be switched off and the signal restored',
         mmr: 400,
-        tags: ['Production Testing', 'Deployment Strategy']
+        tags: ['CI', 'Test Signal']
     },
     {
         question: 'A test passes reliably on your laptop, but the same logic deployed across three services produces a race condition once every few hundred requests in production. What makes this categorically harder than a single-process bug?',
