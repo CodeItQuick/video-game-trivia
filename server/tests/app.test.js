@@ -130,25 +130,26 @@ describe('API endpoints', () => {
             expect(body.currentPlayerMMR).toBeGreaterThan(0);
         });
 
-        it('returns wrongAnswerDetails with question text and answers when answer is wrong', async () => {
-            // answer_idx=1 maps to index 0 internally — always wrong (not the correct index 2)
+        it('returns questionReview with question text and answers when answer is wrong', async () => {
+            // answer_idx=1 maps to index 0 internally, which is never the correct index 2
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
             const body = JSON.parse(res.body);
             if (body.correctAnswer === false || body.correctAnswer === 'partial') {
-                expect(typeof body.wrongAnswerDetails.questionText).toBe('string');
-                expect(body.wrongAnswerDetails.questionText.length).toBeGreaterThan(0);
-                expect(Array.isArray(body.wrongAnswerDetails.answers)).toBe(true);
-                expect(body.wrongAnswerDetails.answers.length).toBeGreaterThan(0);
-                expect(typeof body.wrongAnswerDetails.correctAnswerIndex).toBe('number');
-                expect(body.wrongAnswerDetails.userAnswerIndex).toBe(0);
+                expect(typeof body.questionReview.questionText).toBe('string');
+                expect(body.questionReview.questionText.length).toBeGreaterThan(0);
+                expect(Array.isArray(body.questionReview.answers)).toBe(true);
+                expect(body.questionReview.answers.length).toBeGreaterThan(0);
+                expect(typeof body.questionReview.correctAnswerIndex).toBe('number');
+                expect(body.questionReview.userAnswerIndex).toBe(0);
             }
         });
 
-        it('returns null wrongAnswerDetails when answer is correct', async () => {
+        it('returns questionReview when the answer is correct too, so the explanation can be shown', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
             const body = JSON.parse(res.body);
             if (body.correctAnswer === true) {
-                expect(body.wrongAnswerDetails).toBeNull();
+                expect(body.questionReview).not.toBeNull();
+                expect(typeof body.questionReview.explanation).toBe('string');
             }
         });
 

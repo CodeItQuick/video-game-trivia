@@ -172,8 +172,9 @@ describe('The test environment', () => {
         expect(question[2]).to.exist;
         expect(question[3]).to.exist;
         expect(question[4]).to.exist;
-        expect(question[5]).to.exist;
-        expect(question[6]).to.exist;
+        // Only four answers are offered; the last two slots are unused
+        expect(question[5]).to.eq('');
+        expect(question[6]).to.eq('');
     })
     it('when randomized the question answers when prompted for display should know the answer', () => {
         const questioner = new Questioner();
@@ -202,23 +203,24 @@ describe('The test environment', () => {
         expect(answer.isCorrect).to.eq(false);
         expect(answer.partialCredit).to.eq(0);
     })
-    it('should give partial credit for answer d (50%)', () => {
-        const questioner = new Questioner();
-        questioner.displayQuestionAndAnswers();
-        const ordering = questioner.getCurrentAnswerOrdering();
-        const partialIdx = ordering.indexOf(3);
-        const answer = questioner.answer(partialIdx);
-        expect(answer.isCorrect).to.eq(false);
-        expect(answer.partialCredit).to.eq(0.5);
+    it('getLastQuestionDetails() exposes the explanation slot for the asked question', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        game.askQuestion();
+        expect(typeof game.getLastQuestionDetails().explanation).to.eq('string');
     })
-    it('should give partial credit for answer d when randomized', () => {
+    it('should give no partial credit - every answer but c scores zero', () => {
         const questioner = new Questioner();
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
-        const partialIdx = ordering.indexOf(3);
-        const answer = questioner.answer(partialIdx);
-        expect(answer.isCorrect).to.eq(false);
-        expect(answer.partialCredit).to.eq(0.5);
+        const correctIdx = ordering.indexOf(2);
+        for (let guess = 0; guess < 4; guess++) {
+            if (guess === correctIdx) continue;
+            const answer = questioner.answer(guess);
+            expect(answer.isCorrect).to.eq(false);
+            expect(answer.partialCredit).to.eq(0);
+        }
     })
 
     describe('MMR calculation tests', () => {
@@ -355,48 +357,25 @@ describe('The test environment', () => {
             expect(staffGain).to.be.at.most(385);
         });
 
-        it('should award 50% MMR for partial credit answer (answer d)', () => {
+        it('should award no MMR for any answer other than the correct one', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
             const currentPlayer = game.currentPlayer();
             const startingMmr = currentPlayer?.mmr || 2000;
 
-            // Ask a question and answer with 'd' for partial credit
             game.askQuestion();
-            const result = game.answerQuestion(3); // Answer 'd' is at shuffled position
+            const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
+            const wrongGuess = correctIdx === 0 ? 1 : 0;
+            const result = game.answerQuestion(wrongGuess);
 
-            if (result.partialCredit === 0.5) {
-                game.partialCreditAnswer(0.5);
-                const finalMmr = currentPlayer?.mmr || 2000;
-                const mmrGained = finalMmr - startingMmr;
+            expect(result.isCorrect).to.eq(false);
+            expect(result.partialCredit).to.eq(0);
 
-                // Should gain approximately 50% of the question's MMR (20-30 for Junior Developer)
-                expect(mmrGained).to.be.greaterThan(0);
-                expect(mmrGained).to.be.at.least(20);
-                expect(mmrGained).to.be.at.most(30);
-            }
-        });
-
-        it('should not increment correct answers count for partial credit', () => {
-            const consoleWrapper = new ConsoleWrapper();
-            const game = new Game(new Questioner(), consoleWrapper);
-            game.add("Chet");
-            const currentPlayer = game.currentPlayer();
-
-            game.askQuestion();
-            const result = game.answerQuestion(3);
-
-            if (result.partialCredit === 0.5) {
-                game.partialCreditAnswer(0.5);
-
-                // correctAnswers should not increment for partial credit
-                expect(currentPlayer?.correctAnswers).to.eq(0);
-                // totalQuestionsAnswered should increment
-                expect(currentPlayer?.totalQuestionsAnswered).to.eq(1);
-                // MMR should still increase
-                expect(currentPlayer?.mmr).to.be.greaterThan(2000);
-            }
+            game.wrongAnswer();
+            expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
+            expect(currentPlayer?.correctAnswers).to.eq(0);
+            expect(currentPlayer?.totalQuestionsAnswered).to.eq(1);
         });
     });
 

@@ -5,14 +5,14 @@ One file per area at `docs/research/practice/<area>.md`.
 The claims ledger is the payload. Everything else exists to make its grades
 defensible and to tell the next run what to do.
 
-Section headings are load-bearing — `validate-ledger.mjs` finds content by
+Section headings are load-bearing, because `validate-ledger.mjs` finds content by
 them. Do not rename `## Claims ledger`, `## Research log`, `## Open gaps` or
 `## Sources`.
 
 ---
 
 ```markdown
-# <Area> — Practice Evidence
+# <Area>: Practice Evidence
 
 - **Area:** `devops`
 - **Banks:** `domain/src/devops_questions/{sre,platform,staff}.ts`
@@ -52,17 +52,17 @@ What the next pass should target, and why.
 
 ## Column rules
 
-- **ID** — `<area>-NN`, zero-padded, assigned in order of first appearance.
+- **ID**: `<area>-NN`, zero-padded, assigned in order of first appearance.
   Never reused, never renumbered. A wrong claim becomes grade `retired`.
-- **Claim** — one sentence, stated precisely enough to be gradable. "CI is
+- **Claim**: one sentence, stated precisely enough to be gradable. "CI is
   good" is not a claim; "continuous integration reduces lead time" is.
-- **Grade** — one of the six in `grading-rubric.md`.
-- **Boundary** — where the claim stops holding. `—` until the L3 pass fills it.
-- **Sources** — `[N]` references into the Sources list. Empty for `folklore`
+- **Grade**: one of the six in `grading-rubric.md`.
+- **Boundary**: where the claim stops holding. `—` until the L3 pass fills it.
+- **Sources**: `[N]` references into the Sources list. Empty for `folklore`
   and `unsupported`.
-- **Questions** — comma-separated `<file>#<index>:<role>`, role one of `key`,
+- **Questions**: comma-separated `<file>#<index>:<role>`, role one of `key`,
   `d`, `distractor`. `—` when no question uses the claim. Index is 1-based
   within the tier file. A question found (at L4) to key a `folklore` or
-  `contested` claim cannot be recorded here — `folklore`/`contested` as `key`
+  `contested` claim cannot be recorded here, since `folklore`/`contested` as `key`
   is invalid by design and the validator rejects it. Report that defect as
   prose in `## Open gaps` instead.

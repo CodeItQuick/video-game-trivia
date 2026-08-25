@@ -12,35 +12,35 @@ class TieredQuestioner {
     currentQuestionDifficulty = 'easy';
     categoryLabels;
     totalQuestionsNeeded = 10;
+    // Original answer positions that reach the player: a, b, c, e.
+    // Position 2 (c) is the correct answer; d and f are authored but never offered.
+    static DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
+    // Every ordering of the four displayed answers, so c lands in each slot equally often.
     randIdx = [
-        [0, 1, 2, 3, 4, 5],
-        [0, 1, 2, 3, 5, 4],
-        [0, 1, 2, 4, 3, 5],
-        [0, 1, 2, 5, 3, 4],
-        [0, 2, 1, 3, 4, 5],
-        [0, 2, 1, 4, 3, 5],
-        [0, 2, 1, 5, 3, 4],
-        [0, 3, 1, 2, 4, 5],
-        [0, 3, 1, 4, 2, 5],
-        [0, 3, 1, 5, 2, 4],
-        [0, 4, 1, 2, 3, 5],
-        [0, 4, 1, 3, 2, 5],
-        [0, 4, 1, 5, 2, 3],
-        [0, 5, 1, 2, 3, 4],
-        [0, 5, 1, 3, 2, 4],
-        [0, 5, 1, 4, 2, 3],
-        [1, 0, 2, 3, 4, 5],
-        [1, 0, 2, 4, 3, 5],
-        [1, 0, 2, 5, 3, 4],
-        [1, 3, 0, 2, 4, 5],
-        [1, 3, 0, 4, 2, 5],
-        [1, 3, 0, 5, 2, 4],
-        [1, 4, 0, 2, 3, 5],
-        [1, 4, 0, 3, 2, 5],
-        [1, 4, 0, 5, 2, 3],
-        [1, 5, 0, 2, 3, 4],
-        [1, 5, 0, 3, 2, 4],
-        [1, 5, 0, 4, 2, 3]
+        [0, 1, 2, 4],
+        [0, 1, 4, 2],
+        [0, 2, 1, 4],
+        [0, 2, 4, 1],
+        [0, 4, 1, 2],
+        [0, 4, 2, 1],
+        [1, 0, 2, 4],
+        [1, 0, 4, 2],
+        [1, 2, 0, 4],
+        [1, 2, 4, 0],
+        [1, 4, 0, 2],
+        [1, 4, 2, 0],
+        [2, 0, 1, 4],
+        [2, 0, 4, 1],
+        [2, 1, 0, 4],
+        [2, 1, 4, 0],
+        [2, 4, 0, 1],
+        [2, 4, 1, 0],
+        [4, 0, 1, 2],
+        [4, 0, 2, 1],
+        [4, 1, 0, 2],
+        [4, 1, 2, 0],
+        [4, 2, 0, 1],
+        [4, 2, 1, 0]
     ];
     constructor(easyRaw, mediumRaw, hardRaw, extremeRaw, categoryLabels) {
         this.categoryLabels = categoryLabels;
@@ -51,18 +51,11 @@ class TieredQuestioner {
         this.extreme = this.loadQuestions(extremeRaw, 400, numberOfQuestions);
     }
     loadQuestions(rawList, defaultMmr, limit) {
-        return rawList.slice(0, limit).map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f], raw.mmr ?? defaultMmr, raw.tags ?? []));
+        return rawList.slice(0, limit).map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? ''));
     }
     displayQuestionAndAnswers() {
         const diff = this.currentQuestionDifficulty;
-        const hasSixAnswers = diff === 'hard' || diff === 'extreme';
-        if (hasSixAnswers) {
-            this.currentQuestionIdxOrdering = Math.floor(Math.random() * 28);
-        }
-        else {
-            const fourAnswerOrderings = [0, 1, 2, 3, 4, 5, 6, 7, 10, 13, 16, 17, 18, 19, 22];
-            this.currentQuestionIdxOrdering = fourAnswerOrderings[Math.floor(Math.random() * fourAnswerOrderings.length)];
-        }
+        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
         let arr;
         if (diff === 'easy')
             arr = this.easy;
@@ -85,8 +78,8 @@ class TieredQuestioner {
             q.answer(idxs[1]),
             q.answer(idxs[2]),
             q.answer(idxs[3]),
-            q.answer(idxs[4]),
-            q.answer(idxs[5])
+            '',
+            ''
         ];
     }
     displayCategory() {
@@ -96,8 +89,7 @@ class TieredQuestioner {
         return this.currentQuestionDifficulty;
     }
     getAnswerCount() {
-        const d = this.currentQuestionDifficulty;
-        return (d === 'hard' || d === 'extreme') ? 6 : 4;
+        return TieredQuestioner.DISPLAYED_ANSWER_INDEXES.length;
     }
     onAnswerResult(consecutiveCorrect, consecutiveWrong) {
         let resetCorrect = false;
@@ -124,11 +116,8 @@ class TieredQuestioner {
     }
     answer(guess) {
         const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
-        if (guessedOriginalIndex === 2)
-            return { isCorrect: true, partialCredit: 1.0 };
-        if (guessedOriginalIndex === 3)
-            return { isCorrect: false, partialCredit: 0.5 };
-        return { isCorrect: false, partialCredit: 0 };
+        const isCorrect = guessedOriginalIndex === 2;
+        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
     }
     getCurrentQuestionMmr() { return this.currentQuestion?.mmr?.() ?? 100; }
     getCurrentQuestionTags() { return this.currentQuestion?.tags?.() ?? []; }

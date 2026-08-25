@@ -119,7 +119,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         return;
     }
 
-    let wrongAnswerDetails = null;
+    let questionReview = null;
 
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIdx);
@@ -136,16 +136,17 @@ fastify.get('/api/answer-question', async function (request, reply) {
         }
 
         session.winner = session.game.currentPlayerWon();
-        if (!result.isCorrect) {
-            const questionDetails = session.game.getLastQuestionDetails();
-            wrongAnswerDetails = {
-                questionText: questionDetails.questionText,
-                answers: questionDetails.answers,
-                userAnswerIndex: answerIdx,
-                correctAnswerIndex: questionDetails.correctAnswerIndex,
-                partialCredit: result.partialCredit
-            };
-        }
+
+        // Sent for every answer, right or wrong: the explanation is worth reading either way.
+        const questionDetails = session.game.getLastQuestionDetails();
+        questionReview = {
+            questionText: questionDetails.questionText,
+            answers: questionDetails.answers,
+            userAnswerIndex: answerIdx,
+            correctAnswerIndex: questionDetails.correctAnswerIndex,
+            partialCredit: result.partialCredit,
+            explanation: questionDetails.explanation
+        };
     }
 
     const currentPlayer = session.game.currentPlayer()
@@ -157,7 +158,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
         totalQuestionsAnswered: currentPlayer?.totalQuestionsAnswered,
         currentPlayerMMR: currentPlayer?.mmr,
         correctAnswer: session.correctAnswer,
-        wrongAnswerDetails,
+        questionReview,
         mbtiPersonalityType: session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined
     })
 });

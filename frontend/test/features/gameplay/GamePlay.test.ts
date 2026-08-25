@@ -41,7 +41,7 @@ const mountGamePlay = ({
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
   category: 'The category is General',
-  question: ['What is 2+2?', '3', '4', '5', '6', '7', '8'],
+  question: ['What is 2+2?', '3', '4', '5', '6', '', ''],
   tags: ['math'],
   totalQuestionsAnswered: 0,
   totalQuestionsNeeded: 10,
@@ -54,7 +54,7 @@ const makeAnswerResponse = (overrides: Record<string, unknown> = {}) => ({
   gameOver: false,
   currentPlayer: PLAYER,
   correctAnswer: true,
-  wrongAnswerDetails: null,
+  questionReview: null,
   currentPlayerCoins: 1,
   totalQuestionsAnswered: 1,
   currentPlayerMMR: 2100,
@@ -238,13 +238,13 @@ describe('GamePlay – question display after askQuestion resolves', () => {
     expect(wrapper.text()).not.toContain('personality');
   });
 
-  it('renders 6-button layout for developer quiz', async () => {
+  it('renders 4-button layout for developer quiz', async () => {
     const wrapper = await mountAndFlush(
       {},
-      { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'd', 'e', 'f'] },
+      { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'e', '', ''] },
     );
     const buttons = (wrapper.findComponent({ name: 'ButtonGroup' }).props('buttons') as { id: string }[]);
-    expect(buttons).toHaveLength(6);
+    expect(buttons).toHaveLength(4);
   });
 
   it('renders 4-button layout for mbti quiz', async () => {
@@ -338,11 +338,6 @@ describe('GamePlay – feedback panel after answering', () => {
     expect(wrapper.text()).toContain('Correct!');
   });
 
-  it('shows a partial credit feedback message for developer quiz when answer is partial', async () => {
-    const wrapper = await mountAndAnswer({ correctAnswer: 'partial' }, { questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Partially Correct');
-  });
-
   it('shows a wrong feedback message for developer quiz when answer is incorrect', async () => {
     const wrapper = await mountAndAnswer({ correctAnswer: false }, { questionerType: 'developer' });
     expect(wrapper.text()).toContain('Wrong!');
@@ -359,37 +354,75 @@ describe('GamePlay – feedback panel after answering', () => {
     expect(wrapper.text()).toContain('2200');
   });
 
-  it('shows wrong answer details for developer quiz on incorrect answer', async () => {
-    const wrongAnswerDetails = {
+  it('shows the question review for developer quiz on incorrect answer', async () => {
+    const questionReview = {
       questionText: 'What is 2+2?',
       answers: ['3', '4', '5'],
       userAnswerIndex: 0,
       correctAnswerIndex: 1,
     };
     const wrapper = await mountAndAnswer(
-      { correctAnswer: false, wrongAnswerDetails },
+      { correctAnswer: false, questionReview },
       { questionerType: 'developer' },
     );
     expect(wrapper.text()).toContain('What is 2+2?');
   });
 
-  it('does not show wrong answer details when the answer is correct', async () => {
+  it('does not show the question review on a correct answer with no explanation', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: '',
+    };
     const wrapper = await mountAndAnswer(
-      { correctAnswer: true, wrongAnswerDetails: null },
+      { correctAnswer: true, questionReview },
       { questionerType: 'developer' },
     );
     expect(wrapper.text()).not.toContain('Question Review');
   });
 
-  it('does not show wrong answer details for mbti quiz', async () => {
-    const wrongAnswerDetails = {
+  it('shows the question review on a correct answer when the question has an explanation', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: 'Four is the sum of two and two.',
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: true, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Question Review');
+    expect(wrapper.text()).toContain('Four is the sum of two and two.');
+  });
+
+  it('shows the explanation on a wrong answer when the question has one', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 0,
+      correctAnswerIndex: 1,
+      explanation: 'Three is one short.',
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: false, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Three is one short.');
+  });
+
+  it('does not show the question review for mbti quiz', async () => {
+    const questionReview = {
       questionText: 'Some MBTI question',
       answers: ['a', 'b'],
       userAnswerIndex: 0,
       correctAnswerIndex: 1,
     };
     const wrapper = await mountAndAnswer(
-      { correctAnswer: false, wrongAnswerDetails },
+      { correctAnswer: false, questionReview },
       { questionerType: 'mbti' },
     );
     expect(wrapper.text()).not.toContain('Question Review');

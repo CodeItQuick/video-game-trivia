@@ -12,7 +12,7 @@ export const codeQualityQuizDefinition: QuizDefinition = {
   showTags: true,
   answerStyle: 'multiple-choice',
   autoAdvance: false,
-  answerCount: 6,
+  answerCount: 4,
   gameOverComponent: CodeQualityGameOver,
   statisticsComponent: CodeQualityStatistics,
 };

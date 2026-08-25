@@ -14,7 +14,7 @@ Every claim in a ledger carries exactly one grade.
 ## `folklore` and `unsupported` are not the same
 
 `folklore` means the claim was searched for and the literature did not back it.
-That is a finding, and a useful one — it is exactly what a confident but
+That is a finding, and a useful one: it is exactly what a confident but
 under-informed practitioner believes.
 
 `unsupported` means nothing relevant came back either way. It is a gap in
@@ -31,9 +31,8 @@ rather than vocabulary.
 | Question part | Grade required | Why |
 |---|---|---|
 | Keyed answer `c` | `strong` or `moderate` | The candidate is being marked right or wrong against it |
-| Partial credit `d` | `strong` or `moderate` | A defensible reading that misses a boundary condition |
-| Distractors `a` `b` `e` `f` | `folklore` preferred | What an under-informed practitioner actually believes beats an invented wrong answer |
-| Any part | never `unsupported` | Nothing is known — it can be neither keyed nor confidently marked wrong |
+| Distractors `a` `b` `e` | `folklore` preferred | What an under-informed practitioner actually believes beats an invented wrong answer |
+| Any part | never `unsupported` | Nothing is known, so it can be neither keyed nor confidently marked wrong |
 
 **At least one distractor per authored question should be a graded `folklore`
 claim.** A question whose wrong answers are all invented tests recall; a
@@ -42,7 +41,7 @@ question whose wrong answers are real widespread beliefs tests calibration.
 ## `contested` as a keyed answer
 
 Permitted only where the keyed answer *is* that the evidence is mixed and the
-boundary condition decides. This is rare and the validator rejects it — the
+boundary condition decides. This is rare and the validator rejects it, so the
 legitimate case is approved by a human overriding the check, not by weakening
 the check.
 
