@@ -179,17 +179,19 @@ watch(turn, async () => {
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
-        <ButtonGroup
-            :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
-              id: String(i + 1),
-              label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
-              variant: 'primary' as const
-            }))"
-            direction="vertical"
-            max-width="max-w-2xl"
-            gap="gap-y-3"
-            @button-click="(id: string) => answerQuestion(Number(id))"
-        />
+        <div class="flex justify-center">
+          <ButtonGroup
+              :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
+                id: String(i + 1),
+                label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
+                variant: 'primary' as const
+              }))"
+              direction="vertical"
+              max-width="max-w-2xl"
+              gap="gap-y-3"
+              @button-click="(id: string) => answerQuestion(Number(id))"
+          />
+        </div>
       </div>
     </div>
 
@@ -253,9 +255,9 @@ watch(turn, async () => {
           </div>
         </div>
 
-        <div v-if="questionReview.explanation" class="mt-4 pt-4 border-t border-white border-opacity-10">
+        <div v-if="questionReview.explanation" class="mt-4 pt-4 border-t border-gray-400 border-opacity-40">
           <h4 class="font-bold mb-2">Why</h4>
-          <p class="text-white text-opacity-90">{{ questionReview.explanation }}</p>
+          <p>{{ questionReview.explanation }}</p>
         </div>
       </div>
 
