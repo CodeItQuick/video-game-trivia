@@ -16,7 +16,7 @@ const staffTesterQuestions = [
         question: 'Thousands of tests, dozens flaking on any given day, and enough budget to properly fix ten of them this quarter. How do you pick the ten?',
         a: 'Take the ten that fail most often, since frequency is the best proxy for cost',
         b: 'Provision faster CI runners first — flakiness is an infrastructure problem',
-        c: 'Group them by which ones fail together — flaky tests cluster, so ten shared causes beat ten tests',
+        c: 'Group them by co-occurring failures — ten shared causes beat ten tests',
         d: 'Rerun the suspects enough times to rank them, then work down the list',
         e: 'Delete or permanently quarantine anything that has ever flaked',
         f: 'Raise the retry count until the pipeline stops going red, then revisit next quarter',

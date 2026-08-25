@@ -319,6 +319,33 @@ material sitting in the mid tier and no amount of authoring against this ledger
 fixes that**; the question is whether the mid tier should be re-scoped, which is
 a bank-design decision rather than an evidence one.
 
+### Form pass, 2026-08-25 — `sharpening-quiz-questions` over all three tiers
+
+Run after authoring, as the handoff requires. It changed wording only: no key
+moved, no claim changed, and every `Questions` row still holds. Two findings are
+worth carrying forward for whoever authors here next.
+
+**Authored questions reintroduced the length tell that the bank had already been
+cleaned of.** All five flagged answers were mine, `c` running up to +105% against
+the wrong-answer average. Fixed by tightening `c`, never by padding distractors.
+All three files now measure 0/10 flagged.
+
+**The `d` slot had a structural leak this ledger's traceability was blind to.** In
+the definitional questions, `c` and `d` named the *same term* — two options
+saying "a fake", "an integration test", "snapshot testing", "contract testing",
+"mutation testing", "property-based testing" against four that said something
+else. The answer was inferable from the shape of the option set without reading
+the stem. Six `d` slots were rewritten to defensible near-misses in different
+terms — a stub rather than a fake, a component test, characterization testing,
+a versioned schema, fuzzing.
+
+One of those rewrites improves a claim trace rather than merely preserving it:
+`senior_tester.ts#3`'s partial credit is now **checked coverage — which executed
+lines an assertion actually observes**, which is what `-40` measures, where the
+old wording only restated the key. **An authored question can satisfy this ledger
+and still leak its answer through form; the two checks are independent and both
+are required.**
+
 ### If a later pass authors more questions
 
 Ranked by evidence strength against bank absence, with `-46`/`-47` now spent:
