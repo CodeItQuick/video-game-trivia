@@ -21,6 +21,7 @@ export class Game {
     private lastQuestionAnswers: string[] = [];
     private lastCorrectAnswerIndex: number = -1;
     private lastAnswerOrdering: number[] = [];
+    private lastQuestionExplanation: string = '';
 
     constructor(
         questioner: IQuestioner,
@@ -167,6 +168,7 @@ export class Game {
         ];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
+        this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
 
         this.console.log(category);
         this.console.log(question?.[0] || '');
@@ -202,11 +204,13 @@ export class Game {
         questionText: string;
         answers: string[];
         correctAnswerIndex: number;
+        explanation: string;
     } {
         return {
             questionText: this.lastQuestionText,
             answers: this.lastQuestionAnswers,
-            correctAnswerIndex: this.lastCorrectAnswerIndex
+            correctAnswerIndex: this.lastCorrectAnswerIndex,
+            explanation: this.lastQuestionExplanation
         };
     }
 

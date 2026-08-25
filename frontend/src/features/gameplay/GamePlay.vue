@@ -28,13 +28,22 @@ const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
-const wrongAnswerDetails = ref<{
+const questionReview = ref<{
   questionText: string;
   answers: string[];
   userAnswerIndex: number;
   correctAnswerIndex: number;
   partialCredit?: number;
+  explanation?: string;
 } | null>(null);
+const isPartialAnswer = computed(() => correctAnswer.value === 'partial');
+// A wrong answer always opens the review. A correct one opens it only when the
+// question carries an explanation, so banks without any behave as before.
+const showQuestionReview = computed(() =>
+  isMultipleChoice.value
+  && questionReview.value !== null
+  && (correctAnswer.value !== true || Boolean(questionReview.value.explanation))
+);
 const questionError = ref<string | null>(null);
 const actionError = ref<string | null>(null);
 
@@ -72,7 +81,7 @@ const answerQuestion = async (answerIdx: number) => {
 
     currentPlayer.value = answerQuestionResponse?.currentPlayer;
     correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
-    wrongAnswerDetails.value = answerQuestionResponse?.wrongAnswerDetails || null;
+    questionReview.value = answerQuestionResponse?.questionReview || null;
     currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
     totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
     currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
@@ -170,17 +179,19 @@ watch(turn, async () => {
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
-        <ButtonGroup
-            :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
-              id: String(i + 1),
-              label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
-              variant: 'primary' as const
-            }))"
-            direction="vertical"
-            max-width="max-w-2xl"
-            gap="gap-y-3"
-            @button-click="(id: string) => answerQuestion(Number(id))"
-        />
+        <div class="flex justify-center">
+          <ButtonGroup
+              :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
+                id: String(i + 1),
+                label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
+                variant: 'primary' as const
+              }))"
+              direction="vertical"
+              max-width="max-w-2xl"
+              gap="gap-y-3"
+              @button-click="(id: string) => answerQuestion(Number(id))"
+          />
+        </div>
       </div>
     </div>
 
@@ -206,36 +217,47 @@ watch(turn, async () => {
         </span>
       </div>
 
-      <!-- Show Wrong Answer Details only for Developer Quiz -->
-      <div v-if="isMultipleChoice && wrongAnswerDetails && (correctAnswer === false || correctAnswer === 'partial')" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+      <!-- Post-answer review: the answer list, plus why, when the question explains itself -->
+      <div v-if="showQuestionReview && questionReview" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
         <h3
           class="text-xl font-bold mb-3"
-          :class="wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? 'text-orange-400' : 'text-red-400'"
+          :class="{
+            'text-green-400': correctAnswer === true,
+            'text-orange-400': isPartialAnswer,
+            'text-red-400': correctAnswer === false
+          }"
         >
-          Question Review{{ wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0 ? ' - Partial Credit' : '' }}
+          Question Review{{ isPartialAnswer ? ' - Partial Credit' : '' }}
         </h3>
-        <p class="mb-4 text-lg">{{ wrongAnswerDetails.questionText }}</p>
+        <p class="mb-4 text-lg">{{ questionReview.questionText }}</p>
 
         <div class="space-y-2">
           <div
-            v-for="(answer, index) in wrongAnswerDetails.answers"
+            v-for="(answer, index) in questionReview.answers"
             :key="index"
             class="p-3 rounded flex items-start gap-2"
             :class="{
-              'bg-green-500 bg-opacity-20 border-2 border-green-500': index === wrongAnswerDetails.correctAnswerIndex,
-              'bg-orange-500 bg-opacity-20 border-2 border-orange-500': index === wrongAnswerDetails.userAnswerIndex && wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0,
-              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === wrongAnswerDetails.userAnswerIndex && (!wrongAnswerDetails.partialCredit || wrongAnswerDetails.partialCredit === 0),
-              'bg-white bg-opacity-5': index !== wrongAnswerDetails.correctAnswerIndex && index !== wrongAnswerDetails.userAnswerIndex
+              'bg-green-500 bg-opacity-20 border-2 border-green-500': index === questionReview.correctAnswerIndex,
+              'bg-orange-500 bg-opacity-20 border-2 border-orange-500': index === questionReview.userAnswerIndex && index !== questionReview.correctAnswerIndex && isPartialAnswer,
+              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === questionReview.userAnswerIndex && index !== questionReview.correctAnswerIndex && !isPartialAnswer,
+              'bg-white bg-opacity-5': index !== questionReview.correctAnswerIndex && index !== questionReview.userAnswerIndex
             }"
           >
             <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)', '(e)', '(f)'][index] }}</span>
             <span class="flex-1">{{ answer }}</span>
-            <span v-if="index === wrongAnswerDetails.correctAnswerIndex" class="text-green-400 font-bold">✓ Correct (100%)</span>
-            <span v-else-if="index === wrongAnswerDetails.userAnswerIndex && wrongAnswerDetails.partialCredit && wrongAnswerDetails.partialCredit > 0" class="text-orange-400 font-bold">
-              ≈ Your Answer ({{ Math.round(wrongAnswerDetails.partialCredit * 100) }}%)
+            <span v-if="index === questionReview.correctAnswerIndex" class="text-green-400 font-bold">
+              &#10003; Correct{{ index === questionReview.userAnswerIndex ? ' - Your Answer' : '' }}
             </span>
-            <span v-else-if="index === wrongAnswerDetails.userAnswerIndex" class="text-red-400 font-bold">✗ Your Answer (0%)</span>
+            <span v-else-if="index === questionReview.userAnswerIndex && isPartialAnswer" class="text-orange-400 font-bold">
+              &#8776; Your Answer ({{ Math.round((questionReview.partialCredit ?? 0) * 100) }}%)
+            </span>
+            <span v-else-if="index === questionReview.userAnswerIndex" class="text-red-400 font-bold">&#10007; Your Answer</span>
           </div>
+        </div>
+
+        <div v-if="questionReview.explanation" class="mt-4 pt-4 border-t border-gray-400 border-opacity-40">
+          <h4 class="font-bold mb-2">Why</h4>
+          <p>{{ questionReview.explanation }}</p>
         </div>
       </div>
 

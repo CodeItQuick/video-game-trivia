@@ -28,39 +28,39 @@ function makeQuestioner() {
 }
 
 describe('TieredQuestioner', () => {
-    it('displayCategory() returns hard label at start (starts at hard)', () => {
+    it('displayCategory() returns easy label at start (starts at easy)', () => {
         const q = makeQuestioner();
-        expect(q.displayCategory()).toBe('Hard Label');
+        expect(q.displayCategory()).toBe('Easy Label');
     });
 
-    it('getAnswerCount() returns 6 at hard difficulty (starting difficulty)', () => {
+    it('getAnswerCount() returns 4 at easy difficulty (starting difficulty)', () => {
         const q = makeQuestioner();
-        expect(q.getAnswerCount()).toBe(6);
+        expect(q.getAnswerCount()).toBe(4);
     });
 
-    it('onAnswerResult(2, 0) increases difficulty from hard to extreme and signals resetCorrect', () => {
+    it('onAnswerResult(2, 0) increases difficulty from easy to medium and signals resetCorrect', () => {
         const q = makeQuestioner();
         const result = q.onAnswerResult(2, 0);
         expect(result.resetCorrect).toBe(true);
         expect(result.resetWrong).toBe(false);
-        expect(q.displayCategory()).toBe('Extreme Label');
+        expect(q.displayCategory()).toBe('Medium Label');
     });
 
-    it('onAnswerResult(0, 3) decreases difficulty from hard to medium and signals resetWrong', () => {
+    it('onAnswerResult(0, 3) stays at easy, the lowest difficulty, and signals resetWrong', () => {
         const q = makeQuestioner();
         const result = q.onAnswerResult(0, 3);
         expect(result.resetCorrect).toBe(false);
         expect(result.resetWrong).toBe(true);
-        expect(q.displayCategory()).toBe('Medium Label');
+        expect(q.displayCategory()).toBe('Easy Label');
     });
 
-    it('getAnswerCount() returns 4 after dropping to easy difficulty', () => {
+    it('getAnswerCount() still returns 4 after climbing to hard difficulty', () => {
         const q = makeQuestioner();
-        // hard → medium → easy (two drops of 3 wrong each)
-        q.onAnswerResult(0, 3);
-        q.onAnswerResult(0, 3);
+        // easy → medium → hard (two climbs of 2 correct each)
+        q.onAnswerResult(2, 0);
+        q.onAnswerResult(2, 0);
         expect(q.getAnswerCount()).toBe(4);
-        expect(q.displayCategory()).toBe('Easy Label');
+        expect(q.displayCategory()).toBe('Hard Label');
     });
 
     it('totalQuestionsNeeded is 10', () => {
@@ -78,11 +78,21 @@ describe('TieredQuestioner', () => {
         expect(q.getPersonalityScores()).toBeNull();
     });
 
-    it('displayQuestionAndAnswers() returns 7-element array', () => {
+    it('displayQuestionAndAnswers() returns 7-element array with four answers and two empty slots', () => {
         const q = makeQuestioner();
         const result = q.displayQuestionAndAnswers();
         expect(result.length).toBe(7);
         expect(result[0]).toBeTruthy();
+        expect(result[5]).toBe('');
+        expect(result[6]).toBe('');
+    });
+
+    it('displayQuestionAndAnswers() offers a, b, c and e, never d or f', () => {
+        const q = makeQuestioner();
+        for (let i = 0; i < 20; i++) {
+            const offered = q.displayQuestionAndAnswers().slice(1, 5);
+            expect(offered.sort()).toEqual(['correct', 'wrong1', 'wrong2', 'wrong3']);
+        }
     });
 
     it('answer() returns isCorrect true when correct answer position is chosen', () => {
@@ -93,11 +103,29 @@ describe('TieredQuestioner', () => {
         expect(q.answer(correctIdx).isCorrect).toBe(true);
     });
 
-    it('answer() returns partialCredit 0.5 when partial answer position is chosen', () => {
+    it('getCurrentQuestion() carries the explanation when the bank supplies one', () => {
+        const q = new TieredQuestioner(
+            [{ question: 'Q?', a: 'w1', b: 'w2', c: 'right', e: 'w3', explanation: 'Because.' }],
+            makeStubs(1), makeStubs(1), makeStubs(1), labels
+        );
+        q.displayQuestionAndAnswers();
+        expect(q.getCurrentQuestion()?.explanation()).toBe('Because.');
+    });
+
+    it('getCurrentQuestion() reports an empty explanation when the bank omits one', () => {
+        const q = makeQuestioner();
+        q.displayQuestionAndAnswers();
+        expect(q.getCurrentQuestion()?.explanation()).toBe('');
+    });
+
+    it('answer() gives no partial credit - every answer but c scores zero', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
-        const partialIdx = ordering.indexOf(3);
-        expect(q.answer(partialIdx).partialCredit).toBe(0.5);
+        const correctIdx = ordering.indexOf(2);
+        for (let guess = 0; guess < 4; guess++) {
+            if (guess === correctIdx) continue;
+            expect(q.answer(guess)).toEqual({ isCorrect: false, partialCredit: 0 });
+        }
     });
 });

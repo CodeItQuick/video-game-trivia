@@ -2,114 +2,161 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const staffTesterQuestions = [
     {
-        question: 'Three different teams consume your API, each using different subsets of it in different ways. Instead of you writing the contract tests yourself, what does a consumer-driven approach have each consumer team do?',
-        a: 'Nothing — a central architecture team defines contracts for everyone',
+        question: 'Three different teams consume your API, each using different parts of it in different ways. In a consumer-driven contract approach, rather than you writing the contract tests yourself, what does each consumer team do?',
+        a: 'Nothing, since a central architecture team defines contracts for everyone',
         b: 'Write their own end-to-end tests against your staging environment',
         c: 'Publish their own expectations of the API, which your pipeline then verifies against',
         d: 'Each publishes what it actually relies on, and you verify against the union',
-        e: 'Wait for your team to publish an OpenAPI spec and adopt it as-is',
-        f: 'Nothing — QA writes the contracts independently of both sides',
+        e: 'Wait for your team to publish an API specification and adopt it as-is',
+        f: 'Nothing, since a separate QA team writes the contracts independently of both sides',
         mmr: 400,
-        tags: ['Contract Testing', 'Test Strategy']
+        tags: ['Contract Testing', 'Test Strategy'],
+        explanation: 'In a consumer-driven approach each consumer publishes what it actually uses, and your pipeline verifies your ' +
+            'service against every published expectation, so you learn which team you would break before you deploy. A ' +
+            'central architecture team or a separate QA team writing the contracts defeats the point, since a contract ' +
+            'has to come from real usage. Consumers writing end-to-end tests against your staging environment, or ' +
+            'adopting a specification you hand down, both put the knowledge on the wrong side.'
     },
     {
-        question: 'Your org has thousands of tests and dozens flake on any given day. Blanket retries keep the pipeline green, but nobody actually knows why they fail. What should happen instead?',
-        a: 'Increase the retry count further until failures stop appearing',
-        b: 'Delete any test that has ever flaked, regardless of cause',
-        c: 'Track failure patterns by test and runner, then quarantine and investigate causes',
-        d: 'Quarantine the worst offenders so the signal turns honest',
-        e: 'Nothing — retries are an acceptable permanent solution at this scale',
-        f: 'Switch the entire org to a different test framework',
+        question: 'Thousands of tests, dozens of them failing at random on any given day, and enough budget to properly fix ten this quarter. How do you pick the ten?',
+        a: 'Take the ten that fail most often, since frequency is the best proxy for cost',
+        b: 'Provision faster build machines first, since random failures are an infrastructure problem',
+        c: 'Group them by which tests fail together, since ten shared causes beat ten tests',
+        d: 'Rerun the suspects enough times to rank them, then work down the list',
+        e: 'Delete or permanently quarantine anything that has ever failed at random',
+        f: 'Raise the retry count until the pipeline stops going red, then revisit next quarter',
         mmr: 400,
-        tags: ['Flaky Tests', 'Test Reliability']
+        tags: ['Flaky Tests', 'Test Reliability'],
+        explanation: 'Flaky failures cluster rather than occurring independently: in one study of Java projects roughly three ' +
+            'quarters of flaky tests belonged to a group sharing a root cause, so ten causes fix far more than ten tests. ' +
+            'Failure frequency ranks symptoms. Reruns are an expensive way to measure this, since reaching high ' +
+            'confidence that a test is not flaky took around a hundred and seventy runs on average. Deleting anything ' +
+            'that ever failed at random throws away real coverage, and more retries only hide the signal.'
     },
     {
-        question: 'You\'re about to ship a risky change to a payments service used by millions. What\'s the point of routing it to 1% of production traffic first instead of going straight to 100%?',
-        a: 'It\'s required by most cloud providers for payment-related deploys',
-        b: 'It makes the deploy itself faster to complete',
-        c: 'Limiting blast radius while observing real behaviour before a full rollout',
-        d: 'A small share of users absorbs the risk you cannot pre-test',
-        e: 'It replaces the need for any pre-production testing entirely',
-        f: 'It\'s mainly about spreading server load evenly during the deploy',
+        question: 'Your pipeline, the automated build and test run on every change, fails often enough that people have stopped reading it. Before spending a penny on fixing tests, what do you need to know?',
+        a: 'How much more build hardware it would take for the failures to stop',
+        b: 'Which teams own the most failing tests, so the work can be assigned',
+        c: 'What the failures actually are, since most are not defects in the code under test',
+        d: 'Rerun everything once; whatever passes the second time was never a defect',
+        e: 'Nothing to find out, since a failing pipeline means something is broken',
+        f: 'Which tests are noisiest, so they can be switched off and the signal restored',
         mmr: 400,
-        tags: ['Production Testing', 'Deployment Strategy']
+        tags: ['CI', 'Test Signal'],
+        explanation: 'Most of what is red is not a defect in the code under test: across a large set of projects a substantial ' +
+            'share of failures were flaky, and a quarter of the rest came from tests that were broken or obsolete. Until ' +
+            'you know that split you cannot know what to buy. More hardware assumes a cause you have not established, ' +
+            'assigning by owner distributes work of unknown value, and switching off the noisiest tests destroys the ' +
+            'evidence.'
     },
     {
-        question: 'A test passes reliably on your laptop, but the same logic deployed across three services produces a race condition once every few hundred requests in production. What makes this categorically harder than a single-process bug?',
-        a: 'It isn\'t harder — distributed bugs are just regular bugs at a larger scale',
+        question: 'A test passes reliably on your laptop, but the same logic deployed across three services hits a race condition, where the result depends on which operation lands first, once every few hundred requests in production. What makes this categorically harder than a single-process bug?',
+        a: 'It isn\'t harder, since distributed bugs are just regular bugs at a larger scale',
         b: 'The laptop environment is simply misconfigured compared to production',
-        c: 'Partial failures and message timing between independent nodes are hard to reproduce deterministically',
+        c: 'Partial failures and message timing between machines are hard to reproduce',
         d: 'You cannot pin down the interleaving that triggered it from one machine',
         e: 'This only happens because the services use different programming languages',
         f: 'Distributed systems are inherently faster, which is masking the real bug',
         mmr: 400,
-        tags: ['Distributed Systems', 'Test Strategy']
+        tags: ['Distributed Systems', 'Test Strategy'],
+        explanation: 'On one machine you can capture the whole state and replay it. Across services the failure depends on the ' +
+            'timing of messages and on parts of the system failing while the rest carries on, and none of that is under ' +
+            'your control from any single point, so the trigger cannot be reproduced on demand. The languages are ' +
+            'irrelevant, the laptop is not misconfigured, and this is a different class of problem rather than the same ' +
+            'one at a larger scale.'
     },
     {
-        question: 'Your test suite now takes 45 minutes and keeps growing, but most PRs only touch a handful of files. What combination of techniques would meaningfully speed up feedback without cutting coverage?',
-        a: 'Just buying faster CI machines and keeping everything else the same',
+        question: 'Your test suite now takes 45 minutes and keeps growing, but most changes only touch a handful of files. What combination of techniques would meaningfully speed up feedback without cutting coverage?',
+        a: 'Just buying faster build machines and keeping everything else the same',
         b: 'Deleting the oldest tests to keep the suite size down',
-        c: 'Sharding across parallel workers plus running only tests impacted by changed files',
+        c: 'Splitting the suite across machines, plus running only tests the change affects',
         d: 'Shard the suite across workers, which cuts wall-clock time immediately',
-        e: 'Running the full suite only once per week instead of per PR',
+        e: 'Running the full suite once a week instead of on every change',
         f: 'Switching to a compiled language for faster test execution',
         mmr: 400,
-        tags: ['CI', 'Test Strategy']
+        tags: ['CI', 'Test Strategy'],
+        explanation: 'Splitting the suite across machines and running only the tests a change can affect are independent ' +
+            'techniques that combine: one cuts wall-clock time, the other cuts the work itself, and selection is what ' +
+            'makes a change touching a handful of files cheap. Faster machines buy a constant factor and nothing more. ' +
+            'Deleting tests and running weekly both shorten feedback by removing coverage, which is what the question ' +
+            'rules out.'
     },
     {
-        question: 'A bug only reproduces when flag A is on and flag B is off — a combination nobody had tested. What does this reveal about testing strategy under feature flags?',
+        question: 'Feature flags are switches that turn code paths on or off without a deploy. A bug only reproduces when flag A is on and flag B is off, a combination nobody had tested. What does that reveal about testing under flags?',
         a: 'Feature flags shouldn\'t be used at all, since they add this risk',
         b: 'The bug is actually in the flagging system, not the feature code',
-        c: 'Flag states and their combinations are real code paths needing coverage',
+        c: 'Flag states and their combinations are real code paths that need coverage',
         d: 'Each flag doubles the paths, so the combinations need deliberate triage',
         e: 'Only the default flag state ever needs to be tested',
         f: 'This is a one-off fluke unlikely to happen with other flags',
         mmr: 400,
-        tags: ['Feature Flags', 'Test Strategy']
+        tags: ['Feature Flags', 'Test Strategy'],
+        explanation: 'Each flag doubles the number of paths through the code, and this fault lives in a combination rather than in ' +
+            'either setting alone, which is why testing each flag by itself missed it. Techniques that deliberately cover ' +
+            'every pair of settings find these faults in industrial systems at a fraction of the cost of testing all ' +
+            'combinations. The flag system is working as designed, dropping flags gives up what they are for, and testing ' +
+            'only the default state guarantees more bugs like this one.'
     },
     {
-        question: 'Leadership asks which of your 5,000 tests are worth fixing versus deleting, and nobody can answer without manually digging through CI logs. What\'s missing?',
+        question: 'Leadership asks which of your 5,000 tests are worth fixing versus deleting, and nobody can answer without manually digging through build logs. What\'s missing?',
         a: 'A bigger QA team to manually track every test\'s history',
-        b: 'Nothing — this level of visibility isn\'t realistic at this scale',
-        c: 'Test observability — tracked data on flakiness and failure patterns over time',
+        b: 'Nothing, since this level of visibility isn\'t realistic at this scale',
+        c: 'Recorded data on how each test has behaved over time',
         d: 'Per-test history, so the question stops being answered from memory',
         e: 'A linter rule that scores each test\'s code quality',
         f: 'Rewriting all 5,000 tests from scratch to start clean',
         mmr: 400,
-        tags: ['Test Observability', 'Test Strategy']
+        tags: ['Test Observability', 'Test Strategy'],
+        explanation: 'The question cannot be answered because nothing records how each test has behaved over time. Once that ' +
+            'history exists it carries most of the signal: prioritisation driven by failure history alone frequently ' +
+            'matches far more complicated models. A larger team reading logs by hand does not scale, a linter scores the ' +
+            'code rather than the behaviour, and rewriting all 5,000 discards the history you need.'
     },
     {
         question: 'A test that checks "expires in 24 hours" passes most days but fails right around midnight UTC. What\'s the underlying issue?',
         a: 'The server\'s clock is drifting and needs to be resynced',
         b: 'Midnight UTC deploys are known to be unstable in general',
-        c: 'The test depends on real system time instead of a fixed clock',
+        c: 'The test reads the real clock instead of a fixed time',
         d: 'A date boundary crossed only at certain hours',
-        e: 'This is unrelated to time — it\'s a coincidental flaky test',
+        e: 'This is unrelated to time, and is a coincidental random failure',
         f: 'The test is simply wrong and should be deleted',
         mmr: 400,
-        tags: ['Test Reliability', 'Determinism']
+        tags: ['Test Reliability', 'Determinism'],
+        explanation: 'The test reads the clock at the moment it runs, so its result depends on when it runs, and a 24 hour window ' +
+            'crosses a date boundary only near midnight. Handing the test a fixed time makes it give the same answer at ' +
+            'any hour. Clock drift and deploy timing are unrelated, and a test that fails on a schedule is not random, so ' +
+            'deleting it would throw away a real finding.'
     },
     {
-        question: 'Your team wants to start using canaries and synthetic monitoring in production to catch issues pre-production environments never reproduce. What are you accepting in exchange?',
-        a: 'Nothing — production testing carries zero risk if done correctly',
+        question: 'Your team wants to test in production using canaries, releasing a change to a small slice of traffic first, and synthetic monitoring, scripted requests fired at the live system on a schedule. What are you accepting in exchange?',
+        a: 'Nothing, since production testing carries zero risk if done correctly',
         b: 'Full replacement of pre-production testing, which is no longer needed',
-        c: 'Some real-user exposure to unverified changes, for signal pre-prod can\'t give',
+        c: 'Real-user exposure to unverified changes, for signal earlier stages miss',
         d: 'Real traffic meets unproven code, so rollback has to be fast',
         e: 'Higher cloud costs, which is the main trade-off involved',
         f: 'Slower deploys, since production tests take longer to complete',
         mmr: 400,
-        tags: ['Production Testing', 'Test Strategy']
+        tags: ['Production Testing', 'Test Strategy'],
+        explanation: 'Both techniques draw their signal from real infrastructure and real traffic, which is exactly what a ' +
+            'pre-production environment cannot reproduce, and the price is that some real users meet a change before it ' +
+            'is proven. That is a trade worth making deliberately, with a fast rollback behind it. It is not risk-free, ' +
+            'it does not replace earlier testing, and cost and deploy speed are minor next to user exposure.'
     },
     {
-        question: 'Your org has 40 services owned by different teams, and a critical user flow spans six of them. No single team owns the whole flow. What does verifying it end-to-end actually require?',
-        a: 'Nothing special — each team\'s own tests are sufficient in aggregate',
+        question: 'Your org has 40 services owned by different teams, and a critical user flow spans six of them. No single team owns the whole flow. What does verifying it end to end actually require?',
+        a: 'Nothing special, since each team\'s own tests are sufficient in aggregate',
         b: 'One team should be assigned to own and test the entire flow',
         c: 'Coordinating contract tests, shared environments, and clear ownership across team boundaries',
         d: 'Somebody has to own the flow itself, not just the services under it',
         e: 'Merging all six services into a single deployable would fix this',
         f: 'This flow doesn\'t need end-to-end verification if each service is unit tested',
         mmr: 400,
-        tags: ['Microservices', 'Test Strategy']
+        tags: ['Microservices', 'Test Strategy'],
+        explanation: 'Nobody owns the flow, so the work is coordination: contracts between the services so each knows what the ' +
+            'others rely on, an environment where the whole flow can be exercised, and a named owner for the flow itself. ' +
+            'Every team\'s own tests pass while the flow is broken, which is the situation described. Assigning one team ' +
+            'to test all six leaves them answerable for code they cannot change, merging the services is a large ' +
+            'architectural change for a testing problem, and unit tests cannot see across a service boundary.'
     },
 ];
 exports.default = staffTesterQuestions;

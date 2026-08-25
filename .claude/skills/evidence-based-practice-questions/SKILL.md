@@ -1,6 +1,6 @@
 ---
 name: evidence-based-practice-questions
-description: Use when the technical question banks in domain/src/*_questions/ should test evidence-based practice rather than tool vocabulary — when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
+description: Use when the technical question banks in domain/src/*_questions/ should test evidence-based practice rather than tool vocabulary: when asked what the research actually supports about devops, testing or code quality practice, when building or deepening the evidence base for an area, or when authoring questions that measure how far a candidate's beliefs sit from the empirical findings. Researches one area one maturity level at a time via the Consensus connector, maintains a graded claims ledger in docs/research/practice/, and flags uncovered claims and folklore-backed questions. Does not author questions unless explicitly asked.
 ---
 
 # Evidence-Based Practice Questions
@@ -13,7 +13,7 @@ the rest ask what a Kubernetes Pod or a Dockerfile is. Meanwhile the things
 actually known to predict delivery performance go untested.
 
 This skill closes that gap by building, one area at a time, a **graded ledger of
-practice claims** — what the literature supports, what it contests, and what is
+practice claims**: what the literature supports, what it contests, and what is
 widely believed with no support at all. Those grades then drive question
 authoring: findings key the answers, folklore supplies the distractors.
 
@@ -24,12 +24,12 @@ appends. Prose would either duplicate or be rewritten.
 ## When to Use
 
 - Asked what the evidence supports about a practice area
-- Deepening an area's evidence base — a second, third, or fourth pass
+- Deepening an area's evidence base, a second, third, or fourth pass
 - Before authoring or revising questions in an in-scope technical bank
 - Checking whether an existing question rests on folklore
 
-Not for: question *form* — guessability, answer length, tone. That is
-`sharpening-quiz-questions`. Not for work-style items — that is
+Not for: question *form*, meaning guessability, answer length, tone. That is
+`sharpening-quiz-questions`. Not for work-style items, which are
 `research-backed-questions`.
 
 ## The seam with the other two skills
@@ -74,7 +74,9 @@ Check with
   `Questions` column.
 - **`domain/src` is the source.** `server/src/domain/dist/` changes only by
   running `npm run build` in `domain/`.
-- **Tier files hold exactly 10 questions**, `c` correct and `d` partial credit.
+- **Tier files hold exactly 10 questions.** `a`, `b`, `c` and `e` are displayed,
+  `c` is the only correct answer, and there is no partial credit. `d` and `f`
+  remain in the files but are never shown or scored, pending deletion.
 
 ## Process
 
@@ -89,7 +91,7 @@ no file exists the area is L0 and this run is an L1 landscape pass.
 ### 2. Research
 
 Follow `references/consensus-queries.md` for the query shape at this level and
-the citation rule. **Two queries at a time** — three rate-limits.
+the citation rule. **Two queries at a time**, since three rate-limits.
 
 L4 is the exception: it is a mapping pass over the bank, not a research pass.
 
@@ -112,18 +114,35 @@ Commit the ledger.
 
 Report new and changed claims. At L4, report the uncovered claims and the
 questions resting on folklore. A question found to key a `folklore` or
-`contested` claim cannot be recorded as a `Questions` row — that shape is
-invalid by design and the validator rejects it — so record it as prose in
+`contested` claim cannot be recorded as a `Questions` row, because that shape is
+invalid by design and the validator rejects it, so record it as prose in
 `## Open gaps` instead. **Do not open a file in `domain/src/`.**
 
 The default outcome of this skill is a committed ledger and a list of flagged
-questions — nothing else.
+questions, nothing else.
 
 ### 6. Author questions (only when asked)
 
 One tier file per invocation, prompting between files. Replacing existing
 tool-recall questions is in scope: the tiers are full at 10 questions, so
 evidence-based questions displace rather than accumulate.
+
+Two constraints bind every question written here, stem and answers alike:
+
+- **No em dashes.** Use a comma, a colon, a semicolon, or two sentences.
+  `grep -n "—" <file>` must come back empty.
+- **Gloss the technical terms the candidate needs in order to answer**, inline
+  and in the fewest words that carry it. This quiz measures the distance between
+  a belief and the evidence, not whether the candidate shares your vocabulary.
+  Gloss in the stem, never in `c` (it lengthens the correct answer and marks it),
+  and never gloss the term the question is actually testing.
+
+A question may also carry an optional `explanation`, one short paragraph shown to the
+player after answering. This is the natural place to say what the evidence actually
+found, so write it from the keyed claim rather than from intuition. Do not cite paper
+numbers in it: the ledger holds the citation, the player sees the finding.
+
+`sharpening-quiz-questions` holds the full form rules.
 
 Every authored question updates the ledger's `Questions` column with
 `<file>#<index>:<role>`. Then, from `domain/`:

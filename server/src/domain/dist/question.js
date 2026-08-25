@@ -7,11 +7,13 @@ class Question {
     _answers;
     _mmr;
     _tags;
-    constructor(message, answers, mmr = 100, tags = []) {
+    _explanation;
+    constructor(message, answers, mmr = 100, tags = [], explanation = '') {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
         this._tags = tags;
+        this._explanation = explanation;
     }
     message() {
         return this._message;
@@ -24,6 +26,9 @@ class Question {
     }
     tags() {
         return [...this._tags];
+    }
+    explanation() {
+        return this._explanation;
     }
 }
 exports.Question = Question;

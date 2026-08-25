@@ -130,15 +130,22 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
 /**
  * Counts questions per bank file, so a ledger cannot point at question 44 of a
  * ten-question tier. The entry tier of every in-scope area is out of scope for
- * this skill, and a reference to it is a scope error, not a valid target —
- * currently that means excluding `rookie.ts` (devops). When `software_testing`
- * starts, its entry tier is `junior_tester.ts`, which this hard-coded check
- * will NOT exclude; it will need generalising then.
+ * this skill, and a reference to it is a scope error, not a valid target. The
+ * tier files are named per area rather than by a shared convention, so the
+ * entry tier is listed here by area and looked up from the ledger's own Area
+ * field. An area absent from this map excludes nothing.
  */
-export function countQuestions(bankDir) {
+export const ENTRY_TIERS = {
+    devops: 'rookie.ts',
+    software_testing: 'junior_tester.ts',
+    code_quality: 'code_reviewer.ts',
+    agile: 'team_member.ts',
+};
+
+export function countQuestions(bankDir, entryTier) {
     const counts = {};
     for (const file of readdirSync(bankDir)) {
-        if (!file.endsWith('.ts') || basename(file) === 'rookie.ts') continue;
+        if (!file.endsWith('.ts') || basename(file) === entryTier) continue;
         const text = readFileSync(join(bankDir, file), 'utf8');
         counts[file] = (text.match(/^\s*question:/gm) ?? []).length;
     }
@@ -255,7 +262,9 @@ function main(argv) {
     const dirFlag = args.indexOf('--bank-dir');
     const ledger = parseLedger(readFileSync(ledgerPath, 'utf8'));
     const bankDir = dirFlag !== -1 ? args[dirFlag + 1] : `domain/src/${ledger.area}_questions`;
-    const { failures, warnings } = checkLedger(ledger, { questionCounts: countQuestions(bankDir) });
+    const { failures, warnings } = checkLedger(ledger, {
+        questionCounts: countQuestions(bankDir, ENTRY_TIERS[ledger.area]),
+    });
 
     console.log(`Ledger: ${ledgerPath}`);
     console.log(`Area: ${ledger.area}   Maturity: ${ledger.maturity}   Claims: ${ledger.claims.length}   Passes: ${ledger.log.length}`);

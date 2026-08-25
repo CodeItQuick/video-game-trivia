@@ -3,9 +3,11 @@ import { IQuestioner } from './questioner-interface.js';
 
 export type RawQuestion = {
     question: string;
-    a: string; b: string; c: string; d: string; e: string; f: string;
+    a: string; b: string; c: string; d?: string; e: string; f?: string;
     mmr?: number;
     tags?: string[];
+    // Optional: why c is correct and why the others are not. Shown after answering.
+    explanation?: string;
 };
 
 export type CategoryLabels = {
@@ -22,40 +24,41 @@ export class TieredQuestioner implements IQuestioner {
     private extreme: Question[] = [];
     private currentQuestionIdxOrdering = 0;
     private currentQuestion?: Question;
-    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'hard';
+    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
 
+    // Original answer positions that reach the player: a, b, c, e.
+    // Position 2 (c) is the correct answer; d and f are authored but never offered.
+    protected static readonly DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
+
+    // Every ordering of the four displayed answers, so c lands in each slot equally often.
     protected readonly randIdx: number[][] = [
-        [0,1,2,3,4,5],
-        [0,1,2,3,5,4],
-        [0,1,2,4,3,5],
-        [0,1,2,5,3,4],
-        [0,2,1,3,4,5],
-        [0,2,1,4,3,5],
-        [0,2,1,5,3,4],
-        [0,3,1,2,4,5],
-        [0,3,1,4,2,5],
-        [0,3,1,5,2,4],
-        [0,4,1,2,3,5],
-        [0,4,1,3,2,5],
-        [0,4,1,5,2,3],
-        [0,5,1,2,3,4],
-        [0,5,1,3,2,4],
-        [0,5,1,4,2,3],
-        [1,0,2,3,4,5],
-        [1,0,2,4,3,5],
-        [1,0,2,5,3,4],
-        [1,3,0,2,4,5],
-        [1,3,0,4,2,5],
-        [1,3,0,5,2,4],
-        [1,4,0,2,3,5],
-        [1,4,0,3,2,5],
-        [1,4,0,5,2,3],
-        [1,5,0,2,3,4],
-        [1,5,0,3,2,4],
-        [1,5,0,4,2,3]
+        [0,1,2,4],
+        [0,1,4,2],
+        [0,2,1,4],
+        [0,2,4,1],
+        [0,4,1,2],
+        [0,4,2,1],
+        [1,0,2,4],
+        [1,0,4,2],
+        [1,2,0,4],
+        [1,2,4,0],
+        [1,4,0,2],
+        [1,4,2,0],
+        [2,0,1,4],
+        [2,0,4,1],
+        [2,1,0,4],
+        [2,1,4,0],
+        [2,4,0,1],
+        [2,4,1,0],
+        [4,0,1,2],
+        [4,0,2,1],
+        [4,1,0,2],
+        [4,1,2,0],
+        [4,2,0,1],
+        [4,2,1,0]
     ];
 
     constructor(
@@ -78,21 +81,16 @@ export class TieredQuestioner implements IQuestioner {
     private loadQuestions(rawList: RawQuestion[], defaultMmr: number, limit: number): Question[] {
         return rawList.slice(0, limit).map(raw => new Question(
             raw.question,
-            [raw.a, raw.b, raw.c, raw.d, raw.e, raw.f],
+            [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''],
             raw.mmr ?? defaultMmr,
-            raw.tags ?? []
+            raw.tags ?? [],
+            raw.explanation ?? ''
         ));
     }
 
     public displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
         const diff = this.currentQuestionDifficulty;
-        const hasSixAnswers = diff === 'hard' || diff === 'extreme';
-        if (hasSixAnswers) {
-            this.currentQuestionIdxOrdering = Math.floor(Math.random() * 28);
-        } else {
-            const fourAnswerOrderings = [0, 1, 2, 3, 4, 5, 6, 7, 10, 13, 16, 17, 18, 19, 22];
-            this.currentQuestionIdxOrdering = fourAnswerOrderings[Math.floor(Math.random() * fourAnswerOrderings.length)];
-        }
+        this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
 
         let arr: Question[];
         if (diff === 'easy') arr = this.easy;
@@ -114,8 +112,8 @@ export class TieredQuestioner implements IQuestioner {
             q.answer(idxs[1]),
             q.answer(idxs[2]),
             q.answer(idxs[3]),
-            q.answer(idxs[4]),
-            q.answer(idxs[5])
+            '',
+            ''
         ];
     }
 
@@ -128,8 +126,7 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     public getAnswerCount(): number {
-        const d = this.currentQuestionDifficulty;
-        return (d === 'hard' || d === 'extreme') ? 6 : 4;
+        return TieredQuestioner.DISPLAYED_ANSWER_INDEXES.length;
     }
 
     public onAnswerResult(
@@ -154,9 +151,8 @@ export class TieredQuestioner implements IQuestioner {
 
     public answer(guess: number): { isCorrect: boolean; partialCredit: number } {
         const guessedOriginalIndex = this.randIdx[this.currentQuestionIdxOrdering][guess];
-        if (guessedOriginalIndex === 2) return { isCorrect: true, partialCredit: 1.0 };
-        if (guessedOriginalIndex === 3) return { isCorrect: false, partialCredit: 0.5 };
-        return { isCorrect: false, partialCredit: 0 };
+        const isCorrect = guessedOriginalIndex === 2;
+        return { isCorrect, partialCredit: isCorrect ? 1.0 : 0 };
     }
 
     public getCurrentQuestionMmr(): number  { return this.currentQuestion?.mmr?.() ?? 100; }

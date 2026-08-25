@@ -12,7 +12,7 @@ export const agileQuizDefinition: QuizDefinition = {
   showTags: true,
   answerStyle: 'multiple-choice',
   autoAdvance: false,
-  answerCount: 6,
+  answerCount: 4,
   gameOverComponent: AgileGameOver,
   statisticsComponent: AgileStatistics,
 };
