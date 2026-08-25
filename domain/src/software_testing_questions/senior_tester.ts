@@ -11,15 +11,15 @@ const seniorTesterQuestions = [
         tags: ['Contract Testing', 'Test Strategy']
     },
     {
-        question: 'Your suite has 400 slow, brittle browser tests and 15 unit tests. Releases require an hour of manual re-runs to get a clean pass. What\'s this pattern called, and what\'s wrong with it?',
-        a: 'This is healthy — E2E tests best reflect real user behaviour',
-        b: 'The testing trophy pattern, which is the recommended shape for most teams',
-        c: 'The ice cream cone anti-pattern — an inverted, slow, flaky pyramid',
-        d: 'An inverted pyramid, with the flakiness as its most urgent symptom',
-        e: 'Nothing unusual — most mature suites end up this way eventually',
-        f: 'A CI misconfiguration, unrelated to how the tests themselves are structured',
+        question: 'Your suite has 400 slow, brittle browser tests and 15 unit tests. Every release needs an hour of manual re-runs before anything goes green. What\'s the strongest case for changing it?',
+        a: 'The ratio is upside down — most of a suite is supposed to be unit tests',
+        b: 'Browser tests can only check appearance, never business logic',
+        c: 'An hour of re-runs has trained the team to discount failures — the suite no longer carries signal',
+        d: 'Feedback lands long after the change that caused it is still fresh',
+        e: 'Nothing is wrong — end-to-end tests reflect real user behaviour best',
+        f: 'Fifteen unit tests is too few to be worth the maintenance they cost',
         mmr: 350,
-        tags: ['Testing Pyramid', 'Test Strategy']
+        tags: ['Test Strategy', 'Test Reliability']
     },
     {
         question: 'Your suite has 95% line coverage, yet a bug slipped through where a test executed the buggy line but never checked its result. What technique would have caught this gap?',
@@ -88,15 +88,15 @@ const seniorTesterQuestions = [
         tags: ['CI', 'Test Strategy']
     },
     {
-        question: 'Your team wants full E2E coverage of every user flow, including rare edge cases, and the suite now takes six hours to run. What\'s the actual trade-off being made here?',
-        a: 'There\'s no real trade-off — more E2E coverage is strictly better',
-        b: 'The trade-off is only about server cost, not test quality',
-        c: 'Realism and confidence, traded against slow, expensive, and often flaky feedback',
-        d: 'You buy confidence per flow and pay for it in feedback speed',
-        e: 'E2E tests can\'t cover edge cases at all, so the effort is wasted',
-        f: 'This is purely a tooling limitation that faster hardware would fix',
+        question: 'A teammate points a generation tool at your service and opens a PR that takes line coverage from 48% to 91%. What should you expect it to have changed?',
+        a: 'Fewer escaped bugs, roughly in proportion to the coverage gained',
+        b: 'Nothing whatsoever — generated tests never execute real code paths',
+        c: 'More lines executed, and no more bugs caught than before the PR',
+        d: 'A larger number that tells you nothing new about the suite',
+        e: 'The suite now clears the 80% bar, which is where a suite becomes adequate',
+        f: 'Slower CI, which is the main cost of accepting a change like this',
         mmr: 350,
-        tags: ['End-to-End Testing', 'Test Strategy']
+        tags: ['Test Generation', 'Test Quality']
     },
     {
         question: 'Every one of your functional tests passes, yet the app falls over the moment 200 users hit it at once in production. What kind of testing would have caught this before release?',
