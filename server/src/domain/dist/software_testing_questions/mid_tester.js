@@ -2,13 +2,13 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const midTesterQuestions = [
     {
-        question: 'You write a test double that returns hardcoded data, but the test never checks whether it was actually called correctly. What kind of test double is that?',
-        a: 'A mock, since it returns fake data instead of real data',
-        b: 'A spy, since it\'s watching the function\'s behaviour',
-        c: 'A stub — canned responses without verifying how it was used',
-        d: 'A stub — a mock would assert on the calls',
-        e: 'A fake, since it fully replaces the real dependency',
-        f: 'None of these — it\'s just a regular test helper function',
+        question: 'A colleague mocks every collaborator of the class under test — the HTTP client, but also the value objects and domain entities. Six months on, what does that suite most likely look like?',
+        a: 'Faster than the alternative, since nothing real is ever constructed',
+        b: 'Much the same — mocks get set up once and rarely need touching again',
+        c: 'Welded to the internals: production changes force test edits even when the behaviour is identical',
+        d: 'Over-mocked — infrastructure is worth faking, domain objects rarely are',
+        e: 'More reliable, since nothing depends on real infrastructure any more',
+        f: 'Impossible to run in CI unless the real collaborators are present',
         mmr: 300,
         tags: ['Test Doubles', 'Mocking']
     },
@@ -48,7 +48,7 @@ const midTesterQuestions = [
     {
         question: 'A test fails about one run in twenty, with no code changes and no pattern you can find. Where should you look first?',
         a: 'The test framework itself, since flakiness is usually a tooling bug',
-        b: 'The CI provider\'s hardware, since flaky tests are an infrastructure problem',
+        b: 'How loaded the CI runners were, since flakiness tracks machine capacity',
         c: 'Sources of nondeterminism — real time, network calls, unordered async, or shared state',
         d: 'Timing and shared state, the two usual culprits behind an intermittent failure',
         e: 'Nowhere — a 1-in-20 failure rate is close enough to reliable',
@@ -101,11 +101,11 @@ const midTesterQuestions = [
         tags: ['Test Design', 'Dependency Injection']
     },
     {
-        question: 'Why do testers specifically target inputs like 0, -1, and the maximum allowed value, rather than just typical mid-range numbers?',
+        question: 'Why spend your first few test cases on 0, -1 and the maximum allowed value rather than on typical mid-range numbers?',
         a: 'Mid-range numbers are computationally more expensive to test',
         b: 'Testing tools are configured by default to only generate edge cases',
-        c: 'Bugs disproportionately cluster at the edges of valid input ranges',
-        d: 'Edge inputs tend to catch more bugs than typical ones',
+        c: 'They pay off per test case — matching a handful of boundary cases takes random inputs by the thousand',
+        d: 'Edge inputs tend to catch more, though which technique wins depends on the program',
         e: 'It\'s a superstition from early programming with little real basis',
         f: 'Edge cases are required by most style guides',
         mmr: 300,

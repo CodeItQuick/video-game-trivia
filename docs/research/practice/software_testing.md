@@ -3,14 +3,14 @@
 - **Area:** `software_testing`
 - **Banks:** `domain/src/software_testing_questions/{mid_tester,senior_tester,staff_tester}.ts`
 - **Maturity:** L4
-- **Passes:** 6
+- **Passes:** 7
 - **Last researched:** 2026-08-24
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| software_testing-01 | No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type | strong | Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals | [1][2][4][85][86][87][88] | — |
+| software_testing-01 | No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type | strong | Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals | [1][2][4][85][86][87][88] | `mid_tester.ts#10:d` |
 | software_testing-02 | Defect-detection techniques are consistently far more effective in combination than any one of them used alone | moderate | Small C programs and student subjects, across the same replicated experiment family | [2][3][86] | — |
 | software_testing-03 | Inspection is the better instrument for requirements and design defects while testing is the better instrument for code defects | moderate | A practitioner-facing review of prior work, not a controlled comparison of the two on the same artefacts | [3] | — |
 | software_testing-04 | Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports | moderate | One controlled experiment measured per session; says nothing about regression protection over a release | [5] | — |
@@ -42,8 +42,8 @@
 | software_testing-30 | The perceived cost of unit testing is exaggerated relative to its defect-detection benefit in safety-related industrial projects | moderate | Safety-related embedded projects, where an escaped defect is expensive; benefit is counted in defects, not money | [37][74] | — |
 | software_testing-31 | In at least one industrial context the monetary cost of writing unit tests exceeded the savings from the defects they prevented | moderate | One application in one financial institution, under that paper's own cost model and its stated limitations | [38] | — |
 | software_testing-32 | Integration strategy affects defect detection — top-down integration corrected the most defects — while results favoured neither the presence nor the absence of spot unit testing | moderate | Artificial software systems from 1993; no modern replication exists | [39] | — |
-| software_testing-33 | Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not | moderate | Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested | [40][41] | — |
-| software_testing-34 | Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes | moderate | Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape | [40] | — |
+| software_testing-33 | Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not | moderate | Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested | [40][41] | `mid_tester.ts#1:d` |
+| software_testing-34 | Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes | moderate | Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape | [40] | `mid_tester.ts#1:key` |
 | software_testing-35 | Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked | strong | Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all | [42][43] | — |
 | software_testing-36 | Test doubles can themselves introduce test smells and outright mistakes into test code | moderate | Android applications; several of the mistakes catalogued are specific to that framework's lifecycle | [44] | — |
 | software_testing-37 | Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels | moderate | Case studies of teams already committed to the practice; no comparison against comparable teams without it | [45][46] | `senior_tester.ts#1:key`, `staff_tester.ts#1:key`, `staff_tester.ts#10:key` |
@@ -74,8 +74,10 @@
 | software_testing-62 | Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more | strong | Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score | [89][94] | — |
 | software_testing-63 | Prioritisation is governed by the constraints it runs under: the time budget, the faultiness level and the test granularity determine which technique wins, and static techniques do better than expected on time-aware metrics | strong | Java programs under simulated time budgets; class-level and method-level granularity do not agree on the effectiveness metric | [91][92] | — |
 | software_testing-64 | Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low | strong | Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost | [95][96] | `staff_tester.ts#6:key` |
-| software_testing-65 | Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written | folklore | — | — | `staff_tester.ts#2:distractor`, `staff_tester.ts#3:distractor` |
+| software_testing-65 | Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written | folklore | — | — | `staff_tester.ts#2:distractor`, `staff_tester.ts#3:distractor`, `mid_tester.ts#5:distractor` |
 | software_testing-66 | A test that has failed intermittently is untrustworthy and should be deleted or permanently quarantined | folklore | — | — | `staff_tester.ts#2:distractor` |
+| software_testing-67 | Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis | moderate | One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains | [116] | `mid_tester.ts#10:key` |
+| software_testing-68 | Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are | strong | Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance | [117][118] | — |
 
 ## Research log
 
@@ -87,6 +89,7 @@
 | 4 | 2026-08-24 | L4 | 0 | 17 question mappings recorded; 18 of 30 in-scope questions flagged |
 | 5 | 2026-08-25 | L4 | 0 | staff_tester.ts: 1 question rewritten, 1 replaced; 2 folklore claims added, 7 rows |
 | 6 | 2026-08-25 | L4 | 0 | senior_tester.ts: 1 question rewritten, 1 replaced; 6 rows |
+| 7 | 2026-08-25 | L4 | 1 | mid_tester.ts: 2 questions replaced, 1 distractor re-keyed; 2 claims added, 3 sources, 5 rows |
 
 ### Queries already run
 
@@ -107,6 +110,7 @@ Verbatim, so a later pass can target what these did not reach.
 - `moderating factors determining whether testing technique effectiveness results generalize subject experience program size fault type`
 - `context factors limiting generalizability of flaky test and test smell findings across ecosystems project maturity test level`
 - `test driven development meta-analysis moderating variables developer experience task size academic versus industrial settings`
+- `empirical distribution of software faults at input boundaries off-by-one errors boundary value analysis effectiveness`
 
 ## Open gaps
 
@@ -267,6 +271,54 @@ Untouched, and not defective: `#4` (property-based testing), `#6` (seams) and
 `#10` (load testing) are definitional or sit on gaps sixteen queries never
 reached. `#1`, `#3`, `#5`, `#7` and `#8` already traced at L4.
 
+### Authored on 2026-08-25 — `mid_tester.ts`, after one research query
+
+This tier needed research before authoring, as the L4 pass predicted, and the
+query changed the answer rather than confirming it.
+
+**`#10` was keying the wrong proposition, and it is not the one it looks like.**
+The question asserted that "bugs disproportionately cluster at the edges of valid
+input ranges" — a claim about where defects live. What the literature actually
+measures is the *technique's* yield: Reid [116] tested equivalence partitioning,
+boundary value analysis and random testing exhaustively over each module of a
+20 kLOC avionics system and found random testing needed roughly 8 cases to match
+EP and roughly 50,000 to match BVA. That is `software_testing-67`, and the
+rewritten question keys it — boundary inputs pay off *per test case*. Partial
+credit goes to `-01`, which gives that claim its first question after seven
+passes: edge inputs catch more, and which technique wins still depends on the
+program.
+
+**The distribution claim itself remains unmeasured, and the fault-location
+literature points somewhere else entirely.** Faults concentrate in a small
+minority of *modules*, persistently across phases and releases, and module size
+does not predict which ones — that is `-68`, graded `strong` on two independent
+replications [117][118]. Nothing returned measures whether faults concentrate at
+input boundaries; the assertion appears in recent BVA papers as a premise, never
+as a finding. `-68` has no question yet and is the strongest uncovered claim in
+the ledger: "where should the next hour of testing go" is a real senior question
+with a counter-intuitive answer, since the obvious proxy — size — is the one that
+does not work.
+
+**`#1` replaced.** Stub-versus-mock vocabulary became a question about what
+over-mocking costs six months later, keying `-34` (mocks couple tests to
+production internals and force edits when behaviour has not changed) with `-33`
+as partial credit (infrastructure is worth faking, domain objects rarely are).
+Neither of its distractors is graded folklore — the folklore claims this ledger
+holds are about coverage, pyramids and flakiness, and none fits mocking. That is
+a departure from the rubric's preference, recorded here rather than papered over.
+
+**`#5`'s weakest distractor was re-keyed rather than left.** It blamed "the CI
+provider's hardware, since flaky tests are an infrastructure problem", which `-14`
+partly endorses by listing test infrastructure among the dominant causes. It now
+blames runner *load*, which is `-65` and which `-19` measured as uncorrelated
+with flakiness rate. A distractor that was a third right is now cleanly wrong.
+
+Uncovered keyable claims fell from 38 to 36. Five of the tier's ten questions
+remain pure vocabulary — `#3`, `#6`, `#7`, `#8`, `#9`. **They are entry-tier
+material sitting in the mid tier and no amount of authoring against this ledger
+fixes that**; the question is whether the mid tier should be re-scoped, which is
+a bank-design decision rather than an evidence one.
+
 ### If a later pass authors more questions
 
 Ranked by evidence strength against bank absence, with `-46`/`-47` now spent:
@@ -413,3 +465,6 @@ where no queries are run.
 113. [Are Students Representatives of Professionals in Software Engineering Experiments?](https://consensus.app/papers/details/d55b639f74ae5f9d8e3cfd9be5b6ea69/?utm_source=claude_desktop) (Iflaah Salman et al., 2015, 351 citations, ICSE 2015, DOI: 10.1109/icse.2015.82)
 114. [On the effectiveness of unit tests in test-driven development](https://consensus.app/papers/details/9db4aa3f40115d2baa27e3f2cc428e14/?utm_source=claude_desktop) (Ayse Tosun Misirli et al., 2018, 27 citations, ICSSP 2018, DOI: 10.1145/3202710.3203153)
 115. [Experimental Evaluation of Test-Driven Development With Interns Working on a Real Industrial Project](https://consensus.app/papers/details/343ea77010485b73b052b0bdcba449f3/?utm_source=claude_desktop) (B. Papis et al., 2022, 5 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2020.3027522)
+116. [An empirical analysis of equivalence partitioning, boundary value analysis and random testing](https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop) (S. Reid, 1997, 121 citations, Fourth International Software Metrics Symposium, DOI: 10.1109/metric.1997.637166)
+117. [A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop) (Carina Andersson et al., 2007, 156 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2007.1005)
+118. [A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop) (Tihana Galinac Grbac et al., 2007, 112 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2012.46)
