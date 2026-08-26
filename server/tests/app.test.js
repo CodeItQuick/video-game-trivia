@@ -153,6 +153,18 @@ describe('API endpoints', () => {
             }
         });
 
+        it('returns a citations array on questionReview, empty for an unresearched bank', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+            const body = JSON.parse(res.body);
+            if (body.questionReview) {
+                // This session runs the developer bank, which is in no ledger.
+                // The field must still be present: an absent array and an empty
+                // one mean different things to the client.
+                expect(Array.isArray(body.questionReview.citations)).toBe(true);
+                expect(body.questionReview.citations).toEqual([]);
+            }
+        });
+
         it('returns an error payload when answer_idx is out of range', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=10` });
             expect(res.statusCode).toBe(200);

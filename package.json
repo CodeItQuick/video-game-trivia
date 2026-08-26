@@ -5,7 +5,9 @@
     "start:server": "cd server && set NODE_ENV=dev && node ./src/app.js",
     "start:frontend": "cd frontend && set VITE_NODE_ENV=\"dev\" && npx vite",
     "lint:domain": "cd domain && npm run lint",
-    "test:domain": "cd domain && npm test"
+    "test:domain": "cd domain && npm test",
+    "generate:citations": "node ./scripts/generate-citations.mjs",
+    "check:citations": "node ./scripts/generate-citations.mjs --check"
   },
   "dependencies": {
     "@fastify/cors": "^11.2.0",

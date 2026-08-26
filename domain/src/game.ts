@@ -4,6 +4,7 @@ import {DisplayMessages} from "./displayMessages.js";
 import {Player} from "./player.js";
 import {Statistics} from "./statistics.js";
 import {IQuestioner} from "./questioner-interface.js";
+import {PracticeCitation} from "./generated/practice-citations.js";
 
 /**
  * Responsibility: Keeps track of the current game state
@@ -22,6 +23,7 @@ export class Game {
     private lastCorrectAnswerIndex: number = -1;
     private lastAnswerOrdering: number[] = [];
     private lastQuestionExplanation: string = '';
+    private lastQuestionCitations: PracticeCitation[] = [];
 
     constructor(
         questioner: IQuestioner,
@@ -169,6 +171,7 @@ export class Game {
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
+        this.lastQuestionCitations = this.questioner.getCurrentQuestion()?.citations() ?? [];
 
         this.console.log(category);
         this.console.log(question?.[0] || '');
@@ -205,12 +208,14 @@ export class Game {
         answers: string[];
         correctAnswerIndex: number;
         explanation: string;
+        citations: PracticeCitation[];
     } {
         return {
             questionText: this.lastQuestionText,
             answers: this.lastQuestionAnswers,
             correctAnswerIndex: this.lastCorrectAnswerIndex,
-            explanation: this.lastQuestionExplanation
+            explanation: this.lastQuestionExplanation,
+            citations: this.lastQuestionCitations
         };
     }
 

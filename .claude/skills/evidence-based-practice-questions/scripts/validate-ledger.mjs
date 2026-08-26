@@ -135,19 +135,32 @@ const LEVEL = maturity => Number(String(maturity).replace(/^L/, '')) || 0;
  * entry tier is listed here by area and looked up from the ledger's own Area
  * field. An area absent from this map excludes nothing.
  */
-export const ENTRY_TIERS = {
-    devops: 'rookie.ts',
-    software_testing: 'junior_tester.ts',
-    code_quality: 'code_reviewer.ts',
-    agile: 'team_member.ts',
-};
+/**
+ * The bank files a ledger declares in scope, from its own `Banks:` line:
+ *
+ *   - **Banks:** `domain/src/software_testing_questions/{mid,senior}_tester.ts`
+ *
+ * Scope is declared once, in the ledger, and read from here by both this
+ * validator and scripts/generate-citations.mjs. A tier the ledger does not
+ * list is out of scope, which is how an area keeps its entry tier excluded:
+ * by leaving it out of Banks, not by being named in a table here.
+ */
+export function parseBanks(ledgerText) {
+    const line = ledgerText.match(/^-\s+\*\*Banks:\*\*\s*(.+?)\s*$/m);
+    if (!line) return [];
 
-export function countQuestions(bankDir, entryTier) {
+    const spec = line[1].replace(/`/g, '').trim();
+    const braces = spec.match(/^(.*)\{(.+)\}(.*)$/);
+    return braces
+        ? braces[2].split(',').map(name => `${braces[1]}${name.trim()}${braces[3]}`)
+        : [spec];
+}
+
+export function countQuestions(bankFiles) {
     const counts = {};
-    for (const file of readdirSync(bankDir)) {
-        if (!file.endsWith('.ts') || basename(file) === entryTier) continue;
-        const text = readFileSync(join(bankDir, file), 'utf8');
-        counts[file] = (text.match(/^\s*question:/gm) ?? []).length;
+    for (const file of bankFiles) {
+        const text = readFileSync(file, 'utf8');
+        counts[basename(file)] = (text.match(/^\s*question:/gm) ?? []).length;
     }
     return counts;
 }
@@ -259,11 +272,21 @@ function main(argv) {
         console.error('Usage: node validate-ledger.mjs <ledger.md> [--bank-dir <dir>]');
         return 1;
     }
+    const ledgerText = readFileSync(ledgerPath, 'utf8');
+    const ledger = parseLedger(ledgerText);
+
     const dirFlag = args.indexOf('--bank-dir');
-    const ledger = parseLedger(readFileSync(ledgerPath, 'utf8'));
-    const bankDir = dirFlag !== -1 ? args[dirFlag + 1] : `domain/src/${ledger.area}_questions`;
+    const bankFiles = dirFlag !== -1
+        ? readdirSync(args[dirFlag + 1]).filter(f => f.endsWith('.ts')).map(f => join(args[dirFlag + 1], f))
+        : parseBanks(ledgerText);
+
+    if (bankFiles.length === 0) {
+        console.error(`${ledgerPath}: no bank files in scope — the ledger needs a "Banks:" line`);
+        return 1;
+    }
+
     const { failures, warnings } = checkLedger(ledger, {
-        questionCounts: countQuestions(bankDir, ENTRY_TIERS[ledger.area]),
+        questionCounts: countQuestions(bankFiles),
     });
 
     console.log(`Ledger: ${ledgerPath}`);

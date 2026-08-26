@@ -1,5 +1,13 @@
 import { Question } from './question.js';
 import { IQuestioner } from './questioner-interface.js';
+import { citationsByStem } from './generated/practice-citations.js';
+
+export type {
+    PracticeCitation,
+    CitationRole,
+    CitationSource,
+    EvidenceGrade,
+} from './generated/practice-citations.js';
 
 export type RawQuestion = {
     question: string;
@@ -84,7 +92,12 @@ export class TieredQuestioner implements IQuestioner {
             [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''],
             raw.mmr ?? defaultMmr,
             raw.tags ?? [],
-            raw.explanation ?? ''
+            raw.explanation ?? '',
+            // Keyed by stem, since a bank array carries no file identity here.
+            // scripts/generate-citations.mjs fails the build if a ledger
+            // reference stops resolving, so a miss here means "not researched",
+            // never "stem was reworded".
+            citationsByStem[raw.question] ?? []
         ));
     }
 

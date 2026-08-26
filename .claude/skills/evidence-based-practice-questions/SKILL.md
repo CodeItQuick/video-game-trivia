@@ -52,11 +52,23 @@ elsewhere), `dev_personality_questions` (MBTI).
 
 **Deferred pending an L1 pass:** `agile`, `security`, `system_design`.
 
-**The rookie tier of every area is out of scope.** Tool vocabulary is the right
+**Each ledger declares its own tiers, in its `Banks:` line.** That line is the
+single declaration of scope: the validator and `scripts/generate-citations.mjs`
+both read it, and a tier the ledger does not list cannot carry a `Questions`
+reference.
+
+**The rookie tier is excluded by default.** Tool vocabulary is usually the right
 thing to test at the entry tier, and a candidate who has never run a delivery
 pipeline cannot meaningfully hold a belief about what predicts delivery
 performance. For devops the in-scope files are `sre.ts`, `platform.ts` and
 `staff.ts` only.
+
+`software_testing` is the exception, and lists `junior_tester.ts` deliberately.
+Every candidate starts on the entry tier and most never leave it, so excluding
+it meant the evidence base reached almost nobody. Entry-tier questions still
+have to key a `strong` or `moderate` claim like any other: the tier is in scope,
+the standard is unchanged. Widen an area's `Banks:` line only for that reason,
+not to make coverage numbers look better.
 
 ## Invariants
 

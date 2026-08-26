@@ -145,7 +145,9 @@ fastify.get('/api/answer-question', async function (request, reply) {
             userAnswerIndex: answerIdx,
             correctAnswerIndex: questionDetails.correctAnswerIndex,
             partialCredit: result.partialCredit,
-            explanation: questionDetails.explanation
+            explanation: questionDetails.explanation,
+            // Empty unless the question traces to a researched claim.
+            citations: questionDetails.citations
         };
     }
 

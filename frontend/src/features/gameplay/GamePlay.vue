@@ -28,6 +28,24 @@ const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
+type CitationSource = {
+  n: number;
+  title: string;
+  url: string;
+  authors: string;
+  year: number | null;
+};
+// One researched claim behind the question. `key` backs the correct answer;
+// `distractor` names folklore a wrong answer deliberately encodes. Folklore
+// claims carry no sources by design, so `sources` is often empty.
+type PracticeCitation = {
+  area: string;
+  claimId: string;
+  claim: string;
+  grade: 'strong' | 'moderate' | 'contested' | 'folklore' | 'unsupported' | 'retired';
+  role: 'key' | 'distractor';
+  sources: CitationSource[];
+};
 const questionReview = ref<{
   questionText: string;
   answers: string[];
@@ -35,14 +53,34 @@ const questionReview = ref<{
   correctAnswerIndex: number;
   partialCredit?: number;
   explanation?: string;
+  citations?: PracticeCitation[];
 } | null>(null);
 const isPartialAnswer = computed(() => correctAnswer.value === 'partial');
+const keyCitations = computed(() =>
+  (questionReview.value?.citations ?? []).filter(citation => citation.role === 'key')
+);
+const folkloreCitations = computed(() =>
+  (questionReview.value?.citations ?? []).filter(citation => citation.role === 'distractor')
+);
+const hasEvidence = computed(() => (questionReview.value?.citations ?? []).length > 0);
+// Green and red already mean correct and incorrect on this screen, so grades
+// use a separate range. 'contested' must look hedged: the ledger uses it for
+// claims where the evidence genuinely disagrees.
+const gradeClass = (grade: PracticeCitation['grade']) => ({
+  strong: 'bg-sky-500 bg-opacity-30 text-sky-200',
+  moderate: 'bg-indigo-500 bg-opacity-30 text-indigo-200',
+  contested: 'bg-amber-500 bg-opacity-30 text-amber-200',
+  folklore: 'bg-gray-500 bg-opacity-30 text-gray-200',
+  unsupported: 'bg-gray-500 bg-opacity-30 text-gray-200',
+  retired: 'bg-gray-500 bg-opacity-30 text-gray-200',
+}[grade]);
 // A wrong answer always opens the review. A correct one opens it only when the
-// question carries an explanation, so banks without any behave as before.
+// question carries an explanation or cited evidence, so banks without either
+// behave as before.
 const showQuestionReview = computed(() =>
   isMultipleChoice.value
   && questionReview.value !== null
-  && (correctAnswer.value !== true || Boolean(questionReview.value.explanation))
+  && (correctAnswer.value !== true || Boolean(questionReview.value.explanation) || hasEvidence.value)
 );
 const questionError = ref<string | null>(null);
 const actionError = ref<string | null>(null);
@@ -231,9 +269,49 @@ watch(turn, async () => {
         </h3>
         <p class="mb-4 text-lg">{{ questionReview.questionText }}</p>
 
-        <div v-if="questionReview.explanation" class="mb-4 pb-4 border-b border-gray-400 border-opacity-40">
+        <div
+          v-if="questionReview.explanation || hasEvidence"
+          class="mb-4 pb-4 border-b border-gray-400 border-opacity-40"
+        >
           <h4 class="font-bold mb-2">Why</h4>
-          <p>{{ questionReview.explanation }}</p>
+          <p v-if="questionReview.explanation">{{ questionReview.explanation }}</p>
+
+          <div v-for="citation in keyCitations" :key="citation.claimId" class="mt-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-sm font-semibold uppercase tracking-wide">Evidence</span>
+              <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(citation.grade)">
+                {{ citation.grade }}
+              </span>
+            </div>
+            <p class="italic">{{ citation.claim }}</p>
+
+            <div v-if="citation.sources.length" class="mt-2">
+              <h5 class="text-sm font-semibold mb-1">Sources</h5>
+              <ul class="space-y-1">
+                <li v-for="source in citation.sources" :key="source.n" class="text-sm">
+                  <a
+                    :href="source.url"
+                    class="underline hover:no-underline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ source.title }}</a>
+                  <span v-if="source.authors">
+                    ({{ source.authors }}<template v-if="source.year">, {{ source.year }}</template>)
+                  </span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div v-for="citation in folkloreCitations" :key="citation.claimId" class="mt-4">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-sm font-semibold uppercase tracking-wide">Common belief, not supported</span>
+              <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(citation.grade)">
+                {{ citation.grade }}
+              </span>
+            </div>
+            <p class="italic">{{ citation.claim }}</p>
+          </div>
         </div>
 
         <div class="space-y-2">

@@ -8,12 +8,14 @@ class Question {
     _mmr;
     _tags;
     _explanation;
-    constructor(message, answers, mmr = 100, tags = [], explanation = '') {
+    _citations;
+    constructor(message, answers, mmr = 100, tags = [], explanation = '', citations = []) {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
         this._tags = tags;
         this._explanation = explanation;
+        this._citations = citations;
     }
     message() {
         return this._message;
@@ -29,6 +31,10 @@ class Question {
     }
     explanation() {
         return this._explanation;
+    }
+    /** The researched claims behind this question. Empty for most questions. */
+    citations() {
+        return [...this._citations];
     }
 }
 exports.Question = Question;

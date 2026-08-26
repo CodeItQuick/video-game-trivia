@@ -77,19 +77,19 @@ const juniorTesterQuestions = [
             'for deleting a test.'
     },
     {
-        question: 'You have a fixed testing budget for a new service. Where should most of it go, and why?',
-        a: 'Split it evenly across unit, integration, and end-to-end tests',
-        b: 'Mostly into end-to-end tests, which drive the whole running system the way a user would, since they best resemble real usage',
-        c: 'Mostly unit tests, which are fast, cheap, and catch most bugs early',
-        d: 'Mostly unit tests, with a smaller slice for integration coverage',
-        e: 'Entirely into manual checking by a person, since automation has diminishing returns',
-        f: 'Mostly integration tests, since they need the least maintenance',
+        question: 'A teammate says your suite should be mostly unit tests, because that is the shape the test pyramid prescribes. What do real project suites look like?',
+        a: 'They match the pyramid closely, which is why it is taught',
+        b: 'They should match the pyramid, since a suite missing it is misbuilt',
+        c: 'They rarely match it, so the shape is a guide rather than a target',
+        d: 'The prescribed shape is a heuristic, not a measured property of suites',
+        e: 'They match the pyramid once a project has no manual testing left',
+        f: 'They follow it closely as soon as a project is mature enough',
         mmr: 250,
         tags: ['Testing Pyramid', 'Test Strategy'],
-        explanation: 'Unit tests catch the most defects per unit of time spent, because they are quick to write, quick to run and ' +
-            'cheap to keep. End-to-end tests cost the most per bug found and break for reasons that have nothing to do ' +
-            'with the code. Splitting the budget evenly ignores that difference in cost, and manual checking does not ' +
-            'repeat itself on every change.'
+        explanation: 'Studies of real projects find their suites do not hold the proportions the pyramid prescribes, and the ' +
+            'practitioner literature has asked for models that fit what teams actually build. That does not make unit ' +
+            'tests a bad buy. It makes the pyramid a rule of thumb for thinking about cost, rather than a shape your ' +
+            'suite is failing to reach.'
     },
     {
         question: 'You rename a private helper method. Nothing outside the class calls it. The feature it supports behaves exactly the same from the outside. But a test breaks. What does that suggest about the test?',

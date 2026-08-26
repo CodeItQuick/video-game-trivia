@@ -1,17 +1,21 @@
-﻿// value type
+﻿import { PracticeCitation } from './generated/practice-citations.js';
+
+// value type
 export class Question {
     private _message: string;
     private _answers: [string, string, string, string, string, string];
     private _mmr: number;
     private _tags: string[];
     private _explanation: string;
+    private _citations: PracticeCitation[];
 
-    constructor(message: string, answers: [string, string, string, string, string, string], mmr: number = 100, tags: string[] = [], explanation: string = '') {
+    constructor(message: string, answers: [string, string, string, string, string, string], mmr: number = 100, tags: string[] = [], explanation: string = '', citations: PracticeCitation[] = []) {
         this._message = message;
         this._answers = answers;
         this._mmr = mmr;
         this._tags = tags;
         this._explanation = explanation;
+        this._citations = citations;
     }
 
     public message() {
@@ -32,6 +36,11 @@ export class Question {
 
     public explanation() {
         return this._explanation;
+    }
+
+    /** The researched claims behind this question. Empty for most questions. */
+    public citations() {
+        return [...this._citations];
     }
 
 }
