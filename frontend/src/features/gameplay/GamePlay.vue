@@ -231,6 +231,11 @@ watch(turn, async () => {
         </h3>
         <p class="mb-4 text-lg">{{ questionReview.questionText }}</p>
 
+        <div v-if="questionReview.explanation" class="mb-4 pb-4 border-b border-gray-400 border-opacity-40">
+          <h4 class="font-bold mb-2">Why</h4>
+          <p>{{ questionReview.explanation }}</p>
+        </div>
+
         <div class="space-y-2">
           <div
             v-for="(answer, index) in questionReview.answers"
@@ -253,11 +258,6 @@ watch(turn, async () => {
             </span>
             <span v-else-if="index === questionReview.userAnswerIndex" class="text-red-400 font-bold">&#10007; Your Answer</span>
           </div>
-        </div>
-
-        <div v-if="questionReview.explanation" class="mt-4 pt-4 border-t border-gray-400 border-opacity-40">
-          <h4 class="font-bold mb-2">Why</h4>
-          <p>{{ questionReview.explanation }}</p>
         </div>
       </div>
 

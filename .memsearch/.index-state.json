@@ -1,10 +1,10 @@
 {
   "collection": "ms_trivia_dota_2_b2b8e348",
   "failed_files": [],
-  "last_completed_at": "2026-08-26T10:49:08.313252Z",
+  "last_completed_at": "2026-08-26T11:11:11.115916Z",
   "last_error": "RuntimeError: milvus-lite does not support Windows (no wheels on PyPI).\nUse a remote Milvus server instead:\n  docker run -d -p 19530:19530 milvusdb/milvus:latest standalone\n  MemSearch(milvus_uri='http://localhost:19530')\nOr run memsearch inside WSL2: https://learn.microsoft.com/en-us/windows/wsl/install",
-  "last_failed_at": "2026-08-26T10:49:08.313252Z",
-  "last_started_at": "2026-08-26T10:49:06.547719Z",
+  "last_failed_at": "2026-08-26T11:11:11.115916Z",
+  "last_started_at": "2026-08-26T11:11:08.970980Z",
   "milvus_uri": "~/.memsearch/milvus.db",
   "operation": "index",
   "paths": [
@@ -12,5 +12,5 @@
   ],
   "schema_version": 1,
   "status": "error",
-  "updated_at": "2026-08-26T10:49:08.313252Z"
+  "updated_at": "2026-08-26T11:11:11.115916Z"
 }
