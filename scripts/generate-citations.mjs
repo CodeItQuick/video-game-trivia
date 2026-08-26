@@ -1,0 +1,280 @@
+#!/usr/bin/env node
+// Generates domain/src/generated/practice-citations.ts from the practice
+// evidence ledgers in docs/research/practice/.
+//
+// The ledger is the single source of truth: it holds the claim text, the
+// evidence grade and the source papers, and its `Questions` column already
+// maps claims to individual questions (`senior_tester.ts#2:key`). This script
+// inverts that mapping into something the runtime can look up.
+//
+//   node scripts/generate-citations.mjs                            # enabled areas
+//   node scripts/generate-citations.mjs --check                    # fail if stale
+//   node scripts/generate-citations.mjs --area agile --dry-run     # rehearse an area
+//
+// --area on its own writes the file, so it would replace the enabled areas'
+// output with just that area. Use --dry-run to preview an area's coverage.
+//
+// Nothing here is area-specific. Bank paths come from each ledger's own
+// `Banks:` line, so enabling a new area is one entry in ENABLED_AREAS below.
+// See docs/research/practice/README.md for the full procedure.
+//
+// Exits non-zero on any unresolvable reference, so a reworded question stem
+// breaks the build rather than silently dropping a citation at runtime.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { join, dirname, basename } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+import { parseLedger } from '../.claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const LEDGER_DIR = join(ROOT, 'docs/research/practice');
+const OUT_FILE = join(ROOT, 'domain/src/generated/practice-citations.ts');
+
+// Areas whose citations reach players. Adding one here is the only code change
+// needed to roll out an area; everything else is derived from its ledger.
+const ENABLED_AREAS = ['software_testing'];
+
+// Roles worth showing. `d` is the partial-credit slot, which is no longer
+// displayed or scored, so a `d` link would cite an answer nobody can pick.
+const SHOWN_ROLES = new Set(['key', 'distractor']);
+
+const QUESTION_STEM = /question:\s*'((?:[^'\\]|\\.)*)'/g;
+
+class GenerationError extends Error {}
+
+/** `- **Banks:** \`domain/src/x_questions/{a,b}.ts\`` -> ['.../a.ts', '.../b.ts'] */
+function bankFilesFrom(ledgerText, area) {
+    const line = ledgerText.match(/^-\s+\*\*Banks:\*\*\s*(.+?)\s*$/m);
+    if (!line) throw new GenerationError(`${area}: ledger has no "Banks:" line`);
+
+    const spec = line[1].replace(/`/g, '').trim();
+    const braces = spec.match(/^(.*)\{(.+)\}(.*)$/);
+    const paths = braces
+        ? braces[2].split(',').map(name => `${braces[1]}${name.trim()}${braces[3]}`)
+        : [spec];
+
+    return paths.map(relative => {
+        const absolute = join(ROOT, relative);
+        if (!existsSync(absolute)) {
+            throw new GenerationError(`${area}: Banks names ${relative}, which does not exist`);
+        }
+        return absolute;
+    });
+}
+
+/** `N. [Title](url) (Authors, Year, 12 citations, Venue, DOI: x)` */
+function parseSourceEntries(ledgerText, area) {
+    const sourcesSection = ledgerText.split(/^##\s+Sources\s*$/m)[1] ?? '';
+    const entries = new Map();
+    for (const line of sourcesSection.split('\n')) {
+        const match = line.match(/^(\d+)\.\s+\[(.+?)\]\((\S+?)\)\s*(?:\((.*)\))?\s*$/);
+        if (!match) continue;
+        const [, number, title, url, trailing = ''] = match;
+        entries.set(Number(number), {
+            n: Number(number),
+            title,
+            url,
+            // "V. Basili et al., 1987, 580 citations, IEEE ..." -> authors, year
+            authors: (trailing.split(',')[0] ?? '').trim(),
+            year: Number((trailing.match(/,\s*(\d{4})\s*,/) ?? [])[1]) || null,
+        });
+    }
+    if (entries.size === 0) throw new GenerationError(`${area}: ledger has no parseable Sources`);
+    return entries;
+}
+
+/** Question stems in file order, so a 1-based ledger index resolves to text. */
+function stemsOf(bankFile) {
+    const src = readFileSync(bankFile, 'utf8');
+    return [...src.matchAll(QUESTION_STEM)].map(m => m[1].replace(/\\'/g, "'").replace(/\\"/g, '"'));
+}
+
+function collectArea(area) {
+    const ledgerPath = join(LEDGER_DIR, `${area}.md`);
+    if (!existsSync(ledgerPath)) throw new GenerationError(`no ledger at ${ledgerPath}`);
+
+    const text = readFileSync(ledgerPath, 'utf8');
+    const ledger = parseLedger(text);
+    const sources = parseSourceEntries(text, area);
+
+    const stemsByBank = new Map();
+    for (const file of bankFilesFrom(text, area)) {
+        stemsByBank.set(basename(file), stemsOf(file));
+    }
+
+    // stem -> citations. Built as a map so a duplicated stem is caught below
+    // rather than silently overwriting another question's evidence.
+    const byStem = new Map();
+    const owner = new Map();
+    const perBank = new Map();
+
+    for (const claim of ledger.claims) {
+        for (const ref of claim.questions) {
+            if (ref.malformed) {
+                throw new GenerationError(`${area}/${claim.id}: malformed question ref "${ref.raw}"`);
+            }
+            if (!SHOWN_ROLES.has(ref.role)) continue;
+
+            const stems = stemsByBank.get(ref.file);
+            if (!stems) {
+                throw new GenerationError(
+                    `${area}/${claim.id}: ref "${ref.raw}" names ${ref.file}, which the Banks line does not list`,
+                );
+            }
+            const stem = stems[ref.index - 1];
+            if (stem === undefined) {
+                throw new GenerationError(
+                    `${area}/${claim.id}: ref "${ref.raw}" points at question ${ref.index}, but ${ref.file} has ${stems.length}`,
+                );
+            }
+
+            const previous = owner.get(stem);
+            if (previous && previous !== ref.raw.split(':')[0]) {
+                throw new GenerationError(
+                    `${area}: "${previous}" and "${ref.raw.split(':')[0]}" share an identical question stem, so citations cannot be keyed by text`,
+                );
+            }
+            owner.set(stem, ref.raw.split(':')[0]);
+
+            if (!byStem.has(stem)) byStem.set(stem, []);
+            byStem.get(stem).push({
+                area,
+                claimId: claim.id,
+                claim: claim.claim,
+                grade: claim.grade,
+                role: ref.role,
+                sources: claim.sources.map(n => {
+                    const source = sources.get(n);
+                    if (!source) {
+                        throw new GenerationError(`${area}/${claim.id}: cites [${n}], absent from Sources`);
+                    }
+                    return source;
+                }),
+            });
+
+            perBank.set(ref.file, (perBank.get(ref.file) ?? new Set()).add(ref.index));
+        }
+    }
+
+    // Evidence leads, folklore follows, so the UI never has to re-sort.
+    for (const citations of byStem.values()) {
+        citations.sort((a, b) => (a.role === b.role ? 0 : a.role === 'key' ? -1 : 1));
+    }
+
+    return { byStem, perBank };
+}
+
+function indent(json, spaces) {
+    return json.replace(/\n/g, `\n${' '.repeat(spaces)}`);
+}
+
+function render(areas, entries) {
+    const body = entries
+        .map(([stem, citations]) => `    ${JSON.stringify(stem)}: ${indent(JSON.stringify(citations, null, 4), 4)},`)
+        .join('\n');
+
+    return `// GENERATED FILE - DO NOT EDIT.
+// Produced by scripts/generate-citations.mjs from docs/research/practice/.
+// To change a claim, a grade or a source, edit the ledger and regenerate:
+//     npm run generate:citations
+// Areas included: ${areas.join(', ')}
+
+export type EvidenceGrade =
+    | 'strong'
+    | 'moderate'
+    | 'contested'
+    | 'folklore'
+    | 'unsupported'
+    | 'retired';
+
+/** 'key' backs the correct answer; 'distractor' names folklore a wrong answer encodes. */
+export type CitationRole = 'key' | 'distractor';
+
+export type CitationSource = {
+    n: number;
+    title: string;
+    url: string;
+    authors: string;
+    year: number | null;
+};
+
+export type PracticeCitation = {
+    area: string;
+    claimId: string;
+    claim: string;
+    grade: EvidenceGrade;
+    role: CitationRole;
+    /** Empty for folklore claims, which cite no papers by design. */
+    sources: CitationSource[];
+};
+
+/**
+ * Keyed by the exact question stem. TieredQuestioner receives bare question
+ * arrays with no file identity, so the stem is what both sides can agree on.
+ * The generator fails if a ledger reference no longer resolves, which is what
+ * keeps this honest when a stem is reworded.
+ */
+export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
+${body}
+};
+`;
+}
+
+function main(argv) {
+    const areaFlags = argv.reduce((found, arg, i) => (arg === '--area' ? [...found, argv[i + 1]] : found), []);
+    const areas = areaFlags.length > 0 ? areaFlags : ENABLED_AREAS;
+    const checkOnly = argv.includes('--check');
+    const dryRun = argv.includes('--dry-run');
+
+    const merged = new Map();
+    let cited = 0;
+
+    for (const area of areas) {
+        const { byStem, perBank } = collectArea(area);
+        for (const [stem, citations] of byStem) merged.set(stem, citations);
+
+        console.log(`${area}:`);
+        for (const [bank, indices] of [...perBank].sort()) {
+            console.log(`  ${bank.padEnd(20)} ${indices.size} question${indices.size === 1 ? '' : 's'} cited`);
+            cited += indices.size;
+        }
+        if (perBank.size === 0) console.log('  no question references in the ledger yet');
+    }
+
+    const output = render(areas, [...merged].sort(([a], [b]) => a.localeCompare(b)));
+
+    if (checkOnly) {
+        const current = existsSync(OUT_FILE) ? readFileSync(OUT_FILE, 'utf8') : '';
+        if (current !== output) {
+            console.error('\npractice-citations.ts is stale. Run: npm run generate:citations');
+            return 1;
+        }
+        console.log(`\n${cited} questions cited, generated file is up to date`);
+        return 0;
+    }
+
+    if (dryRun) {
+        console.log(`\n${cited} questions cited, ${output.split('\n').length} lines (dry run, nothing written)`);
+        return 0;
+    }
+
+    mkdirSync(dirname(OUT_FILE), { recursive: true });
+    writeFileSync(OUT_FILE, output);
+    console.log(`\n${cited} questions cited -> ${OUT_FILE.replace(ROOT, '.')}`);
+    return 0;
+}
+
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
+    try {
+        process.exit(main(process.argv.slice(2)));
+    } catch (error) {
+        if (error instanceof GenerationError) {
+            console.error(`generate-citations: ${error.message}`);
+            process.exit(1);
+        }
+        throw error;
+    }
+}
+
+export { collectArea, parseSourceEntries, bankFilesFrom, GenerationError };

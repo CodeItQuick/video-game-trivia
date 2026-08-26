@@ -5,6 +5,8 @@ import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
 import {Questioner} from "../src/questioner";
 import {MBTIQuestioner} from "../src/mbti-questioner.js";
+import {TieredQuestioner} from "../src/tiered-questioner.js";
+import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
 
 const runner = {
     names: [] as string[],
@@ -209,6 +211,40 @@ describe('The test environment', () => {
         game.add("Chet");
         game.askQuestion();
         expect(typeof game.getLastQuestionDetails().explanation).to.eq('string');
+    })
+    it('getLastQuestionDetails() exposes a citations array even when the bank has none', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        game.askQuestion();
+        // dev_questions is in no ledger, so this is the empty case the UI must
+        // treat as normal rather than as a missing field.
+        expect(game.getLastQuestionDetails().citations).to.deep.eq([]);
+    })
+    it('getLastQuestionDetails() carries citations for a researched bank', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        // A game opens on the easy tier, and the easy tier of the software
+        // testing quiz is junior_tester, which is in no ledger. Put the
+        // researched senior bank on the easy tier so the citation path is
+        // exercised without depending on the adaptive tier climb.
+        const questioner = new TieredQuestioner(
+            seniorTesterQuestions, seniorTesterQuestions,
+            seniorTesterQuestions, seniorTesterQuestions,
+            {easy: 'Easy', medium: 'Medium', hard: 'Hard', extreme: 'Extreme'}
+        );
+        const game = new Game(questioner, consoleWrapper);
+        game.add("Chet");
+
+        // 7 of senior_tester's 10 questions are keyed to a claim, and selection
+        // is random, so ask until a cited one comes up.
+        let citations = game.getLastQuestionDetails().citations;
+        for (let attempt = 0; attempt < 200 && citations.length === 0; attempt++) {
+            game.askQuestion();
+            citations = game.getLastQuestionDetails().citations;
+        }
+
+        expect(citations.length).to.be.greaterThan(0);
+        expect(citations[0].claimId).to.match(/^software_testing-\d+$/);
     })
     it('should give no partial credit - every answer but c scores zero', () => {
         const questioner = new Questioner();

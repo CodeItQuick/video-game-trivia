@@ -8,7 +8,7 @@ class SessionStore {
     #logger;
 
     constructor({ ttl, cleanupInterval, logger } = {}) {
-        this.#ttl = ttl ?? (Number(process.env.SESSION_TTL_MS) || 7_200_000);
+        this.#ttl = ttl ?? (Number(process.env.SESSION_TTL_MS) || 28_800_000);
         this.#cleanupInterval = cleanupInterval ?? (Number(process.env.SESSION_CLEANUP_INTERVAL_MS) || 1_800_000);
         this.#logger = logger ?? console;
     }

@@ -414,6 +414,113 @@ describe('GamePlay – feedback panel after answering', () => {
     expect(wrapper.text()).toContain('Three is one short.');
   });
 
+  it('shows the claim, grade and linked sources for a cited question', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: 'Four is the sum of two and two.',
+      citations: [{
+        area: 'software_testing',
+        claimId: 'software_testing-17',
+        claim: 'Flaky tests erode developer trust in the test suite.',
+        grade: 'strong',
+        role: 'key',
+        sources: [{
+          n: 18,
+          title: 'A Survey of Flaky Tests',
+          url: 'https://consensus.app/papers/details/abc/',
+          authors: 'Owain Parry et al.',
+          year: 2022,
+        }],
+      }],
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: true, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Evidence');
+    expect(wrapper.text()).toContain('strong');
+    expect(wrapper.text()).toContain('Flaky tests erode developer trust');
+    expect(wrapper.text()).toContain('Sources');
+
+    const link = wrapper.find('a[href="https://consensus.app/papers/details/abc/"]');
+    expect(link.exists()).toBe(true);
+    expect(link.text()).toBe('A Survey of Flaky Tests');
+    expect(link.attributes('rel')).toContain('noopener');
+  });
+
+  it('shows a folklore citation without an empty Sources heading', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: 'Four is the sum of two and two.',
+      // Folklore claims cite no papers by design, so the Sources block must
+      // disappear entirely rather than render an empty list.
+      citations: [{
+        area: 'software_testing',
+        claimId: 'software_testing-41',
+        claim: 'Reaching a coverage threshold of around 80% is a meaningful quality gate.',
+        grade: 'folklore',
+        role: 'distractor',
+        sources: [],
+      }],
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: true, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Common belief, not supported');
+    expect(wrapper.text()).toContain('meaningful quality gate');
+    expect(wrapper.text()).not.toContain('Sources');
+  });
+
+  it('shows no evidence block for a question with no citations', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: 'Four is the sum of two and two.',
+      citations: [],
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: true, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Four is the sum of two and two.');
+    expect(wrapper.text()).not.toContain('Evidence');
+    expect(wrapper.text()).not.toContain('Sources');
+    expect(wrapper.text()).not.toContain('Common belief');
+  });
+
+  it('opens the review for a cited question even with no explanation', async () => {
+    const questionReview = {
+      questionText: 'What is 2+2?',
+      answers: ['3', '4', '5'],
+      userAnswerIndex: 1,
+      correctAnswerIndex: 1,
+      explanation: '',
+      citations: [{
+        area: 'software_testing',
+        claimId: 'software_testing-17',
+        claim: 'Flaky tests erode developer trust in the test suite.',
+        grade: 'strong',
+        role: 'key',
+        sources: [],
+      }],
+    };
+    const wrapper = await mountAndAnswer(
+      { correctAnswer: true, questionReview },
+      { questionerType: 'developer' },
+    );
+    expect(wrapper.text()).toContain('Question Review');
+    expect(wrapper.text()).toContain('Flaky tests erode developer trust');
+  });
+
   it('does not show the question review for mbti quiz', async () => {
     const questionReview = {
       questionText: 'Some MBTI question',

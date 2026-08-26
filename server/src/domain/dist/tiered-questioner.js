@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TieredQuestioner = void 0;
 const question_js_1 = require("./question.js");
+const practice_citations_js_1 = require("./generated/practice-citations.js");
 class TieredQuestioner {
     easy = [];
     medium = [];
@@ -51,7 +52,12 @@ class TieredQuestioner {
         this.extreme = this.loadQuestions(extremeRaw, 400, numberOfQuestions);
     }
     loadQuestions(rawList, defaultMmr, limit) {
-        return rawList.slice(0, limit).map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? ''));
+        return rawList.slice(0, limit).map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
+        // Keyed by stem, since a bank array carries no file identity here.
+        // scripts/generate-citations.mjs fails the build if a ledger
+        // reference stops resolving, so a miss here means "not researched",
+        // never "stem was reworded".
+        practice_citations_js_1.citationsByStem[raw.question] ?? []));
     }
     displayQuestionAndAnswers() {
         const diff = this.currentQuestionDifficulty;

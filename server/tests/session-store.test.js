@@ -40,6 +40,26 @@ describe('SessionStore', () => {
         });
     });
 
+    describe('default TTL', () => {
+        const EIGHT_HOURS = 28_800_000;
+
+        it('keeps a session that is not yet eight hours old', () => {
+            const s = new SessionStore({ cleanupInterval: 99_999_999 });
+            s.create('nearly', 'developer');
+            s.get('nearly').createdAt = Date.now() - (EIGHT_HOURS - 60_000);
+            s.cleanup();
+            expect(s.get('nearly')).toBeDefined();
+        });
+
+        it('removes a session older than eight hours', () => {
+            const s = new SessionStore({ cleanupInterval: 99_999_999 });
+            s.create('ancient', 'developer');
+            s.get('ancient').createdAt = Date.now() - (EIGHT_HOURS + 60_000);
+            s.cleanup();
+            expect(s.get('ancient')).toBeUndefined();
+        });
+    });
+
     describe('cleanup()', () => {
         it('removes sessions older than the TTL', () => {
             store.create('old', 'developer');

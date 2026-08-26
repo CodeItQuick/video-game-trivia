@@ -15,7 +15,7 @@ const juniorTesterQuestions = [
             'than at once.'
     },
     {
-        question: 'A unit test is meant to check one piece of code on its own, with anything it depends on replaced by a stand-in. A teammate calls this a "unit test": it spins up a real database, hits three internal services, and takes four seconds to run. What\'s actually true about it?',
+        question: 'A unit test checks one piece of code on its own. Anything it depends on is replaced by a stand-in. A teammate calls this a "unit test": it spins up a real database, hits three internal services and takes four seconds to run. What is actually true about it?',
         a: 'It doesn\'t count as a unit test because it\'s too slow, since speed alone decides the category',
         b: 'It\'s a unit test as long as it eventually returns a pass/fail result',
         c: 'It\'s more accurately an integration test, since real dependencies mean it isn\'t isolating a single unit',
@@ -30,7 +30,7 @@ const juniorTesterQuestions = [
             'assertions does not make a test a unit test.'
     },
     {
-        question: 'Your test passes when run alone but fails when run right after test_create_user in the suite. What does that tell you?',
+        question: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails. What does that tell you?',
         a: 'The test runner has a bug and needs to be restarted',
         b: 'Test order affects results here, which is normal for a suite this size',
         c: 'The tests aren\'t independent, because one leaves behind data the other picks up',
@@ -60,10 +60,10 @@ const juniorTesterQuestions = [
             'and they say nothing about bugs fixed.'
     },
     {
-        question: 'A test in your suite fails today, but nothing related to it changed, and the code it covers works fine in production. What most likely happened?',
+        question: 'A test in your suite fails today. Nothing related to it changed. The code it covers works fine in production. What most likely happened?',
         a: 'It\'s a false negative, since the code turned out to be fine',
         b: 'The build server that runs the suite on every change must be misconfigured and needs rebuilding',
-        c: 'It\'s a false positive: a failure reported even though the code is correct',
+        c: 'It\'s a false positive, since the test failed but the code is correct',
         d: 'Flakiness, most likely from timing or the environment rather than a defect',
         e: 'It\'s proof the test is no longer needed and can be deleted',
         f: 'It means the production environment is broken, not the test',
@@ -75,22 +75,22 @@ const juniorTesterQuestions = [
             'for deleting a test.'
     },
     {
-        question: 'You have a fixed testing budget for a new service. Where should most of it go, and why?',
-        a: 'Split it evenly across unit, integration, and end-to-end tests',
-        b: 'Mostly into end-to-end tests, which drive the whole running system the way a user would, since they best resemble real usage',
-        c: 'Mostly unit tests, which are fast, cheap, and catch most bugs early',
-        d: 'Mostly unit tests, with a smaller slice for integration coverage',
-        e: 'Entirely into manual checking by a person, since automation has diminishing returns',
-        f: 'Mostly integration tests, since they need the least maintenance',
+        question: 'A teammate says your suite should be mostly unit tests, because that is the shape the test pyramid prescribes. What do real project suites look like?',
+        a: 'They match the pyramid closely, which is why it is taught',
+        b: 'They should match the pyramid, since a suite missing it is misbuilt',
+        c: 'They rarely match it, so the shape is a guide rather than a target',
+        d: 'The prescribed shape is a heuristic, not a measured property of suites',
+        e: 'They match the pyramid once a project has no manual testing left',
+        f: 'They follow it closely as soon as a project is mature enough',
         mmr: 250,
         tags: ['Testing Pyramid', 'Test Strategy'],
-        explanation: 'Unit tests catch the most defects per unit of time spent, because they are quick to write, quick to run and ' +
-            'cheap to keep. End-to-end tests cost the most per bug found and break for reasons that have nothing to do ' +
-            'with the code. Splitting the budget evenly ignores that difference in cost, and manual checking does not ' +
-            'repeat itself on every change.'
+        explanation: 'Studies of real projects find their suites do not hold the proportions the pyramid prescribes, and the ' +
+            'practitioner literature has asked for models that fit what teams actually build. That does not make unit ' +
+            'tests a bad buy. It makes the pyramid a rule of thumb for thinking about cost, rather than a shape your ' +
+            'suite is failing to reach.'
     },
     {
-        question: 'A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature it supports behaves exactly the same from the outside. What does that suggest about the test?',
+        question: 'You rename a private helper method. Nothing outside the class calls it. The feature it supports behaves exactly the same from the outside. But a test breaks. What does that suggest about the test?',
         a: 'The rename introduced an actual bug that needs fixing',
         b: 'Private methods should be renamed only alongside their callers',
         c: 'It\'s coupled to internals rather than to visible behaviour',

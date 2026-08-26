@@ -118,6 +118,32 @@ describe('TieredQuestioner', () => {
         expect(q.getCurrentQuestion()?.explanation()).toBe('');
     });
 
+    it('getCurrentQuestion() attaches researched citations by matching the question stem', () => {
+        // Verbatim stem from senior_tester.ts#2, which the software_testing
+        // ledger keys to claim -17. If the stem is reworded, the generator
+        // fails the build before this test can go stale.
+        const stem = 'Your suite has 400 slow, brittle browser tests and 15 unit tests. '
+            + 'Every release needs an hour of manual re-runs before anything goes green. '
+            + 'What\'s the strongest case for changing it?';
+        const q = new TieredQuestioner(
+            [{ question: stem, a: 'w1', b: 'w2', c: 'right', e: 'w3' }],
+            makeStubs(1), makeStubs(1), makeStubs(1), labels
+        );
+        q.displayQuestionAndAnswers();
+
+        const citations = q.getCurrentQuestion()?.citations() ?? [];
+        const key = citations.find(citation => citation.role === 'key');
+        expect(key?.claimId).toBe('software_testing-17');
+        expect(key?.grade).toBe('strong');
+        expect(key?.sources.length).toBeGreaterThan(0);
+    });
+
+    it('getCurrentQuestion() reports no citations for a question outside any ledger', () => {
+        const q = makeQuestioner();
+        q.displayQuestionAndAnswers();
+        expect(q.getCurrentQuestion()?.citations()).toEqual([]);
+    });
+
     it('answer() gives no partial credit - every answer but c scores zero', () => {
         const q = makeQuestioner();
         q.displayQuestionAndAnswers();
