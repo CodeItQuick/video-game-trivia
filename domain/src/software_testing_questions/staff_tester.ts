@@ -1,6 +1,6 @@
 const staffTesterQuestions = [
     {
-        question: 'Three different teams consume your API, each using different parts of it in different ways. In a consumer-driven contract approach, rather than you writing the contract tests yourself, what does each consumer team do?',
+        question: 'Three teams consume your API. Each uses different parts of it in different ways. You take a consumer-driven contract approach, so you do not write the contract tests yourself. What does each consumer team do instead?',
         a: 'Nothing, since a central architecture team defines contracts for everyone',
         b: 'Write their own end-to-end tests against your staging environment',
         c: 'Publish their own expectations of the API, which your pipeline then verifies against',
@@ -16,7 +16,7 @@ const staffTesterQuestions = [
             'adopting a specification you hand down, both put the knowledge on the wrong side.'
     },
     {
-        question: 'Thousands of tests, dozens of them failing at random on any given day, and enough budget to properly fix ten this quarter. How do you pick the ten?',
+        question: 'You have thousands of tests. Dozens of them fail at random on any given day. Your budget covers a proper fix for ten this quarter. How do you pick the ten?',
         a: 'Take the ten that fail most often, since frequency is the best proxy for cost',
         b: 'Provision faster build machines first, since random failures are an infrastructure problem',
         c: 'Group them by which tests fail together, since ten shared causes beat ten tests',
@@ -32,7 +32,7 @@ const staffTesterQuestions = [
             'that ever failed at random throws away real coverage, and more retries only hide the signal.'
     },
     {
-        question: 'Your pipeline, the automated build and test run on every change, fails often enough that people have stopped reading it. Before spending a penny on fixing tests, what do you need to know?',
+        question: 'Your pipeline is the automated build and test run on every change. It fails often enough that people have stopped reading it. You have not yet spent a penny on fixing tests. What do you need to know first?',
         a: 'How much more build hardware it would take for the failures to stop',
         b: 'Which teams own the most failing tests, so the work can be assigned',
         c: 'What the failures actually are, since most are not defects in the code under test',
@@ -48,7 +48,7 @@ const staffTesterQuestions = [
             'evidence.'
     },
     {
-        question: 'A test passes reliably on your laptop, but the same logic deployed across three services hits a race condition, where the result depends on which operation lands first, once every few hundred requests in production. What makes this categorically harder than a single-process bug?',
+        question: 'In a race condition the result depends on which operation lands first. A test passes reliably on your laptop. The same logic runs across three services in production. There it hits a race condition once every few hundred requests. What makes this categorically harder than a single-process bug?',
         a: 'It isn\'t harder, since distributed bugs are just regular bugs at a larger scale',
         b: 'The laptop environment is simply misconfigured compared to production',
         c: 'Partial failures and message timing between machines are hard to reproduce',
@@ -96,7 +96,7 @@ const staffTesterQuestions = [
             'only the default state guarantees more bugs like this one.'
     },
     {
-        question: 'Leadership asks which of your 5,000 tests are worth fixing versus deleting, and nobody can answer without manually digging through build logs. What\'s missing?',
+        question: 'You have 5,000 tests. Leadership wants to know which of them earn their keep. Nobody can answer without digging through build logs by hand. What is missing?',
         a: 'A bigger QA team to manually track every test\'s history',
         b: 'Nothing, since this level of visibility isn\'t realistic at this scale',
         c: 'Recorded data on how each test has behaved over time',
@@ -126,7 +126,7 @@ const staffTesterQuestions = [
             'deleting it would throw away a real finding.'
     },
     {
-        question: 'Your team wants to test in production using canaries, releasing a change to a small slice of traffic first, and synthetic monitoring, scripted requests fired at the live system on a schedule. What are you accepting in exchange?',
+        question: 'A canary release sends a change to a small slice of traffic first. Synthetic monitoring fires scripted requests at the live system on a schedule. Your team wants to test in production with both. What are you accepting in exchange?',
         a: 'Nothing, since production testing carries zero risk if done correctly',
         b: 'Full replacement of pre-production testing, which is no longer needed',
         c: 'Real-user exposure to unverified changes, for signal earlier stages miss',

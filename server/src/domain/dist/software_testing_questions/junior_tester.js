@@ -17,7 +17,7 @@ const juniorTesterQuestions = [
             'than at once.'
     },
     {
-        question: 'A unit test is meant to check one piece of code on its own, with anything it depends on replaced by a stand-in. A teammate calls this a "unit test": it spins up a real database, hits three internal services, and takes four seconds to run. What\'s actually true about it?',
+        question: 'A unit test checks one piece of code on its own. Anything it depends on is replaced by a stand-in. A teammate calls this a "unit test": it spins up a real database, hits three internal services and takes four seconds to run. What is actually true about it?',
         a: 'It doesn\'t count as a unit test because it\'s too slow, since speed alone decides the category',
         b: 'It\'s a unit test as long as it eventually returns a pass/fail result',
         c: 'It\'s more accurately an integration test, since real dependencies mean it isn\'t isolating a single unit',
@@ -32,7 +32,7 @@ const juniorTesterQuestions = [
             'assertions does not make a test a unit test.'
     },
     {
-        question: 'Your test passes when run alone but fails when run right after test_create_user in the suite. What does that tell you?',
+        question: 'Your test passes when you run it alone. In the suite it runs right after test_create_user, and there it fails. What does that tell you?',
         a: 'The test runner has a bug and needs to be restarted',
         b: 'Test order affects results here, which is normal for a suite this size',
         c: 'The tests aren\'t independent, because one leaves behind data the other picks up',
@@ -62,10 +62,10 @@ const juniorTesterQuestions = [
             'and they say nothing about bugs fixed.'
     },
     {
-        question: 'A test in your suite fails today, but nothing related to it changed, and the code it covers works fine in production. What most likely happened?',
+        question: 'A test in your suite fails today. Nothing related to it changed. The code it covers works fine in production. What most likely happened?',
         a: 'It\'s a false negative, since the code turned out to be fine',
         b: 'The build server that runs the suite on every change must be misconfigured and needs rebuilding',
-        c: 'It\'s a false positive: a failure reported even though the code is correct',
+        c: 'It\'s a false positive, since the test failed but the code is correct',
         d: 'Flakiness, most likely from timing or the environment rather than a defect',
         e: 'It\'s proof the test is no longer needed and can be deleted',
         f: 'It means the production environment is broken, not the test',
@@ -92,7 +92,7 @@ const juniorTesterQuestions = [
             'repeat itself on every change.'
     },
     {
-        question: 'A test breaks after you rename a private helper method, one nothing outside the class calls, even though the feature it supports behaves exactly the same from the outside. What does that suggest about the test?',
+        question: 'You rename a private helper method. Nothing outside the class calls it. The feature it supports behaves exactly the same from the outside. But a test breaks. What does that suggest about the test?',
         a: 'The rename introduced an actual bug that needs fixing',
         b: 'Private methods should be renamed only alongside their callers',
         c: 'It\'s coupled to internals rather than to visible behaviour',
