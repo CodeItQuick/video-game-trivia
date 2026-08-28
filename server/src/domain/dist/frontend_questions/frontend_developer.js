@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const frontendDeveloperQuestions = [
     {
-        question: 'A stylesheet in the `<head>` delays first paint. Which stage of rendering explains that?',
-        a: 'Script parsing, which cannot begin until every stylesheet has downloaded',
-        b: 'The HTTP waterfall, which serialises all above-the-fold resource requests',
-        c: 'The render tree needs the CSSOM, so paint waits for CSS to parse',
-        d: 'CSS blocks rendering because layout cannot start without it',
-        e: 'Input handling, which the browser queues until all resources have settled',
-        f: 'Font loading, which holds back paint until the text can be measured',
+        setup: 'A stylesheet in the head delays first paint on your page.',
+        question: 'What is paint waiting for?',
+        a: 'Script parsing',
+        b: 'Request waterfall',
+        c: 'CSSOM construction',
+        d: 'Layout start',
+        e: 'Input handling',
+        f: 'Font loading',
         mmr: 300,
-        tags: ['Browser', 'Performance', 'Rendering']
+        tags: ['Browser', 'Performance', 'Rendering'],
+        explanation: 'The browser builds a render tree by combining the DOM with the CSSOM, the object model it parses out of ' +
+            'your CSS. It cannot lay anything out or paint anything until the CSSOM exists, which is why CSS in the ' +
+            'head is render-blocking by design. Scripts block parsing rather than paint, the request order is a symptom ' +
+            'rather than the mechanism, and font loading affects text rendering rather than first paint.'
     },
     {
-        question: 'An API returns `null` for a missing field, but your object omits the key entirely. Difference?',
-        a: '`null` is a string meaning nothing, while a missing key reads as numeric zero',
-        b: 'There is none — both come back as `undefined` once parsed into an object',
-        c: '`null` is an explicit "no value"; a missing key just reads as `undefined`',
-        d: 'One was chosen by whoever wrote the data, the other simply is not there',
-        e: '`null` is for missing DOM nodes and `undefined` for missing object properties',
-        f: 'Reading the missing key throws, whereas `null` passes through silently',
+        setup: 'An API returns null for a missing field. Your own object omits the key entirely.',
+        question: 'What is the difference?',
+        a: 'Identical results',
+        b: 'String versus zero',
+        c: 'Explicit versus absent',
+        d: 'Author intent',
+        e: 'DOM versus object',
+        f: 'Throw versus silence',
         mmr: 300,
-        tags: ['JavaScript', 'Fundamentals']
+        tags: ['JavaScript', 'Fundamentals'],
+        explanation: 'null is a value somebody chose to put there, meaning the field is known to have no value. A missing key ' +
+            'has nothing there at all, and reading it gives undefined. The two are not identical: null equals undefined ' +
+            'loosely but not strictly, and JSON round-trips them differently. null is not a string and does not become ' +
+            'zero, and reading a missing property is safe rather than an error.'
     },
     {
-        question: 'You need a theme users can switch at runtime, with no rebuild. What do you reach for?',
-        a: 'Sass variables compiled into a stylesheet per theme at build time',
-        b: 'Setting every affected property directly through `element.style` in JavaScript',
-        c: 'CSS custom properties, which cascade, inherit and can be rewritten at runtime',
-        d: 'Native `--name` values that JavaScript can set on the root element',
-        e: 'CSS modules, generating uniquely scoped names so the themes cannot collide',
-        f: 'Preprocessor variables, which resolve before the CSS ever reaches the browser',
+        setup: 'Users must switch themes at runtime, with no rebuild and no page reload.',
+        question: 'What do you reach for?',
+        a: 'Sass variables',
+        b: 'Inline styles',
+        c: 'Custom properties',
+        d: 'Class swapping',
+        e: 'CSS modules',
+        f: 'Build-time constants',
         mmr: 300,
-        tags: ['CSS', 'Modern CSS']
+        tags: ['CSS', 'Modern CSS'],
+        explanation: 'CSS custom properties are real values in the browser: they cascade, they inherit, and JavaScript can ' +
+            'rewrite one on the root element to retheme everything that references it. Preprocessor variables resolve ' +
+            'before the CSS ever ships, so nothing is left to change at runtime. Setting every property through inline ' +
+            'styles works but has to touch each element, and CSS modules solve name collisions rather than theming.'
     },
     {
-        question: 'A teammate says the Virtual DOM "makes React fast". What would you add to that?',
-        a: 'Nothing — a JavaScript tree is inherently faster to update than the real DOM',
-        b: 'That it caches rendered HTML on the server so navigation skips re-rendering',
-        c: 'It is not faster than a targeted update — it makes the minimal update automatic',
-        d: 'The win is in diffing to avoid needless DOM work, not raw speed',
-        e: 'That it defers all mutations to the next animation frame, which smooths updates',
-        f: 'That it compiles JSX to `createElement` calls, removing the abstraction entirely',
+        setup: 'A teammate says the Virtual DOM makes React fast.',
+        question: 'What would you add?',
+        a: 'Nothing needed',
+        b: 'Server caching',
+        c: 'Convenience over speed',
+        d: 'Automatic diffing',
+        e: 'Frame batching',
+        f: 'JSX compilation',
         mmr: 300,
-        tags: ['JavaScript', 'Frameworks', 'Performance']
+        tags: ['JavaScript', 'Frameworks', 'Performance'],
+        explanation: 'A hand-written targeted DOM update beats the Virtual DOM every time, because the Virtual DOM does extra ' +
+            'work first: build a tree, diff it, then apply the result. What it buys is that the minimal update happens ' +
+            'automatically, from code that just describes the output. That is a convenience win rather than a speed ' +
+            'win. It does not cache on the server, and JSX compiling to function calls is a separate build step.'
     },
     {
-        question: 'You need a row of items evenly spaced, vertically centred, wrapping on narrow screens.',
-        a: 'Absolute positioning driven by a JavaScript layout engine on resize',
-        b: 'A twelve-column grid system with fixed breakpoints for each screen size',
-        c: 'Flexbox, which distributes space and aligns along a single axis',
-        d: 'A flex container, since everything here happens along one row',
-        e: 'A CSS module that replaces normal flow for all block-level containers',
-        f: 'Letting the browser reorder the elements automatically by visual priority',
+        setup: 'You need a row of items evenly spaced and vertically centred, wrapping on narrow screens.',
+        question: 'Which layout system fits?',
+        a: 'Absolute positioning',
+        b: 'Column grid',
+        c: 'Single-axis flex',
+        d: 'CSS Grid',
+        e: 'Normal flow',
+        f: 'Automatic reordering',
         mmr: 300,
-        tags: ['CSS', 'Layout']
+        tags: ['CSS', 'Layout'],
+        explanation: 'Everything asked for happens along one axis: distributing space between items, aligning them across that ' +
+            'axis, and wrapping to a new line when the space runs out. That is what flexbox is for, and one container ' +
+            'with three properties covers it. Absolute positioning takes the items out of flow and needs JavaScript to ' +
+            'keep up with resizing, a fixed column system fights the wrapping, and normal flow does none of it.'
     },
     {
-        question: 'Legal asks whether the site is "WCAG AA compliant". What are they actually asking about?',
-        a: 'Whether a JavaScript test framework validates the components as they run',
-        b: 'Whether the browsers you support all implement the same HTML5 features',
-        c: 'Whether the site meets the W3C success criteria at the middle conformance level',
-        d: 'Whether it satisfies a published standard with three levels of conformance',
-        e: 'Whether high-contrast colour schemes and large text modes are offered to users',
-        f: 'Whether an ESLint ruleset is catching missing ARIA attributes during development',
+        setup: 'Legal asks whether your site is WCAG AA compliant.',
+        question: 'What are they asking about?',
+        a: 'Test framework',
+        b: 'Browser parity',
+        c: 'Conformance level',
+        d: 'Published criteria',
+        e: 'Contrast modes',
+        f: 'Lint rules',
         mmr: 300,
-        tags: ['Accessibility', 'WCAG']
+        tags: ['Accessibility', 'WCAG'],
+        explanation: 'WCAG is a published W3C standard with three conformance levels, A, AA and AAA, and AA is the middle one ' +
+            'that regulation and procurement usually name. The question is therefore whether the site meets that ' +
+            'level\'s success criteria. Contrast is one of those criteria rather than the whole of it, and no test ' +
+            'framework or lint rule can answer for conformance, since much of it needs human judgement.'
     },
     {
-        question: 'A half-filled form must survive a refresh but vanish when the tab closes. Which storage?',
-        a: '`localStorage`, which is encrypted and therefore appropriate for form data',
-        b: 'Cookies, since only they are scoped to the lifetime of a browsing session',
-        c: '`sessionStorage`, which persists across reloads but clears when the tab closes',
-        d: 'Session storage, because the tab closing is exactly when it should go',
-        e: '`localStorage`, then clear it manually in a `beforeunload` handler',
-        f: 'A Service Worker cache, which is the only store scoped to one tab',
+        setup: 'A half-filled form must survive a page refresh but vanish when the tab closes.',
+        question: 'Which store fits?',
+        a: 'Local storage',
+        b: 'Session cookies',
+        c: 'Session storage',
+        d: 'Memory only',
+        e: 'Manual clearing',
+        f: 'Worker cache',
         mmr: 300,
-        tags: ['Browser', 'Web APIs', 'Storage']
+        tags: ['Browser', 'Web APIs', 'Storage'],
+        explanation: 'sessionStorage is scoped to the tab: it survives a reload and is discarded when that tab closes, which is ' +
+            'exactly the lifetime described. localStorage persists until something deletes it, so it needs cleanup code ' +
+            'that will not run if the tab is closed abruptly. A session cookie is scoped to the browser session rather ' +
+            'than the tab, and it travels with every request. Neither store is encrypted.'
     },
     {
-        question: 'Your product page ships 40 images; only three are visible on load. What do you change?',
-        a: 'Delay rendering the page until all the images have finished parsing',
-        b: 'Strip unused CSS so the critical rendering path gets shorter',
-        c: 'Defer the offscreen images so they load only as they approach the viewport',
-        d: 'Add `loading="lazy"` so the browser fetches them when needed',
-        e: 'Hide the below-fold images with CSS to avoid layout shift during load',
-        f: 'Defer revalidating the image cache until the user\'s next session',
+        setup: 'Your product page ships 40 images. Only three are visible when the page loads.',
+        question: 'What do you change?',
+        a: 'Blocking render',
+        b: 'CSS pruning',
+        c: 'Lazy loading',
+        d: 'Native attribute',
+        e: 'CSS hiding',
+        f: 'Cache revalidation',
         mmr: 300,
-        tags: ['Performance', 'Web APIs']
+        tags: ['Performance', 'Web APIs'],
+        explanation: 'Thirty-seven of the images are not needed yet, so the fix is to fetch each one only as it approaches the ' +
+            'viewport. The loading attribute set to lazy gets this from the browser with no script. Hiding the ' +
+            'offscreen images with CSS does not stop the download, since display none still fetches, and blocking ' +
+            'render until everything parses makes the problem worse. Trimming CSS helps a different bottleneck.'
     },
     {
-        question: 'You are laying out a page skeleton — header, sidebar, main, footer. Grid or Flexbox?',
-        a: 'Flexbox, because it is the two-dimensional system and this is a 2D layout',
-        b: 'Neither — page skeletons belong to the print stylesheet, not screen CSS',
-        c: 'Grid, since it controls rows and columns together for a 2D structure',
-        d: 'Grid for the page frame, leaving Flexbox for the contents of each region',
-        e: 'Flexbox, since Grid requires a fixed column count declared up front',
-        f: 'Flexbox, because Grid still lacks the browser support a page skeleton needs',
+        setup: 'You are laying out a page skeleton with a header, sidebar, main region and footer.',
+        question: 'Which system fits the frame?',
+        a: 'Flexbox alone',
+        b: 'Print stylesheet',
+        c: 'CSS Grid',
+        d: 'Grid plus flex',
+        e: 'Nested flexbox',
+        f: 'Float layout',
         mmr: 300,
-        tags: ['CSS', 'Layout']
+        tags: ['CSS', 'Layout'],
+        explanation: 'A page skeleton is a two-dimensional problem: rows and columns have to line up with each other, and grid ' +
+            'is the system that controls both at once, with named areas making the frame readable. Flexbox is ' +
+            'one-dimensional, so building the same frame from it means nesting containers and re-deriving the ' +
+            'alignment by hand. Grid needs no fixed column count and has had browser support for years.'
     },
     {
-        question: 'A `setTimeout(fn, 0)` runs after a `.then()` you queued later. Why that order?',
-        a: 'Timers are given the lowest priority by the browser\'s handler scheduler',
-        b: 'The fetch queue is drained before any timer callbacks are dispatched',
-        c: 'Microtasks from promises drain completely before the next macrotask runs',
-        d: 'Promise callbacks sit in a different queue that gets emptied first',
-        e: 'This is Node-specific behaviour caused by its I/O thread and worker pool',
-        f: 'The runtime re-renders between the two, which reorders the pending callbacks',
+        setup: 'A setTimeout with a zero delay runs after a .then() you queued later.',
+        question: 'Why that order?',
+        a: 'Timer deprioritisation',
+        b: 'Fetch precedence',
+        c: 'Microtask drain',
+        d: 'Separate queues',
+        e: 'Node behaviour',
+        f: 'Render reordering',
         mmr: 300,
-        tags: ['JavaScript', 'Async', 'Browser']
+        tags: ['JavaScript', 'Async', 'Browser'],
+        explanation: 'Promise callbacks go on the microtask queue and timers go on the macrotask queue. After the current task ' +
+            'finishes, the engine drains every microtask before it picks up the next macrotask, so a promise queued ' +
+            'later still runs first. This is the specified event loop, the same in browsers and in Node rather than ' +
+            'peculiar to either, and no scheduler is demoting timers.'
     }
 ];
 exports.default = frontendDeveloperQuestions;

@@ -81,9 +81,10 @@ const error = ref<string | null>(null);
 const loadingQuizId = ref<string | null>(null);
 
 const estimatedTime = (quiz: QuizDefinition): number =>
-  quiz.answerStyle === 'multiple-choice'
-    ? quiz.totalQuestions * 2
-    : quiz.totalQuestions;
+  quiz.estimatedMinutes
+    ?? (quiz.answerStyle === 'multiple-choice'
+      ? quiz.totalQuestions * 2
+      : quiz.totalQuestions);
 
 const answerStyleLabel = (quiz: QuizDefinition): string =>
   quiz.answerStyle === 'multiple-choice' ? 'Multiple Choice' : 'Personality Assessment';

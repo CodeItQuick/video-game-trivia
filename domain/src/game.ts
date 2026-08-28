@@ -24,6 +24,7 @@ export class Game {
     private lastAnswerOrdering: number[] = [];
     private lastQuestionExplanation: string = '';
     private lastQuestionCitations: PracticeCitation[] = [];
+    private lastQuestionSetup: string = '';
 
     constructor(
         questioner: IQuestioner,
@@ -172,6 +173,7 @@ export class Game {
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
         this.lastQuestionCitations = this.questioner.getCurrentQuestion()?.citations() ?? [];
+        this.lastQuestionSetup = this.questioner.getCurrentQuestion()?.setup() ?? '';
 
         this.console.log(category);
         this.console.log(question?.[0] || '');
@@ -203,19 +205,25 @@ export class Game {
         return this.questioner.getCurrentQuestionTags();
     }
 
+    public getCurrentQuestionSetup(): string {
+        return this.questioner.getCurrentQuestion()?.setup() ?? '';
+    }
+
     public getLastQuestionDetails(): {
         questionText: string;
         answers: string[];
         correctAnswerIndex: number;
         explanation: string;
         citations: PracticeCitation[];
+        setup: string;
     } {
         return {
             questionText: this.lastQuestionText,
             answers: this.lastQuestionAnswers,
             correctAnswerIndex: this.lastCorrectAnswerIndex,
             explanation: this.lastQuestionExplanation,
-            citations: this.lastQuestionCitations
+            citations: this.lastQuestionCitations,
+            setup: this.lastQuestionSetup
         };
     }
 

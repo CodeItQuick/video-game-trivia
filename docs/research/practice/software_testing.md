@@ -13,56 +13,56 @@
 | software_testing-01 | No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type | strong | Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals | [1][2][4][85][86][87][88] | `mid_tester.ts#10:d` |
 | software_testing-02 | Defect-detection techniques are consistently far more effective in combination than any one of them used alone | moderate | Small C programs and student subjects, across the same replicated experiment family | [2][3][86] | — |
 | software_testing-03 | Inspection is the better instrument for requirements and design defects while testing is the better instrument for code defects | moderate | A practitioner-facing review of prior work, not a controlled comparison of the two on the same artefacts | [3] | — |
-| software_testing-04 | Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports | moderate | One controlled experiment measured per session; says nothing about regression protection over a release | [5] | — |
+| software_testing-04 | Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports | moderate | One controlled experiment measured per session; says nothing about regression protection over a release | [5] | `senior_tester.ts#4:key` |
 | software_testing-05 | Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms | moderate | Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users | [6][73] | — |
 | software_testing-06 | Code coverage is at best low-to-moderately correlated with test suite fault-detection effectiveness once test suite size is controlled, and stronger coverage criteria do not improve the relationship | contested | Both directions hold within their own designs and the disagreement is methodological, so neither direction is keyable | [7][8][50][51][52] | — |
-| software_testing-07 | Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule | strong | Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering | [7][9][53][56] | `senior_tester.ts#9:d` |
+| software_testing-07 | Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule | strong | Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering | [7][9][53][56] | — |
 | software_testing-08 | Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared | moderate | The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills | [10][11][51] | `senior_tester.ts#3:key` |
 | software_testing-09 | Reported coverage-effectiveness correlations are inflated by test-suite-size confounding and by the use of randomly constructed pseudo test suites rather than real ones | contested | Rests on size-control designs that Chen argues are themselves invalid, so the inflation is asserted by a disputed method | [11][12][51][54] | — |
 | software_testing-10 | Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults | moderate | One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it | [13] | — |
 | software_testing-11 | Mutation score is not a stable measure: the same test suite and program yield very different mutation scores depending on which mutation operators are used | moderate | Operator sets are researcher-chosen; for control and data-flow criteria mutants still predict real-fault detection | [14][89] | — |
 | software_testing-12 | High code coverage does not imply a high mutation score; suites reaching roughly 80% coverage commonly sit near 35% mutation score, and suites at 100% coverage can score as low as 4% | unsupported | — | — | — |
-| software_testing-13 | Studies using real bugs in large systems have found statistically significant coverage-to-bug-detection correlations, contradicting the mutation-based studies — whether coverage predicts effectiveness is disputed rather than settled | strong | Documents a disagreement rather than resolving it; both sides are Java-dominated and use generated suites | [8][50][51][52][54] | — |
+| software_testing-13 | Studies using real bugs in large systems have found statistically significant coverage-to-bug-detection correlations, contradicting the mutation-based studies — whether coverage predicts effectiveness is disputed rather than settled | strong | Documents a disagreement rather than resolving it; both sides are Java-dominated and use generated suites | [8][50][51][52][54] | `staff_tester.ts#9:key` |
 | software_testing-14 | Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure | strong | Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded | [17][18][19][21][62][63][67] | `mid_tester.ts#5:key`, `senior_tester.ts#7:key`, `senior_tester.ts#8:key`, `senior_tester.ts#5:d`, `junior_tester.ts#3:key` |
 | software_testing-15 | The dominant causes of flakiness differ by language: order dependency dominates in Python while concurrency and async wait dominate in Java and JavaScript | strong | Language is a proxy for what is built in it — Python's order dependency travels with its test frameworks and its workloads | [19][21][62] | `senior_tester.ts#5:key` |
 | software_testing-16 | Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them | moderate | 55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely | [20] | — |
 | software_testing-17 | Flaky tests erode developer trust in the test suite, and developers who encounter them more often become more likely to ignore genuine test failures | strong | Trust is self-reported in surveys and interviews; no study measures real defects actually missed as a result | [18][22][23] | `senior_tester.ts#2:key` |
 | software_testing-18 | Blanket retrying and quarantining are the common industrial response to flakiness, but the effective mitigations reported are root-cause categorisation, stable infrastructure, and explicit team guidelines | contested | Retrying is diagnostically useless and economically rational at once; which response wins depends on rerun cost against investigation cost | [22][23][61][62][66][83] | — |
-| software_testing-19 | Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated | moderate | One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom | [24] | — |
+| software_testing-19 | Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated | moderate | One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom | [24] | `mid_tester.ts#8:key` |
 | software_testing-20 | Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually | moderate | 24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes | [25] | `staff_tester.ts#2:key` |
 | software_testing-21 | Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code | strong | A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells | [26][27][99][100] | `mid_tester.ts#4:key`, `junior_tester.ts#1:key` |
 | software_testing-22 | Test code containing smells is more change- and defect-prone, and the production code exercised by smelly tests is itself more defect-prone | moderate | Correlational: smelly tests may be marking complex production code rather than making it defect-prone | [28][100] | — |
-| software_testing-23 | Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring | strong | Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test | [29][31] | — |
+| software_testing-23 | Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring | strong | Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test | [29][31] | `mid_tester.ts#6:key` |
 | software_testing-24 | Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns | moderate | Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact | [30][31][101] | — |
-| software_testing-25 | Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures | strong | Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible | [32][34][76][93] | `staff_tester.ts#5:d`, `senior_tester.ts#2:d` |
+| software_testing-25 | Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures | strong | Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible | [32][34][76][93] | `staff_tester.ts#5:d` |
 | software_testing-26 | History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models | moderate | Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics | [34][35][92] | `staff_tester.ts#7:key` |
 | software_testing-27 | Coverage-based prioritisation performs poorly relative to failure-history heuristics under the resource constraints of industrial CI | moderate | Measured under industrial CI time budgets; time constraints themselves change which technique wins | [34][91] | — |
 | software_testing-28 | Splitting testing into a pre-submit phase using test selection and a post-submit phase using prioritisation is more cost-effective than either alone, and can be done without coverage information | moderate | One organisation at very large scale; unreplicated at a scale where a full suite still fits in the pre-submit budget | [33] | — |
 | software_testing-29 | Parallelising test execution and prioritising tests are orthogonal optimisations that combine, with cost-aware prioritisation outperforming other techniques under parallel execution | moderate | Cost-aware ordering needs per-test cost data that most projects do not collect | [36] | `staff_tester.ts#5:key` |
 | software_testing-30 | The perceived cost of unit testing is exaggerated relative to its defect-detection benefit in safety-related industrial projects | moderate | Safety-related embedded projects, where an escaped defect is expensive; benefit is counted in defects, not money | [37][74] | — |
 | software_testing-31 | In at least one industrial context the monetary cost of writing unit tests exceeded the savings from the defects they prevented | moderate | One application in one financial institution, under that paper's own cost model and its stated limitations | [38] | — |
-| software_testing-32 | Integration strategy affects defect detection — top-down integration corrected the most defects — while results favoured neither the presence nor the absence of spot unit testing | moderate | Artificial software systems from 1993; no modern replication exists | [39] | — |
+| software_testing-32 | Integration strategy affects defect detection — top-down integration corrected the most defects — while results favoured neither the presence nor the absence of spot unit testing | moderate | Artificial software systems from 1993; no modern replication exists | [39] | `mid_tester.ts#7:key` |
 | software_testing-33 | Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not | moderate | Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested | [40][41] | `mid_tester.ts#1:d` |
 | software_testing-34 | Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes | moderate | Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape | [40] | `mid_tester.ts#1:key` |
 | software_testing-35 | Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked | strong | Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all | [42][43] | — |
-| software_testing-36 | Test doubles can themselves introduce test smells and outright mistakes into test code | moderate | Android applications; several of the mistakes catalogued are specific to that framework's lifecycle | [44] | — |
+| software_testing-36 | Test doubles can themselves introduce test smells and outright mistakes into test code | moderate | Android applications; several of the mistakes catalogued are specific to that framework's lifecycle | [44] | `mid_tester.ts#3:key` |
 | software_testing-37 | Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels | moderate | Case studies of teams already committed to the practice; no comparison against comparable teams without it | [45][46] | `senior_tester.ts#1:key`, `staff_tester.ts#1:key`, `staff_tester.ts#10:key` |
-| software_testing-38 | End-to-end regression test selection does not transfer to microservice systems, because the per-test execution traces those techniques depend on are confined to a single process | moderate | One study of one technique family; it bounds trace-based selection, not selection for microservices in general | [48] | — |
+| software_testing-38 | End-to-end regression test selection does not transfer to microservice systems, because the per-test execution traces those techniques depend on are confined to a single process | moderate | One study of one technique family; it bounds trace-based selection, not selection for microservices in general | [48] | `staff_tester.ts#4:key` |
 | software_testing-39 | Practitioners report unit and end-to-end testing as the most-used microservice testing strategies while also reporting that no dedicated solutions exist for the design, monitoring and testing complexity microservices introduce | strong | Self-reported surveys and a mapping study: this is the perceived state of the tool landscape, not a measured gap | [47][49] | — |
 | software_testing-40 | Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection | moderate | 13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered | [57][58] | `senior_tester.ts#3:d`, `junior_tester.ts#4:key` |
-| software_testing-41 | Reaching a coverage threshold of around 80% is a meaningful quality gate | folklore | — | — | `senior_tester.ts#3:distractor`, `senior_tester.ts#9:distractor`, `junior_tester.ts#4:distractor` |
+| software_testing-41 | Reaching a coverage threshold of around 80% is a meaningful quality gate | folklore | — | — | `senior_tester.ts#3:distractor`, `junior_tester.ts#4:distractor` |
 | software_testing-42 | Real project test suites do not follow the proportions the test pyramid prescribes, and the practitioner literature calls for models better correlated with what industrial projects actually build | moderate | Five agile projects and one Node.js benchmark; describes what suites look like, never whether the shape works | [69][72] | `junior_tester.ts#6:key` |
 | software_testing-43 | Component and service-level tests detect business-logic defects at a substantially higher rate than end-to-end tests and surface them earlier in the pipeline | unsupported | — | — | — |
-| software_testing-44 | A suite should be mostly unit tests because that is the shape the test pyramid prescribes | folklore | — | — | `staff_tester.ts#10:distractor`, `senior_tester.ts#2:distractor`, `junior_tester.ts#6:distractor` |
-| software_testing-45 | Developers substantially over-estimate how much they test: they believe they spend half their time testing and spend about a quarter, half do not run tests in the IDE at all, and TDD is not widely practised | strong | Java and C# in four IDEs, measuring IDE activity — testing that happens in CI or outside the IDE is invisible to it | [73] | — |
+| software_testing-44 | A suite should be mostly unit tests because that is the shape the test pyramid prescribes | folklore | — | — | `staff_tester.ts#10:distractor`, `junior_tester.ts#6:distractor` |
+| software_testing-45 | Developers substantially over-estimate how much they test: they believe they spend half their time testing and spend about a quarter, half do not run tests in the IDE at all, and TDD is not widely practised | strong | Java and C# in four IDEs, measuring IDE activity — testing that happens in CI or outside the IDE is invisible to it | [73] | `mid_tester.ts#9:key` |
 | software_testing-46 | A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests | moderate | 61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests | [75][84] | `staff_tester.ts#3:key` |
 | software_testing-47 | Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing | moderate | One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one | [61] | `staff_tester.ts#3:d` |
 | software_testing-48 | Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases | moderate | Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate | [65][102] | — |
 | software_testing-49 | Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix | moderate | Six proprietary projects; "no reduction" is measured within a bounded rerun budget | [64] | — |
 | software_testing-50 | Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find | moderate | Generated tests without maintained oracles, compared against manual testing under a time limit | [77][78] | `senior_tester.ts#9:key` |
-| software_testing-51 | The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not | strong | Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested | [79][106][112] | — |
+| software_testing-51 | The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not | strong | Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested | [79][106][112] | `senior_tester.ts#6:key` |
 | software_testing-52 | Teams adopting TDD report substantially lower pre-release defect density — between 40% and 90% — at a 15–35% increase in initial development time | contested | Uncontrolled industrial case studies without randomisation; the meta-analytic effect over 27 studies is small, and disappears against an equally iterative test-last baseline | [80][81][82][104][112] | — |
-| software_testing-53 | Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size | strong | A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime | [104][105] | — |
+| software_testing-53 | Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size | strong | A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime | [104][105] | `mid_tester.ts#2:key` |
 | software_testing-54 | What is being built dominates the technique: in TDD experiments the task, and how finely the task description is broken down, predict quality more strongly than the development approach does | strong | Established in experiments that deliberately varied the task; it bounds experiments rather than describing long-lived production work | [106][107][108][109] | — |
 | software_testing-55 | Results from subjects inexperienced in TDD do not generalise to practitioners of it: experts conform to the cycle more closely, run shorter cycles and write higher-coverage tests | moderate | Quasi-experiments with small expert samples; experience is measured as exposure, not as demonstrated skill | [110][111][114] | — |
 | software_testing-56 | Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns | moderate | Python projects; an average across tests whose individual flip rates vary by orders of magnitude | [19] | `staff_tester.ts#2:d` |
@@ -529,3 +529,76 @@ where no queries are run.
 116. [An empirical analysis of equivalence partitioning, boundary value analysis and random testing](https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop) (S. Reid, 1997, 121 citations, Fourth International Software Metrics Symposium, DOI: 10.1109/metric.1997.637166)
 117. [A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop) (Carina Andersson et al., 2007, 156 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2007.1005)
 118. [A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop) (Tihana Galinac Grbac et al., 2007, 112 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2012.46)
+
+### The friction pass over `senior_tester.ts`
+
+All ten questions were still in the prose form: no `setup`, the scenario folded
+into the question sentence, stems of 28 to 43 words and displayed options
+averaging 10.1 words. A player read roughly 74 words before the options meant
+anything. `scripts/question-friction.mjs` flagged 10/10. After conversion the
+same file reads 22 to 27 words per question and flags 0/10.
+
+Eight questions were reworded and keep their claim. Two were **replaced in
+place**, because neither could reach the friction budget and neither keyed a
+claim:
+
+- `#4` was "what is property-based testing called", a pure vocabulary item. It
+  now keys `-04` (exploratory testing detects defects at least as efficiently as
+  pre-designed cases, with significantly fewer false reports).
+- `#6` was "find the seam around a hardcoded `new Date()`". Also vocabulary, and
+  its `c` ("a seam") and `d` ("an injection point") collapse into one answer once
+  options are cut to three words. It now keys `-51` (the benefit of TDD does not
+  come from the test-first ordering; step granularity predicts quality, and
+  sequencing does not).
+
+Replacing `#6` leaves the senior tier with no legacy-code question. That is a
+deliberate trade, recorded here rather than papered over.
+
+Four references were dropped because the rewritten option no longer carries the
+claim: `-07`'s only reference (`#9:d`), `-25`'s `#2:d`, `-41`'s `#9:distractor`
+and `-44`'s `#2:distractor`. `-07` is a `strong` claim and is now uncovered
+again; it wants a question of its own in a later pass.
+
+`senior_tester.ts#10` stays uncited. It asks what a suite of one-request-at-a-time
+functional tests never exercises, and the answer is concurrent demand. No graded
+claim speaks to load or performance testing, and bending it onto a coverage or
+flakiness claim would be a contrivance.
+
+### The friction pass over `staff_tester.ts`
+
+Same defect as the senior tier and slightly worse: stems of 21 to 48 words, no
+`setup` anywhere, displayed options averaging 10.2 words, so roughly 75 words to
+read before answering. `scripts/question-friction.mjs` flagged 10/10. After
+conversion the file reads 21 to 26 words per question and flags 0/10.
+
+Seven questions were reworded and keep their claims. Three were **replaced in
+place**:
+
+- `#4` was the distributed race condition. Its stem ran to 48 words, the longest
+  in the bank, and it opened by defining "race condition" before the scenario
+  began. That gloss is load-bearing, so the question could not reach the budget.
+  It now keys `-38` (end-to-end regression test selection does not transfer to
+  microservices, because the traces it depends on stay inside one process), which
+  keeps the distributed subject in the slot.
+- `#9` was canary releases plus synthetic monitoring, and it spent two sentences
+  glossing both terms before asking anything. It now keys `-13` (whether coverage
+  predicts fault detection is disputed rather than settled).
+- `#6` was the feature-flag combination bug. It needed a gloss of "feature flags"
+  and its `c` and `d` collapsed into one answer at three words. It was rewritten
+  rather than repurposed, and still keys `-64`: the scenario now states the flag
+  states directly, which removes the need for the gloss, and the answer is
+  pairwise coverage.
+
+**A correction to the triage that produced this pass.** `#4`, `#6` and `#9` were
+all reported as keying no claim. `#6` in fact keyed `-64`, a `strong` claim and
+its only reference. The triage was built from a truncated read of this ledger
+that stopped at `-59`. Rewriting `#6` in place preserves that coverage; had it
+been replaced as triaged, `-64` would have silently gone uncovered.
+
+`staff_tester.ts#8` stays uncited. A test that reads the real clock and so fails
+only near a date boundary is a determinism defect, and no graded claim covers
+non-determinism from ambient state. Worth a future pass.
+
+`-49` (a claimed flaky-test fix frequently does not reduce the failure rate) was
+considered for `#6` and not used, because keeping `-64` covered mattered more. It
+remains uncovered and would make a good staff-tier question.

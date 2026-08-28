@@ -9,7 +9,7 @@ interface Button {
 
 interface Props {
   buttons: Button[];
-  direction?: 'vertical' | 'horizontal';
+  direction?: 'vertical' | 'horizontal' | 'grid';
   maxWidth?: string;
   gap?: string;
   fullWidth?: boolean;
@@ -46,8 +46,12 @@ const getVariantClasses = (variant?: string) => {
   return variants[variant as keyof typeof variants] || variants.secondary;
 };
 
-const getDirectionClass = () => {
-  return props.direction === 'vertical' ? 'flex-col' : 'flex-row flex-wrap';
+// 'grid' lays the buttons out two across, collapsing to one column on narrow
+// screens where two would leave each button too cramped to read.
+const getLayoutClasses = () => {
+  if (props.direction === 'grid') return 'grid grid-cols-1 sm:grid-cols-2';
+  if (props.direction === 'vertical') return 'flex flex-col';
+  return 'flex flex-row flex-wrap';
 };
 
 const getGapClass = () => {
@@ -59,7 +63,7 @@ const getGapClass = () => {
 </script>
 
 <template>
-  <div :class="['flex', getDirectionClass(), fullWidth ? 'w-full' : '', maxWidth, getGapClass()]">
+  <div :class="[getLayoutClasses(), fullWidth ? 'w-full' : '', maxWidth, getGapClass()]">
     <button
       v-for="button in buttons"
       :key="button.id"

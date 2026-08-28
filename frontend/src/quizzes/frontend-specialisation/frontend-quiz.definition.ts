@@ -9,10 +9,11 @@ export const frontendQuizDefinition: QuizDefinition = {
   buttonColor: 'bg-amber-500 hover:bg-amber-600 focus:bg-amber-600',
   totalQuestions: 10,
   questionerType: 'frontend',
-  showTags: true,
+  showTags: false,
   answerStyle: 'multiple-choice',
-  autoAdvance: false,
+  autoAdvance: true,
   answerCount: 4,
+  estimatedMinutes: 3,
   gameOverComponent: FrontendGameOver,
   statisticsComponent: FrontendStatistics,
 };

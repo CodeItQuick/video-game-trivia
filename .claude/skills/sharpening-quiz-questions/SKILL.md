@@ -76,6 +76,207 @@ Four rules, drawn from the ASD-STE100 style this repo uses elsewhere:
 
 A gloss required by Hard Constraint 2 still belongs in the stem. Give it its own sentence rather than bolting it onto the scenario.
 
+## Short-Form Rules
+
+Some banks use the short form: **`setup` carries the scenario, `question` is one sentence, and every answer is one to three words.** `domain/src/software_testing_questions/junior_tester.ts` is the reference. Gate it with `scripts/short-form-stats.mjs`; the three prose gates above do not apply, because at three words voice, connector and length deviation stop existing.
+
+The failure mode this form actually has is **two options that mean the same thing**, so the question has no single answer. Five rules:
+
+1. **Two answer shapes only.** *Next move* — the answer is a 1-3 word action. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
+2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all six cause names are genuinely disjoint. "Shared state" and "Order dependence" are not.
+3. **All six options share a shape.** All actions, or all magnitudes. `d` and `f` are never displayed, but they rotate into future edits, so they get the same care as the four that ship.
+4. **No two options collapse.** A shared head noun is fine and wanted — "False positive" / "False negative" is parallelism. What is banned is two options whose *differing* words are synonyms.
+5. **The scenario lives in `setup`, never in the stem.** A stem under eight words with no `setup` has no referent at all.
+
+The nuance the long distractors used to carry now lives in `explanation`. It matters more in this form, not less.
+
+## Short-Form Conversion
+
+The rules above say what the form *is*. This says how to get an existing prose
+tier there. Run it **one tier file at a time**, prompting between files.
+
+### 1. Claim the evidence first
+
+Read the area's ledger (`docs/research/practice/<area>.md`) and list the `strong`
+and `moderate` claims whose `Questions` column is still `—`. Each question is
+then written **to key a claim**, not fitted to one afterwards. Fitting afterwards
+is how a question ends up bent toward a claim it does not actually test.
+
+Where no claim genuinely fits a question, leave it uncited and say so under the
+ledger's `## Open gaps`. An honest gap beats a contrived reference.
+
+### 2. Split each question
+
+Scenario into `setup`, one sentence into `question`. The stem must be **distinct
+from every other stem in the area**: `scripts/generate-citations.mjs` throws when
+two questions share a byte-identical stem, and short generic stems collide easily.
+
+### 3. Rewrite all six options
+
+1-3 words, in one of the two shapes from Rule 1. Author `d` and `f` with the same
+care as the displayed four; they are never shown, but they rotate into later
+edits, so a synonym parked in `d` is a defect waiting to surface.
+
+### 4. Rewrite `explanation` from the keyed claim
+
+Write it from what the evidence found, not from intuition. Do not cite paper
+numbers: the ledger holds the citation, the player sees the finding.
+
+### 5. Record the reference
+
+Add `<file>#<index>:<role>` to the claim's `Questions` column. Roles are `key`,
+`d` and `distractor`; only `strong` and `moderate` may key, and a question may
+have exactly one keyed claim.
+
+**Never reorder or drop a question.** Ledger references are `file#index`, so a
+moved question silently re-points at someone else's claim.
+
+### 6. Gate it
+
+```bash
+node .claude/skills/sharpening-quiz-questions/scripts/short-form-stats.mjs domain/src/<area>_questions
+node .claude/skills/sharpening-quiz-questions/scripts/question-friction.mjs domain/src/<area>_questions
+node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/<area>.md
+npm run generate:citations
+cd domain && npm test -- --run && npm run build && npm run lint
+```
+
+`npm run build` runs the citation generator with `--check`, so it fails if the
+generated file is stale or a reference stopped resolving. That is the tripwire
+for a question having moved.
+
+### Worked example
+
+`junior_tester.ts#3`, before:
+
+```
+question: 'Your test passes when you run it alone. In the suite it runs right
+           after test_create_user, and there it fails. What does that tell you?'
+c:        'The tests aren\'t independent, because one leaves behind data the other picks up'
+d:        'A shared fixture or global variable is causing the order-dependence'
+```
+
+After:
+
+```
+setup:    'Your test passes when you run it alone. In the suite it runs right
+           after test_create_user, and there it fails.'
+question: 'What is the most likely cause?'
+c:        'Leftover data'        a: 'Runner bug'       b: 'Timing jitter'
+d:        'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+```
+
+`c` is "Leftover data" rather than "Shared state" on purpose: "Shared state" and
+"Order dependence" are near-synonyms at two words, and Rule 4 bans the pair.
+
+## Friction Budget
+
+The rules above make a question *fair*. This makes it *fast*. A question the
+player has to read twice measures reading stamina, not judgement, and a bank of
+them makes every answer expensive to give.
+
+Gate it with `scripts/question-friction.mjs`. It measures the half of the
+question `short-form-stats.mjs` ignores: the words read before an option means
+anything.
+
+| Field | Budget |
+|---|---|
+| `setup` | at most 2 sentences, at most 22 words |
+| `question` | one sentence, at most 10 words |
+| `setup` + `question` | at most 30 words |
+| each option | 1-3 words, band spread at most 1 (`short-form-stats.mjs`) |
+| total displayed | at most 42 words |
+
+The budget is read off `junior_tester.ts` and `mid_tester.ts`, the two files
+already in the short form and already comfortable to read, rather than chosen:
+their setups average 16.7 and 18.4 words, their stems 5.0 and 6.8, and their
+combined maximum is 26 and 31.
+
+`explanation` is exempt and always will be. It is shown after the player answers,
+so it costs no answering time, and it is where the nuance a three-word option
+cannot hold now lives.
+
+**The flag that matters most is `no setup, stem carries the scenario`.** That is
+not a length complaint. It is the signature of a prose question nobody converted:
+the scenario, its qualifiers and the interrogative are all still inside one
+sentence, and no amount of trimming fixes the shape.
+
+## Triage: Keep, Reword, Replace
+
+Read the question cold, once, at the speed a player reads it. Then give it one of
+three verdicts. Decide all ten for a file before editing any of them, so the
+budget is spent on the questions worth saving.
+
+**Keep** — inside budget already. Touch nothing. A question that passes is not an
+invitation to improve it.
+
+**Reword** — the scenario survives being retold in 22 words, and the answer is
+still one thing after the options shrink to three words. Split into `setup` plus
+a one-sentence stem, then rewrite all six options.
+
+**Replace** — overwrite the index with a new question. Any one of these is enough:
+
+- The scenario needs its qualifiers to make sense. If a gloss is load-bearing and
+  cannot be cut, the question cannot reach the budget. `staff_tester.ts#4` spends
+  its opening sentence defining "race condition" before the scenario starts.
+- Two options stay defensible at three words. `short-form-stats.mjs` catches the
+  synonym pairs it knows; a pair it does not know still ruins the question.
+- The stem asks two things at once, so no single short answer is right.
+- The question keys nothing and tests nothing the evidence speaks to.
+
+Replace is the right call more often than it feels. A question that took effort to
+write is not thereby worth keeping, and a bent rewrite is worse than a clean
+replacement because it looks finished.
+
+**Never delete an index.** Ledger references are `file#index`, so removing a
+question silently re-points every reference below it at somebody else's claim.
+Replacement means a new question at the *same* position. Clear the `Questions`
+cell of the claim the old question keyed, and add the reference to the new one.
+
+## Three-Shot Exemplars
+
+Prompt every rewrite with all three. They are quoted from the bank rather than
+invented, and they are the three distinct shapes the converted files contain.
+
+**Shot 1 — symptom to cause.** `junior_tester.ts#3`, keys `software_testing-14`.
+The cause is named in two words, and the reader diagnoses rather than recalls.
+
+```
+setup:    'Your test passes when you run it alone. In the suite it runs right
+           after test_create_user, and there it fails.'
+question: 'What is the most likely cause?'
+a: 'Runner bug'            b: 'Timing jitter'         c: 'Leftover data'
+d: 'Overlapping assertions'  e: 'Duplicate coverage'  f: 'Missing dependency'
+```
+
+**Shot 2 — folklore against the finding.** `junior_tester.ts#6`, keys `-42` with
+`-44` as a distractor. The belief the evidence corrects goes in the `setup`, said
+by a teammate, and never inside `c`. The options are degrees of one comparison,
+so none of them can be eliminated on shape.
+
+```
+setup:    'A teammate says your suite should be mostly unit tests, because that
+           is the shape the test pyramid prescribes.'
+question: 'What do measured project suites show?'
+a: 'Close agreement'       b: 'Gradual convergence'   c: 'Rare agreement'
+d: 'Perfect inversion'     e: 'Exact proportions'     f: 'Universal adoption'
+```
+
+**Shot 3 — calibration.** `mid_tester.ts#9`, keys `-45`. Six magnitudes on one
+scale. The player is not asked to recall a number, only to place their own
+estimate against the measurement, so a wrong answer says how far off they are.
+
+```
+setup:    'Your team believes it spends about half of its working time on testing.'
+question: 'What did measurement of real developers show?'
+a: 'About half'            b: 'About three quarters'  c: 'About a quarter'
+d: 'Almost none'           e: 'Nearly all'            f: 'About two thirds'
+```
+
+Each shot fixes one thing the prose form kept breaking: Shot 1 that a cause needs
+two words, Shot 2 that the folklore belongs to a character in the setup, Shot 3
+that six points on one scale beat six paraphrases of one idea.
+
 ## When to Use
 
 - User says a quiz "feels gameable," "too easy to guess," or "like a math quiz not a self-assessment"

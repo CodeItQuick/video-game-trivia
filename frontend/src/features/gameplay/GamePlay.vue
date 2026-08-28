@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref, watch, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
+import QuestionReview from '../../components/QuestionReview.vue';
+import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -16,64 +18,21 @@ const emit = defineEmits<{
 
 const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
-const quizTitle = quizDefinition.label;
 
 const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
 const currentTags = ref<string[]>([]);
+// The scenario the question asks about. Empty for banks whose stem carries it.
+const currentSetup = ref('');
 const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
 const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
 const currentPlayerMMR = ref(2000);
 const turn = ref('start');
-type CitationSource = {
-  n: number;
-  title: string;
-  url: string;
-  authors: string;
-  year: number | null;
-};
-// One researched claim behind the question. `key` backs the correct answer;
-// `distractor` names folklore a wrong answer deliberately encodes. Folklore
-// claims carry no sources by design, so `sources` is often empty.
-type PracticeCitation = {
-  area: string;
-  claimId: string;
-  claim: string;
-  grade: 'strong' | 'moderate' | 'contested' | 'folklore' | 'unsupported' | 'retired';
-  role: 'key' | 'distractor';
-  sources: CitationSource[];
-};
-const questionReview = ref<{
-  questionText: string;
-  answers: string[];
-  userAnswerIndex: number;
-  correctAnswerIndex: number;
-  partialCredit?: number;
-  explanation?: string;
-  citations?: PracticeCitation[];
-} | null>(null);
-const isPartialAnswer = computed(() => correctAnswer.value === 'partial');
-const keyCitations = computed(() =>
-  (questionReview.value?.citations ?? []).filter(citation => citation.role === 'key')
-);
-const folkloreCitations = computed(() =>
-  (questionReview.value?.citations ?? []).filter(citation => citation.role === 'distractor')
-);
+const questionReview = ref<QuestionReviewData | null>(null);
 const hasEvidence = computed(() => (questionReview.value?.citations ?? []).length > 0);
-// Green and red already mean correct and incorrect on this screen, so grades
-// use a separate range. 'contested' must look hedged: the ledger uses it for
-// claims where the evidence genuinely disagrees.
-const gradeClass = (grade: PracticeCitation['grade']) => ({
-  strong: 'bg-sky-500 bg-opacity-30 text-sky-200',
-  moderate: 'bg-indigo-500 bg-opacity-30 text-indigo-200',
-  contested: 'bg-amber-500 bg-opacity-30 text-amber-200',
-  folklore: 'bg-gray-500 bg-opacity-30 text-gray-200',
-  unsupported: 'bg-gray-500 bg-opacity-30 text-gray-200',
-  retired: 'bg-gray-500 bg-opacity-30 text-gray-200',
-}[grade]);
 // A wrong answer always opens the review. A correct one opens it only when the
 // question carries an explanation or cited evidence, so banks without either
 // behave as before.
@@ -95,6 +54,7 @@ const askQuestion = async () => {
     currentCategory.value = askQuestionResponse?.category || '';
     currentQuestion.value = askQuestionResponse?.question || '';
     currentTags.value = askQuestionResponse?.tags || [];
+    currentSetup.value = askQuestionResponse?.setup || '';
     totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
     totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
     currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
@@ -167,8 +127,6 @@ watch(turn, async () => {
 
 <template>
   <div class="p-4">
-    <h1 class="text-3xl font-bold mb-4">{{ quizTitle }} - {{ currentPlayer }}</h1>
-
     <!-- Question load error with retry -->
     <div v-if="questionError" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
       <span>{{ questionError }}</span>
@@ -184,13 +142,6 @@ watch(turn, async () => {
     <!-- Action error (answer / end-turn) -->
     <div v-if="actionError" class="p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
       {{ actionError }}
-    </div>
-
-    <!-- Multiple Choice Progress -->
-    <div v-if="isMultipleChoice" class="flex justify-between items-center p-4 bg-white bg-opacity-5 rounded mb-4 text-lg">
-      <span>Questions: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }}</span>
-      <span>Correct: {{ currentPlayerCoins }}/{{ totalQuestionsAnswered }}</span>
-      <span class="text-blue-400 font-bold">MMR: {{ currentPlayerMMR }}</span>
     </div>
 
     <!-- Likert Scale Progress -->
@@ -216,7 +167,8 @@ watch(turn, async () => {
       </div>
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
-        <h3 class="mb-4 text-xl">{{ currentQuestion[0] }}</h3>
+        <p v-if="currentSetup" class="max-w-2xl mx-auto mb-3 text-xl leading-relaxed text-center">{{ currentSetup }}</p>
+        <h3 class="mb-6 font-semibold text-center" :class="currentSetup ? 'text-base' : 'text-xl'">{{ currentQuestion[0] }}</h3>
         <div class="flex justify-center">
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
@@ -224,7 +176,7 @@ watch(turn, async () => {
                 label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
                 variant: 'primary' as const
               }))"
-              direction="vertical"
+              :direction="isMultipleChoice ? 'grid' : 'vertical'"
               max-width="max-w-2xl"
               gap="gap-y-3"
               @button-click="(id: string) => answerQuestion(Number(id))"
@@ -256,88 +208,11 @@ watch(turn, async () => {
       </div>
 
       <!-- Post-answer review: the answer list, plus why, when the question explains itself -->
-      <div v-if="showQuestionReview && questionReview" class="mb-4 p-4 bg-white bg-opacity-5 rounded">
-        <h3
-          class="text-xl font-bold mb-3"
-          :class="{
-            'text-green-400': correctAnswer === true,
-            'text-orange-400': isPartialAnswer,
-            'text-red-400': correctAnswer === false
-          }"
-        >
-          Question Review{{ isPartialAnswer ? ' - Partial Credit' : '' }}
-        </h3>
-        <p class="mb-4 text-lg">{{ questionReview.questionText }}</p>
-
-        <div
-          v-if="questionReview.explanation || hasEvidence"
-          class="mb-4 pb-4 border-b border-gray-400 border-opacity-40"
-        >
-          <h4 class="font-bold mb-2">Why</h4>
-          <p v-if="questionReview.explanation">{{ questionReview.explanation }}</p>
-
-          <div v-for="citation in keyCitations" :key="citation.claimId" class="mt-4">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-sm font-semibold uppercase tracking-wide">Evidence</span>
-              <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(citation.grade)">
-                {{ citation.grade }}
-              </span>
-            </div>
-            <p class="italic">{{ citation.claim }}</p>
-
-            <div v-if="citation.sources.length" class="mt-2">
-              <h5 class="text-sm font-semibold mb-1">Sources</h5>
-              <ul class="space-y-1">
-                <li v-for="source in citation.sources" :key="source.n" class="text-sm">
-                  <a
-                    :href="source.url"
-                    class="underline hover:no-underline"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ source.title }}</a>
-                  <span v-if="source.authors">
-                    ({{ source.authors }}<template v-if="source.year">, {{ source.year }}</template>)
-                  </span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div v-for="citation in folkloreCitations" :key="citation.claimId" class="mt-4">
-            <div class="flex items-center gap-2 mb-1">
-              <span class="text-sm font-semibold uppercase tracking-wide">Common belief, not supported</span>
-              <span class="px-2 py-0.5 rounded text-xs font-bold" :class="gradeClass(citation.grade)">
-                {{ citation.grade }}
-              </span>
-            </div>
-            <p class="italic">{{ citation.claim }}</p>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <div
-            v-for="(answer, index) in questionReview.answers"
-            :key="index"
-            class="p-3 rounded flex items-start gap-2"
-            :class="{
-              'bg-green-500 bg-opacity-20 border-2 border-green-500': index === questionReview.correctAnswerIndex,
-              'bg-orange-500 bg-opacity-20 border-2 border-orange-500': index === questionReview.userAnswerIndex && index !== questionReview.correctAnswerIndex && isPartialAnswer,
-              'bg-red-500 bg-opacity-20 border-2 border-red-500': index === questionReview.userAnswerIndex && index !== questionReview.correctAnswerIndex && !isPartialAnswer,
-              'bg-white bg-opacity-5': index !== questionReview.correctAnswerIndex && index !== questionReview.userAnswerIndex
-            }"
-          >
-            <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)', '(e)', '(f)'][index] }}</span>
-            <span class="flex-1">{{ answer }}</span>
-            <span v-if="index === questionReview.correctAnswerIndex" class="text-green-400 font-bold">
-              &#10003; Correct{{ index === questionReview.userAnswerIndex ? ' - Your Answer' : '' }}
-            </span>
-            <span v-else-if="index === questionReview.userAnswerIndex && isPartialAnswer" class="text-orange-400 font-bold">
-              &#8776; Your Answer ({{ Math.round((questionReview.partialCredit ?? 0) * 100) }}%)
-            </span>
-            <span v-else-if="index === questionReview.userAnswerIndex" class="text-red-400 font-bold">&#10007; Your Answer</span>
-          </div>
-        </div>
-      </div>
+      <QuestionReview
+        v-if="showQuestionReview && questionReview"
+        :review="questionReview"
+        heading="Question Review"
+      />
 
       <button
         v-if="!quizDefinition.autoAdvance"

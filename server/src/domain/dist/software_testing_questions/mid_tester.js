@@ -2,155 +2,166 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const midTesterQuestions = [
     {
-        question: 'A mock is a scripted stand-in object. A colleague mocks every collaborator of the class under test, down to the value objects and domain entities. Six months on, what does that suite most likely look like?',
-        a: 'Faster than the alternative, since nothing real is ever constructed',
-        b: 'Much the same, since mocks get set up once and rarely need touching again',
-        c: 'Welded to internals, since a behaviour-preserving refactor still breaks tests',
-        d: 'Over-mocked, since infrastructure is worth faking but domain objects rarely are',
-        e: 'More reliable, since nothing depends on real infrastructure any more',
-        f: 'Impossible to run on the build server unless the real collaborators are present',
+        setup: 'A colleague mocks every collaborator of the class under test, down to the value objects and domain entities.',
+        question: 'What does that suite look like six months on?',
+        a: 'Faster to run',
+        b: 'Largely unchanged',
+        c: 'Welded to internals',
+        d: 'Cheaper to maintain',
+        e: 'More reliable overall',
+        f: 'Slower to run',
         mmr: 300,
         tags: ['Test Doubles', 'Mocking'],
-        explanation: 'Mocks are scripted against the internals they replace, so they pin those internals in place. Studies that ' +
-            'track test and production code changing together find a mock introduced with a test tends to live as long as ' +
-            'that test and forces test edits whenever the production code moves, which is the opposite of set and forget. ' +
-            'Teams that mock deliberately fake infrastructure and external services, not value objects and domain ' +
-            'entities. The suite does run faster and touch less real infrastructure, but neither is what makes it painful ' +
-            'to change.'
+        explanation: 'Mocking increases coupling between test and production code. A mock introduced with a test persists for that ' +
+            'test\'s whole lifetime and forces test changes whenever the production code moves, which is the opposite of set ' +
+            'and forget. Teams that mock deliberately fake infrastructure and external services, and leave classes holding ' +
+            'domain concepts alone. The suite does run faster and touch less real infrastructure, but neither is what makes ' +
+            'it painful to change.'
     },
     {
-        question: 'In test-driven development you write the test before the code it checks. You are midway through a cycle. The failing test now passes, but the code you wrote is ugly and hardcoded. What should you do next?',
-        a: 'Rewrite the test to match the ugly implementation',
-        b: 'Add more tests before touching anything else',
-        c: 'Move to the refactor step, which exists for this',
-        d: 'Clean it up now, with the passing test as cover',
-        e: 'Nothing, since hardcoded is fine as long as the test passes',
-        f: 'Delete the test since it already served its purpose',
+        setup: 'Your team adopts test-driven development, writing each test before the code it checks, and expects a large productivity gain.',
+        question: 'What do the accumulated studies find?',
+        a: 'Large quality gain',
+        b: 'Large productivity gain',
+        c: 'Small quality gain',
+        d: 'Zero measurable effect',
+        e: 'Small productivity loss',
+        f: 'Large quality loss',
         mmr: 300,
         tags: ['TDD', 'Test Strategy'],
-        explanation: 'The cycle is write a failing test, make it pass, then clean up while the test holds the behaviour still. The ' +
-            'passing test is exactly what makes the cleanup safe, so this is the moment for it. Rewriting the test to ' +
-            'match the code destroys that safety net, piling more tests on a hardcoded implementation entrenches it, and ' +
-            'deleting the test throws away the only thing checking the behaviour.'
+        explanation: 'Across the accumulated studies test-driven development has a small positive effect on external quality and ' +
+            'little to no effect on productivity. Both effects are larger in industry than in academia, and the quality gain ' +
+            'grows with task size, so a large team-wide productivity jump is not what the evidence supports. The effect is ' +
+            'real, though, so writing it off as nothing is equally wrong.'
     },
     {
-        question: 'Test doubles are the stand-in objects a test uses in place of a real dependency. Yours is an in-memory database that behaves just like the real one, only without saving anything. Which kind of double is that?',
-        a: 'A mock, since it stands in for a real dependency',
-        b: 'A spy, since it records every call made to it',
-        c: 'A fake, since it genuinely works in a simplified form',
-        d: 'A stub, if you only ever read canned rows back',
-        e: 'A dummy, since it\'s never actually used for anything',
-        f: 'None of these, since it\'s just a second database',
+        setup: 'Your team replaces awkward dependencies with hand-written test doubles wherever a test is hard to set up.',
+        question: 'What do the doubles bring with them?',
+        a: 'Guaranteed isolation',
+        b: 'Faster feedback',
+        c: 'New test smells',
+        d: 'Fewer flaky tests',
+        e: 'Better coverage',
+        f: 'Simpler assertions',
         mmr: 300,
         tags: ['Test Doubles', 'Mocking'],
-        explanation: 'A fake is a real working implementation, simplified: it behaves like the thing it replaces but takes a ' +
-            'shortcut, here by not saving anything. A mock is scripted with the calls it expects, a spy records calls so ' +
-            'they can be checked later, and a dummy is passed only to fill a parameter and is never used.'
+        explanation: 'Test doubles are test code, and like any test code they can carry smells and outright mistakes of their own. ' +
+            'A double is written once and then trusted, so a mistake inside one is easy to miss and can make a test pass ' +
+            'while the real collaborator would have failed it. Doubles do often make a test faster and easier to set up, ' +
+            'but neither speed nor coverage is what they quietly add.'
     },
     {
-        question: 'You\'ve copy-pasted the same test six times, changing only the input and expected output each time. What\'s the fix?',
-        a: 'Delete five of the six copies to reduce maintenance',
-        b: 'Combine them into one enormous test with six assertions',
-        c: 'Use a parameterized test, one body run over many input/output pairs',
-        d: 'Drive one test body from a table of cases',
-        e: 'Extract the shared setup into a fixture, a known starting state, and leave the rest',
-        f: 'Nothing, since duplication in tests is fine, unlike in production code',
+        setup: 'You have copy-pasted the same test six times, and a teammate says duplicated setup is rare in real suites.',
+        question: 'How many JUnit test classes carry at least one smell?',
+        a: 'Around 10%',
+        b: 'Around 25%',
+        c: 'Around 86%',
+        d: 'Around 50%',
+        e: 'Around 95%',
+        f: 'Around 5%',
         mmr: 300,
-        tags: ['Test Design', 'Test Strategy'],
-        explanation: 'Six near-identical tests are one test with six inputs, and duplication is the most common test smell there ' +
-            'is: around 86% of Java test classes carry at least one, and their presence measurably slows down ' +
-            'comprehension of the test and the production code both. A parameterized test keeps one body and lists the ' +
-            'cases, so a change to the logic is made once. Deleting cases loses coverage, and folding six checks into one ' +
-            'test means the first failure hides the rest.'
+        tags: ['Test Smells', 'Test Design'],
+        explanation: 'Test smells are highly prevalent: around 86% of JUnit test classes carry at least one, so a duplicated test ' +
+            'body is the norm rather than the exception. Their presence is not cosmetic either, since it substantially ' +
+            'degrades comprehension of the test code and of the production code it exercises. Treating this as a rare ' +
+            'problem badly understates how much of a suite is affected.'
     },
     {
-        question: 'A test fails about one run in twenty, with no code changes and no pattern you can find. Where should you look first?',
-        a: 'The test framework itself, since this kind of random failure is usually a tooling bug',
-        b: 'How loaded the build machines were, since random failures track machine capacity',
-        c: 'Whatever differs between runs, since the clock, network and shared state vary',
-        d: 'Timing and shared state, the two usual culprits behind an intermittent failure',
-        e: 'Nowhere, since a 1-in-20 failure rate is close enough to reliable',
-        f: 'The most recently merged change, regardless of what it touched',
+        setup: 'A test fails about one run in twenty, with no code changes and no pattern you can find.',
+        question: 'Where should you look first?',
+        a: 'Framework bugs',
+        b: 'Machine load',
+        c: 'Async waits',
+        d: 'Order dependency',
+        e: 'Recent merges',
+        f: 'Compiler settings',
         mmr: 300,
         tags: ['Test Reliability', 'Flaky Tests'],
-        explanation: 'An intermittent failure with no code change means something differed between the runs. Large studies of ' +
-            'flaky tests find the causes concentrate in a few places: waiting on async work, concurrency, tests that ' +
-            'depend on running in a particular order, and shared state. Machine load and the framework are where teams ' +
-            'look first and are rarely the cause, and a failure one run in twenty means a red pipeline most days on a ' +
-            'suite of any size.'
+        explanation: 'Flakiness is pervasive across ecosystems and is dominated by a small number of root causes: waiting on async ' +
+            'work, concurrency, tests that depend on running in a particular order, and test infrastructure. Machine ' +
+            'capacity is where teams look first and is the folklore answer rather than the measured one. A failure one run ' +
+            'in twenty means a red pipeline most days on a suite of any size, so it is not close enough to reliable.'
     },
     {
-        question: 'A test framework calls some functions for you rather than you calling them yourself. beforeEach and afterEach are two of them. What are they for?',
-        a: 'Generate a coverage report after each test file finishes',
-        b: 'Automatically retry any test that fails on its first run',
-        c: 'Reset to a known state before and after each test',
-        d: 'Repeat the same setup so each test starts identically clean',
-        e: 'Skip any test that\'s expected to fail',
-        f: 'Share state between tests so later ones can build on earlier results',
+        setup: 'Your team plans a cleanup sprint to remove test smells, assuming they creep in gradually as tests are edited.',
+        question: 'When are test smells usually introduced?',
+        a: 'During later edits',
+        b: 'During code review',
+        c: 'At first commit',
+        d: 'During refactoring',
+        e: 'At release time',
+        f: 'During merges',
         mmr: 300,
-        tags: ['Test Structure', 'Fundamentals'],
-        explanation: 'These hooks exist so every test starts from the same known state and leaves nothing behind, which is what ' +
-            'keeps tests independent of one another. Coverage reports, retries and skipping are separate features, and ' +
-            'sharing state between tests is the exact failure the hooks are there to prevent.'
+        tags: ['Test Smells', 'Test Structure'],
+        explanation: 'Test smells are usually there from the moment the test code is first committed, and they survive a long time ' +
+            'afterwards. Most removals happen as a by-product of other maintenance rather than as deliberate refactoring, ' +
+            'so a cleanup sprint aimed at gradual creep is aimed at the wrong moment. The leverage is at the point the test ' +
+            'is written, in review of new test code.'
     },
     {
-        question: 'A test spins up your actual Postgres database and checks that a repository method correctly reads a row it just wrote. What kind of test is this?',
-        a: 'A unit test, since it only tests one repository method',
-        b: 'An end-to-end test, since it touches a real database',
-        c: 'An integration test, since it crosses into a real dependency',
-        d: 'A component test, meaning one unit plus its real store',
-        e: 'A smoke test, since it\'s checking basic functionality',
-        f: 'Not a real test, since real databases shouldn\'t be used in testing',
+        setup: 'You are choosing how to integrate modules for testing, and a teammate says the order makes no measurable difference.',
+        question: 'Which strategy corrected the most defects?',
+        a: 'Bottom-up integration',
+        b: 'Big-bang integration',
+        c: 'Top-down integration',
+        d: 'Sandwich integration',
+        e: 'Random integration',
+        f: 'Threaded integration',
         mmr: 300,
         tags: ['Integration Testing', 'Test Strategy'],
-        explanation: 'The test crosses a real boundary, out of your code and into an actual database, which is what integration ' +
-            'means. It is not a unit test, since the database has not been isolated away, and it is not end-to-end, ' +
-            'because that would drive the whole system the way a user does rather than call one repository method.'
+        explanation: 'Integration strategy does affect defect detection, and top-down integration corrected the most defects of the ' +
+            'strategies compared. The same work found no advantage either way for spot unit testing, so the order of ' +
+            'integration mattered where the presence of extra unit tests did not. Saying the order makes no difference is ' +
+            'the belief the measurement contradicts.'
     },
     {
-        question: 'A UI component\'s rendered output is saved to a file, and future test runs get flagged if that output ever changes. What\'s this technique called?',
-        a: 'Regression testing, since it catches unintended changes',
-        b: 'Mutation testing, since it flags any change to the code',
-        c: 'Snapshot testing, since it flags changes to saved output',
-        d: 'Characterization testing, since it pins behaviour rather than correctness',
-        e: 'Property-based testing, since it checks a general property',
-        f: 'Load testing, since it measures rendering performance',
+        setup: 'You are ranking your suite to find which tests are most likely to be flaky, and want one characteristic to sort on.',
+        question: 'Which characteristic correlates most strongly?',
+        a: 'Assertion count',
+        b: 'Test age',
+        c: 'Execution time',
+        d: 'Author count',
+        e: 'File size',
+        f: 'Mock count',
         mmr: 300,
-        tags: ['Snapshot Testing', 'Test Strategy'],
-        explanation: 'Snapshot testing saves the output once and compares every later run against the saved copy, so any change is ' +
-            'flagged for a human to accept or reject. It does catch regressions, but that is the effect rather than the ' +
-            'name. Mutation testing changes the code to see whether the tests notice, property-based testing checks a ' +
-            'stated rule across generated inputs, and load testing measures behaviour under demand.'
+        tags: ['Flaky Tests', 'Test Reliability'],
+        explanation: 'Average test execution time is the test characteristic most strongly correlated with flakiness rate, and ' +
+            'splitting long-running tests is an effective mitigation. Infrastructure load, the characteristic teams reach ' +
+            'for first, was not correlated at all. Size and age of the test file say nothing useful here, so sorting on ' +
+            'them ranks noise.'
     },
     {
-        question: 'A class builds its own database connection internally instead of receiving one as a parameter. Why does that make it harder to test?',
-        a: 'It\'s not actually harder, since internal construction has no effect on testing',
-        b: 'The class will run slower because of the extra construction step',
-        c: 'There\'s no way to hand it a stand-in for the hardwired connection',
-        d: 'You cannot swap the dependency without reaching for constructor patching',
-        e: 'It becomes impossible to unit test the class under any circumstances',
-        f: 'It violates the Single Responsibility Principle, which is the real issue here',
+        setup: 'Your team believes it spends about half of its working time on testing.',
+        question: 'What did measurement of real developers show?',
+        a: 'About half',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        d: 'Almost none',
+        e: 'Nearly all',
+        f: 'About two thirds',
         mmr: 300,
-        tags: ['Test Design', 'Dependency Injection'],
-        explanation: 'A dependency created inside the class cannot be replaced from outside, so the test has no way to hand in a ' +
-            'stand-in and is stuck with the real database. Taking the connection as a parameter fixes that. The cost of ' +
-            'constructing it is negligible, the class can still be tested with more invasive tricks, and whether it also ' +
-            'breaks a design principle is beside the point here.'
+        tags: ['Test Strategy', 'Fundamentals'],
+        explanation: 'Developers substantially over-estimate how much they test. Asked, they say about half their time; measured, it ' +
+            'is about a quarter. Half do not run tests in the IDE at all, and test-driven development is not widely ' +
+            'practised. The gap matters because a team planning on its own estimate is planning on roughly double the ' +
+            'testing it actually does.'
     },
     {
-        question: 'You spend your first few test cases on 0, -1 and the maximum allowed value. You skip the typical mid-range numbers. Why?',
-        a: 'Mid-range numbers are computationally more expensive to test',
-        b: 'Testing tools are configured by default to only generate values at the limits',
-        c: 'They find far more defects per test case than ordinary values do',
-        d: 'Edge inputs catch more, though it varies by program',
-        e: 'It\'s a superstition from early programming with little real basis',
-        f: 'Values at the limits are required by most style guides',
+        setup: 'You spend your first test cases on 0, -1 and the maximum allowed value, skipping typical mid-range numbers.',
+        question: 'Why do the edges earn that priority?',
+        a: 'Cheaper execution',
+        b: 'Tool defaults',
+        c: 'Higher defect yield',
+        d: 'Program dependence',
+        e: 'Style requirements',
+        f: 'Historical habit',
         mmr: 300,
         tags: ['Test Design', 'Edge Cases'],
-        explanation: 'Faults cluster at the edges of a range, where the comparison operators and the special cases live. Measured ' +
-            'exhaustively on one real system, random inputs needed on the order of fifty thousand cases to find what ' +
-            'boundary values found directly, so the difference is defects per test case rather than cost per test case. ' +
-            'Values at the limits are not a style rule, not a tool default, and mid-range numbers cost no more to run.'
+        explanation: 'Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random ' +
+            'testing. Random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match ' +
+            'boundary value analysis, so the difference is defects per case rather than cost per case. No single technique ' +
+            'dominates everywhere, since relative effectiveness depends on the program and the fault type, but that is a ' +
+            'reason to combine techniques rather than to skip the edges.'
     },
 ];
 exports.default = midTesterQuestions;

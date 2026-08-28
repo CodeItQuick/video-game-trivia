@@ -134,36 +134,10 @@ describe('GamePlay – askQuestion called on mount', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Rendering – heading
-// ---------------------------------------------------------------------------
-
-describe('GamePlay – heading rendering', () => {
-  it('shows "Developer Quiz" in the heading for developer type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'developer' });
-    expect(wrapper.find('h1').text()).toContain('Developer Quiz');
-  });
-
-  it('shows "MBTI Personality Quiz" in the heading for mbti type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'mbti' });
-    expect(wrapper.find('h1').text()).toContain('MBTI Personality Quiz');
-  });
-
-  it('shows the initial player name in the heading', async () => {
-    const wrapper = await mountAndFlush({ initialPlayer: 'Alice' });
-    expect(wrapper.find('h1').text()).toContain('Alice');
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Rendering – progress bar
 // ---------------------------------------------------------------------------
 
 describe('GamePlay – progress bar rendering', () => {
-  it('shows the developer progress bar for developer type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'developer' });
-    expect(wrapper.text()).toContain('Questions:');
-  });
-
   it('does not show the MBTI progress bar for developer type', async () => {
     const wrapper = await mountAndFlush({ questionerType: 'developer' });
     expect(wrapper.text()).not.toContain('Personality Assessment');
@@ -179,21 +153,6 @@ describe('GamePlay – progress bar rendering', () => {
     expect(wrapper.text()).not.toContain('Questions:');
   });
 
-  it('reflects totalQuestionsAnswered and totalQuestionsNeeded from the backend', async () => {
-    const wrapper = await mountAndFlush(
-      { questionerType: 'developer' },
-      { totalQuestionsAnswered: 3, totalQuestionsNeeded: 10 },
-    );
-    expect(wrapper.text()).toContain('3/10');
-  });
-
-  it('reflects the MMR from the backend in the developer progress bar', async () => {
-    const wrapper = await mountAndFlush(
-      { questionerType: 'developer' },
-      { currentPlayerMMR: 2500 },
-    );
-    expect(wrapper.text()).toContain('2500');
-  });
 });
 
 // ---------------------------------------------------------------------------

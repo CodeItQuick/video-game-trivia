@@ -89,13 +89,14 @@ fastify.get('/api/ask-question', async function (request, reply) {
     const session = requireSession(request, reply);
     if (!session) return;
 
-    let question = { category: '', question: '', tags: [] };
+    let question = { category: '', question: '', tags: [], setup: '' };
     if (!session.winner) {
         const [askCategory, askQuestion] = session.game.askQuestion();
         const currentQuestionTags = session.game.getCurrentQuestionTags();
         question.category = askCategory
         question.question = askQuestion;
         question.tags = currentQuestionTags || [];
+        question.setup = session.game.getCurrentQuestionSetup() || '';
     }
     const currentPlayer = session.game.currentPlayer();
     reply.send({
@@ -147,8 +148,13 @@ fastify.get('/api/answer-question', async function (request, reply) {
             partialCredit: result.partialCredit,
             explanation: questionDetails.explanation,
             // Empty unless the question traces to a researched claim.
-            citations: questionDetails.citations
+            citations: questionDetails.citations,
+            // Empty unless the bank holds the scenario apart from the stem.
+            setup: questionDetails.setup
         };
+        // Kept for the end of the quiz, where a bank that skips per-question
+        // feedback shows every review at once.
+        session.reviews.push(questionReview);
     }
 
     const currentPlayer = session.game.currentPlayer()
@@ -191,6 +197,15 @@ fastify.get('/api/statistics', async function (request, reply) {
         workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
         attempts: stats.getAttempts()
     });
+});
+
+// Every review of the session, in answer order. Quizzes that advance straight
+// to the next question show these at the end instead of after each answer.
+fastify.get('/api/question-history', async function (request, reply) {
+    const session = requireSession(request, reply);
+    if (!session) return;
+
+    reply.send({ reviews: session.reviews });
 });
 
 const handler = async function handler(req, res) {
