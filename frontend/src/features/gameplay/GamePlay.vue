@@ -168,7 +168,7 @@ watch(turn, async () => {
 
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <p v-if="currentSetup" class="max-w-2xl mx-auto mb-3 text-xl leading-relaxed text-center">{{ currentSetup }}</p>
-        <h3 class="mb-6 text-base font-semibold text-center">{{ currentQuestion[0] }}</h3>
+        <h3 class="mb-6 font-semibold text-center" :class="currentSetup ? 'text-base' : 'text-xl'">{{ currentQuestion[0] }}</h3>
         <div class="flex justify-center">
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
@@ -176,7 +176,7 @@ watch(turn, async () => {
                 label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
                 variant: 'primary' as const
               }))"
-              direction="vertical"
+              :direction="isMultipleChoice ? 'grid' : 'vertical'"
               max-width="max-w-2xl"
               gap="gap-y-3"
               @button-click="(id: string) => answerQuestion(Number(id))"

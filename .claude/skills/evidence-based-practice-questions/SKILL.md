@@ -46,11 +46,26 @@ Order of operations is evidence → substance → form.
 
 **In, in priority order:** `devops`, `software_testing`, `code_quality`.
 
-**Out permanently:** `dsa` and `frontend` (mathematics and API facts, no
-practice literature), `general_questions` (trivia), `work_style` (owned
-elsewhere), `dev_personality_questions` (MBTI).
+**Out permanently:** `dsa` (mathematics, no practice literature),
+`general_questions` (trivia), `work_style` (owned elsewhere),
+`dev_personality_questions` (MBTI).
 
 **Deferred pending an L1 pass:** `agile`, `security`, `system_design`.
+
+**`frontend` was moved in deliberately, on 2026-08-28, and the reason bounds
+what its ledger may claim.** It sat under **Out permanently** on the grounds
+that the bank is API facts. That is right for most of it: there is no study
+finding that padding adds to a content-box width, and a ledger must never
+pretend otherwise. But three subjects in the bank do have literature behind
+them, and those are the ones a candidate can hold a wrong belief about:
+
+- accessibility conformance, and what automated checking actually catches
+- web performance, especially lab measurement against field measurement
+- comprehension and maintainability of the code that implements the above
+
+Expect a thin, uneven ledger, and expect most of the bank to stay uncited
+forever. That is the correct outcome here, not a coverage failure to work
+around. `## Open gaps` must name the parts of the bank no claim can ever reach.
 
 **Each ledger declares its own tiers, in its `Banks:` line.** That line is the
 single declaration of scope: the validator and `scripts/generate-citations.mjs`

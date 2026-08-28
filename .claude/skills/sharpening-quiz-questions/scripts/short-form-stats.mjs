@@ -37,9 +37,13 @@ const SETUP = /^\s*setup:\s*(['"])((?:\\.|(?!\1).)*)\1,?\s*$/;
 // Words that are both verb and noun in this domain are deliberately absent —
 // `mock`, `stub`, `fake`, `spy`, `test`, `cover`. The noun reading dominates in
 // question banks ("Mock count"), so listing them mis-flags more than they catch.
+//
+// `inline` left by the same rule: in a frontend bank "Inline display" and
+// "Inline elements" are noun phrases, and that reading dominates over inlining
+// a function.
 const VERBS = new Set([
     'add', 'assert', 'buy', 'check', 'cluster', 'delete', 'delay', 'deploy', 'disable',
-    'drop', 'extract', 'fix', 'group', 'ignore', 'inline', 'isolate', 'keep', 'measure',
+    'drop', 'extract', 'fix', 'group', 'ignore', 'isolate', 'keep', 'measure',
     'merge', 'move', 'pin', 'profile', 'prune', 'quarantine', 'raise', 'rank',
     'reorder', 'replace', 'rerun', 'reset', 'retry', 'revert', 'rewrite', 'roll', 'run',
     'seed', 'skip', 'split', 'switch', 'trace', 'track', 'wait', 'write'
