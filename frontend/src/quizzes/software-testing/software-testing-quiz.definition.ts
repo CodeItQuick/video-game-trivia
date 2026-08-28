@@ -9,10 +9,11 @@ export const softwareTestingQuizDefinition: QuizDefinition = {
   buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700',
   totalQuestions: 10,
   questionerType: 'software-testing',
-  showTags: true,
+  showTags: false,
   answerStyle: 'multiple-choice',
-  autoAdvance: false,
+  autoAdvance: true,
   answerCount: 4,
+  estimatedMinutes: 3,
   gameOverComponent: SoftwareTestingGameOver,
   statisticsComponent: SoftwareTestingStatistics,
 };

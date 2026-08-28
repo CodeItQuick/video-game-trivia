@@ -261,6 +261,57 @@ describe('API endpoints', () => {
         });
     });
 
+    describe('GET /api/question-history', () => {
+        beforeEach(async () => {
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+        });
+
+        it('returns no reviews before any question is answered', async () => {
+            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            expect(res.statusCode).toBe(200);
+            expect(JSON.parse(res.body).reviews).toEqual([]);
+        });
+
+        it('returns one review per answered question, in answer order', async () => {
+            const stems = [];
+            for (let i = 0; i < 3; i++) {
+                const asked = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+                stems.push(JSON.parse(asked.body).question[0]);
+                await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+                await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
+            }
+
+            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            const { reviews } = JSON.parse(res.body);
+            expect(reviews).toHaveLength(3);
+            expect(reviews.map(review => review.questionText)).toEqual(stems);
+        });
+
+        it('returns a review carrying the answers and the answered index', async () => {
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=2` });
+
+            const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
+            const [review] = JSON.parse(res.body).reviews;
+            // answer_idx is 1-based on the wire, 0-based in the review.
+            expect(review.userAnswerIndex).toBe(1);
+            expect(review.answers.length).toBeGreaterThan(0);
+            expect(typeof review.correctAnswerIndex).toBe('number');
+        });
+
+        it('returns 400 with an error message when session_id is missing', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/question-history' });
+            expect(res.statusCode).toBe(400);
+            expect(JSON.parse(res.body).error).toBe('session_id is required');
+        });
+
+        it('returns 404 with an error message when session_id is unknown', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/question-history?session_id=unknown' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Session not found');
+        });
+    });
+
     describe('GET /api/statistics for a work-style survey', () => {
         // answer_idx is 1-based on the wire; 3 is the middle 'Neutral' choice.
         const NEUTRAL_ANSWER_IDX = 3;

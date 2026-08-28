@@ -16,6 +16,8 @@ export type RawQuestion = {
     tags?: string[];
     // Optional: why c is correct and why the others are not. Shown after answering.
     explanation?: string;
+    // Optional: the scenario the question asks about, so the stem stays one sentence.
+    setup?: string;
 };
 
 export type CategoryLabels = {
@@ -97,7 +99,8 @@ export class TieredQuestioner implements IQuestioner {
             // scripts/generate-citations.mjs fails the build if a ledger
             // reference stops resolving, so a miss here means "not researched",
             // never "stem was reworded".
-            citationsByStem[raw.question] ?? []
+            citationsByStem[raw.question] ?? [],
+            raw.setup ?? ''
         ));
     }
 

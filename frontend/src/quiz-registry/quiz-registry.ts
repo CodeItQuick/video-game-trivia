@@ -22,6 +22,8 @@ export interface QuizDefinition {
   answerStyle: 'multiple-choice' | 'likert';
   autoAdvance: boolean;
   answerCount: number;
+  /** Overrides the derived estimate shown on the lobby card, in minutes. */
+  estimatedMinutes?: number;
   gameOverComponent: Component;
   statisticsComponent: Component;
 }

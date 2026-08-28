@@ -57,7 +57,7 @@ class TieredQuestioner {
         // scripts/generate-citations.mjs fails the build if a ledger
         // reference stops resolving, so a miss here means "not researched",
         // never "stem was reworded".
-        practice_citations_js_1.citationsByStem[raw.question] ?? []));
+        practice_citations_js_1.citationsByStem[raw.question] ?? [], raw.setup ?? ''));
     }
     displayQuestionAndAnswers() {
         const diff = this.currentQuestionDifficulty;

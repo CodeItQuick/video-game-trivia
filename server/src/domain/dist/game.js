@@ -21,6 +21,7 @@ class Game {
     lastAnswerOrdering = [];
     lastQuestionExplanation = '';
     lastQuestionCitations = [];
+    lastQuestionSetup = '';
     constructor(questioner, consoleWrapper = console, displayMessages = new displayMessages_js_1.DisplayMessages()) {
         this.questioner = questioner;
         this.console = consoleWrapper;
@@ -115,6 +116,7 @@ class Game {
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
         this.lastQuestionCitations = this.questioner.getCurrentQuestion()?.citations() ?? [];
+        this.lastQuestionSetup = this.questioner.getCurrentQuestion()?.setup() ?? '';
         this.console.log(category);
         this.console.log(question?.[0] || '');
         return [category, question, false];
@@ -139,13 +141,17 @@ class Game {
     getCurrentQuestionTags() {
         return this.questioner.getCurrentQuestionTags();
     }
+    getCurrentQuestionSetup() {
+        return this.questioner.getCurrentQuestion()?.setup() ?? '';
+    }
     getLastQuestionDetails() {
         return {
             questionText: this.lastQuestionText,
             answers: this.lastQuestionAnswers,
             correctAnswerIndex: this.lastCorrectAnswerIndex,
             explanation: this.lastQuestionExplanation,
-            citations: this.lastQuestionCitations
+            citations: this.lastQuestionCitations,
+            setup: this.lastQuestionSetup
         };
     }
     getTotalQuestionsNeeded() {

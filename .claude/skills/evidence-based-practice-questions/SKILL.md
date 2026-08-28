@@ -83,7 +83,10 @@ Check with
 - **A keyed answer traces to a `strong` or `moderate` claim.** `folklore` and
   `contested` may not key; `unsupported` may not be used at all.
 - **No `RawQuestion` schema change.** Traceability lives in the ledger's
-  `Questions` column.
+  `Questions` column. The schema is `question`, `a`-`f`, `mmr`, `tags`,
+  `explanation` and `setup`. `setup` holds the scenario a question asks about, so
+  the stem can stay one sentence; banks that keep the scenario in the stem simply
+  omit it. `sharpening-quiz-questions` owns when to use it.
 - **`domain/src` is the source.** `server/src/domain/dist/` changes only by
   running `npm run build` in `domain/`.
 - **Tier files hold exactly 10 questions.** `a`, `b`, `c` and `e` are displayed,

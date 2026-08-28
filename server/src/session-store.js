@@ -19,6 +19,8 @@ class SessionStore {
             game: new Game(questioner),
             winner: false,
             correctAnswer: null,
+            // One review per answered question, in order. Read by /api/question-history.
+            reviews: [],
             questionerType,
             createdAt: Date.now()
         };
