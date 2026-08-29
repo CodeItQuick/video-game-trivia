@@ -369,6 +369,43 @@ of this file.
 
 ---
 
+### QUIZ-060 · Delete the unreachable answer fallbacks in LeadershipQuestioner
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a mutation run of `leadership-questioner.ts` on 2026-08-29
+
+Five mutants at `domain/src/leadership-questioner.ts:127-131` came back **no
+coverage**, not survived: no test reaches them because no execution does.
+`displayQuestionAndAnswers()` returns
+
+```ts
+question.message() || "",
+question.answer(0) || "",   // through answer(3)
+```
+
+and the four Likert labels plus the stem are always non-empty strings, so the
+right-hand side of each `||` never evaluates. Stryker replacing `""` with a
+sentinel changes nothing because the sentinel is unreachable.
+
+The two slots that genuinely need a fallback are answers 4 and 5, which really
+are `""`. Those are a different case and stay.
+
+Adding a test would be the wrong move: it would pin down five branches that
+cannot be taken. This is the dead-code bucket of `verifying-tests`, same as
+[QUIZ-057].
+
+**Value alone:** the return statement stops implying that a question might have
+no stem, and five mutants leave every future run of this file.
+
+**Acceptance Criteria:**
+- The `|| ""` on the stem and on answers 0 through 3 is gone
+- The fallbacks on answers 4 and 5 stay, since those slots are genuinely empty
+- Check `Question.answer()` still returns `string | undefined` for an
+  out-of-range index before removing the type-level need for a fallback
+- 158 domain tests still pass; no test is added
+- A re-run of the mutation on this file reports five fewer uncovered mutants
+
+---
+
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
 **Type:** Tech Debt | **Priority:** P2
 **Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
@@ -1249,3 +1286,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | No        |
 | QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
 | QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |
+| QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
