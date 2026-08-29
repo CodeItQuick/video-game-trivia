@@ -161,3 +161,30 @@ something false.
 - The user may edit it directly or redirect it in a prompt; either overrides
   what is written there.
 - Do not record history in it. A finished step is deleted, not struck through.
+
+### The backlog moves with it
+
+`NOW.md` says what is being worked on; `jira.md` says what is owed. They drift
+apart in opposite directions, so two things happen at fixed moments.
+
+**When a step finishes**, in the same edit that updates `NOW.md`:
+
+```bash
+node .claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs
+```
+
+Then mark the finished ticket done, in both the heading and the summary table,
+with a `**Shipped:**` note saying what landed. This is mechanical, takes a
+second, and is not optional.
+
+**When something is discovered mid-task, file it then, not at the end.** A
+defect, a missing capability, or a gap in a skill gets a ticket at the moment
+you find it, while you can still say what found it and what it costs. QUIZ-051
+is worth acting on only because it records that a Likert quiz skipping one line
+renders blank, and that building QUIZ-025 is what surfaced it. Written an hour
+later it would have read as a preference.
+
+Filing is not fixing. The ticket exists so the fix gets its own diff.
+
+Use `maintaining-the-backlog` for both. Do not run the full skill at every step
+boundary just to check — a review that usually reports nothing stops being run.
