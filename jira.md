@@ -241,12 +241,19 @@ Questions covering: accessibility (WCAG), browser rendering pipeline, performanc
 ---
 
 ### QUIZ-016 · Author Code Quality & Clean Code question bank (40+ questions)
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 
 Questions covering: SOLID principles, refactoring patterns, code smells, test-driven development, design patterns, coupling/cohesion.
 
 **Acceptance Criteria:**
 - Same format and criteria as QUIZ-010
+
+**Shipped:** `domain/src/code_quality_questions/` — `clean_coder.ts`,
+`code_reviewer.ts`, `principal_engineer.ts`, `software_craftsperson.ts`, 10
+questions each, every question carrying at least 2 tags.
+
+`docs/research/practice/code_quality.md` exists at maturity L1, so the area has
+a claims ledger but no graded claims and no question keys it yet.
 
 ---
 
@@ -388,10 +395,14 @@ intuition. `research-backed-questions` owns closing that, one factor per run.
 ---
 
 ### QUIZ-024 · Build Code Quality & Clean Code Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-016, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for Clean Code domain.
+
+**Shipped:** `CodeQualityQuestioner` (`33e937b`, registered separately in
+`5d31f25`) and `frontend/src/quizzes/code-quality/` with its definition and
+both views. `validate-quiz.mjs` reports `PASS`.
 
 ---
 
@@ -758,7 +769,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-014 | Author Data Structures & Algorithms question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-015 | Author Frontend Specialisation question bank | E3 Question Banks | P2 | Yes       |
-| QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | No        |
+| QUIZ-016 | Author Code Quality & Clean Code question bank | E3 Question Banks | P3 | Yes       |
 | QUIZ-017 | Author Leadership & Communication Style question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-018 | Build System Design Quiz | E4 New Quizzes | P1 | Yes       |
 | QUIZ-019 | Build DevOps & Cloud Quiz | E4 New Quizzes | P1 | Yes       |
@@ -766,7 +777,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-021 | Build Security Awareness Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-022 | Build Data Structures & Algorithms Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 | Yes       |
-| QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | No        |
+| QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | Yes       |
 | QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 | No        |
 | QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 | No        |
