@@ -1,0 +1,152 @@
+#!/usr/bin/env node
+// Finds control flow that changes what a test asserts.
+//
+//   node validate-tests.mjs [path ...]     # defaults to every test dir
+//
+// Errors: branching or looping inside a test body. Such a test asserts
+// different things on different runs, so a pass means "one of several things
+// held" and a failure does not say which.
+//
+// Warnings: the same inside a module-level helper in a test file. Legal, and
+// how a conditional assertion usually escapes an error — it moves one function
+// out. Read each one and ask whether it drives the app or decides an assertion.
+//
+// Never flagged: control flow in a `describe` body outside any test. That is
+// parameterisation — one test per case, each still straight-line.
+
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const DEFAULT_PATHS = ['domain/tests', 'frontend/test', 'server/tests', 'e2e'];
+const TEST_FILE = /\.(test|spec)\.(ts|js|mjs)$/;
+
+const BRANCHES = [
+    { pattern: /\bif\s*\(/g, name: 'if' },
+    { pattern: /\belse\b/g, name: 'else' },
+    { pattern: /\bswitch\s*\(/g, name: 'switch' },
+    { pattern: /\btry\s*\{/g, name: 'try/catch' },
+    { pattern: /\s\?\s[^:]*\s:\s/g, name: 'ternary' },
+    { pattern: /\|\|/g, name: '|| fallback' },
+];
+
+const LOOPS = [
+    { pattern: /\bfor\s*\(/g, name: 'for' },
+    { pattern: /\bwhile\s*\(/g, name: 'while' },
+    { pattern: /\.forEach\s*\(/g, name: 'forEach' },
+];
+
+/** Blanks comments and string bodies so keywords inside them do not match. */
+export function blankNoise(source) {
+    return source
+        .replace(/\/\*[\s\S]*?\*\//g, match => match.replace(/[^\n]/g, ' '))
+        .replace(/\/\/[^\n]*/g, match => ' '.repeat(match.length))
+        .replace(/`(?:\\.|[^`\\])*`/g, match => match.replace(/[^\n]/g, ' '))
+        .replace(/'(?:\\.|[^'\\\n])*'/g, match => match.replace(/[^\n]/g, ' '))
+        .replace(/"(?:\\.|[^"\\\n])*"/g, match => match.replace(/[^\n]/g, ' '));
+}
+
+/** The span of the callback body that starts after `from`. */
+function bodyAfter(source, from) {
+    const open = source.indexOf('{', from);
+    if (open === -1) return null;
+
+    let depth = 0;
+    for (let i = open; i < source.length; i++) {
+        if (source[i] === '{') depth++;
+        else if (source[i] === '}' && --depth === 0) return { start: open, end: i };
+    }
+    return null;
+}
+
+const lineOf = (source, index) => source.slice(0, index).split('\n').length;
+
+function findAll(source, starter) {
+    const spans = [];
+    const pattern = new RegExp(starter, 'g');
+
+    for (const match of source.matchAll(pattern)) {
+        const body = bodyAfter(source, match.index);
+        if (body) spans.push({ ...body, line: lineOf(source, match.index) });
+    }
+    return spans;
+}
+
+/** Control-flow hits inside a span, excluding any nested test bodies. */
+function hitsIn(source, span, nested) {
+    const found = [];
+
+    for (const { pattern, name } of [...BRANCHES, ...LOOPS]) {
+        for (const match of source.slice(span.start, span.end).matchAll(pattern)) {
+            const at = span.start + match.index;
+            if (nested.some(inner => at > inner.start && at < inner.end)) continue;
+            found.push({ name, line: lineOf(source, at) });
+        }
+    }
+    return found.sort((a, b) => a.line - b.line);
+}
+
+export function checkFile(path, source) {
+    const clean = blankNoise(source);
+    const failures = [];
+    const warnings = [];
+
+    // `it(` and `test(`, but not `test.describe(` — a describe is a container.
+    const tests = findAll(clean, '\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
+    const helpers = findAll(clean, '\\b(?:async\\s+)?function\\s+\\w+\\s*\\([^)]*\\)');
+
+    for (const span of tests) {
+        for (const hit of hitsIn(clean, span, [])) {
+            failures.push(`${path}:${hit.line}: ${hit.name} inside a test body (test starts line ${span.line})`);
+        }
+    }
+
+    for (const span of helpers) {
+        if (tests.some(t => span.start > t.start && span.end < t.end)) continue;
+        for (const hit of hitsIn(clean, span, [])) {
+            warnings.push(`${path}:${hit.line}: ${hit.name} in a test-file helper (helper starts line ${span.line})`);
+        }
+    }
+
+    return { failures, warnings };
+}
+
+function testFilesUnder(path) {
+    if (!statSync(path, { throwIfNoEntry: false })) return [];
+    if (statSync(path).isFile()) return TEST_FILE.test(path) ? [path] : [];
+
+    return readdirSync(path, { withFileTypes: true }).flatMap(entry =>
+        entry.name === 'node_modules' ? [] : testFilesUnder(join(path, entry.name)),
+    );
+}
+
+export function main(argv) {
+    const paths = argv.slice(2).length ? argv.slice(2) : DEFAULT_PATHS;
+    const files = paths.flatMap(testFilesUnder);
+
+    const failures = [];
+    const warnings = [];
+
+    for (const file of files) {
+        const result = checkFile(relative(process.cwd(), file).replace(/\\/g, '/'), readFileSync(file, 'utf8'));
+        failures.push(...result.failures);
+        warnings.push(...result.warnings);
+    }
+
+    console.log(`Test files: ${files.length}`);
+
+    if (warnings.length) {
+        console.log(`\nWarnings (${warnings.length}) — control flow in a helper:`);
+        for (const warning of warnings) console.log(`  ${warning}`);
+    }
+    if (failures.length) {
+        console.log(`\nFailures (${failures.length}) — control flow inside a test:`);
+        for (const failure of failures) console.log(`  ${failure}`);
+        return 1;
+    }
+
+    console.log('\nNo control flow inside a test body.');
+    return 0;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exit(main(process.argv));

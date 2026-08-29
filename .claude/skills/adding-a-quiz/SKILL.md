@@ -74,6 +74,14 @@ pass can still be unreachable because nothing registered it.
 
 (*Both neighbours need the mirrored row added; propose it, do not apply it.*)
 
+## The seam with `writing-tests`
+
+| This skill | `writing-tests` |
+|---|---|
+| Which tests a quiz needs | What shape those tests may be |
+| The factory test, the lobby union, the e2e smoke case | Every `expect` runs on every pass |
+| `scripts/validate-quiz.mjs` | `.claude/skills/writing-tests/scripts/validate-tests.mjs` |
+
 ## The seam with `maintaining-the-backlog`
 
 | This skill | `maintaining-the-backlog` |
