@@ -10,6 +10,7 @@ import { frontendQuizDefinition } from '../quizzes/frontend-specialisation/front
 import { codeQualityQuizDefinition } from '../quizzes/code-quality/code-quality-quiz.definition';
 import { softwareTestingQuizDefinition } from '../quizzes/software-testing/software-testing-quiz.definition';
 import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
+import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -40,4 +41,5 @@ export const quizRegistry: QuizDefinition[] = [
   codeQualityQuizDefinition,
   softwareTestingQuizDefinition,
   workStyleQuizDefinition,
+  leadershipQuizDefinition,
 ];

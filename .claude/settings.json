@@ -1,5 +1,19 @@
 {
   "enabledPlugins": {
     "superpowers@claude-plugins-official": true
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"const fs=require('fs'),p=(process.env.CLAUDE_PROJECT_DIR||'.')+'/NOW.md';if(!fs.existsSync(p))process.exit(0);process.stdout.write(JSON.stringify({hookSpecificOutput:{hookEventName:'UserPromptSubmit',additionalContext:fs.readFileSync(p,'utf8')}}))\"",
+            "timeout": 10,
+            "suppressOutput": true
+          }
+        ]
+      }
+    ]
   }
 }

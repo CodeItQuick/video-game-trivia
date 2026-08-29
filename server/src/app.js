@@ -178,6 +178,7 @@ fastify.get('/api/statistics', async function (request, reply) {
     const stats = session.game.getStatistics();
     const isMbti = session.questionerType === 'mbti';
     const isWorkStyle = session.questionerType === 'work-style';
+    const isLeadership = session.questionerType === 'leadership';
 
     reply.send({
         totalAttempts: stats.getTotalAttempts(),
@@ -195,6 +196,8 @@ fastify.get('/api/statistics', async function (request, reply) {
         mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
         workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
         workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
+        leadershipStyle: isLeadership ? session.game.getPersonalityType() : undefined,
+        leadershipScores: isLeadership ? session.game.getPersonalityScores() : undefined,
         attempts: stats.getAttempts()
     });
 });

@@ -10,7 +10,7 @@ const sreQuestions = [
         e: 'A DaemonSet, so the sidecar lands on every node in the cluster',
         f: 'A Service fronting both containers so traffic reaches either one',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Fundamentals']
     },
     {
         question: 'Your Postgres pods keep coming back with new hostnames and empty volumes after a restart. What went wrong?',
@@ -21,7 +21,7 @@ const sreQuestions = [
         e: 'The database migrations never ran, so the volumes appear empty',
         f: 'Ephemeral storage was requested where persistent storage was required',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Reliability']
     },
     {
         question: 'What is Terraform and what problem does it solve?',
@@ -32,7 +32,7 @@ const sreQuestions = [
         e: 'A CI/CD tool that automates deployment pipelines for cloud applications',
         f: 'A cloud-agnostic runtime for containerised workloads that replaces Kubernetes',
         mmr: 300,
-        tags: ['IaC']
+        tags: ['IaC', 'Fundamentals']
     },
     {
         question: 'An internal API should be reachable by other pods but never from the public internet. Which Service type?',
@@ -43,7 +43,7 @@ const sreQuestions = [
         e: 'NodePort, since it exposes the service only on the cluster network',
         f: 'ExternalName, which aliases the service to an in-cluster DNS record',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Fundamentals']
     },
     {
         question: 'Every dashboard is green, yet a customer reports checkout failing. What does this expose about your setup?',
@@ -54,7 +54,7 @@ const sreQuestions = [
         e: 'Observability applies to distributed systems only, so it would not help',
         f: 'The metrics pipeline is dropping data before it reaches the dashboards',
         mmr: 300,
-        tags: ['Observability']
+        tags: ['Observability', 'Reliability']
     },
     {
         question: 'The same image must run in dev and prod with different endpoints. Where does that config belong?',
@@ -65,7 +65,7 @@ const sreQuestions = [
         e: 'In a NetworkPolicy that routes each environment to its own endpoint',
         f: 'In cluster DNS, so the same hostname resolves differently per cluster',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Delivery']
     },
     {
         question: 'What are the three pillars of observability?',
@@ -76,7 +76,7 @@ const sreQuestions = [
         e: 'Uptime percentage, request latency, and the overall error rate',
         f: 'Health checks, synthetic monitoring, and automated anomaly detection',
         mmr: 300,
-        tags: ['Observability']
+        tags: ['Observability', 'Fundamentals']
     },
     {
         question: 'You are copying the same twelve YAML files per environment, editing four values each time. What fixes this?',
@@ -87,7 +87,7 @@ const sreQuestions = [
         e: 'A policy engine that validates each copy before it is applied',
         f: 'A service mesh config that abstracts the differences between environments',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Automation']
     },
     {
         question: 'A release goes bad and you need to be back on the old version within seconds. What deployment style buys that?',
@@ -98,7 +98,7 @@ const sreQuestions = [
         e: 'Trying the release on a small share of users before rolling out further',
         f: 'Running the same version across several cloud providers simultaneously',
         mmr: 300,
-        tags: ['CI/CD']
+        tags: ['CI/CD', 'Delivery']
     },
     {
         question: 'Traffic triples every weekday at 09:00 and your pods saturate. What should you configure?',
@@ -109,7 +109,7 @@ const sreQuestions = [
         e: 'A scheduler plugin that spreads pods evenly across the available nodes',
         f: 'Vertical scaling that raises each pod\'s CPU and memory as load grows',
         mmr: 300,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Reliability']
     }
 ];
 exports.default = sreQuestions;

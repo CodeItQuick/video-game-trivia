@@ -1,0 +1,47 @@
+import { test, expect } from '@playwright/test';
+import { allQuizzes, COMPLETION_SENTENCE } from './support/quiz-catalog';
+import { startQuiz, playToGameOver } from './support/candidate';
+
+/**
+ * One case per registered quiz: start it, answer every question, and check the
+ * Game Over screen belongs to *that* quiz.
+ *
+ * This is the test the ticket exists for. A quiz can be registered in the lobby
+ * with no questioner behind it and nothing throws: `QuestionerFactory.create`
+ * falls through to `new Questioner()`, and `GameOver.vue` resolves its
+ * definition with `?? quizRegistry[0]!`. The result is a working button that
+ * serves developer questions under another quiz's name. No unit test sees it,
+ * and validate-quiz.mjs cannot either, because every file is present.
+ */
+
+
+test.describe('every registered quiz plays end to end', () => {
+    test('the lobby lists every registered quiz', async ({ page }) => {
+        await page.goto('/');
+
+        // Sorted both sides on purpose. The catalog is ordered by id and the
+        // lobby renders quizRegistry order, and nothing promises those agree —
+        // asserting the rendered order would be inventing a guarantee.
+        const headings = await page.getByRole('heading', { level: 2 }).allInnerTexts();
+
+        expect(headings.sort()).toEqual(allQuizzes.map(quiz => quiz.label).sort());
+    });
+
+    for (const quiz of allQuizzes) {
+        test(`${quiz.id} reaches its own Game Over screen`, async ({ page }) => {
+            await startQuiz(page, quiz.label);
+            await playToGameOver(page, quiz);
+
+            await expect(page.getByText('Game Over!')).toBeVisible();
+
+            // Exactly one completion sentence, and it is this quiz's. Asserting
+            // the whole set rather than "mine is present" is what rules out the
+            // developer fallback, and it does so without a per-quiz condition:
+            // for `developer` the expected sentence simply is the fallback one.
+            await expect(
+                page.getByText(COMPLETION_SENTENCE),
+                `${quiz.id} did not render its own Game Over screen`,
+            ).toHaveText([quiz.gameOverSentence]);
+        });
+    }
+});

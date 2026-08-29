@@ -19,7 +19,7 @@ const platformQuestions = [
         e: 'The on-call rotation expands to cover the additional expected incidents',
         f: 'More budget should be requested to fund better observability tooling',
         mmr: 350,
-        tags: ['SRE']
+        tags: ['SRE', 'Reliability']
     },
     {
         question: 'You want a handful of real users on the new build before everyone gets it. Canary or blue-green?',
@@ -30,7 +30,7 @@ const platformQuestions = [
         e: 'Canary, but only if the change involves a database migration',
         f: 'Blue-green with feature flags, since canary needs DNS-based shifting',
         mmr: 350,
-        tags: ['CI/CD']
+        tags: ['CI/CD', 'Delivery']
     },
     {
         question: 'Six teams each hand-rolled retries, mTLS and tracing in their own services. What would consolidate that?',
@@ -52,7 +52,7 @@ const platformQuestions = [
         e: 'A customer-facing note explaining what went wrong during the outage',
         f: 'A decision on whether rolling back would have been faster than fixing forward',
         mmr: 350,
-        tags: ['Incident Management']
+        tags: ['Incident Management', 'Reliability']
     },
     {
         question: 'Someone kubectl-edits a Deployment at 2am. Twenty minutes later the change is gone. What is running?',
@@ -74,7 +74,7 @@ const platformQuestions = [
         e: 'Move all forty into one namespace so a single Ingress can reach them',
         f: 'Install a service mesh, which LoadBalancer services require at this scale',
         mmr: 350,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Cloud Native']
     },
     {
         question: 'Checkout takes eight seconds and crosses nine services. Nobody can say which one is slow. What is missing?',
@@ -85,7 +85,7 @@ const platformQuestions = [
         e: 'An audit trail recording which user made which call to each service',
         f: 'Integration tests exercising all nine services together under load',
         mmr: 350,
-        tags: ['Observability']
+        tags: ['Observability', 'Reliability']
     },
     {
         question: 'Two servers built from the same script have drifted apart after a year of patching. What practice prevents this?',
@@ -107,7 +107,7 @@ const platformQuestions = [
         e: 'It should be archived, since the queue has finished processing it',
         f: 'It should be retained for audit and the consumer decommissioned',
         mmr: 350,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Reliability']
     }
 ];
 

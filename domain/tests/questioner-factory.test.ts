@@ -12,6 +12,7 @@ import { FrontendQuestioner } from '../src/frontend-questioner.js';
 import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
 import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
 import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
+import { LeadershipQuestioner } from '../src/leadership-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -127,5 +128,15 @@ describe('QuestionerFactory', () => {
     it('work-style questioner has totalQuestionsNeeded of 99', () => {
         const q = QuestionerFactory.create('work-style');
         expect(q.totalQuestionsNeeded).toBe(99);
+    });
+
+    it('creates a LeadershipQuestioner for leadership type', () => {
+        const q = QuestionerFactory.create('leadership');
+        expect(q).toBeInstanceOf(LeadershipQuestioner);
+    });
+
+    it('leadership questioner has totalQuestionsNeeded of 24', () => {
+        const q = QuestionerFactory.create('leadership');
+        expect(q.totalQuestionsNeeded).toBe(24);
     });
 });

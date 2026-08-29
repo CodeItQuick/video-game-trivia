@@ -15,10 +15,18 @@ Shared stat types are defined in `statistics-types.ts` at this directory level â
 
 ## Adding a New Quiz
 
-1. Create `<topic>/` with all three required files.
-2. Mirror the structure of an existing quiz (e.g., `developer/` or `agile/`).
+Use the `adding-a-quiz` skill. The list below is the frontend half only, and it
+is not the whole change: the domain half (bank, questioner, factory
+registration, `npm run build` into `server/src/domain/dist/`) lands first and in
+its own commit, and two frontend tests know about the quiz list. The skill was
+extracted from the commits; this file was not.
+
+1. Create `<topic>/` with the three required files above.
+2. Mirror an existing quiz (`dsa/` and `agile/` are the plainest).
 3. Register the quiz in `src/quiz-registry/`.
-4. Ensure the matching questioner exists in `domain/src/<topic>-questioner.ts` and is built.
+
+Gate it with
+`node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . <quiz-id>`.
 
 ## Conventions
 

@@ -10,7 +10,7 @@ const rookieQuestions = [
         e: 'It watches how the application performs once it is live in production',
         f: 'It applies the team\'s code style and formatting rules to each commit',
         mmr: 250,
-        tags: ['CI/CD']
+        tags: ['CI/CD', 'Delivery']
     },
     {
         question: 'What is a Docker container?',
@@ -21,7 +21,7 @@ const rookieQuestions = [
         e: 'A tool that orchestrates many services across a cluster of machines',
         f: 'A network namespace that isolates traffic passing between services',
         mmr: 250,
-        tags: ['Containerization']
+        tags: ['Containerization', 'Fundamentals']
     },
     {
         question: '"It works in staging but not production." Both were set up by hand. What would IaC have prevented?',
@@ -32,7 +32,7 @@ const rookieQuestions = [
         e: 'It would have moved the infrastructure logic inside the application itself',
         f: 'It would have scaled production up automatically to match staging\'s load',
         mmr: 250,
-        tags: ['IaC']
+        tags: ['IaC', 'Automation']
     },
     {
         question: 'Your pipeline runs every test and stops, waiting for someone to click deploy. Which practice is that?',
@@ -43,7 +43,7 @@ const rookieQuestions = [
         e: 'Continuous integration, because the tests are the only automated stage',
         f: 'Continuous delivery, but only if the gate sits before the staging environment',
         mmr: 250,
-        tags: ['CI/CD']
+        tags: ['CI/CD', 'Delivery']
     },
     {
         question: 'What is a cloud region?',
@@ -54,7 +54,7 @@ const rookieQuestions = [
         e: 'A network boundary separating public cloud resources from private ones',
         f: 'A set of cloud services made available only in particular countries',
         mmr: 250,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Fundamentals']
     },
     {
         question: 'One of your three application instances starts returning errors. What should the load balancer do?',
@@ -65,7 +65,7 @@ const rookieQuestions = [
         e: 'Cache the last good response and serve that to users instead',
         f: 'Compress the traffic to the failing instance to lighten its load',
         mmr: 250,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Reliability']
     },
     {
         question: 'What is a Dockerfile?',
@@ -76,7 +76,7 @@ const rookieQuestions = [
         e: 'A manifest stating how many replicas of a container should run',
         f: 'A security policy restricting what a container may access on its host',
         mmr: 250,
-        tags: ['Containerization']
+        tags: ['Containerization', 'Fundamentals']
     },
     {
         question: 'You run three instances of your service, all in one availability zone. What risk remains?',
@@ -87,7 +87,7 @@ const rookieQuestions = [
         e: 'Data residency rules may be breached by keeping all copies together',
         f: 'The provider may reclaim the hardware since it is not reserved',
         mmr: 250,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Reliability']
     },
     {
         question: 'What is the primary role of a version control system in a CI/CD workflow?',
@@ -98,7 +98,7 @@ const rookieQuestions = [
         e: 'To hold the secrets and credentials that deployments need at runtime',
         f: 'To store the build artefacts and container images a pipeline produces',
         mmr: 250,
-        tags: ['CI/CD']
+        tags: ['CI/CD', 'Fundamentals']
     },
     {
         question: 'A container starts in under a second; the VM beside it takes a minute. Why the difference?',
@@ -109,7 +109,7 @@ const rookieQuestions = [
         e: 'Containers start faster only because a hypervisor pre-warms them',
         f: 'The VM must be scheduled onto hardware while containers never are',
         mmr: 250,
-        tags: ['Containerization']
+        tags: ['Containerization', 'Fundamentals']
     }
 ];
 exports.default = rookieQuestions;

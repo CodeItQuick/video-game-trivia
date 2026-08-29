@@ -4,6 +4,12 @@ import {
     WORK_STYLE_FACTORS,
     QUESTIONS_PER_FACTOR,
 } from '../src/work_style_questions/work-style-question.js';
+import {
+    everyFactorHolding,
+    factorsWithTooFewReverseScored,
+    questionsPerFactor,
+    unknownFactorTags,
+} from './support/work-style-bank.js';
 
 describe('Work Style question bank', () => {
     it('holds exactly 99 questions', () => {
@@ -11,16 +17,11 @@ describe('Work Style question bank', () => {
     });
 
     it('holds exactly QUESTIONS_PER_FACTOR questions in every factor', () => {
-        for (const factor of WORK_STYLE_FACTORS) {
-            const count = workStyleBank.filter(q => q.factor === factor).length;
-            expect(count, `factor ${factor}`).toBe(QUESTIONS_PER_FACTOR);
-        }
+        expect(questionsPerFactor()).toEqual(everyFactorHolding(QUESTIONS_PER_FACTOR));
     });
 
     it('tags every question with a known factor', () => {
-        for (const question of workStyleBank) {
-            expect(WORK_STYLE_FACTORS).toContain(question.factor);
-        }
+        expect(unknownFactorTags()).toEqual([]);
     });
 
     it('has no duplicate question text', () => {
@@ -41,11 +42,7 @@ describe('Work Style question bank', () => {
         // One or two is the failure this guards: enough reverse questions to
         // pay the method-factor cost, too few to cancel any acquiescence.
         // See docs/research/work-style/locus-of-control.md.
-        for (const factor of WORK_STYLE_FACTORS) {
-            const reversed = workStyleBank.filter(q => q.factor === factor && q.reverseScored);
-            if (reversed.length === 0) continue;
-            expect(reversed.length, `factor ${factor}`).toBeGreaterThanOrEqual(3);
-        }
+        expect(factorsWithTooFewReverseScored()).toEqual([]);
     });
 
     it('words the locus-of-control factor in a single direction', () => {

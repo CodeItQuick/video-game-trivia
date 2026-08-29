@@ -8,7 +8,7 @@ const scrumMasterQuestions = [
         e: 'Cap the story points the team may pull into the next sprint',
         f: 'Stop the Product Owner adding further items to the backlog',
         mmr: 300,
-        tags: ['Kanban']
+        tags: ['Kanban', 'Flow']
     },
     {
         question: 'In estimation the most senior engineer speaks first and everyone lands on their number. Fix?',
@@ -19,7 +19,7 @@ const scrumMasterQuestions = [
         e: 'Let the project manager assign the points without consulting the team',
         f: 'Compare each person\'s past estimates against actuals and weight them',
         mmr: 300,
-        tags: ['Estimation']
+        tags: ['Estimation', 'Facilitation']
     },
     {
         question: 'Your cycle time looks healthy but customers still wait weeks. Which metric exposes that?',
@@ -41,7 +41,7 @@ const scrumMasterQuestions = [
         e: 'Active users, deployment size, rollback rate and measured uptime percentage',
         f: 'Points per sprint, review turnaround, pull request age and release cadence',
         mmr: 300,
-        tags: ['DORA']
+        tags: ['DORA', 'Fundamentals']
     },
     {
         question: 'Your burndown is flat for eight days then drops vertically on the last. What does that say?',
@@ -52,7 +52,7 @@ const scrumMasterQuestions = [
         e: 'Velocity across recent sprints has been trending steadily downward',
         f: 'The chart is plotting completed work rather than remaining work',
         mmr: 300,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Flow']
     },
     {
         question: 'A support team asks whether to run Scrum. Their work is unplanned and arrives constantly.',
@@ -74,7 +74,7 @@ const scrumMasterQuestions = [
         e: 'Use the identical format every sprint so the team knows what to expect',
         f: 'Make attendance optional so only the genuinely motivated turn up',
         mmr: 300,
-        tags: ['Retrospectives']
+        tags: ['Retrospectives', 'Facilitation']
     },
     {
         question: 'A story reads "As a user, I want the system to be faster." What is missing?',
@@ -85,7 +85,7 @@ const scrumMasterQuestions = [
         e: 'An estimate in days so it can be placed on the sprint board',
         f: 'A transcript of the user interview that prompted the request',
         mmr: 300,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Fundamentals']
     },
     {
         question: 'Sprint planning overruns every time because items are unclear. What is under-invested?',
@@ -96,7 +96,7 @@ const scrumMasterQuestions = [
         e: 'A quarterly session laying out a roadmap for the next three months',
         f: 'A tidy-up removing duplicated and out-of-date items from the backlog',
         mmr: 300,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Facilitation']
     },
     {
         question: 'What are the four values of the Agile Manifesto?',
@@ -107,7 +107,7 @@ const scrumMasterQuestions = [
         e: 'Scrum, Kanban, XP and Lean — the four frameworks that define agile',
         f: 'Transparency, inspection, adaptation and empiricism as guiding principles',
         mmr: 300,
-        tags: ['Agile Principles']
+        tags: ['Agile Principles', 'Fundamentals']
     }
 ];
 

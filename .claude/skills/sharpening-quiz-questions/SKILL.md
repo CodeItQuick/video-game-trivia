@@ -285,6 +285,17 @@ that six points on one scale beat six paraphrases of one idea.
 
 Not for: single one-off questions (just write them carefully), or files that already pass the length-stats check with a good format mix.
 
+## The seam with `adding-a-quiz`
+
+| This skill | `adding-a-quiz` |
+|---|---|
+| Can the answer be guessed from form? | Is the quiz wired end to end? |
+| The `RawQuestion` text in one bank | The registry, the factory, the views, the build |
+| Rewrites stems and options | Counts questions, tiers and tags; never rewords |
+| `scripts/option-parallelism.mjs` and four more | `.claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` |
+
+A bank this skill passes can still be unreachable, because nothing registered it.
+
 ## Dimensions Checklist
 
 Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to fix everything at once: it produces shallow edits everywhere instead of real fixes anywhere.

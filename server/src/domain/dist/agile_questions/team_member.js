@@ -10,7 +10,7 @@ const teamMemberQuestions = [
         e: 'A planning session where the team estimates all the remaining work',
         f: 'A continuous flow of work with no fixed deadlines or iterations',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Fundamentals']
     },
     {
         question: 'Your daily standup has become each person reporting status to the lead. What has been lost?',
@@ -21,7 +21,7 @@ const teamMemberQuestions = [
         e: 'The opportunity to pull additional backlog items into the current sprint',
         f: 'The chance to demonstrate yesterday\'s finished work to stakeholders',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Facilitation']
     },
     {
         question: 'What is a Product Backlog?',
@@ -32,7 +32,7 @@ const teamMemberQuestions = [
         e: 'The sprint task board that developers use to track their daily work',
         f: 'A record of every completed feature, kept for audit purposes',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Fundamentals']
     },
     {
         question: 'A new Scrum Master starts assigning tasks and chasing individuals for updates. What is wrong?',
@@ -43,7 +43,7 @@ const teamMemberQuestions = [
         e: 'They should be estimating and committing to the sprint for the team',
         f: 'They ought to be deploying the increment at the end of each sprint',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Facilitation']
     },
     {
         question: 'Stakeholders only see your work at release, months after the sprint that built it. What is missing?',
@@ -54,7 +54,7 @@ const teamMemberQuestions = [
         e: 'A management review of whether the team met the commitment it made',
         f: 'A formality closing the sprint and signing off the completed items',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Agile Principles']
     },
     {
         question: 'Two developers disagree about whether a story is finished. What should settle it?',
@@ -65,7 +65,7 @@ const teamMemberQuestions = [
         e: 'The acceptance criteria written individually for this particular story',
         f: 'The Product Owner, who signs off each feature as it is delivered',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Fundamentals']
     },
     {
         question: 'A manager asks why the team estimates in points rather than hours. What do you say?',
@@ -76,7 +76,7 @@ const teamMemberQuestions = [
         e: 'Points make it easier to compare output between one team and another',
         f: 'Points allow the exact cost of each feature to be calculated',
         mmr: 250,
-        tags: ['Estimation']
+        tags: ['Estimation', 'Measurement']
     },
     {
         question: 'What is the goal of a Sprint Retrospective?',
@@ -87,7 +87,7 @@ const teamMemberQuestions = [
         e: 'To establish who was responsible for any missed sprint goals',
         f: 'To update stakeholders on the team\'s productivity and velocity trend',
         mmr: 250,
-        tags: ['Retrospectives']
+        tags: ['Retrospectives', 'Fundamentals']
     },
     {
         question: 'One person is doing both Product Owner and Scrum Master on your team. Where is the tension?',
@@ -98,7 +98,7 @@ const teamMemberQuestions = [
         e: 'Budget authority and schedule authority should never sit together',
         f: 'A business role and a technical lead role need different reporting lines',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Facilitation']
     },
     {
         question: 'Management wants to set each team a velocity target and track it monthly. Your concern?',
@@ -109,7 +109,7 @@ const teamMemberQuestions = [
         e: 'Targets should be set per quarter rather than reviewed every month',
         f: 'Deployment count would be the more appropriate figure to track',
         mmr: 250,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Measurement']
     }
 ];
 exports.default = teamMemberQuestions;

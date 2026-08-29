@@ -115,7 +115,7 @@ const frontendDeveloperQuestions = [
     },
     {
         setup: 'Your product page ships 40 images. Only three are visible when the page loads.',
-        question: 'What do you change?',
+        question: 'Which fix targets the unseen images?',
         a: 'Blocking render',
         b: 'CSS pruning',
         c: 'Lazy loading',

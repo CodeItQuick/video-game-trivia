@@ -51,7 +51,7 @@ const seniorFrontendQuestions = [
     },
     {
         setup: 'You ship a widget to third-party sites, and their CSS keeps breaking its styling.',
-        question: 'What helps?',
+        question: 'What keeps the host CSS out?',
         a: 'Virtual DOM',
         b: 'Cascade polyfill',
         c: 'Shadow DOM',

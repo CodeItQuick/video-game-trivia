@@ -21,3 +21,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# memsearch plugin state and session notes (local only)
+.memsearch/
+
+# Playwright run artefacts
+/test-results/
+/playwright-report/
+/blob-report/
+
+# Coverage and mutation run output
+coverage/
+.stryker-tmp/
+reports/
