@@ -197,6 +197,15 @@ describe('LeadershipQuestioner', () => {
         expect(new Set(firstStems).size).toBeGreaterThan(1);
     });
 
+    it('scores nothing when an answer arrives before a question was asked', () => {
+        // The guard on currentPole is reachable: without it the score lands
+        // under an undefined key and every dimension reads NaN.
+        const questioner = new LeadershipQuestioner();
+        questioner.answer(MOSTLY_AGREE);
+
+        expect(questioner.getStyleScores()).toEqual({ DF: 0, AU: 0, TP: 0, SC: 0 });
+    });
+
     it('never moves mmr, since a survey has no right answer', () => {
         const questioner = new LeadershipQuestioner();
         questioner.displayQuestionAndAnswers();
