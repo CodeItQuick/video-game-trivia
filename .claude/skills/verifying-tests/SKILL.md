@@ -25,7 +25,11 @@ Coverage graded that file green for as long as it existed.
 | `domain` logic-only statements | 88.1% across 22 files |
 | `domain/src/statistics.ts` | 3.92% statements, 0% branches |
 | `leadership-questioner.ts` mutation score | 62.93% — 129 killed, 43 survived, 33 uncovered |
-| Mutation cost | 11 seconds for one file |
+| `work-style-questioner.ts` | 96% statements, but 68.18% mutation — 27 survivors |
+| Mutation cost | 6 to 11 seconds for one file |
+
+The second questioner is the sharper illustration: its tests were rewritten the
+same day, it covers 96% of statements, and a third of its mutants still live.
 
 **The headline is inflated and should not be quoted.** 62 of the 83 files in
 `domain`'s coverage report are question banks: arrays of literals that any suite
@@ -94,9 +98,13 @@ pipeline buys less than a person reading survivors.
 - **Mutate one file at a time.** Eleven seconds for `leadership-questioner.ts`;
   the whole of `domain/src` is a different order of magnitude, and a wall of
   survivors gets skimmed rather than read.
-- **A surviving mutant is a question, not a defect.** Three answers are all
-  valid: the test is missing, the behaviour is genuinely unspecified, or the
-  code is dead and should go.
+- **A surviving mutant is a question, not a defect.** Four answers are all
+  valid: the mutant is equivalent, the test is missing, the behaviour is
+  genuinely unspecified, or the code is dead and should go.
+- **Check for an equivalent mutant before writing anything.** Some survivors
+  cannot be killed, because the mutation does not change behaviour. Proving that
+  costs a minute; chasing one costs an afternoon and ends in a test that asserts
+  an implementation detail to no purpose.
 
 ## Running them
 
@@ -146,9 +154,52 @@ step 1 — a file at 4% needs tests, not analysis.
 
 ### 3. Classify every survivor
 
-Missing test, unspecified behaviour, or dead code. Write the answer down per
-survivor before writing any test; a survivor list worked top to bottom produces
-tests aimed at the mutant rather than at the behaviour.
+Four buckets, and **equivalent goes first** because it is the only one where the
+right action is to write nothing:
+
+| Bucket | What it means | What to do |
+|---|---|---|
+| **Equivalent** | The mutation cannot change behaviour | Nothing. Note it so the next run does not re-litigate it |
+| **Dead code** | Nothing reads the mutated value | Delete the code, not add a test |
+| **Missing test** | Real behaviour nobody checks | Write the test the behaviour deserves |
+| **Unspecified** | The code does something nobody decided | Decide first, then test |
+
+Write the answer down per survivor before writing any test; a list worked top to
+bottom produces tests aimed at the mutant rather than at the behaviour.
+
+**Worked example**, from `work-style-questioner.ts` on 2026-08-29 — 68.18%
+score, 27 survivors, against 96% statement coverage on the same file:
+
+```
+- const MIN_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR * LOWEST_WEIGHT;
++ const MIN_RAW_FACTOR_SCORE = QUESTIONS_PER_FACTOR / LOWEST_WEIGHT;
+```
+
+Equivalent. `LOWEST_WEIGHT` is 1, so both are 11. Unkillable by construction.
+
+```
+- question: new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor]),
++ question: new Question(raw.question, LIKERT_ANSWERS, 0, []),
+```
+
+Dead. `getCurrentQuestionTags()` returns `[this.currentQuestion.factor]` from
+the wrapper and never reads the `Question`'s tags, so the argument has no
+reader. A test here would pin down something that should be deleted (QUIZ-057).
+
+```
+- if (next) ordered.push(next);
++ if (true) ordered.push(next);
+```
+
+Also dead, and less obvious: every factor holds exactly `QUESTIONS_PER_FACTOR`
+questions and the loop runs exactly that many rounds, so the pool cannot run dry
+and the guard cannot fire.
+
+The remaining survivors split into missing tests — the `?? ''` answer fallbacks,
+`currentQuestion?.factor` before any question is asked, the unasserted slots of
+`EMPTY_DISPLAY` — and two unspecified: the Fisher-Yates bounds, where the tests
+assert the order varies and holds the same set, but never that a shuffle
+produces a valid permutation.
 
 ### 4. Stop
 
@@ -178,3 +229,10 @@ read slowly.
 - **Treating a 4%-covered file as a mutation target.** `statistics.ts` does not
   need a survivor list; it needs tests. Mutation is for code that already has
   them.
+- **Writing a test for an equivalent mutant.** `11 * 1` and `11 / 1` are the
+  same number, and no assertion can tell them apart. Check whether the mutation
+  can change behaviour at all before deciding it is a gap — it is the first
+  question, not the last.
+- **Treating dead code as a missing test.** Two survivors here were unread
+  values and an unreachable guard. A test would have frozen both in place; the
+  fix is deletion.

@@ -218,6 +218,48 @@ of cache invalidation.
 
 ---
 
+### QUIZ-057 · Remove the dead tags argument and unreachable guard in WorkStyleQuestioner
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** a mutation run while proving the `verifying-tests` skill
+
+Two survivors from `npx stryker run --mutate src/work-style-questioner.ts` are
+dead code rather than missing tests. The file scores 96% statement coverage, so
+neither is visible to a coverage report.
+
+**The tags argument has no reader.** `work-style-questioner.ts:103` builds each
+question as
+`new Question(raw.question, LIKERT_ANSWERS, 0, [raw.factor])`, but
+`getCurrentQuestionTags()` at line 177 returns
+`[this.currentQuestion.factor]` from the wrapper and never touches the
+`Question`'s tags. Replacing `[raw.factor]` with `[]` changes nothing observable.
+
+**The pool-empty guard cannot fire.** `if (next) ordered.push(next)` at line 72
+sits inside a loop that runs `QUESTIONS_PER_FACTOR` rounds over factors holding
+exactly `QUESTIONS_PER_FACTOR` questions each. `remaining.get(factor)?.shift()`
+therefore always yields a question. Replacing the condition with `true` changes
+nothing.
+
+Adding tests for either would be the wrong move: a test would pin down code that
+should not exist. That is the distinction the skill's four-bucket classification
+exists to make.
+
+**Value alone:** two fewer things to explain when someone next reads how the
+survey draws its questions, and two fewer survivors in every future mutation run
+of this file.
+
+**Acceptance Criteria:**
+- The tags argument is removed, or `getCurrentQuestionTags()` is changed to read
+  the `Question`'s tags so the argument has a reader. One or the other, and the
+  choice is recorded
+- The unreachable guard goes, or carries a comment saying why a defensive check
+  is wanted where the invariant makes it unreachable
+- Check first whether anything outside this class reads the `Question`'s tags —
+  `Game.getLastQuestionDetails()` is the path to look at before deleting
+- 123 domain tests still pass; no test is added for either change
+- A re-run of the mutation on this file no longer reports those two survivors
+
+---
+
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
 **Type:** Tech Debt | **Priority:** P2
 **Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
@@ -1095,3 +1137,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
 | QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
 | QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |
+| QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | No        |
