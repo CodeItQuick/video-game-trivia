@@ -985,6 +985,43 @@ passed and the twelfth was reported as a product bug that did not exist.
 
 ---
 
+### QUIZ-056 · Wire up the coverage and mutation commands
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** authoring the `verifying-tests` skill
+
+Stryker and `@vitest/coverage-v8` are already installed and configured in all
+three packages — `domain/stryker.config.json` and its siblings are committed.
+Neither has an npm script, so running either means remembering the flags, and
+mutation testing does not run at all as configured.
+
+Two blockers, both hit on the first attempt:
+
+- `buildCommand` is `npm run build`, which in `domain` is
+  `node ../scripts/generate-citations.mjs --check && tsc`. Stryker copies the
+  package into `.stryker-tmp/` and runs it there, where `../scripts` does not
+  exist, so every run dies with `MODULE_NOT_FOUND`. `--buildCommand ""` works,
+  because the vitest runner transpiles TypeScript itself.
+- `.stryker-tmp/` survives a failed run and is not gitignored. Vitest then
+  collects the sandbox copy alongside the real tests: every test runs twice and
+  the coverage report counts both.
+
+**Value alone:** `npm run coverage` and `npm run mutate -- <file>` work from a
+cold checkout, so the numbers in the `verifying-tests` skill can be reproduced
+rather than taken on trust.
+
+**Acceptance Criteria:**
+- `coverage` and `mutate` scripts in `domain`, `frontend` and `server`
+- `coverage` emits `json-summary`, which `weakest-covered.mjs` reads
+- `stryker.config.json` either drops the build command or uses one that works
+  inside the sandbox; the fix is recorded in the file, not just made
+- `.stryker-tmp/` and `coverage/` are gitignored
+- `node .claude/skills/verifying-tests/scripts/weakest-covered.mjs domain`
+  reproduces the skill's baseline: 22 logic files, 88.1% logic-only statements
+- **No score threshold and no CI wiring.** QUIZ-044 is skipped, and a mutation
+  threshold is met most cheaply by weak assertions
+
+---
+
 ### QUIZ-046 · Add production-ready logging and error tracking
 **Type:** Feature | **Priority:** P2
 
@@ -1057,3 +1094,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | No        |
 | QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
 | QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
+| QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |

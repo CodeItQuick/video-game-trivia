@@ -54,6 +54,18 @@ is about the shape of a test once you know what it should assert. Also not for
 the quiz banks — a `RawQuestion` file is data, and `sharpening-quiz-questions`
 owns it.
 
+## The seam with `verifying-tests`
+
+| This skill | `verifying-tests` |
+|---|---|
+| Is this test honestly written? | Do the tests verify anything? |
+| The text of a test file | Coverage and mutation reports |
+| Finds what is untestable-by-construction | Finds what is untested |
+| `scripts/validate-tests.mjs` | `.claude/skills/verifying-tests/scripts/weakest-covered.mjs` |
+
+They meet at the vacuous test: this skill catches it by shape, that one by
+consequence. Run this one first — it is a regex, not a test run.
+
 ## The seam with `adding-a-quiz`
 
 | This skill | `adding-a-quiz` |
