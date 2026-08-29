@@ -47,6 +47,16 @@ export interface StatisticsData {
   // Nine work-style factor slugs mapped to a normalised 0-100 score.
   workStyleProfile?: Record<string, number>;
   workStyleTopFactor?: string;
+  // Four-letter leadership style code, one letter per bipolar dimension.
+  leadershipStyle?: string;
+  leadershipScores?: LeadershipScores;
+}
+
+export interface LeadershipScores {
+  DF: number;
+  AU: number;
+  TP: number;
+  SC: number;
 }
 
 export const getPerformanceClass = (percentage: number): string => {
