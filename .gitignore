@@ -24,3 +24,8 @@ dist-ssr
 
 # memsearch plugin state and session notes (local only)
 .memsearch/
+
+# Playwright run artefacts
+/test-results/
+/playwright-report/
+/blob-report/
