@@ -218,6 +218,61 @@ of cache invalidation.
 
 ---
 
+### QUIZ-058 · Delete the unused `d` and `f` answers from the tiered banks
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** a mutation run on `tiered-questioner.ts`
+
+`RawQuestion` declares six answers, `a` through `f`, but
+`DISPLAYED_ANSWER_INDEXES` is `[0, 1, 2, 4]`. Slots 3 and 5 — `d` and `f` — are
+never shown, never scored, and never reachable by a guess.
+
+Mutation proved it rather than assuming it. Four survivors on
+`tiered-questioner.ts:94` mutate exactly those two fallbacks:
+
+```
+- [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''],
++ [raw.a, raw.b, raw.c, raw.d ?? "Stryker was here!", raw.e, raw.f ?? ''],
+```
+
+Nothing notices, because nothing reads the value. They are the only survivors
+left on that line after QUIZ-052's verification pass took the file from 68% to
+85%, and they cannot be killed by any honest test.
+
+**Scope: the tiered path only.** `answer(3)` and `answer(5)` *are* read, by
+`mbti-questioner.ts` and `leadership-questioner.ts`, which build their own
+six-tuple from the Likert labels rather than from a `RawQuestion`. Do not
+narrow `Question`'s tuple.
+
+**Size:** 869 `d:` entries across 36 bank files, in nine areas — `dev`, `dsa`,
+`agile`, `security`, `frontend`, `system_design`, `devops`, `code_quality`,
+`software_testing`. Mechanical, but large enough to want a script and a careful
+diff rather than a hand edit.
+
+`sharpening-quiz-questions` has been saying so for a while: "`d` and `f` are
+still present in the bank files but are never displayed or scored; they are
+pending deletion, so do not spend effort on them." Authors are still writing
+them, and the skill still has to explain them.
+
+**Value alone:** question authors stop writing two answers nobody will ever see,
+and the two skills that currently explain the exception can drop it.
+
+**Acceptance Criteria:**
+- `d` and `f` removed from `RawQuestion` in `domain/src/tiered-questioner.ts`
+- `tiered-questioner.ts:94` builds the tuple without them, keeping the six-slot
+  shape `Question` expects
+- The fields removed from all 36 tiered bank files
+- **No question is reordered and none is deleted.** Ledger references are
+  `file#index`, so a shifted index silently re-points a citation at another
+  question. `node scripts/generate-citations.mjs --check` must still pass
+- `cd domain && npm test -- --run && npm run build` passes; 134 tests unchanged
+- `npm run e2e` passes: the displayed four answers are unaffected
+- `sharpening-quiz-questions` and `evidence-based-practice-questions` drop the
+  paragraphs explaining that `d` and `f` exist but do not count
+- A re-run of mutation on `tiered-questioner.ts` no longer reports the four
+  line-94 survivors
+
+---
+
 ### QUIZ-057 · Remove the dead tags argument and unreachable guard in WorkStyleQuestioner
 **Type:** Tech Debt | **Priority:** P3
 **Discovered by:** a mutation run while proving the `verifying-tests` skill
@@ -1138,3 +1193,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
 | QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |
 | QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | No        |
+| QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
