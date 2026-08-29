@@ -34,13 +34,13 @@ Not for: question *form*, meaning guessability, answer length, tone. That is
 
 ## The seam with the other two skills
 
-Order of operations is evidence → substance → form.
+Order of operations is wiring → evidence → substance → form.
 
-| This skill | `research-backed-questions` | `sharpening-quiz-questions` |
-|---|---|---|
-| Is this worth testing, per the evidence? | Does this item measure its construct? | Can the answer be guessed from form? |
-| Technical practice areas | `work_style` only | Any `RawQuestion` bank |
-| Claims ledger | Research note | Rewrites |
+| `adding-a-quiz` | This skill | `research-backed-questions` | `sharpening-quiz-questions` |
+|---|---|---|---|
+| Is the quiz wired end to end? | Is this worth testing, per the evidence? | Does this item measure its construct? | Can the answer be guessed from form? |
+| Any registered quiz | Technical practice areas | `work_style` only | Any `RawQuestion` bank |
+| Registry, factory, views, build | Claims ledger | Research note | Rewrites |
 
 ## Scope
 
