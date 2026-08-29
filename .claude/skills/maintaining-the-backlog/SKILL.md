@@ -107,6 +107,47 @@ the commit, the validator line. "Done" alone loses the information that
 `software_testing` is the only bank traced to evidence, or that `code_quality`
 has a ledger at L1 with nothing keyed. Twelve done tickets currently lack one.
 
+## Splitting
+
+From *Are You Splitting Stories or Just Splitting Tasks?* (2026-05-30) and
+*Story Splitting: A Practical Look* (2026-06-04):
+
+> Task decomposition is splitting work by the activities required to complete
+> it. Value decomposition is splitting work by smaller usable outcomes that
+> still provide value, feedback, learning, and risk reduction.
+
+**The test every new ticket passes:** name what is usable, testable, or decided
+once *this ticket alone* is done. If the honest answer is "nothing until the
+next one lands", it is half a story. A split earns its place by reducing risk,
+creating feedback, enabling a decision sooner, or producing something testable.
+
+**SPIDR** is the vocabulary for finding the seam, not a taxonomy to file things
+under:
+
+| | Split by |
+|---|---|
+| **S**pike | Answering a question, where the output is the answer |
+| **P**ath | One route through a workflow, before the others |
+| **I**nterface | One way in, before the rest |
+| **D**ata | A subset, before the whole |
+| **R**ules | Progressive logic, simplest case first |
+
+**Vertical, not component.** The articles are blunt about the failure: slices
+"should look iterative, not like a puzzle piece/components."
+
+The worked example is this repo's own E5 chain. It was two activities — design
+the storage, then choose the technology — and neither half produced anything
+observable. Re-sliced, the seam is the repository *interface*: one story
+persists a result and reads it back through an in-memory implementation, so the
+shareable-link endpoint works with no cloud dependency; the second swaps in
+Postgres behind the same interface, so the data survives a deploy. Both are
+usable alone. The abstraction QUIZ-027 already demanded is what made two
+stories possible instead of one split step.
+
+**This is not a rule that tickets be small.** E7's dashboard chain — table, then
+comparison, then aggregates — is already three good slices, and E9's profile
+then chart is another. The rule is that each be *usable*, not tiny.
+
 ## Process
 
 Work **one activity at a time**: either reconcile existing tickets, or file a new
@@ -184,3 +225,14 @@ outcome is a corrected backlog and nothing else.
   own diff and its own review.
 - **Marking done without a `Shipped:` note.** Six months on, "Done" cannot tell
   you whether a bank was authored on intuition or traced to evidence.
+- **Splitting by layer because the layers are obvious.** Bank then quiz, schema
+  then endpoint, backend then frontend. Nine pairs in this backlog do it
+  (QUIZ-010←018 through QUIZ-049←050). The giveaway is that the first half can
+  only be verified by building the second, so it ships unreviewed.
+- **Splitting by activity.** "Design X", then "implement X", then "choose the
+  library for X" are steps in one story wearing three ticket numbers.
+  QUIZ-026/027 was the example, and the validator cannot see it — both halves
+  had several dependents, so only the value test caught it.
+- **Treating the SPIDR letter as the point.** It is a prompt for finding a seam.
+  A ticket that is arguably Path and arguably Interface is fine; a ticket that
+  delivers nothing alone is not, whatever letter you give it.

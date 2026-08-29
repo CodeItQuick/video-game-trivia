@@ -21,6 +21,27 @@
 
 ---
 
+## How tickets are split
+
+Split by **value, not by activity**. Before filing, answer: what is usable,
+testable, or decided once *this ticket alone* is done? If the answer is "nothing
+until the next one lands", it is half a story.
+
+Use **SPIDR** to find the seam — Spike (answer a question), Path (one route
+through a workflow), Interface (one way in), Data (a subset), Rules (simplest
+case first). Aim for a thin vertical slice, not a component: slices should look
+iterative, not like puzzle pieces.
+
+The ten bank-then-quiz pairs in E3/E4 (QUIZ-010 with QUIZ-018, and so on) are a
+layer split. A bank with no quiz is unreachable and a quiz with no bank has
+nothing to serve, so neither half could be reviewed until both landed. They are
+kept as history, not as a template.
+
+See `.claude/skills/maintaining-the-backlog`, which carries the full rule and a
+validator that warns on the detectable shape.
+
+---
+
 ## E1 — Bug Fixes
 
 ### QUIZ-001 · Fix `accuracyRate` contract mismatch between server and test
@@ -473,35 +494,78 @@ generic payload in QUIZ-051 replaces.
 
 ## E5 — Persistence & Backend
 
-### QUIZ-026 · Design and implement session result storage
+### QUIZ-026 · Persist a completed session and read it back by id
 **Type:** Feature | **Priority:** P0
 
-Currently all session data lives in a `Map` in memory and is lost on server restart. Results must be persisted to enable sharing, comparison, and historical reporting.
+**Re-sliced 2026-08-29.** This ticket and QUIZ-027 used to be "design and
+implement storage" then "choose and integrate a persistence layer" — a split by
+activity, where QUIZ-026 had nowhere to write and QUIZ-027 had nothing to store.
+Neither could be reviewed alone. The seam that makes two real stories is the
+repository interface QUIZ-027's own criteria already asked for. This slice is
+everything except the durable store; QUIZ-027 is the durable store. QUIZ-028 is
+absorbed here, because an endpoint with nothing behind it is the same
+half-a-story in the other direction.
+
+**Value alone:** a finished quiz produces a result you can fetch by id, so
+QUIZ-032's shareable link is unblocked, with no cloud dependency and nothing to
+provision.
 
 **Acceptance Criteria:**
-- When a session ends (game over reached), the full statistics payload is written to a persistent store (database or file, TBD)
-- The stored record includes: session ID, questioner type, player name, timestamp, full `StatisticsData` payload
-- Data survives a server restart
+- A `ResultsRepository` interface with `save(record)` and `findById(sessionId)`
+- An in-memory implementation, used when `DATABASE_URL` is absent, which is also
+  the fake the server tests run against
+- The write happens where `session.winner` flips true in `server/src/app.js`
+- The stored record includes: session ID, questioner type, player name,
+  timestamp, and the full `StatisticsData` payload
+- `GET /api/results/:sessionId` returns that payload, 404 when the id is unknown
+  or the session is not complete, and needs no authentication (the id is the
+  secret)
+- Server tests cover the write, the happy-path read, and the 404
 - Existing API contracts are unchanged
+- Local development and the full test suite need no database
 
 ---
 
-### QUIZ-027 · Choose and integrate a persistence layer
+### QUIZ-027 · Back the results repository with Neon Postgres
 **Type:** Feature | **Priority:** P0
 **Depends on:** QUIZ-026
 
-Decide and implement the storage backend. Options: SQLite (simplest, single-file, no infrastructure), PostgreSQL (if multi-instance deployment is needed), or DynamoDB (if staying AWS/Netlify serverless).
+Swap a durable store in behind the interface QUIZ-026 built. Behaviour does not
+change; the data stops disappearing.
+
+**Value alone:** results survive a restart and a deploy, which is the whole
+point of E5 and what QUIZ-032's link needs to still work tomorrow.
+
+**Store decided 2026-08-29: Neon Postgres**, via the Vercel Marketplace
+(`vercel install neon`, credentials injected as env vars). The original ticket
+led with SQLite; that cannot work here, because production is Vercel and a
+SQLite file sits on an ephemeral per-instance filesystem — it passes every local
+test and loses every row in production. Postgres over Redis because QUIZ-029
+filters by quiz type, player name and date range, and QUIZ-038 aggregates across
+sessions; both are queries, not key lookups. Neon's free tier is 0.5 GB and 100
+compute-hours per project, against records of a few KB.
 
 **Acceptance Criteria:**
-- A migration or seed script creates the required schema
-- `app.js` session result writes go through a repository abstraction (not direct DB calls)
-- Local development works without any cloud dependency (SQLite or Docker Compose)
+- A migration creates the schema: session id as primary key, questioner type,
+  player name, completed timestamp, and the statistics payload as `jsonb`
+- `jsonb` rather than wide typed columns, because `StatisticsData` still changes
+  shape — QUIZ-051 rewrites five of its fields. Filtering uses the real columns
+- A `PostgresResultsRepository` implementing the QUIZ-026 interface, using
+  `@neondatabase/serverless`
+- `DATABASE_URL` selects the implementation; absent, the in-memory one is used
+- No call site changes: `app.js` still talks only to the interface
+- Local development and the test suite still need no database
+- The same server tests pass against both implementations
 
 ---
 
 ### QUIZ-028 · Add `GET /api/results/:sessionId` endpoint
-**Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-026
+**Type:** Feature | **Priority:** P0 | **Status:** ⏭️ Skipped
+
+> **Superseded by QUIZ-026 on 2026-08-29.** An endpoint with no store behind it
+> delivers nothing on its own, and a store with no endpoint cannot be reviewed.
+> They are one vertical slice, so the acceptance criteria below now live in
+> QUIZ-026. The id is retained and never reused.
 
 A public, read-only endpoint that returns the stored statistics for a completed session by its ID. This is the shareable link backbone.
 
@@ -556,7 +620,7 @@ For a hiring context, time pressure is part of the assessment. There is currentl
 
 ### QUIZ-032 · Add a shareable results link on the Game Over screen
 **Type:** Feature | **Priority:** P0
-**Depends on:** QUIZ-028
+**Depends on:** QUIZ-026
 
 After a quiz ends, the candidate should be able to copy a link to share their results with a hiring manager.
 
@@ -846,7 +910,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 | No        |
 | QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 | No        |
-| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 | No        |
+| QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 | Skipped   |
 | QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 | No        |
 | QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 | No        |
 | QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 | No        |

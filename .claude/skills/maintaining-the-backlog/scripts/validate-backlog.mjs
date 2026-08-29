@@ -67,6 +67,33 @@ export function parseTable(text) {
     return rows;
 }
 
+/**
+ * The shape of a layer split: a ticket that exactly one other ticket depends
+ * on, and that depends on nothing itself. That is the bank-then-quiz,
+ * schema-then-endpoint pattern, where the first half can only be verified by
+ * building the second.
+ *
+ * It is a warning, not a failure — the shape is suggestive, not conclusive.
+ * And it misses the other common case entirely: an activity split whose halves
+ * both have several dependents (QUIZ-026/027) looks perfectly normal here.
+ * Only the value test in the skill catches that one.
+ */
+export function layerSplitWarnings(tickets) {
+    const dependents = new Map();
+    for (const ticket of tickets) {
+        for (const dependency of ticket.dependsOn) {
+            dependents.set(dependency, [...(dependents.get(dependency) ?? []), ticket.id]);
+        }
+    }
+
+    return tickets
+        .filter(ticket => ticket.dependsOn.length === 0 && (dependents.get(ticket.id) ?? []).length === 1)
+        .map(ticket =>
+            `${ticket.id}: only ${dependents.get(ticket.id)[0]} depends on this, and it depends on nothing — ` +
+            `possible layer split, check it delivers something usable alone`,
+        );
+}
+
 /** Body status maps onto the table's Complete? column. */
 function expectedCell(status) {
     if (status === 'Done') return 'Yes';
@@ -128,6 +155,8 @@ export function checkBacklog(text) {
     for (const row of rows) {
         if (!byId.has(row.id)) failures.push(`${row.id}: in the summary table with no ticket above`);
     }
+
+    warnings.push(...layerSplitWarnings(tickets));
 
     return { failures, warnings, tickets, rows };
 }
