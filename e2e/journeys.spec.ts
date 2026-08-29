@@ -1,5 +1,6 @@
-import { test, expect, type Page } from '@playwright/test';
-import { loadQuizzes } from './quiz-catalog';
+import { test, expect } from '@playwright/test';
+import { allQuizzes } from './support/quiz-catalog';
+import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate';
 
 /**
  * Two full candidate journeys and one error path.
@@ -9,20 +10,9 @@ import { loadQuizzes } from './quiz-catalog';
  * the statistics, and meeting a broken API.
  */
 
-const quizzes = loadQuizzes();
-const tiered = quizzes.find(q => q.id === 'dsa')!;
-const likert = quizzes.find(q => q.id === 'leadership')!;
 
-async function startQuiz(page: Page, label: string, playerName = 'E2E Candidate') {
-    await page.goto('/');
-    await page.getByRole('button', { name: new RegExp(escapeForRegExp(label)) }).click();
-    await page.getByLabel('Your Name').fill(playerName);
-    await page.getByRole('button', { name: new RegExp(`Begin ${escapeForRegExp(label)}`) }).click();
-}
-
-function escapeForRegExp(text: string): string {
-    return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
+const tiered = allQuizzes.find(q => q.id === 'dsa')!;
+const likert = allQuizzes.find(q => q.id === 'leadership')!;
 
 test('a tiered quiz reports progress, moves MMR, and shows its statistics', async ({ page }) => {
     await startQuiz(page, tiered.label, 'Tiered Candidate');
@@ -44,11 +34,8 @@ test('a tiered quiz reports progress, moves MMR, and shows its statistics', asyn
     // the two readings should not be the same string.
     expect(await feedback.textContent()).not.toBe(afterFirst);
 
-    // Play out the rest.
-    for (let asked = 2; asked < tiered.totalQuestions; asked++) {
-        await page.getByRole('button', { name: 'Next Question' }).click();
-        await page.getByRole('button', { name: /^\(a\)/ }).click();
-    }
+    await page.getByRole('button', { name: 'Next Question' }).click();
+    await playToGameOver(page, tiered);
 
     await expect(page.getByText('Game Over!')).toBeVisible();
     await expect(page.getByText(tiered.gameOverSentence)).toBeVisible();
@@ -60,21 +47,9 @@ test('a tiered quiz reports progress, moves MMR, and shows its statistics', asyn
 test('a Likert survey produces a personality result', async ({ page }) => {
     await startQuiz(page, likert.label, 'Likert Candidate');
 
-    const question = page.getByRole('heading', { level: 3 });
-    const gameOver = page.getByText('Game Over!');
+    await playToGameOver(page, likert);
 
-    for (let asked = 0; asked < likert.totalQuestions + 5; asked++) {
-        if (await gameOver.isVisible()) break;
-
-        const previous = await question.textContent();
-        await page.getByRole('button', { name: /^\(a\)/ }).click();
-        await expect(async () => {
-            if (await gameOver.isVisible()) return;
-            expect(await question.textContent()).not.toBe(previous);
-        }).toPass({ timeout: 15_000 });
-    }
-
-    await expect(gameOver).toBeVisible();
+    await expect(page.getByText('Game Over!')).toBeVisible();
 
     // The result itself, not just the screen: four letters, one per dimension.
     // An empty placeholder here means the server sent no leadershipStyle, which

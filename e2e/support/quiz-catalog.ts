@@ -101,5 +101,20 @@ export function loadQuizzes(): Quiz[] {
     return quizzes.sort((a, b) => a.id.localeCompare(b.id));
 }
 
+/**
+ * The catalog, read once at import. Both specs share this rather than each
+ * calling `loadQuizzes()` into its own `quizzes` const, which is the same
+ * duplication as copying a helper.
+ */
+export const allQuizzes: Quiz[] = loadQuizzes();
+
+/**
+ * Matches any quiz's completion sentence, so a test can assert the whole set on
+ * the page rather than only that its own is present. A mis-wired quiz falls
+ * back to `quizRegistry[0]` and renders the Developer Quiz's sentence, which
+ * "mine is visible" would not catch if both were somehow shown.
+ */
+export const COMPLETION_SENTENCE = /^You completed the /;
+
 /** The fallback every mis-wired quiz lands on: `quizRegistry[0]`. */
 export const DEVELOPER_FALLBACK_SENTENCE = 'You completed the Developer Quiz by answering 10 questions!';

@@ -162,17 +162,56 @@ function testFilesUnder(path) {
     );
 }
 
+/** Helper and constant names defined at the top level of a spec file. */
+export function definitionsIn(source) {
+    const clean = blankNoise(source);
+    const names = new Set();
+
+    for (const match of clean.matchAll(/^(?:export\s+)?(?:async\s+)?function\s+(\w+)/gm)) names.add(match[1]);
+    for (const match of clean.matchAll(/^(?:export\s+)?(?:const|let)\s+(\w+)\s*[:=]/gm)) names.add(match[1]);
+
+    return names;
+}
+
+/**
+ * The same helper defined in two spec files.
+ *
+ * Copying a helper is how a spec file becomes a module nobody maintains: the
+ * two copies drift, and a fix applied to one is silently absent from the other.
+ * The first copy is the moment to move it into the test tree's support module.
+ */
+export function duplicatedHelpers(byFile) {
+    const owners = new Map();
+
+    for (const [file, names] of byFile) {
+        for (const name of names) owners.set(name, [...(owners.get(name) ?? []), file]);
+    }
+
+    return [...owners]
+        .filter(([, files]) => files.length > 1)
+        .map(([name, files]) => `${name}: defined in ${files.length} spec files — ${files.join(', ')}`);
+}
+
 export function main(argv) {
     const paths = argv.slice(2).length ? argv.slice(2) : DEFAULT_PATHS;
     const files = paths.flatMap(testFilesUnder);
 
     const failures = [];
     const warnings = [];
+    const definitions = new Map();
 
     for (const file of files) {
-        const result = checkFile(relative(process.cwd(), file).replace(/\\/g, '/'), readFileSync(file, 'utf8'));
+        const path = relative(process.cwd(), file).replace(/\\/g, '/');
+        const source = readFileSync(file, 'utf8');
+        const result = checkFile(path, source);
         failures.push(...result.failures);
         warnings.push(...result.warnings);
+        definitions.set(path, definitionsIn(source));
+    }
+
+    const duplicates = duplicatedHelpers(definitions);
+    if (duplicates.length) {
+        failures.push(...duplicates.map(entry => `duplicated helper — ${entry}`));
     }
 
     console.log(`Test files: ${files.length}`);

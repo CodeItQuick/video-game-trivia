@@ -22,10 +22,16 @@ When the answer comes back correct, that test asserts nothing at all and passes.
 It has been green since it was written, and it is not testing anything on a run
 where the condition is false.
 
-**Confirmed baseline:** `scripts/validate-tests.mjs` reports **68 branches or
-loops inside test bodies across 7 of 16 test files**, plus 11 more in test-file
-helpers. `work-style-questioner.test.ts` alone has 26. Assume a test file has
-this until measured otherwise; it is the default shape here, not an exception.
+**Confirmed baseline:** `scripts/validate-tests.mjs` reported **68 branches or
+loops inside test bodies across 7 of 16 test files** when this skill was
+written, plus 11 in test-file helpers. `work-style-questioner.test.ts` alone had
+26. Assume a test file has this until measured otherwise; it is the default
+shape here, not an exception.
+
+The same run reports **8 helpers defined in more than one spec file** — `HOST`
+in four, `SESSION` in three, `mountAndFlush`, `mockFetchSuccess`, `startQuiz`
+and `escapeForRegExp` in two each. Copies drift: a fix applied to one is
+silently absent from the other, and neither file admits the other exists.
 
 **The distinction the count cannot make.** Control flow that *drives* the system
 is fine — answering 99 questions needs a loop. Control flow that *decides an
@@ -93,6 +99,12 @@ Check with `node .claude/skills/writing-tests/scripts/validate-tests.mjs`.
   produces twelve named tests, each straight-line, each failing on its own.
 - **A driving loop is a named helper.** `playToGameOver(page, quiz)` reads as one
   step in the test. The same loop inline buries the assertions.
+- **No helper is defined in two spec files.** The second copy is the defect, not
+  the fifth. Two copies drift, and the file that has the stale one still passes.
+- **Helpers live in `<test root>/support/`, not in a spec file.** A spec file
+  holds tests. `e2e/support/quiz-catalog.ts` is the shape: named for its
+  subject, importable, and impossible to copy by accident because importing is
+  easier than retyping.
 
 ## Fixing the four shapes
 
@@ -137,6 +149,36 @@ the computation and the code are wrong in the same way.
 try { parse(bad); expect.fail('should have thrown'); } catch (e) { /* ... */ }
 expect(() => parse(bad)).toThrow(/unparseable/);   // this instead
 ```
+
+## Where helpers live
+
+```
+domain/tests/support/       frontend/test/support/
+server/tests/support/       e2e/support/
+```
+
+One module per subject, named for what it provides rather than for being a
+helper: `quiz-catalog.ts`, `candidate.ts`, `sittings.ts`, `mounting.ts`. A file
+called `helpers.ts` becomes a junk drawer, because nothing is ever the wrong
+place to put something.
+
+**What moves.** Anything a spec file defines that is not a test: driving loops,
+answer strategies, mount wrappers, fetch mocks, shared constants like `HOST`.
+
+**What stays.** A one-line arrangement used by a single test, where naming it
+would cost more than reading it. The test that says what it does in three lines
+does not need a helper.
+
+**The trigger is the second use, not the fifth.** `escapeForRegExp` is nine
+identical lines in two e2e specs; it should have moved the moment the second
+spec wanted it. Waiting for a third means the third is written by copying
+whichever copy was nearest.
+
+**Moving a helper out is not hiding it.** The validator warns on control flow in
+helpers wherever they live — a support module gets read the same way, and a
+conditional that decides an assertion is still a defect there. The reason to
+move is reuse and a spec file that reads as a list of behaviours, never to quiet
+the report.
 
 ## Process
 
@@ -200,3 +242,12 @@ you "fix" it.
 - **Treating the 68 as a cleanup task.** It is a list of places the suite may not
   be testing what it claims. Work it one file at a time, when touching that file
   anyway.
+- **Copying a helper into the second spec that needs it.** It is faster than
+  extracting for exactly as long as it takes the two to diverge. `startQuiz` and
+  `escapeForRegExp` were copied between two e2e specs the day they were written.
+- **Naming the module `helpers.ts`.** Everything qualifies, so everything lands
+  there, and nobody can tell from an import what they are getting. Name it for
+  the subject.
+- **Extracting a helper to quiet a warning.** The warning follows it into
+  `support/`. A conditional that decides an assertion is a defect at any
+  address; move helpers for reuse, fix them for correctness.
