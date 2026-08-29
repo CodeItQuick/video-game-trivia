@@ -31,19 +31,22 @@ anti-cheat and E10 infrastructure are independent and can move at any time.
 
 ## Order
 
-1. **CI (QUIZ-044).** There are now four validators — `validate-skill`,
-   `validate-quiz`, `validate-ledger`, `generate-citations --check` — and none
-   runs unless someone remembers. A gate that only fires by hand decays to
-   prose. This is what makes every later skill real.
-2. **Prove `adding-a-quiz` on Leadership (QUIZ-017 + QUIZ-025).** Not on Code
+> **Amended 2026-08-29:** CI (QUIZ-044) was the original step 1 and is now
+> skipped by decision — not wanted yet. The reasoning below still stands as the
+> argument for picking it up later: four validators exist and none runs unless
+> someone remembers, so until CI lands the gates are only as good as the habit
+> of running them. Revisit when more than one person commits, or when a missed
+> gate costs something.
+
+1. **Prove `adding-a-quiz` on Leadership (QUIZ-017 + QUIZ-025).** Not on Code
    Quality, which is already built. Leadership is the hardest remaining case, a
    Likert variant reusing `MBTIQuestioner` scoring, so it finds gaps a fourth
    multiple-choice quiz never would. The skill has never been run on a new quiz.
-3. **The storage decision (QUIZ-026/027).** A one-off architectural choice, not
+2. **The storage decision (QUIZ-026/027).** A one-off architectural choice, not
    skill material. Brainstorm it, write it up, then implement. The repository
    abstraction QUIZ-027 asks for is where most of the "fix the architecture"
    instinct should land.
-4. **Endpoints, then pages, extracting a skill at the third instance.**
+3. **Endpoints, then pages, extracting a skill at the third instance.**
    QUIZ-028, 029, 035, 038 and 041 are all "add a Fastify endpoint with tests."
    QUIZ-032, 036, 037, 041 and 042 are all "add a frontend page fed by an
    endpoint." Do two of each by hand; at the third, run

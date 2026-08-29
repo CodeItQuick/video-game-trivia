@@ -626,7 +626,10 @@ A line chart showing MMR score over time across the player's quiz history, broke
 ---
 
 ### QUIZ-044 · Set up a CI pipeline with test and build gates
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+
+> **Skipped 2026-08-29.** Not wanted yet. Revisit when more than one person
+> commits, or when a validator gate is missed in review often enough to hurt.
 
 There is currently no automated CI. PRs can merge with broken tests or a failing TypeScript build.
 
@@ -712,7 +715,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-041 | Implement User Profile page with real data | E9 User Profile | P2 | No        |
 | QUIZ-042 | Add MMR trend chart to User Profile | E9 User Profile | P3 | No        |
 | QUIZ-043 | Add environment config for API host addresses | E10 Infrastructure | P1 | No        |
-| QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 | No        |
+| QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 | Skipped   |
 | QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 | No        |
 | QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 | No        |
 | QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | No        |
