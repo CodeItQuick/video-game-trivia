@@ -74,6 +74,18 @@ pass can still be unreachable because nothing registered it.
 
 (*Both neighbours need the mirrored row added; propose it, do not apply it.*)
 
+## The seam with `maintaining-the-backlog`
+
+| This skill | `maintaining-the-backlog` |
+|---|---|
+| Is the quiz wired end to end? | Is the ticket's status true? |
+| `domain/`, `frontend/`, `server/` | `jira.md` only |
+| Changes the code | Reads the code to check a claim |
+| `scripts/validate-quiz.mjs` | `.claude/skills/maintaining-the-backlog/scripts/validate-backlog.mjs` |
+
+This skill marks its own ticket done as the last step of a build. Reconciling
+tickets nobody updated, and filing new ones, belongs to the other.
+
 ## Scope
 
 **In:** any quiz served by a `QuestionerType`, tiered or Likert, from the bank
