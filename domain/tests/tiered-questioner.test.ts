@@ -1,6 +1,16 @@
 import { describe, it, expect } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/tiered-questioner.js';
 import { indicesOtherThan } from './support/games.js';
+import {
+    climb,
+    correctAnswerSlotCounts,
+    drawStems,
+    fall,
+    orderingTable,
+    questionerWithNamedTiers,
+    tierQuestions,
+    TIER_LABELS,
+} from './support/tiers.js';
 
 const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
     Array.from({ length: n }, (_, i) => ({
@@ -96,6 +106,70 @@ describe('TieredQuestioner', () => {
         const draws = Array.from({ length: 20 }, () => q.displayQuestionAndAnswers().slice(1, 5).sort());
 
         expect(draws).toEqual(draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']));
+    });
+
+    it('offers every ordering of the four displayed answers, and no others', () => {
+        // The table decides which slot the correct answer lands in. A corrupted
+        // or missing row biases that, which is an anti-cheat property and not
+        // just a shuffle: a candidate who learns "c is usually third" scores
+        // without knowing anything.
+        const table = orderingTable();
+
+        expect(table).toHaveLength(24);
+        expect(table.map(row => [...row].sort((a, b) => a - b)))
+            .toEqual(table.map(() => [0, 1, 2, 4]));
+    });
+
+    it('lands the correct answer in each display slot equally often', () => {
+        expect(correctAnswerSlotCounts()).toEqual([6, 6, 6, 6]);
+    });
+
+    it('draws each difficulty from its own pool', () => {
+        const q = questionerWithNamedTiers();
+
+        const easy = q.displayQuestionAndAnswers()[0];
+        climb(q, 1);
+        const medium = q.displayQuestionAndAnswers()[0];
+        climb(q, 1);
+        const hard = q.displayQuestionAndAnswers()[0];
+        climb(q, 1);
+        const extreme = q.displayQuestionAndAnswers()[0];
+
+        expect([easy, medium, hard, extreme].map(stem => stem.split(' ')[0]))
+            .toEqual(['easy', 'medium', 'hard', 'extreme']);
+    });
+
+    it('climbs and falls through every difficulty in turn', () => {
+        // The ladder was only tested one rung up. A wrong mapping in the middle
+        // would strand a candidate at a difficulty that does not match them.
+        const climbing = questionerWithNamedTiers(1);
+        expect(climb(climbing, 3)).toEqual(['medium', 'hard', 'extreme']);
+
+        const falling = questionerWithNamedTiers(1);
+        climb(falling, 3);
+        expect(fall(falling, 3)).toEqual(['hard', 'medium', 'easy']);
+    });
+
+    it('never serves the same question twice', () => {
+        const q = questionerWithNamedTiers(20);
+        const stems = drawStems(q, 20);
+
+        expect(new Set(stems).size).toBe(20);
+    });
+
+    it('goes blank once a difficulty pool is exhausted', () => {
+        const q = new TieredQuestioner(
+            tierQuestions('easy', 1), tierQuestions('medium', 1),
+            tierQuestions('hard', 1), tierQuestions('extreme', 1), TIER_LABELS,
+        );
+        q.displayQuestionAndAnswers();
+
+        expect(q.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+    });
+
+    it('reports the default mmr before any question is asked', () => {
+        expect(questionerWithNamedTiers().getCurrentQuestionMmr()).toBe(100);
+        expect(questionerWithNamedTiers().getCurrentQuestionTags()).toEqual([]);
     });
 
     it('answer() returns isCorrect true when correct answer position is chosen', () => {
