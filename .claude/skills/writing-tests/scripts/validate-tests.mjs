@@ -46,7 +46,14 @@ export function blankNoise(source) {
         .replace(/"(?:\\.|[^"\\\n])*"/g, match => match.replace(/[^\n]/g, ' '));
 }
 
-/** The span of the callback body that starts after `from`. */
+/**
+ * The span of the body that starts after `from`.
+ *
+ * `from` must already be past the parameter list. A TypeScript parameter can
+ * carry an object type — `(ordered: ReadonlyArray<{ factor: string }>)` — and
+ * taking the first `{` after the function name lands inside that annotation
+ * instead of the body, which silently exempts the whole helper.
+ */
 function bodyAfter(source, from) {
     const open = source.indexOf('{', from);
     if (open === -1) return null;
@@ -61,12 +68,38 @@ function bodyAfter(source, from) {
 
 const lineOf = (source, index) => source.slice(0, index).split('\n').length;
 
-function findAll(source, starter) {
+/** Index just past the parameter list whose `(` is at or after `from`. */
+function afterParams(source, from) {
+    const open = source.indexOf('(', from);
+    if (open === -1) return from;
+
+    let depth = 0;
+    for (let i = open; i < source.length; i++) {
+        if (source[i] === '(') depth++;
+        else if (source[i] === ')' && --depth === 0) return i + 1;
+    }
+    return from;
+}
+
+/**
+ * An expression-bodied arrow has no braces, so its span runs to the end of the
+ * statement. Falling through to the next `{` in the file would invent a span
+ * covering unrelated code — and a bogus helper span that swallowed a test would
+ * hide real failures rather than report them.
+ */
+function expressionSpan(source, from) {
+    const end = source.indexOf(';', from);
+    return { start: from, end: end === -1 ? source.length : end };
+}
+
+function findAll(source, starter, { skipParams = false, arrowBody = false } = {}) {
     const spans = [];
     const pattern = new RegExp(starter, 'g');
 
     for (const match of source.matchAll(pattern)) {
-        const body = bodyAfter(source, match.index);
+        const from = skipParams ? afterParams(source, match.index) : match.index + match[0].length;
+        const nextBrace = source.slice(from).match(/^[\s=>]*\{/);
+        const body = arrowBody && !nextBrace ? expressionSpan(source, from) : bodyAfter(source, from);
         if (body) spans.push({ ...body, line: lineOf(source, match.index) });
     }
     return spans;
@@ -93,7 +126,16 @@ export function checkFile(path, source) {
 
     // `it(` and `test(`, but not `test.describe(` — a describe is a container.
     const tests = findAll(clean, '\\b(?:it|test)(?:\\.(?:only|skip|fixme))?\\s*\\(');
-    const helpers = findAll(clean, '\\b(?:async\\s+)?function\\s+\\w+\\s*\\([^)]*\\)');
+    // Both helper shapes, and an optional type annotation before the `=`.
+    // Without arrow consts, moving a ternary into `const choose = q => ...`
+    // hides it from this report entirely rather than demoting it to a warning;
+    // without the annotation, `const choose: Strategy = q => ...` does the same.
+    const ASSIGNED = '\\b(?:const|let)\\s+\\w+\\s*(?::[^=\\n]+)?=\\s*(?:async\\s*)?';
+    const helpers = [
+        ...findAll(clean, '\\b(?:async\\s+)?function\\s+\\w+\\s*', { skipParams: true }),
+        ...findAll(clean, `${ASSIGNED}(?=\\()`, { skipParams: true, arrowBody: true }),
+        ...findAll(clean, `${ASSIGNED}\\w+\\s*=>`, { arrowBody: true }),
+    ];
 
     for (const span of tests) {
         for (const hit of hitsIn(clean, span, [])) {
