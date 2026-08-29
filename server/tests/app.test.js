@@ -130,39 +130,52 @@ describe('API endpoints', () => {
             expect(body.currentPlayerMMR).toBeGreaterThan(0);
         });
 
-        it('returns questionReview with question text and answers when answer is wrong', async () => {
-            // answer_idx=1 maps to index 0 internally, which is never the correct index 2
+        // Answer order is shuffled per question, so whether answer_idx=1 is
+        // correct varies between runs. These assertions are the ones that hold
+        // either way: app.js builds questionReview for every answer, right or
+        // wrong. Anything that depends on correctness needs a fixed input, not
+        // a condition around the assertion.
+        it('returns questionReview with the question text and answers', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
             const body = JSON.parse(res.body);
-            if (body.correctAnswer === false || body.correctAnswer === 'partial') {
-                expect(typeof body.questionReview.questionText).toBe('string');
-                expect(body.questionReview.questionText.length).toBeGreaterThan(0);
-                expect(Array.isArray(body.questionReview.answers)).toBe(true);
-                expect(body.questionReview.answers.length).toBeGreaterThan(0);
-                expect(typeof body.questionReview.correctAnswerIndex).toBe('number');
-                expect(body.questionReview.userAnswerIndex).toBe(0);
-            }
+
+            expect(typeof body.questionReview.questionText).toBe('string');
+            expect(body.questionReview.questionText.length).toBeGreaterThan(0);
+            expect(Array.isArray(body.questionReview.answers)).toBe(true);
+            expect(body.questionReview.answers.length).toBeGreaterThan(0);
+            expect(typeof body.questionReview.correctAnswerIndex).toBe('number');
+            expect(body.questionReview.userAnswerIndex).toBe(0);
         });
 
-        it('returns questionReview when the answer is correct too, so the explanation can be shown', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        it('returns an explanation on questionReview when the bank carries one', async () => {
+            // The developer bank has no explanations at all, so this cannot be
+            // shown with the default session: the old version asserted a string
+            // behind an `if` that was usually false, and would have failed the
+            // moment the condition was removed. software_testing explains every
+            // question.
+            const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=software-testing' });
+            const explainedSessionId = JSON.parse(startRes.body).sessionId;
+            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${explainedSessionId}&playerOne=Evan` });
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${explainedSessionId}` });
+
+            const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${explainedSessionId}&answer_idx=1` });
             const body = JSON.parse(res.body);
-            if (body.correctAnswer === true) {
-                expect(body.questionReview).not.toBeNull();
-                expect(typeof body.questionReview.explanation).toBe('string');
-            }
+
+            expect(body.questionReview).not.toBeNull();
+            expect(typeof body.questionReview.explanation).toBe('string');
+            expect(body.questionReview.explanation.length).toBeGreaterThan(0);
         });
 
         it('returns a citations array on questionReview, empty for an unresearched bank', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
             const body = JSON.parse(res.body);
-            if (body.questionReview) {
-                // This session runs the developer bank, which is in no ledger.
-                // The field must still be present: an absent array and an empty
-                // one mean different things to the client.
-                expect(Array.isArray(body.questionReview.citations)).toBe(true);
-                expect(body.questionReview.citations).toEqual([]);
-            }
+
+            // This session runs the developer bank, which is in no ledger. The
+            // field must still be present: an absent array and an empty one
+            // mean different things to the client.
+            expect(body.questionReview).not.toBeNull();
+            expect(Array.isArray(body.questionReview.citations)).toBe(true);
+            expect(body.questionReview.citations).toEqual([]);
         });
 
         it('returns an error payload when answer_idx is out of range', async () => {
@@ -272,14 +285,22 @@ describe('API endpoints', () => {
             expect(JSON.parse(res.body).reviews).toEqual([]);
         });
 
-        it('returns one review per answered question, in answer order', async () => {
+        /** Plays `count` questions and returns the stems in the order asked. */
+        async function answerQuestions(count) {
             const stems = [];
-            for (let i = 0; i < 3; i++) {
-                const asked = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
-                stems.push(JSON.parse(asked.body).question[0]);
+
+            for (let asked = 0; asked < count; asked++) {
+                const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+                stems.push(JSON.parse(question.body).question[0]);
                 await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
                 await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
             }
+
+            return stems;
+        }
+
+        it('returns one review per answered question, in answer order', async () => {
+            const stems = await answerQuestions(3);
 
             const res = await app.inject({ method: 'GET', url: `/api/question-history?session_id=${sessionId}` });
             const { reviews } = JSON.parse(res.body);
