@@ -1,6 +1,6 @@
 ---
 name: verifying-tests
-description: Use when asking whether the tests actually verify anything — running coverage or mutation testing, reading a coverage report, deciding what an untested file or a surviving mutant means, or before trusting a module you are about to change. Also use when a suite is green and a bug shipped anyway, or when someone proposes a coverage target.
+description: Use when asking whether the tests actually verify anything, and to close the gaps it finds — running coverage or mutation testing, reading a coverage report, deciding what an untested file or a surviving mutant means, then writing the missing tests. Also use before trusting a module you are about to change, when a suite is green and a bug shipped anyway, or when someone proposes a coverage target.
 ---
 
 # Verifying Tests
@@ -25,11 +25,20 @@ Coverage graded that file green for as long as it existed.
 | `domain` logic-only statements | 88.1% across 22 files |
 | `domain/src/statistics.ts` | 3.92% statements, 0% branches |
 | `leadership-questioner.ts` mutation score | 62.93% — 129 killed, 43 survived, 33 uncovered |
-| `work-style-questioner.ts` | 96% statements, but 68.18% mutation — 27 survivors |
+| `work-style-questioner.ts` before | 96% statements, but 68.18% mutation — 27 survivors |
+| `work-style-questioner.ts` after | 78.79% mutation — 16 survivors, from four tests |
 | Mutation cost | 6 to 11 seconds for one file |
 
 The second questioner is the sharper illustration: its tests were rewritten the
-same day, it covers 96% of statements, and a third of its mutants still live.
+same day, it covers 96% of statements, and a third of its mutants still lived.
+Four tests moved it eleven points — not by chasing mutants, but by asserting
+four behaviours nobody had written down: the full Likert scale rather than its
+endpoints, a blank display once the sitting is exhausted, an empty category
+before the first question, and that a shuffle returns a permutation rather than
+merely the same set.
+
+Always quote the pair. A score alone says nothing about whether the tests you
+wrote were worth writing.
 
 **The headline is inflated and should not be quoted.** 62 of the 83 files in
 `domain`'s coverage report are question banks: arrays of literals that any suite
@@ -201,14 +210,36 @@ The remaining survivors split into missing tests — the `?? ''` answer fallback
 assert the order varies and holds the same set, but never that a shuffle
 produces a valid permutation.
 
-### 4. Stop
+### 4. Write the missing tests
 
-Report the numbers and the classified survivors, and **wait**. Do not write the
-tests in the pass that found the gaps.
+**This is part of the run, not a follow-up.** A survivor list handed over
+without tests is half the job: the reader has to reconstruct the classification
+before they can act on it, and by then the run has gone cold.
 
-The default outcome is a list. Adding tests changes what the suite guarantees,
-and a test written to kill a specific mutant is exactly the kind that should be
-read slowly.
+Write tests for the **missing test** and **unspecified** buckets only.
+
+- **Equivalent** gets nothing. There is no test to write.
+- **Dead code** gets nothing either — see the stop below.
+
+Write the test the behaviour deserves, then check the mutant died. Aiming at the
+mutant produces a test that asserts an implementation detail: it goes green, the
+score rises, and nobody is better off.
+
+An **unspecified** survivor needs the decision before the test. Say what the
+behaviour should be, get agreement, then write it. Do not let the mutation
+report choose.
+
+Then re-run the suite and the mutation, and report the score before and after.
+
+### 5. Stop before changing production code
+
+Tests are additive; deleting code is not. Report the **dead code** survivors and
+**wait**, with one line each on what has no reader and why.
+
+Deleting is the right fix for them and a test would be the wrong one — freezing
+in place something that should not exist. But it is a change to the system, not
+to its tests, and it belongs to whoever owns that code. File it (QUIZ-057 is the
+example) rather than doing it inside a testing pass.
 
 ## Common Mistakes
 
@@ -236,3 +267,9 @@ read slowly.
 - **Treating dead code as a missing test.** Two survivors here were unread
   values and an unreachable guard. A test would have frozen both in place; the
   fix is deletion.
+- **Stopping at the survivor list.** The first run of this skill reported 27
+  survivors and wrote nothing, which left the reader to redo the classification
+  before they could act. Classify *and* write the tests; stop only at the code
+  changes.
+- **Reporting a score without the before and after.** "68.18%" says nothing on
+  its own. The pair says whether the tests you just wrote were worth writing.

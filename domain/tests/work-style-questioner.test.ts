@@ -27,6 +27,17 @@ describe('interleaveByFactor', () => {
             .toEqual([...new Set(workStyleBank.map(q => q.question))].sort());
     });
 
+    it('returns a permutation of the bank, not just the same set', () => {
+        // Set equality above would hold even if a question were dropped and
+        // another duplicated, or if a slot came back undefined. The multiset is
+        // what a shuffle actually promises.
+        const ordered = interleaveByFactor(workStyleBank);
+
+        expect(ordered).not.toContain(undefined);
+        expect(ordered.map(q => q.question).sort())
+            .toEqual(workStyleBank.map(q => q.question).sort());
+    });
+
     it('leaves the bank untouched', () => {
         const before = workStyleBank.map(q => q.question).join('|');
         interleaveByFactor(workStyleBank);
@@ -60,9 +71,33 @@ describe('WorkStyleQuestioner', () => {
 
         const displayed = questioner.displayQuestionAndAnswers();
         expect(displayed).toHaveLength(7);
-        expect(displayed[1]).toBe('Strongly Disagree');
-        expect(displayed[5]).toBe('Strongly Agree');
         expect(displayed[6]).toBe('');
+    });
+
+    it('shows all five scale labels, in order', () => {
+        // The middle three were unasserted, so nothing checked that the scale
+        // reads Disagree, Neutral, Agree between its endpoints.
+        const displayed = new WorkStyleQuestioner().displayQuestionAndAnswers();
+
+        expect(displayed.slice(1, 6)).toEqual([
+            'Strongly Disagree', 'Disagree', 'Neutral', 'Agree', 'Strongly Agree',
+        ]);
+    });
+
+    it('goes completely blank once the sitting is exhausted', () => {
+        const questioner = new WorkStyleQuestioner();
+        playSitting(questioner, neutral);
+
+        // Every slot, not just the question: the UI renders the whole tuple.
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+    });
+
+    it('reports no category and no tags before the first question', () => {
+        const questioner = new WorkStyleQuestioner();
+
+        expect(questioner.getCurrentCategory()).toBe('');
+        expect(questioner.getCurrentQuestionTags()).toEqual([]);
+        expect(questioner.displayCategory()).toBe('Work Style');
     });
 
     it('serves 99 distinct questions then runs dry', () => {
