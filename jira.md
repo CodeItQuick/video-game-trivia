@@ -728,6 +728,45 @@ Currently the full question and all answers (including the correct one, as posit
 
 ---
 
+### QUIZ-053 · Ignore a second answer click while the first is in flight
+**Type:** Bug | **Priority:** P1
+**Discovered by:** QUIZ-052
+
+`answerQuestion` in `frontend/src/features/gameplay/GamePlay.vue:67` awaits the
+API call with no in-flight guard, and the answer buttons stay enabled the whole
+time. A second click during that window submits a second answer.
+
+On an auto-advancing quiz this is worst, because the handler continues into
+`endTurn()` and `askQuestion()` and the options are replaced in place. The second
+click therefore lands on the *next* question, in the same screen position, before
+the candidate has read it. One double-click answers two questions.
+
+That is not a rendering nuisance. On a scored quiz the candidate loses a question
+they never saw; on a Likert survey it silently skews a factor score, and the
+result is a profile an employer may act on. `mbti` (24), `leadership` (24) and
+`work-style` (99) all auto-advance, and `work-style` has the most exposure.
+
+Found while writing the QUIZ-052 smoke tests: the suite had to wait for the
+question text to change between clicks, because clicking as fast as Playwright
+can finished a 24-question sitting in fewer than 24 clicks.
+
+The codebase already has the pattern to copy — `GameLobby.vue` disables its CTA
+with `:disabled="loadingQuizId === quiz.id"` while a game is being created.
+
+**Acceptance Criteria:**
+- A second click is ignored while an answer request is in flight, for both
+  answer styles
+- The answer buttons are visibly disabled during that window, so the state is
+  legible rather than silent
+- Applies to the auto-advance path specifically: no answer is submitted between
+  `endTurn()` and the next question rendering
+- A Playwright test clicks the same option twice in rapid succession and asserts
+  exactly one question was answered
+- The QUIZ-052 helpers keep their wait on the question text changing; the guard
+  makes the race harmless but the wait is still what makes the test honest
+
+---
+
 ### QUIZ-040 · Add server-side per-question time enforcement
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-031
@@ -950,3 +989,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
+| QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | No        |

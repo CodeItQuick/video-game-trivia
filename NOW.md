@@ -6,7 +6,7 @@
 
 **Then:** endpoints and pages, extracting a skill at the third instance of each.
 
-**On the radar:** QUIZ-026/027 (storage) — QUIZ-027 needs a Neon account, so it waits; QUIZ-026 is the in-memory slice and needs no signup. QUIZ-051 before the next Likert quiz.
+**On the radar:** QUIZ-027 (Neon) when you want to open the account. QUIZ-053 (double-click answers two questions) before real candidates sit a survey. QUIZ-051 before the next Likert quiz.
 
 **Not doing:** CI (QUIZ-044, skipped). Separate test, architecture, or UI/UX tracks — those ride along with the tickets above.
 
