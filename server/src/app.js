@@ -12,7 +12,7 @@ const fastify = Fastify({
 })
 
 // Register the @fastify/cors plugin (dev only, restricted to the local frontend)
-if (process.env.NODE_ENV.trim() === 'dev') {
+if ((process.env.NODE_ENV ?? '').trim() === 'dev') {
     fastify.register(FastifyCors, {
         origin: 'http://localhost:5173',
     });
