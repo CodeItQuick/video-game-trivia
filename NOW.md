@@ -6,6 +6,8 @@
 
 **Then:** QUIZ-028, then endpoints and pages, extracting a skill at the third instance of each.
 
+**On the radar:** QUIZ-052 (Playwright e2e) — pull it forward if hand-clicking twelve quizzes keeps costing time. QUIZ-051 before the next Likert quiz.
+
 **Not doing:** CI (QUIZ-044, skipped). Separate test, architecture, or UI/UX tracks — those ride along with the tickets above.
 
 <!-- Keep this under ten lines. Full reasoning: docs/notes/2026-08-29-backlog-sequencing.md -->
