@@ -2,11 +2,11 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-026/027, the storage decision nine tickets are blocked on.
+**Next:** QUIZ-052, Playwright e2e against the dev servers.
 
-**Then:** QUIZ-028, then endpoints and pages, extracting a skill at the third instance of each.
+**Then:** endpoints and pages, extracting a skill at the third instance of each.
 
-**On the radar:** QUIZ-052 (Playwright e2e) — pull it forward if hand-clicking twelve quizzes keeps costing time. QUIZ-051 before the next Likert quiz.
+**On the radar:** QUIZ-026/027 (storage) — QUIZ-027 needs a Neon account, so it waits; QUIZ-026 is the in-memory slice and needs no signup. QUIZ-051 before the next Likert quiz.
 
 **Not doing:** CI (QUIZ-044, skipped). Separate test, architecture, or UI/UX tracks — those ride along with the tickets above.
 
