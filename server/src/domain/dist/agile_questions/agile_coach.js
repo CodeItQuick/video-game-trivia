@@ -10,7 +10,7 @@ const agileCoachQuestions = [
         e: 'It counts the features shipped each quarter across all the teams',
         f: 'It gauges pipeline efficiency rather than delivery performance itself',
         mmr: 350,
-        tags: ['DORA']
+        tags: ['DORA', 'Measurement']
     },
     {
         question: 'Your DORA lead time looks fine but the Kanban board shows work stuck for days. Why both?',
@@ -32,7 +32,7 @@ const agileCoachQuestions = [
         e: 'The team lacks an agreement to keep retrospective discussion confidential',
         f: 'The team is high-performing, and open conflict has naturally disappeared',
         mmr: 350,
-        tags: ['Team Health']
+        tags: ['Team Health', 'Facilitation']
     },
     {
         question: 'A sponsor wants a fixed date and scope for a twelve-month programme. What do you cite?',
@@ -43,7 +43,7 @@ const agileCoachQuestions = [
         e: 'A method for calculating the contingency reserve to hold per phase',
         f: 'A way of visualising capacity uncertainty during sprint planning',
         mmr: 350,
-        tags: ['Estimation']
+        tags: ['Estimation', 'Measurement']
     },
     {
         question: 'A team says its blocker is "we do not trust each other." Is that an impediment to remove?',
@@ -65,7 +65,7 @@ const agileCoachQuestions = [
         e: 'Cumulative points completed across the release are still rising',
         f: 'Planned and actual delivery dates are diverging across recent sprints',
         mmr: 350,
-        tags: ['Kanban']
+        tags: ['Kanban', 'Flow']
     },
     {
         question: 'A team boasts of a 2% change failure rate but takes a day to recover. What is the picture?',
@@ -76,7 +76,7 @@ const agileCoachQuestions = [
         e: 'MTTR covers infrastructure only, so it does not reflect their deployments',
         f: 'Change failure rate belongs to security and MTTR to the SRE team',
         mmr: 350,
-        tags: ['DORA']
+        tags: ['DORA', 'Measurement']
     },
     {
         question: 'What are the five dysfunctions of a team (Lencioni) and how do they affect agile delivery?',
@@ -87,7 +87,7 @@ const agileCoachQuestions = [
         e: 'Five anti-patterns specific to distributed teams collaborating remotely',
         f: 'A model for diagnosing the performance of individuals within a team',
         mmr: 350,
-        tags: ['Team Health']
+        tags: ['Team Health', 'Fundamentals']
     },
     {
         question: 'A team keeps pulling in stories nobody understands, then stalls mid-sprint. What is absent?',
@@ -98,7 +98,7 @@ const agileCoachQuestions = [
         e: 'A rule applying to epics, as distinct from individual user stories',
         f: 'A mandatory artefact, since only the Definition of Done is optional',
         mmr: 350,
-        tags: ['Scrum']
+        tags: ['Scrum', 'Facilitation']
     },
     {
         question: 'You need to order sixty roadmap items nobody has analysed. Points would take days. Alternative?',
@@ -109,7 +109,7 @@ const agileCoachQuestions = [
         e: 'A Kanban-only method for items that resist being split into stories',
         f: 'Accept that estimate accuracy is determined by how large the team is',
         mmr: 350,
-        tags: ['Estimation']
+        tags: ['Estimation', 'Flow']
     }
 ];
 exports.default = agileCoachQuestions;

@@ -8,7 +8,7 @@ const enterpriseCoachQuestions = [
         e: 'A waterfall model with sprint ceremonies bolted onto its existing phases',
         f: 'A procurement framework mandated for large public sector contracts',
         mmr: 400,
-        tags: ['Scaling']
+        tags: ['Scaling', 'Fundamentals']
     },
     {
         question: 'A leader asks why ten teams should lose two days to plan together. Your justification?',
@@ -19,7 +19,7 @@ const enterpriseCoachQuestions = [
         e: 'It replaces the Scrum of Scrums that would otherwise run weekly',
         f: 'It allocates the available story points across the value streams',
         mmr: 400,
-        tags: ['Scaling']
+        tags: ['Scaling', 'Facilitation']
     },
     {
         question: 'You want a modular architecture but the org is three siloed functional departments. Prediction?',
@@ -41,7 +41,7 @@ const enterpriseCoachQuestions = [
         e: 'Adopt SAFe, since feature teams exist only within that framework',
         f: 'Keep component teams, whose technical output is the higher quality',
         mmr: 400,
-        tags: ['Scaling']
+        tags: ['Scaling', 'Flow']
     },
     {
         question: 'Teams ship everything asked of them but nobody can say whether it helped. What is missing?',
@@ -63,7 +63,7 @@ const enterpriseCoachQuestions = [
         e: 'SAFe, because LeSS requires teams to be physically co-located',
         f: 'SAFe, because LeSS is licensed commercially and SAFe is open',
         mmr: 400,
-        tags: ['Scaling']
+        tags: ['Scaling', 'Fundamentals']
     },
     {
         question: 'Standups happen, boards exist, and managers use both to track individuals. What is this?',
@@ -74,7 +74,7 @@ const enterpriseCoachQuestions = [
         e: 'A technical anti-pattern where testing is dropped to raise velocity',
         f: 'Continuous deployment adopted before the training had been completed',
         mmr: 400,
-        tags: ['Agile Principles']
+        tags: ['Agile Principles', 'Facilitation']
     },
     {
         question: 'A director proposes ranking every team by velocity each month. What do you tell them?',

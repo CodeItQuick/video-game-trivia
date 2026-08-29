@@ -8,7 +8,7 @@ const staffQuestions = [
         e: 'Renegotiating committed-use discounts with the cloud provider',
         f: 'Charging cloud spend back to the individual engineers who provisioned it',
         mmr: 400,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Observability']
     },
     {
         question: 'A pod is being OOMKilled repeatedly while a neighbour just runs slowly. What explains the different outcomes?',
@@ -19,7 +19,7 @@ const staffQuestions = [
         e: 'The neighbour set requests equal to limits, which disables enforcement',
         f: 'CPU overuse evicts a pod while memory overuse merely slows it down',
         mmr: 400,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Reliability']
     },
     {
         question: 'Your failover has never been exercised outside a planning document. What discipline would change that?',
@@ -63,7 +63,7 @@ const staffQuestions = [
         e: 'A policy applied to non-admin users, since admins are trusted by definition',
         f: 'Replacing RBAC with a policy engine that supersedes it in modern clusters',
         mmr: 400,
-        tags: ['Kubernetes']
+        tags: ['Kubernetes', 'Automation']
     },
     {
         question: 'Product teams keep filing tickets asking your team to deploy for them. What should change?',
@@ -107,7 +107,7 @@ const staffQuestions = [
         e: 'Whether the workload is stateful, since the choice is moot for stateless ones',
         f: 'Whether the managed version would outperform a self-hosted cluster anyway',
         mmr: 400,
-        tags: ['Cloud Native']
+        tags: ['Cloud Native', 'Reliability']
     }
 ];
 
