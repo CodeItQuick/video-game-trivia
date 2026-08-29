@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/tiered-questioner.js';
+import { indicesOtherThan } from './support/games.js';
 
 const makeStubs = (n: number, mmr: number = 100): RawQuestion[] =>
     Array.from({ length: n }, (_, i) => ({
@@ -89,10 +90,12 @@ describe('TieredQuestioner', () => {
 
     it('displayQuestionAndAnswers() offers a, b, c and e, never d or f', () => {
         const q = makeQuestioner();
-        for (let i = 0; i < 20; i++) {
-            const offered = q.displayQuestionAndAnswers().slice(1, 5);
-            expect(offered.sort()).toEqual(['correct', 'wrong1', 'wrong2', 'wrong3']);
-        }
+
+        // Twenty draws, because the four are shuffled: one draw could pass by
+        // luck. Asserting the whole set at once names the draw that differed.
+        const draws = Array.from({ length: 20 }, () => q.displayQuestionAndAnswers().slice(1, 5).sort());
+
+        expect(draws).toEqual(draws.map(() => ['correct', 'wrong1', 'wrong2', 'wrong3']));
     });
 
     it('answer() returns isCorrect true when correct answer position is chosen', () => {
@@ -147,9 +150,12 @@ describe('TieredQuestioner', () => {
         q.displayQuestionAndAnswers();
         const ordering = q.getCurrentAnswerOrdering();
         const correctIdx = ordering.indexOf(2);
-        for (let guess = 0; guess < 4; guess++) {
-            if (guess === correctIdx) continue;
-            expect(q.answer(guess)).toEqual({ isCorrect: false, partialCredit: 0 });
-        }
+        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+
+        const scored = wrongGuesses.map(guess => ({ guess, ...q.answer(guess) }));
+
+        expect(scored).toEqual(
+            wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
+        );
     });
 });

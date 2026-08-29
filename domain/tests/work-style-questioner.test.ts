@@ -2,74 +2,16 @@ import { describe, it, expect } from 'vitest';
 import { interleaveByFactor, WorkStyleQuestioner } from '../src/work-style-questioner.js';
 import { workStyleBank } from '../src/work_style_questions/index.js';
 import { WORK_STYLE_FACTORS, WORK_STYLE_FACTOR_LABELS } from '../src/work_style_questions/work-style-question.js';
+import { factorsPerWindow, adjacentRepeatsAcross, distinctOrderings } from "./support/interleaving.js";
+import {
+    everyFactorAt, playSitting, favourTheFactor, opposeTheFactor, neutral,
+    aboveTheScale, belowTheScale, favourPatienceOnly,
+} from "./support/sittings.js";
 
 const SITTING = 99;
 const FACTORS = 9;
 const WINDOWS = SITTING / FACTORS;
 
-/** Every factor a sitting scores, all at the same value. */
-function everyFactorAt(score: number): Record<string, number> {
-    return Object.fromEntries(WORK_STYLE_FACTORS.map(factor => [factor, score]));
-}
-
-/** Distinct factors in each consecutive window of nine, in order. */
-function factorsPerWindow(ordered: ReadonlyArray<{ factor: string }>): number[] {
-    const counts: number[] = [];
-
-    for (let start = 0; start < ordered.length; start += FACTORS) {
-        counts.push(new Set(ordered.slice(start, start + FACTORS).map(q => q.factor)).size);
-    }
-    return counts;
-}
-
-/** Where a factor repeats back to back, as `index:factor`, across N orderings. */
-function adjacentRepeatsAcross(attempts: number): string[] {
-    const repeats: string[] = [];
-
-    for (let attempt = 0; attempt < attempts; attempt++) {
-        const ordered = interleaveByFactor(workStyleBank);
-        for (let i = 1; i < ordered.length; i++) {
-            const previous = ordered[i - 1]?.factor;
-            const current = ordered[i]?.factor;
-            repeats.push(...(current === previous ? [`attempt ${attempt}, index ${i}: ${current}`] : []));
-        }
-    }
-    return repeats;
-}
-
-/** Distinct question orderings produced by N calls. */
-function distinctOrderings(calls: number): number {
-    const signatures = new Set<string>();
-
-    for (let call = 0; call < calls; call++) {
-        signatures.add(interleaveByFactor(workStyleBank).map(q => q.question).join('|'));
-    }
-    return signatures.size;
-}
-
-/** Chooses an answer index for whatever question the questioner is showing. */
-type AnswerStrategy = (questioner: WorkStyleQuestioner) => number;
-
-/** Plays a whole sitting, returning the question text shown each time. */
-function playSitting(questioner: WorkStyleQuestioner, chooseAnswer: AnswerStrategy): string[] {
-    const shown: string[] = [];
-
-    for (let asked = 0; asked < SITTING; asked++) {
-        shown.push(questioner.displayQuestionAndAnswers()[0] as string);
-        questioner.answer(chooseAnswer(questioner));
-    }
-    return shown;
-}
-
-// Answer strategies. A reverse-scored item inverts, so "favour" and "oppose"
-// mean opposite ends of the scale depending on the item.
-const favourTheFactor: AnswerStrategy = q => (q.isCurrentQuestionReverseScored() ? 0 : 4);
-const opposeTheFactor: AnswerStrategy = q => (q.isCurrentQuestionReverseScored() ? 4 : 0);
-const neutral: AnswerStrategy = () => 2;
-const aboveTheScale: AnswerStrategy = q => (q.isCurrentQuestionReverseScored() ? 0 : 5);
-const belowTheScale: AnswerStrategy = q => (q.isCurrentQuestionReverseScored() ? 4 : -1);
-const favourPatienceOnly: AnswerStrategy = q =>
-    (q.getCurrentFactor() === 'patience' ? favourTheFactor(q) : opposeTheFactor(q));
 
 describe('interleaveByFactor', () => {
     it('preserves all 99 bank questions', () => {

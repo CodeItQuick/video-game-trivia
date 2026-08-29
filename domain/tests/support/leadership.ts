@@ -1,0 +1,45 @@
+import type { LeadershipQuestioner } from '../../src/leadership-questioner.js';
+
+/** Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3). */
+export const MOSTLY_AGREE = 3;
+export const MOSTLY_DISAGREE = 0;
+
+/** The dimension each displayed pole belongs to. */
+const DIMENSION_OF: Record<string, string> = {
+    Directive: 'DF', Facilitative: 'DF',
+    Analytical: 'AU', Intuitive: 'AU',
+    'Task-Focused': 'TP', 'People-Focused': 'TP',
+    Assertive: 'SC', Collaborative: 'SC',
+};
+
+/** Runs a full sitting, answering every question with the same option. */
+export function sitting(questioner: LeadershipQuestioner, guess: number): string[] {
+    const categories: string[] = [];
+
+    for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
+        questioner.displayQuestionAndAnswers();
+        categories.push(questioner.getCurrentCategory());
+        questioner.answer(guess);
+    }
+    return categories;
+}
+
+/** How many questions each of the four dimensions contributed. */
+export function questionsPerDimension(categories: string[]): Record<string, number> {
+    const counts: Record<string, number> = { DF: 0, AU: 0, TP: 0, SC: 0 };
+
+    for (const category of categories) {
+        counts[DIMENSION_OF[category] as string]++;
+    }
+    return counts;
+}
+
+/** How many questions each pole contributed. */
+export function questionsPerPole(categories: string[]): Record<string, number> {
+    const counts: Record<string, number> = {};
+
+    for (const category of categories) {
+        counts[category] = (counts[category] ?? 0) + 1;
+    }
+    return counts;
+}

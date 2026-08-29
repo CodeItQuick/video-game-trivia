@@ -1,0 +1,71 @@
+import { Game } from '../../src/game.js';
+import { GameRunner } from '../../src/game-runner.js';
+
+/**
+ * Driving a `Game` far enough for a test to assert something.
+ *
+ * Nothing here asserts. These play questions, climb tiers and read state; what
+ * that state should be is the spec file's business.
+ */
+
+/** Answers `times` questions correctly, climbing tiers as the game allows. */
+export function answerCorrectly(game: Game, times: number): void {
+    for (let answered = 0; answered < times; answered++) {
+        game.askQuestion();
+        game.correctAnswer();
+    }
+}
+
+/** Answers `times` questions wrongly. */
+export function answerWrongly(game: Game, times: number): void {
+    for (let answered = 0; answered < times; answered++) {
+        game.askQuestion();
+        game.wrongAnswer();
+    }
+}
+
+/** Six correct answers: Junior to Mid-Level to Senior to Staff. */
+export const CLIMB_TO_STAFF = 6;
+
+/**
+ * The current player's MMR.
+ *
+ * Throws rather than falling back to 2000. The tests used to read
+ * `currentPlayer()?.mmr || 2000`, which silently substitutes the starting value
+ * when there is no player at all — so a test measuring a gain would compute
+ * zero and still pass its "greater than" assertion for the wrong reason.
+ */
+export function mmrOf(game: Game): number {
+    const player = game.currentPlayer();
+    if (!player) throw new Error('the game has no current player, so there is no MMR to read');
+
+    return player.mmr;
+}
+
+/**
+ * Asks until the current question carries a citation, up to `attempts`.
+ *
+ * Selection within a tier is random and only some questions are keyed to a
+ * claim, so a single ask proves nothing either way.
+ */
+export function askUntilCited(game: Game, attempts: number) {
+    let citations = game.getLastQuestionDetails().citations;
+
+    for (let attempt = 0; attempt < attempts && citations.length === 0; attempt++) {
+        game.askQuestion();
+        citations = game.getLastQuestionDetails().citations;
+    }
+    return citations;
+}
+
+/** Every answer index below `count` except `index`. */
+export function indicesOtherThan(index: number, count: number): number[] {
+    return Array.from({ length: count }, (_, i) => i).filter(i => i !== index);
+}
+
+/** Plays `turns` turns through the GameRunner's prompt loop. */
+export async function takeTurns(game: Game, gameRunner: unknown, turns: number): Promise<void> {
+    for (let turn = 0; turn < turns; turn++) {
+        await GameRunner.takeTurnsIn(game, gameRunner as never);
+    }
+}

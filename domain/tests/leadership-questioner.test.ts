@@ -1,20 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { LeadershipQuestioner } from '../src/leadership-questioner.js';
+import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole, sitting } from "./support/leadership.js";
 
-/** Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3). */
-const MOSTLY_AGREE = 3;
-const MOSTLY_DISAGREE = 0;
-
-/** Runs a full sitting, answering every question with the same option. */
-function sitting(questioner: LeadershipQuestioner, guess: number): string[] {
-    const categories: string[] = [];
-    for (let i = 0; i < questioner.totalQuestionsNeeded; i++) {
-        questioner.displayQuestionAndAnswers();
-        categories.push(questioner.getCurrentCategory());
-        questioner.answer(guess);
-    }
-    return categories;
-}
 
 describe('LeadershipQuestioner', () => {
     it('asks 24 questions in a sitting', () => {
@@ -29,30 +16,15 @@ describe('LeadershipQuestioner', () => {
     });
 
     it('splits a sitting evenly across the four dimensions', () => {
-        const questioner = new LeadershipQuestioner();
-        const dimensionOf: Record<string, string> = {
-            Directive: 'DF', Facilitative: 'DF',
-            Analytical: 'AU', Intuitive: 'AU',
-            'Task-Focused': 'TP', 'People-Focused': 'TP',
-            Assertive: 'SC', Collaborative: 'SC',
-        };
+        const categories = sitting(new LeadershipQuestioner(), MOSTLY_AGREE);
 
-        const counts: Record<string, number> = { DF: 0, AU: 0, TP: 0, SC: 0 };
-        for (const category of sitting(questioner, MOSTLY_AGREE)) {
-            counts[dimensionOf[category] as string]++;
-        }
-
-        expect(counts).toEqual({ DF: 6, AU: 6, TP: 6, SC: 6 });
+        expect(questionsPerDimension(categories)).toEqual({ DF: 6, AU: 6, TP: 6, SC: 6 });
     });
 
     it('asks each pole of a dimension the same number of times', () => {
-        const questioner = new LeadershipQuestioner();
-        const counts: Record<string, number> = {};
-        for (const category of sitting(questioner, MOSTLY_AGREE)) {
-            counts[category] = (counts[category] ?? 0) + 1;
-        }
+        const categories = sitting(new LeadershipQuestioner(), MOSTLY_AGREE);
 
-        expect(counts).toEqual({
+        expect(questionsPerPole(categories)).toEqual({
             Directive: 3, Facilitative: 3,
             Analytical: 3, Intuitive: 3,
             'Task-Focused': 3, 'People-Focused': 3,

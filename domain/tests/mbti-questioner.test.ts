@@ -1,32 +1,26 @@
 import {describe, expect, it} from 'vitest';
 import {MBTIQuestioner} from '../src/mbti-questioner.js';
+import {categoriesOver, mbtiDimensionPair, playAnswering} from './support/sittings.js';
 
 describe('MBTI Questioner', () => {
     it('should rotate through dimension pairs (E/I, S/N, T/F, J/P)', () => {
-        const questioner = new MBTIQuestioner();
-        const categories: string[] = [];
-        for (let i = 0; i < 8; i++) {
-            questioner.displayQuestionAndAnswers(0);
-            const category = questioner.displayCategory();
-            categories.push(category);
-        }
-        const dimensionPairs = categories.map(cat => {
-            if (cat.includes('Extraversion') || cat.includes('Introversion')) return 'E/I';
-            if (cat.includes('Sensing') || cat.includes('Intuition')) return 'S/N';
-            if (cat.includes('Thinking') || cat.includes('Feeling')) return 'T/F';
-            if (cat.includes('Judging') || cat.includes('Perceiving')) return 'J/P';
-            return 'unknown';
-        });
-        const uniquePairs = new Set(dimensionPairs.slice(0, 4));
-        expect(uniquePairs.size).toBe(4);
+        const categories = categoriesOver(new MBTIQuestioner(), 8);
+        const firstFour = categories.slice(0, 4).map(mbtiDimensionPair);
+
+        // The first four questions cover all four pairs before any repeats.
+        expect(new Set(firstFour).size).toBe(4);
+        expect(firstFour).not.toContain('unknown');
     });
 
     it('should return valid question format', () => {
         const questioner = new MBTIQuestioner();
         const question = questioner.displayQuestionAndAnswers(0);
+
+        // The old version guarded the per-entry check with `question &&`, so a
+        // missing question skipped it and the test still passed.
         expect(question).toBeDefined();
-        expect(question?.length).toBe(7); // Now 7: question + 6 answers
-        question && question.forEach(q => expect(q).toBeDefined());
+        expect(question).toHaveLength(7); // question + 6 answers
+        expect(question).not.toContain(undefined);
     });
 
     it('should handle answer scoring correctly on Likert scale', () => {
@@ -65,10 +59,8 @@ describe('MBTI Questioner', () => {
 
     it('should calculate MBTI personality type from scores', () => {
         const questioner = new MBTIQuestioner();
-        for (let i = 0; i < 24; i++) {
-            questioner.displayQuestionAndAnswers(0);
-            questioner.answer(2);
-        }
+        playAnswering(questioner, 24, 2);
+
         const mbtiType = questioner.calculateMBTIType();
         expect(mbtiType).toBeDefined();
         expect(mbtiType.length).toBe(4);

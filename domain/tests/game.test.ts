@@ -7,6 +7,15 @@ import {Questioner} from "../src/questioner";
 import {MBTIQuestioner} from "../src/mbti-questioner.js";
 import {TieredQuestioner} from "../src/tiered-questioner.js";
 import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
+import {
+    answerCorrectly,
+    answerWrongly,
+    askUntilCited,
+    CLIMB_TO_STAFF,
+    indicesOtherThan,
+    mmrOf,
+    takeTurns,
+} from "./support/games.js";
 
 const runner = {
     names: [] as string[],
@@ -35,9 +44,7 @@ describe('The test environment', () => {
 
         const [gameRunner, game] = await GameRunner.main(consoleWrapper, runner);
         await GameRunner.createNewGame(gameRunner, game);
-        for (let i = 0; i < runner.answers.length; i++) {
-            await GameRunner.takeTurnsIn(game, gameRunner);
-        }
+        await takeTurns(game, gameRunner, runner.answers.length);
 
         const messages = consoleWrapper.getMessages();
         expect(messages.some(m => m.includes("correct answers"))).to.eq(true);
@@ -152,14 +159,8 @@ describe('The test environment', () => {
         game.add("Chet");
 
         // Answer 10 questions total (mix of correct and wrong)
-        for (let i = 0; i < 7; i++) {
-            game.askQuestion();
-            game.correctAnswer();
-        }
-        for (let i = 0; i < 3; i++) {
-            game.askQuestion();
-            game.wrongAnswer();
-        }
+        answerCorrectly(game, 7);
+        answerWrongly(game, 3);
 
         const winner = game.currentPlayerWon();
         expect(winner).to.eq(true);
@@ -237,11 +238,7 @@ describe('The test environment', () => {
 
         // 7 of senior_tester's 10 questions are keyed to a claim, and selection
         // is random, so ask until a cited one comes up.
-        let citations = game.getLastQuestionDetails().citations;
-        for (let attempt = 0; attempt < 200 && citations.length === 0; attempt++) {
-            game.askQuestion();
-            citations = game.getLastQuestionDetails().citations;
-        }
+        const citations = askUntilCited(game, 200);
 
         expect(citations.length).to.be.greaterThan(0);
         expect(citations[0].claimId).to.match(/^software_testing-\d+$/);
@@ -251,12 +248,18 @@ describe('The test environment', () => {
         questioner.displayQuestionAndAnswers();
         const ordering = questioner.getCurrentAnswerOrdering();
         const correctIdx = ordering.indexOf(2);
-        for (let guess = 0; guess < 4; guess++) {
-            if (guess === correctIdx) continue;
+        const wrongGuesses = indicesOtherThan(correctIdx, 4);
+
+        const scored = wrongGuesses.map(guess => {
             const answer = questioner.answer(guess);
-            expect(answer.isCorrect).to.eq(false);
-            expect(answer.partialCredit).to.eq(0);
-        }
+            return { guess, isCorrect: answer.isCorrect, partialCredit: answer.partialCredit };
+        });
+
+        // One assertion over all three, so a failure names the guess that
+        // scored rather than stopping at the first.
+        expect(scored).to.deep.eq(
+            wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
+        );
     })
 
     describe('MMR calculation tests', () => {
@@ -297,21 +300,16 @@ describe('The test environment', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
-            const currentPlayer = game.currentPlayer();
-            const startingMmr = currentPlayer?.mmr || 2000;
+            const startingMmr = mmrOf(game);
 
             // Get a Junior Developer question (starting difficulty)
-            game.askQuestion();
-            game.correctAnswer();
-            const mmrAfterJunior = currentPlayer?.mmr || 2000;
+            answerCorrectly(game, 1);
+            const mmrAfterJunior = mmrOf(game);
             const juniorGain = mmrAfterJunior - startingMmr;
 
             // Get 2 correct to move to Mid-Level Developer (medium)
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
-            const mmrAfterMid = currentPlayer?.mmr || 2000;
+            answerCorrectly(game, 2);
+            const mmrAfterMid = mmrOf(game);
             const midGain = mmrAfterMid - mmrAfterJunior;
 
             // Mid-Level questions should award more than Junior (145-185 vs 40-60)
@@ -323,18 +321,14 @@ describe('The test environment', () => {
             game.add("Chet");
             game.rotatePlayer();
 
-            const currentPlayer = game.currentPlayer();
             const startingMmr = 2000;
 
             // Answer 3 questions correctly
             // First 2 at Junior Developer (40-60 each)
             // After 2 correct, moves to Mid-Level Developer (145-185)
-            for (let i = 0; i < 3; i++) {
-                game.askQuestion();
-                game.correctAnswer();
-            }
+            answerCorrectly(game, 3);
 
-            const finalMmr = currentPlayer?.mmr || 2000;
+            const finalMmr = mmrOf(game);
 
             // Should have gained MMR from all 3 questions
             expect(finalMmr).to.be.greaterThan(startingMmr);
@@ -371,22 +365,14 @@ describe('The test environment', () => {
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
 
-            const currentPlayer = game.currentPlayer();
-
-            // Answer 6 questions correctly to climb Junior -> Mid-Level -> Senior -> Staff Developer
-            for (let i = 0; i < 6; i++) {
-                game.askQuestion();
-                game.correctAnswer();
-            }
-
-            const mmrAfter6Correct = currentPlayer?.mmr || 2000;
+            // Climb Junior -> Mid-Level -> Senior -> Staff Developer
+            answerCorrectly(game, CLIMB_TO_STAFF);
+            const mmrAfter6Correct = mmrOf(game);
 
             // Now at Staff Developer difficulty
-            game.askQuestion();
-            game.correctAnswer();
+            answerCorrectly(game, 1);
 
-            const mmrAfterStaff = currentPlayer?.mmr || 2000;
-            const staffGain = mmrAfterStaff - mmrAfter6Correct;
+            const staffGain = mmrOf(game) - mmrAfter6Correct;
 
             // Staff developer questions should award significantly more (350-385 MMR range)
             expect(staffGain).to.be.at.least(350);
@@ -397,21 +383,22 @@ describe('The test environment', () => {
             const consoleWrapper = new ConsoleWrapper();
             const game = new Game(new Questioner(), consoleWrapper);
             game.add("Chet");
-            const currentPlayer = game.currentPlayer();
-            const startingMmr = currentPlayer?.mmr || 2000;
+            const startingMmr = mmrOf(game);
 
             game.askQuestion();
             const correctIdx = game.getLastQuestionDetails().correctAnswerIndex;
-            const wrongGuess = correctIdx === 0 ? 1 : 0;
-            const result = game.answerQuestion(wrongGuess);
+            const [wrongGuess] = indicesOtherThan(correctIdx, 4);
+            const result = game.answerQuestion(wrongGuess as number);
 
             expect(result.isCorrect).to.eq(false);
             expect(result.partialCredit).to.eq(0);
 
             game.wrongAnswer();
-            expect(currentPlayer?.mmr).to.be.lessThan(startingMmr);
-            expect(currentPlayer?.correctAnswers).to.eq(0);
-            expect(currentPlayer?.totalQuestionsAnswered).to.eq(1);
+            const player = game.currentPlayer();
+
+            expect(mmrOf(game)).to.be.lessThan(startingMmr);
+            expect(player?.correctAnswers).to.eq(0);
+            expect(player?.totalQuestionsAnswered).to.eq(1);
         });
     });
 
@@ -499,16 +486,10 @@ describe('The test environment', () => {
             game.add("Chet");
 
             // Get to Staff Developer (three climbs of 2 correct each)
-            for (let i = 0; i < 6; i++) {
-                game.askQuestion();
-                game.correctAnswer();
-            }
+            answerCorrectly(game, CLIMB_TO_STAFF);
 
             // Now at Staff Developer, get 2 more correct
-            game.askQuestion();
-            game.correctAnswer();
-            game.askQuestion();
-            game.correctAnswer();
+            answerCorrectly(game, 2);
 
             // Should still be at Staff Developer (can't go higher)
             game.askQuestion();
