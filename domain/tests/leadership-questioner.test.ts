@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { LeadershipQuestioner } from '../src/leadership-questioner.js';
-import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole, sitting } from "./support/leadership.js";
+import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole, sitting, sittingFavouringSecondPoles } from "./support/leadership.js";
 
 
 describe('LeadershipQuestioner', () => {
@@ -89,12 +89,86 @@ describe('LeadershipQuestioner', () => {
 
     it('reports four answer options and leaves them in Likert order', () => {
         const questioner = new LeadershipQuestioner();
-        const [, first, , , fourth] = questioner.displayQuestionAndAnswers();
+        const displayed = questioner.displayQuestionAndAnswers();
 
         expect(questioner.getAnswerCount()).toBe(4);
-        expect(first).toBe('Mostly Disagree');
-        expect(fourth).toBe('Mostly Agree');
         expect(questioner.getCurrentAnswerOrdering()).toEqual([0, 1, 2, 3, 4, 5]);
+
+        // All four labels and both empty slots. Asserting only the endpoints
+        // left the middle of the scale unchecked.
+        expect(displayed.slice(1)).toEqual([
+            'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', '',
+        ]);
+    });
+
+    it('scores the four options on a symmetric scale', () => {
+        // The first question of every sitting is Directive, whose sign is
+        // positive, so the score is the raw weight.
+        const scoreFor = (guess: number) => {
+            const questioner = new LeadershipQuestioner();
+            questioner.displayQuestionAndAnswers();
+            questioner.answer(guess);
+            return questioner.getStyleScores().DF;
+        };
+
+        expect([0, 1, 2, 3].map(scoreFor)).toEqual([-3, -1, 1, 3]);
+    });
+
+    it('raises partial credit with agreement, and calls the agreeing half correct', () => {
+        const resultFor = (guess: number) => {
+            const questioner = new LeadershipQuestioner();
+            questioner.displayQuestionAndAnswers();
+            return questioner.answer(guess);
+        };
+        const results = [0, 1, 2, 3].map(resultFor);
+
+        expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
+        expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
+    });
+
+    it('gives the second letter of every dimension when the candidate favours those poles', () => {
+        // Every existing style-code test ends in a tie, because answering the
+        // same way cancels each dimension out. This is the only test where the
+        // four comparisons actually decide something.
+        const questioner = new LeadershipQuestioner();
+        sittingFavouringSecondPoles(questioner);
+
+        expect(questioner.calculateLeadershipStyle()).toBe('FUPC');
+        expect(questioner.getStyleScores()).toEqual({ DF: -18, AU: -18, TP: -18, SC: -18 });
+    });
+
+    it('never serves the same question twice', () => {
+        const questioner = new LeadershipQuestioner();
+        const stems = Array.from({ length: 24 }, () => {
+            const shown = questioner.displayQuestionAndAnswers()[0];
+            questioner.answer(MOSTLY_AGREE);
+            return shown;
+        });
+
+        expect(new Set(stems).size).toBe(24);
+    });
+
+    it('has questions left over after a sitting, and goes blank only when the bank is dry', () => {
+        // The bank is 8 poles x 4 questions = 32, against a 24-question
+        // sitting, so a sitting never exhausts it. That headroom is the reason
+        // two candidates do not see the same 24 questions.
+        const questioner = new LeadershipQuestioner();
+        sitting(questioner, MOSTLY_AGREE);
+
+        expect(questioner.displayQuestionAndAnswers()[0]).not.toBe('');
+
+        // Drain the remaining seven, then the pools really are empty.
+        Array.from({ length: 7 }, () => questioner.displayQuestionAndAnswers());
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+    });
+
+    it('reports no category, no tags and a default mmr before the first question', () => {
+        const questioner = new LeadershipQuestioner();
+
+        expect(questioner.getCurrentCategory()).toBe('');
+        expect(questioner.getCurrentQuestionTags()).toEqual([]);
+        expect(questioner.getCurrentQuestionMmr()).toBe(100);
+        expect(questioner.displayCategory()).toBe('Leadership Question');
     });
 
     it('never moves mmr, since a survey has no right answer', () => {

@@ -1,6 +1,6 @@
 import {describe, expect, it} from 'vitest';
 import {MBTIQuestioner} from '../src/mbti-questioner.js';
-import {categoriesOver, mbtiDimensionPair, playAnswering} from './support/sittings.js';
+import {categoriesOver, mbtiDimensionPair, playAnswering, MBTI_MOSTLY_AGREE, mbtiSittingFavouringNegativePoles, mbtiStems} from './support/sittings.js';
 
 describe('MBTI Questioner', () => {
     it('should rotate through dimension pairs (E/I, S/N, T/F, J/P)', () => {
@@ -95,5 +95,96 @@ describe('MBTI Questioner', () => {
         expect(ordering).toBeDefined();
         expect(ordering.length).toBe(6); // Now 6 (for 6 answers)
         expect(ordering).toEqual([0, 1, 2, 3, 4, 5]);
+    });
+
+    it('shows all four Likert labels and two empty slots', () => {
+        const displayed = new MBTIQuestioner().displayQuestionAndAnswers(0);
+
+        expect(displayed.slice(1)).toEqual([
+            'Mostly Disagree', 'Slightly Disagree', 'Slightly Agree', 'Mostly Agree', '', '',
+        ]);
+    });
+
+    it('scores the four options on a symmetric scale', () => {
+        // The first question of every sitting is Extraversion, whose sign is
+        // positive, so the score is the raw weight.
+        const scoreFor = (guess: number) => {
+            const questioner = new MBTIQuestioner();
+            questioner.displayQuestionAndAnswers(0);
+            questioner.answer(guess);
+            return questioner.getMBTIScores().EI;
+        };
+
+        expect([0, 1, 2, 3].map(scoreFor)).toEqual([-3, -1, 1, 3]);
+    });
+
+    it('raises partial credit with agreement, and calls the agreeing half correct', () => {
+        const resultFor = (guess: number) => {
+            const questioner = new MBTIQuestioner();
+            questioner.displayQuestionAndAnswers(0);
+            return questioner.answer(guess);
+        };
+        const results = [0, 1, 2, 3].map(resultFor);
+
+        expect(results.map(r => r.partialCredit)).toEqual([0, 1 / 3, 2 / 3, 1]);
+        expect(results.map(r => r.isCorrect)).toEqual([false, false, true, true]);
+    });
+
+    it('cancels every dimension to zero when the candidate agrees with everything', () => {
+        const questioner = new MBTIQuestioner();
+        playAnswering(questioner, 24, MBTI_MOSTLY_AGREE);
+
+        // Both poles of each pair are asked equally, so uniform agreement is a
+        // genuinely undecided profile — and the reason a uniform sitting cannot
+        // show that the type letters read the sign.
+        expect(questioner.getMBTIScores()).toEqual({ EI: 0, NS: 0, TF: 0, JP: 0 });
+        expect(questioner.calculateMBTIType()).toBe('ENTJ');
+    });
+
+    it('gives ISFP when the candidate favours the other pole of every dimension', () => {
+        const questioner = new MBTIQuestioner();
+        mbtiSittingFavouringNegativePoles(questioner);
+
+        expect(questioner.calculateMBTIType()).toBe('ISFP');
+        expect(questioner.getMBTIScores()).toEqual({ EI: -18, NS: -18, TF: -18, JP: -18 });
+    });
+
+    it('splits a sitting evenly across the four dimensions and both poles', () => {
+        const questioner = new MBTIQuestioner();
+        const categories = categoriesOver(questioner, 24);
+
+        expect(categories.map(mbtiDimensionPair).filter(pair => pair === 'E/I')).toHaveLength(6);
+        expect(categories.filter(category => category.includes('Extraversion'))).toHaveLength(3);
+        expect(categories.filter(category => category.includes('Introversion'))).toHaveLength(3);
+    });
+
+    it('never serves the same question twice', () => {
+        const stems = mbtiStems(new MBTIQuestioner(), 24);
+
+        expect(new Set(stems).size).toBe(24);
+    });
+
+    it('reports no category, no tags and a default mmr before the first question', () => {
+        const questioner = new MBTIQuestioner();
+
+        expect(questioner.getCurrentCategory()).toBe('');
+        expect(questioner.getCurrentQuestionTags()).toEqual([]);
+        expect(questioner.getCurrentQuestionMmr()).toBe(100);
+        expect(questioner.displayCategory()).toBe('MBTI Question');
+    });
+
+    it('exposes the type and scores through the IQuestioner personality hooks', () => {
+        const questioner = new MBTIQuestioner();
+        playAnswering(questioner, 24, MBTI_MOSTLY_AGREE);
+
+        expect(questioner.getPersonalityType()).toBe(questioner.calculateMBTIType());
+        expect(questioner.getPersonalityScores()).toEqual(questioner.getMBTIScores());
+    });
+
+    it('never moves mmr, since a personality quiz has no right answer', () => {
+        const questioner = new MBTIQuestioner();
+        questioner.displayQuestionAndAnswers(0);
+
+        expect(questioner.onAnswerResult(5, 5)).toEqual({ resetCorrect: false, resetWrong: false });
     });
 });

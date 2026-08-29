@@ -12,6 +12,25 @@ const DIMENSION_OF: Record<string, string> = {
     Assertive: 'SC', Collaborative: 'SC',
 };
 
+/** The second pole of each dimension — the one a negative score names. */
+const SECOND_POLES = ['Facilitative', 'Intuitive', 'People-Focused', 'Collaborative'];
+
+/**
+ * Runs a sitting that agrees only with the second pole of every dimension.
+ *
+ * Answering every question the same way cancels out, because each dimension
+ * asks both poles equally — which is correct behaviour and is why the existing
+ * tests all end in a tie. To see a dimension actually resolve, the answer has
+ * to depend on which pole is being asked.
+ */
+export function sittingFavouringSecondPoles(questioner: LeadershipQuestioner): void {
+    for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
+        questioner.displayQuestionAndAnswers();
+        const pole = questioner.getCurrentCategory();
+        questioner.answer(SECOND_POLES.includes(pole) ? MOSTLY_AGREE : MOSTLY_DISAGREE);
+    }
+}
+
 /** Runs a full sitting, answering every question with the same option. */
 export function sitting(questioner: LeadershipQuestioner, guess: number): string[] {
     const categories: string[] = [];

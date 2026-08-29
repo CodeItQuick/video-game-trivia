@@ -218,6 +218,48 @@ of cache invalidation.
 
 ---
 
+### QUIZ-059 · Bring `game.ts` up to the standard of the questioners
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** the `verifying-tests` sweep across `domain/tests`
+
+Every other file in the domain was measured and closed in that sweep. `game.ts`
+was improved from 28.48% to 44.37% mutation, and left there deliberately: it is
+the only one that needs more than a session's worth of tests, and it is the core
+engine.
+
+| File | Mutation score |
+|---|---|
+| `questioner-factory.ts` | 100% |
+| `leadership-questioner.ts` | 93.17% |
+| `tiered-questioner.ts` | 85.03% |
+| `mbti-questioner.ts` | 83.33% |
+| `work-style-questioner.ts` | 78.79% |
+| **`game.ts`** | **44.37%**, with 44 mutants no test reaches at all |
+
+44 no-coverage mutants means whole regions the suite never enters, not
+assertions that are merely weak. Coverage agrees: 69% statements and 43%
+branches before the sweep.
+
+`statistics.ts` is worse still at 3.92% statements and 0% branches, and is what
+every result screen and the whole of E7 reports from. It needs tests before it
+needs analysis, so it belongs in this ticket rather than in a mutation run.
+
+**Value alone:** the engine and the reporting stop being the two places a change
+can break silently. Both are read by every quiz.
+
+**Acceptance Criteria:**
+- `game.ts` mutation score above 80%, measured with
+  `npx stryker run --mutate src/game.ts --buildCommand ""`
+- `statistics.ts` has unit tests covering tag performance, strongest and weakest
+  topics, the two-question floor in `getStrongestTopics`, difficulty breakdown
+  and accuracy
+- Survivors classified before any test is written, per `verifying-tests`; the
+  equivalent and dead-code ones are reported, not tested
+- The dead six-answer branch is QUIZ-058's, not this ticket's — do not test it
+- `cd domain && npm test -- --run && npm run build` passes
+
+---
+
 ### QUIZ-058 · Delete the unused `d` and `f` answers from the tiered banks
 **Type:** Tech Debt | **Priority:** P2
 **Discovered by:** a mutation run on `tiered-questioner.ts`
@@ -247,6 +289,18 @@ narrow `Question`'s tuple.
 `agile`, `security`, `frontend`, `system_design`, `devops`, `code_quality`,
 `software_testing`. Mechanical, but large enough to want a script and a careful
 diff rather than a hand edit.
+
+**The same legacy shape appears in `game.ts:170`**, found by a later mutation
+run on that file:
+
+```ts
+...(this.questioner.getAnswerCount() === 6 ? [question[5] || '', question[6] || ''] : [])
+```
+
+No questioner returns 6 — the four report 4, 4, 4 and 5 — so the branch is
+unreachable. It was the densest cluster in `game.ts`, 13 survivors on one line.
+Remove it here too, since it exists for the same six-answer bank that `d` and
+`f` came from.
 
 `sharpening-quiz-questions` has been saying so for a while: "`d` and `f` are
 still present in the bank files but are never displayed or scored; they are
@@ -1194,3 +1248,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |
 | QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | No        |
 | QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
+| QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |

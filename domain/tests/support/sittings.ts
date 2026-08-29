@@ -44,6 +44,46 @@ export function mbtiDimensionPair(category: string): string {
     return pair ? pair[2] : 'unknown';
 }
 
+/** Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3). */
+export const MBTI_MOSTLY_AGREE = 3;
+export const MBTI_MOSTLY_DISAGREE = 0;
+
+/** The pole of each MBTI pair that a negative score names. */
+const MBTI_NEGATIVE_POLES = ['Introversion', 'Sensing', 'Feeling', 'Perceiving'];
+
+/**
+ * A sitting that agrees only with the negative pole of every dimension.
+ *
+ * Answering uniformly cancels each dimension out, because both poles are asked
+ * equally — so no uniform sitting can show that the four comparisons in
+ * `calculateMBTIType` read the sign at all.
+ */
+export function mbtiSittingFavouringNegativePoles(questioner: {
+    totalQuestionsNeeded: number;
+    displayQuestionAndAnswers(ordering?: number): unknown;
+    getCurrentCategory(): string;
+    answer(guess: number): unknown;
+}): void {
+    for (let asked = 0; asked < questioner.totalQuestionsNeeded; asked++) {
+        questioner.displayQuestionAndAnswers(0);
+        const pole = questioner.getCurrentCategory();
+        questioner.answer(MBTI_NEGATIVE_POLES.includes(pole) ? MBTI_MOSTLY_AGREE : MBTI_MOSTLY_DISAGREE);
+    }
+}
+
+/** Plays a sitting, returning the stem shown each time. */
+export function mbtiStems(questioner: {
+    totalQuestionsNeeded: number;
+    displayQuestionAndAnswers(ordering?: number): (string | undefined)[];
+    answer(guess: number): unknown;
+}, count: number): string[] {
+    return Array.from({ length: count }, () => {
+        const shown = questioner.displayQuestionAndAnswers(0)[0] as string;
+        questioner.answer(MBTI_MOSTLY_AGREE);
+        return shown;
+    });
+}
+
 // ── Work Style ────────────────────────────────────────────────────────────
 
 const SITTING = 99;

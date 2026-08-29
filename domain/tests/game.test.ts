@@ -579,4 +579,55 @@ describe('Game personality passthroughs', () => {
 
         expect(game.getPersonalityType()).toHaveLength(4);
     });
+
+    it('asks nothing until a player has joined', () => {
+        // Without a player there is no turn, so the questioner is never
+        // reached and nothing is drawn from a pool.
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        expect(game.askQuestion()).to.deep.eq(['', [], false]);
+        expect(game.getLastQuestionDetails().questionText).to.eq('');
+    });
+
+    it('carries the whole question through getLastQuestionDetails', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        const details = game.getLastQuestionDetails();
+
+        // Four answers, not six: no questioner reports an answer count of six,
+        // so the two extra slots are never populated.
+        expect(details.answers).to.have.length(4);
+        expect(details.questionText.length).to.be.greaterThan(0);
+        expect(details.answers.every(answer => answer !== '')).to.eq(true);
+    });
+
+    it('points correctAnswerIndex at the answer the questioner scores as correct', () => {
+        const questioner = new Questioner();
+        const game = new Game(questioner, new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        // The correct answer is original index 2, wherever the shuffle put it.
+        // Answering the reported index must therefore be scored correct.
+        const reported = game.getLastQuestionDetails().correctAnswerIndex;
+
+        expect(reported).to.eq(questioner.getCurrentAnswerOrdering().indexOf(2));
+        expect(game.answerQuestion(reported).isCorrect).to.eq(true);
+    });
+
+    it('reports the questions a sitting needs', () => {
+        expect(new Game(new Questioner(), new ConsoleWrapper()).getTotalQuestionsNeeded()).to.eq(10);
+        expect(new Game(new MBTIQuestioner(), new ConsoleWrapper()).getTotalQuestionsNeeded()).to.eq(24);
+    });
+
+    it('reports an empty setup for a bank that keeps the scenario in the stem', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        expect(game.getCurrentQuestionSetup()).to.eq('');
+        expect(game.getCurrentQuestionTags().length).to.be.greaterThan(0);
+    });
 });
