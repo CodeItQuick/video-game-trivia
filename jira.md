@@ -134,6 +134,7 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
 **Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
 
 QUIZ-009 gave the domain a questioner factory, but the server never followed.
 `server/src/app.js` still branches on `questionerType` to decide which
@@ -261,12 +262,22 @@ A Likert-scale personality assessment (like MBTI) focused on leadership and comm
 ---
 
 ### QUIZ-047 · Author Software Testing Practices question bank (40+ questions)
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 
 Questions covering: unit vs integration vs e2e testing, TDD/red-green-refactor, mocking and test doubles, test coverage metrics, flaky test causes and fixes, assertion design, testing pyramids, CI test strategy.
 
 **Acceptance Criteria:**
 - Same format and criteria as QUIZ-010
+
+**Shipped:** `domain/src/software_testing_questions/` — `junior_tester.ts`,
+`mid_tester.ts`, `senior_tester.ts`, `staff_tester.ts`, 10 questions each.
+
+This is the only bank in the short form: `setup` carries the scenario, the stem
+is one sentence, and every answer is 1-3 words. It is also the only area whose
+questions are traced to evidence — `docs/research/practice/software_testing.md`
+is at maturity L4 and 32 of the 40 questions key a graded claim, generated into
+`domain/src/generated/practice-citations.ts` by `scripts/generate-citations.mjs`
+and gated by `npm run build` in `domain/`.
 
 ---
 
@@ -311,6 +322,13 @@ Sample questions per factor (see `9-questions-example.md` for the full seed set)
 - Reverse-scored questions (e.g., "I see myself as someone who can be somewhat careless") are explicitly flagged so scoring can invert them
 - Every factor carries at least three reverse-scored questions, so a candidate who agrees with everything cannot score high without contradicting themselves
 - Questions are loaded and served by a `WorkStyleQuestioner`
+
+**Shipped:** `domain/src/work_style_questions/` — nine factor files plus an
+`index.ts` re-exporting them, 11 questions each.
+
+Evidence review is partial: `docs/research/work-style/` holds a cited note for
+`locus-of-control` only, so the other eight factors are still authored on
+intuition. `research-backed-questions` owns closing that, one factor per run.
 
 ---
 
@@ -389,10 +407,14 @@ Sample questions per factor (see `9-questions-example.md` for the full seed set)
 ---
 
 ### QUIZ-048 · Build Software Testing Practices Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-047, QUIZ-009
 
 **Acceptance Criteria:** Same structure as QUIZ-018 for Testing Practices domain.
+
+**Shipped:** `SoftwareTestingQuestioner` registered in `questioner-factory.ts`
+(its own commit, `bab70d8`), and `frontend/src/quizzes/software-testing/` with
+its definition and both views. `validate-quiz.mjs` reports `PASS`.
 
 ---
 
@@ -415,6 +437,14 @@ A sitting is **the full 99-question bank — all 11 questions from each of the n
 - `src/quizzes/work-style/Statistics.vue` shows a per-factor breakdown, plus strongest and weakest factors
 - Quiz appears in lobby with correct label, emoji, and colour
 - All existing tests still pass; new unit tests cover the questioner, the factor interleave (including that all nine factors appear in every window of nine), per-factor scoring with reverse-scored questions, and the definition
+
+**Shipped:** `WorkStyleQuestioner` (`bab70d8`/`94e6f3e`) and
+`frontend/src/quizzes/work-style/` with `work-style-factors.ts` shared by both
+views. `validate-quiz.mjs` passes it with the note `likert survey: 99 questions
+in work_style_questions, tier rule not applied`.
+
+Its `workStyleProfile` and `workStyleTopFactor` fields are two of the five the
+generic payload in QUIZ-051 replaces.
 
 ---
 
@@ -759,8 +789,8 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-044 | Set up CI pipeline with test and build gates | E10 Infrastructure | P1 | Skipped   |
 | QUIZ-045 | Add database migration tooling | E10 Infrastructure | P1 | No        |
 | QUIZ-046 | Add production-ready logging and error tracking | E10 Infrastructure | P2 | No        |
-| QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | No        |
-| QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | No        |
+| QUIZ-047 | Author Software Testing Practices self-assessment bank | E3 Question Banks | P2 | Yes       |
+| QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
