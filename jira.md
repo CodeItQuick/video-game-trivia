@@ -737,6 +737,59 @@ Once a persistence layer is chosen, schema changes need to be managed safely acr
 
 ---
 
+### QUIZ-052 · Add Playwright end-to-end tests against the dev servers
+**Type:** Feature | **Priority:** P1
+
+Every test in the repo runs against a module in isolation: 122 domain tests, 206
+frontend component tests, and `validate-quiz.mjs` checking that files exist and
+are registered. Nothing exercises the running system, so a whole class of defect
+is invisible until someone clicks through by hand.
+
+That class is not hypothetical here. `GameLobby.vue` renders straight from
+`quizRegistry`, `QuestionerFactory.create` falls through to `new Questioner()`
+for an unknown type, and `GameOver.vue` and `Statistics.vue` resolve with
+`quizRegistry.find(...) ?? quizRegistry[0]!`. A quiz wired up wrong therefore
+shows a working lobby button that serves developer questions and renders the
+developer results screen. Nothing throws, no test fails, and the static
+validator cannot see it because every file is present and registered.
+
+There are now twelve quizzes. Clicking through all of them by hand is the only
+current way to know they play.
+
+**Scope:** development only. This is a "does the system actually work" harness,
+not a deployment gate — QUIZ-044 (CI) is skipped, so these run locally, on
+demand.
+
+**Acceptance Criteria:**
+- Playwright installed in the repo root with `npm run e2e` and `npm run e2e:ui`
+- `playwright.config.ts` starts both dev servers via `webServer`: the Fastify
+  server on port 3000 (`npm run start:server`) and Vite (`npm run start:frontend`),
+  reusing an already-running instance when there is one
+- **Smoke test, parameterised over `quizRegistry`, one case per quiz.** For each:
+  start it from the lobby, answer every question, reach Game Over, and assert
+  the screen belongs to *that* quiz rather than the developer fallback. This is
+  the test that catches the silent-fallback class above
+- A full-journey test for one tiered quiz: name entry, answer a question
+  correctly and incorrectly, check the MMR moves, open the statistics modal,
+  close it
+- A full-journey test for one Likert survey, asserting a personality result
+  renders (a four-letter code for `leadership`, a nine-factor profile for
+  `work-style`)
+- An error-path test: stop the API or intercept the route, and assert the UI
+  shows the failure message and its retry button rather than an empty screen
+- Tests select by role or visible text, not by CSS class, so a Tailwind change
+  does not break them
+- `docs/` or `README.md` records how to run them and that the dev servers must
+  be available
+- No change to application code to make a test pass; add a `data-testid` only
+  where no accessible selector exists
+
+**Notes:** the lobby smoke test replaces the manual click-through that
+`adding-a-quiz` currently relies on for its "does it actually play" check. Once
+this exists, that skill's step 4 should run it.
+
+---
+
 ### QUIZ-046 · Add production-ready logging and error tracking
 **Type:** Feature | **Priority:** P2
 
@@ -805,3 +858,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
+| QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | No        |
