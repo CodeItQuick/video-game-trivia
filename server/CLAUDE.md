@@ -1,6 +1,6 @@
 # Server — Agent Instructions
 
-Fastify HTTP server. Serves the compiled domain logic and static frontend assets. Also supports AWS Lambda via `src/lambda.js`.
+Fastify HTTP server. Serves the compiled domain logic and static frontend assets.
 
 ## Key Commands
 
@@ -22,7 +22,6 @@ The server consumes compiled domain code from `src/dist/`. **Do not edit `src/di
 | File | Purpose |
 |---|---|
 | `src/app.js` | Fastify server setup, routes, static file serving |
-| `src/lambda.js` | AWS Lambda adapter wrapping the Fastify app |
 | `src/session-store.js` | In-memory session management for active games |
 | `src/dist/` | Auto-generated — compiled output from `domain/` |
 

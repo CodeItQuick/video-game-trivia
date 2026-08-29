@@ -132,8 +132,26 @@ depending on an environment variable nobody sets.
 ---
 
 ### QUIZ-062 · Fix the Lambda entry point, which calls the wrong export
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the server coverage pass
+
+**Shipped:** deleted, 2026-08-29. **Correction to the ticket below:** it claimed
+nothing in the repo deploys to Lambda. There was a live-looking entry — Netlify's
+`functions/server.js` re-exported the handler, and `webpack.config.netlify.js`
+built it. That scaffold was dormant, not wired: no `netlify.toml`, no deploy
+script, and none of `webpack`, `webpack-node-externals` or `dotenv-safe` is
+installed anywhere in the repo. It arrived in one commit, `3150cc8 netlify it`,
+and nothing has touched it since.
+
+Removed `server/src/lambda.js`, `functions/` (`server.js` and its `CLAUDE.md`)
+and `webpack.config.netlify.js`; dropped `aws-lambda-fastify` from
+`frontend/package.json`, where it was listed rather than the server's; and cut
+the two `src/lambda.js` lines from `server/CLAUDE.md`. Server 54 passing,
+frontend 668 passing, `vue-tsc -b` clean.
+
+Reopen this if Netlify or Lambda deployment is wanted: the adapter is four lines
+against `require('./app').fastify`, and it needs a `netlify.toml` and the build
+dependencies that were never installed.
 
 `server/src/lambda.js` does:
 
@@ -1366,4 +1384,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |
 | QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
 | QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
-| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | No        |
+| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
