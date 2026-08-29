@@ -176,6 +176,6 @@ describe('LeadershipQuestioner', () => {
         questioner.displayQuestionAndAnswers();
 
         expect(questioner.getCurrentQuestionMmr()).toBe(100);
-        expect(questioner.onAnswerResult(5, 5)).toEqual({ resetCorrect: false, resetWrong: false });
+        expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
     });
 });
