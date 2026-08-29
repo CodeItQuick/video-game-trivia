@@ -143,3 +143,21 @@ claim. This is the rule that does the work — it forces small commits.
 
 The template in `.gitmessage` carries this cheat sheet and is registered via
 `git config --local commit.template`.
+
+## NOW.md
+
+`NOW.md` at the repo root holds the big picture: the goal, what is in flight,
+what is next, and what is deliberately not being done. A `UserPromptSubmit` hook
+in `.claude/settings.json` injects it into every prompt, so it is always in
+context.
+
+**Keep it current.** When a step in it is finished, abandoned, or superseded,
+update the file as part of that same task — not as a separate chore, and without
+being asked. A `NOW.md` nobody updates is worse than none, because it asserts
+something false.
+
+- Ten lines maximum. It is a pointer, not a plan.
+- Reasoning belongs in `docs/notes/`, not here. Link, do not inline.
+- The user may edit it directly or redirect it in a prompt; either overrides
+  what is written there.
+- Do not record history in it. A finished step is deleted, not struck through.
