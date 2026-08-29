@@ -24,7 +24,7 @@
 ## E1 — Bug Fixes
 
 ### QUIZ-001 · Fix `accuracyRate` contract mismatch between server and test
-**Type:** Bug | **Priority:** P0
+**Type:** Bug | **Priority:** P0 | **Status:** ✅ Done
 
 `Statistics.getAccuracyRate()` returns a value in the range 0–100, but the server test asserts `toBeLessThanOrEqual(1)`, implying the contract should be 0.0–1.0. One side is wrong and both are being exercised live.
 
@@ -36,7 +36,7 @@
 ---
 
 ### QUIZ-002 · Remove dead board-game movement code
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
 
 `Player.movePlayer()`, `Player.place`, and `Game.movePlayer()` are vestiges of the original Trivial Pursuit board game. `player.place` is written to on every correct answer but never read by anything in the web UI. The board position is also used by `Questioner.displayQuestionAndAnswers()` to select difficulty, but that role has since been taken over by `Game.currentQuestionDifficulty`. The two usages are in conflict.
 
@@ -48,7 +48,7 @@
 ---
 
 ### QUIZ-003 · Handle fetch errors on the frontend
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
 
 Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, and `GamePage.vue` has no `.catch()` handler. A network failure or non-2xx response silently leaves the UI in a broken state with no feedback to the user.
 
@@ -60,7 +60,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 ---
 
 ### QUIZ-004 · Remove orphaned celebrity MBTI questioner from server dist
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 
 `server/src/domain/dist/celebrity-mbti-questioner.js` and its associated question files exist in the compiled server output but have no source files in the `domain` package. They are dead compiled artifacts that will cause confusion.
 
@@ -72,7 +72,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 ## E2 — Tech Debt
 
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
-**Type:** Tech Debt | **Priority:** P1
+**Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
 
 `GamePlay.vue` still contains `v-if="questionerType === 'developer'"` and `v-if="questionerType === 'mbti'"` in its template for progress bars, answer tags, and feedback visibility. These are the last remaining hardcoded branches outside the quiz registry pattern.
 
@@ -84,7 +84,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 ---
 
 ### QUIZ-006 · Replace `Statistics.vue` modal inline styles with Tailwind
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 
 `Statistics.vue` uses a `<style scoped>` block with custom CSS for its modal overlay, close button, and scrollbar. The rest of the app uses Tailwind exclusively. This creates inconsistency and makes theming harder.
 
@@ -96,7 +96,7 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 ---
 
 ### QUIZ-007 · Add server-side session TTL / cleanup
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 
 Sessions are stored in a `Map` that grows indefinitely. Long-running server instances will accumulate stale sessions and leak memory.
 
@@ -108,7 +108,7 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 ---
 
 ### QUIZ-008 · Clean up dead code in `game-runner.ts`
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 
 `game-runner.ts` still references `popQuestions`, `scienceQuestions`, `sportsQuestions`, `rockQuestions` — categories from the original board game that no longer exist. `GameRunner.takeTurnsIn` also uses `if (+answerIdx === 3)` which was the original hardcoded correct answer index.
 
@@ -120,7 +120,7 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 ---
 
 ### QUIZ-009 · Extract `QuestionerType` from `game.ts` into the domain's own registry concept
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 
 `game.ts` still declares `export type QuestionerType = 'developer' | 'mbti'` and has `if (questionerType === 'mbti')` branches throughout. As new quizzes are added, this union type and these branches will need updating. The domain should accept any string `questionerType` and use a questioner factory rather than inline conditionals.
 
@@ -187,6 +187,18 @@ Questions covering: distributed systems, CAP theorem, database selection, cachin
 - Minimum 40 questions across 4 difficulty tiers (10 each)
 - Each question has at least 2 relevant `tags`
 - Questions are loaded and served by a `SystemDesignQuestioner`
+
+**Reopened 2026-08-29.** The bank shipped and was marked complete, but it fails
+its own second criterion: seven questions in `system_design_questions/` carry a
+single tag. `validate-quiz.mjs` reports `FAIL system-design` for exactly this.
+
+The criterion matters because tags drive the strongest and weakest topic
+sections, and `getStrongestTopics` ignores any tag with fewer than two
+questions, so a single-tag question is invisible in the result. `security` has
+the same defect on one question; `devops` and `agile` were fixed in `d229eec`.
+
+Shipped is not done. Closing this means giving those seven questions a genuine
+second tag, not relabelling the ticket.
 
 ---
 
@@ -342,7 +354,7 @@ intuition. `research-backed-questions` owns closing that, one factor per run.
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-010, QUIZ-009
 
 **Acceptance Criteria:**
@@ -816,7 +828,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | Yes       |
 | QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 | Yes       |
-| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | Yes       |
+| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | No        |
 | QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
