@@ -132,6 +132,47 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 
 ---
 
+### QUIZ-051 · Make the personality payload generic instead of per-quiz
+**Type:** Tech Debt | **Priority:** P2
+
+QUIZ-009 gave the domain a questioner factory, but the server never followed.
+`server/src/app.js` still branches on `questionerType` to decide which
+personality fields to send: `isMbti`, `isWorkStyle` and `isLeadership` gate six
+lines at `app.js:195-200`, with the same branch duplicated at `app.js:170`.
+
+The branching is redundant. `Game` already exposes generic accessors at
+`domain/src/game.ts:242-248`, and `getMBTIScores()` is an alias for
+`getPersonalityScores()`. Tiered questioners return `null` and `''`, so the
+generic call is already safe to make unconditionally.
+
+`frontend/src/quizzes/statistics-types.ts` has the mirror of the same problem:
+it grows a field pair per quiz (`mbtiScores`, `workStyleProfile`,
+`workStyleTopFactor`, `leadershipStyle`, `leadershipScores`).
+
+This is a failure class, not a tidy-up. Building the Leadership quiz (QUIZ-025)
+showed that a Likert quiz which skips the `app.js` line renders an empty result
+screen with no error, because the view fetches `undefined`. Removing the
+per-quiz line removes the thing that can be forgotten.
+
+**Acceptance Criteria:**
+- `app.js:195-200` collapses to two unconditional fields:
+  `personalityType: session.game.getPersonalityType() || undefined` and
+  `personalityScores: session.game.getPersonalityScores() || undefined`
+- The duplicate branch at `app.js:170` uses the same two fields
+- `statistics-types.ts` replaces the five per-quiz fields with
+  `personalityType?: string` and `personalityScores?: Record<string, number>`
+- The five views that read them are updated: `mbti/GameOver.vue`,
+  `mbti/Statistics.vue`, `work-style/Statistics.vue`,
+  `leadership/GameOver.vue`, `leadership/Statistics.vue`
+- Quiz-specific interpretation stays in the quiz's own directory
+  (`leadership-dimensions.ts`, `work-style-factors.ts`)
+- `frontend/test/features/game-over/Statistics.test.ts` is updated
+- No behaviour change: all three personality quizzes show the same results
+- `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs .` is unchanged
+- The `adding-a-quiz` skill drops the two Common Mistakes entries this retires
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
@@ -722,3 +763,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | No        |
 | QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
+| QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
