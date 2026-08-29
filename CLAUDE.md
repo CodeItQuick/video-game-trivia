@@ -96,3 +96,50 @@ If I say, “Fix linter issues,”:
 Running `npx eslint .`...
 Found 10 problems: 5 errors, 5 warnings. Attempting to fix them now.
 ```
+
+## Commit Messages
+
+Use Arlo's Commit Notation. Every commit summary starts with a risk level, a
+space, a change type, then the summary:
+
+```
+^ F Add per-question countdown timer
+. r Extract questioner factory from game.ts
+! B Fix accuracyRate contract mismatch
+```
+
+**Risk level** — the first character:
+
+| Code | Level | Meaning |
+|------|-------|---------|
+| `.` | (Proven) Safe | Addresses all known and unknown risks |
+| `^` | Validated | Addresses all known risks |
+| `!` | Risky | Some known risks remain unverified |
+| `@` | (Probably) Broken | No risk attestation |
+
+**Change type** — the second character. Uppercase means the change alters
+program behavior; lowercase means it does not.
+
+| Code | Type |
+|------|------|
+| `F` / `f` | Feature — change or extend one aspect of behavior, altering no others |
+| `B` / `b` | Bugfix — repair one undesirable behavior, altering no others |
+| `R` / `r` | Refactoring — change implementation, not behavior |
+| `D` / `d` | Documentation — communicates to the team, no behavior impact |
+| `m` | Merge — risk is the max of any commit in the branch |
+| `t` | Test-only — alter tests without altering behavior |
+| `e` | Environment — tooling, config, linting; no program behavior |
+| `a` | Auto — formatting or code generation |
+| `c` | Comment — comments only |
+| `C` | Content — user-visible copy |
+| `p` | Process — team process or working agreement |
+| `s` | Spec — spec or design documents |
+| `n` | NOP — empty commit |
+| `@` | Unknown or multiple — usually written `@ @` |
+
+**The 8-line rule:** a feature or bugfix touching more than 8 lines, tests
+included, cannot claim `.` or `^`. Split the commit rather than downgrade the
+claim. This is the rule that does the work — it forces small commits.
+
+The template in `.gitmessage` carries this cheat sheet and is registered via
+`git config --local commit.template`.
