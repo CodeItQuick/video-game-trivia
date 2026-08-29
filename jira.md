@@ -153,6 +153,71 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 
 ---
 
+### QUIZ-054 · Extract the duplicated frontend test helpers into support/
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-052
+
+Four helpers are defined separately in more than one frontend spec file:
+
+| Helper | Copies | Files |
+|---|---|---|
+| `HOST` | 4 | `Statistics`, `GamePlay`, `GameLobby`, `PlayerSetup` |
+| `SESSION` | 3 | `Statistics`, `GamePlay`, `PlayerSetup` |
+| `mountAndFlush` | 2 | `Statistics`, `GamePlay` |
+| `mockFetchSuccess` | 2 | `GameLobby`, `PlayerSetup` |
+
+Copies drift. Change the host in one spec and the other three keep asserting
+against the old value while still passing, and nothing in either file admits the
+other exists. `mountAndFlush` is the one that will bite hardest: it wraps mount
+plus a tick flush, so the two copies encode two different ideas of how long to
+wait for Vue.
+
+`writing-tests` owns the rule and the shape to follow. `domain/tests/support/`
+and `e2e/support/` are the two worked examples already in the repo: one module
+per subject, named for what it provides.
+
+**Value alone:** the four specs stop carrying four private definitions of the
+same thing, and the next frontend spec imports rather than copies.
+
+**Acceptance Criteria:**
+- `frontend/test/support/` holds the shared helpers, in modules named for their
+  subject rather than a single `helpers.ts`
+- All four specs import them; no helper is defined in two spec files
+- `node .claude/skills/writing-tests/scripts/validate-tests.mjs` reports no
+  duplicated helper for `frontend/test`
+- `cd frontend && npm test -- --run` passes unchanged
+- No change to what any test asserts. This is a move, not a rewrite: a test that
+  starts failing means the two copies had already diverged, which is the finding,
+  not a reason to edit the assertion
+
+---
+
+### QUIZ-055 · Extract the server test harness into support/
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** QUIZ-052
+
+`server/tests/app.test.js` and `session-store.test.js` both define
+`const require = createRequire(import.meta.url)`, and `buildApp` — the
+cache-busting rebuild that gives each test a fresh Fastify instance — sits in
+`app.test.js` where the other file cannot reach it.
+
+Smaller and less urgent than QUIZ-054: the `require` line is an ESM idiom rather
+than a helper anyone would share, and the validator flags it for the same reason
+it flags a real duplicate. `buildApp` is the part worth moving, and it is worth
+moving before a third server spec copies it.
+
+**Value alone:** a new server spec gets a fresh app without copying twelve lines
+of cache invalidation.
+
+**Acceptance Criteria:**
+- `server/tests/support/app.js` exports `buildApp`
+- Both specs import it; neither defines its own
+- `cd server && npm test` passes unchanged
+- The `require` duplication either disappears with the move or is accepted and
+  noted; do not contort the specs to satisfy the validator on an idiom
+
+---
+
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
 **Type:** Tech Debt | **Priority:** P2
 **Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
@@ -990,3 +1055,5 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
 | QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | No        |
+| QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
+| QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
