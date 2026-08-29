@@ -171,6 +171,32 @@ describe('LeadershipQuestioner', () => {
         expect(questioner.displayCategory()).toBe('Leadership Question');
     });
 
+    it('names the pole in the category once a question has been asked', () => {
+        // Before the first question it is the generic label; the branch that
+        // names the pole was reached by no test.
+        const questioner = new LeadershipQuestioner();
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.displayCategory()).toBe('Leadership: Directive');
+    });
+
+    it('hands back the question it displayed, which is what the game reads', () => {
+        const questioner = new LeadershipQuestioner();
+        const stem = questioner.displayQuestionAndAnswers()[0];
+
+        expect(questioner.getCurrentQuestion()?.message()).toBe(stem);
+    });
+
+    it('draws randomly within a pole, so two candidates do not see the same questions', () => {
+        // The first question of a sitting is always Directive, drawn from a
+        // pool of four. Picking a fixed index would make every candidate's
+        // first question identical.
+        const firstStems = Array.from({ length: 20 }, () =>
+            new LeadershipQuestioner().displayQuestionAndAnswers()[0]);
+
+        expect(new Set(firstStems).size).toBeGreaterThan(1);
+    });
+
     it('never moves mmr, since a survey has no right answer', () => {
         const questioner = new LeadershipQuestioner();
         questioner.displayQuestionAndAnswers();
