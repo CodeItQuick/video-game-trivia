@@ -721,6 +721,255 @@ intuition. `research-backed-questions` owns closing that, one factor per run.
 
 ---
 
+### QUIZ-063 · Bring the Security Awareness bank up to standard
+**Type:** Content | **Priority:** P1
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The worst-off bank of the nine. **All 40 questions** are flagged by
+`answer-length-stats.mjs`, which the skill reads as a systematic tell rather than
+noise: the correct answer is consistently longer than the wrong ones, so a
+candidate can score above chance without knowing any security. A further 20 are
+flagged by `option-parallelism.mjs`, and no question carries a `setup` or an
+`explanation`.
+
+`sharpening-quiz-questions` owns the rewrite. Both gates and the setup and
+explanation fields land in one pass per file, because trimming for length is what
+creates the shape tells the second gate catches — fixing them separately means
+fixing them twice.
+
+**Value alone:** the security quiz stops being guessable from answer length, and
+starts explaining itself after each answer.
+
+**Acceptance Criteria:**
+- All four `security_questions/*.ts` files carry a `setup` and an `explanation`
+  on every question
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags that a
+  reviewer has not consciously accepted, with the reason recorded
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- No ledger work in this ticket. Stems are the citation key, so evidence links
+  come after the rewrite, never before
+
+---
+
+### QUIZ-064 · Bring the System Design bank up to standard
+**Type:** Content | **Priority:** P1
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The same systematic length tell as QUIZ-063: **all 40 questions** flagged by
+`answer-length-stats.mjs`, plus 10 by `option-parallelism.mjs`, and no `setup` or
+`explanation` anywhere in the bank.
+
+Worth doing beside QUIZ-063 rather than after it, since the same rewrite habit
+produced both and the fix is the same shape.
+
+**Value alone:** the system design quiz measures architectural judgement instead
+of rewarding whoever notices the long option.
+
+**Acceptance Criteria:**
+- All four `system_design_questions/*.ts` files carry a `setup` and an
+  `explanation` on every question
+- Both sharpening gates report no unaccepted flags
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+Answer length is fine — 1 flag across 40. The problems are shape and silence: 16
+questions flagged by `option-parallelism.mjs`, and no `setup` or `explanation` on
+any of the 40.
+
+**This bank is the one where order bites.** `agile.md` already carries 9 `key`
+references, and the generator keys citations to stem text and fails the build
+when one no longer resolves. Rewriting these stems therefore breaks those nine,
+and re-resolving them belongs in this ticket rather than being discovered by
+QUIZ-069.
+
+**Value alone:** the agile quiz explains its answers, and its nine existing
+evidence links survive the rewrite instead of blocking it.
+
+**Acceptance Criteria:**
+- All four `agile_questions/*.ts` files carry a `setup` and an `explanation` on
+  every question
+- Both sharpening gates report no unaccepted flags
+- The 9 existing `key` references in `docs/research/practice/agile.md` point at
+  the reworded stems
+- `node scripts/generate-citations.mjs --area agile --dry-run` resolves every
+  reference
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+2 length flags and 14 parallelism flags across 40, and no `setup` or
+`explanation` on any question. No evidence ledger exists for this area — whether
+one should is QUIZ-071's question, not this ticket's.
+
+**Value alone:** the DSA quiz reads as a set of situations rather than a
+vocabulary test, and explains each answer.
+
+**Acceptance Criteria:**
+- All four `dsa_questions/*.ts` files carry a `setup` and an `explanation` on
+  every question
+- Both sharpening gates report no unaccepted flags
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-067 · Bring the Code Quality & Clean Code bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The cleanest of the six on length — 0 flags — but 12 parallelism flags, and no
+`setup` or `explanation` on any of the 40.
+
+**Value alone:** the code quality quiz explains why the answer was the answer,
+which is the half candidates learn from.
+
+**Acceptance Criteria:**
+- All four `code_quality_questions/*.ts` files carry a `setup` and an
+  `explanation` on every question
+- Both sharpening gates report no unaccepted flags
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-068 · Bring the DevOps & Cloud bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+1 length flag and 10 parallelism flags across 40, and no `setup` or `explanation`
+on any question.
+
+**Value alone:** the DevOps quiz explains its answers, and stops leaking the
+correct one through grammatical shape.
+
+**Acceptance Criteria:**
+- All four `devops_questions/*.ts` files carry a `setup` and an `explanation` on
+  every question
+- Both sharpening gates report no unaccepted flags
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-069 · Enable evidence citations for Frontend Specialisation
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The cheapest evidence win in the backlog, and the only one that can start today.
+`frontend_questions/` already carries a `setup` and an `explanation` on all 40
+questions and passes both sharpening gates, so its stems are stable and nothing
+here will be redone. `docs/research/practice/frontend.md` holds 20 claims and
+**zero** question references.
+
+Steps 1 through 4 of `docs/research/practice/README.md`. The judgement-heavy part
+is step 1, filling the `Questions` column; `evidence-based-practice-questions`
+owns it.
+
+**Value alone:** frontend candidates see an Evidence panel on the questions that
+have one, which today only the software testing quiz offers.
+
+**Acceptance Criteria:**
+- `docs/research/practice/frontend.md` links claims to `frontend_questions`
+  stems in the `Questions` column
+- `validate-ledger.mjs` passes on the ledger
+- `frontend` is added to `ENABLED_AREAS` in `scripts/generate-citations.mjs` and
+  `practice-citations.ts` is regenerated and committed with the ledger
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-070 · Enable evidence citations for Agile & Team Practices
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-065
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+`agile.md` is the second-largest ledger — 65 claims — and already carries 9 `key`
+references, so the README calls it ready for steps 2 to 4. It is not ready
+*first*: QUIZ-065 rewrites these stems, and the generator fails on a reference
+that no longer resolves. Doing this before QUIZ-065 means doing the links twice.
+
+**Value alone:** the agile quiz gains an Evidence panel, and the largest unwired
+ledger in the repo stops being research nobody can see.
+
+**Acceptance Criteria:**
+- The `Questions` column covers the agile banks, not only the 9 already linked
+- `validate-ledger.mjs` passes
+- `agile` is added to `ENABLED_AREAS` and the generated file is regenerated and
+  committed alongside
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-071 · Decide whether DSA, Security and System Design get evidence ledgers
+**Type:** Spike | **Priority:** P3
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+Six areas have a ledger under `docs/research/practice/`. These three have none,
+and it is not obvious they should. The evidence apparatus grades empirical claims
+about *practices* — does TDD reduce defects, does pairing help review. A question
+about the complexity of a hash lookup is not that kind of claim: it is settled
+computer science with nothing to grade, and forcing it into the ledger format
+would produce citations that add ceremony and no information.
+
+Security may differ from the other two — practice claims about password rotation
+or security training effectiveness are exactly the contested empirical ground the
+ledger was built for.
+
+The output of this ticket is the answer, written down. No ledger is authored here.
+
+**Value alone:** three areas stop sitting in an undefined state, and whoever
+picks up the next evidence ticket knows whether these are on the list.
+
+**Acceptance Criteria:**
+- A short note in `docs/notes/` records the decision per area, with the reason
+- If any area is a yes, its ledger ticket is filed with the next free id
+- If an area is a no, `docs/research/practice/README.md` says so, so the question
+  is not reopened by the next person to notice the gap
+
+---
+
+### QUIZ-072 · Decide what to do with the 552-question developer bank
+**Type:** Spike | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+`dev_questions/` is fourteen times the size of any other bank — 552 questions
+across five files, against 40 everywhere else — and is aligned on nothing: no
+`setup`, no `explanation`, no ledger, 69 length flags and 72 parallelism flags.
+
+Applying QUIZ-063's treatment here is not a bigger version of the same job, it is
+a different job, and nobody should start it without deciding the shape first.
+Three options worth weighing, and there may be others:
+
+- **Sharpen the whole bank.** Honest, and by far the most expensive thing in the
+  backlog.
+- **Sharpen only what a sitting can draw.** A developer sitting asks 10 questions;
+  cut the bank to a curated subset at the standard and retire the rest.
+- **Leave it.** The developer quiz is the oldest and least aligned with the HR
+  assessment goal the rest of the product is moving toward.
+
+The 552 number is itself worth questioning: `junior_dev_diagnostic.ts` suggests
+the bank grew by accumulation rather than by design.
+
+**Value alone:** the largest single lump of unaligned content stops being an
+unpriced unknown sitting behind every other bank ticket.
+
+**Acceptance Criteria:**
+- A note in `docs/notes/` records the decision and what it costs
+- If the answer is to sharpen, the work is filed as tickets sized like QUIZ-063,
+  one per file rather than one for the bank
+- If the answer is to cut or leave it, `domain/src/dev_questions/` gains a comment
+  saying so, so the next sweep does not re-derive this
+
+---
+
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
@@ -1385,3 +1634,13 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
 | QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
+| QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | No        |
+| QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | No        |
+| QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
+| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
+| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
+| QUIZ-072 | Decide what to do with the 552-question developer bank | E3 Question Banks | P2 | No        |
