@@ -173,7 +173,15 @@ union in `frontend/test/features/game-over/Statistics.test.ts`. Add a shared
 ```bash
 node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . <quiz-id>
 cd frontend && npm test -- --run && npm run build
+npm run e2e                    # from the repo root
 ```
+
+`npm run e2e` is the check that the static validator cannot make: it starts both
+dev servers, plays the new quiz from the lobby to Game Over, and asserts the
+results screen is the quiz's own rather than the developer fallback. A new quiz
+is picked up automatically — `e2e/quiz-catalog.ts` reads the definition files off
+disk. Port 3000 must be free; the API server is not reused, because it loads the
+built domain at startup and a stale one will serve a stale questioner.
 
 There is no `lint` script in `frontend/`, and `npx eslint` from the root fails
 on a missing `@eslint/eslintrc`. Only `npm run lint:domain` works. The frontend

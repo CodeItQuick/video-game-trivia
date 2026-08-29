@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-052, Playwright e2e against the dev servers.
+**Next:** QUIZ-026, persist a completed session and read it back by id — the in-memory slice, no account needed.
 
 **Then:** endpoints and pages, extracting a skill at the third instance of each.
 

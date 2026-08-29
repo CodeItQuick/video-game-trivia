@@ -814,7 +814,7 @@ Once a persistence layer is chosen, schema changes need to be managed safely acr
 ---
 
 ### QUIZ-052 · Add Playwright end-to-end tests against the dev servers
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 
 Every test in the repo runs against a module in isolation: 122 domain tests, 206
 frontend component tests, and `validate-quiz.mjs` checking that files exist and
@@ -863,6 +863,21 @@ demand.
 **Notes:** the lobby smoke test replaces the manual click-through that
 `adding-a-quiz` currently relies on for its "does it actually play" check. Once
 this exists, that skill's step 4 should run it.
+
+**Shipped:** `playwright.config.ts`, `e2e/` (`lobby-smoke.spec.ts`,
+`journeys.spec.ts`, `quiz-catalog.ts`, `README.md`), `npm run e2e` and
+`npm run e2e:ui`. 16 tests, about a minute. No application code changed and no
+`data-testid` was needed.
+
+The catalog reads `frontend/src/quizzes/*/*.definition.ts` off disk rather than
+importing `quizRegistry`, which cannot load outside Vite because each definition
+imports two `.vue` files. A new quiz therefore gets a smoke test automatically.
+
+**Found while building it:** the API server must not be reused between runs. It
+`require`s `server/src/domain/dist` at startup, so an instance left running from
+the previous day served a build with no leadership questioner — eleven quizzes
+passed and the twelfth was reported as a product bug that did not exist.
+`reuseExistingServer: false` for Fastify, `true` for Vite.
 
 ---
 
@@ -934,4 +949,4 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
-| QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | No        |
+| QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
