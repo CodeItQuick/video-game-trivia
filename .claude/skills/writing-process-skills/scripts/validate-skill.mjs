@@ -85,17 +85,21 @@ function validate(dir) {
   }
 
   // Every script named in prose must exist, or the quoted gate never ran.
-  // A reference may be qualified with another skill's directory, in which case
-  // it resolves there rather than locally.
+  // An unqualified `scripts/x.mjs` is ambiguous: skills use it for their own
+  // scripts AND for the repo-root scripts/ directory, which is how a reader
+  // resolves a path written from the repo root. Accept either, or the check
+  // invents a missing file. A reference qualified with a skill directory
+  // resolves only there.
   const scriptsDir = join(skillPath, 'scripts');
+  const repoScripts = join(skillPath, '..', '..', '..', 'scripts');
   const named = new Map();
   for (const m of body.matchAll(/(?:\.claude\/skills\/([\w.-]+)\/)?scripts\/([\w.-]+\.mjs)/g)) {
     const [reference, owner, script] = m;
-    const dir = owner ? join(skillPath, '..', owner, 'scripts') : scriptsDir;
-    named.set(reference, { dir, script, local: !owner || owner === name });
+    const dirs = owner ? [join(skillPath, '..', owner, 'scripts')] : [scriptsDir, repoScripts];
+    named.set(reference, { dirs, script, local: !owner || owner === name });
   }
-  for (const [reference, { dir, script }] of named) {
-    if (!existsSync(join(dir, script))) {
+  for (const [reference, { dirs, script }] of named) {
+    if (!dirs.some((dir) => existsSync(join(dir, script)))) {
       errors.push(`prose names ${reference}, which does not exist`);
     }
   }
