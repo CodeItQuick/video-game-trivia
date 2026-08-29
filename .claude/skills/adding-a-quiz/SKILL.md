@@ -160,8 +160,12 @@ union in `frontend/test/features/game-over/Statistics.test.ts`. Add a shared
 
 ```bash
 node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . <quiz-id>
-cd frontend && npm test -- --run && npm run build && npm run lint
+cd frontend && npm test -- --run && npm run build
 ```
+
+There is no `lint` script in `frontend/`, and `npx eslint` from the root fails
+on a missing `@eslint/eslintrc`. Only `npm run lint:domain` works. The frontend
+build is `vue-tsc -b && vite build`, so a passing build is the type check.
 
 The validator's `WARN` lines are not scoped to one quiz. Read them; fix only the
 one your quiz caused.
@@ -200,3 +204,14 @@ unreviewable one. Say which ones are failing and let that be its own change.
 - **Forgetting `Statistics.test.ts`'s `questionerType` union.** It is a type
   annotation in a test helper, so nothing fails until someone writes a test for
   the new quiz — the three most recent quizzes are all missing from it.
+- **Stopping at the frontend for a quiz with a personality result.**
+  `server/src/app.js` builds the `/api/statistics` payload behind
+  `questionerType` checks (`isMbti`, `isWorkStyle`, `isLeadership`), so a new
+  Likert quiz needs its own two lines there. Without them the views fetch
+  `undefined` and render an empty result with no error. Found building
+  Leadership (QUIZ-025); tiered quizzes do not hit this, because their payload
+  fields are unconditional.
+- **Adding a result field to a view without adding it to
+  `statistics-types.ts`.** The views import `StatisticsData` from there, so a
+  field the server sends but the type does not declare fails the `vue-tsc` step
+  of the frontend build.

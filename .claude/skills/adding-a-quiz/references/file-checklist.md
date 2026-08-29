@@ -67,6 +67,18 @@ frontend/src/quiz-registry/quiz-registry.ts             import + array entry
 frontend/test/features/game-over/Statistics.test.ts     questionerType union
 ```
 
+Plus, for any quiz with a personality or profile result:
+
+```
+server/src/app.js                                 one questionerType flag + its payload fields
+frontend/src/quizzes/statistics-types.ts          the result fields on StatisticsData
+```
+
+Recovered from building Leadership (QUIZ-025), not from the earlier commits:
+`/api/statistics` gates `mbtiPersonalityType`, `mbtiScores`, `workStyleProfile`
+and `workStyleTopFactor` behind per-type booleans, so a Likert quiz that skips
+this ships views that fetch `undefined` and render blank without an error.
+
 Plus, only where the quiz needs it:
 
 ```
