@@ -2,8 +2,6 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Doing:** nothing in flight.
-
 **Next:** QUIZ-026/027, the storage decision nine tickets are blocked on.
 
 **Then:** QUIZ-028, then endpoints and pages, extracting a skill at the third instance of each.

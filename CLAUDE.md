@@ -146,10 +146,13 @@ The template in `.gitmessage` carries this cheat sheet and is registered via
 
 ## NOW.md
 
-`NOW.md` at the repo root holds the big picture: the goal, what is in flight,
-what is next, and what is deliberately not being done. A `UserPromptSubmit` hook
+`NOW.md` at the repo root holds the big picture: the goal, what is next, what
+comes after, and what is deliberately not being done. A `UserPromptSubmit` hook
 in `.claude/settings.json` injects it into every prompt, so it is always in
 context.
+
+It deliberately does not track what is in flight. That field needs updating
+twice per task to stay true, and the session already knows what it is doing.
 
 **Keep it current.** When a step in it is finished, abandoned, or superseded,
 update the file as part of that same task — not as a separate chore, and without
