@@ -90,6 +90,84 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 
 ---
 
+### QUIZ-061 · Stop the server crashing on boot when `NODE_ENV` is unset
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** the server coverage pass
+
+**Shipped:** `server/src/app.js:15` now reads `(process.env.NODE_ENV ?? '').trim()`,
+so an unset variable falls through to the non-dev path instead of throwing. Six
+tests in the new `boot` describe of `server/tests/app.test.js` cover both sides:
+the app builds and serves with `NODE_ENV` absent, allows `http://localhost:5173`
+back when it is `dev` — trailing whitespace included — and does not in production.
+Reverting the one-character fix turns three of them red. Server suite 54 passing.
+
+`server/src/app.js:15` reads `process.env.NODE_ENV.trim() === 'dev'` to decide
+whether to register CORS. When `NODE_ENV` is not set the property is `undefined`
+and `.trim()` throws at import time, before Fastify is ever built:
+
+```
+TypeError: Cannot read properties of undefined (reading 'trim')
+    at Object.<anonymous> (server/src/app.js:15:26)
+```
+
+`npm start` is `npm run build --prefix ../frontend && node src/app.js` and sets
+no `NODE_ENV`, so the documented way to start the server in production is the
+path that crashes. It has gone unnoticed because `npm run dev` sets `NODE_ENV=dev`
+and Vitest sets `NODE_ENV=test`, so every route the suite exercises runs with the
+variable already populated.
+
+Coverage confirms nothing exercises the other side: line 15 is a partly-covered
+branch, and the `if` body — the CORS registration — never runs under test.
+
+**Value alone:** the server starts under `npm start`, and the boot path stops
+depending on an environment variable nobody sets.
+
+**Acceptance Criteria:**
+- `node src/app.js` with `NODE_ENV` unset builds the app rather than throwing
+- The dev-only CORS registration still happens when `NODE_ENV` is `dev`, trailing
+  whitespace included — the `.trim()` is there for a reason, keep the tolerance
+- A test covers both sides of the branch, so the unset case cannot regress
+- `cd server && npm test` passes
+
+---
+
+### QUIZ-062 · Fix the Lambda entry point, which calls the wrong export
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the server coverage pass
+
+`server/src/lambda.js` does:
+
+```js
+const init = require('./app');
+const proxy = awsLambdaFastify(init())
+```
+
+`app.js` exports a request handler function with the Fastify instance hung off
+it as `handler.fastify`, not a factory. So `init()` invokes the handler with
+`req` and `res` both `undefined` and returns a Promise, and
+`aws-lambda-fastify` is handed that Promise instead of a Fastify instance. The
+file cannot work as written; it is almost certainly a leftover from an earlier
+shape of `app.js`.
+
+`lambda.js` is reached by no test at all — it is absent from the coverage report
+entirely — which is why an entry point that cannot run has survived.
+
+Whether the fix is `awsLambdaFastify(require('./app').fastify)` or deleting the
+file is the open question: nothing in the repo deploys to Lambda today, and a
+broken entry point is worse than no entry point. Decide that first.
+
+**Value alone:** either the Lambda entry works, or it stops claiming to.
+
+**Acceptance Criteria:**
+- A decision is recorded: keep and fix, or delete
+- If kept, `lambda.js` passes `aws-lambda-fastify` the Fastify instance, and a
+  test asserts the exported handler is callable
+- If deleted, `aws-lambda-fastify` comes out of the dependency list with it —
+  note that it is currently listed in `frontend/package.json`, not the server's
+- `cd server && npm test` passes
+
+---
+
 ## E2 — Tech Debt
 
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
@@ -1287,3 +1365,5 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
 | QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |
 | QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
+| QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | No        |
