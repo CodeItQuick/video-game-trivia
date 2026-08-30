@@ -905,7 +905,12 @@ Short-Form Conversion process.
 
 ### QUIZ-064 · Bring the System Design bank up to standard
 **Type:** Content | **Priority:** P1
+**Depends on:** QUIZ-094
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+**Amended 2026-08-30 to match QUIZ-063.** Convert to the short form and key the
+ledger; do not bolt `setup` and `explanation` onto the prose. Read QUIZ-063 first,
+which carries the full argument for the form.
 
 The same systematic length tell as QUIZ-063: **all 40 questions** flagged by
 `answer-length-stats.mjs`, plus 10 by `option-parallelism.mjs`, and no `setup` or
@@ -918,11 +923,22 @@ produced both and the fix is the same shape.
 of rewarding whoever notices the long option.
 
 **Acceptance Criteria:**
-- All four `system_design_questions/*.ts` files carry a `setup` and an
-  `explanation` on every question
-- Both sharpening gates report no unaccepted flags
+- All four `system_design_questions/*.ts` files are in the short form: `setup`
+  holds the scenario, `question` is one sentence, all six answers are one to three
+  words, and every question carries an `explanation`
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
 - No em dash, en dash, or lone colon-gloss anywhere in the bank
-- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- Each question keys a `strong` or `moderate` claim from
+  `docs/research/practice/system_design.md`, recorded as `<file>#<index>:<role>`.
+  Where none fits, the question stays uncited and the gap is named under
+  `## Open gaps`
+- At least one distractor per question is a real `folklore`-graded belief
+- No index is reordered or deleted
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** That is QUIZ-094
+
+**One tier file per sitting**, prompting between files.
 
 ---
 
@@ -957,20 +973,40 @@ evidence links survive the rewrite instead of blocking it.
 
 ### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
 **Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-093
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
+**Amended 2026-08-30 to match QUIZ-063.** Convert to the short form. QUIZ-071
+resolved the ledger question: DSA gets one, filed as QUIZ-093.
+
 2 length flags and 14 parallelism flags across 40, and no `setup` or
-`explanation` on any question. No evidence ledger exists for this area — whether
-one should is QUIZ-071's question, not this ticket's.
+`explanation` on any question.
+
+**Expect most of this bank to stay uncited, and do not force it.** QUIZ-093's
+ledger is deliberately thin: complexity is mathematics and has nothing to grade.
+A question about hash lookup cost is a fine question and will never key a claim.
+Only the questions touching how people *reason* about algorithms have literature
+behind them. Uncited questions here are the norm, not a shortfall to close.
 
 **Value alone:** the DSA quiz reads as a set of situations rather than a
 vocabulary test, and explains each answer.
 
 **Acceptance Criteria:**
-- All four `dsa_questions/*.ts` files carry a `setup` and an `explanation` on
-  every question
-- Both sharpening gates report no unaccepted flags
-- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- All four `dsa_questions/*.ts` files are in the short form, with an
+  `explanation` on every question
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- Questions that genuinely fit a `strong` or `moderate` claim in
+  `docs/research/practice/dsa.md` key it and are recorded there. **A low citation
+  count is an accepted outcome**, and `## Open gaps` says which parts of the bank
+  no claim can reach
+- No `explanation` states a mathematical fact as though it were a research finding
+- No index is reordered or deleted
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** That is QUIZ-093
+
+**One tier file per sitting**, prompting between files.
 
 ---
 
@@ -1059,14 +1095,24 @@ ledger in the repo stops being research nobody can see.
 
 ---
 
-### QUIZ-071 · Decide whether DSA and System Design get evidence ledgers
-**Type:** Spike | **Priority:** P3
+### QUIZ-071 · Decide whether DSA, Security and System Design get evidence ledgers
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 
-> **Security is decided, 2026-08-30: yes.** It gets a ledger, filed as QUIZ-092.
-> This ticket's own text called it — practice claims about password rotation and
-> security training effectiveness are contested empirical ground, not settled
-> computer science. Two areas remain undecided, and the argument below is the one
-> that still applies to them.
+**Shipped:** the decision is **all three get a ledger**, taken 2026-08-30. Filed
+as QUIZ-092 (security), QUIZ-093 (DSA) and QUIZ-094 (system design). The bank
+tickets QUIZ-063, QUIZ-066 and QUIZ-064 now depend on them.
+
+The reasoning below argued security was a clear yes and the other two were not,
+because complexity theory has nothing to grade. **That argument was answered
+rather than accepted**, and the answer is the `frontend` precedent: an area does
+not need a fully citable bank to deserve a ledger. `frontend` was moved in on
+2026-08-28 knowing most of its bank would stay uncited forever, because the few
+subjects that *do* have literature are the ones a candidate can hold a wrong
+belief about. DSA and system design are the same shape. Each ledger states its own
+bounds and its `## Open gaps` names the parts of the bank no claim can reach.
+
+`evidence-based-practice-questions` lists `dsa` under **Out permanently**. That
+line is now wrong and QUIZ-093 amends it.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 Six areas have a ledger under `docs/research/practice/`. These three have none,
@@ -1214,6 +1260,80 @@ practice, useful whether or not a question is ever written from it.
 - `## Open gaps` names what a later pass should reach for
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/security.md`
 - **No questions are authored here.** That is QUIZ-063
+
+---
+
+### QUIZ-093 · Open a DSA evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P2
+**Blocks:** QUIZ-066
+
+**Decided 2026-08-30** by QUIZ-071. The mechanism for populating a ledger is
+written out in QUIZ-092 and is not repeated here.
+
+**This is the hard one, and its bounds matter more than its coverage.**
+`evidence-based-practice-questions` currently lists `dsa` under **Out
+permanently**, on the grounds that it is mathematics with no practice literature.
+That grounding is right about most of the bank: no study finds that a hash lookup
+is amortised constant time, and a ledger must never pretend otherwise. Recording
+settled computer science as a graded empirical claim would be the single worst
+thing this apparatus could do to itself.
+
+What does have literature is how people *reason* about algorithms:
+
+- computer-science education research on where learners' mental models of
+  recursion, complexity and data structure choice go wrong
+- program comprehension, and which structures are actually read correctly
+- whether interview-style algorithm assessment predicts job performance, which is
+  contested and directly relevant to what this product is
+
+Expect a thin, lopsided ledger. **That is the correct outcome, not a coverage
+failure**, exactly as it was for `frontend`.
+
+**Value alone:** a graded account of which algorithm beliefs are measured and
+which are folklore, plus an explicit written boundary on what the ledger may not
+claim.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** moves `dsa` out of **Out
+  permanently**, with the reason and the bounds recorded the way `frontend`'s move
+  was on 2026-08-28
+- `docs/research/practice/dsa.md` exists at Maturity **L2**
+- `## Open gaps` explicitly names the parts of the bank no claim can ever reach,
+  so the next pass does not chase them
+- No claim states a mathematical fact as an empirical finding
+- Sources came back from a tool call, and the queries are logged
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/dsa.md`
+- **No questions are authored here.** That is QUIZ-066
+
+---
+
+### QUIZ-094 · Open a system design evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1
+**Blocks:** QUIZ-064
+
+**Decided 2026-08-30** by QUIZ-071. The mechanism is in QUIZ-092.
+
+`evidence-based-practice-questions` lists `system_design` under **Deferred pending
+an L1 pass**, so this is the deferral being taken up rather than an exclusion
+being overturned.
+
+Better placed than DSA: microservice migration outcomes, the cost of distributed
+transactions, whether service decomposition delivers the autonomy it promises,
+and the empirical work on architectural coupling are all live, contested, and
+widely believed in one direction. This is a bank where a confident practitioner
+is frequently wrong, which is the condition the apparatus was built for.
+
+**Value alone:** a graded account of what is known about architectural practice,
+separate from what conference talks assert.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** moves `system_design` into the
+  in-scope list with a `Banks:` line naming its tier files
+- `docs/research/practice/system_design.md` exists at Maturity **L2**
+- Claims carry a grade, a boundary condition, and tool-returned sources
+- The verbatim queries are logged and `## Open gaps` is written for the next pass
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/system_design.md`
+- **No questions are authored here.** That is QUIZ-064
 
 ---
 
@@ -2318,7 +2438,7 @@ database, consistent with E11.
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
-| QUIZ-071 | Decide whether DSA and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
+| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | No        |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
@@ -2340,3 +2460,5 @@ database, consistent with E11.
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
+| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
+| QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
