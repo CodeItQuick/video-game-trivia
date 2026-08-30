@@ -2511,10 +2511,16 @@ by `createResultsRepository()` from `DATABASE_URL`. Schema in
 `server/migrations/001_results.sql`, applied by `npm run migrate` in `server/`.
 Eight tests in `server/tests/results-repository.test.js`.
 
-**The Postgres path is unverified against a real database.** No Neon project
-exists yet. To finish: create the database in the Vercel dashboard under Storage
-(default `DATABASE_URL` prefix), `vercel env pull`, then `npm run migrate`. Until
-then every deploy runs on the in-memory implementation.
+**Verified against the real database 2026-08-30.** The Neon project is
+provisioned and `001_results.sql` is applied. A save, a `findById` round trip, a
+matching `findAll` filter and a non-matching one all ran against production
+without the fallback firing. `DATABASE_URL` is set for Production and Preview
+only, so local development and the test suite stay on the in-memory
+implementation, which is what QUIZ-026 asked for.
+
+`RESULTS_API_KEY` is **not** set in any environment, so `GET /api/results`
+answers 401 to everyone until someone adds it. That is the fail-closed default,
+not a defect.
 
 Swap a durable store in behind the interface QUIZ-026 built. Behaviour does not
 change; the data stops disappearing.
