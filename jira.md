@@ -1933,7 +1933,30 @@ Currently the full question and all answers (including the correct one, as posit
 ---
 
 ### QUIZ-053 · Ignore a second answer click while the first is in flight
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** An `answering` ref guards the top of `answerQuestion` and
+is released in a `finally`, so it stays true across `endTurn()` and the next
+`askQuestion()`. The buttons carry `disabled: answering`, which `ButtonGroup`
+already honours on the element and styles with `opacity-50 cursor-not-allowed`.
+Both halves were needed: the ref is the fix, the disabled state is what makes it
+legible.
+
+Covered three ways, each verified to fail without the guard: two unit tests (two
+synchronous clicks submit one answer; the buttons report disabled mid-flight) and
+a Playwright spec that counts `/api/answer-question` requests rather than reading
+the screen, because multiple-choice quizzes render no progress counter.
+
+**QUIZ-073 had broken the e2e suite and this ticket found it.** The support
+helpers branched on `quiz.autoAdvance`, which the catalog parsed out of the quiz
+definitions — a field QUIZ-073 deleted. `booleanField` returns `false` for a
+missing field, so every quiz took the "wait for Next Question" path and timed
+out. The branch, the dead `advancePastFeedback` helper, the catalog field and the
+README line are all gone; there is one path now. `journeys.spec.ts` also asserted
+the removed feedback line, and was rewritten to assert the final MMR and rank on
+the game-over screen, which is the only place the score is now shown.
+
+19 e2e pass, 652 frontend unit tests pass, `vue-tsc` clean.
 **Discovered by:** QUIZ-052
 
 `answerQuestion` in `frontend/src/features/gameplay/GamePlay.vue:67` awaits the
@@ -2554,7 +2577,7 @@ database, consistent with E11.
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
-| QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | No        |
+| QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | Yes       |
 | QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
 | QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
 | QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |

@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-073, flipping all twelve quizzes to auto-advance, with QUIZ-053 and QUIZ-091. Three banks are at standard now, so the reveal has something to say.
+**Next:** QUIZ-091, taller answer buttons. QUIZ-073 and QUIZ-053 are done, so the play screen is now just question and options.
 
 **Then:** E11 replayability from QUIZ-074. The remaining bank tickets (QUIZ-065 to QUIZ-070) can ride alongside.
 

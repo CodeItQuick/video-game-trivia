@@ -23,6 +23,10 @@ const currentQuestion = ref<string | (string | undefined)[]>('Default Question')
 const currentSetup = ref('');
 const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
+// True from the moment an answer is submitted until the next question has been
+// asked. Every quiz auto-advances, so the options are replaced in place and a
+// second click would otherwise land on a question nobody has read yet.
+const answering = ref(false);
 const questionError = ref<string | null>(null);
 const actionError = ref<string | null>(null);
 
@@ -44,6 +48,8 @@ const askQuestion = async () => {
 };
 
 const answerQuestion = async (answerIdx: number) => {
+  if (answering.value) return;
+  answering.value = true;
   actionError.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`);
@@ -65,6 +71,8 @@ const answerQuestion = async (answerIdx: number) => {
     await askQuestion();
   } catch (e) {
     actionError.value = 'Failed to submit answer. Please try again.';
+  } finally {
+    answering.value = false;
   }
 };
 
@@ -124,7 +132,8 @@ askQuestion();
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
                 id: String(i + 1),
                 label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
-                variant: 'primary' as const
+                variant: 'primary' as const,
+                disabled: answering
               }))"
               :direction="isMultipleChoice ? 'grid' : 'vertical'"
               max-width="max-w-2xl"

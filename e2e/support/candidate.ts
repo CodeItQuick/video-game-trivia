@@ -34,26 +34,23 @@ export async function startQuiz(page: Page, label: string, playerName = DEFAULT_
 const firstOption = (page: Page) => page.getByRole('button', { name: /^\(a\)/ });
 const gameOverBanner = (page: Page) => page.getByText('Game Over!');
 const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
-const nextQuestion = (page: Page) => page.getByRole('button', { name: 'Next Question' });
 
 /**
  * Answers one question and waits for the quiz to move on.
  *
- * Auto-advancing quizzes replace the options in place, so the click has to be
- * followed by proof the question actually changed — otherwise the next call
- * clicks a stale button and answers twice. See QUIZ-053: the app has the same
- * race, and a candidate double-clicking hits it for real.
+ * Every quiz auto-advances (QUIZ-073), so the options are replaced in place and
+ * the click has to be followed by proof the question actually changed. Without
+ * that, the next call clicks a stale button and answers twice. QUIZ-053 fixed
+ * the same race in the app; this wait is what keeps the test honest about it
+ * rather than dependent on the fix.
  */
-async function answerOne(page: Page, quiz: Quiz) {
+async function answerOne(page: Page) {
     const option = firstOption(page);
     await expect(option).toBeVisible();
 
-    const previousQuestion = quiz.autoAdvance ? await questionHeading(page).textContent() : null;
+    const previousQuestion = await questionHeading(page).textContent();
     await option.click();
-
-    await (quiz.autoAdvance
-        ? waitForNextQuestion(page, previousQuestion)
-        : advancePastFeedback(page));
+    await waitForNextQuestion(page, previousQuestion);
 }
 
 async function waitForNextQuestion(page: Page, previousQuestion: string | null) {
@@ -61,18 +58,6 @@ async function waitForNextQuestion(page: Page, previousQuestion: string | null) 
         const over = await gameOverBanner(page).isVisible();
         expect(over || (await questionHeading(page).textContent()) !== previousQuestion).toBe(true);
     }).toPass({ timeout: 15_000 });
-}
-
-/**
- * Multiple-choice quizzes show feedback and wait for "Next Question". On the
- * last question the game-over screen replaces the panel instead.
- */
-async function advancePastFeedback(page: Page) {
-    const advance = nextQuestion(page);
-    await expect(advance.or(gameOverBanner(page)).first()).toBeVisible();
-
-    const stillPlaying = await advance.isVisible();
-    await (stillPlaying ? advance.click() : Promise.resolve());
 }
 
 /**
@@ -89,7 +74,7 @@ export async function playToGameOver(page: Page, quiz: Quiz) {
         const over = await gameOverBanner(page).isVisible();
         if (over) return;
 
-        await answerOne(page, quiz);
+        await answerOne(page);
     }
 
     await expect(gameOverBanner(page), `${quiz.id} never reached Game Over`).toBeVisible();

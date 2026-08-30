@@ -237,6 +237,53 @@ describe('GamePlay – answerQuestion fetch', () => {
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('session_id=session-77'));
   });
 
+  it('ignores a second answer click while the first is in flight', async () => {
+    mockFetchSequence(
+      makeAskResponse(),
+      makeAnswerResponse(),
+      makeEndTurnResponse(),
+      makeAskResponse(),
+    );
+    const wrapper = mountGamePlay();
+    await flushPromises();
+
+    // Both clicks land before anything is awaited, which is the real race: every
+    // quiz auto-advances, so the second would answer the question that replaces
+    // this one in the same screen position.
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    group.vm.$emit('buttonClick', '2');
+    group.vm.$emit('buttonClick', '2');
+    await flushPromises();
+
+    const answerCalls = vi.mocked(fetch).mock.calls
+      .filter(([url]) => String(url).includes('/api/answer-question'));
+    expect(answerCalls).toHaveLength(1);
+  });
+
+  it('disables the answer buttons while an answer is in flight', async () => {
+    let releaseAnswer: () => void = () => {};
+    const answerHeld = new Promise<void>((resolve) => { releaseAnswer = resolve; });
+    let call = 0;
+    vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => {
+      const responses = [makeAskResponse(), makeAnswerResponse(), makeEndTurnResponse(), makeAskResponse()];
+      const body = responses[call] ?? responses[responses.length - 1];
+      if (call === 1) await answerHeld; // hold the answer request open
+      call++;
+      return { ok: true, json: () => Promise.resolve(body) };
+    }));
+
+    const wrapper = mountGamePlay();
+    await flushPromises();
+    const group = wrapper.findComponent({ name: 'ButtonGroup' });
+    group.vm.$emit('buttonClick', '2');
+    await flushPromises();
+
+    const buttons = group.props('buttons') as { disabled?: boolean }[];
+    expect(buttons.every(b => b.disabled)).toBe(true);
+
+    releaseAnswer();
+    await flushPromises();
+  });
   it('constructs the full answer-question URL correctly', async () => {
     mockFetchSequence(makeAskResponse(), makeAnswerResponse());
     const wrapper = mountGamePlay();
