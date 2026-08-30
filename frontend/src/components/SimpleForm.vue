@@ -83,8 +83,8 @@ const getButtonAlignmentClass = () => {
 </script>
 
 <template>
-  <section :class="['max-w-4xl p-6 mx-auto rounded-md shadow-md', isDark ? 'bg-gray-800' : 'bg-white']">
-    <h2 :class="['text-lg font-semibold capitalize', isDark ? 'text-white' : 'text-gray-700']">
+  <section :class="['max-w-4xl p-6 mx-auto rounded-xl border border-border shadow-sm', isDark ? 'bg-gray-800' : 'bg-white']">
+    <h2 :class="['text-lg font-semibold capitalize font-heading', isDark ? 'text-white' : 'text-gray-700']">
       {{ title }}
     </h2>
 
@@ -110,9 +110,9 @@ const getButtonAlignmentClass = () => {
             @input="handleFieldChange(field.id, ($event.target as HTMLInputElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring',
+              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-blue-300'
+                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           >
@@ -128,9 +128,9 @@ const getButtonAlignmentClass = () => {
             @input="handleFieldChange(field.id, ($event.target as HTMLTextAreaElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring',
+              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-blue-300'
+                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           />
@@ -144,9 +144,9 @@ const getButtonAlignmentClass = () => {
             @change="handleFieldChange(field.id, ($event.target as HTMLSelectElement).value)"
             :class="[
               'block w-full px-4 py-2 mt-2 rounded-md border',
-              'focus:border-blue-400 focus:ring-blue-300 focus:ring-opacity-40 focus:outline-none focus:ring',
+              'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-blue-300'
+                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           >
@@ -167,13 +167,13 @@ const getButtonAlignmentClass = () => {
           v-if="showCancelButton"
           type="button"
           @click="handleCancel"
-          class="px-8 py-2.5 leading-5 text-gray-700 transition-colors duration-300 transform bg-gray-200 rounded-md hover:bg-gray-300 focus:outline-none focus:bg-gray-300"
+          class="px-8 py-2.5 leading-5 text-text-primary transition-colors duration-200 bg-surface border border-border rounded-md hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
         >
           {{ cancelButtonText }}
         </button>
         <button
           type="submit"
-          class="px-8 py-2.5 leading-5 text-white transition-colors duration-300 transform bg-gray-700 rounded-md hover:bg-gray-600 focus:outline-none focus:bg-gray-600"
+          class="px-8 py-2.5 leading-5 text-white transition-colors duration-200 bg-sage rounded-md hover:bg-sage-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage"
         >
           {{ submitButtonText }}
         </button>

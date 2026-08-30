@@ -28,8 +28,8 @@ const handleClick = (item: NavItem, event: Event) => {
 </script>
 
 <template>
-  <nav :class="['bg-white shadow dark:bg-gray-800', isDark ? 'dark' : '']">
-    <div class="container flex items-center justify-center p-6 mx-auto text-gray-600 capitalize dark:text-gray-300">
+  <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
+    <div class="container flex items-center justify-center p-6 mx-auto text-gray-600 capitalize dark:text-text-secondary">
       <a
         v-for="item in items"
         :key="item.id"
@@ -39,8 +39,8 @@ const handleClick = (item: NavItem, event: Event) => {
           'transition-colors duration-300 transform mx-1.5 sm:mx-6',
           'border-b-2',
           activeItem === item.id
-            ? 'text-gray-800 dark:text-gray-200 border-blue-500'
-            : 'border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-blue-500'
+            ? 'text-gray-800 dark:text-gray-200 border-sage'
+            : 'border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage'
         ]"
       >
         <svg

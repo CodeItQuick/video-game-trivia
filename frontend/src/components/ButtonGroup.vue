@@ -1,4 +1,4 @@
-﻿<script setup lang="ts">
+<script setup lang="ts">
 interface Button {
   id: string;
   label: string;
@@ -37,11 +37,13 @@ const handleClick = (button: Button) => {
 };
 
 const getVariantClasses = (variant?: string) => {
+  // Quiz answers are peers, so none takes the accent at rest. The accent
+  // arrives on hover and focus, where it marks the one being chosen.
   const variants = {
-    primary: 'bg-gray-600 text-white hover:bg-gray-700 border-gray-600',
-    secondary: 'bg-white text-gray-700 hover:bg-gray-100 border-gray-300 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-800',
+    primary: 'bg-surface text-text-primary border-border hover:border-sage hover:bg-sage/5',
+    secondary: 'bg-white text-gray-700 hover:bg-gray-100 border-gray-300 dark:bg-gray-900 dark:text-text-secondary dark:border-gray-700 dark:hover:bg-gray-800',
     danger: 'bg-red-600 text-white hover:bg-red-700 border-red-600',
-    success: 'bg-green-600 text-white hover:bg-green-700 border-green-600'
+    success: 'bg-sage text-white hover:bg-sage-hover border-sage'
   };
   return variants[variant as keyof typeof variants] || variants.secondary;
 };
@@ -69,10 +71,10 @@ const getGapClass = () => {
       :key="button.id"
       :disabled="button.disabled"
       :class="[
-        'flex items-center justify-center gap-x-3 text-sm sm:text-base rounded-lg duration-300 transition-colors border px-8 py-2.5',
+        'flex items-center justify-center gap-x-3 text-sm sm:text-base rounded-lg duration-200 transition-colors border px-6 py-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sage',
         getVariantClasses(button.variant),
         button.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer',
-        selectedId === button.id ? 'ring-2 ring-blue-500 ring-offset-2' : ''
+        selectedId === button.id ? 'ring-2 ring-sage ring-offset-2' : ''
       ]"
       @click="handleClick(button)"
     >
