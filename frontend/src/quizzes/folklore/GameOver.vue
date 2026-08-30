@@ -20,24 +20,24 @@ const getRankName = (mmr: number): string => {
   <div>
     <p class="text-xl my-4">You completed the Folklore Hunt by judging 10 sets of claims!</p>
 
-    <div class="my-8 p-6 bg-white bg-opacity-5 rounded-lg">
-      <p class="text-base text-gray-400 mb-2">Your Final MMR:</p>
-      <p class="text-5xl text-amber-400 font-bold my-2">{{ finalMmr }}</p>
+    <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
+      <p class="text-base text-text-secondary mb-2">Your Final MMR:</p>
+      <p class="text-5xl text-sage font-bold my-2">{{ finalMmr }}</p>
       <p
         class="text-2xl font-bold mt-2"
         :class="{
-          'text-red-400': finalMmr < 2000,
-          'text-orange-400': finalMmr >= 2000 && finalMmr < 2500,
-          'text-yellow-400': finalMmr >= 2500 && finalMmr < 3000,
-          'text-green-400': finalMmr >= 3000 && finalMmr < 3500,
-          'text-pink-400 drop-shadow-[0_0_10px_rgba(255,68,255,1)]': finalMmr >= 3500
+          'text-red-700': finalMmr < 2000,
+          'text-orange-700': finalMmr >= 2000 && finalMmr < 2500,
+          'text-amber-700': finalMmr >= 2500 && finalMmr < 3000,
+          'text-sage': finalMmr >= 3000 && finalMmr < 3500,
+          'text-rose': finalMmr >= 3500
         }"
       >
         {{ getRankName(finalMmr) }}
       </p>
     </div>
 
-    <p class="text-sm text-gray-400">
+    <p class="text-sm text-text-secondary">
       Every claim you saw came from the evidence ledgers in
       <code>docs/research/practice/</code>. The unsupported one in each set is graded folklore
       there, and the other three carry their sources.
