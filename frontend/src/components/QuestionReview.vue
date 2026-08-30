@@ -27,14 +27,14 @@ const hasWhy = computed(() =>
 </script>
 
 <template>
-  <div class="mb-4 p-4 bg-white bg-opacity-5 rounded">
+  <div class="mb-4 p-4 bg-white/5 rounded">
     <h3
       v-if="heading"
       class="text-xl font-bold mb-3"
       :class="{
-        'text-green-400': isCorrect,
-        'text-orange-400': isPartialAnswer,
-        'text-red-400': !isCorrect && !isPartialAnswer
+        'text-sage': isCorrect,
+        'text-orange-700': isPartialAnswer,
+        'text-red-700': !isCorrect && !isPartialAnswer
       }"
     >
       {{ heading }}{{ isPartialAnswer ? ' - Partial Credit' : '' }}
@@ -47,8 +47,8 @@ const hasWhy = computed(() =>
       <div
         v-if="hasWhy"
         :class="whyAfterAnswers
-          ? 'order-2 mt-4 pt-4 border-t border-gray-400 border-opacity-40'
-          : 'order-1 mb-4 pb-4 border-b border-gray-400 border-opacity-40'"
+          ? 'order-2 mt-4 pt-4 border-t border-gray-400/40'
+          : 'order-1 mb-4 pb-4 border-b border-gray-400/40'"
       >
         <details v-if="collapsibleWhy">
           <summary class="font-bold cursor-pointer select-none">Why</summary>
@@ -66,21 +66,21 @@ const hasWhy = computed(() =>
           :key="index"
           class="p-3 rounded flex items-start gap-2"
           :class="{
-            'bg-green-500 bg-opacity-20 border-2 border-green-500': index === review.correctAnswerIndex,
-            'bg-orange-500 bg-opacity-20 border-2 border-orange-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
-            'bg-red-500 bg-opacity-20 border-2 border-red-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && !isPartialAnswer,
-            'bg-white bg-opacity-5': index !== review.correctAnswerIndex && index !== review.userAnswerIndex
+            'bg-green-500/20 border-2 border-green-500': index === review.correctAnswerIndex,
+            'bg-orange-500/20 border-2 border-orange-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && isPartialAnswer,
+            'bg-red-500/20 border-2 border-red-500': index === review.userAnswerIndex && index !== review.correctAnswerIndex && !isPartialAnswer,
+            'bg-white/5': index !== review.correctAnswerIndex && index !== review.userAnswerIndex
           }"
         >
           <span class="font-semibold">{{ ['(a)', '(b)', '(c)', '(d)', '(e)', '(f)'][index] }}</span>
           <span class="flex-1">{{ answer }}</span>
-          <span v-if="index === review.correctAnswerIndex" class="text-green-400 font-bold">
+          <span v-if="index === review.correctAnswerIndex" class="text-sage font-bold">
             &#10003; Correct{{ index === review.userAnswerIndex ? ' - Your Answer' : '' }}
           </span>
-          <span v-else-if="index === review.userAnswerIndex && isPartialAnswer" class="text-orange-400 font-bold">
+          <span v-else-if="index === review.userAnswerIndex && isPartialAnswer" class="text-orange-700 font-bold">
             &#8776; Your Answer ({{ Math.round((review.partialCredit ?? 0) * 100) }}%)
           </span>
-          <span v-else-if="index === review.userAnswerIndex" class="text-red-400 font-bold">&#10007; Your Answer</span>
+          <span v-else-if="index === review.userAnswerIndex" class="text-red-700 font-bold">&#10007; Your Answer</span>
         </div>
       </div>
     </div>
