@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** the bank tickets. QUIZ-063 (security) is done; QUIZ-094 then QUIZ-064 (system design) is the same shape, ledger first.
+**Next:** QUIZ-064, the system design bank. Its ledger (QUIZ-094) is at L2, so the four tiers can be converted the way QUIZ-063 did security.
 
 **Then:** QUIZ-073, flipping all twelve quizzes to auto-advance at once, with QUIZ-053 and QUIZ-091. After that, E11 replayability from QUIZ-074.
 

@@ -1334,8 +1334,23 @@ claim.
 ---
 
 ### QUIZ-094 · Open a system design evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Blocks:** QUIZ-064
+
+**Shipped 2026-08-30**, two passes, two commits. `docs/research/practice/system_design.md`
+is at L2 with 52 claims: 11 strong, 35 moderate, 6 folklore, 0 contested.
+`evidence-based-practice-questions` Scope moves `system_design` out of deferral.
+QUIZ-064 is unblocked.
+
+The evidence is better than the bank's vocabulary surface suggests, and three
+clusters carry it: microservice adoption outcomes, the measured cost of strong
+consistency, and how architectural coupling shows up in maintenance bills.
+
+**The CAP cluster is the most valuable thing here.** The literature documents
+that the theorem is routinely misapplied: it constrains a system only during a
+partition and says nothing about normal operation, and handling partitions
+explicitly lets a designer trade off all three properties rather than surrender
+one. The bank's existing CAP question tests the misreading.
 
 **Decided 2026-08-30** by QUIZ-071. The mechanism is in QUIZ-092.
 
@@ -2487,4 +2502,4 @@ database, consistent with E11.
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
-| QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
+| QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
