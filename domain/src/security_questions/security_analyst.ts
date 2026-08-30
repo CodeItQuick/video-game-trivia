@@ -1,113 +1,163 @@
 const securityAnalystQuestions = [
     {
-        question: 'What is SQL injection?',
-        a: 'A method of encrypting database queries to protect sensitive data',
-        b: 'A technique for optimising slow database queries using indexes',
-        c: 'An attack where malicious SQL code is inserted into an input field to manipulate or expose the database, bypassing authentication or leaking data',
-        d: 'A vulnerability where untrusted user input is interpreted as SQL commands, allowing attackers to read, modify, or delete database contents',
-        e: 'A database migration technique for moving data between schemas',
-        f: 'A method of connecting to databases using connection pooling',
+        setup: 'Your company forces a password change every 90 days, so that anyone who stole one is locked out.',
+        question: 'What did large-scale measurement find?',
+        a: 'Attackers locked out',
+        b: 'Access briefly interrupted',
+        c: 'New password derivable',
+        d: 'Attack cost doubled',
+        e: 'Reuse eliminated',
+        f: 'Breaches halved',
         mmr: 250,
-        tags: ['OWASP', 'Injection']
+        tags: ['Authentication', 'Passwords'],
+        explanation: 'A study of more than 7700 accounts built a search that starts from a user\'s old password and finds the ' +
+            'replacement, because people transform the password they had rather than choosing a new one. Expiration therefore ' +
+            'fails at the job it is defended on, which is revoking an attacker who already holds the password. The forced ' +
+            'change does not lock the attacker out, and it does not make the next password stronger.'
     },
     {
-        question: 'What is Cross-Site Scripting (XSS)?',
-        a: 'An attack that intercepts HTTPS traffic between a browser and server',
-        b: 'A method of bypassing CORS policies by forging HTTP headers',
-        c: 'A vulnerability where an attacker injects malicious scripts into web pages viewed by other users, allowing theft of session cookies or credential hijacking',
-        d: 'An attack where untrusted scripts are executed in a victim\'s browser, typically by injecting JavaScript into vulnerable web page inputs or stored content',
-        e: 'A technique for embedding iframes across different origins',
-        f: 'A server-side attack that exploits JavaScript runtime environments',
+        setup: 'You are rewriting the password policy. The current one demands symbols, digits and mixed case.',
+        question: 'What change strengthens passwords most?',
+        a: 'Add more classes',
+        b: 'Shorten expiry',
+        c: 'Require more length',
+        d: 'Ban dictionary words',
+        e: 'Add a captcha',
+        f: 'Add security questions',
         mmr: 250,
-        tags: ['OWASP', 'XSS']
+        tags: ['Authentication', 'Passwords'],
+        explanation: 'Studies across more than 20,000 participants compared 15 policies and found that requirements built on ' +
+            'length produce passwords that are both harder to guess and easier to live with than requirements built on ' +
+            'character classes. Strength and usability turned out not to trade off the way the complexity rules assumed. ' +
+            'Adding classes is the change that buys the least for what it costs the user.'
     },
     {
-        question: 'What does HTTPS provide over HTTP?',
-        a: 'Faster page load times through compression and caching',
-        b: 'A way to bypass firewalls using encrypted tunnels',
-        c: 'Encrypted communication between client and server using TLS, ensuring data confidentiality, integrity, and server authentication',
-        d: 'Transport-layer security that prevents eavesdropping, tampering, and man-in-the-middle attacks by encrypting all data in transit',
-        e: 'A stateless protocol that stores session tokens in URL parameters',
-        f: 'An HTTP extension that compresses request and response bodies',
+        setup: 'Your company runs annual awareness training and reports a large rise in test scores afterwards.',
+        question: 'How did behaviour change compare?',
+        a: 'Matched knowledge gains',
+        b: 'Exceeded knowledge gains',
+        c: 'Far below knowledge',
+        d: 'Reversed entirely',
+        e: 'Identical across methods',
+        f: 'Grew over time',
         mmr: 250,
-        tags: ['Encryption', 'Transport Security']
+        tags: ['Security Awareness', 'Training'],
+        explanation: 'A meta-analysis of 69 studies found a large effect on what people know and believe, and a much smaller ' +
+            'effect on what they actually do, small enough that it could not be separated from no effect at all. A rise in ' +
+            'test scores is therefore evidence that the training taught something, and not evidence that anyone will behave ' +
+            'differently. Measuring the knowledge is easy, which is part of why it is what gets measured.'
     },
     {
-        question: 'What is a brute-force attack?',
-        a: 'An attack that exploits weak encryption algorithms to decrypt ciphertext',
-        b: 'A social engineering technique that tricks users into revealing passwords',
-        c: 'An attack where an adversary systematically tries every possible combination of passwords or keys until the correct one is found',
-        d: 'A trial-and-error method of guessing credentials by exhaustively iterating through all possible values, relying on weak or short passwords to succeed',
-        e: 'A network flooding attack that overwhelms a server with requests',
-        f: 'An exploit that targets memory buffers to inject arbitrary code',
+        setup: 'Your company passed its card-industry audit last quarter. Attackers breached the cardholder database this month.',
+        question: 'What does the audit result tell you?',
+        a: 'Auditor was negligent',
+        b: 'Breach was insider',
+        c: 'Little about security',
+        d: 'Controls were bypassed',
+        e: 'Standard was outdated',
+        f: 'Scope was complete',
         mmr: 250,
-        tags: ['Authentication', 'Attacks']
+        tags: ['Compliance', 'Risk Management'],
+        explanation: 'Work across regulated industries keeps finding the same gap: passing an audit certifies that documented ' +
+            'controls were present on the day, not that the system resists attack. Modelling shows a higher standard can even ' +
+            'lower real security where compliance reduces liability, and case analysis of breached organisations finds many ' +
+            'were compliant. A passed audit and a breach are not in contradiction, because they measure different things.'
     },
     {
-        question: 'What is the principle of least privilege?',
-        a: 'Granting all users administrator access to reduce support overhead',
-        b: 'Restricting access to production systems to only the security team',
-        c: 'The security principle that every user, process, or system component should be granted only the minimum permissions needed to perform its specific function',
-        d: 'A defence-in-depth strategy where access rights are kept as narrow as possible, limiting the blast radius of a compromised account or misconfigured service',
-        e: 'A compliance rule requiring annual access reviews for all employees',
-        f: 'An IAM pattern where permissions are inherited through role hierarchies',
+        setup: 'Your scanner reports zero findings on a large C codebase and the team calls the code clean.',
+        question: 'How many real vulnerabilities do scanners miss?',
+        a: 'Almost none',
+        b: 'About a quarter',
+        c: 'Most of them',
+        d: 'About a half',
+        e: 'Every single one',
+        f: 'About a tenth',
         mmr: 250,
-        tags: ['Access Control', 'Principles']
+        tags: ['Static Analysis', 'Tooling'],
+        explanation: 'Evaluated against real reported vulnerabilities rather than synthetic test suites, static analysers missed ' +
+            'roughly half to four fifths of them, and the same tools score well on the synthetic benchmarks they are usually ' +
+            'advertised against. A clean run is evidence about the tool\'s rules, not about the code. Running several tools ' +
+            'together finds more, at the cost of flagging a great deal more code for someone to read.'
     },
     {
-        question: 'What is phishing?',
-        a: 'A network scanning technique used to discover open ports on a host',
-        b: 'A method of stealing data by exploiting buffer overflow vulnerabilities',
-        c: 'A social engineering attack where attackers send fraudulent messages that appear legitimate to trick victims into revealing credentials, clicking malicious links, or installing malware',
-        d: 'A deceptive attack that impersonates trusted entities via email, SMS, or fake websites to manipulate users into surrendering sensitive information',
-        e: 'A DNS poisoning technique that redirects users to malicious servers',
-        f: 'A cryptographic attack that forges digital signatures on documents',
+        setup: 'A teammate says installing a password manager will stop the team reusing passwords across sites.',
+        question: 'How did measured reuse respond?',
+        a: 'Fell sharply',
+        b: 'Fell slightly',
+        c: 'Did not change',
+        d: 'Rose sharply',
+        e: 'Rose slightly',
+        f: 'Fell then recovered',
         mmr: 250,
-        tags: ['Social Engineering', 'Attacks']
+        tags: ['Authentication', 'Passwords'],
+        explanation: 'Instrumenting the machines of 154 people for roughly five months each showed password managers with no ' +
+            'measurable effect on either reuse or strength, and showed reuse to be far more common than surveys had suggested ' +
+            'once partial reuse was counted. Once someone has too many passwords to hold, they cope by reusing pieces of ones ' +
+            'they already have, and installing a tool does not by itself change that.'
     },
     {
-        question: 'What is two-factor authentication (2FA)?',
-        a: 'A login method that requires two passwords to access an account',
-        b: 'An encryption scheme that uses two separate keys to sign tokens',
-        c: 'An authentication method that requires users to verify their identity using two distinct factors: something they know (password) and something they have (OTP device) or are (biometric)',
-        d: 'A security layer that combines a knowledge factor (password) with a possession or inherence factor, making account compromise significantly harder even if credentials are stolen',
-        e: 'A session management technique that invalidates tokens after two uses',
-        f: 'A protocol where two servers mutually authenticate before exchanging data',
+        setup: 'After a full phishing programme, your team estimates almost nobody will still click a phishing link.',
+        question: 'What did reviews of measured outcomes report?',
+        a: 'About one hundredth',
+        b: 'About one fiftieth',
+        c: 'About one eighth',
+        d: 'About one half',
+        e: 'About four fifths',
+        f: 'About one third',
         mmr: 250,
-        tags: ['Authentication', 'MFA']
+        tags: ['Security Awareness', 'Phishing'],
+        explanation: 'Reviewing 26 studies of what remains after training, post-training phishing susceptibility commonly sat ' +
+            'above one in ten, with knowledge gaps above three in ten. Training moves the number; it does not take it to zero, ' +
+            'and planning as though it does leaves the residual exposure unmanaged. The useful question after a programme is ' +
+            'how much risk is left, not how much the score improved.'
     },
     {
-        question: 'What is a firewall?',
-        a: 'Software that encrypts hard drive contents to prevent data theft',
-        b: 'A tool that detects and removes malware from infected systems',
-        c: 'A network security device or software that monitors and controls incoming and outgoing traffic based on predefined security rules, acting as a barrier between trusted and untrusted networks',
-        d: 'A security control that filters network packets by IP address, port, and protocol, enforcing policies that block unauthorised traffic from reaching protected systems',
-        e: 'A certificate authority that issues and validates TLS certificates',
-        f: 'A proxy server that caches web content to improve load times',
+        setup: 'Staff complain the password rules are impossible, and you notice written passwords on three monitors.',
+        question: 'What does an unusable policy actually cost?',
+        a: 'Nothing measurable',
+        b: 'Only user goodwill',
+        c: 'Productivity and security',
+        d: 'Audit findings only',
+        e: 'Slower logins only',
+        f: 'Training budget',
         mmr: 250,
-        tags: ['Network Security']
+        tags: ['Authentication', 'Security Culture'],
+        explanation: 'Diary studies of real workplace password use found staff who wanted to be secure but could not meet ' +
+            'policies written without regard to their actual tasks, so they built workarounds. The cost lands twice: on the ' +
+            'organisation\'s output, because the work slows, and on its security, because the workaround is what the policy ' +
+            'was meant to prevent. Users spend a limited budget on compliance, and a policy that overdraws it gets subverted.'
     },
     {
-        question: 'What is the CIA triad in information security?',
-        a: 'A US government framework for classifying intelligence data',
-        b: 'A model for assessing cyber threats: Critical, Important, and Advisory',
-        c: 'The three core information security properties: Confidentiality (data accessible only to authorised parties), Integrity (data is accurate and unmodified), and Availability (data is accessible when needed)',
-        d: 'A foundational security model covering Confidentiality (preventing unauthorised disclosure), Integrity (ensuring data is not tampered with), and Availability (keeping systems operational)',
-        e: 'A compliance standard for cloud providers handling sensitive data',
-        f: 'A risk management framework used in military network operations',
+        setup: 'Users tell you confidently that changing passwords often matters, though none can say why.',
+        question: 'What produced that confidence?',
+        a: 'Personal experience',
+        b: 'Published evidence',
+        c: 'Repeated advice',
+        d: 'Regulatory mandate',
+        e: 'Breach coverage',
+        f: 'Vendor marketing',
         mmr: 250,
-        tags: ['Principles', 'Fundamentals']
+        tags: ['Security Awareness', 'Security Culture'],
+        explanation: 'Surveys of people under expiration policies found they overwhelmingly rated periodic changes as important ' +
+            'to account security, while the researchers noted the supporting evidence is scant. Repetition is what did the ' +
+            'work: advice heard often enough gets internalised as true regardless of what backs it. This is worth knowing ' +
+            'about your own security beliefs as much as anyone else\'s, since the mechanism does not spare experts.'
     },
     {
-        question: 'What is malware?',
-        a: 'A category of poorly-written software that causes performance issues',
-        b: 'An open-source security tool used to scan for software vulnerabilities',
-        c: 'Software specifically designed to disrupt, damage, or gain unauthorised access to computer systems, including viruses, ransomware, spyware, and trojans',
-        d: 'Any malicious software created with the intent to harm, infiltrate, or exploit a system — encompassing ransomware, worms, keyloggers, trojans, and rootkits',
-        e: 'A system monitoring agent that tracks user activity for audit purposes',
-        f: 'A licensed tool used by penetration testers to test system defences',
+        setup: 'Your team ranks vulnerability classes to fix by how often the scanner reports each one.',
+        question: 'What does that ordering miss?',
+        a: 'Cheapest fixes',
+        b: 'Newest classes',
+        c: 'Rare severe flaws',
+        d: 'Scanner blind spots',
+        e: 'Duplicate reports',
+        f: 'Compliance priorities',
         mmr: 250,
-        tags: ['Malware', 'Fundamentals']
+        tags: ['Risk Management', 'Vulnerability Management'],
+        explanation: 'A survey of practitioners found no association between how often a vulnerability class is seen and how ' +
+            'damaging it is judged to be. Remote code execution was reported less often than injection flaws and rated far ' +
+            'higher in impact. Ordering the queue by frequency therefore sorts by the wrong variable, and the classes it ' +
+            'pushes down the list are the rare ones that hurt most when they land.'
     }
 ];
 

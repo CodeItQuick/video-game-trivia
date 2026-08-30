@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing
+// Areas included: software_testing, security
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -13,6 +13,50 @@ exports.citationsByStem = void 0;
  * keeps this honest when a stem is reworded.
  */
 exports.citationsByStem = {
+    "How did behaviour change compare?": [
+        {
+            "area": "security",
+            "claimId": "security-19",
+            "claim": "Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Assessing the effect of cybersecurity training on End-users: A Meta-analysis",
+                    "url": "https://consensus.app/papers/details/82ab1ab494dc540ab449354762cf60b1/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How did measured reuse respond?": [
+        {
+            "area": "security",
+            "claimId": "security-31",
+            "claim": "Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Let's Go in for a Closer Look: Observing Passwords in Their Natural Habitat",
+                    "url": "https://consensus.app/papers/details/a70f8c73c2c851529472c75950d8d7f8/?utm_source=claude_desktop",
+                    "authors": "Sarah Pearman et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "How many JUnit test classes carry at least one smell?": [
         {
             "area": "software_testing",
@@ -50,6 +94,46 @@ exports.citationsByStem = {
                     "year": 2023
                 }
             ]
+        }
+    ],
+    "How many real vulnerabilities do scanners miss?": [
+        {
+            "area": "security",
+            "claimId": "security-34",
+            "claim": "Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "An empirical study on the effectiveness of static C code analyzers for vulnerability detection",
+                    "url": "https://consensus.app/papers/details/d949a357f8f35adfb99fdd50dcdf98b0/?utm_source=claude_desktop",
+                    "authors": "Stephan Lipp et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java",
+                    "url": "https://consensus.app/papers/details/ee7e48980c0853f4beaf9666d93b4fef/?utm_source=claude_desktop",
+                    "authors": "Kaixuan Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "On the capability of static code analysis to detect security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
+                    "authors": "K. Goseva-Popstojanova et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How should you pick the ten?": [
@@ -118,6 +202,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What change strengthens passwords most?": [
+        {
+            "area": "security",
+            "claimId": "security-28",
+            "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Designing Password Policies for Strength and Usability",
+                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
+                    "authors": "Richard Shay et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 29,
+                    "title": "Of passwords and people: measuring the effect of password-composition policies",
+                    "url": "https://consensus.app/papers/details/1d2a5ef5118255ba8a45a84333f3f756/?utm_source=claude_desktop",
+                    "authors": "Saranga Komanduri et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-55",
+            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What combines with that?": [
         {
             "area": "software_testing",
@@ -136,6 +260,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did large-scale measurement find?": [
+        {
+            "area": "security",
+            "claimId": "security-25",
+            "claim": "Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "The security of modern password expiration: an algorithmic framework and empirical analysis",
+                    "url": "https://consensus.app/papers/details/922c2bacd15c50a4a2e3036476afaf32/?utm_source=claude_desktop",
+                    "authors": "Yinqian Zhang et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 42,
+                    "title": "Quantifying the security advantage of password expiration policies",
+                    "url": "https://consensus.app/papers/details/e7c7af3f68d959d1a083a9d5783fd695/?utm_source=claude_desktop",
+                    "authors": "Sonia Chiasson et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did measurement of real developers show?": [
         {
             "area": "software_testing",
@@ -150,6 +314,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
                     "authors": "M. Beller et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did reviews of measured outcomes report?": [
+        {
+            "area": "security",
+            "claimId": "security-20",
+            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
+                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
+                    "authors": "Venkat Laxmi Sateesh Nutulapati",
+                    "year": 2026
                 }
             ]
         }
@@ -281,6 +463,38 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does an unusable policy actually cost?": [
+        {
+            "area": "security",
+            "claimId": "security-32",
+            "claim": "Unusable password policies impose measurable productivity costs and drive users into insecure workarounds",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The true cost of unusable password policies: password use in the wild",
+                    "url": "https://consensus.app/papers/details/e6dd7f689dfe5139a1c0250121dea01b/?utm_source=claude_desktop",
+                    "authors": "P. Inglesant et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 44,
+                    "title": "The compliance budget: managing security behaviour in organisations",
+                    "url": "https://consensus.app/papers/details/4c18bccb45dd5a28ba1cfb284139e793/?utm_source=claude_desktop",
+                    "authors": "A. Beautement et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 45,
+                    "title": "Why we hate IT: two surveys on pre-generated and expiring passwords in an academic setting",
+                    "url": "https://consensus.app/papers/details/71911f5b957a56afa8c1200b3dd45874/?utm_source=claude_desktop",
+                    "authors": "Michael Farcasin et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What does Arrange-Act-Assert fix here?": [
         {
             "area": "software_testing",
@@ -378,6 +592,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does that ordering miss?": [
+        {
+            "area": "security",
+            "claimId": "security-15",
+            "claim": "Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that suite look like six months on?": [
         {
             "area": "software_testing",
@@ -394,6 +626,60 @@ exports.citationsByStem = {
                     "year": 2018
                 }
             ]
+        }
+    ],
+    "What does the audit result tell you?": [
+        {
+            "area": "security",
+            "claimId": "security-10",
+            "claim": "Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Security versus Compliance: An Empirical Study of the Impact of Industry Standards Compliance on Application Security",
+                    "url": "https://consensus.app/papers/details/384010011d4c517592ae0d118bde391b/?utm_source=claude_desktop",
+                    "authors": "H. Stewart",
+                    "year": 2022
+                },
+                {
+                    "n": 38,
+                    "title": "Mandatory Standards and Organizational Information Security",
+                    "url": "https://consensus.app/papers/details/89b52e1ad749582a956e07678b1e482a/?utm_source=claude_desktop",
+                    "authors": "Chul-Ho Lee et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 39,
+                    "title": "Health-Care Security Strategies for Data Protection and Regulatory Compliance",
+                    "url": "https://consensus.app/papers/details/60c9e9aa41235726a62d3b0ec54630b6/?utm_source=claude_desktop",
+                    "authors": "Juhee Kwon et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 40,
+                    "title": "Beyond the Firewall: A Critical Analysis of Payment Card Industry Data Security Standard",
+                    "url": "https://consensus.app/papers/details/48111f7466465e51b7ac4fabcda295d0/?utm_source=claude_desktop",
+                    "authors": "Faith Tinonetsana et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Examining Differences between Companies that are Compliant and Have Experienced a Data Breach",
+                    "url": "https://consensus.app/papers/details/7a103834253958c7855922951dd8154b/?utm_source=claude_desktop",
+                    "authors": "É. David",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-50",
+            "claim": "Passing a security compliance audit means the system is secure",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What does verifying it require?": [
@@ -737,6 +1023,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/853fece02ac05ed3a5f25b53b805e1ca/?utm_source=claude_desktop",
                     "authors": "Michael C Hilton",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What produced that confidence?": [
+        {
+            "area": "security",
+            "claimId": "security-27",
+            "claim": "Repeated security advice is internalised by users as important even when the evidence supporting it is scant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "User Behaviors and Attitudes Under Password Expiration Policies",
+                    "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
+                    "authors": "Hana Habib et al.",
+                    "year": null
                 }
             ]
         }
