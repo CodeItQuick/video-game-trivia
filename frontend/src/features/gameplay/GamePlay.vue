@@ -95,13 +95,13 @@ askQuestion();
 </script>
 
 <template>
-  <div class="p-4">
+  <div class="max-w-3xl mx-auto px-4 py-8">
     <!-- Question load error with retry -->
-    <div v-if="questionError" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+    <div v-if="questionError" class="error-banner mb-4">
       <span>{{ questionError }}</span>
       <button
         type="button"
-        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        class="error-dismiss"
         @click="askQuestion"
       >
         Retry
@@ -109,14 +109,27 @@ askQuestion();
     </div>
 
     <!-- Action error (answer / end-turn) -->
-    <div v-if="actionError" class="p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+    <div v-if="actionError" class="error-banner mb-4">
       {{ actionError }}
     </div>
 
-    <!-- Likert Scale Progress -->
-    <div v-if="!isMultipleChoice" class="flex justify-between items-center p-4 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded mb-4 text-lg border border-purple-500/30">
-      <span>Progress: {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions</span>
-      <span class="text-purple-400 font-bold">🧠 Personality Assessment</span>
+    <!-- Progress. Every quiz gets it: the multiple-choice path fetched these
+         two numbers all along and rendered neither, so the player had no way
+         to tell question two from question nine. -->
+    <div class="max-w-2xl mx-auto mb-8">
+      <div class="flex justify-between items-baseline mb-2">
+        <span class="text-sm font-semibold">
+          Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }}
+          <span class="font-normal text-text-secondary">of {{ totalQuestionsNeeded }}</span>
+        </span>
+        <span v-if="!isMultipleChoice" class="text-sm text-text-secondary">Personality Assessment</span>
+      </div>
+      <div class="h-1.5 w-full rounded-full bg-border overflow-hidden">
+        <div
+          class="h-full bg-sage transition-[width] duration-300"
+          :style="{ width: `${(totalQuestionsAnswered / totalQuestionsNeeded) * 100}%` }"
+        ></div>
+      </div>
     </div>
 
     <!-- Question Display -->
@@ -125,8 +138,8 @@ askQuestion();
       class="my-4"
     >
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
-        <p v-if="currentSetup" class="max-w-2xl mx-auto mb-3 text-xl leading-relaxed text-center">{{ currentSetup }}</p>
-        <h3 class="mb-6 font-semibold text-center" :class="currentSetup ? 'text-base' : 'text-xl'">{{ currentQuestion[0] }}</h3>
+        <p v-if="currentSetup" class="max-w-2xl mx-auto mb-2 text-base leading-relaxed text-center text-text-secondary">{{ currentSetup }}</p>
+        <h3 class="max-w-2xl mx-auto mb-8 text-2xl font-semibold text-center font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         <div class="flex justify-center">
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
