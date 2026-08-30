@@ -160,10 +160,15 @@ const togglePick = (quizId: string, tag: string) => {
   picked.value = { ...picked.value, [quizId]: next };
 };
 
+// A multiple-choice question takes about eighteen seconds, so a ten-question
+// sitting is three minutes. It used to be costed at two minutes a question,
+// which advertised every quiz in the lobby as twenty minutes long.
+const MINUTES_PER_MULTIPLE_CHOICE_QUESTION = 0.3;
+
 const estimatedTime = (quiz: QuizDefinition): number =>
   quiz.estimatedMinutes
     ?? (quiz.answerStyle === 'multiple-choice'
-      ? quiz.totalQuestions * 2
+      ? Math.ceil(quiz.totalQuestions * MINUTES_PER_MULTIPLE_CHOICE_QUESTION)
       : quiz.totalQuestions);
 
 const answerStyleLabel = (quiz: QuizDefinition): string =>
