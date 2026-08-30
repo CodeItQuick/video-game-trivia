@@ -1333,7 +1333,7 @@ legacy-code practice, comment conventions.
 ---
 
 ### QUIZ-097 · Grade the frontend ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Blocks:** QUIZ-069
 **Discovered by:** planning E3 on 2026-08-30.
 
@@ -1356,6 +1356,16 @@ research nobody can act on.
 - `## Open gaps` still names the parts of the bank no claim can reach
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/frontend.md`
 - **No questions authored here.** That is QUIZ-069
+
+**Shipped:** `frontend.md` at L2, 29 claims — 7 `strong`, 18 `moderate`, 1
+`contested`, 3 `folklore`. Two queries, both aimed at belief, reusing the shape
+that worked on QUIZ-096: accessibility overlays make a site conformant (`-21`),
+the per-100ms conversion figure transfers between sites (`-28`), and a high lab
+performance score means users experience the page as fast (`-29`). `-12` moved
+to `contested` because the famous two-second tolerance figure is the least
+supported of the three numbers in the literature. The ceiling on cited questions
+stays five to seven of forty and the reason is the bank, not the ledger. Not
+reached: SPA and bundle-size claims, design systems, mobile-first as a practice.
 
 ---
 
@@ -2775,4 +2785,4 @@ database, consistent with E11.
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
-| QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | No        |
+| QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |

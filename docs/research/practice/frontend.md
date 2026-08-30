@@ -2,46 +2,57 @@
 
 - **Area:** `frontend`
 - **Banks:** `domain/src/frontend_questions/{ui_developer,frontend_developer,senior_frontend,principal_frontend}.ts`
-- **Maturity:** L1
-- **Passes:** 1
-- **Last researched:** 2026-08-28
+- **Maturity:** L2
+- **Passes:** 2
+- **Last researched:** 2026-08-30
 
 This area was moved into scope on 2026-08-28, having previously been listed as
 out permanently. The reason for that listing still holds for most of the bank:
 box-sizing, inline layout, the event loop and the DOM are specification
 behaviour, and no study finds them. Three subjects do have literature, and this
-pass covers those three only. See `## Open gaps` for what can never be covered.
+ledger covers those three only. See `## Open gaps` for what can never be
+covered.
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| frontend-01 | Automated accessibility tools cover at most about half of the WCAG success criteria, with completeness between 14% and 38% and correctness between 66% and 71%, so relying on them alone leaves most criteria unexamined |  |  | [1][2][5] | — |
-| frontend-02 | Different automated accessibility tools return materially different results for the same page, and a combination of tools reaches higher coverage than any one of them |  |  | [1][6][7][10] | — |
-| frontend-03 | Automated tools report large numbers of potential issues that require human judgement, and manually inspecting those potential issues significantly changes the evaluation result |  |  | [8][9] | — |
-| frontend-04 | WCAG conformance is hard to apply consistently even for trained evaluators: 65% of success criteria fail to reach 80% inter-rater agreement, and 86% are judged not correctly addressed by automatic tools |  |  | [10] | — |
-| frontend-05 | Image alt text, link names and colour contrast are the most prevalent accessibility failures in large-scale scans, and the large majority of failures are against Level A rather than AA |  |  | [4] | — |
-| frontend-06 | Most real-world sites scanned in the literature fail WCAG Level A, so failing AA is the normal case rather than the exception |  |  | [3][4] | — |
-| frontend-07 | Large language models classify more WCAG criteria than traditional tools but are less reliable at deciding applicability, so they suit human-in-the-loop review rather than replacing it |  |  | [11] | — |
-| frontend-08 | Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab |  |  | [12] | — |
-| frontend-09 | Quality-of-experience metrics designed for desktop do not transfer to mobile: metrics focusing on fast initiation or fast completion of page load fail to estimate actual experience, and measuring only the above-the-fold area is insufficient |  |  | [13] | — |
-| frontend-10 | A user's experience is a series of waiting times across a session rather than one page load, and the interactive-load-time curve deviates from the page-load-time curve |  |  | [14] | — |
-| frontend-11 | Longer page load time is associated with lower conversion and higher abandonment, but the effect size varies enough between sites, metrics and acquisition channels that it has to be measured per site |  |  | [15][16][17][18] | — |
-| frontend-12 | Tolerable waiting time for information retrieval is approximately two seconds, and the presence of feedback during the wait prolongs what users will tolerate |  |  | [19] | — |
-| frontend-13 | Perceived waiting time can be changed without changing actual waiting time, through loading animations, expectation anchoring, and fast-loading placeholder pages |  |  | [20][21][22] | — |
-| frontend-14 | The effect of delay is moderated rather than uniform: familiarity with the site, site breadth, task type and device all change how much a given delay costs |  |  | [17][23][24] | — |
-| frontend-15 | JavaScript files containing code smells have substantially higher fault hazard rates than smell-free files, reported between 33% and 65% higher |  |  | [25][26] | — |
-| frontend-16 | Variable re-assignment and assignment inside conditional statements carry the highest fault hazard rates among JavaScript smells, and variable re-assignment is also the most prevalent |  |  | [25][26] | — |
-| frontend-17 | JavaScript code smells are usually introduced at the moment the file is created and then persist for a long time |  |  | [26] | — |
-| frontend-18 | CSS code smells such as duplicated rules and hard-coded values are highly prevalent even in sites built with established web frameworks |  |  | [27][31] | — |
-| frontend-19 | Code smells in web applications do contribute causally to issues, bugs and time-to-release, but the contribution is between 10% and 20%: real and statistically detectable rather than dominant |  |  | [28] | — |
-| frontend-20 | The overall role of code smells in maintainability is relatively minor, with roughly 30% of observed maintenance problems relating to smelly files, and interactions between co-located or coupled smells explain more than individual smells do |  |  | [29][30] | — |
+| frontend-01 | Automated accessibility tools cover at most about half of the WCAG success criteria, with completeness between 14% and 38% and correctness between 66% and 71%, so relying on them alone leaves most criteria unexamined | strong | The exact percentages are tool-specific and move as tools improve; the shape, that automation covers a minority, is what replicates | [1][2][5] | — |
+| frontend-02 | Different automated accessibility tools return materially different results for the same page, and a combination of tools reaches higher coverage than any one of them | strong | Four independent comparisons; no single tool was best on every axis in any of them | [1][6][7][10] | — |
+| frontend-03 | Automated tools report large numbers of potential issues that require human judgement, and manually inspecting those potential issues significantly changes the evaluation result | moderate | Two case studies, both on public-sector sites in Greece | [8][9] | — |
+| frontend-04 | WCAG conformance is hard to apply consistently even for trained evaluators: 65% of success criteria fail to reach 80% inter-rater agreement, and 86% are judged not correctly addressed by automatic tools | moderate | One study, computer science students as evaluators, MOOC content | [10] | — |
+| frontend-05 | Image alt text, link names and colour contrast are the most prevalent accessibility failures in large-scale scans, and the large majority of failures are against Level A rather than AA | moderate | Large scan, single country and sector | [4] | — |
+| frontend-06 | Most real-world sites scanned in the literature fail WCAG Level A, so failing AA is the normal case rather than the exception | moderate | Systematic review plus one large scan; both skew toward educational and government sites, which are the sectors under legal obligation and so probably better than average | [3][4] | — |
+| frontend-07 | Large language models classify more WCAG criteria than traditional tools but are less reliable at deciding applicability, so they suit human-in-the-loop review rather than replacing it | moderate | One 2026 study; the models tested will date quickly | [11] | — |
+| frontend-08 | Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab | strong | Two independent lines of evidence, one analytic and one a large crowdsourced perception study in which onLoad and time-to-first-byte matched majority human perception less than 60% of the time | [12][42] | — |
+| frontend-09 | Quality-of-experience metrics designed for desktop do not transfer to mobile: metrics focusing on fast initiation or fast completion of page load fail to estimate actual experience, and measuring only the above-the-fold area is insufficient | moderate | Single study | [13] | — |
+| frontend-10 | A user's experience is a series of waiting times across a session rather than one page load, and the interactive-load-time curve deviates from the page-load-time curve | moderate | Single study; consistent with the checkout-stage sensitivity in `-27` | [14] | — |
+| frontend-11 | Longer page load time is associated with lower conversion and higher abandonment, but the effect size varies enough between sites, metrics and acquisition channels that it has to be measured per site | strong | Four independent commercial settings plus a controlled online-retail study; direction is not in doubt, magnitude always is | [15][16][17][18][40] | — |
+| frontend-12 | Users tolerate approximately two seconds of waiting for information retrieval | contested | [19] reports about two seconds. [1] ran 0 to 12 second delays and found the decline in performance and behavioural intentions flattens around four seconds, and attitudes around eight; [39] found users only reliably notice the difference at five. The two-second figure is the best known and the least supported of the three | [1][19][39] | — |
+| frontend-13 | Perceived waiting time can be changed without changing actual waiting time, through loading animations, expectation anchoring, and fast-loading placeholder pages | strong | Three independent mechanisms, three independent studies, spanning 2000 to 2025 | [20][21][22] | — |
+| frontend-14 | The effect of delay is moderated rather than uniform: familiarity with the site, site breadth, task type and device all change how much a given delay costs | strong | Replicated across controlled experiments and one real e-commerce platform; mobile users and fast navigators are the more sensitive groups | [17][23][24] | — |
+| frontend-15 | JavaScript files containing code smells have substantially higher fault hazard rates than smell-free files, reported between 33% and 65% higher | moderate | Two studies, the second a large-scale replication of the first; smell detection is tool-defined | [25][26] | — |
+| frontend-16 | Variable re-assignment and assignment inside conditional statements carry the highest fault hazard rates among JavaScript smells, and variable re-assignment is also the most prevalent | moderate | Same two studies as `-15` | [25][26] | — |
+| frontend-17 | JavaScript code smells are usually introduced at the moment the file is created and then persist for a long time | moderate | One large study; matches the same finding in `code_quality-13` for other languages, which is corroboration across areas rather than replication | [26] | — |
+| frontend-18 | CSS code smells such as duplicated rules and hard-coded values are highly prevalent even in sites built with established web frameworks | moderate | One thesis and one detector paper; prevalence only, no outcome measured | [27][31] | — |
+| frontend-19 | Code smells in web applications do contribute causally to issues, bugs and time-to-release, but the contribution is between 10% and 20%: real and statistically detectable rather than dominant | moderate | One causal-inference study; the causal claim is stronger than the usual correlational work here, and rests on a single design | [28] | — |
+| frontend-20 | The overall role of code smells in maintainability is relatively minor, with roughly 30% of observed maintenance problems relating to smelly files, and interactions between co-located or coupled smells explain more than individual smells do | moderate | Two studies, one research group, not web-specific | [29][30] | — |
+| frontend-21 | Installing an accessibility overlay widget makes a site conformant and removes the legal exposure of an inaccessible site | folklore | Four evaluations agree. Automated checks report improvement while manual keyboard and screen-reader testing finds severe violations remaining, including on pages the overlay itself reports as 100% compliant. Blind and low-vision users report overlays conflicting with their assistive technology and making navigation harder | [32][33][34][35] | — |
+| frontend-22 | Overlays do reliably fix a narrow class of failures, principally missing alt text and unlabelled form fields | moderate | The same evaluations that reject the conformance claim in `-21` record this; the boundary is what makes `-21` a measured finding rather than a slogan | [32][34][35] | — |
+| frontend-23 | Automated evaluation covers under 40% of accessibility problem types on websites and under 20% on mobile apps, and a significant share of real problems are found only by testing with disabled users | strong | Meta-analysis over 38 studies; expert inspection sits between automation and user testing | [36] | — |
+| frontend-24 | Accessible design measurably benefits users without disabilities, raising task completion rate, completion time and satisfaction | moderate | One controlled usability study across two age groups and two devices, one psychophysiological study with 20 participants. The direction is consistent; the samples are small | [37][38] | — |
+| frontend-25 | The cost of delay is non-linear and flattens: performance and behavioural intentions stop declining much beyond about four seconds, attitudes beyond about eight | moderate | One experiment, 196 students, seven delay levels; explained variance was low except on the familiar site | [1] | — |
+| frontend-26 | Sensitivity to slowdown varies across a single session, and is highest at the checkout stage | moderate | One online retailer, observational | [40] | — |
+| frontend-27 | Speed does not matter uniformly across a page: which region of the page is slow changes the size of the effect | moderate | Rule of thumb generalised from thousands of controlled experiments at several large properties; the authors state these are not provably correct and known exceptions exist | [41] | — |
+| frontend-28 | The widely quoted per-100-milliseconds conversion figures transfer between sites | folklore | The best-known figures come from single companies in single years, and the controlled work reports effects varying by site, device, familiarity, acquisition channel and journey stage. The direction replicates everywhere; the coefficient replicates nowhere. `-11` is the supported form of this | [17][40][41] | — |
+| frontend-29 | A high lab performance score means users experience the page as fast | folklore | Navigation metrics such as onLoad and time-to-first-byte match majority human perception less than 60% of the time, desktop quality-of-experience metrics fail on mobile, and a session is a series of waits rather than one load. This is the belief `-08`, `-09` and `-10` correct, stated as practitioners hold it | [12][13][14][42] | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-08-28 | L1 | 4 | 20 claims, ungraded |
+| 2 | 2026-08-30 | L2 | 2 | 20 claims graded, 9 claims added (3 folklore), 11 sources |
 
 ### Queries already run
 
@@ -49,55 +60,61 @@ pass covers those three only. See `## Open gaps` for what can never be covered.
 - `web performance lab metrics versus field metrics user experience empirical study`
 - `web page load time user abandonment conversion empirical study`
 - `JavaScript CSS code smells maintainability web front-end empirical study`
+- `accessibility overlay widgets effectiveness evaluation websites users with disabilities`
+- `web performance beliefs page speed one second delay conversion claim evidence`
 
 ## Open gaps
 
-### This is an L1 pass, so nothing is graded
+### Two queries, aimed at belief
 
-Every claim above landed ungraded, which is what L1 produces. No `Questions`
-reference may be added and `frontend` must stay out of `ENABLED_AREAS` in
-`scripts/generate-citations.mjs` until an L2 pass grades these claims. An
-ungraded claim cannot key an answer.
+Following the shape that worked on `code_quality`, both L2 queries went at
+practitioner belief rather than at findings, and both landed: overlays
+(`-21`) and the transferable per-100ms conversion figure (`-28`). `-29` fell
+out of the existing performance claims once they were read as the correction to
+a belief rather than as findings. Three folklore rows against a ledger this
+small is a good return, and it is the query shape that produced them.
+
+### What is now keyable
+
+Eight `strong` claims and eighteen `moderate` ones. The realistic ceiling on
+cited questions is unchanged at roughly five to seven out of forty, because the
+constraint is the bank, not the ledger: most of these forty questions are
+specification behaviour and no claim will ever reach them.
 
 ### What the evidence can never reach
 
-Most of this bank is specification behaviour, and no amount of further research
-will produce a claim for it. Naming these now stops a later pass from hunting:
+Naming these again so a later pass does not hunt:
 
 - **`ui_developer.ts`** — the box model (`#1`), inline layout (`#2`), the `alt`
   attribute's function (`#4`), the cascade and specificity (`#5`), loose
   equality (`#6`), what the DOM is (`#7`), media queries (`#9`), event
   delegation (`#10`). These are how the platform is defined. `#3` (semantic
   markup) and `#8` (responsive versus a separate mobile site) touch
-  accessibility and performance and may be reachable at L2.
+  accessibility and performance and are reachable.
 - **`frontend_developer.ts`** — the critical rendering path (`#1`), `null`
   against a missing key (`#2`), custom properties (`#3`), the Virtual DOM (`#4`),
   flexbox (`#5`), storage lifetimes (`#7`), grid (`#9`) and the microtask queue
   (`#10`) are all specification. `#6` (WCAG AA) maps to `-04` and `-06`, and
   `#8` (lazy loading) maps to the performance claims.
-- **`senior_frontend.ts`** — `#3` is squarely `-08`, `-09` and `-14`: it asks how
-  a lab score of 98 coexists with a failing field metric, which is exactly what
-  the QoE literature documents. `#7` (ARIA) touches the accessibility cluster.
-  The rest, including layout thrashing, tree shaking, shadow DOM and containment,
-  is platform mechanics.
+- **`senior_frontend.ts`** — `#3` is squarely `-29`: it asks how a lab score of
+  98 coexists with a failing field metric, which is now a graded folklore claim
+  rather than an ungraded observation. `#7` (ARIA) touches the accessibility
+  cluster. The rest, including layout thrashing, tree shaking, shadow DOM and
+  containment, is platform mechanics.
 - **`principal_frontend.ts`** — `#3` (CSP) is security rather than frontend
-  practice and would belong to a `security` ledger. The rest is API behaviour.
+  practice and belongs to `docs/research/practice/security.md`, which now
+  exists at L2. The rest is API behaviour.
 
-So a realistic ceiling is roughly five to seven cited questions out of forty.
-That is the honest outcome for this area and should not be treated as a coverage
-failure to engineer around.
+### Where a third pass should go
 
-### Where a second pass should go
-
-`-11` is the claim most worth grading first, because the bank does not yet
-contain a question about it and the folklore version ("a one-second delay costs
-7% of conversions") is repeated constantly with a precision the literature does
-not support. `-12` and `-13` together would make a good calibration question:
-users tolerate about two seconds, and feedback moves that number without moving
-the clock.
-
-`-01` through `-03` are the strongest candidate cluster for a keyed question,
-since "we run axe in CI, so we are accessible" is a live and testable belief.
+- **Framework and bundle-size claims.** Nothing here speaks to single-page
+  application architecture, hydration cost, or whether a framework choice
+  predicts any measured outcome. It is the largest untouched subject and the one
+  practitioners argue about most.
+- **Design-system and component-library outcomes.** Asserted constantly,
+  measured rarely, so likely folklore ground of the same kind as `-21`.
+- **Mobile-first as a practice** rather than as a media-query technique.
+  `ui_developer.ts#8` rests on it and nothing grades it.
 
 ## Sources
 
@@ -132,3 +149,14 @@ since "we run axe in CI, so we are accessible" is a live and testable belief.
 29. [To what extent can maintenance problems be predicted by code smell detection? An empirical study](https://consensus.app/papers/details/dcf602f5a07c58518f01b75e60813678/?utm_source=claude_desktop) (A. Yamashita et al., 2013, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2013.08.002)
 30. [Exploring the impact of inter-smell relations on software maintainability: An empirical study](https://consensus.app/papers/details/f02b16619a32570b858a351e75199cff/?utm_source=claude_desktop) (A. Yamashita et al., 2013, ICSE 2013, DOI: 10.1109/icse.2013.6606614)
 31. [JSNOSE: Detecting JavaScript Code Smells](https://consensus.app/papers/details/e68e4b25b1e25a6cb130cacc60c672db/?utm_source=claude_desktop) (Amin Milani Fard et al., 2013, IEEE SCAM 2013, DOI: 10.1109/scam.2013.6648192)
+32. [Evaluating AI-Powered Website Accessibility Overlays](https://consensus.app/papers/details/25fff7ed78cb5829a3049d9c8852e3a0/?utm_source=claude_desktop) (Parker Hartman et al., 2025, 4 citations, ACM SIGACCESS ASSETS 2025, DOI: 10.1145/3663547.3759761)
+33. [The Promise and Pitfalls of Web Accessibility Overlays for Blind and Low Vision Users](https://consensus.app/papers/details/5ab53188049a59aabe634681fab211d3/?utm_source=claude_desktop) (Tlamelo Makati et al., 2024, 13 citations, ACM SIGACCESS ASSETS 2024, DOI: 10.1145/3663548.3675650)
+34. [Overlay Tools as a Support for Accessible Websites - Possibilities and Limitations](https://consensus.app/papers/details/df82607173415fbe9093bbd25e5c2c2c/?utm_source=claude_desktop) (Niklas Egger et al., 2022, 4 citations, Unknown Journal, DOI: 10.1007/978-3-031-08645-8_2)
+35. [Future Imperfect? Evaluating Whether AI-Powered Web Accessibility Overlays are Worth the Hype](https://consensus.app/papers/details/73ff998180175a0b9d6d7349ecd11b2c/?utm_source=claude_desktop) (Parker Hartman et al., 2026, 0 citations, ACM FAccT 2026, DOI: 10.1145/3805689.3812259)
+36. [A Systematic Mapping of Accessibility Problems Encountered on Websites and Mobile Apps: A Comparison Between Automated Tests, Manual Inspections and User Evaluations](https://consensus.app/papers/details/043d243f5be259b099458e8b7e4354c2/?utm_source=claude_desktop) (D. A. Mateus et al., 2021, 25 citations, J. Interact. Syst., DOI: 10.5753/jis.2021.1778)
+37. [Effects of accessible website design on nondisabled users: age and device as moderating factors](https://consensus.app/papers/details/9469a0145c44597ca771d1a81555fa24/?utm_source=claude_desktop) (S. Schmutz et al., 2018, 23 citations, Ergonomics, DOI: 10.1080/00140139.2017.1405080)
+38. [Impact of web accessibility on cognitive engagement in individuals without disabilities: Evidence from a psychophysiological study](https://consensus.app/papers/details/c14d33682d845cca9cf5c62820449966/?utm_source=claude_desktop) (Merve Ekin et al., 2025, 5 citations, PLOS One, DOI: 10.1371/journal.pone.0328552)
+39. [User Preference and Search Engine Latency](https://consensus.app/papers/details/56d55f9cf3885e65a2fac01bdd97e94c/?utm_source=claude_desktop) (J. Brutlag et al., 2008, 58 citations, Unknown Journal)
+40. [Need for Speed: The Impact of In-Process Delays on Customer Behavior in Online Retail](https://consensus.app/papers/details/05bb8ce52f185cd58e2f8e933fe956ac/?utm_source=claude_desktop) (Santiago Gallino et al., 2022, 31 citations, Oper. Res., DOI: 10.1287/opre.2022.2262)
+41. [Seven rules of thumb for web site experimenters](https://consensus.app/papers/details/7a9217ae30875239aa48c3f1e0759e96/?utm_source=claude_desktop) (Ron Kohavi et al., 2014, 206 citations, ACM SIGKDD 2014, DOI: 10.1145/2623330.2623341)
+42. [Perceived Performance of Top Retail Webpages In the Wild: Insights from Large-scale Crowdsourcing of Above-the-Fold QoE](https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop) (Qingzhu Gao et al., 2017, 51 citations, Workshop on QoE-based Analysis and Management of Data Communication Networks, DOI: 10.1145/3098603.3098606)
