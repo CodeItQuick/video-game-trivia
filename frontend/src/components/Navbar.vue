@@ -29,7 +29,7 @@ const handleClick = (item: NavItem, event: Event) => {
 
 <template>
   <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
-    <div class="container flex items-center justify-center p-6 mx-auto text-gray-600 capitalize dark:text-text-secondary">
+    <div class="container flex items-center justify-center p-6 mx-auto text-gray-600 capitalize dark:text-gray-300">
       <a
         v-for="item in items"
         :key="item.id"

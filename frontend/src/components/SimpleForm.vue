@@ -112,7 +112,7 @@ const getButtonAlignmentClass = () => {
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
+                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           >
@@ -130,7 +130,7 @@ const getButtonAlignmentClass = () => {
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
+                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           />
@@ -146,7 +146,7 @@ const getButtonAlignmentClass = () => {
               'block w-full px-4 py-2 mt-2 rounded-md border',
               'focus:border-sage focus:outline-none focus:ring-2 focus:ring-sage/40',
               isDark
-                ? 'bg-gray-800 text-text-secondary border-gray-600 focus:border-sage'
+                ? 'bg-gray-800 text-gray-300 border-gray-600 focus:border-sage'
                 : 'bg-white text-gray-700 border-gray-200'
             ]"
           >

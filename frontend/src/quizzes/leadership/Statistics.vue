@@ -48,7 +48,7 @@ const mostBalanced = computed(() => leanings.value[leanings.value.length - 1] ??
   <section class="bg-white/5 rounded-lg p-5">
     <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🧭 Leadership Style</h3>
 
-    <div v-if="!scores" class="text-sm text-text-secondary">
+    <div v-if="!scores" class="text-sm text-gray-400">
       No leadership profile was recorded for this session.
     </div>
 
@@ -66,7 +66,7 @@ const mostBalanced = computed(() => leanings.value[leanings.value.length - 1] ??
               {{ lean.strength }}
             </span>
           </div>
-          <div class="flex justify-between text-[0.7rem] text-text-secondary mb-1">
+          <div class="flex justify-between text-[0.7rem] text-gray-400 mb-1">
             <span>{{ lean.dimension.negative.label }}</span>
             <span>{{ lean.dimension.positive.label }}</span>
           </div>
@@ -85,12 +85,12 @@ const mostBalanced = computed(() => leanings.value[leanings.value.length - 1] ??
   <section v-if="scores" class="bg-white/5 rounded-lg p-5">
     <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📌 Where You Lean</h3>
     <div class="space-y-3 text-sm">
-      <p v-if="strongestLean" class="text-text-secondary">
+      <p v-if="strongestLean" class="text-gray-300">
         Your clearest preference is
         <span class="text-amber-300">{{ strongestLean.pole }}</span>
         over {{ strongestLean.opposite }}.
       </p>
-      <p v-if="mostBalanced" class="text-text-secondary">
+      <p v-if="mostBalanced" class="text-gray-300">
         You sit closest to the middle on
         <span class="text-amber-300">{{ mostBalanced.dimension.positive.label }}</span>
         versus {{ mostBalanced.dimension.negative.label }}, so that choice likely

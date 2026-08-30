@@ -63,7 +63,7 @@ const handleAuthorClick = (event: Event) => {
     <div v-if="showHeader && (date || category)" class="flex items-center justify-between">
       <span
         v-if="date"
-        :class="['text-sm font-light', isDark ? 'text-text-secondary' : 'text-gray-600']"
+        :class="['text-sm font-light', isDark ? 'text-gray-400' : 'text-gray-600']"
       >
         {{ date }}
       </span>
@@ -99,7 +99,7 @@ const handleAuthorClick = (event: Event) => {
         </a>
         <p
           v-if="description"
-          :class="['mt-2', isDark ? 'text-text-secondary' : 'text-gray-600']"
+          :class="['mt-2', isDark ? 'text-gray-400' : 'text-gray-600']"
         >
           {{ description }}
         </p>
