@@ -120,6 +120,29 @@ question lives:
   not about threat modelling. Keying it demands care: the honest question asks
   what the evidence base contains, never whether threat modelling works.
 
+**Only seven claims are graded `folklore`, and that is the binding shortage.**
+The rubric prefers at least one folklore-graded distractor per authored question,
+because a question whose wrong answers are invented tests recall while a question
+whose wrong answers are real widespread beliefs tests calibration. QUIZ-063
+reached five of ten in `security_analyst.ts` and two of ten in
+`penetration_tester.ts`. **The shortfall was accepted rather than closed**, on
+2026-08-30, and the reason matters more than the number.
+
+The gap is not evenly spread. The password and training claims have obvious
+folklore counterparts because those are the beliefs practitioners argue about.
+The tool-measurement claims mostly do not: "three quarters of warnings inside a
+vulnerable function are irrelevant" corrects a vague optimism rather than a
+stated belief anyone would defend out loud. Manufacturing a folklore row to fill
+the quota would be the exact failure the rubric warns about, which is grading
+something `folklore` on a shallow search. `folklore` means the literature was
+consulted and did not back the claim; it does not mean "a wrong answer I need".
+
+**What would actually close it** is an L2-shaped pass aimed at practitioner
+belief rather than at findings: query what security practitioners assert about
+scanner coverage, penetration testing value, and secure-coding training, then
+grade what comes back. That is a research pass, not a question-authoring one, so
+QUIZ-063 correctly did not attempt it.
+
 Four subjects the bank tests that no pass has reached, and which want their own
 L1-shaped queries:
 

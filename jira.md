@@ -888,9 +888,14 @@ starts explaining itself after each answer.
   column as `<file>#<index>:<role>`. Where no claim genuinely fits, the question
   is left uncited and the gap is named under the ledger's `## Open gaps`. A
   contrived reference is worse than an honest gap
-- At least one distractor per question is a real `folklore`-graded belief, not an
-  invented wrong answer. That is what makes the question measure calibration
-  instead of recall
+- Distractors draw on real `folklore`-graded beliefs wherever the ledger has one
+  that fits, since that is what makes a question measure calibration instead of
+  recall. **Where none fits, leave the distractors invented and record the gap**
+  rather than manufacturing a folklore row to fill a quota. Grading something
+  `folklore` on a shallow search is the failure the rubric warns about most, and
+  a contrived row costs more than a plain wrong answer. Amended 2026-08-30 after
+  the first two tiers reached five of ten and two of ten; the reasoning is in
+  `security.md` under `## Open gaps`
 - No index is reordered or deleted. Ledger references are `file#index`, so a moved
   question silently re-points at another claim
 - `npm run generate:citations`, then
