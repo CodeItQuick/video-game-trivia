@@ -440,52 +440,6 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
-    "In estimation the most senior engineer speaks first and everyone lands on their number. Fix?": [
-        {
-            "area": "agile",
-            "claimId": "agile-60",
-            "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
-            "grade": "strong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 21,
-                    "title": "On using planning poker for estimating user stories",
-                    "url": "https://consensus.app/papers/details/74a11f62a54d5733952f39f78744f519/?utm_source=claude_desktop",
-                    "authors": "V. Mahnic et al.",
-                    "year": 2012
-                },
-                {
-                    "n": 55,
-                    "title": "Using planning poker for combining expert estimates in software projects",
-                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
-                    "authors": "Kjetil Moløkken-Østvold et al.",
-                    "year": 2008
-                },
-                {
-                    "n": 56,
-                    "title": "Combining Estimates with Planning Poker--An Empirical Study",
-                    "url": "https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop",
-                    "authors": "Kjetil Moløkken-Østvold et al.",
-                    "year": 2007
-                },
-                {
-                    "n": 57,
-                    "title": "Group Processes in Software Effort Estimation",
-                    "url": "https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop",
-                    "authors": "Kjetil Moløkken-Østvold et al.",
-                    "year": 2004
-                },
-                {
-                    "n": 58,
-                    "title": "Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus",
-                    "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
-                    "authors": "T. Gandomani et al.",
-                    "year": 2019
-                }
-            ]
-        }
-    ],
     "One band on your cumulative flow diagram keeps widening while the others stay thin. Meaning?": [
         {
             "area": "agile",
@@ -601,6 +555,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
                     "authors": "A. Martini et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What affects agility more?": [
+        {
+            "area": "agile",
+            "claimId": "agile-07",
+            "claim": "No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "What Makes Agile Software Development Agile?",
+                    "url": "https://consensus.app/papers/details/0b998031fef7528c816de75168fdbf49/?utm_source=claude_desktop",
+                    "authors": "M. Kuhrmann et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1211,6 +1183,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does a WIP limit do?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
+                }
+            ]
         }
     ],
     "What does accumulated debt affect?": [
@@ -1865,6 +1855,52 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What fixes the anchoring?": [
+        {
+            "area": "agile",
+            "claimId": "agile-60",
+            "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "On using planning poker for estimating user stories",
+                    "url": "https://consensus.app/papers/details/74a11f62a54d5733952f39f78744f519/?utm_source=claude_desktop",
+                    "authors": "V. Mahnic et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 55,
+                    "title": "Using planning poker for combining expert estimates in software projects",
+                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 56,
+                    "title": "Combining Estimates with Planning Poker--An Empirical Study",
+                    "url": "https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 57,
+                    "title": "Group Processes in Software Effort Estimation",
+                    "url": "https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 58,
+                    "title": "Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus",
+                    "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
+                    "authors": "T. Gandomani et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What happens past a certain count?": [
         {
             "area": "system_design",
@@ -2284,6 +2320,31 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What makes them measurably work?": [
+        {
+            "area": "agile",
+            "claimId": "agile-59",
+            "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The impact of project retrospectives on process improvement initiatives: A case study",
+                    "url": "https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop",
+                    "authors": "D. Hayes et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 74,
+                    "title": "Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning",
+                    "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
+                    "authors": "Alf Magnus Stålesen et al.",
+                    "year": 2015
+                }
+            ]
         }
     ],
     "What often happens to complexity?": [
@@ -3268,49 +3329,6 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
                     "authors": "Marko Pozenel et al.",
                     "year": 2023
-                }
-            ]
-        }
-    ],
-    "Your board shows fourteen items in progress across five developers. What would a WIP limit do?": [
-        {
-            "area": "agile",
-            "claimId": "agile-33",
-            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
-            "grade": "strong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 37,
-                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
-                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
-                    "authors": "Paulo Santos et al.",
-                    "year": 2018
-                }
-            ]
-        }
-    ],
-    "Your retrospectives generate long lists of actions that nobody ever completes. What changes?": [
-        {
-            "area": "agile",
-            "claimId": "agile-59",
-            "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
-            "grade": "moderate",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 73,
-                    "title": "The impact of project retrospectives on process improvement initiatives: A case study",
-                    "url": "https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop",
-                    "authors": "D. Hayes et al.",
-                    "year": 2011
-                },
-                {
-                    "n": 74,
-                    "title": "Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning",
-                    "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
-                    "authors": "Alf Magnus Stålesen et al.",
-                    "year": 2015
                 }
             ]
         }

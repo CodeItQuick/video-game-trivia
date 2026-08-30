@@ -22,7 +22,7 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | agile-04 | Adopting more agile practices in combination correlates with better project outcomes than adopting few | moderate | Holds within the range studied. [93] finds the appropriate method depends on project size, and that large organisation size and a traditional culture are detrimental however many practices are adopted | [7] | — |
 | agile-05 | Agile practices improve either a team's response effectiveness or its response efficiency, but not both | moderate | One organisation's field study; no replication returned across three passes | [12] | — |
 | agile-06 | Intentional large-scale agile adoption correlates with knowledge sharing, project visibility and coordination effectiveness, and shows no correlation with increased pressure and stress | moderate | Two projects at one company. The absence of a stress effect is the half most needing replication, since [88] measures affective strain across 41 studies and finds a small effect rather than none | [8] | — |
-| agile-07 | No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method | moderate | Corroborated at the scaling level by [89], where choosing among SAFe, LeSS, Scrum of Scrums and custom approaches produced differences too small to matter for team effectiveness | [9] | — |
+| agile-07 | No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method | moderate | Corroborated at the scaling level by [89], where choosing among SAFe, LeSS, Scrum of Scrums and custom approaches produced differences too small to matter for team effectiveness | [9] | `scrum_master.ts#6:key` |
 | agile-08 | Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability | moderate | Sixteen US organisations, 2007. The customer-availability half is corroborated by later work on client collaboration [99]; the non-functional-requirements half is not | [10] | `team_member.ts#3:key` |
 | agile-09 | Inspect-and-adapt cycles and iterative development are double-edged: without them most benefits are unrealisable, but excessive execution of them triggers critical issues | unsupported | Rests on one 0-citation dissertation [13] with no corroboration returned; a coverage gap, not a negative finding | [13] | — |
 | agile-10 | Financial effects are not a prominent benefit of agile methods; the benefits accrue mainly to developers, the team, the process, the customer and the product | unsupported | Same single source [13]; needs corroboration before anything keys on it | [13] | — |
@@ -152,7 +152,9 @@ not find them.
   instead. The inspect-and-adapt claim in this ledger is agile-09, graded `unsupported` and barred
   from every role. Nothing else supports the specific mechanism. The claim is plausible and may well
   be true; it is simply not established here.
-- **`scrum_master.ts#6` — Kanban for unplanned support work.** The key asserts a method-to-context
+- **`scrum_master.ts#6` — fixed 2026-08-30 by QUIZ-065.** The question now keys agile-07 directly:
+  it asks what affects agility more, and the key is the practices chosen rather than the method. The
+  original defect, kept here because it is the useful part: the key asserted a method-to-context
   fit that no claim measures. agile-07 (`moderate`) points the other way: no method guarantees or
   prevents agility, and the selection of *practices* affects the degree of agility more strongly
   than the choice of method. agile-63 says the same thing one level up.
