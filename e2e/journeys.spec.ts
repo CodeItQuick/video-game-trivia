@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { allQuizzes } from './support/quiz-catalog';
+import { playableQuizzes } from './support/quiz-catalog';
 import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate';
 
 /**
@@ -11,8 +11,8 @@ import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate'
  */
 
 
-const tiered = allQuizzes.find(q => q.id === 'dsa')!;
-const likert = allQuizzes.find(q => q.id === 'leadership')!;
+const tiered = playableQuizzes.find(q => q.id === 'dsa')!;
+const likert = playableQuizzes.find(q => q.id === 'leadership')!;
 
 test('a tiered quiz reports a final score and shows its statistics', async ({ page }) => {
     await startQuiz(page, tiered.label, 'Tiered Candidate');

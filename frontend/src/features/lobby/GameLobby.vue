@@ -27,7 +27,7 @@
 
       <!-- Quiz Cards -->
       <div
-        v-for="quiz in quizRegistry"
+        v-for="quiz in playableQuizzes"
         :key="quiz.id"
         class="quiz-card"
       >
@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
-import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import { playableQuizzes } from '../../quiz-registry/quiz-registry';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{

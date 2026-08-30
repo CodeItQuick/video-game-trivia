@@ -114,9 +114,19 @@ async function requireSession(request, reply) {
     return session;
 }
 
+// QUIZ-108. Hiding the card is not enough: a saved URL carries the type. The
+// list is here as well as in the frontend registry, because this is the side a
+// player cannot edit.
+const HIDDEN_QUESTIONER_TYPES = new Set(['mbti']);
+
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
-    const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
+    const questionerType = request.query?.questioner_type || 'developer';
+    if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
+        reply.code(404).send({ error: 'Quiz not available' });
+        return;
+    }
+
     const session = store.create(sessionId, questionerType);
     await persist(sessionId, session);
     reply.send({

@@ -25,11 +25,19 @@ describe('API endpoints', () => {
             expect(body.questionerType).toBe('developer');
         });
 
-        it('returns mbti questionerType when questioner_type=mbti', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+        it('returns the asked-for questionerType', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
-            expect(body.questionerType).toBe('mbti');
+            expect(body.questionerType).toBe('security');
+        });
+
+        // QUIZ-108. The card is gone from the lobby, and a saved URL still
+        // carries the type, so the refusal has to be here as well.
+        it('refuses to start a hidden quiz', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body)).toEqual({ error: 'Quiz not available' });
         });
 
         it('creates a unique sessionId on each call', async () => {

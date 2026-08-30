@@ -393,6 +393,133 @@ because the questioner still holds every unasked question.
 
 ## E2 — Tech Debt
 
+### QUIZ-109 · The work-style e2e run times out about two runs in five
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the QUIZ-108 verification runs on 2026-08-30. The same
+command, unchanged, failed twice and passed three times.
+
+**Symptom.** `work-style reaches its own Game Over screen` fails with
+`Timeout 15000ms exceeded while waiting on the predicate`, from
+`waitForNextQuestion` in `e2e/support/candidate.ts:60`. The passing runs finish
+the case in 14.9 to 16.2 seconds.
+
+**The timeout is per question, not per sitting**, so this is one question that
+did not advance within fifteen seconds, not 99 slow ones. That is what makes it
+worth a ticket rather than a larger number in the helper.
+
+**It is not the duplicate-stem defect.** That was QUIZ-106, and it is what the
+predicate is vulnerable to: the wait watches the level-3 heading for a change,
+so two identical statements in a row never satisfy it. The work-style banks were
+checked and hold no duplicate statement.
+
+**It may be this session's work, and that is not yet ruled out.** QUIZ-099 made
+every mutating request write a session snapshot, so a 99-question survey now
+does 198 encode or decode round trips where it previously did none. QUIZ-107 cut
+a work-style snapshot to 2.6 KB, and the question index is built once per quiz
+and cached, so the arithmetic says this is milliseconds. The arithmetic is not a
+measurement.
+
+**Where to start.** Run the one case in a loop until it fails, with the trace on:
+
+```bash
+npx playwright test -g "work-style reaches" --trace on --repeat-each 10
+```
+
+The trace names the question that stalled and how long the request took. Decide
+from that whether the fault is the app, the snapshot round trip, or a predicate
+that cannot see an advance it should.
+
+**Do not just raise the timeout.** A number chosen to make a flake go away
+hides the next real stall behind it, and this test is the one that proves a quiz
+is wired to its own views.
+
+**Value alone:** the suite that gates every quiz can be trusted, so a red run
+means something.
+
+**Acceptance Criteria:**
+- The cause is named here, with the evidence that names it
+- `npx playwright test -g "work-style reaches" --repeat-each 10` passes ten
+  times in a row
+- If the fix is a longer wait, the ticket records what was measured and why the
+  new number is a bound rather than a guess
+
+---
+
+
+### QUIZ-108 · Hide the MBTI quiz behind a flag until its scoring is fixed
+**Type:** Bugfix | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** reported 2026-08-30. The report named a logical error in the
+MBTI quiz without naming which one. Two are recorded below, both verified in the
+code. Neither is fixed here.
+
+**This ticket hides the quiz. It does not fix it.** The fix gets its own diff,
+and cannot start until someone decides what an MBTI sitting is supposed to
+report.
+
+**Defect 1: a personality survey awards MMR for agreeing.**
+`mbti-questioner.ts:189` answers `getCurrentQuestionMmr()` with 100, and
+`answer()` reports `isCorrect: guess >= 2` with `partialCredit: (score + 3) / 6`.
+`Game.answerQuestion` routes that into `correctAnswer()` and
+`partialCreditAnswer()`, which move the player's MMR. A candidate who agrees
+with the statements therefore ranks higher than one who disagrees, and the
+result screen reports an accuracy rate for a quiz with no correct answers.
+
+`work-style-questioner.ts` shows what the other Likert quiz does instead: it
+returns 0 and says in a comment that a survey moves no MMR.
+
+**Defect 2: the review screen names a correct answer.**
+`getCurrentAnswerOrdering()` returns `[0, 1, 2, 3, 4, 5]`, and
+`Game.askQuestion` computes `lastCorrectAnswerIndex` as `ordering.indexOf(2)`,
+which is 2. Every MBTI question therefore reports the third Likert option as its
+correct answer. `getAnswerCount()` says 4 while the ordering has six slots.
+
+**Not investigated: whether the pole sign is right.** `selectNextCategory`
+alternates between the two poles of a dimension and `answer()` negates the score
+for the negative pole, which is correct only if every item in a pole's bank is
+worded toward that pole. That is a content question, and it is the third
+candidate for what was reported.
+
+**The flag, and why it is two lists rather than one.** `quizRegistry` is read
+twice: the lobby lists it, and four views look a definition up in it by
+`questionerType`. Filtering the registry itself would make a hidden quiz fall
+through to `quizRegistry[0]` and render the developer views, which is the defect
+`adding-a-quiz` exists to prevent. The lobby reads a filtered list, and the
+lookups keep the whole one.
+
+**Value alone:** nobody takes an assessment that ranks them for agreeing.
+
+**Acceptance Criteria:**
+- The MBTI card is gone from the lobby
+- `GET /api/?questioner_type=mbti` is refused, so a saved URL cannot start one
+- `quizRegistry` still holds the MBTI definition, so a sitting already in flight
+  finishes on its own views rather than the developer ones
+- Re-enabling is one edit in one place, named for this ticket
+- The MBTI tests are unchanged. The quiz is hidden, not deleted
+
+**Only MBTI is hidden.** The report said "quizzes". The registry holds one MBTI
+quiz, and the other two Likert quizzes, `work-style` and `leadership`, both
+score 0 MMR and are not affected by either defect above. Add them to the same
+list if that reading was wrong.
+
+**Shipped:** 2026-08-30. `HIDDEN_QUIZ_IDS` in
+`frontend/src/quiz-registry/quiz-registry.ts` is the one edit that re-enables
+it. `playableQuizzes` beside it is what the lobby renders;
+`quizRegistry` is unchanged, so the lookups still resolve. `app.js` refuses a
+hidden `questioner_type` with a 404, and keeps its own copy of the list,
+because that is the side a player cannot edit.
+
+**The lobby spec was clicking buttons by index**, so hiding one quiz repointed
+seven tests at their neighbours. Clicks now go through `clickQuiz(wrapper, id)`,
+which reads the position out of `playableQuizzes`. The e2e catalog parses
+`HIDDEN_QUIZ_IDS` out of the registry source, the same way it already parses the
+definitions, and asserts that a hidden quiz has no card.
+
+**The two defects are still open.** This ticket hid the quiz; it did not fix the
+scoring, and no MBTI test changed.
+
+---
+
+
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
 **Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
 
@@ -3644,3 +3771,5 @@ database, consistent with E11.
 | QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
 | QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-107 | Shrink the session snapshot, which carries every unasked question | E2 Tech Debt | P2 | Yes       |
+| QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-109 | The work-style e2e run times out about two runs in five | E1 Bug Fixes | P2 | No        |

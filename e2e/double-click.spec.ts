@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { allQuizzes } from './support/quiz-catalog';
+import { playableQuizzes } from './support/quiz-catalog';
 import { startQuiz } from './support/candidate';
 
 /**
@@ -21,7 +21,7 @@ import { startQuiz } from './support/candidate';
 
 /** One per answer style: the two paths render different option counts. */
 const oneOfEachStyle = ['multiple-choice', 'likert']
-    .map(style => allQuizzes.find(quiz => quiz.answerStyle === style))
+    .map(style => playableQuizzes.find(quiz => quiz.answerStyle === style))
     .filter((quiz): quiz is NonNullable<typeof quiz> => quiz !== undefined);
 
 test.describe('a double-click answers one question', () => {

@@ -43,3 +43,18 @@ export const quizRegistry: QuizDefinition[] = [
   workStyleQuizDefinition,
   leadershipQuizDefinition,
 ];
+
+/**
+ * Quizzes a player must not be able to start. QUIZ-108: the MBTI quiz awards
+ * MMR for agreeing with its statements and names a correct answer on a survey
+ * that has none. Empty this list to put it back.
+ *
+ * The registry above keeps every quiz, hidden ones included, because four views
+ * look a definition up in it by questionerType and a miss falls through to the
+ * developer views. Only the lobby reads the filtered list.
+ */
+export const HIDDEN_QUIZ_IDS: readonly string[] = ['mbti'];
+
+/** The quizzes the lobby offers. */
+export const playableQuizzes: QuizDefinition[] =
+  quizRegistry.filter(quiz => !HIDDEN_QUIZ_IDS.includes(quiz.id));
