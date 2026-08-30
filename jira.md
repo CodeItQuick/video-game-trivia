@@ -1021,37 +1021,61 @@ picks up the next evidence ticket knows whether these are on the list.
 
 ---
 
-### QUIZ-072 · Decide what to do with the 552-question developer bank
-**Type:** Spike | **Priority:** P2
+### QUIZ-072 · Bring the developer bank up to standard
+**Type:** Content | **Priority:** P2
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
-`dev_questions/` is fourteen times the size of any other bank — 552 questions
-across five files, against 40 everywhere else — and is aligned on nothing: no
+**Rewritten 2026-08-30.** This was a spike asking whether to sharpen, curate or
+abandon the bank. That question is answered: **sharpen it.** `dev_questions/` is
+the only bank in the repo that grew from real use rather than from a quiz ticket,
+and it is the one the other nine are imitations of. It is not the candidate for
+cutting.
+
+The bank is 552 questions across five files against 40 everywhere else, with no
 `setup`, no `explanation`, no ledger, 69 length flags and 72 parallelism flags.
 
-Applying QUIZ-063's treatment here is not a bigger version of the same job, it is
-a different job, and nobody should start it without deciding the shape first.
-Three options worth weighing, and there may be others:
+**Do this last**, after QUIZ-063 through QUIZ-071. Those banks are 40 questions
+each and will have taught whoever does this what one pass actually costs.
 
-- **Sharpen the whole bank.** Honest, and by far the most expensive thing in the
-  backlog.
-- **Sharpen only what a sitting can draw.** A developer sitting asks 10 questions;
-  cut the bank to a curated subset at the standard and retire the rest.
-- **Leave it.** The developer quiz is the oldest and least aligned with the HR
-  assessment goal the rest of the product is moving toward.
+#### Two measurements that set the real scope
 
-The 552 number is itself worth questioning: `junior_dev_diagnostic.ts` suggests
-the bank grew by accumulation rather than by design.
+**Only 200 of the 552 questions can ever be served.**
+`tiered-questioner.ts:82` computes
+`Math.min(easy, medium, hard, extreme, 160)` and truncates every tier to it. The
+file counts are junior 50, mid 162, senior 170, staff 167, so the minimum is 50
+and each tier loads its first 50. **349 questions are unreachable at runtime**,
+and sharpening them would be work no player can see.
 
-**Value alone:** the largest single lump of unaligned content stops being an
-unpriced unknown sitting behind every other bank ticket.
+That gives the scope a seam the sweep could not: sharpen what loads. Raising the
+junior tier to unlock the rest is a separate decision and a separate ticket, not
+a silent part of this one.
+
+**`junior_dev_diagnostic.ts` is imported by nothing.** Three questions, wired to
+no questioner, reachable from nowhere. Confirmed by grep across `domain/src` and
+`server/src`. It is dead and its fate is decided here rather than left for the
+next sweep to re-derive.
+
+**Value alone:** the bank that carries the product's original questions reaches
+the standard the newer banks are held to.
 
 **Acceptance Criteria:**
-- A note in `docs/notes/` records the decision and what it costs
-- If the answer is to sharpen, the work is filed as tickets sized like QUIZ-063,
-  one per file rather than one for the bank
-- If the answer is to cut or leave it, `domain/src/dev_questions/` gains a comment
-  saying so, so the next sweep does not re-derive this
+- Every question that a questioner can actually load carries a `setup` and an
+  `explanation`
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags on those
+  files that a reviewer has not consciously accepted, with the reason recorded
+- No em dash, en dash, or lone colon-gloss anywhere in the touched files
+- The 349 unreachable questions are left in place and a comment in
+  `dev_questions/` records that they are unreachable and why, so the next sweep
+  does not count them again
+- `junior_dev_diagnostic.ts` is deleted, or wired to something and brought to
+  standard with the rest. Leaving it dead and unexplained is not an outcome
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- No ledger work in this ticket. Stems are the citation key, so evidence links
+  come after the rewrite, never before
+
+**Split it when you start.** Even at 200 questions this is five times QUIZ-063.
+File one ticket per tier file, sized like QUIZ-063, rather than working this
+ticket directly.
 
 ---
 
@@ -2121,7 +2145,7 @@ database, consistent with E11.
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
-| QUIZ-072 | Decide what to do with the 552-question developer bank | E3 Question Banks | P2 | No        |
+| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-073 | Show the question review on auto-advancing quizzes | E1 Bug Fixes | P0 | No        |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
