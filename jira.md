@@ -1025,6 +1025,13 @@ of rewarding whoever notices the long option.
 
 ### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
 **Type:** Content | **Priority:** P2
+
+> **QUIZ-095 enabled agile citations before this ran**, which QUIZ-070 warned
+> against. Nine `key` references now resolve against the current stems, and
+> `generate-citations.mjs` exits non-zero on a reference that stops resolving, so
+> **rewriting these stems will break the build until they are re-keyed.** That is
+> the tripwire working rather than a problem: re-key as part of this ticket, in
+> the same commit as the rewrite.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 Answer length is fine — 1 flag across 40. The problems are shape and silence: 16
@@ -1217,6 +1224,60 @@ picks up the next evidence ticket knows whether these are on the list.
 - If any area is a yes, its ledger ticket is filed with the next free id
 - If an area is a no, `docs/research/practice/README.md` says so, so the question
   is not reopened by the next person to notice the gap
+
+---
+
+### QUIZ-096 · Grade the code quality ledger at L2
+**Type:** Feature | **Priority:** P2
+**Blocks:** QUIZ-067
+**Discovered by:** planning E3 on 2026-08-30.
+
+`docs/research/practice/code_quality.md` sits at L1 with 29 claims and **zero
+graded**, so nothing in it may key an answer. QUIZ-067 assumes a usable ledger
+and cannot start.
+
+The mechanism is in QUIZ-092 and is not repeated. One rung per run, so this is a
+single L1 to L2 invocation.
+
+**Aim some queries at practitioner belief, not only at findings.** `security` and
+`system_design` both finished short of the folklore distractors the rubric wants,
+because a findings-only pass produces none. Code quality is the richest folklore
+ground in the repo, since most of its practitioner literature is assertion.
+
+**Value alone:** a graded account of what is known about code quality practice.
+
+**Acceptance Criteria:**
+- `code_quality.md` at Maturity L2 with every claim graded
+- Folklore rows added for the beliefs the findings correct
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/code_quality.md`
+- **No questions authored here.** That is QUIZ-067
+
+---
+
+### QUIZ-097 · Grade the frontend ledger at L2
+**Type:** Feature | **Priority:** P2
+**Blocks:** QUIZ-069
+**Discovered by:** planning E3 on 2026-08-30.
+
+Same defect as QUIZ-096. `frontend.md` is at L1 with 20 claims and **zero
+graded**, so QUIZ-069's premise that it is "the cheapest evidence win and the
+only one that can start today" was wrong: the column it wants to fill has nothing
+keyable to fill it with.
+
+`frontend`'s scope is deliberately narrow, per
+`evidence-based-practice-questions`: accessibility conformance and what automated
+checking catches, lab against field performance measurement, and comprehension of
+the code implementing both. Most of the bank stays uncited forever and that is
+correct.
+
+**Value alone:** the frontend claims become usable, and the ledger stops being
+research nobody can act on.
+
+**Acceptance Criteria:**
+- `frontend.md` at Maturity L2 with every claim graded
+- `## Open gaps` still names the parts of the bank no claim can reach
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/frontend.md`
+- **No questions authored here.** That is QUIZ-069
 
 ---
 
@@ -2635,3 +2696,5 @@ database, consistent with E11.
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
+| QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | No        |
+| QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | No        |
