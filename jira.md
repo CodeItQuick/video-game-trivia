@@ -836,8 +836,29 @@ intuition. `research-backed-questions` owns closing that, one factor per run.
 ---
 
 ### QUIZ-063 · Bring the Security Awareness bank up to standard
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-092
+
+**Shipped 2026-08-30**, four commits, one per tier file. All 40 questions were
+Replace rather than Reword: every stem was "What is X?" and every `c` a 25 to 35
+word definition against 10-word distractors, and a definition at three words is a
+vocabulary item the short form bans.
+
+The bank is now entirely short form, with `setup`, one-sentence stem, six 1-3
+word options and an `explanation` on all 40. **0 flags on `short-form-stats.mjs`
+and 0 on `question-friction.mjs` across the directory**, no dashes, 72 questions
+cited across two areas, `validate-quiz.mjs` PASS on `security`, 174 tests, build
+and lint green. `security` was added to `ENABLED_AREAS` so the citations resolve
+and the build gate covers them.
+
+40 claims keyed. Nine folklore distractors landed across the four tiers, short of
+the one-per-question the criteria first asked for; the shortfall was accepted
+deliberately and the reasoning is in `security.md` under `## Open gaps`.
+
+**Seven keyable claims remain uncovered:** security-03, 07, 11, 18, 26, 29, 30.
+They are not a defect, since the tiers are full at ten questions each and
+displacing a keyed question to cover them would be a straight swap. They are
+where a future question goes if one of these forty is ever retired.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 > **Amended 2026-08-30, twice over.**
@@ -2435,7 +2456,7 @@ database, consistent with E11.
 | QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
 | QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
-| QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | No        |
+| QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | No        |
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
