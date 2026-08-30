@@ -60,9 +60,13 @@ belongs here is what is left, as of 2026-08-30:
 **Done, all four tiers converted:** `software_testing`, `security`,
 `system_design`.
 
-**Ledger exists, bank not converted:** `agile` (L2, and unwired — see the
-baseline above), `code_quality`, `devops`, `frontend`. These are the cheap runs:
-steps 2 and 3 are already paid, so they start at step 4.
+**Ledger exists, bank not converted:** `agile` (L4, wired by QUIZ-095) and
+`devops` (L2) start at step 4, since steps 2 and 3 are already paid.
+
+`code_quality` and `frontend` look ready and are not: both sit at L1 with **zero**
+graded claims, so nothing in either may key an answer. They need an L2 pass first,
+filed as QUIZ-096 and QUIZ-097. A ledger with claims in it is not the same as a
+ledger you can key against, and the maturity line is the only thing that says which.
 
 **No ledger yet:** `dsa` (QUIZ-093, and its ledger is deliberately thin —
 complexity is mathematics and must not be graded as an empirical finding).

@@ -2,114 +2,165 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const teamMemberQuestions = [
     {
-        question: 'What is a Sprint in Scrum?',
-        a: 'A release cycle running three to six months from planning to delivery',
-        b: 'A meeting held once a project ends to review how it went',
-        c: 'A fixed-length iteration, one to four weeks, ending in a usable increment',
-        d: 'A time-box in which the team completes an agreed set of work',
-        e: 'A planning session where the team estimates all the remaining work',
-        f: 'A continuous flow of work with no fixed deadlines or iterations',
+        setup: 'A teammate says Kanban has overtaken Scrum as the method teams actually use.',
+        question: 'What do adoption surveys show?',
+        a: 'Kanban leads',
+        b: 'Lean leads',
+        c: 'Scrum leads',
+        d: 'Extreme Programming leads',
+        e: 'SAFe leads',
+        f: 'Waterfall leads',
         mmr: 250,
-        tags: ['Scrum', 'Fundamentals']
+        tags: ['Scrum', 'Fundamentals'],
+        explanation: 'Scrum remains the most frequently adopted agile method in industry, ahead of both Extreme Programming ' +
+            'and Kanban. Kanban gets a great deal of attention relative to how often it is the method a team actually runs. ' +
+            'Worth separating what is discussed from what is practised: the two diverge, and adoption surveys are the only ' +
+            'thing that tells you which you are looking at.'
     },
     {
-        question: 'Your daily standup has become each person reporting status to the lead. What has been lost?',
-        a: 'Nothing — reporting upward is what the event exists to achieve',
-        b: 'The chance for the lead to hand out that day\'s tasks efficiently',
-        c: 'It is the developers\' event, for replanning their own route to the goal',
-        d: 'The team stopped coordinating with each other and started reporting',
-        e: 'The opportunity to pull additional backlog items into the current sprint',
-        f: 'The chance to demonstrate yesterday\'s finished work to stakeholders',
+        setup: 'Your daily standup has become each person reporting status to the lead.',
+        question: 'What does that cost the team?',
+        a: 'Meeting time',
+        b: 'Manager visibility',
+        c: 'Team autonomy',
+        d: 'Story accuracy',
+        e: 'Backlog clarity',
+        f: 'Release cadence',
         mmr: 250,
-        tags: ['Scrum', 'Facilitation']
+        tags: ['Scrum', 'Facilitation'],
+        explanation: 'The event belongs to the developers, for replanning their own route to the sprint goal. Turning it ' +
+            'into upward reporting removes the autonomy it exists to exercise, and that matters beyond principle: team ' +
+            'autonomy and agile communication feed psychological empowerment, empowerment produces innovative team ' +
+            'behaviour, and that behaviour is what shows up in project performance. The chain starts at the standup.'
     },
     {
-        question: 'What is a Product Backlog?',
-        a: 'A fixed list of requirements agreed and signed off at project start',
-        b: 'A log of the bugs and defects that testing has found so far',
-        c: 'An ordered, continuously refined list of everything the product might need',
-        d: 'A living, prioritised list of the whole scope of work',
-        e: 'The sprint task board that developers use to track their daily work',
-        f: 'A record of every completed feature, kept for audit purposes',
+        setup: 'Your backlog is well ordered and refined, and the team follows every agile requirements practice.',
+        question: 'Which risk does that not address?',
+        a: 'Estimation error',
+        b: 'Technical debt',
+        c: 'Customer disagreement',
+        d: 'Team turnover',
+        e: 'Tooling gaps',
+        f: 'Release timing',
         mmr: 250,
-        tags: ['Scrum', 'Fundamentals']
+        tags: ['Agile Principles', 'Requirements'],
+        explanation: 'Two requirements risks stay intractable to agile practices however well they are run: customers who ' +
+            'cannot articulate what they need or who do not agree among themselves, and the neglect of non-functional ' +
+            'requirements such as security and scalability. Refinement improves the backlog you can write down. It does ' +
+            'nothing about the stakeholders who disagree with each other, and nothing about the requirements nobody raised.'
     },
     {
-        question: 'A new Scrum Master starts assigning tasks and chasing individuals for updates. What is wrong?',
-        a: 'Nothing — allocating work and tracking it is the core of the role',
-        b: 'They should be writing the stories and ordering the backlog instead',
-        c: 'The role serves the team\'s ability to organise itself, not directs it',
-        d: 'A Scrum Master clears obstacles rather than handing out the work',
-        e: 'They should be estimating and committing to the sprint for the team',
-        f: 'They ought to be deploying the increment at the end of each sprint',
+        setup: 'A new Scrum Master starts assigning tasks and chasing individuals for updates.',
+        question: 'Which factor most affects team productivity?',
+        a: 'Tool choice',
+        b: 'Team size',
+        c: 'Team management',
+        d: 'Office layout',
+        e: 'Story format',
+        f: 'Sprint length',
         mmr: 250,
-        tags: ['Scrum', 'Facilitation']
+        tags: ['Scrum', 'Facilitation'],
+        explanation: 'Agile team management is the single most influential factor on agile team productivity, ahead of team ' +
+            'design, which is itself a major one. That is why this matters more than a role technicality: the Scrum Master ' +
+            'serves the team\'s ability to organise itself rather than directing it, and getting the management style wrong ' +
+            'moves the variable with the largest effect. Member turnover works against productivity for the same reason.'
     },
     {
-        question: 'Stakeholders only see your work at release, months after the sprint that built it. What is missing?',
-        a: 'A closed session for the team to critique one another\'s code quality',
-        b: 'A planning meeting that uses the latest velocity figures',
-        c: 'A sprint review, where feedback on the increment reshapes the backlog',
-        d: 'A regular point where stakeholders see working software and respond',
-        e: 'A management review of whether the team met the commitment it made',
-        f: 'A formality closing the sprint and signing off the completed items',
+        setup: 'Stakeholders only see your work at release, months after the sprint that built it.',
+        question: 'Which effectiveness factor is missing?',
+        a: 'Team autonomy',
+        b: 'Continuous improvement',
+        c: 'Stakeholder concern',
+        d: 'Management support',
+        e: 'Responsiveness',
+        f: 'Technical skill',
         mmr: 250,
-        tags: ['Scrum', 'Agile Principles']
+        tags: ['Scrum', 'Agile Principles'],
+        explanation: 'Scrum team effectiveness rests on five factors: responsiveness, stakeholder concern, continuous ' +
+            'improvement, team autonomy and management support. Four of the options here are the other four, which is the ' +
+            'point: they are all real and only one is what a release-only feedback loop removes. The sprint review exists ' +
+            'to close that loop, so that feedback on the increment can still reshape the backlog.'
     },
     {
-        question: 'Two developers disagree about whether a story is finished. What should settle it?',
-        a: 'A checklist stating the conditions under which a sprint may begin',
-        b: 'Whichever of the two has more experience on this part of the codebase',
-        c: 'The Definition of Done — the shared standard every increment must meet',
-        d: 'The team\'s agreed quality bar, which applies to all work alike',
-        e: 'The acceptance criteria written individually for this particular story',
-        f: 'The Product Owner, who signs off each feature as it is delivered',
+        setup: 'Two developers disagree about whether a story is finished.',
+        question: 'What should settle it?',
+        a: 'Reviewer seniority',
+        b: 'Acceptance criteria',
+        c: 'Definition of Done',
+        d: 'Product Owner',
+        e: 'Sprint goal',
+        f: 'Team vote',
         mmr: 250,
-        tags: ['Scrum', 'Fundamentals']
+        tags: ['Scrum', 'Fundamentals'],
+        explanation: 'The Definition of Done is the shared standard every increment must meet, agreed in advance precisely ' +
+            'so that this argument is settled before it happens rather than during it. Acceptance criteria are the closest ' +
+            'wrong answer and are genuinely different: they are written per story and say whether this story does what was ' +
+            'asked, while the Definition of Done applies to all work alike and says whether it is releasable.'
     },
     {
-        question: 'A manager asks why the team estimates in points rather than hours. What do you say?',
-        a: 'Points convert to hours at a fixed rate, so they carry the same information',
-        b: 'Points let the team record the volume of code written each sprint',
-        c: 'Points size work relatively, forecasting capacity without implying hour precision',
-        d: 'They capture size and uncertainty without pretending to be exact',
-        e: 'Points make it easier to compare output between one team and another',
-        f: 'Points allow the exact cost of each feature to be calculated',
+        setup: 'A manager asks why the team estimates in points rather than hours.',
+        question: 'What do agile teams mostly use?',
+        a: 'Elapsed hours',
+        b: 'Function points',
+        c: 'Story points',
+        d: 'T-shirt sizes',
+        e: 'Ideal days',
+        f: 'Lines of code',
         mmr: 250,
-        tags: ['Estimation', 'Measurement']
+        tags: ['Estimation', 'Measurement'],
+        explanation: 'Expert-based estimation, meaning planning poker, analogy and expert judgement, remains the most ' +
+            'frequently used approach in agile, and story points are the dominant size metric within it. Points size work ' +
+            'relatively and carry uncertainty without implying an hour-level precision nobody has. The manager\'s question ' +
+            'is reasonable; the answer is that the industry converged here, not that hours were forbidden.'
     },
     {
-        question: 'What is the goal of a Sprint Retrospective?',
-        a: 'To review the increment with customers and collect their feedback',
-        b: 'To plan the next sprint and choose items from the product backlog',
-        c: 'To inspect how the team worked and pick improvements to act on',
-        d: 'A reflection on the way of working, not on the product',
-        e: 'To establish who was responsible for any missed sprint goals',
-        f: 'To update stakeholders on the team\'s productivity and velocity trend',
+        setup: 'Your team holds a retrospective every sprint without fail and nothing seems to improve.',
+        question: 'What does holding them not guarantee?',
+        a: 'Attendance',
+        b: 'Action items',
+        c: 'Real reflection',
+        d: 'Team morale',
+        e: 'Meeting length',
+        f: 'Sprint velocity',
         mmr: 250,
-        tags: ['Retrospectives', 'Fundamentals']
+        tags: ['Retrospectives', 'Fundamentals'],
+        explanation: 'Holding the meeting does not by itself produce the deeper reflection the practice exists for. The ' +
+            'ceremony is the easy part and the reflection is the point, which is why the retrospective is also the agile ' +
+            'practice most likely to be run improperly or dropped first under delivery pressure. Teams routinely collect ' +
+            'project data and then run the session on memory and anecdote instead of looking at it.'
     },
     {
-        question: 'One person is doing both Product Owner and Scrum Master on your team. Where is the tension?',
-        a: 'There is none, since the two roles cover much the same ground',
-        b: 'They will lack the technical depth that the Scrum Master role demands',
-        c: 'One role pushes for more value delivered, the other protects how the team works',
-        d: 'The person deciding what to build is also refereeing the process',
-        e: 'Budget authority and schedule authority should never sit together',
-        f: 'A business role and a technical lead role need different reporting lines',
+        setup: 'One person is doing both Product Owner and Scrum Master on your team.',
+        question: 'What does Scrum success depend on?',
+        a: 'Two roles',
+        b: 'One role',
+        c: 'All three roles',
+        d: 'Four roles',
+        e: 'Five roles',
+        f: 'No fixed roles',
         mmr: 250,
-        tags: ['Scrum', 'Facilitation']
+        tags: ['Scrum', 'Facilitation'],
+        explanation: 'Success at Scrum is reported to depend on team maturity, on team composition, on the Scrum values, on ' +
+            'holding all the events, and on all three roles being filled. Combining two of them is not a staffing detail: ' +
+            'the person deciding what to build ends up refereeing how the team works, and the two pull against each other ' +
+            'by design. One pushes for more value delivered, the other protects the way the team delivers it.'
     },
     {
-        question: 'Management wants to set each team a velocity target and track it monthly. Your concern?',
-        a: 'None, provided the target is calculated from lines of code produced',
-        b: 'Only that velocity is hard to compare fairly between organisations',
-        c: 'Velocity is a forecasting aid; as a target it simply inflates estimates',
-        d: 'Teams will hit the number by sizing the same work larger',
-        e: 'Targets should be set per quarter rather than reviewed every month',
-        f: 'Deployment count would be the more appropriate figure to track',
+        setup: 'Management wants to set each team a velocity target and track it monthly.',
+        question: 'What happens to the estimates?',
+        a: 'They stay stable',
+        b: 'They get smaller',
+        c: 'They get larger',
+        d: 'They stop entirely',
+        e: 'They become hourly',
+        f: 'They become exact',
         mmr: 250,
-        tags: ['Scrum', 'Measurement']
+        tags: ['Scrum', 'Measurement'],
+        explanation: 'Velocity is a forecasting aid derived from a team\'s own past work, and it is not comparable between ' +
+            'teams because the point scale is local to each one. Turned into a target it measures the thing the team ' +
+            'controls directly, which is how large it sizes the work, so the number rises without any more being ' +
+            'delivered. The research base does not speak to this directly; the mechanism is the well-known one for any ' +
+            'measure that becomes a goal.'
     }
 ];
 exports.default = teamMemberQuestions;

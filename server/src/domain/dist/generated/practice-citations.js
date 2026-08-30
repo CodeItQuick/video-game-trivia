@@ -935,6 +935,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do adoption surveys show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-52",
+            "claim": "Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Empirical Study of Agile Software Development Methodologies: A Comparative Analysis",
+                    "url": "https://consensus.app/papers/details/0aea1cad42d151ca828da1952ac24df4/?utm_source=claude_desktop",
+                    "authors": "G. Matharu et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do agile teams mostly use?": [
+        {
+            "area": "agile",
+            "claimId": "agile-17",
+            "claim": "Expert-based estimation — planning poker, analogy and expert judgement — remains the most frequently used approach in agile, with story points the dominant size metric",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "An Update on Effort Estimation in Agile Software Development: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/5ea735a8094057489ca235eb34dd73e7/?utm_source=claude_desktop",
+                    "authors": "M. Fernández-Diego et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 23,
+                    "title": "Effort estimation in agile software development: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/15ecb74d00505aef90076261f2d41a05/?utm_source=claude_desktop",
+                    "authors": "M. Usman et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 24,
+                    "title": "Effort estimation in agile software development: a survey on the state of the practice",
+                    "url": "https://consensus.app/papers/details/1643717fd47654b799fa30b15668caef/?utm_source=claude_desktop",
+                    "authors": "M. Usman et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What do case studies observe?": [
         {
             "area": "system_design",
@@ -1336,6 +1386,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does holding them not guarantee?": [
+        {
+            "area": "agile",
+            "claimId": "agile-25",
+            "claim": "Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Reflection in Agile Retrospectives",
+                    "url": "https://consensus.app/papers/details/d66b441a04e75c2389ca716ead806073/?utm_source=claude_desktop",
+                    "authors": "Yanti Andriyani et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does its feedback mostly address?": [
         {
             "area": "security",
@@ -1372,6 +1440,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does Scrum success depend on?": [
+        {
+            "area": "agile",
+            "claimId": "agile-13",
+            "claim": "Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Mastering scrum with a focus on team maturity and key components of scrum",
+                    "url": "https://consensus.app/papers/details/f0c1a2c9c9da5b69bdfee68c989d9e24/?utm_source=claude_desktop",
+                    "authors": "M. Kadenic et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What does that budget miss?": [
         {
             "area": "system_design",
@@ -1400,6 +1486,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
                     "authors": "Paolo Di Francesco et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that cost the team?": [
+        {
+            "area": "agile",
+            "claimId": "agile-49",
+            "claim": "Team autonomy and agile communication contribute to psychological empowerment, which produces innovative team behaviour, which in turn affects project performance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Agile practices and performance: Examining the role of psychological empowerment",
+                    "url": "https://consensus.app/papers/details/e4493a0cf78b5774b5b9fd2c05600fce/?utm_source=claude_desktop",
+                    "authors": "Mohsin Malik et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -2860,6 +2964,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which effectiveness factor is missing?": [
+        {
+            "area": "agile",
+            "claimId": "agile-12",
+            "claim": "Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A Theory of Scrum Team Effectiveness",
+                    "url": "https://consensus.app/papers/details/788f7fd5186f5903a4b30b38aea5372c/?utm_source=claude_desktop",
+                    "authors": "Christiaan Verwijs et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which factor most affects team productivity?": [
+        {
+            "area": "agile",
+            "claimId": "agile-14",
+            "claim": "Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Interpretative case studies on agile team productivity and management",
+                    "url": "https://consensus.app/papers/details/96f5235d099456939e20dcd51c4a0f5e/?utm_source=claude_desktop",
+                    "authors": "C. Melo et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "Which factor tracked actual use?": [
         {
             "area": "security",
@@ -2954,6 +3094,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which risk does that not address?": [
+        {
+            "area": "agile",
+            "claimId": "agile-08",
+            "claim": "Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Agile requirements engineering practices and challenges: an empirical study",
+                    "url": "https://consensus.app/papers/details/e359202561075b9eb2992d25dbfa6ed5/?utm_source=claude_desktop",
+                    "authors": "B. Ramesh et al.",
+                    "year": 2007
                 }
             ]
         }
