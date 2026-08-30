@@ -10,4 +10,4 @@
 
 **Not doing:** CI (QUIZ-044, skipped). Durable persistence, and with it the B2B certification mechanics — parked deliberately, see E11's note.
 
-<!-- Keep this under ten lines. Full reasoning: docs/notes/2026-08-29-backlog-sequencing.md -->
+<!-- Keep this under ten lines. This file is the sequencing; there is no separate memo. -->
