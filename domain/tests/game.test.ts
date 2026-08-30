@@ -356,8 +356,11 @@ describe('The test environment', () => {
             // Correct answers should only count the correct ones
             expect(currentPlayer?.correctAnswers).to.eq(2);
 
-            // MMR should reflect gains and penalty
-            expect(currentPlayer?.mmr).to.be.greaterThan(2000);
+            // The 2 correct answers are Junior (40-60 each). They also climb the
+            // tier, so the wrong one is Mid-Level (145-185) and costs half.
+            // Minimum: 2*40 - 185/2 = -12.5, Maximum: 2*60 - 145/2 = 47.5
+            expect(currentPlayer?.mmr).to.be.at.least(2000 - 12.5);
+            expect(currentPlayer?.mmr).to.be.at.most(2000 + 47.5);
         });
 
         it('should handle Staff Developer (extreme) difficulty questions with higher MMR values', () => {
