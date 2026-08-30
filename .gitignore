@@ -38,3 +38,9 @@ reports/
 # Database credentials from `vercel env pull`
 .env
 .vercel
+
+# Third-party skills, vendored by the installer and pinned in skills-lock.json.
+# .claude/skills/sleak is an absolute symlink into .agents, so it is machine
+# local. The repo's own skills under .claude/skills/ stay tracked.
+.agents/
+.claude/skills/sleak

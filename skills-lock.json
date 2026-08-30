@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "sleak": {
+      "source": "aaoa-dev/Sleak",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "996c4e988c0e9e343e384a8da640424bd2d9c4ecf0389679a636e2e51eb2690c"
+    }
+  }
+}
