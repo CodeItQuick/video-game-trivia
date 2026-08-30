@@ -2085,6 +2085,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that rating fail to predict?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-30",
+            "claim": "Self-rated experience does not correlate with actual performance on comprehension tasks, although confidence in a specific answer does track its correctness",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Reliability of self-rated experience and confidence as predictors for student performance in software engineering",
+                    "url": "https://consensus.app/papers/details/7ee6fbc57b3f5921916c99a1ee46d96f/?utm_source=claude_desktop",
+                    "authors": "Marian Daun et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does that suite look like six months on?": [
         {
             "area": "software_testing",
@@ -3361,6 +3379,42 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
                     "authors": "Muhammad Shoaib Khan et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What most likely differs?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-23",
+            "claim": "Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What most likely explains it?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-17",
+            "claim": "Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "The Tech-Talk Balance: What Technical Interviewers Expect from Technical Candidates",
+                    "url": "https://consensus.app/papers/details/7372e4e4dad15d798434e48981393710/?utm_source=claude_desktop",
+                    "authors": "Denae Ford et al.",
+                    "year": 2017
                 }
             ]
         }
