@@ -39,33 +39,8 @@ reports/
 .env
 .vercel
 
-# Third-party skills, vendored by the installer and pinned in skills-lock.json.
-# Each one is an absolute symlink into .agents, so it is machine local. The list
-# below is the keys of skills-lock.json; regenerate it when that file changes.
-# The repo's own skills under .claude/skills/ are real directories and stay
-# tracked.
+# The sleak skill only. It stays an absolute symlink into .agents, which is
+# machine local, and skills-lock.json holds its source and hash. Every other
+# vendored skill is checked in as a real directory beside the repo's own.
 .agents/
-.claude/skills/animate
-.claude/skills/animate-expo
-.claude/skills/animation-vocabulary
-.claude/skills/apple-design
-.claude/skills/ask-sonner
-.claude/skills/better-accessibility
-.claude/skills/better-colors
-.claude/skills/better-interface
-.claude/skills/better-layout
-.claude/skills/better-typography
-.claude/skills/better-ui
-.claude/skills/better-writing
-.claude/skills/break
-.claude/skills/emil-design-eng
-.claude/skills/explain-interface
-.claude/skills/find-animation-opportunities
-.claude/skills/improve-animations
-.claude/skills/interface-review
-.claude/skills/pick-ui-library
-.claude/skills/prototype
-.claude/skills/review-animations
 .claude/skills/sleak
-.claude/skills/variant
-.claude/skills/write-swift
