@@ -87,8 +87,8 @@
           :disabled="loadingQuizId === quiz.id"
           @click="requestNewInstance(quiz.questionerType, quiz.id)"
         >
-          <span v-if="loadingQuizId === quiz.id" class="cta-spinner" aria-label="Loading"></span>
-          <span v-else>Start Assessment</span>
+          <span v-if="loadingQuizId === quiz.id" class="cta-spinner" aria-hidden="true"></span>
+          <span>{{ loadingQuizId === quiz.id ? 'Starting…' : 'Start Assessment' }}</span>
           <span class="sr-only">{{ quiz.label }}</span>
         </button>
       </div>
