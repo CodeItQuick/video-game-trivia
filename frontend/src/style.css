@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
-:root {
+/* Tokens are the single source of truth. @theme registers each one as a
+   Tailwind utility too, so `bg-sage` and `var(--color-sage)` cannot drift. */
+@theme {
   --color-bg: #F5F4F1;
   --color-surface: #FFFFFF;
   --color-border: #E0DDD8;
@@ -9,19 +11,52 @@
   --color-rose: #C4756A;
   --color-text-primary: #1E2328;
   --color-text-secondary: #6B7280;
-  --font-heading: 'Libre Baskerville', Georgia, serif;
-  --font-body: 'DM Sans', system-ui, sans-serif;
   --color-error-bg: #fef2f2;
   --color-error-border: #fca5a5;
   --color-error-text: #b91c1c;
   --color-error-action: #dc2626;
   --color-error-action-hover: #b91c1c;
+  --font-heading: 'Libre Baskerville', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
 }
 
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);
   color: var(--color-text-primary);
+}
+
+/* ── Error banner ──
+   One banner for every screen. The dismiss radius is 6px inside the banner's
+   8px so the two curves stay concentric. */
+.error-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: 8px;
+  color: var(--color-error-text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+}
+
+.error-dismiss {
+  margin-left: 16px;
+  padding: 4px 12px;
+  background-color: var(--color-error-action);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.error-dismiss:hover {
+  background-color: var(--color-error-action-hover);
 }
 
 .sr-only {
