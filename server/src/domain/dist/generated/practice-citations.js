@@ -100,6 +100,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many companies still required it?": [
+        {
+            "area": "security",
+            "claimId": "security-33",
+            "claim": "Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
+                    "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
+                    "authors": "Eva Gerlitz et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How many JUnit test classes carry at least one smell?": [
         {
             "area": "software_testing",
@@ -521,6 +547,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the trial measure?": [
+        {
+            "area": "security",
+            "claimId": "security-22",
+            "claim": "Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Effectiveness of and user preferences for security awareness training methodologies",
+                    "url": "https://consensus.app/papers/details/71d7799963cf568c9895010842cffd05/?utm_source=claude_desktop",
+                    "authors": "Kai Florian Tschakert et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What do measured project suites show?": [
         {
             "area": "software_testing",
@@ -773,6 +817,31 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0c81e1e0c31f5ba79316347ea8087252/?utm_source=claude_desktop",
                     "authors": "A. Amro et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does that count overstate?": [
+        {
+            "area": "security",
+            "claimId": "security-12",
+            "claim": "A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Toward effective secure code reviews: an empirical study of security-related coding weaknesses",
+                    "url": "https://consensus.app/papers/details/e87b4a26705f576bba777e403bdb4ffa/?utm_source=claude_desktop",
+                    "authors": "Wachiraphan Charoenwet et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Security Defect Detection via Code Review: A Study of the OpenStack and Qt Communities",
+                    "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Yu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -1332,6 +1401,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What makes simulation training work?": [
+        {
+            "area": "security",
+            "claimId": "security-23",
+            "claim": "Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Assessing the Efficacy of Security Awareness Training in Mitigating Phishing Attacks: A Review",
+                    "url": "https://consensus.app/papers/details/8f15fb217be058818a72ff5f9474423e/?utm_source=claude_desktop",
+                    "authors": "2025",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What order does adoption actually take?": [
         {
             "area": "security",
@@ -1471,6 +1566,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What weakens that evidence base?": [
+        {
+            "area": "security",
+            "claimId": "security-21",
+            "claim": "Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A systematic review of current cybersecurity training methods",
+                    "url": "https://consensus.app/papers/details/6ab7bfea9d445e46a814c51dfd9e70e7/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What would have caught that gap?": [
         {
             "area": "software_testing",
@@ -1550,6 +1663,67 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
                     "authors": "R. Almutairi et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does format actually matter?": [
+        {
+            "area": "security",
+            "claimId": "security-24",
+            "claim": "Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Assessment of the Impact of Information Security Awareness Training Methods on Knowledge, Attitude, and Behavior",
+                    "url": "https://consensus.app/papers/details/a4a9d32a8f545c3d86d51a989067b914/?utm_source=claude_desktop",
+                    "authors": "Bader Alkhazi et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where does its adoption actually sit?": [
+        {
+            "area": "security",
+            "claimId": "security-13",
+            "claim": "Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "A Multivocal Literature Review on the Effectiveness of Security Threat Modeling",
+                    "url": "https://consensus.app/papers/details/2ac266a09c515457ade3405a67d8a294/?utm_source=claude_desktop",
+                    "authors": "Anh-Duy Tran et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does the bundle pay off most?": [
+        {
+            "area": "security",
+            "claimId": "security-06",
+            "claim": "Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -1683,6 +1857,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which factor tracked actual use?": [
+        {
+            "area": "security",
+            "claimId": "security-16",
+            "claim": "Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Surveying Security Practice Adherence in Software Development",
+                    "url": "https://consensus.app/papers/details/b1f6e196172e508c8b0d8f6f35652367/?utm_source=claude_desktop",
+                    "authors": "P. Morrison et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Which phase do practitioners rate highest?": [
         {
             "area": "security",
@@ -1697,6 +1889,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
                     "authors": "Kalle Rindell et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which produced better security outcomes?": [
+        {
+            "area": "security",
+            "claimId": "security-17",
+            "claim": "Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Software security in practice: knowledge and motivation",
+                    "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
+                    "authors": "Hala Assal et al.",
+                    "year": 2025
                 }
             ]
         }

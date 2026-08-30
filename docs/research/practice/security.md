@@ -26,25 +26,25 @@ never be keyed.
 | security-03 | Adoption of a bundle of measurable repository security practices is associated with fewer open vulnerabilities and substantially faster remediation and dependency-update times | moderate | — | [4] | — |
 | security-04 | Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count | moderate | — | [3][4] | `security_engineer.ts#3:key` |
 | security-05 | Aggregate security-practice scores predict vulnerability counts very weakly, and higher aggregate scores are associated with *more* reported vulnerabilities rather than fewer | contested | — | [3][4] | — |
-| security-06 | Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones | moderate | — | [4] | — |
+| security-06 | Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones | moderate | — | [4] | `ciso.ts#10:key` |
 | security-07 | Industry-wide adoption of software security activities showed little consistent growth until around 2015 and has increased strongly since | moderate | — | [6] | — |
 | security-08 | Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them | moderate | — | [6] | `security_engineer.ts#4:key` |
 | security-09 | Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture | moderate | — | [7] | `security_engineer.ts#5:key` |
 | security-10 | Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws | strong | — | [8][38][39][40][41] | `security_analyst.ts#4:key` |
 | security-11 | Code reviewers do raise security concerns across the great majority of coding weakness categories, so review is a viable security control and not only a quality one | moderate | — | [9][47] | — |
-| security-12 | A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation | moderate | — | [9][47] | — |
-| security-13 | Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review | moderate | — | [10][48] | — |
+| security-12 | A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation | moderate | — | [9][47] | `ciso.ts#8:key` |
+| security-13 | Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review | moderate | — | [10][48] | `ciso.ts#9:key` |
 | security-14 | Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models | moderate | — | [10] | `penetration_tester.ts#8:key` |
 | security-15 | Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes | moderate | — | [10] | `security_analyst.ts#10:key` |
-| security-16 | Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it | moderate | — | [5] | — |
-| security-17 | Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates | moderate | — | [13] | — |
+| security-16 | Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it | moderate | — | [5] | `ciso.ts#6:key` |
+| security-17 | Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates | moderate | — | [13] | `ciso.ts#5:key` |
 | security-18 | Security awareness training produces a large positive effect on knowledge and attitudes | strong | — | [14][20][15] | — |
 | security-19 | Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis | strong | — | [14] | `security_analyst.ts#3:key` |
 | security-20 | Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30% | moderate | — | [16] | `security_analyst.ts#7:key` |
-| security-21 | Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs | strong | — | [15] | — |
-| security-22 | Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility | moderate | — | [17] | — |
-| security-23 | Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once | moderate | — | [18] | — |
-| security-24 | Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes | moderate | — | [19] | — |
+| security-21 | Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs | strong | — | [15] | `ciso.ts#1:key` |
+| security-22 | Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility | moderate | — | [17] | `ciso.ts#2:key` |
+| security-23 | Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once | moderate | — | [18] | `ciso.ts#3:key` |
+| security-24 | Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes | moderate | — | [19] | `ciso.ts#4:key` |
 | security-25 | Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement | strong | — | [22][42][43] | `security_analyst.ts#1:key` |
 | security-26 | Users forced to change passwords do not adopt markedly less secure coping behaviours, but the replacement passwords are no stronger than the ones they replace | moderate | — | [23] | — |
 | security-27 | Repeated security advice is internalised by users as important even when the evidence supporting it is scant | moderate | — | [23] | `security_analyst.ts#9:key` |
@@ -53,7 +53,7 @@ never be keyed.
 | security-30 | Restrictive composition rules reduce dictionary-word similarity but do not reduce the use of personally meaningful information or password recycling | moderate | — | [25] | — |
 | security-31 | Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength | moderate | — | [26] | `security_analyst.ts#6:key` |
 | security-32 | Unusable password policies impose measurable productivity costs and drive users into insecure workarounds | strong | — | [27][44][45] | `security_analyst.ts#8:key` |
-| security-33 | Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn | moderate | — | [28] | — |
+| security-33 | Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn | moderate | — | [28] | `ciso.ts#7:key` |
 | security-34 | Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code | strong | — | [30][31][32] | `security_analyst.ts#5:key` |
 | security-35 | Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50% | moderate | — | [32] | `penetration_tester.ts#1:key` |
 | security-36 | Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review | moderate | — | [30][31] | `security_engineer.ts#10:key` |
@@ -69,9 +69,9 @@ never be keyed.
 | security-46 | Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed | moderate | — | [52] | `penetration_tester.ts#10:key` |
 | security-47 | The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority | moderate | — | [53] | `security_engineer.ts#8:key` |
 | security-48 | General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead | moderate | — | [54] | `security_engineer.ts#9:key` |
-| security-49 | Requiring users to change their passwords periodically improves account security | folklore | — |  | `security_analyst.ts#1:distractor` |
+| security-49 | Requiring users to change their passwords periodically improves account security | folklore | — |  | `security_analyst.ts#1:distractor`, `ciso.ts#7:distractor` |
 | security-50 | Passing a security compliance audit means the system is secure | folklore | — |  | `security_analyst.ts#4:distractor` |
-| security-51 | Security awareness training changes what employees actually do, not only what they know | folklore | — |  | `security_analyst.ts#3:distractor` |
+| security-51 | Security awareness training changes what employees actually do, not only what they know | folklore | — |  | `security_analyst.ts#3:distractor`, `ciso.ts#3:distractor` |
 | security-52 | A clean static analysis run means the code has no security vulnerabilities | folklore | — |  | `security_analyst.ts#5:distractor`, `security_engineer.ts#10:distractor` |
 | security-53 | Putting more reviewers on a change catches more security defects | folklore | — |  | `penetration_tester.ts#6:distractor`, `security_engineer.ts#6:distractor` |
 | security-54 | Threat modelling has been shown to reduce vulnerabilities in shipped software | folklore | — |  | `penetration_tester.ts#9:distractor` |
