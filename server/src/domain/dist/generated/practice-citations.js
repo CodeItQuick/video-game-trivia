@@ -440,24 +440,6 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
-    "One band on your cumulative flow diagram keeps widening while the others stay thin. Meaning?": [
-        {
-            "area": "agile",
-            "claimId": "agile-33",
-            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
-            "grade": "strong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 37,
-                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
-                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
-                    "authors": "Paulo Santos et al.",
-                    "year": 2018
-                }
-            ]
-        }
-    ],
     "Standups happen, boards exist, and managers use both to track individuals. What is this?": [
         {
             "area": "agile",
@@ -1708,6 +1690,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does the evidence say about alternatives?": [
+        {
+            "area": "agile",
+            "claimId": "agile-22",
+            "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Agile Effort Estimation: Comparing the Accuracy and Efficiency of Planning Poker, Bucket System, and Affinity Estimation methods",
+                    "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
+                    "authors": "Marko Pozenel et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What does the literature offer?": [
         {
             "area": "system_design",
@@ -1736,6 +1736,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
                     "authors": "Ana C. Martínez Saucedo et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the widening band mean?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -2415,6 +2433,31 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3468d12429bb5289aa91c09bd2210d6c/?utm_source=claude_desktop",
                     "authors": "Francesc Mateo Tudela et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What raises the level of reflection?": [
+        {
+            "area": "agile",
+            "claimId": "agile-28",
+            "claim": "Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Game-based Sprint retrospectives: multiple action research",
+                    "url": "https://consensus.app/papers/details/6d1865aa62c0569d944bf709e3ad97d4/?utm_source=claude_desktop",
+                    "authors": "Adam Przybyłek et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 33,
+                    "title": "Improving Agile Retrospectives through Metacognitive Scaffolding",
+                    "url": "https://consensus.app/papers/details/89b620859b3e5893b9bdebf477f96579/?utm_source=claude_desktop",
+                    "authors": "Ahsun Tariq et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -3311,24 +3354,6 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
-                }
-            ]
-        }
-    ],
-    "You need to order sixty roadmap items nobody has analysed. Points would take days. Alternative?": [
-        {
-            "area": "agile",
-            "claimId": "agile-22",
-            "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
-            "grade": "moderate",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 26,
-                    "title": "Agile Effort Estimation: Comparing the Accuracy and Efficiency of Planning Poker, Bucket System, and Affinity Estimation methods",
-                    "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
-                    "authors": "Marko Pozenel et al.",
-                    "year": 2023
                 }
             ]
         }
