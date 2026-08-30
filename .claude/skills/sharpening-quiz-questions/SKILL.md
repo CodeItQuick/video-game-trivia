@@ -19,6 +19,25 @@ Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot 
 
 **Explanation field:** a question may also carry an optional `explanation`, one short paragraph saying why `c` is correct and why the other three are not. It is shown after the player answers, right or wrong. It is optional per question, so a bank without it behaves exactly as before. When you write or revise one, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
 
+## Scope
+
+**In:** the `RawQuestion` text in `domain/src/*_questions/*.ts`. That is the
+stem, the options, the `explanation`, and `tags` when a tag is wrong.
+
+**Out:** everything else. This skill does not add or delete a question, does not
+reorder a bank, and does not touch `domain/src/*-questioner.ts`,
+`docs/research/practice/`, the quiz registry, or any test. A ledger reference is
+`file#index`, so a reorder silently re-points a citation at another question.
+
+**Out of scope, and owned elsewhere:** wiring a bank into a quiz belongs to
+`adding-a-quiz`. The evidence a question rests on belongs to
+`keying-a-bank-to-its-ledger`.
+
+**One file per invocation.** Process step 5 says to repeat for the next
+dimension set, and that repetition stays inside the file you started on. To
+revise a second file, prompt first and start again. A run that walks a directory
+produces a diff nobody can review.
+
 ## Hard Constraints
 
 These are not dimensions to trade off against each other. Every question must satisfy both, on every pass.
@@ -342,6 +361,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
 7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (still needs `a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`; `d` and `f` are optional).
+8. **Stop.** Report the gate counts before and after, and the dimensions you fixed. Report any question you judged unfixable inside its current shape, and why, rather than contorting it to pass a gate. **Do not open a second bank file.** The default outcome of this skill is one revised file with its gates re-run, and nothing else.
 
 ## Common Mistakes
 
