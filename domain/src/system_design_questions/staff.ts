@@ -1,113 +1,163 @@
 const staffQuestions = [
     {
-        question: 'When is CQRS (Command Query Responsibility Segregation) the right architectural choice?',
-        a: 'Whenever you want to use a relational database for writes and NoSQL for reads',
-        b: 'CQRS is always preferable to a traditional CRUD architecture',
-        c: 'When read and write workloads have significantly different scaling, consistency, or modelling needs that cannot be served efficiently by a single data model',
-        d: 'When queries and commands have divergent scalability or consistency requirements, making separate optimised models beneficial',
-        e: 'CQRS is only useful when combined with event sourcing',
-        f: 'When your team size exceeds 10 engineers working on the same service',
+        setup: 'You want to cut maintenance cost and plan to spread refactoring evenly across the codebase.',
+        question: 'Where does the cost actually concentrate?',
+        a: 'Scattered files',
+        b: 'Newest files',
+        c: 'Connected files',
+        d: 'Largest files',
+        e: 'Untested files',
+        f: 'Oldest files',
         mmr: 350,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Across seven large open-source projects, the top five architectural debts covered between 8 and 25 ' +
+            'percent of each project\'s error-prone files and accounted for between 20 and 61 percent of its maintenance ' +
+            'effort. Defective files are rarely isolated; they are architecturally connected, and the flawed structure ' +
+            'propagates the problem. Spreading effort evenly spends most of it where there is nothing to recover.'
     },
     {
-        question: 'What is the fundamental difference between at-least-once and exactly-once delivery in messaging systems?',
-        a: 'At-least-once delivery is always preferable because it guarantees no message loss',
-        b: 'Exactly-once delivery is achievable without any coordination overhead in distributed systems',
-        c: 'At-least-once delivery may deliver duplicates that consumers must handle idempotently; exactly-once delivery prevents duplicates but requires coordination overhead and is harder to implement',
-        d: 'At-least-once may cause duplicate processing; exactly-once prevents it at the cost of broker-side deduplication state and transaction support',
-        e: 'Exactly-once delivery is only available in Kafka and not in other messaging systems',
-        f: 'At-least-once and exactly-once produce identical results if consumers are stateless',
+        setup: 'You have twenty architectural debts and can only pay down a handful this year.',
+        question: 'Which ones deserve priority?',
+        a: 'The oldest ones',
+        b: 'The largest ones',
+        c: 'The accelerating ones',
+        d: 'The newest ones',
+        e: 'The cheapest ones',
+        f: 'The best documented',
         mmr: 350,
-        tags: ['Messaging', 'Distributed Systems']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Modelling maintenance cost over successive releases, most architectural debts fit a linear regression, ' +
+            'meaning a stable interest rate. In five of eighteen projects, between 12 and 28 percent of debts fitted an ' +
+            'exponential model instead. Those are the ones whose cost compounds, and they are the ones worth acting on ' +
+            'first. Age and size are proxies; the growth rate is the thing being paid for.'
     },
     {
-        question: 'What is a hot partition (or hot key) problem and how do you address it?',
-        a: 'A hot partition occurs when a database node runs out of disk space',
-        b: 'It is caused by using a weak hashing function for partition key selection',
-        c: 'A hot partition is when a disproportionate share of traffic is routed to a single shard or node; it is addressed by adding randomness to the partition key, caching, or splitting the partition',
-        d: 'When one shard receives significantly more load than others; mitigations include key salting, caching hot keys, or adaptive repartitioning',
-        e: 'Hot partitions only occur in write-heavy workloads and not in read-heavy systems',
-        f: 'Hot partitions are solved by switching from consistent hashing to range-based partitioning',
+        setup: 'Your linter is clean and your team concludes the architecture carries no debt.',
+        question: 'Why does that not follow?',
+        a: 'Linters miss style',
+        b: 'Linters run late',
+        c: 'Architecture escapes analyzers',
+        d: 'Linters lack config',
+        e: 'Coverage was low',
+        f: 'Rules were disabled',
         mmr: 350,
-        tags: ['Scalability', 'Database Selection', 'Distributed Systems']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Code-level debt is readily detected by static analysers and often refactored incrementally. ' +
+            'Architectural debt is the opposite on both counts: it is hard to identify, it propagates through architectural ' +
+            'dependencies, and its remediation cost is wide-ranging enough that teams routinely avoid it. A clean analyser ' +
+            'run says something about the code and nothing about the structure the code sits in.'
     },
     {
-        question: 'When is event sourcing the right architectural choice?',
-        a: 'Event sourcing is a best practice for all new systems regardless of domain',
-        b: 'Event sourcing is required whenever you use a message queue',
-        c: 'Event sourcing is appropriate when you need a full audit trail, temporal queries, or the ability to replay history to reconstruct state or build new projections',
-        d: 'When auditability, temporal debugging, or deriving multiple views from the same history justifies the query complexity and storage overhead',
-        e: 'Event sourcing is only appropriate for financial systems requiring regulatory compliance',
-        f: 'Event sourcing eliminates the need for a separate read model',
+        setup: 'Your company plans to schedule architectural refactoring into every quarter deliberately.',
+        question: 'What actually triggers refactoring?',
+        a: 'Planned roadmaps',
+        b: 'Quarterly reviews',
+        c: 'Delivery crises',
+        d: 'New leadership',
+        e: 'Tool upgrades',
+        f: 'Audit findings',
         mmr: 350,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'A multiple-case study across seven sites at five large companies found architectural debt accumulating ' +
+            'constantly and largely unavoidably, with refactoring overlooked during prioritisation and then triggered ' +
+            'reactively once a development crisis arrived. Planning it is the right intention and it is not what the ' +
+            'studied organisations achieved. Making the debt visible is what postpones the crisis.'
     },
     {
-        question: 'What is the two-phase commit (2PC) protocol and what is its primary weakness?',
-        a: 'Two-phase commit guarantees availability during network partitions',
-        b: 'Two-phase commit is a pattern for rolling back single-node database transactions',
-        c: 'Two-phase commit is a distributed protocol where a coordinator asks all participants to prepare, then commits only if all agree; its weakness is that the coordinator is a single point of failure that can leave participants blocked',
-        d: 'A distributed transaction protocol with a prepare phase and commit phase; if the coordinator fails after prepare, participants are stuck holding locks until the coordinator recovers',
-        e: '2PC is stateless and handles network partitions without any blocking',
-        f: '2PC is the recommended approach for all distributed transactions in microservices',
+        setup: 'Two files carry architectural smells. Two comparable files are clean.',
+        question: 'How do their change patterns differ?',
+        a: 'Smelly change less',
+        b: 'Clean change more',
+        c: 'Smelly co-change more',
+        d: 'Clean co-change more',
+        e: 'Both change equally',
+        f: 'Smelly change alone',
         mmr: 350,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Comparing pairs of files, the median co-change rate was higher when both files carried smells than ' +
+            'when one did, and higher again than when neither did. The effect grew more pronounced as the files got larger. ' +
+            'Co-change is the mechanism by which architectural debt turns into effort: a change that should be local ends up ' +
+            'touching files that had no business being involved.'
     },
     {
-        question: 'What is the difference between read replicas and leader-follower failover?',
-        a: 'Read replicas can also accept write traffic if the primary is unavailable',
-        b: 'Leader-follower failover requires synchronous replication to function correctly',
-        c: 'Read replicas serve read traffic to reduce primary load but cannot become writable; leader-follower failover promotes a replica to primary when the leader fails to restore write availability',
-        d: 'Read replicas offload reads; failover is the process of promoting a replica to primary when the leader becomes unavailable',
-        e: 'Leader-follower replication guarantees zero data loss during failover',
-        f: 'Read replicas are only available in cloud-managed database services',
+        setup: 'Two systems of similar size both carry heavy coupling. You propose the same refactoring for each.',
+        question: 'What decides the payoff?',
+        a: 'The team size',
+        b: 'The language',
+        c: 'The structure shape',
+        d: 'The test coverage',
+        e: 'The release cadence',
+        f: 'The system age',
         mmr: 350,
-        tags: ['Database Selection', 'Scalability']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Two systems of similar size, one hierarchical and one core-periphery, both showed tightly coupled ' +
+            'components costing more to maintain. The benefit available from refactoring differed sharply between them, ' +
+            'because the shape determines how much of the coupling can actually be removed. The same intervention on the ' +
+            'same symptom returns different amounts depending on the structure it lands in.'
     },
     {
-        question: 'What is back-pressure in a streaming or event-driven system and why does it matter?',
-        a: 'Back-pressure is a TCP mechanism for preventing packet loss on lossy networks',
-        b: 'Back-pressure causes producers to fail if the consumer queue is full',
-        c: 'Back-pressure is a flow-control mechanism where a slower consumer signals upstream producers to slow down, preventing unbounded buffer growth and system overload',
-        d: 'A signal from a consumer to its upstream that it cannot keep up, allowing producers to throttle, buffer, or drop work rather than overwhelming the consumer',
-        e: 'Back-pressure only applies to real-time video streaming systems',
-        f: 'Back-pressure is automatically handled by all message queue implementations',
+        setup: 'Your most architecturally complex service ships fewer features than the others each quarter.',
+        question: 'Where is that effort going?',
+        a: 'Code review',
+        b: 'Documentation',
+        c: 'Bug fixing',
+        d: 'Meetings',
+        e: 'Deployment',
+        f: 'Onboarding',
         mmr: 350,
-        tags: ['Messaging', 'Scalability']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Across 1,252 projects, higher propagation cost and more structural anti-patterns went with more lines ' +
+            'of code spent on bug fixing rather than on features. This is a correlation and the direction is not ' +
+            'established, so it does not license a promise that reducing complexity buys feature throughput. What it does ' +
+            'support is that complexity is measurable and need not be argued from developer intuition alone.'
     },
     {
-        question: 'What is the difference between a service mesh and an API gateway?',
-        a: 'A service mesh is only used for east-west traffic in Kubernetes environments',
-        b: 'An API gateway and service mesh provide identical functionality and are interchangeable',
-        c: 'An API gateway manages north-south traffic from external clients to services; a service mesh manages east-west service-to-service communication, providing observability, mTLS, and traffic policies',
-        d: 'The API gateway handles external ingress; the service mesh handles internal inter-service traffic with per-request observability and security',
-        e: 'A service mesh replaces the need for an API gateway in microservices architectures',
-        f: 'An API gateway requires a service mesh to function in production environments',
+        setup: 'Your services are cut one way and your teams are organised another way entirely.',
+        question: 'What does that mismatch produce?',
+        a: 'Faster delivery',
+        b: 'Lower cost',
+        c: 'More debt',
+        d: 'Better testing',
+        e: 'Clearer ownership',
+        f: 'Fewer incidents',
         mmr: 350,
-        tags: ['Microservices', 'API Design']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'A case study of a system with over a hundred microservices serving fifteen thousand locations found ' +
+            'that misalignment between architectural and organisational structure worsened debt accumulation, and that ' +
+            'inadequate communication contributed significantly to it. Service boundaries that cut across team boundaries ' +
+            'force coordination the architecture was supposed to remove, and the cost shows up as debt rather than as delay.'
     },
     {
-        question: 'What is the trade-off between database normalisation and denormalisation?',
-        a: 'Denormalisation always leads to data inconsistency and should be avoided',
-        b: 'Normalisation eliminates all write anomalies and is always the correct choice',
-        c: 'Normalisation reduces data redundancy and prevents update anomalies at the cost of join-heavy reads; denormalisation improves read performance by duplicating data, trading write complexity and storage for query speed',
-        d: 'Normalise to reduce duplication and simplify writes; denormalise to pre-compute or co-locate data for faster reads, accepting that updates must maintain multiple copies',
-        e: 'Denormalisation is only appropriate for OLAP workloads, not OLTP',
-        f: 'Normalisation and denormalisation only matter for relational databases',
+        setup: 'You finish paying down a large architectural debt and measure the dependency graph afterwards.',
+        question: 'What often happens to complexity?',
+        a: 'It falls sharply',
+        b: 'It falls slightly',
+        c: 'It centralises further',
+        d: 'It stays flat',
+        e: 'It disperses evenly',
+        f: 'It becomes unmeasurable',
         mmr: 350,
-        tags: ['Database Selection']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Tracing debt from introduction to repayment, incoming dependencies rose by around 57 percent on ' +
+            'average after repayment and outgoing by around 27 percent, a shift toward centralisation. Quality improves in ' +
+            'the short term and the architecture gets more concentrated in the process. Repayment is a real gain and not a ' +
+            'free one, which is an argument for measuring after the refactoring rather than declaring victory at merge.'
     },
     {
-        question: 'How does a distributed cache handle cache invalidation across multiple nodes?',
-        a: 'Distributed caches automatically detect when source data changes via change data capture',
-        b: 'Cache invalidation is not needed in distributed caches because TTLs handle all staleness',
-        c: 'Distributed caches use TTL expiry, explicit invalidation on write, or event-driven invalidation via change streams; each strategy trades consistency for complexity or latency',
-        d: 'Common strategies: TTL-based expiry (simple, may serve stale data), write-through invalidation (consistent but adds write latency), and pub/sub change events (decoupled but operationally complex)',
-        e: 'Distributed caches always use write-through invalidation for consistency guarantees',
-        f: 'Cache invalidation in distributed systems is solved by using consistent hashing for key placement',
+        setup: 'You audit why an open-source system degraded architecturally over a decade.',
+        question: 'What causes appear most often?',
+        a: 'Poor initial design',
+        b: 'Wrong language choice',
+        c: 'Change without awareness',
+        d: 'Missing documentation',
+        e: 'Weak code review',
+        f: 'Insufficient testing',
         mmr: 350,
-        tags: ['Caching', 'Distributed Systems']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'A review of 74 studies put rapid evolution, frequent change and a lack of developer awareness at the ' +
+            'top of the reported causes of architectural degradation, with code smells and architectural smells as the ' +
+            'clearest symptoms. The starting design is rarely the problem. Erosion is something a system accumulates while ' +
+            'people who cannot see the structure keep changing it, which is why making it visible is the usual mitigation.'
     }
 ];
 

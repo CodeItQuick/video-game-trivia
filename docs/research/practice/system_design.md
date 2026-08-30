@@ -49,21 +49,21 @@ architect can be wrong about.
 | system_design-19 | Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one | moderate | — | [31] | `architect.ts#8:key` |
 | system_design-20 | Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment | moderate | — | [38] | `principal.ts#4:key` |
 | system_design-21 | Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost | strong | — | [18][19][20] | `architect.ts#7:key` |
-| system_design-22 | The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs | moderate | — | [18] | — |
-| system_design-23 | Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features | moderate | — | [19] | — |
+| system_design-22 | The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs | moderate | — | [18] | `staff.ts#6:key` |
+| system_design-23 | Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features | moderate | — | [19] | `staff.ts#7:key` |
 | system_design-24 | Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone | moderate | — | [19] | — |
-| system_design-25 | A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort | strong | — | [20][21][18] | — |
-| system_design-26 | Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising | moderate | — | [21] | — |
-| system_design-27 | Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned | moderate | — | [22] | — |
-| system_design-28 | Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies | strong | — | [23][29][24] | — |
+| system_design-25 | A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort | strong | — | [20][21][18] | `staff.ts#1:key` |
+| system_design-26 | Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising | moderate | — | [21] | `staff.ts#2:key` |
+| system_design-27 | Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned | moderate | — | [22] | `staff.ts#4:key` |
+| system_design-28 | Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies | strong | — | [23][29][24] | `staff.ts#3:key` |
 | system_design-29 | Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment | moderate | — | [26][25] | — |
 | system_design-30 | Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams | moderate | — | [25] | `principal.ts#6:key` |
-| system_design-31 | Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems | moderate | — | [26] | — |
+| system_design-31 | Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems | moderate | — | [26] | `staff.ts#8:key` |
 | system_design-32 | Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle | moderate | — | [27] | — |
 | system_design-33 | Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform | moderate | — | [27] | — |
-| system_design-34 | Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger | moderate | — | [28] | — |
-| system_design-35 | Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment | moderate | — | [29] | — |
-| system_design-36 | Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems | strong | — | [11] | — |
+| system_design-34 | Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger | moderate | — | [28] | `staff.ts#5:key` |
+| system_design-35 | Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment | moderate | — | [29] | `staff.ts#9:key` |
+| system_design-36 | Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems | strong | — | [11] | `staff.ts#10:key` |
 | system_design-37 | Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental | moderate | — | [13][17] | — |
 | system_design-38 | Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation | moderate | — | [12] | — |
 | system_design-39 | Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates | moderate | — | [39][42] | — |
@@ -78,7 +78,7 @@ architect can be wrong about.
 | system_design-48 | Migrating a system to microservices makes it faster | folklore | — |  | `architect.ts#3:distractor` |
 | system_design-49 | Microservices let each team choose its own language and database, and teams do | folklore | — |  | `architect.ts#9:distractor` |
 | system_design-50 | Splitting a monolith along business capabilities is what successful teams do | folklore | — |  | `principal.ts#8:distractor` |
-| system_design-51 | Loose coupling means a microservice system avoids architectural technical debt | folklore | — |  | `principal.ts#6:distractor` |
+| system_design-51 | Loose coupling means a microservice system avoids architectural technical debt | folklore | — |  | `principal.ts#6:distractor`, `staff.ts#3:distractor` |
 | system_design-52 | Horizontal scaling is the cost-effective way to add capacity | folklore | — |  | `architect.ts#2:distractor` |
 
 ## Research log

@@ -101,6 +101,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How do their change patterns differ?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How far apart was throughput?": [
         {
             "area": "system_design",
@@ -384,6 +402,42 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What actually triggers refactoring?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What causes appear most often?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What change strengthens passwords most?": [
         {
             "area": "security",
@@ -466,6 +520,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What decides the payoff?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
         }
     ],
     "What did Chromium data show?": [
@@ -1045,6 +1117,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does that mismatch produce?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -1723,6 +1813,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What often happens to complexity?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What order does adoption actually take?": [
         {
             "area": "security",
@@ -2136,6 +2244,56 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where does the cost actually concentrate?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where is that effort going?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where should you look first?": [
         {
             "area": "software_testing",
@@ -2333,6 +2491,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which ones deserve priority?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which performs better there?": [
         {
             "area": "system_design",
@@ -2473,6 +2649,46 @@ exports.citationsByStem = {
                     "year": 1997
                 }
             ]
+        }
+    ],
+    "Why does that not follow?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-51",
+            "claim": "Loose coupling means a microservice system avoids architectural technical debt",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Why does that technique transfer badly?": [
