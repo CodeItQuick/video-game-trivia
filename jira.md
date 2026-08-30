@@ -837,7 +837,30 @@ intuition. `research-backed-questions` owns closing that, one factor per run.
 
 ### QUIZ-063 · Bring the Security Awareness bank up to standard
 **Type:** Content | **Priority:** P1
+**Depends on:** QUIZ-092
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+> **Amended 2026-08-30, twice over.**
+>
+> **Convert to the short form**, not prose with setup and explanation bolted on.
+> `setup` carries the scenario, `question` is one sentence, every answer is one to
+> three words. At three words a length deviation and a grammatical shape tell
+> **cannot exist**, so both gates below stop being a fight to win forty times and
+> become impossible to fail. `junior_tester.ts` is the reference.
+>
+> Measured 2026-08-30: 40/40 length flags, 20/40 parallelism, 0 `setup`, 0
+> `explanation`. And a fourth defect no gate measures — nearly every stem is
+> "What is X?" or "What is the difference between X and Y?", so the bank tests
+> vocabulary rather than judgement. `security_engineer.ts#1` puts a 30-word
+> parenthetical definition in `c` against 10-word distractors; it is pickable
+> without being read. The short form is what fixes that, not a trim.
+>
+> **Security now gets an evidence ledger (QUIZ-092), so this ticket keys claims.**
+> The original text said "no ledger work in this ticket". That still holds — this
+> ticket does not *research* — but it now *reads* the ledger and records
+> references, which is what makes an explanation say what was measured rather than
+> what sounds right. It cannot start until QUIZ-092 reaches L2, because only
+> `strong` and `moderate` claims may key an answer.
 
 The worst-off bank of the nine. **All 40 questions** are flagged by
 `answer-length-stats.mjs`, which the skill reads as a systematic tell rather than
@@ -855,14 +878,28 @@ fixing them twice.
 starts explaining itself after each answer.
 
 **Acceptance Criteria:**
-- All four `security_questions/*.ts` files carry a `setup` and an `explanation`
-  on every question
-- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags that a
-  reviewer has not consciously accepted, with the reason recorded
+- All four `security_questions/*.ts` files are in the short form: `setup` holds
+  the scenario, `question` is one sentence, all six answers are one to three
+  words, and every question carries an `explanation`
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
 - No em dash, en dash, or lone colon-gloss anywhere in the bank
-- `cd domain && npm test -- --run && npm run build && npm run lint` passes
-- No ledger work in this ticket. Stems are the citation key, so evidence links
-  come after the rewrite, never before
+- Each question keys a `strong` or `moderate` claim from
+  `docs/research/practice/security.md`, recorded in that claim's `Questions`
+  column as `<file>#<index>:<role>`. Where no claim genuinely fits, the question
+  is left uncited and the gap is named under the ledger's `## Open gaps`. A
+  contrived reference is worse than an honest gap
+- At least one distractor per question is a real `folklore`-graded belief, not an
+  invented wrong answer. That is what makes the question measure calibration
+  instead of recall
+- No index is reordered or deleted. Ledger references are `file#index`, so a moved
+  question silently re-points at another claim
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** Grading claims is QUIZ-092. This ticket reads
+  the ledger and writes questions against it
+
+**One tier file per sitting**, prompting between files, per the skill's
+Short-Form Conversion process.
 
 ---
 
@@ -1022,8 +1059,14 @@ ledger in the repo stops being research nobody can see.
 
 ---
 
-### QUIZ-071 · Decide whether DSA, Security and System Design get evidence ledgers
+### QUIZ-071 · Decide whether DSA and System Design get evidence ledgers
 **Type:** Spike | **Priority:** P3
+
+> **Security is decided, 2026-08-30: yes.** It gets a ledger, filed as QUIZ-092.
+> This ticket's own text called it — practice claims about password rotation and
+> security training effectiveness are contested empirical ground, not settled
+> computer science. Two areas remain undecided, and the argument below is the one
+> that still applies to them.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 Six areas have a ledger under `docs/research/practice/`. These three have none,
@@ -1104,6 +1147,73 @@ test that had been passing on the narrower range for as long as it existed
 (`199ea8c`). Expect more of that here: this bank is the oldest in the repo and
 the tests around it encode its current shape. A failure during this work is more
 likely to be a test that was always unsound than a rewrite that went wrong.
+
+---
+
+### QUIZ-092 · Open a security evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1
+**Blocks:** QUIZ-063
+
+**Decided 2026-08-30**, resolving the security half of QUIZ-071. Security is the
+one of those three areas where the evidence apparatus earns its place: password
+rotation, security training effectiveness and mandatory complexity rules are
+claims practitioners hold strongly and the literature often contradicts. That is
+exactly the folklore-against-finding gap the ledger exists to record.
+
+#### How a ledger gets populated
+
+`evidence-based-practice-questions` owns this end to end. The mechanism, since
+this ticket exists partly to write it down:
+
+1. **Read the existing ledger first.** Its **Maturity** field says what this run
+   does; its `### Queries already run` list says what this run may not ask again.
+   No file means the area is L0 and this run is an L1 landscape pass.
+2. **Query the Consensus connector**, `mcp__claude_ai_Consensus__search`, with
+   `query` only. No year or study-type filters: the foundational work is not
+   recent and a filter removes what a landscape pass needs. **Two queries at a
+   time** — three reliably rate-limits, and a rate-limited call is not a null
+   result, so re-run it rather than recording the area as under-sourced.
+3. **Query shape follows the level.** L1 is `<area> practices outcomes empirical
+   study` and `<area> systematic literature review`, to enumerate what claims
+   exist. L2 is one query per claim, phrased as the claim, to find support or its
+   absence. L3 looks for moderating factors. L4 runs no queries at all; it maps
+   the ledger onto the bank.
+4. **Grade each claim** per `references/grading-rubric.md`: `strong`, `moderate`,
+   `contested`, `folklore`, `unsupported` or `retired`. `folklore` means the
+   literature was consulted and did not back the claim, which is a finding.
+   `unsupported` means nothing came back either way, which is a coverage gap.
+   Merging the two destroys the distinction the whole apparatus runs on.
+5. **Append, never rewrite.** Claim IDs are permanent because questions reference
+   them; a wrong claim is graded `retired` in place.
+
+**The single rule that makes it worth anything: no citation that did not come
+back from a tool call.** Not a recalled paper, not a canonical reference that
+must exist. A fabricated citation in a document justifying an assessment
+instrument is worse than no document at all.
+
+#### Why L2, not L1
+
+**One rung per run**, so this is at least two invocations: L0 to L1, then L1 to
+L2. L1 only enumerates claims; nothing is graded, and **only `strong` and
+`moderate` claims may key an answer**. QUIZ-063 cannot write a single keyed
+question until L2 exists. For scale, `software_testing` took seven passes to
+reach L4.
+
+**Value alone:** a graded account of what is actually known about security
+practice, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section moves `security` out of
+  "Deferred pending an L1 pass" and into the in-scope list, with its `Banks:` line
+  naming the tier files that may carry references
+- `docs/research/practice/security.md` exists at Maturity **L2**, following
+  `references/ledger-template.md`
+- Claims carry a grade, a boundary condition, and sources that came back from a
+  tool call
+- The verbatim queries are logged, and a Research log row records each pass
+- `## Open gaps` names what a later pass should reach for
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/security.md`
+- **No questions are authored here.** That is QUIZ-063
 
 ---
 
@@ -2208,7 +2318,7 @@ database, consistent with E11.
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
-| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
+| QUIZ-071 | Decide whether DSA and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | No        |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
@@ -2229,3 +2339,4 @@ database, consistent with E11.
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
+| QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
