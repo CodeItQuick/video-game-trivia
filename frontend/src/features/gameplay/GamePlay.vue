@@ -140,7 +140,11 @@ askQuestion();
       v-if="currentCategory !== 'Default Category'"
       class="my-4"
     >
-      <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
+      <!-- Keyed on the stem, so answering swaps the block rather than mutating
+           it in place. Options are replaced under a cursor that has not moved,
+           and the fade is what says "this is a new question". -->
+      <Transition name="question" mode="out-in">
+      <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
         <p v-if="currentSetup" class="max-w-2xl mx-auto mb-2 text-base leading-relaxed text-center text-text-secondary">{{ currentSetup }}</p>
         <h3 class="max-w-2xl mx-auto mb-8 text-2xl font-semibold text-center font-heading leading-snug">{{ currentQuestion[0] }}</h3>
         <div class="flex justify-center">
@@ -158,6 +162,29 @@ askQuestion();
           />
         </div>
       </div>
+      </Transition>
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Opacity only, and the leave is shorter than the enter so the gap between two
+   questions stays under a quarter second in total. */
+.question-enter-active {
+  transition: opacity 160ms var(--ease-out);
+}
+
+/* The leaving block still holds the previous question's options. Without this
+   its 80ms would be a window where a click answers the new question against
+   the old visible text, which is the hazard QUIZ-053 exists for. */
+.question-leave-active {
+  transition: opacity 80ms var(--ease-out);
+  pointer-events: none;
+}
+
+.question-enter-from,
+.question-leave-to {
+  opacity: 0;
+}
+</style>
+
