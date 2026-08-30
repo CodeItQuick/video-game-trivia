@@ -28,27 +28,27 @@ architect can be wrong about.
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| system_design-01 | On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application | moderate | — | [2] | — |
-| system_design-02 | Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts | moderate | — | [2] | — |
-| system_design-03 | Scaling out beyond a certain number of instances degrades application performance rather than improving it | moderate | — | [2] | — |
+| system_design-01 | On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application | moderate | — | [2] | `architect.ts#3:key` |
+| system_design-02 | Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts | moderate | — | [2] | `architect.ts#2:key` |
+| system_design-03 | Scaling out beyond a certain number of instances degrades application performance rather than improving it | moderate | — | [2] | `architect.ts#5:key` |
 | system_design-04 | The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically | moderate | — | [2][39][40] | — |
-| system_design-05 | Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance | strong | — | [3][44][45][46] | — |
+| system_design-05 | Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance | strong | — | [3][44][45][46] | `architect.ts#6:key` |
 | system_design-06 | Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either | moderate | — | [1] | — |
-| system_design-07 | The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries | strong | — | [1][7][47] | — |
+| system_design-07 | The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries | strong | — | [1][7][47] | `architect.ts#10:key` |
 | system_design-08 | Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services | moderate | — | [5] | — |
 | system_design-09 | A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point | moderate | — | [4] | — |
 | system_design-10 | A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck | moderate | — | [4] | — |
 | system_design-11 | Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated | moderate | — | [4] | — |
 | system_design-12 | Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin | strong | — | [6][9][1] | — |
 | system_design-13 | A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed | strong | — | [8][43][44] | — |
-| system_design-14 | Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments | moderate | — | [31][32] | — |
+| system_design-14 | Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments | moderate | — | [31][32] | `architect.ts#4:key` |
 | system_design-15 | Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower | moderate | — | [34] | — |
 | system_design-16 | Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent | moderate | — | [33][35] | — |
 | system_design-17 | The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe | strong | — | [36][37][48] | — |
 | system_design-18 | Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price | moderate | — | [32] | — |
-| system_design-19 | Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one | moderate | — | [31] | — |
+| system_design-19 | Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one | moderate | — | [31] | `architect.ts#8:key` |
 | system_design-20 | Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment | moderate | — | [38] | — |
-| system_design-21 | Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost | strong | — | [18][19][20] | — |
+| system_design-21 | Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost | strong | — | [18][19][20] | `architect.ts#7:key` |
 | system_design-22 | The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs | moderate | — | [18] | — |
 | system_design-23 | Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features | moderate | — | [19] | — |
 | system_design-24 | Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone | moderate | — | [19] | — |
@@ -67,19 +67,19 @@ architect can be wrong about.
 | system_design-37 | Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental | moderate | — | [13][17] | — |
 | system_design-38 | Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation | moderate | — | [12] | — |
 | system_design-39 | Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates | moderate | — | [39][42] | — |
-| system_design-40 | Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it | moderate | — | [40] | — |
+| system_design-40 | Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it | moderate | — | [40] | `architect.ts#9:key` |
 | system_design-41 | Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability | moderate | — | [41] | — |
 | system_design-42 | Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor | moderate | — | [41] | — |
-| system_design-43 | The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation | strong | — | [36][49] | — |
+| system_design-43 | The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation | strong | — | [36][49] | `architect.ts#1:key` |
 | system_design-44 | By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright | strong | — | [49] | — |
 | system_design-45 | CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed | moderate | — | [48] | — |
 | system_design-46 | The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes | moderate | — | [43] | — |
-| system_design-47 | A distributed system must give up one of consistency, availability or partition tolerance | folklore | — |  | — |
-| system_design-48 | Migrating a system to microservices makes it faster | folklore | — |  | — |
-| system_design-49 | Microservices let each team choose its own language and database, and teams do | folklore | — |  | — |
+| system_design-47 | A distributed system must give up one of consistency, availability or partition tolerance | folklore | — |  | `architect.ts#1:distractor` |
+| system_design-48 | Migrating a system to microservices makes it faster | folklore | — |  | `architect.ts#3:distractor` |
+| system_design-49 | Microservices let each team choose its own language and database, and teams do | folklore | — |  | `architect.ts#9:distractor` |
 | system_design-50 | Splitting a monolith along business capabilities is what successful teams do | folklore | — |  | — |
 | system_design-51 | Loose coupling means a microservice system avoids architectural technical debt | folklore | — |  | — |
-| system_design-52 | Horizontal scaling is the cost-effective way to add capacity | folklore | — |  | — |
+| system_design-52 | Horizontal scaling is the cost-effective way to add capacity | folklore | — |  | `architect.ts#2:distractor` |
 
 ## Research log
 

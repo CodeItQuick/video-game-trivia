@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security
+// Areas included: software_testing, security, system_design
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -71,6 +71,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
                     "authors": "Kalle Rindell et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How far apart was throughput?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -203,6 +221,31 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How much throughput does that cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
         }
     ],
     "How often does the warning describe it?": [
@@ -565,6 +608,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do industrial systems show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-49",
+            "claim": "Microservices let each team choose its own language and database, and teams do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What do measured project suites show?": [
         {
             "area": "software_testing",
@@ -596,6 +665,38 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do practitioners report instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
         }
     ],
     "What do the accumulated studies find?": [
@@ -1103,6 +1204,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens past a certain count?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What happens to bugs found?": [
         {
             "area": "software_testing",
@@ -1481,6 +1600,45 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What ranked highest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What removes the coupling?": [
         {
             "area": "software_testing",
@@ -1647,6 +1805,39 @@ exports.citationsByStem = {
                     "year": 2021
                 }
             ]
+        }
+    ],
+    "When does CAP actually constrain you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Where does detection actually concentrate?": [
@@ -1857,6 +2048,38 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which components cost most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "Which factor tracked actual use?": [
         {
             "area": "security",
@@ -1873,6 +2096,32 @@ exports.citationsByStem = {
                     "year": 2017
                 }
             ]
+        }
+    ],
+    "Which performs better there?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-48",
+            "claim": "Migrating a system to microservices makes it faster",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Which phase do practitioners rate highest?": [
@@ -1909,6 +2158,32 @@ exports.citationsByStem = {
                     "year": 2025
                 }
             ]
+        }
+    ],
+    "Which scaling approach costs less?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-02",
+            "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-52",
+            "claim": "Horizontal scaling is the cost-effective way to add capacity",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Which strategy corrected the most defects?": [
