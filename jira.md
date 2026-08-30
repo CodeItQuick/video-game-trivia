@@ -220,19 +220,37 @@ work-style. It is false on agile, code-quality, developer, devops, dsa, security
 and system-design, so those seven stop after every answer for a feedback banner
 and a "Next Question" button.
 
+`showTags` splits the same way and gets settled here too. software-testing and
+frontend are `false`; the other ten are `true`, so they print tag badges above
+every question. The badges name the topic before the player has answered, which
+is a hint on a diagnostic question, and they are the visible half of the same
+"does this quiz look finished" problem.
+
+**Do the bank tickets first.** QUIZ-063 through QUIZ-072, then flip all twelve in
+one change. The order matters and is not a preference: the seven quizzes being
+flipped have **zero `setup` and zero `explanation` fields today**, so their
+end-of-quiz review would list right and wrong answers with no why at all, while
+the per-question banner this ticket deletes at least reports correct/wrong and
+MMR. Flipping first would make those seven faster and less informative until
+their banks landed. Flipping after means every quiz gains the software-testing
+experience on the same day.
+
 **Value alone:** every quiz plays at the same pace, and the review is in one
 place at the end instead of split across two.
 
 **Acceptance Criteria:**
 - `autoAdvance: true` on all twelve quiz definitions
+- `showTags: false` on all twelve, matching software-testing
 - The `turn === 'answered'` block in `GamePlay.vue` is removed, along with
   whatever it alone kept alive: the feedback banner, the "Next Question" button,
   the inline `QuestionReview`, and the `correctAnswer`, `questionReview`,
   `showQuestionReview` and `hasEvidence` refs
 - "Review Your Answers" on the game-over screen shows every question from the
   run, with explanation and citations where the bank has them
-- `autoAdvance` itself stays in `QuizDefinition` only if something still reads
-  it. If nothing does, it goes too
+- `autoAdvance` and `showTags` stay in `QuizDefinition` only if something still
+  reads them. A field with the same value in all twelve definitions and one
+  branch that always goes the same way is dead; delete both if so
+- The tag-badge block in `GamePlay.vue` goes with `showTags`
 - Tests asserting the removed banner or button are deleted, not adapted
 - `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
 
