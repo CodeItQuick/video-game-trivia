@@ -16,7 +16,16 @@ if (!process.env.DATABASE_URL) {
 const sql = neon(process.env.DATABASE_URL);
 const files = (await readdir(migrations)).filter(name => name.endsWith('.sql')).sort();
 
+// The HTTP driver rejects a multi-statement string, so each file is split.
+// ponytail: splits on `;`, which breaks on a semicolon inside a string literal
+// or a function body. Move to a real client if a migration ever needs one.
+function statements(text) {
+    return text.split(';').map(statement => statement.trim()).filter(Boolean);
+}
+
 for (const file of files) {
-    await sql.query(await readFile(join(migrations, file), 'utf8'));
+    for (const statement of statements(await readFile(join(migrations, file), 'utf8'))) {
+        await sql.query(statement);
+    }
     console.log(`applied ${file}`);
 }
