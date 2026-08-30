@@ -4046,6 +4046,48 @@ player's sittings" cannot be queried. QUIZ-110.
 
 ## E12 — Bank Licensing
 
+### QUIZ-112 · Give the two result modals one theme
+**Type:** Defect | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `sleak` frontend audit on 2026-08-30
+
+The two modals a player reaches from Game Over disagree about which theme the
+app has. `features/game-over/QuestionHistory.vue` paints `bg-[#FFFFFF]` with
+`text-[#1E2328]`. `features/game-over/Statistics.vue` paints `bg-[#1a1a2e]`
+with `text-white`. Both open from buttons that sit next to each other.
+
+The dark modal is the older one. Every per-quiz `Statistics.vue` renders inside
+it and is written for it: fifteen files use `bg-white/5` panels and `-400`
+text, which only read on a dark ground. That is why this ticket is not the
+audit's own diff. Retheming the modal means retheming all fifteen with it.
+
+Both modals also hard-code hex values that already exist as tokens in
+`style.css`. Whichever theme wins, the replacement must use `bg-surface`,
+`text-text-primary` and `text-sage` so the next change moves one file.
+
+---
+
+### QUIZ-113 · Add a guard against Tailwind utilities that no longer exist
+**Type:** Tech Debt | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `sleak` frontend audit on 2026-08-30
+
+Tailwind v4 removed `bg-opacity-*`, `text-opacity-*` and `border-opacity-*`.
+Thirty call sites still used them, so every one rendered at full strength: the
+answer review painted correct answers on solid `green-500` and wrong ones on
+solid `red-500`, under text picked for a 20% tint. Error banners rendered
+`red-300` on solid `red-500`, about 1.9:1. The audit fixed all thirty.
+
+Nothing caught it. The build passes, because an unknown utility is not an
+error — it generates no rule and the class stays inert in the markup. The unit
+tests pass, because they assert on component output and not on painted pixels.
+The e2e suite passes, because it clicks by role and text.
+
+A grep for the removed utility names, run in the same place the other
+validators run, would have caught it the day the project moved to v4. The
+general form is worth a thought, but the cheap specific version is worth more
+than another audit that only happens when somebody asks.
+
+---
+
 ### QUIZ-089 · Serve a licensed vendor the banks over a keyed API
 **Type:** Feature | **Priority:** P2
 
@@ -4169,6 +4211,8 @@ database, consistent with E11.
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
+| QUIZ-112 | Give the two result modals one theme | Frontend | P3 | No        |
+| QUIZ-113 | Add a guard against Tailwind utilities that no longer exist | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | Yes       |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
