@@ -45,12 +45,12 @@ Order of operations is wiring → evidence → substance → form.
 ## Scope
 
 **In, in priority order:** `devops`, `software_testing`, `code_quality`,
-`security`.
+`security`, `system_design`.
 
 **Out permanently:** `general_questions` (trivia), `work_style` (owned
 elsewhere), `dev_personality_questions` (MBTI).
 
-**Deferred pending an L1 pass:** `agile`, `system_design`.
+**Deferred pending an L1 pass:** `agile`.
 
 **`dsa` was moved out of "Out permanently" on 2026-08-30 by QUIZ-071**, on the
 `frontend` precedent: an area does not need a citable bank to deserve a ledger.
@@ -72,9 +72,25 @@ training, static analysis effectiveness, and whether compliance implies security
 Those are the claims a candidate can hold confidently and wrongly, which is the
 condition this skill exists for.
 
-**`security` lists all four of its tiers**, for the same reason `software_testing`
-lists `junior_tester.ts`: every candidate starts at the entry tier and most never
-leave it.
+**`system_design` was taken up on 2026-08-30 by QUIZ-094**, resolving its
+deferral. Roughly two thirds of that bank asks what a thing is: CDNs, reverse
+proxies, sharding, CQRS, vector clocks. Those are correct questions and will
+never key a claim. What has literature is **what happens when teams adopt these
+designs** — whether microservices deliver the performance they are adopted for,
+what strong consistency measurably costs, and how coupling shows up in the
+maintenance bill. Expect the ledger to reach a minority of the bank by design.
+
+**`security` and `system_design` list all four of their tiers**, for the same
+reason `software_testing` lists `junior_tester.ts`: every candidate starts at the
+entry tier and most never leave it.
+
+**Three areas now share one shape**, and it is worth naming rather than
+rediscovering. A bank of "What is X?" questions splits into a definitional
+majority that must stay out of the ledger and a minority about *adoption
+outcomes* that is where all the gradable evidence lives. `frontend`, `security`
+and `system_design` were each admitted on that reading, and each records the
+split in its own `## Open gaps`. Treat the split as the expected result of an L1
+pass on a vocabulary-heavy bank.
 
 **`frontend` was moved in deliberately, on 2026-08-28, and the reason bounds
 what its ledger may claim.** It sat under **Out permanently** on the grounds
