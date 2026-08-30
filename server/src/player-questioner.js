@@ -21,19 +21,47 @@ const { questionKey } = require('./question-key');
  * `work-style-questioner.ts:interleaveByFactor` relies on. Removing items would
  * break the draw rather than shorten it.
  */
-function questionerForPlayer(questionerType, answeredKeys) {
+function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()) {
     const questioner = QuestionerFactory.create(questionerType);
     if (!(questioner instanceof TieredQuestioner)) {
         return { questioner, remaining: null, exhausted: false };
     }
 
+    const requeued = [...wrongKeys].slice(0, REQUEUE_LIMIT);
+    const requeuedKeys = new Set(requeued);
+    const requeuedQuestions = [];
+
     let remaining = 0;
     for (const [field, value] of bankFields(questioner)) {
-        questioner[field] = value.filter(question => !answeredKeys.has(questionKey(question)));
-        remaining += questioner[field].length;
+        questioner[field] = value.filter(question => {
+            const key = questionKey(question);
+            // A requeued question is not filtered as "already seen": that
+            // exclusion is QUIZ-074's, and this is the one case it must not
+            // apply to.
+            if (requeuedKeys.has(key)) {
+                requeuedQuestions.push(question);
+                return true;
+            }
+            return !answeredKeys.has(key);
+        });
+        // Counted as what the player has never met, so a requeued question
+        // does not read as bank left to explore.
+        remaining += questioner[field].filter(question => !answeredKeys.has(questionKey(question))).length;
     }
+
+    questioner.prioritise(requeuedQuestions);
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }
+
+/**
+ * How many of a player's wrong answers one sitting may bring back. QUIZ-079.
+ *
+ * A sitting serves 10, so at most three of them are questions the player has
+ * already met and seven are unseen. The queue therefore cannot crowd out the
+ * bank, which is what would turn a quiz into a drill of the same four
+ * questions until they are memorised.
+ */
+const REQUEUE_LIMIT = 3;
 
 /**
  * The tier arrays a questioner holds, by field name. A tiered questioner keeps
@@ -61,4 +89,4 @@ function bankQuestions(questionerType) {
     return [...bankFields(questioner)].flatMap(([, questions]) => questions);
 }
 
-module.exports = { questionerForPlayer, bankQuestions };
+module.exports = { questionerForPlayer, bankQuestions, REQUEUE_LIMIT };

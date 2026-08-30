@@ -137,6 +137,19 @@ async function recordTier(session) {
     await tiers.record(session.playerId, session.questionerType, tier);
 }
 
+/**
+ * Remembers how the question on the table went. QUIZ-079: a wrong answer comes
+ * back in a later sitting, and answering it right takes it out of the queue.
+ */
+async function recordOutcome(session, correct) {
+    if (!session.playerId) return;
+
+    const question = session.game.getCurrentQuestion();
+    if (!question) return;
+
+    await answered.markAnswer(session.playerId, session.questionerType, questionKey(question), correct);
+}
+
 /** Remembers the question on the table, so this player is not asked it again. */
 async function recordAnswered(session) {
     if (!session.playerId || session.winner) return;
@@ -190,7 +203,13 @@ fastify.get('/api/', async function (request, reply) {
         ? await answered.keysFor(playerId, questionerType)
         : new Set();
 
-    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered);
+    // QUIZ-079. The questions this player got wrong come back, ahead of the
+    // unseen ones in their tier and capped so they cannot fill a sitting.
+    const gotWrong = playerId
+        ? await answered.wrongKeysFor(playerId, questionerType)
+        : new Set();
+
+    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered, gotWrong);
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
@@ -293,6 +312,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
 
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIdx);
+        await recordOutcome(session, result.isCorrect);
 
         if (result.isCorrect) {
             session.correctAnswer = true;

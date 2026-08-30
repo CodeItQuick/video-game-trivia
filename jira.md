@@ -3602,7 +3602,7 @@ practise.
 ---
 
 ### QUIZ-079 · Requeue the questions a player got wrong
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 The scheduling half of "remember, then schedule". Wrong answers return in later
@@ -3619,6 +3619,35 @@ a requeued question is a second attempt at something explained, not a repeat.
   tested
 - Interaction with QUIZ-074's exclusion is explicit: a requeued question is not
   filtered as "already seen"
+
+**Shipped:** 2026-08-30.
+
+- **The mix is three of ten.** `REQUEUE_LIMIT` in
+  `server/src/player-questioner.js` re-includes at most three wrong answers, so
+  seven of a sitting's ten questions are unseen. Without a cap a player who
+  missed twenty would drill the same bank until they memorised it.
+- `006_answered_questions_correct.sql` adds one column to the table QUIZ-074
+  already writes, rather than a second table. **Null for every row written
+  before it**, and a null is not a wrong answer.
+- `TieredQuestioner.prioritise` draws a requeued question ahead of the tier's
+  unseen ones. It stays in **its own tier**, so the category and the statistics
+  still say where it belongs, and a player who has not climbed to that tier
+  does not meet it early.
+- The requeued keys are exempt from QUIZ-074's filter, which is the one case
+  where that exclusion must not apply.
+- `questionsRemaining` still counts what the player has never met, so a
+  requeued question does not read as bank left to explore.
+- The outcome is recorded after scoring, where the answer is known. The row
+  itself is still written before, because scoring can end the sitting.
+
+**One claim is tested at the store rather than through a sitting.** "A requeued
+question answered correctly leaves the queue" needs a right answer on demand,
+and the answer ordering is shuffled per draw, so a test cannot aim at it. The
+wiring test beside it asserts that a real sitting records the outcome it
+actually got, right or wrong.
+
+**`npm run migrate` has not run.** The column does not exist on the deployed
+database yet, where the store falls back to memory.
 
 ---
 
@@ -3877,7 +3906,7 @@ database, consistent with E11.
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | Yes       |
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
-| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |
+| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
