@@ -38,7 +38,7 @@ const runner = {
 describe('The test environment', () => {
     it("should run a successful game", async () => {
         const consoleWrapper = new ConsoleWrapper()
-        runner.names = ["Jeff", "Evan", "Chet"]
+        runner.names = ["Dan", "Evan", "Chet"]
         runner.numPlayers = [3];
         runner.answers = [4, 3, 3, 3, 3, 3, 3, 3];
 

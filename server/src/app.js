@@ -78,7 +78,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
     })
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
-    const playerOne = request.query?.playerOne || "Jeff";
+    const playerOne = request.query?.playerOne || "Evan";
     const session = requireSession(request, reply);
     if (!session) return;
 
