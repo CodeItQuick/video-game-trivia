@@ -20,7 +20,7 @@ export function escapeForRegExp(text: string): string {
 /**
  * Lobby to the first question.
  *
- * The lobby CTA reads "Start Assessment" with the quiz label in an `sr-only`
+ * The lobby CTA reads "Start assessment" with the quiz label in an `sr-only`
  * span, so the accessible name carries both and a label match is enough.
  */
 export async function startQuiz(page: Page, label: string, playerName = DEFAULT_CANDIDATE) {
@@ -32,7 +32,7 @@ export async function startQuiz(page: Page, label: string, playerName = DEFAULT_
 }
 
 const firstOption = (page: Page) => page.getByRole('button', { name: /^\(a\)/ });
-const gameOverBanner = (page: Page) => page.getByText('Game Over!');
+const gameOverBanner = (page: Page) => page.getByText('Assessment complete');
 const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
 
 /**
@@ -63,7 +63,7 @@ async function waitForNextQuestion(page: Page, previousQuestion: string | null) 
 /**
  * Plays until the game says it is over.
  *
- * Loops to Game Over rather than counting to `totalQuestions`: the count is the
+ * Loops to the results screen rather than counting to `totalQuestions`: the count is the
  * right expectation for the domain, but a UI loop that trusts it turns an
  * off-by-one into a timeout on a missing button, which reads as "the quiz is
  * broken" rather than "we clicked once too many". The slack catches a genuinely
@@ -77,5 +77,5 @@ export async function playToGameOver(page: Page, quiz: Quiz) {
         await answerOne(page);
     }
 
-    await expect(gameOverBanner(page), `${quiz.id} never reached Game Over`).toBeVisible();
+    await expect(gameOverBanner(page), `${quiz.id} never reached the results screen`).toBeVisible();
 }

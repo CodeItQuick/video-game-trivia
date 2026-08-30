@@ -3,7 +3,6 @@ interface NavItem {
   id: string;
   label: string;
   icon?: string;
-  href?: string;
 }
 
 interface Props {
@@ -21,26 +20,29 @@ const emit = defineEmits<{
   itemClick: [itemId: string];
 }>();
 
-const handleClick = (item: NavItem, event: Event) => {
-  event.preventDefault();
+// These switch an in-page view rather than navigating, so they are buttons.
+// As links they went nowhere: href was always '#' and preventDefault ate the
+// click, so Cmd- and middle-click did nothing and they announced as links.
+const handleClick = (item: NavItem) => {
   emit('itemClick', item.id);
 };
 </script>
 
 <template>
-  <nav :class="['bg-white shadow dark:bg-gray-800', isDark ? 'dark' : '']">
+  <nav :class="['bg-surface border-b border-border', isDark ? 'dark' : '']">
     <div class="container flex items-center justify-center p-6 mx-auto text-gray-600 capitalize dark:text-gray-300">
-      <a
+      <button
         v-for="item in items"
         :key="item.id"
-        :href="item.href || '#'"
-        @click="handleClick(item, $event)"
+        type="button"
+        :aria-current="activeItem === item.id ? 'page' : undefined"
+        @click="handleClick(item)"
         :class="[
           'transition-colors duration-300 transform mx-1.5 sm:mx-6',
           'border-b-2',
           activeItem === item.id
-            ? 'text-gray-800 dark:text-gray-200 border-blue-500'
-            : 'border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-blue-500'
+            ? 'text-gray-800 dark:text-gray-200 border-sage'
+            : 'border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage'
         ]"
       >
         <svg
@@ -51,7 +53,7 @@ const handleClick = (item: NavItem, event: Event) => {
           v-html="item.icon"
         />
         <span v-else>{{ item.label }}</span>
-      </a>
+      </button>
     </div>
   </nav>
 </template>

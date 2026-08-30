@@ -42,12 +42,12 @@ onMounted(fetchProfile);
 
     <div
       v-if="error"
-      class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300"
+      class="error-banner mb-4"
     >
       <span>{{ error }}</span>
       <button
         type="button"
-        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        class="error-dismiss"
         @click="fetchProfile"
       >
         Retry
@@ -58,14 +58,14 @@ onMounted(fetchProfile);
       v-else
       class="my-8 p-8 bg-gradient-to-br from-teal-500/20 to-cyan-500/20 rounded-lg border-2 border-teal-500/30"
     >
-      <p class="text-base text-gray-400 mb-2">Your strongest factor:</p>
-      <p class="text-4xl font-bold my-4 text-teal-300">{{ topFactor || '...' }}</p>
+      <p class="text-base text-text-secondary mb-2">Your strongest factor:</p>
+      <p class="text-4xl font-bold my-4 text-sage">{{ topFactor || '...' }}</p>
 
       <div v-if="hasProfile" class="mt-8 space-y-4 text-left">
         <div v-for="factor in factors" :key="factor.slug">
           <div class="flex justify-between items-baseline mb-1">
-            <span class="text-sm text-gray-300">{{ factor.label }}</span>
-            <span class="text-sm text-gray-400">{{ factor.score }} — {{ describeFactorBand(factor.score) }}</span>
+            <span class="text-sm text-text-secondary">{{ factor.label }}</span>
+            <span class="text-sm text-text-secondary">{{ factor.score }} — {{ describeFactorBand(factor.score) }}</span>
           </div>
           <div class="w-full h-2 bg-gray-700 rounded">
             <div
@@ -77,7 +77,7 @@ onMounted(fetchProfile);
         </div>
       </div>
 
-      <p class="text-sm text-gray-400 mt-8 italic">
+      <p class="text-sm text-text-secondary mt-8 italic">
         Each factor is based on 11 questions. Everyone answers the same survey, so these scores are
         comparable between sittings.
       </p>

@@ -52,11 +52,11 @@ onMounted(fetchMBTIType);
   <div>
     <p class="text-xl my-4">You completed the MBTI Personality Quiz by answering 24 questions!</p>
 
-    <div v-if="error" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+    <div v-if="error" class="error-banner mb-4">
       <span>{{ error }}</span>
       <button
         type="button"
-        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        class="error-dismiss"
         @click="fetchMBTIType"
       >
         Retry
@@ -64,12 +64,12 @@ onMounted(fetchMBTIType);
     </div>
 
     <div v-else class="my-8 p-8 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-lg border-2 border-purple-500/30">
-      <p class="text-base text-gray-400 mb-4">Your Personality Type:</p>
-      <p class="text-6xl font-bold my-4 text-purple-400 tracking-widest">{{ mbtiType || '...' }}</p>
-      <p class="text-2xl font-bold mt-4 text-pink-400">
+      <p class="text-base text-text-secondary mb-4">Your Personality Type:</p>
+      <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ mbtiType || '...' }}</p>
+      <p class="text-2xl font-bold mt-4 text-text-primary">
         {{ getMBTITypeName(mbtiType) }}
       </p>
-      <p class="text-sm text-gray-400 mt-4 italic">
+      <p class="text-sm text-text-secondary mt-4 italic">
         View detailed statistics to learn more about your developer personality!
       </p>
     </div>

@@ -22,15 +22,15 @@ const getDifficultyLabel = (difficulty: string): string => {
   <section class="bg-white/5 rounded-lg p-5">
     <h3 class="mt-0 mb-4 text-white text-[1.3rem]">📈 Overall Performance</h3>
     <div class="grid grid-cols-3 gap-4">
-      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center tabular-nums">
         <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.correctAnswers }}/{{ stats.totalAttempts }}</div>
         <div class="text-[0.8rem] text-[#a0aec0] mt-1">Questions Answered</div>
       </div>
-      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center tabular-nums">
         <div class="text-[1.75rem] font-bold text-[#61dafb]">{{ stats.accuracyRate.toFixed(1) }}%</div>
         <div class="text-[0.8rem] text-[#a0aec0] mt-1">Accuracy Rate</div>
       </div>
-      <div class="bg-white/[0.08] rounded-lg p-4 text-center">
+      <div class="bg-white/[0.08] rounded-lg p-4 text-center tabular-nums">
         <div
           :id="stats.totalMmrGained >= 0 ? 'mmr-value-positive' : 'mmr-value-negative'"
           class="text-[1.75rem] font-bold"

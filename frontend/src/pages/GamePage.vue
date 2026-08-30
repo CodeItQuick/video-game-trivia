@@ -76,6 +76,14 @@ const handleBackToGame = () => {
 
 <template>
   <div class="min-h-screen flex flex-col">
+    <!-- First focusable element, so the keyboard can pass the nav. -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:m-3 focus:rounded-lg focus:bg-sage focus:px-4 focus:py-2 focus:text-white"
+    >
+      Skip to content
+    </a>
+
     <!-- Navbar fixed at top -->
     <div class="sticky top-0 z-50">
       <Navbar
@@ -86,7 +94,7 @@ const handleBackToGame = () => {
     </div>
 
     <!-- Main content area -->
-    <div class="flex-1">
+    <main id="main-content" class="flex-1">
       <div class="container mx-auto px-4 py-8">
         <!-- Game Section -->
         <div v-if="currentPage === 'developer-quiz'" class="card">
@@ -135,7 +143,7 @@ const handleBackToGame = () => {
           <UserProfile @back="handleBackToGame" />
         </div>
       </div>
-    </div>
+    </main>
   </div>
 </template>
 

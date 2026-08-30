@@ -38,3 +38,9 @@ reports/
 # Database credentials from `vercel env pull`
 .env
 .vercel
+
+# The sleak skill only. It stays an absolute symlink into .agents, which is
+# machine local, and skills-lock.json holds its source and hash. Every other
+# vendored skill is checked in as a real directory beside the repo's own.
+.agents/
+.claude/skills/sleak

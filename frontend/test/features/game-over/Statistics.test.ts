@@ -70,16 +70,20 @@ const mountStatsAndFlush = async (options: MountOptions = {}, data?: Record<stri
 // Visibility – show prop
 // ---------------------------------------------------------------------------
 
+// The overlay is a <dialog> now, so it is always in the DOM and its open state
+// is what varies. jsdom implements no dialog API, so these assert on the
+// content instead, which is still what appears and disappears. Whether the
+// dialog actually opens is covered in e2e, against a real browser.
 describe('Statistics – visibility', () => {
   it('renders the modal when show is true', async () => {
     const wrapper = await mountStatsAndFlush({ show: true });
-    expect(wrapper.find('#statistics-overlay').exists()).toBe(true);
+    expect(wrapper.find('#statistics-modal').exists()).toBe(true);
   });
 
   it('does not render the modal when show is false', () => {
     mockFetchJson(makeDevStats());
     const wrapper = mountStats({ show: false });
-    expect(wrapper.find('#statistics-overlay').exists()).toBe(false);
+    expect(wrapper.find('#statistics-modal').exists()).toBe(false);
   });
 });
 

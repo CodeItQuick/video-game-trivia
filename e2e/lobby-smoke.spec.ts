@@ -4,7 +4,7 @@ import { startQuiz, playToGameOver } from './support/candidate';
 
 /**
  * One case per registered quiz: start it, answer every question, and check the
- * Game Over screen belongs to *that* quiz.
+ * results screen belongs to *that* quiz.
  *
  * This is the test the ticket exists for. A quiz can be registered in the lobby
  * with no questioner behind it and nothing throws: `QuestionerFactory.create`
@@ -36,11 +36,11 @@ test.describe('every registered quiz plays end to end', () => {
     }
 
     for (const quiz of playableQuizzes) {
-        test(`${quiz.id} reaches its own Game Over screen`, async ({ page }) => {
+        test(`${quiz.id} reaches its own results screen`, async ({ page }) => {
             await startQuiz(page, quiz.label);
             await playToGameOver(page, quiz);
 
-            await expect(page.getByText('Game Over!')).toBeVisible();
+            await expect(page.getByText('Assessment complete')).toBeVisible();
 
             // Exactly one completion sentence, and it is this quiz's. Asserting
             // the whole set rather than "mine is present" is what rules out the
@@ -48,7 +48,7 @@ test.describe('every registered quiz plays end to end', () => {
             // for `developer` the expected sentence simply is the fallback one.
             await expect(
                 page.getByText(COMPLETION_SENTENCE),
-                `${quiz.id} did not render its own Game Over screen`,
+                `${quiz.id} did not render its own results screen`,
             ).toHaveText([quiz.gameOverSentence]);
         });
     }

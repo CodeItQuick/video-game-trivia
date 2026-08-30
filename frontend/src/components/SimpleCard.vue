@@ -99,7 +99,7 @@ const handleAuthorClick = (event: Event) => {
         </a>
         <p
           v-if="description"
-          :class="['mt-2', isDark ? 'text-gray-300' : 'text-gray-600']"
+          :class="['mt-2', isDark ? 'text-gray-400' : 'text-gray-600']"
         >
           {{ description }}
         </p>

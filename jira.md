@@ -4046,6 +4046,120 @@ player's sittings" cannot be queried. QUIZ-110.
 
 ## E12 — Bank Licensing
 
+### QUIZ-114 · Close out the frontend interface audit
+**Type:** Tech Debt | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `better-interface` review of the primary flow on 2026-08-30
+
+The review found 15 items. Every HIGH and MEDIUM is fixed and covered by
+`e2e/accessibility.spec.ts` and `e2e/contrast.spec.ts`. Three LOW items are
+left, all in the primary flow:
+
+- `GameLobby.vue` `.topics-count` uses `margin-left`, the only physical
+  property left in the flow's CSS. `margin-inline-start` mirrors under RTL.
+- No `text-wrap: balance` on the headings, or `pretty` on the lobby subtitle.
+  The longer quiz names already break lopsidedly in the cards.
+- No font smoothing on the root, so the serif headings render heavy on macOS.
+
+Four checks could not be run and are not findings:
+
+- Screen-reader announcement on NVDA, JAWS or VoiceOver. The audit read
+  computed names out of the accessibility tree, which does not say how a name
+  is spoken.
+- Forced-colors mode against the `outline: none` in `GameLobby.vue`.
+- The RTL mirror. There is no `dir` support to test.
+- iOS input zoom on hardware. Tailwind v4 preflight sets `font: inherit` on
+  inputs, so they should inherit 16px, but that was not confirmed on a device.
+
+Two findings from the same review already have their own tickets: QUIZ-112 for
+the modal themes and QUIZ-113 for the missing Tailwind-utility guard.
+
+---
+
+### QUIZ-115 · Ease the result modals open
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
+
+Both modals are native `<dialog>`, so `showModal()` puts them in the top layer
+in one frame. Nothing bridges the jump from the results screen to a full-width
+panel over a dimmed page.
+
+`opacity: 0 -> 1` with `scale(0.97) -> 1` over `220ms var(--ease-out)`. They
+stay centred: a modal gets no directional origin, unlike a popover, which grows
+from its trigger.
+
+A `<dialog>` needs `@starting-style` and `transition-behavior: allow-discrete`
+to animate, because `display` changes with the open state. Where those are
+unsupported the modal appears as it does today, which is an acceptable
+degradation rather than a broken one. The backdrop fades on its own
+`::backdrop` rule.
+
+Movement, not just opacity, so this stays under the global reduced-motion guard
+in `style.css`. Do not give it the exception the question crossfade has.
+
+Locations: `features/game-over/QuestionHistory.vue`, `features/game-over/Statistics.vue`.
+
+---
+
+### QUIZ-116 · Ease the lobby topic picker open
+**Type:** Feature | **Priority:** P4 | **Status:** Open
+**Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
+
+`GameLobby.vue` renders the topic list behind `v-if`, so opening it snaps the
+chips in, pushes the CTA down and resizes the card in one frame. The card is a
+click target, so it moves under the pointer that opened it.
+
+`grid-template-rows: 0fr -> 1fr` on a wrapper with `overflow: hidden`, over
+`200ms var(--ease-out)`, with opacity on the list inside. That animates height
+without committing to a pixel value the content has to match.
+
+The lowest-value of the three suggestions the sweep produced, and the ticket
+says so: the picker is optional and most sittings never open it. It is filed
+because the layout jump is real, not because it is next.
+
+---
+
+### QUIZ-112 · Give the two result modals one theme
+**Type:** Defect | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `sleak` frontend audit on 2026-08-30
+
+The two modals a player reaches from Game Over disagree about which theme the
+app has. `features/game-over/QuestionHistory.vue` paints `bg-[#FFFFFF]` with
+`text-[#1E2328]`. `features/game-over/Statistics.vue` paints `bg-[#1a1a2e]`
+with `text-white`. Both open from buttons that sit next to each other.
+
+The dark modal is the older one. Every per-quiz `Statistics.vue` renders inside
+it and is written for it: fifteen files use `bg-white/5` panels and `-400`
+text, which only read on a dark ground. That is why this ticket is not the
+audit's own diff. Retheming the modal means retheming all fifteen with it.
+
+Both modals also hard-code hex values that already exist as tokens in
+`style.css`. Whichever theme wins, the replacement must use `bg-surface`,
+`text-text-primary` and `text-sage` so the next change moves one file.
+
+---
+
+### QUIZ-113 · Add a guard against Tailwind utilities that no longer exist
+**Type:** Tech Debt | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `sleak` frontend audit on 2026-08-30
+
+Tailwind v4 removed `bg-opacity-*`, `text-opacity-*` and `border-opacity-*`.
+Thirty call sites still used them, so every one rendered at full strength: the
+answer review painted correct answers on solid `green-500` and wrong ones on
+solid `red-500`, under text picked for a 20% tint. Error banners rendered
+`red-300` on solid `red-500`, about 1.9:1. The audit fixed all thirty.
+
+Nothing caught it. The build passes, because an unknown utility is not an
+error — it generates no rule and the class stays inert in the markup. The unit
+tests pass, because they assert on component output and not on painted pixels.
+The e2e suite passes, because it clicks by role and text.
+
+A grep for the removed utility names, run in the same place the other
+validators run, would have caught it the day the project moved to v4. The
+general form is worth a thought, but the cheap specific version is worth more
+than another audit that only happens when somebody asks.
+
+---
+
 ### QUIZ-089 · Serve a licensed vendor the banks over a keyed API
 **Type:** Feature | **Priority:** P2
 
@@ -4169,6 +4283,11 @@ database, consistent with E11.
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
+| QUIZ-114 | Close out the frontend interface audit | Frontend | P3 | No        |
+| QUIZ-115 | Ease the result modals open | Frontend | P3 | No        |
+| QUIZ-116 | Ease the lobby topic picker open | Frontend | P4 | No        |
+| QUIZ-112 | Give the two result modals one theme | Frontend | P3 | No        |
+| QUIZ-113 | Add a guard against Tailwind utilities that no longer exist | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | Yes       |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |

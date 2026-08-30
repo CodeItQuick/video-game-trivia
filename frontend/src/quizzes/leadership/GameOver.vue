@@ -35,11 +35,11 @@ onMounted(fetchLeadershipStyle);
   <div>
     <p class="text-xl my-4">You completed the Leadership &amp; Communication Style quiz by answering 24 questions!</p>
 
-    <div v-if="error" class="flex items-center justify-between p-4 mb-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+    <div v-if="error" class="error-banner mb-4">
       <span>{{ error }}</span>
       <button
         type="button"
-        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        class="error-dismiss"
         @click="fetchLeadershipStyle"
       >
         Retry
@@ -47,9 +47,9 @@ onMounted(fetchLeadershipStyle);
     </div>
 
     <div v-else class="my-8 p-8 bg-gradient-to-br from-amber-500/20 to-orange-500/20 rounded-lg border-2 border-amber-500/30">
-      <p class="text-base text-gray-400 mb-4">Your Leadership Style:</p>
-      <p class="text-6xl font-bold my-4 text-amber-400 tracking-widest">{{ style || '...' }}</p>
-      <p class="text-2xl font-bold mt-4 text-orange-400">{{ readableName }}</p>
+      <p class="text-base text-text-secondary mb-4">Your Leadership Style:</p>
+      <p class="text-6xl font-bold my-4 text-sage tracking-widest">{{ style || '...' }}</p>
+      <p class="text-2xl font-bold mt-4 text-text-primary">{{ readableName }}</p>
 
       <div v-if="letters.length === 4" class="flex flex-wrap justify-center gap-2 mt-6">
         <span
@@ -63,7 +63,7 @@ onMounted(fetchLeadershipStyle);
 
       <div v-if="scores" class="mt-8 space-y-4 text-left">
         <div v-for="dimension in leadershipDimensions" :key="dimension.key">
-          <div class="flex justify-between text-xs text-gray-400 mb-1">
+          <div class="flex justify-between text-xs text-text-secondary mb-1">
             <span>{{ dimension.negative.label }}</span>
             <span>{{ dimension.positive.label }}</span>
           </div>
@@ -76,7 +76,7 @@ onMounted(fetchLeadershipStyle);
         </div>
       </div>
 
-      <p class="text-sm text-gray-400 mt-6 italic">
+      <p class="text-sm text-text-secondary mt-6 italic">
         View detailed statistics to see how strongly each dimension leaned.
       </p>
     </div>
