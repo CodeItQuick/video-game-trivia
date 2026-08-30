@@ -54,8 +54,9 @@ watch(() => props.show, (newValue) => {
       <button
         id="close-button"
         class="absolute top-4 right-4 bg-black/5 hover:bg-black/10 border-none text-[#1E2328] text-2xl w-10 h-10 rounded-full cursor-pointer transition-colors duration-200"
+        aria-label="Close"
         @click="emit('close')"
-      >✕</button>
+      ><span aria-hidden="true">✕</span></button>
 
       <h2 class="mt-0 mb-6 text-[#4A7C6B] text-[2rem]">📝 Your Answers</h2>
 
