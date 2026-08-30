@@ -507,6 +507,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What actually predicted performance?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-16",
+            "claim": "Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "A theory on individual characteristics of successful coding challenge solvers",
+                    "url": "https://consensus.app/papers/details/85708489ef075c5aa489d16b7637d577/?utm_source=claude_desktop",
+                    "authors": "Marvin Wyrich et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What actually predicted the quality gains?": [
         {
             "area": "software_testing",
@@ -597,6 +615,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0b998031fef7528c816de75168fdbf49/?utm_source=claude_desktop",
                     "authors": "M. Kuhrmann et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What can an alternative library save?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-21",
+            "claim": "Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Empirical Study of Usage and Performance of Java Collections",
+                    "url": "https://consensus.app/papers/details/9ba440d6d90e57e2945604ed57d59a89/?utm_source=claude_desktop",
+                    "authors": "D. Costa et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -3663,6 +3699,68 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What settles it?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-20",
+            "claim": "The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-28",
+            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                },
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                }
+            ]
+        }
+    ],
     "What should you compare instead?": [
         {
             "area": "code_quality",
@@ -4023,6 +4121,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the difficulty concentrate?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-05",
+            "claim": "Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Student misconceptions of dynamic programming: a replication study",
+                    "url": "https://consensus.app/papers/details/b180ef67dfc35385bdc8e9fd797176c7/?utm_source=claude_desktop",
+                    "authors": "Michael Shindler et al.",
+                    "year": 2022
                 }
             ]
         }

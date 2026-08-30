@@ -1,113 +1,164 @@
 const softwareEngineerQuestions = [
     {
-        question: 'What is the average-case time complexity of quicksort?',
-        a: 'O(n²), because pivot selection is unreliable and always degrades badly',
-        b: 'O(n), since the partition step splits the array exactly in half each time',
-        c: 'O(n log n) — balanced pivots give log n levels, each doing O(n) work',
-        d: 'O(n log n) on average, degrading to O(n²) when the pivots are poor',
-        e: 'O(log n), since the divide step throws away half the data each call',
-        f: 'O(n log² n), because merging after the partition adds a second log factor',
+        setup: 'Two container implementations do the same job, and one has the better asymptotic complexity.',
+        question: 'What settles it?',
+        a: 'The complexity',
+        b: 'The newer one',
+        c: 'The benchmark',
+        d: 'The simpler one',
+        e: 'The vendor',
+        f: 'The default',
         mmr: 300,
-        tags: ['Sorting', 'Complexity']
+        tags: ['Complexity', 'Performance'],
+        explanation: 'The structure with the lowest big O is not always the fastest in practice, and measured rankings ' +
+            'can invert between machines, non-linearly. Constant factors, cache behaviour and allocation are real and ' +
+            'the analysis does not model them. None of this makes the complexity wrong. It means complexity answers how ' +
+            'the cost grows, and you asked which of two implementations is faster on your input, which is a different ' +
+            'question that only measurement settles.'
     },
     {
-        question: 'A sort must never exceed n log n, even on adversarial input. What does merge sort cost you?',
-        a: 'Nothing extra — merge sort achieves the guarantee entirely in place',
-        b: 'Its guarantee is only average-case, so adversarial input still hurts',
-        c: 'A scratch buffer as large as the input, which the merge step requires',
-        d: 'O(n) extra memory, in exchange for the worst-case guarantee',
-        e: 'Only the recursion stack, which is O(log n) and rarely a problem',
-        f: 'Repeated full-array scans, which push it back towards quadratic time',
+        setup: 'A sort must never exceed n log n, even on adversarial input, so you choose merge sort.',
+        question: 'What does that guarantee cost?',
+        a: 'Cache locality',
+        b: 'Stability',
+        c: 'Extra memory',
+        d: 'Comparison count',
+        e: 'Code size',
+        f: 'Parallelism',
         mmr: 300,
-        tags: ['Sorting', 'Complexity']
+        tags: ['Algorithms', 'Performance'],
+        explanation: 'Merge sort buys its worst-case guarantee with space: the standard implementation needs a buffer ' +
+            'proportional to the input, where quicksort sorts in place and pays instead with a bad worst case. Stability ' +
+            'is something merge sort keeps rather than gives up. That is the trade to state out loud, because the ' +
+            'guarantee is usually quoted without the cost attached.'
     },
     {
-        question: 'Jobs arrive continuously and you always need the highest-priority one next. Which structure?',
-        a: 'A sorted array, since it gives O(1) access to both ends at once',
-        b: 'A balanced BST kept in heap order so lookups stay fast',
-        c: 'A heap — the extreme sits at the root, inserts cost O(log n)',
-        d: 'A binary heap, which beats re-sorting the queue on every arrival',
-        e: 'A hash-based structure retrieving by priority in constant time',
-        f: 'A BST whose in-order traversal happens to yield heap ordering',
+        setup: 'Your service holds millions of entries in standard library collections and memory is the constraint.',
+        question: 'What can an alternative library save?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'Most of it',
+        d: 'About a fifth',
+        e: 'About nothing',
+        f: 'About a third',
         mmr: 300,
-        tags: ['Data Structures', 'Heap']
+        tags: ['Data Structures', 'Performance'],
+        explanation: 'Benchmarking six alternative collection libraries against the standard framework found memory ' +
+            'savings between 60 and 88 percent in almost every scenario, while matching or beating execution time, for ' +
+            'minimal code change. The saving comes from reduced per-entry overhead. Read the boundary: this was measured ' +
+            'on Java, and library versions age, so treat it as a reason to measure rather than a number to quote.'
     },
     {
-        question: 'Find two values in a sorted array summing to a target, without the nested loop.',
-        a: 'Build two hash maps and intersect them to find the matching pair',
-        b: 'Split the array in half recursively and solve both sides at once',
-        c: 'Two pointers from each end, moving inward by comparing against the target',
-        d: 'Walk with two cursors rather than nesting one loop inside another',
-        e: 'Process the two halves in parallel and combine the candidate pairs',
-        f: 'Cache running sums at checkpoints and look the complement up later',
+        setup: 'You must find two values in a sorted array summing to a target, without a nested loop.',
+        question: 'What replaces the inner loop?',
+        a: 'A second sort',
+        b: 'A hash lookup',
+        c: 'Two pointers',
+        d: 'A binary search',
+        e: 'A prefix sum',
+        f: 'A sliding window',
         mmr: 300,
-        tags: ['Patterns', 'Arrays']
+        tags: ['Algorithms', 'Fundamentals'],
+        explanation: 'Because the array is already sorted, one pointer at each end and a rule for which to move collapses ' +
+            'the search to a single pass with no extra memory. A hash lookup also solves it in one pass and is the right ' +
+            'answer when the array is not sorted; here it pays for a table you do not need. The sortedness is the hint, ' +
+            'and it is the detail most easily skimmed past.'
     },
     {
-        question: 'What is dynamic programming?',
-        a: 'A runtime technique compiling the hot code paths during execution',
-        b: 'A way of writing recursive algorithms so they always use memoisation',
-        c: 'Solving overlapping subproblems once and reusing the stored results',
-        d: 'Trading memory for time by caching answers to repeated subproblems',
-        e: 'A technique converting any recursive algorithm into an iterative one',
-        f: 'A greedy variant that takes the locally optimal choice at every step',
+        setup: 'Students who have just finished an algorithms course are asked to solve dynamic programming problems.',
+        question: 'Where does the difficulty concentrate?',
+        a: 'Writing loops',
+        b: 'Reading input',
+        c: 'Choosing the technique',
+        d: 'Naming variables',
+        e: 'Testing output',
+        f: 'Compiling code',
         mmr: 300,
-        tags: ['Dynamic Programming', 'Patterns']
+        tags: ['Algorithms', 'Learning'],
+        explanation: 'Observing students solve problems found the struggle concentrated in three places: recognising ' +
+            'that the technique applies at all, building the recurrence, and implementing it without losing the ' +
+            'efficiency. Recognition comes first and is where most attempts stop, which is an argument for practising ' +
+            'problem recognition separately from writing the solution. Replicated across several institution types.'
     },
     {
-        question: 'A naive recursive `fib(40)` runs for minutes. What is the smallest change that fixes it?',
-        a: 'Compile the hot path at runtime so the recursion executes faster',
-        b: 'Precompute every value bottom-up before the first call is made',
-        c: 'Memoise it — cache each result by argument so repeats return at once',
-        d: 'Add a lookup table, since the same subproblems recur constantly',
-        e: 'Keep recently computed frames alive so the collector cannot reclaim them',
-        f: 'Hoist the invariant part of the computation outside the recursive call',
+        setup: 'A naive recursive fib(40) runs for minutes on a modern machine.',
+        question: 'What is the smallest fix?',
+        a: 'Rewrite iteratively',
+        b: 'Add threads',
+        c: 'Cache results',
+        d: 'Use bigger integers',
+        e: 'Raise stack size',
+        f: 'Compile natively',
         mmr: 300,
-        tags: ['Dynamic Programming', 'Patterns']
+        tags: ['Recursion', 'Performance'],
+        explanation: 'The same subproblems are recomputed an exponential number of times, so remembering each answer the ' +
+            'first time collapses the work to linear. Rewriting it as a loop also works and is a larger change to the ' +
+            'code for the same win. Threads and a native compiler make an exponential amount of work happen faster ' +
+            'rather than making it stop being exponential.'
     },
     {
-        question: 'Autocomplete over a million words, where prefix lookup must not scale with dictionary size.',
-        a: 'A balanced BST over the words, compared lexicographically at each node',
-        b: 'A hash table bucketing the words by their leading character codes',
-        c: 'A trie, where lookup costs O(m) in the prefix length alone',
-        d: 'A prefix tree, since shared prefixes are walked once and stored once',
-        e: 'A compressed suffix array holding every substring for fast matching',
-        f: 'A B-tree indexing each word by its hash for constant-time retrieval',
+        setup: 'Autocomplete over a million words, where prefix lookup must not scale with dictionary size.',
+        question: 'Which structure fits?',
+        a: 'A hash map',
+        b: 'A sorted array',
+        c: 'A trie',
+        d: 'A heap',
+        e: 'A bloom filter',
+        f: 'A balanced tree',
         mmr: 300,
-        tags: ['Data Structures', 'Trie']
+        tags: ['Data Structures', 'Algorithms'],
+        explanation: 'A trie walks one node per character of the prefix, so the work depends on how long the prefix is ' +
+            'and not on how many words you hold. A hash map finds a whole word you can already spell and cannot answer ' +
+            'a prefix at all. A sorted array can binary search to the prefix range and pays a factor in the dictionary ' +
+            'size, which is the thing this requirement rules out.'
     },
     {
-        question: 'Longest substring with no repeated character, in a single pass. What is the shape?',
-        a: 'Evict the least recently seen character once the window is full',
-        b: 'Two pointers moving inward from the two ends of the string',
-        c: 'A window whose ends both advance, carrying the seen-set along with it',
-        d: 'Grow the right edge and pull the left edge forward on a repeat',
-        e: 'Split the string into fixed chunks and solve each of them in parallel',
-        f: 'Tabulate the answer for every window of size k and take the maximum',
+        setup: 'You need the longest substring with no repeated character, in a single pass.',
+        question: 'What is the shape?',
+        a: 'Divide and conquer',
+        b: 'Binary search',
+        c: 'Sliding window',
+        d: 'Recursive backtracking',
+        e: 'Prefix sums',
+        f: 'Union find',
         mmr: 300,
-        tags: ['Patterns', 'Arrays']
+        tags: ['Algorithms', 'Fundamentals'],
+        explanation: 'Two indices bound a stretch with no repeat: extend the right edge, and when a repeat appears pull ' +
+            'the left edge past it. Every character is visited at most twice, so the pass is linear. The signature to ' +
+            'recognise is a contiguous run over a sequence with a condition that can be restored by moving one end, ' +
+            'which is a shape rather than a specific problem.'
     },
     {
-        question: 'How is a graph typically represented in code?',
-        a: 'Only as a matrix holding the distance between every pair of nodes',
-        b: 'As a list of edges sorted by weight, ready for the greedy algorithms',
-        c: 'An adjacency matrix costing O(V²) space, or an adjacency list costing O(V+E)',
-        d: 'A list of neighbours per node, or a matrix when the graph is dense',
-        e: 'As a min-heap of nodes ordered by degree, ready for BFS traversal',
-        f: 'As a trie in which each level corresponds to one BFS layer of the graph',
+        setup: 'A company wants to predict who will do well on its algorithmic coding challenge.',
+        question: 'What actually predicted performance?',
+        a: 'Years employed',
+        b: 'Preferred language',
+        c: 'Prior experience',
+        d: 'Team size',
+        e: 'Job title',
+        f: 'Interview count',
         mmr: 300,
-        tags: ['Graphs', 'Data Structures']
+        tags: ['Interviewing', 'Assessment'],
+        explanation: 'The better solvers had more programming experience and better exam grades. The study also found ' +
+            'conscientious and sad engineers performed worse, which is worth stating because it is the finding nobody ' +
+            'expects and it points at what such a challenge partly measures. It is exploratory work on 32 students, ' +
+            'offered by its authors as a theory to test rather than a result to act on.'
     },
     {
-        question: 'Cheapest route across a road network where every road has a positive cost. Which algorithm?',
-        a: 'A DFS-based search, which finds the longest path through the network',
-        b: 'A divide-and-conquer pass locating the strongly connected components',
-        c: 'Dijkstra — greedy single-source, and valid because no cost is negative',
-        d: 'Repeatedly expand the cheapest unvisited node until all are settled',
-        e: 'Floyd-Warshall, computing every pair of shortest paths in O(V³)',
-        f: 'A topological-sort-based pass, which needs the graph to be acyclic',
+        setup: 'You need the cheapest route across a road network where every road has a positive cost.',
+        question: 'Which algorithm fits?',
+        a: 'Breadth-first',
+        b: 'Bellman-Ford',
+        c: 'Dijkstra',
+        d: 'Depth-first',
+        e: 'Topological sort',
+        f: 'Kruskal',
         mmr: 300,
-        tags: ['Graphs', 'Shortest Path']
+        tags: ['Algorithms', 'Graphs'],
+        explanation: 'Dijkstra always settles the cheapest unfinished node next, which is exactly the assumption that ' +
+            'positive costs let you make. Breadth-first finds the fewest edges and would be right only if every road ' +
+            'cost the same. Bellman-Ford also works here and does more work in exchange for tolerating negative costs, ' +
+            'which this network does not have.'
     }
 ];
 
