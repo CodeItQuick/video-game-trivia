@@ -2485,6 +2485,13 @@ provision.
 - Existing API contracts are unchanged
 - Local development and the full test suite need no database
 
+**Selection by absent `DATABASE_URL` is not enough.** Neon suspends compute when
+a free-tier account exhausts its 100 monthly hours. The variable stays present,
+so the in-memory fallback never triggers and every write throws. The repository
+must also fall back when a connection fails at runtime, not only when the
+variable is missing. A quiz must remain playable while the store is down. Only
+the saved result is lost.
+
 ---
 
 ### QUIZ-027 · Back the results repository with Neon Postgres
