@@ -1,5 +1,6 @@
 import { Game } from '../../src/game.js';
 import { GameRunner } from '../../src/game-runner.js';
+import { Questioner } from '../../src/questioner.js';
 
 /**
  * Driving a `Game` far enough for a test to assert something.
@@ -68,4 +69,18 @@ export async function takeTurns(game: Game, gameRunner: unknown, turns: number):
     for (let turn = 0; turn < turns; turn++) {
         await GameRunner.takeTurnsIn(game, gameRunner as never);
     }
+}
+
+/**
+ * A `Questioner` that scores every answer the same way.
+ *
+ * The real questioner shuffles its answers, so a test driving the prompt loop
+ * cannot say in advance which index is correct. This fixes the score and leaves
+ * the rest of the questioner real.
+ */
+export function questionerScoring(result: { isCorrect: boolean; partialCredit: number }): Questioner {
+    const questioner = new Questioner();
+    questioner.answer = () => result;
+
+    return questioner;
 }
