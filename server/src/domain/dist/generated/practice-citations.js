@@ -119,6 +119,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "How do naming flaws relate to warnings?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-24",
+            "claim": "Identifier naming flaws are statistically associated with static-analysis-detected code quality issues at both class and method granularity",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Relating Identifier Naming Flaws and Code Quality: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/d97e9c5c7179566cba1e8b89a1d68a50/?utm_source=claude_desktop",
+                    "authors": "Simon Butler et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
     "How do their change patterns differ?": [
         {
             "area": "system_design",
@@ -713,6 +731,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did industrial case studies find?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-22",
+            "claim": "In real industrial development projects pair programming did not consistently deliver the quality or productivity benefits reported in the experimental literature",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "A multiple case study on the impact of pair programming on product quality",
+                    "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
+                    "authors": "H. Hulkko et al.",
+                    "year": 2005
+                }
+            ]
+        }
+    ],
     "What did interviews with practitioners find?": [
         {
             "area": "code_quality",
@@ -964,6 +1000,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
                     "authors": "Martin Kleppmann",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do developers report it carries?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-19",
+            "claim": "Developers perceive refactoring as carrying substantial cost and risk, and its measured benefit is multi-dimensional, reduced inter-module dependencies and complexity alongside increased size",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "An Empirical Study of Refactoring Challenges and Benefits at Microsoft",
+                    "url": "https://consensus.app/papers/details/f130b13f890c5ce7a51f195a1e1887d2/?utm_source=claude_desktop",
+                    "authors": "Miryung Kim et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -1263,6 +1317,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does a per-smell count miss?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-12",
+            "claim": "Interactions between co-located and coupled code smells degrade maintainability beyond the effect of the individual smells",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Exploring the impact of inter-smell relations on software maintainability: An empirical study",
+                    "url": "https://consensus.app/papers/details/f02b16619a32570b858a351e75199cff/?utm_source=claude_desktop",
+                    "authors": "A. Yamashita et al.",
+                    "year": 2013
+                }
+            ]
         }
     ],
     "What does a WIP limit do?": [
@@ -1681,6 +1753,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d8b765ef358f59708eee6a3a606ee9d9/?utm_source=claude_desktop",
                     "authors": "Omar Elazhary et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does sustained refactoring do?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-16",
+            "claim": "A sustained refactoring period significantly improves maintainability even though single refactorings make little difference and sometimes decrease it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Empirical study on refactoring large-scale industrial systems and its effects on maintainability",
+                    "url": "https://consensus.app/papers/details/92a404a7008a516b94d124498e86c0ab/?utm_source=claude_desktop",
+                    "authors": "Gábor Szoke et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -2467,6 +2557,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/898b91f3d86f577b964417ea163f6ed7/?utm_source=claude_desktop",
                     "authors": "Damian Gnieciak et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happens to refactored classes?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-18",
+            "claim": "Refactored classes are significantly less fault-prone during and after the refactoring period, and less change-prone afterwards, than comparable non-refactored classes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "The effect of refactoring on change and fault-proneness in commercial C# software",
+                    "url": "https://consensus.app/papers/details/739e869c53ac573b84841cd770842999/?utm_source=claude_desktop",
+                    "authors": "Matt Gatrell et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -3284,6 +3392,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What separates their external quality?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-08",
+            "claim": "Test-first and iterative test-last produce indistinguishable external quality once cycle granularity is held constant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 12,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What should you compare instead?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-14",
+            "claim": "Code smell counts are strongly confounded by system size and are unsuitable for comparing maintainability across systems of differing size; expert judgement was the more accurate system-level assessment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Code smells as system-level indicators of maintainability: An empirical study",
+                    "url": "https://consensus.app/papers/details/58ad0b8b4b1f5d51add1f85feac20ce7/?utm_source=claude_desktop",
+                    "authors": "A. Yamashita et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What should you reach for?": [
         {
             "area": "software_testing",
@@ -3347,6 +3498,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What varies most between the two?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-01",
+            "claim": "Low-quality code carries substantially more defects, takes markedly longer to change, and has far less predictable issue-resolution times than high-quality code",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Code Red: The Business Impact of Code Quality - A Quantitative Study of 39 Proprietary Production Codebases",
+                    "url": "https://consensus.app/papers/details/5c782fd4c19a59cea50dd50bc502d224/?utm_source=claude_desktop",
+                    "authors": "Adam Tornhill et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "What was the average prediction error?": [
@@ -3830,6 +3999,47 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which direction did the evidence show?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-42",
+            "claim": "Increases in perceived code quality are followed by increases in self-reported developer productivity, and not the reverse",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What improves developer productivity at google? code quality",
+                    "url": "https://consensus.app/papers/details/6ed1ffbc13c6533da75849d9dbbcb822/?utm_source=claude_desktop",
+                    "authors": "Lan Cheng et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-34",
+            "claim": "Static quality metrics capture the quality improvement developers believe they have made",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Improving Code: The (Mis) Perception of Quality Metrics",
+                    "url": "https://consensus.app/papers/details/eb48ccc57e5e5d9ba7dae4d292d27eaf/?utm_source=claude_desktop",
+                    "authors": "Jevgenija Pantiuchina et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 54,
+                    "title": "Improving Source Code Readability: Theory and Practice",
+                    "url": "https://consensus.app/papers/details/2cd491879e4a55d298b5f3fcd231c8ca/?utm_source=claude_desktop",
+                    "authors": "Sarah Fakhoury et al.",
+                    "year": 2019
                 }
             ]
         }

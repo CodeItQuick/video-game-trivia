@@ -1,114 +1,164 @@
 const softwareCraftspersonQuestions = [
     {
-        question: 'Your `ReportService` imports `PostgresClient` directly. What does DIP say to do about it?',
-        a: 'Resolve the client at compile time rather than looking it up at runtime',
-        b: 'Move construction of the client into a dependency injection container',
-        c: 'Have both depend on an abstraction the service owns, not on each other',
-        d: 'Depend on an interface so the storage detail can be swapped without edits',
-        e: 'Pass the client in through the constructor and never assign it afterwards',
-        f: 'Split the modules so the build system can reject any circular dependency',
+        setup: 'Two production codebases do the same job, and one of them grades far lower on quality.',
+        question: 'What varies most between the two?',
+        a: 'Defect count',
+        b: 'Build time',
+        c: 'Resolution predictability',
+        d: 'Team size',
+        e: 'Line count',
+        f: 'Language choice',
         mmr: 1000,
-        tags: ['SOLID', 'Coupling']
+        tags: ['Code Quality', 'Delivery'],
+        explanation: 'Low-quality code carries substantially more defects and takes markedly longer to change, and the ' +
+            'sharpest difference is in how unpredictable issue resolution becomes. Defect count is the answer people ' +
+            'expect and it is the smaller half. Unpredictability is what breaks planning, because an estimate on ' +
+            'low-quality code is not merely pessimistic, it is uninformative.'
     },
     {
-        question: 'What is the difference between cohesion and coupling?',
-        a: 'Cohesion measures how fast tests run; coupling measures how often you deploy',
-        b: 'Cohesion is a matter of class size; coupling is a matter of inheritance depth',
-        c: 'Cohesion is how well a module\'s parts belong together; coupling is cross-module dependence',
-        d: 'Cohesion is about focus inside a unit; coupling is about ties between units',
-        e: 'Cohesion is measured at runtime; coupling is static, counted from import statements',
-        f: 'Cohesion covers dependencies across services; coupling covers them within one service',
+        setup: 'You want to rank two systems of very different size by how maintainable they are.',
+        question: 'What should you compare instead?',
+        a: 'Smell density',
+        b: 'Total smell count',
+        c: 'Expert judgement',
+        d: 'Lines of code',
+        e: 'Detector agreement',
+        f: 'Defect counts',
         mmr: 1000,
-        tags: ['Cohesion', 'Coupling', 'Design Principles']
+        tags: ['Code Smells', 'Metrics'],
+        explanation: 'Smell counts are strongly confounded by system size, so comparing them across systems of different ' +
+            'size measures the size. In the study that tested this, expert judgement was the more accurate system-level ' +
+            'assessment of maintainability. That is an uncomfortable result for anyone building a dashboard, and it is ' +
+            'narrower than it sounds: it is about ranking whole systems, not about finding the worst file inside one.'
     },
     {
-        question: 'A pricing method is a nine-branch switch on customer type, and a tenth is coming. Options?',
-        a: 'Hold a reference to a subclass of itself and let inheritance vary the behaviour',
-        b: 'Wrap the pricing object at runtime so each type adds its own responsibility',
-        c: 'Strategy: put each rule behind one interface so they become interchangeable',
-        d: 'Inject the pricing rule as an object so the caller is not hardwired to one',
-        e: 'Chain the rules so each receives the output the previous one produced',
-        f: 'Move construction to a factory method that subclasses override per customer type',
+        setup: 'A single refactoring made no measurable difference, so the team wants to stop bothering.',
+        question: 'What does sustained refactoring do?',
+        a: 'Changes nothing',
+        b: 'Degrades maintainability',
+        c: 'Improves maintainability',
+        d: 'Improves performance',
+        e: 'Raises coverage',
+        f: 'Reduces size',
         mmr: 1000,
-        tags: ['Design Patterns', 'SOLID']
+        tags: ['Refactoring', 'Maintainability'],
+        explanation: 'An industrial study found single refactorings make little difference and sometimes make things ' +
+            'worse, while a sustained refactoring period significantly improves maintainability. Both halves are the ' +
+            'finding. Judging the practice by any one change is the mistake, and it is the judgement a team naturally ' +
+            'makes, because a single change is the only unit anyone reviews.'
     },
     {
-        question: 'What is "connascence" in software design?',
-        a: 'The rate at which two components get deployed together through the release pipeline',
-        b: 'A metric counting the database tables that two services both read and write',
-        c: 'A vocabulary grading coupling by how strongly a change in one forces one in another',
-        d: 'A way of naming kinds of coupling, from weak (name) through to strong (algorithm)',
-        e: 'A design review technique for spotting which classes have historically changed together',
-        f: 'A static analysis metric counting the constants that two source files have in common',
+        setup: 'You need evidence that a quarter spent refactoring bought the team something real.',
+        question: 'What happens to refactored classes?',
+        a: 'More faults',
+        b: 'Unchanged faults',
+        c: 'Fewer faults',
+        d: 'More changes',
+        e: 'Slower builds',
+        f: 'Larger classes',
         mmr: 1000,
-        tags: ['Coupling', 'Design Principles']
+        tags: ['Refactoring', 'Defects'],
+        explanation: 'In a commercial C# system, refactored classes were significantly less fault-prone during and after ' +
+            'the refactoring period, and less change-prone afterwards, than comparable classes left alone. Read the ' +
+            'limit with the result: developers choose what to refactor, so a selection effect is not ruled out. They may ' +
+            'be picking the classes they already understand best.'
     },
     {
-        question: 'What is the Decorator design pattern?',
-        a: 'Boilerplate is generated from annotations that the compiler processes at build time',
-        b: 'A builder object assembles a complex object one configuration step at a time',
-        c: 'An object is wrapped by another sharing its interface, adding behaviour and delegating',
-        d: 'You layer extra behaviour around an object without touching the object itself',
-        e: 'A framework attaches metadata to a class to configure the role it plays',
-        f: 'One class\'s interface is converted into a different interface that clients expect',
+        setup: 'A manager asks why developers hesitate to refactor when everyone agrees it is good practice.',
+        question: 'What do developers report it carries?',
+        a: 'Minor annoyance',
+        b: 'Small delay',
+        c: 'Substantial risk',
+        d: 'Tool support',
+        e: 'Automatic gains',
+        f: 'Lower effort',
         mmr: 1000,
-        tags: ['Design Patterns', 'SOLID']
+        tags: ['Refactoring', 'Team Practice'],
+        explanation: 'Interviewed at Microsoft, developers described refactoring as carrying substantial cost and risk, ' +
+            'and the measured benefit came out multi-dimensional: fewer inter-module dependencies and lower complexity, ' +
+            'alongside increased size. So the hesitation is not irrational conservatism. It is a reasonable response to ' +
+            'a change whose payoff is real, diffuse, and hard to point at afterwards.'
     },
     {
-        question: 'Two handlers share eight near-identical lines. A teammate wants to extract them. Your call?',
-        a: 'Extract now — any duplication is debt, and DRY does not admit exceptions',
-        b: 'Extract, then add parameters and flags as the two uses inevitably drift apart',
-        c: 'Wait: looking alike is not sharing a reason to change, and the abstraction may not hold',
-        d: 'Leave it until a third case shows which parts genuinely belong together',
-        e: 'Extract only if the two handlers live in the same module and deploy together',
-        f: 'Extract into a shared base class so both handlers inherit the common lines',
+        setup: 'Experiments promised a quality gain from pairing, and your organisation ran it for two years.',
+        question: 'What did industrial case studies find?',
+        a: 'Consistent gains',
+        b: 'Larger gains',
+        c: 'Inconsistent gains',
+        d: 'Consistent losses',
+        e: 'Neutral outcomes',
+        f: 'Reversed effects',
         mmr: 1000,
-        tags: ['Design Principles', 'Refactoring']
+        tags: ['Pair Programming', 'Delivery'],
+        explanation: 'A multiple case study of real industrial projects did not find the quality or productivity benefits ' +
+            'the experimental literature reports. That is not a refutation of the meta-analysis: the experiments measure ' +
+            'short controlled tasks and the case study measures projects, and the gap between those two settings is ' +
+            'exactly where most software practice evidence lives. Small n and one organisation, so hold it loosely.'
     },
     {
-        question: 'What is the Observer design pattern?',
-        a: 'A supervisor object watches child workers for failure and restarts the ones that die',
-        b: 'Every method call on an object is logged so behaviour can be reconstructed later',
-        c: 'A subject holds many dependents and notifies them all whenever its state changes',
-        d: 'Objects subscribe to an event source and get told when something happens',
-        e: 'A dedicated thread samples the state of an object at fixed regular intervals',
-        f: 'Each state change is recorded so the sequence can later be replayed or undone',
+        setup: 'A static analyser reports many warnings in a class whose identifiers are all abbreviations.',
+        question: 'How do naming flaws relate to warnings?',
+        a: 'No association',
+        b: 'Inverse association',
+        c: 'Positive association',
+        d: 'Causal association',
+        e: 'Spurious association',
+        f: 'Perfect association',
         mmr: 1000,
-        tags: ['Design Patterns', 'Coupling']
+        tags: ['Naming', 'Metrics'],
+        explanation: 'Identifier naming flaws are statistically associated with static-analysis-detected quality issues at ' +
+            'both class and method granularity. Association is the whole claim: nothing here establishes that poor names ' +
+            'cause the warnings, and both sides of the correlation are measured by tools, which may simply be picking up ' +
+            'the same underlying carelessness twice.'
     },
     {
-        question: 'A CI gate fails a method at cyclomatic complexity 14. What is the number telling you?',
-        a: 'How many times the loop inside that method executes per second under load',
-        b: 'How many distinct collaborator classes the method directly instantiates',
-        c: 'It has fourteen independent paths — decision points plus one — through it',
-        d: 'It has branched enough that covering it properly needs many separate tests',
-        e: 'What share of total CPU time execution spends inside that one function',
-        f: 'How deep the inheritance hierarchy sitting above its declaring class runs',
+        setup: 'Your team debates writing tests first against writing them right after each small step.',
+        question: 'What separates their external quality?',
+        a: 'Test-first wins',
+        b: 'Test-last wins',
+        c: 'Nothing measurable',
+        d: 'Coverage differs',
+        e: 'Speed differs',
+        f: 'Both decline',
         mmr: 1000,
-        tags: ['Code Smells', 'Refactoring']
+        tags: ['Testing', 'Development Practice'],
+        explanation: 'Once cycle granularity is held constant, test-first and iterative test-last produce external quality ' +
+            'you cannot tell apart. The ordering is the visible part of the practice and the part that gets argued about; ' +
+            'the size of the step is what the measurement points at. A team already working in small steps has most of ' +
+            'the benefit whichever order it writes in.'
     },
     {
-        question: 'Your code reads `if (account.getStatus() == ACTIVE) { account.setBalance(...) }`. The critique?',
-        a: 'The comparison should use a value-equality check rather than reference equality',
-        b: 'The command returns void while the query returns data, which is correct already',
-        c: 'You pulled state out to decide something the account should decide itself',
-        d: 'The decision belongs inside the object, next to the data it depends on',
-        e: 'The assertion should read as a description rather than a boolean comparison',
-        f: 'The setter should be documented in imperative mood to match team convention',
+        setup: 'Two smells sit in the same class and the code they affect is tightly coupled.',
+        question: 'What does a per-smell count miss?',
+        a: 'Detector errors',
+        b: 'Smell severity',
+        c: 'Interaction effects',
+        d: 'File size',
+        e: 'Change history',
+        f: 'Test coverage',
         mmr: 1000,
-        tags: ['Design Principles', 'Cohesion']
+        tags: ['Code Smells', 'Maintainability'],
+        explanation: 'Interactions between co-located and coupled smells degrade maintainability beyond the effect of the ' +
+            'individual smells added together. So a per-smell count, which is what every detector gives you, understates ' +
+            'the cost of a cluster and overstates the cost of the same smells scattered. Where the smells sit matters as ' +
+            'much as how many there are.'
     },
     {
-        question: 'What is the Command Query Separation (CQS) principle?',
-        a: 'Database queries and application commands ought to run on separate threads',
-        b: 'A SELECT should never modify data; changes belong in INSERT, UPDATE or DELETE',
-        c: 'A method should either perform an action or return data, but never both',
-        d: 'Asking a question should never change the answer, so queries stay side-effect free',
-        e: 'Read and write models should be backed by separate replicas of the database',
-        f: 'GET endpoints must be idempotent and POST endpoints must not return a body',
+        setup: 'Leadership asks whether investing in code quality actually raises what the team ships.',
+        question: 'Which direction did the evidence show?',
+        a: 'Speed then quality',
+        b: 'Unclear direction',
+        c: 'Quality then productivity',
+        d: 'Both simultaneously',
+        e: 'Metrics settle it',
+        f: 'No relationship',
         mmr: 1000,
-        tags: ['Design Principles', 'SOLID']
-    },
+        tags: ['Code Quality', 'Delivery'],
+        explanation: 'A lagged panel analysis at Google found increases in perceived code quality tend to be followed by ' +
+            'increased perceived productivity, and not the reverse. That direction is the strongest evidence available ' +
+            'and it is still one company with both sides self-reported. Reaching for a metric to settle it does not work: ' +
+            'static quality metrics mostly fail to register the improvements developers say they have made.'
+    }
 ];
 
 export default softwareCraftspersonQuestions;
