@@ -143,6 +143,10 @@ function collectArea(area) {
                 claimId: claim.id,
                 claim: claim.claim,
                 grade: claim.grade,
+                // QUIZ-081 shows this in the reveal: a grade without its
+                // boundary reads as a verdict on the practice rather than on
+                // what one study measured.
+                boundary: claim.boundary ?? '',
                 role: ref.role,
                 sources: claim.sources.map(n => {
                     const source = sources.get(n);
@@ -204,6 +208,8 @@ export type PracticeCitation = {
     claimId: string;
     claim: string;
     grade: EvidenceGrade;
+    /** What the grade is bounded by, from the ledger. Empty when it records none. */
+    boundary: string;
     role: CitationRole;
     /** Empty for folklore claims, which cite no papers by design. */
     sources: CitationSource[];

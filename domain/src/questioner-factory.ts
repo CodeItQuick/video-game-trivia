@@ -13,6 +13,7 @@ import { SoftwareTestingQuestioner } from './software-testing-questioner.js';
 import { WorkStyleQuestioner } from './work-style-questioner.js';
 import { LeadershipQuestioner } from './leadership-questioner.js';
 import { FolkloreQuestioner } from './folklore-questioner.js';
+import { GradeTheClaimQuestioner } from './grade-the-claim-questioner.js';
 
 export type QuestionerType = string;
 
@@ -31,6 +32,7 @@ export class QuestionerFactory {
         if (questionerType === 'work-style') return new WorkStyleQuestioner();
         if (questionerType === 'leadership') return new LeadershipQuestioner();
         if (questionerType === 'folklore') return new FolkloreQuestioner();
+        if (questionerType === 'grade-the-claim') return new GradeTheClaimQuestioner();
         return new Questioner();
     }
 }
