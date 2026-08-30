@@ -7,6 +7,8 @@ const FastifyCors = require('@fastify/cors');
 
 const { SessionStore } = require('./session-store');
 const { createResultsRepository } = require('./results-repository');
+const { createSessionSnapshots } = require('./session-snapshots');
+const { encodeSession, decodeSession } = require('./session-codec');
 
 const fastify = Fastify({
     logger: true
@@ -32,6 +34,16 @@ store.startCleanupInterval();
 // Finished sessions outlive the in-memory session above, so QUIZ-032 can link
 // back to a result after the session expires.
 const results = createResultsRepository({ logger: fastify.log });
+
+// QUIZ-099. The session above is a Map in one process, and a serverless host
+// serves the next request from another one, so every mutating request writes
+// the session here and a process that has never seen it reads it back.
+const snapshots = createSessionSnapshots({ logger: fastify.log });
+
+/** Records the state a later request has to find. Call after every mutation. */
+async function persist(sessionId, session) {
+    await snapshots.save(sessionId, encodeSession(session));
+}
 
 /** The statistics the client reads, and the payload stored for a finished session. */
 function statisticsPayload(session) {
@@ -83,13 +95,22 @@ function generateSessionId() {
     return crypto.randomUUID();
 }
 
-function requireSession(request, reply) {
+async function requireSession(request, reply) {
     const sessionId = request.query?.session_id;
     if (!sessionId) {
         reply.code(400).send({ error: 'session_id is required' });
         return null;
     }
-    const session = store.get(sessionId);
+
+    let session = store.get(sessionId);
+    if (!session) {
+        const snapshot = await snapshots.load(sessionId);
+        if (snapshot) {
+            session = decodeSession(snapshot);
+            store.put(sessionId, session);
+        }
+    }
+
     if (!session) {
         reply.code(404).send({ error: 'Session not found' });
         return null;
@@ -100,7 +121,8 @@ function requireSession(request, reply) {
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
     const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
-    store.create(sessionId, questionerType);
+    const session = store.create(sessionId, questionerType);
+    await persist(sessionId, session);
     reply.send({
         gameInstanceMade: true,
         sessionId,
@@ -108,7 +130,7 @@ fastify.get('/api/', async function (request, reply) {
     })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     session.winner = session.game.currentPlayerWon();
@@ -120,6 +142,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
     }
 
     const currentPlayer = session.game.currentPlayer();
+    await persist(request.query.session_id, session);
 
     reply.send({
         currentPlayer: currentPlayer?.name,
@@ -131,14 +154,15 @@ fastify.get('/api/end-turn', async function (request, reply) {
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerOne = request.query?.playerOne || "Evan";
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     session.game.add(playerOne);
+    await persist(request.query.session_id, session);
     reply.send({newGameCreated: true})
 })
 fastify.get('/api/ask-question', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     let question = { category: '', question: '', tags: [], setup: '' };
@@ -151,6 +175,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
         question.setup = session.game.getCurrentQuestionSetup() || '';
     }
     const currentPlayer = session.game.currentPlayer();
+    await persist(request.query.session_id, session);
     reply.send({
         ...question,
         currentPlayer: currentPlayer?.name,
@@ -162,7 +187,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
     let answerIdx = request.query?.answer_idx - 1;
 
@@ -212,6 +237,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     await recordCompletion(request.query.session_id, session);
 
     const currentPlayer = session.game.currentPlayer()
+    await persist(request.query.session_id, session);
 
     reply.send({
         gameOver: session.winner,
@@ -226,7 +252,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
 });
 
 fastify.get('/api/statistics', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     reply.send(statisticsPayload(session));
@@ -280,7 +306,7 @@ fastify.get('/api/results/:sessionId', async function (request, reply) {
 // Every review of the session, in answer order. Quizzes that advance straight
 // to the next question show these at the end instead of after each answer.
 fastify.get('/api/question-history', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     reply.send({ reviews: session.reviews });
@@ -293,6 +319,7 @@ const handler = async function handler(req, res) {
 handler.fastify = fastify;
 handler.sessionStore = store;
 handler.resultsRepository = results;
+handler.sessionSnapshots = snapshots;
 module.exports = handler;
 
 // called directly i.e. "node app"

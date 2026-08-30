@@ -28,6 +28,11 @@ class SessionStore {
         return session;
     }
 
+    /** Adopts a session rebuilt from a snapshot, so this process serves it next time. */
+    put(sessionId, session) {
+        this.#sessions.set(sessionId, session);
+    }
+
     get(sessionId) {
         return this.#sessions.get(sessionId);
     }

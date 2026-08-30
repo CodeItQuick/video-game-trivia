@@ -292,7 +292,7 @@ and unreachable code that looks reachable is what the next reader trips on.
 ---
 
 ### QUIZ-099 · Entering a name slowly 404s, because the session is gone
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** reported from the deployed site on 2026-08-30. Taking about
 30 seconds over the name field makes the next request fail.
 
@@ -360,6 +360,34 @@ quiz. Nothing else in the product matters until this holds.
   e2e test against a real deployment, or a test that starts two server
   instances and sends the second request to the other one
 - `docs/research/practice/` untouched; this is not a bank change
+
+**Shipped:** option 4, an external store, 2026-08-30. Option 2 was the smaller
+change and it was not taken. The bet: this product keeps a durable database
+either way, because QUIZ-027 already put finished results in Neon, so a second
+table costs one migration while a hosting move costs a platform. Option 1 was
+rejected for the reason the ticket gives.
+
+- `server/src/session-codec.js` turns a session into base64 of gzipped JSON. It
+  tags each object with its class name and puts the prototype back on the way
+  in, so no domain class needed a `toJSON`. The class registry is built by
+  scanning `domain/dist`, so a new questioner needs no edit there.
+- `server/src/session-snapshots.js` stores that string, Postgres when
+  `DATABASE_URL` is set and memory otherwise, with the same fall back to memory
+  that the results repository uses.
+- `server/migrations/002_sessions.sql` adds the `sessions` table.
+- `server/src/app.js` loads a snapshot when the in-memory `Map` misses, and
+  writes one after every mutating request.
+- `server/tests/session-continuity.test.js` builds a second app from a cleared
+  module registry, which stands for a second instance, and asserts that the
+  name submits and that the score survives. `session-codec.test.js` covers the
+  round trip for a tiered, a Likert and a leadership sitting.
+
+**Not verified against the deployed site.** The migration has not run on Neon,
+so the acceptance criterion about a 60 second wait is still open. Run
+`npm run migrate` in `server/` with `DATABASE_URL` set, deploy, then check it.
+
+**Cost recorded, not paid: QUIZ-107.** The snapshot is about 200 KB per request,
+because the questioner still holds every unasked question.
 
 ---
 
@@ -751,6 +779,36 @@ end, so its diff can be reviewed.
   Short-Form Conversion is stated once, where a reader will find it
 - The existing gate commands are unchanged; this is documentation of the
   boundary, not a new check
+
+---
+
+### QUIZ-107 · Shrink the session snapshot, which carries every unasked question
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** QUIZ-099, which built the snapshot and measured it.
+
+`encodeSession` serializes the whole session graph, and the questioner still
+holds every question it has not asked. A developer sitting is about 200 KB of
+base64 after gzip, and `server/src/app.js` writes that to Postgres on every
+mutating request. A ten question sitting is about 30 such writes.
+
+**The fix, and it stays in one file.** A restored questioner can be rebuilt by
+`QuestionerFactory` and then have the asked questions removed, so the snapshot
+needs the asked stems rather than the remaining bank. Encode a `Question` as a
+reference and resolve it against a fresh questioner of the same type.
+
+**Duplicate stems make the reference key wrong.** Two questions with the same
+stem exist today, which QUIZ-106 fixes. Key the reference on the stem and the
+answers together, so identical duplicates stay interchangeable.
+
+**Do not start until QUIZ-099 is verified against the deployed site.** The
+present cost is latency, and latency is only worth cutting once the fix is known
+to work.
+
+**Acceptance Criteria:**
+- A developer sitting snapshots to under 20 KB
+- `server/tests/session-codec.test.js` still passes unchanged, since the
+  observable behaviour is the same
+- No domain file changes
 
 ---
 
@@ -3453,7 +3511,7 @@ database, consistent with E11.
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | Yes       |
-| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
+| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
@@ -3461,3 +3519,4 @@ database, consistent with E11.
 | QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | Skipped   |
 | QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
 | QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | No        |
+| QUIZ-107 | Shrink the session snapshot, which carries every unasked question | E2 Tech Debt | P2 | No        |
