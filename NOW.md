@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** extract the ledger-then-convert process skill. The cycle has now run three times (software_testing, security, system_design) and neither existing skill covers the seam.
+**Next:** QUIZ-095, enable agile citations. Thirteen references are recorded and unreachable; the new skill's own gate found it.
 
 **Then:** QUIZ-073, flipping all twelve quizzes to auto-advance at once, with QUIZ-053 and QUIZ-091. After that, E11 replayability from QUIZ-074.
 
