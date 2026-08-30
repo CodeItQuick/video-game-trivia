@@ -8,6 +8,7 @@ import { SecurityQuestioner } from './security-questioner.js';
 import { DSAQuestioner } from './dsa-questioner.js';
 import { FrontendQuestioner } from './frontend-questioner.js';
 import { CodeQualityQuestioner } from './code-quality-questioner.js';
+import { CleanCodeBookQuestioner } from './clean-code-book-questioner.js';
 import { SoftwareTestingQuestioner } from './software-testing-questioner.js';
 import { WorkStyleQuestioner } from './work-style-questioner.js';
 import { LeadershipQuestioner } from './leadership-questioner.js';
@@ -24,6 +25,7 @@ export class QuestionerFactory {
         if (questionerType === 'dsa') return new DSAQuestioner();
         if (questionerType === 'frontend') return new FrontendQuestioner();
         if (questionerType === 'code-quality') return new CodeQualityQuestioner();
+        if (questionerType === 'clean-code-book') return new CleanCodeBookQuestioner();
         if (questionerType === 'software-testing') return new SoftwareTestingQuestioner();
         if (questionerType === 'work-style') return new WorkStyleQuestioner();
         if (questionerType === 'leadership') return new LeadershipQuestioner();

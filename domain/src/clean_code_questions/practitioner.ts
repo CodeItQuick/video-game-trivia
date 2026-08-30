@@ -3,7 +3,7 @@
 // answer; where docs/research/practice/code_quality.md grades a claim on the
 // same subject, the explanation names both. No ledger reference is recorded
 // for these questions, because the book is not the evidence.
-const cleanCodeQuestions = [
+const cleanCodePractitionerQuestions = [
     {
         setup: 'A reviewer cites Clean Code and asks you to rename a variable called d that holds elapsed days.',
         question: 'What must the new name reveal?',
@@ -176,4 +176,4 @@ const cleanCodeQuestions = [
     }
 ];
 
-export default cleanCodeQuestions;
+export default cleanCodePractitionerQuestions;

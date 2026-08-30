@@ -10,6 +10,7 @@ const security_questioner_js_1 = require("./security-questioner.js");
 const dsa_questioner_js_1 = require("./dsa-questioner.js");
 const frontend_questioner_js_1 = require("./frontend-questioner.js");
 const code_quality_questioner_js_1 = require("./code-quality-questioner.js");
+const clean_code_book_questioner_js_1 = require("./clean-code-book-questioner.js");
 const software_testing_questioner_js_1 = require("./software-testing-questioner.js");
 const work_style_questioner_js_1 = require("./work-style-questioner.js");
 const leadership_questioner_js_1 = require("./leadership-questioner.js");
@@ -31,6 +32,8 @@ class QuestionerFactory {
             return new frontend_questioner_js_1.FrontendQuestioner();
         if (questionerType === 'code-quality')
             return new code_quality_questioner_js_1.CodeQualityQuestioner();
+        if (questionerType === 'clean-code-book')
+            return new clean_code_book_questioner_js_1.CleanCodeBookQuestioner();
         if (questionerType === 'software-testing')
             return new software_testing_questioner_js_1.SoftwareTestingQuestioner();
         if (questionerType === 'work-style')
