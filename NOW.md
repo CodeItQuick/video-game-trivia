@@ -4,7 +4,7 @@
 
 **Next:** E3 is one ticket from done. QUIZ-072 (developer bank, 552 questions) is all that remains, and it is several sittings. QUIZ-098 (frontend conversion) rides alongside.
 
-**Then:** E11 replayability from QUIZ-074. The remaining bank tickets (QUIZ-065 to QUIZ-070) can ride alongside.
+**Then:** E11 replayability from QUIZ-074. QUIZ-099 (name entry 404s on the deployed site) outranks it: the product is unusable until that is fixed.
 
 **On the radar:** QUIZ-027 (Neon) when a service is worth selling; until then E11 assumes no durable store. QUIZ-051 before the next Likert quiz.
 
