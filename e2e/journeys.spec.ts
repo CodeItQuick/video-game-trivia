@@ -14,31 +14,19 @@ import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate'
 const tiered = allQuizzes.find(q => q.id === 'dsa')!;
 const likert = allQuizzes.find(q => q.id === 'leadership')!;
 
-test('a tiered quiz reports progress, moves MMR, and shows its statistics', async ({ page }) => {
+test('a tiered quiz reports a final score and shows its statistics', async ({ page }) => {
     await startQuiz(page, tiered.label, 'Tiered Candidate');
-
-    // The feedback line carries the running count and the MMR, so it is the
-    // one place the candidate sees the score actually change.
-    const feedback = page.getByText(/questions answered .* MMR: \d+/);
-
-    await page.getByRole('button', { name: /^\(a\)/ }).click();
-    await expect(feedback).toBeVisible();
-    const afterFirst = await feedback.textContent();
-    expect(afterFirst).toContain('1/10 questions answered');
-
-    await page.getByRole('button', { name: 'Next Question' }).click();
-    await page.getByRole('button', { name: /^\(a\)/ }).click();
-    await expect(feedback).toContainText('2/10 questions answered');
-
-    // Whether the answers were right or wrong, MMR is reported both times and
-    // the two readings should not be the same string.
-    expect(await feedback.textContent()).not.toBe(afterFirst);
-
-    await page.getByRole('button', { name: 'Next Question' }).click();
     await playToGameOver(page, tiered);
 
     await expect(page.getByText('Game Over!')).toBeVisible();
     await expect(page.getByText(tiered.gameOverSentence)).toBeVisible();
+
+    // Since QUIZ-073 the score is not shown during play at all: every quiz
+    // auto-advances and the answers are reviewed together at the end. The
+    // game-over screen is now the only place the candidate sees the number, so
+    // it is the only place this can be asserted.
+    await expect(page.getByText(/^\d{3,5}$/)).toBeVisible();
+    await expect(page.getByText(/Code Apprentice|Junior Developer|Software Engineer|Senior|Principal/)).toBeVisible();
 
     await page.getByRole('button', { name: 'View Detailed Statistics' }).click();
     await expect(page.getByRole('heading', { name: /Performance Statistics/ })).toBeVisible();

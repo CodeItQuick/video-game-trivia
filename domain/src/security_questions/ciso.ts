@@ -1,113 +1,163 @@
 const cisoQuestions = [
     {
-        question: 'What is the Log4Shell vulnerability (CVE-2021-44228) and why was it so severe?',
-        a: 'A vulnerability in the Linux kernel\'s logging subsystem that allowed privilege escalation',
-        b: 'A misconfiguration in AWS CloudWatch Logs that exposed log streams publicly',
-        c: 'A critical RCE vulnerability in the widely-used Log4j logging library, exploitable via a single crafted log message containing a JNDI lookup string, granting unauthenticated remote code execution on the server',
-        d: 'A severity-10.0 CVSS vulnerability in Log4j 2.x that allowed attackers to execute arbitrary code by injecting a JNDI LDAP payload into any logged string — trivially exploitable, massively deployed, and present in countless systems that log user input',
-        e: 'A denial-of-service vulnerability in Log4j that crashed JVM processes with malformed inputs',
-        f: 'A path traversal vulnerability in log file rotation that exposed server configuration',
+        setup: 'A vendor cites forty studies showing their awareness training works and asks for renewal.',
+        question: 'What weakens that evidence base?',
+        a: 'Conflicting results',
+        b: 'Outdated findings',
+        c: 'Uncontrolled study designs',
+        d: 'Narrow topic range',
+        e: 'Vendor authorship',
+        f: 'Unpublished data',
         mmr: 400,
-        tags: ['CVE', 'RCE']
+        tags: ['Security Awareness', 'Training'],
+        explanation: 'A systematic review of 142 studies found the great majority reporting training as effective, and the ' +
+            'literature dominated by non-experimental pretest-posttest designs with small samples, often run on populations ' +
+            'that were not employees. The results do not conflict, which is part of the problem: a body of uncontrolled ' +
+            'studies agreeing with each other is weaker evidence than it looks, because none of them could have found no effect.'
     },
     {
-        question: 'What is the difference between TLS 1.2 and TLS 1.3?',
-        a: 'TLS 1.3 adds quantum-resistant cipher suites; TLS 1.2 uses only classical cryptography',
-        b: 'TLS 1.3 requires client certificates; TLS 1.2 supports anonymous connections',
-        c: 'TLS 1.3 reduces the handshake to one round-trip (vs. two in TLS 1.2), removes legacy cipher suites like RSA key exchange and RC4, and mandates forward secrecy for all connections',
-        d: 'TLS 1.3 improves performance with a 1-RTT handshake and 0-RTT resumption, eliminates weak algorithms (SHA-1, 3DES, RSA key exchange), and provides stronger security guarantees including mandatory perfect forward secrecy via ephemeral Diffie-Hellman',
-        e: 'TLS 1.3 introduces mutual authentication for all connections; TLS 1.2 only authenticates the server',
-        f: 'TLS 1.3 uses post-quantum key encapsulation; TLS 1.2 uses RSA-2048 exclusively',
+        setup: 'Your programme already runs video, game and text training. Someone proposes adding classroom sessions.',
+        question: 'What did the trial measure?',
+        a: 'Large further drop',
+        b: 'Moderate further drop',
+        c: 'No further drop',
+        d: 'Susceptibility rose',
+        e: 'Drop among seniors',
+        f: 'Drop then rebound',
         mmr: 400,
-        tags: ['TLS', 'Cryptography']
+        tags: ['Security Awareness', 'Training'],
+        explanation: 'A mixed factorial trial added instructor-led classroom training on top of an existing video, game and ' +
+            'text package and found no significant further reduction in phishing susceptibility. Participants nonetheless ' +
+            'preferred the classroom format when forced to choose one. Preference and effect are different measurements, and ' +
+            'a programme that buys the preferred format is buying satisfaction rather than protection.'
     },
     {
-        question: 'What is a confused deputy problem in security?',
-        a: 'A social engineering attack targeting helpdesk staff with elevated privileges',
-        b: 'A vulnerability where an attacker impersonates a deputy administrator to bypass MFA',
-        c: 'A security flaw where a program with elevated privileges is tricked by a less-privileged caller into performing actions on the caller\'s behalf that the caller could not perform directly',
-        d: 'An authorisation vulnerability where a trusted intermediary (e.g., a server or browser) is manipulated into misusing its authority — the basis of CSRF, SSRF, and some OAuth attacks — because it cannot distinguish between legitimate and malicious requests',
-        e: 'A privilege escalation attack on Active Directory where a user impersonates a Domain Admin',
-        f: 'A misconfiguration in IAM role chaining that grants unintended cross-account access',
+        setup: 'Your annual phishing session is done, and the team believes behaviour will now change.',
+        question: 'What makes simulation training work?',
+        a: 'Annual delivery',
+        b: 'Longer sessions',
+        c: 'Repeated adaptive practice',
+        d: 'Senior facilitators',
+        e: 'Certification tests',
+        f: 'Written policies',
         mmr: 400,
-        tags: ['Authorisation', 'Principles']
+        tags: ['Security Awareness', 'Phishing'],
+        explanation: 'Simulation-based training reduced susceptibility most where it was adaptive, aware of the individual\'s ' +
+            'behaviour, and reinforced over time rather than delivered as a single event. A once-a-year session is the format ' +
+            'the evidence supports least, and it is also the format most organisations buy, because it is the one that fits ' +
+            'a compliance calendar. Fatigue and demographic differences moderate the effect further.'
     },
     {
-        question: 'What is perfect forward secrecy (PFS)?',
-        a: 'A property of block ciphers that ensures each block is encrypted independently',
-        b: 'A TLS feature that caches session keys to speed up resumption',
-        c: 'A cryptographic property ensuring that session keys are not compromised even if the server\'s long-term private key is later stolen, by generating ephemeral keys per session that are discarded afterwards',
-        d: 'A key exchange property achieved via ephemeral Diffie-Hellman (DHE/ECDHE), where each session uses a unique short-lived key — ensuring past sessions remain confidential even if the server\'s private key is eventually compromised',
-        e: 'A cipher mode that prevents decryption of future messages if a current session key is leaked',
-        f: 'A certificate rotation policy that replaces TLS certificates every 90 days',
+        setup: 'You must choose one delivery format for a mandatory security module across the company.',
+        question: 'Where does format actually matter?',
+        a: 'Raising knowledge',
+        b: 'Raising completion',
+        c: 'Changing behaviour',
+        d: 'Reducing cost',
+        e: 'Meeting audit',
+        f: 'Scheduling load',
         mmr: 400,
-        tags: ['Cryptography', 'TLS']
+        tags: ['Security Awareness', 'Training'],
+        explanation: 'Testing several intervention strategies against knowledge, attitude and behaviour, all formats raised ' +
+            'knowledge about equally. Where they separated was behaviour, with text-based and game-based formats ahead of the ' +
+            'others, and attitudes, which shifted more when the same message arrived through more than one channel. Choosing ' +
+            'a format on knowledge outcomes therefore optimises the one measure that does not discriminate.'
     },
     {
-        question: 'What is the difference between a penetration test and a red team exercise?',
-        a: 'Penetration tests use automated tools; red team exercises are entirely manual',
-        b: 'They are identical activities with different commercial pricing models',
-        c: 'A penetration test has a defined, time-boxed scope and aims to find as many vulnerabilities as possible; a red team exercise simulates a realistic, goal-oriented adversary with full stealth to test detection and response capabilities',
-        d: 'A pentest is a comprehensive vulnerability assessment with agreed scope and disclosure; a red team engagement emulates advanced persistent threats, tests blue team detection, and may span weeks or months with no restriction on attack paths',
-        e: 'Penetration tests are performed by internal teams; red teams are external consultancies',
-        f: 'A penetration test focuses on network infrastructure; a red team focuses on application layer',
+        setup: 'You can mandate secure coding standards or invest in developers caring about security.',
+        question: 'Which produced better security outcomes?',
+        a: 'The mandate',
+        b: 'Neither approach',
+        c: 'The motivation',
+        d: 'Both equally',
+        e: 'Mandate then motivation',
+        f: 'Depends on seniority',
         mmr: 400,
-        tags: ['Penetration Testing', 'Red Teaming']
+        tags: ['Security Culture', 'Secure Coding'],
+        explanation: 'Interviews with developers, read through self-determination theory, associated better security outcomes ' +
+            'with teams driven internally toward security rather than responding to an external requirement. Knowledge and ' +
+            'motivation turned out to be entangled: developers who wanted to get it right also sought out the learning. A ' +
+            'mandate produces compliance, and compliance is the posture that misses whatever the standard forgot to mention.'
     },
     {
-        question: 'What is PKCE (Proof Key for Code Exchange) and when is it required?',
-        a: 'A password hashing extension for OAuth clients that use device-bound keys',
-        b: 'A TLS certificate validation enhancement for mobile OAuth clients',
-        c: 'An OAuth 2.0 extension that prevents authorisation code interception attacks by having the client generate a cryptographic verifier and challenge, ensuring only the originating client can exchange an auth code for tokens',
-        d: 'A security enhancement for the OAuth authorisation code flow — mandatory for public clients (SPAs, mobile apps) — that binds an auth code to the client that requested it via a code challenge, preventing code interception attacks',
-        e: 'A JWT extension that adds a proof-of-possession claim to access tokens',
-        f: 'A FIDO2 mechanism for passwordless OAuth authentication flows',
+        setup: 'You survey which secure development practices your teams use, and why they use them.',
+        question: 'Which factor tracked actual use?',
+        a: 'Perceived ease',
+        b: 'Perceived effectiveness',
+        c: 'Prior training',
+        d: 'Team seniority',
+        e: 'Tool availability',
+        f: 'Manager pressure',
         mmr: 400,
-        tags: ['OAuth', 'Authentication']
+        tags: ['Security Awareness', 'Secure Coding'],
+        explanation: 'Surveying security-focused projects against thirteen common practices, training correlated positively ' +
+            'with practice use, while perceived ease of use and perceived effectiveness did not show the expected ' +
+            'relationship and varied practice by practice. That inverts the usual assumption, which is that people adopt what ' +
+            'they find easy and believe in. What they adopt is what somebody taught them.'
     },
     {
-        question: 'What is Spectre/Meltdown and what class of vulnerability do they represent?',
-        a: 'A pair of network protocol vulnerabilities allowing ARP cache poisoning attacks',
-        b: 'A software supply chain attack targeting CPU firmware update mechanisms',
-        c: 'CPU microarchitecture vulnerabilities that exploit speculative execution to allow user-space processes to read arbitrary kernel memory or cross-process memory by measuring timing side channels via the CPU cache',
-        d: 'Hardware-level speculative execution vulnerabilities where an attacker uses CPU timing side channels to leak sensitive data across isolation boundaries — affecting virtually every modern processor and requiring both hardware and OS-level mitigations',
-        e: 'Hypervisor escape vulnerabilities that allow VMs to access host memory',
-        f: 'UEFI vulnerabilities that persist malware across OS reinstalls and firmware updates',
+        setup: 'National guidance dropped password expiry in 2020. Your peers insist it still improves security.',
+        question: 'How many companies still required it?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About a half',
+        d: 'About a quarter',
+        e: 'Nearly all',
+        f: 'About four fifths',
         mmr: 400,
-        tags: ['CVE', 'Hardware Security']
+        tags: ['Authentication', 'Compliance'],
+        explanation: 'Surveyed three years after the German federal guidance removed password expiry, 45% of companies still ' +
+            'used it. The two reasons given were that it increases security, which the research does not support, and that ' +
+            'some stakeholder still demands it, which is the more honest answer. Withdrawing a recommendation does not ' +
+            'withdraw the practice, and a governance programme has to plan for that lag rather than assume it away.'
     },
     {
-        question: 'What is SBOM (Software Bill of Materials) and why is it relevant to security?',
-        a: 'A build automation manifest that lists compiler flags and linker dependencies',
-        b: 'A packaging format for container images that includes metadata about base layers',
-        c: 'A formal record of all components, libraries, and dependencies in a software product, enabling organisations to quickly identify whether they are affected when new vulnerabilities are disclosed in any dependency',
-        d: 'A machine-readable inventory of a software\'s supply chain — every open-source package, version, and licence — that enables rapid impact assessment when a vulnerability like Log4Shell is discovered, and is increasingly mandated by government and enterprise procurement',
-        e: 'A cryptographic attestation of a container image\'s contents, signed at build time',
-        f: 'A runtime dependency graph generated by SAST tools to map code reuse',
+        setup: 'Reviewers flag security concerns on your team, and you count each flag as a defect prevented.',
+        question: 'What does that count overstate?',
+        a: 'Reviewer workload',
+        b: 'Defect severity',
+        c: 'Actual remediation',
+        d: 'Review coverage',
+        e: 'Tool accuracy',
+        f: 'Release readiness',
         mmr: 400,
-        tags: ['Supply Chain', 'Vulnerability Management']
+        tags: ['Code Review', 'Risk Management'],
+        explanation: 'Across 135,560 review comments in OpenSSL and PHP, developers acted on roughly four in ten security ' +
+            'concerns raised. About a third were merely acknowledged, and around a fifth went unfixed because the developer ' +
+            'and reviewer disagreed on the solution. Raising a concern and resolving one are separate events, so a metric ' +
+            'built on flags counts the first and reports it as the second.'
     },
     {
-        question: 'What is a timing attack and how can it be mitigated?',
-        a: 'A DoS attack that exploits race conditions in multi-threaded server code',
-        b: 'An attack that targets NTP servers to desynchronise clocks across a network',
-        c: 'A side-channel attack that infers secret information (e.g., a password or cryptographic key) by measuring how long an operation takes, exploiting branches or comparisons that terminate early on mismatch',
-        d: 'An attack exploiting variable execution time to recover secrets — e.g., a string comparison that returns early on first mismatch leaks information about the secret; mitigated by constant-time comparison functions (e.g., `crypto.timingSafeEqual`)',
-        e: 'An attack that leverages CPU interrupt timing to read kernel memory across privilege boundaries',
-        f: 'A network jitter attack that causes session tokens to expire prematurely',
+        setup: 'You are budgeting security practices and assume threat modelling is already common across teams.',
+        question: 'Where does its adoption actually sit?',
+        a: 'Highest adoption rate',
+        b: 'Second most adopted',
+        c: 'Among least adopted',
+        d: 'Universally mandated',
+        e: 'Rising fastest',
+        f: 'Steadily mid-range',
         mmr: 400,
-        tags: ['Cryptography', 'Side Channels']
+        tags: ['Threat Modelling', 'Secure Design'],
+        explanation: 'Practitioner surveys put threat modelling near the bottom of adoption, far behind penetration testing ' +
+            'and code review, despite its prominence in every secure development lifecycle model. Cost, expertise and the ' +
+            'difficulty of fitting it into an iterative workflow are the reasons practitioners give. The gap between how ' +
+            'often a practice is recommended and how often it is done is worth checking before budgeting against the diagram.'
     },
     {
-        question: 'What is security by design and how does it differ from bolting on security?',
-        a: 'Security by design uses hardware security modules; bolt-on security uses software controls',
-        b: 'Security by design is an ISO standard; bolt-on security is a NIST framework',
-        c: 'Security by design integrates security requirements, threat modelling, and controls from the earliest stages of software development, making security a fundamental design constraint rather than an afterthought',
-        d: 'A philosophy where security is embedded into architecture decisions, coding standards, and processes from day one — with proactive threat modelling, least privilege design, and secure defaults — rather than added via reactive patches and tools after vulnerabilities are found',
-        e: 'Security by design requires formal verification of all code paths before release',
-        f: 'A DevSecOps practice of running SAST/DAST in every CI pipeline build',
+        setup: 'You roll one security practice bundle across teams of very different size and maturity.',
+        question: 'Where does the bundle pay off most?',
+        a: 'Newest teams',
+        b: 'Smallest teams',
+        c: 'Established busy teams',
+        d: 'Inactive projects',
+        e: 'Equally everywhere',
+        f: 'Least dependent teams',
         mmr: 400,
-        tags: ['Secure Design', 'Principles']
+        tags: ['Vulnerability Management', 'Risk Management'],
+        explanation: 'Across 145,000 packages, the same measurable practices produced better outcomes in repositories that ' +
+            'were mature, actively maintained, larger, widely used and carrying many contributors than in small or dormant ' +
+            'ones. Practice effectiveness is moderated by the context it lands in, so a uniform mandate buys unequal value. ' +
+            'The corollary is uncomfortable: the projects least able to absorb the overhead also gain least from it.'
     }
 ];
 

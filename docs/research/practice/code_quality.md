@@ -2,49 +2,63 @@
 
 - **Area:** `code_quality`
 - **Banks:** `domain/src/code_quality_questions/{clean_coder,software_craftsperson,principal_engineer}.ts`
-- **Maturity:** L1
-- **Passes:** 1
-- **Last researched:** 2026-08-22
+- **Maturity:** L2
+- **Passes:** 2
+- **Last researched:** 2026-08-30
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| code_quality-01 | Low-quality code carries substantially more defects, takes markedly longer to change, and has far less predictable issue-resolution times than high-quality code | | — | [1] | — |
-| code_quality-02 | Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density | | — | [2][3] | — |
-| code_quality-03 | Components with low review coverage or low review participation are more prone to design anti-patterns, not only to post-release defects | | — | [4] | — |
-| code_quality-04 | Defect-finding is the stated motivation for code review, but the outcomes developers actually realise are dominated by knowledge transfer, team awareness and generation of alternative solutions | | — | [5] | — |
-| code_quality-05 | Code review process smells (LGTM reviews, review buddies, sleeping reviews, large changesets) show little to no correlation with the level of code smells in the reviewed code | | — | [6][7] | — |
-| code_quality-06 | Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings | | — | [8][9][10] | — |
-| code_quality-07 | The benefits attributed to TDD come from fine-grained, uniform development cycles rather than from the test-first ordering itself | | — | [11] | — |
-| code_quality-08 | Test-first and iterative test-last produce indistinguishable external quality once cycle granularity is held constant | | — | [11][12] | — |
-| code_quality-09 | The task being developed determines external quality in TDD experiments more than the development approach does | | — | [12] | — |
-| code_quality-10 | Classes containing code smells are more change-prone and more fault-prone than smell-free classes | | — | [13][14] | — |
-| code_quality-11 | The impact of code smells is not uniform: smells characterised by long or complex code are the most diffused and the most strongly linked to faults, while other smell types show weak or opposite effects on different quality attributes | | — | [13][15] | — |
-| code_quality-12 | Interactions between co-located and coupled code smells degrade maintainability beyond the effect of the individual smells | | — | [16] | — |
-| code_quality-13 | Most code smells are introduced when the affected file is first committed, contradicting the common belief that smells accumulate gradually through evolutionary maintenance | | — | [17] | — |
-| code_quality-14 | Code smell counts are strongly confounded by system size and are unsuitable for comparing maintainability across systems of differing size; expert judgement was the more accurate system-level assessment | | — | [18] | — |
-| code_quality-15 | Refactoring does not uniformly improve quality: individual refactoring scenarios have opposite effects on different internal and external quality attributes | | — | [19][20] | — |
-| code_quality-16 | A sustained refactoring period significantly improves maintainability even though single refactorings make little difference and sometimes decrease it | | — | [21] | — |
-| code_quality-17 | Refactorings are not uniformly safe: hierarchy-involving refactorings such as pull-up method induce faults frequently, while other kinds rarely do | | — | [22] | — |
-| code_quality-18 | Refactored classes are significantly less fault-prone during and after the refactoring period, and less change-prone afterwards, than comparable non-refactored classes | | — | [23] | — |
-| code_quality-19 | Developers perceive refactoring as carrying substantial cost and risk, and its measured benefit is multi-dimensional — reduced inter-module dependencies and complexity alongside increased size | | — | [24] | — |
-| code_quality-20 | Pair programming has a small positive overall effect on quality, a medium positive effect on duration, and a medium negative effect on effort | | — | [25] | — |
-| code_quality-21 | The quality benefit of pair programming concentrates on complex tasks and less experienced developers; on simple tasks it buys speed at the cost of quality | | — | [25][26] | — |
-| code_quality-22 | In real industrial development projects pair programming did not consistently deliver the quality or productivity benefits reported in the experimental literature | | — | [27] | — |
-| code_quality-23 | Full-word identifier names are comprehended faster and more accurately than single letters or abbreviations, with the gap largest on tasks requiring semantic understanding | | — | [28][29][30] | — |
-| code_quality-24 | Identifier naming flaws are statistically associated with static-analysis-detected code quality issues at both class and method granularity | | — | [31] | — |
-| code_quality-25 | Identifier casing style affects accuracy and effort for beginners but has little effect on experienced developers | | — | [32] | — |
-| code_quality-26 | Comments improve perceived readability but their effect on measured comprehension is inconsistent and varies by snippet; perceived readability is a poor proxy for comprehension | | — | [33][34] | — |
-| code_quality-27 | Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled | | — | [35][36][37][38] | — |
-| code_quality-28 | There is no universal quality model: the design-measure-to-fault-proneness relationship holds in broad shape across systems but must be calibrated locally | | — | [39] | — |
-| code_quality-29 | AI-assisted code generation reduces development time while raising defect density and cyclomatic complexity relative to manual implementation | | — | [40][41] | — |
+| code_quality-01 | Low-quality code carries substantially more defects, takes markedly longer to change, and has far less predictable issue-resolution times than high-quality code | moderate | One study of 39 proprietary codebases, with quality assessed by the authors' own tool; the direction is consistent with the metric literature but the effect sizes are not replicated | [1] | — |
+| code_quality-02 | Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density | strong | Observational, so association not causation; open-source projects (Qt, VTK, ITK) | [2][3] | — |
+| code_quality-03 | Components with low review coverage or low review participation are more prone to design anti-patterns, not only to post-release defects | moderate | Single case study over the same three projects as [2][3] | [4] | — |
+| code_quality-04 | Defect-finding is the stated motivation for code review, but the outcomes developers actually realise are dominated by knowledge transfer, team awareness and generation of alternative solutions | strong | Replicated across Microsoft and open source, by survey and by observation | [5][57] | — |
+| code_quality-05 | Code review process smells (LGTM reviews, review buddies, sleeping reviews, large changesets) show little to no correlation with the level of code smells in the reviewed code | moderate | Recent and thinly cited; measures code smells specifically, not defects | [6][7] | — |
+| code_quality-06 | Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings | strong | Meta-analysis plus two independent systematic reviews; the effect is small, not absent and not large | [8][9][10] | — |
+| code_quality-07 | The benefits attributed to TDD come from fine-grained, uniform development cycles rather than from the test-first ordering itself | moderate | One dissection study and one experiment family, same research group | [11] | — |
+| code_quality-08 | Test-first and iterative test-last produce indistinguishable external quality once cycle granularity is held constant | moderate | Same evidence base as -07 | [11][12] | — |
+| code_quality-09 | The task being developed determines external quality in TDD experiments more than the development approach does | moderate | Experiment family with student and professional subjects | [12] | — |
+| code_quality-10 | Classes containing code smells are more change-prone and more fault-prone than smell-free classes | strong | Two large independent studies; smell detection is tool-dependent | [13][14] | — |
+| code_quality-11 | The impact of code smells is not uniform: smells characterised by long or complex code are the most diffused and the most strongly linked to faults, while other smell types show weak or opposite effects on different quality attributes | strong | Holds across a large study and a systematic review | [13][15] | — |
+| code_quality-12 | Interactions between co-located and coupled code smells degrade maintainability beyond the effect of the individual smells | moderate | Single study, industrial setting | [16] | — |
+| code_quality-13 | Most code smells are introduced when the affected file is first committed, contradicting the common belief that smells accumulate gradually through evolutionary maintenance | moderate | One large mining study; introduction at creation is measured against commit history, not intent | [17] | — |
+| code_quality-14 | Code smell counts are strongly confounded by system size and are unsuitable for comparing maintainability across systems of differing size; expert judgement was the more accurate system-level assessment | moderate | Four systems, one study | [18] | — |
+| code_quality-15 | Refactoring does not uniformly improve quality: individual refactoring scenarios have opposite effects on different internal and external quality attributes | strong | Systematic review plus independent empirical work | [19][20] | — |
+| code_quality-16 | A sustained refactoring period significantly improves maintainability even though single refactorings make little difference and sometimes decrease it | moderate | One industrial programme; the aggregate effect is what was measured, not any single change | [21] | — |
+| code_quality-17 | Refactorings are not uniformly safe: hierarchy-involving refactorings such as pull-up method induce faults frequently, while other kinds rarely do | moderate | Single mining study, detector-dependent | [22] | — |
+| code_quality-18 | Refactored classes are significantly less fault-prone during and after the refactoring period, and less change-prone afterwards, than comparable non-refactored classes | moderate | One commercial C# system; selection effect not ruled out, since developers choose what to refactor | [23] | — |
+| code_quality-19 | Developers perceive refactoring as carrying substantial cost and risk, and its measured benefit is multi-dimensional, reduced inter-module dependencies and complexity alongside increased size | moderate | Microsoft only | [24] | — |
+| code_quality-20 | Pair programming has a small positive overall effect on quality, a medium positive effect on duration, and a medium negative effect on effort | strong | Meta-analysis; mostly short experimental tasks | [25] | — |
+| code_quality-21 | The quality benefit of pair programming concentrates on complex tasks and less experienced developers; on simple tasks it buys speed at the cost of quality | strong | Meta-analysis plus the large controlled experiment underlying the moderator | [25][26] | — |
+| code_quality-22 | In real industrial development projects pair programming did not consistently deliver the quality or productivity benefits reported in the experimental literature | moderate | Multiple case study, small n, one organisation | [27] | — |
+| code_quality-23 | Full-word identifier names are comprehended faster and more accurately than single letters or abbreviations, with the gap largest on tasks requiring semantic understanding | strong | Replicated across four controlled experiments including 72 professional developers | [28][29][30][43] | — |
+| code_quality-24 | Identifier naming flaws are statistically associated with static-analysis-detected code quality issues at both class and method granularity | moderate | Association only, and both sides are tool-measured | [31] | — |
+| code_quality-25 | Identifier casing style affects accuracy and effort for beginners but has little effect on experienced developers | moderate | Single large controlled experiment | [32] | — |
+| code_quality-26 | Comments improve perceived readability but their effect on measured comprehension is inconsistent, and perceived readability is a poor proxy for comprehension | contested | [33][34] find a positive effect on judged readability; [48] finds comments matter less than blank lines to readability judgements, and [49] found numerous comments hindered readability. The disagreement is real, not a sample-size artefact | [33][34][48][49] | — |
+| code_quality-27 | Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled | strong | Confirmed by vote-counting across 99 primary studies; inheritance measures may be context-dependent rather than useless | [35][36][37][38][61] | — |
+| code_quality-28 | There is no universal quality model: the design-measure-to-fault-proneness relationship holds in broad shape across systems but must be calibrated locally | moderate | Replicated case studies, one research group | [39] | — |
+| code_quality-29 | AI-assisted code generation reduces development time while raising defect density and cyclomatic complexity relative to manual implementation | moderate | Weakest sourcing in this ledger: one 0-citation 2026 paper and one 21-participant study using lines added and deleted as a proxy. Do not grade higher without corroboration | [40][41] | — |
+| code_quality-30 | Refactoring a legacy codebase toward Clean Code style produces an immediate measurable gain in understandability | contested | [47] found the control group on unrefactored code solved two of three tasks faster; [45] found clean code needed fewer and shorter fixations. Task-dependent, and both studies are small | [45][47] | — |
+| code_quality-31 | Decomposing code into small single-responsibility functions improves comprehension | folklore | Named as folk-wisdom and tested directly by [46], which found the influence on understanding inconclusive. Not disproven: unsupported by the one controlled study that asked | [46] | — |
+| code_quality-32 | Minimising nesting reduces the time spent reading code and raises the reader's confidence in their understanding | moderate | Replicated once, online then by eye tracking; the accuracy gain in finding bugs was not significant | [43][44] | — |
+| code_quality-33 | A widely taught readability rule can have no measurable effect: avoiding do-while loops changed neither comprehension time nor understanding, while participants who followed it were more accurate | contested | Two studies, same authors and materials; participants themselves rated the rule unimportant | [43][44] | — |
+| code_quality-34 | Static quality metrics capture the quality improvement developers believe they have made | folklore | Two independent studies mined commits where the developer stated the intended improvement; more often than not, cohesion, coupling, readability and complexity metrics did not register it. Some metrics do move on perfective changes, so the failure is per-attribute rather than total | [51][54] | — |
+| code_quality-35 | There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often | strong | Interview studies across Europe and the US plus a 50-practitioner follow-up; formal education ranked lowest as a source of quality knowledge in every group | [50][52][53] | — |
+| code_quality-36 | Applying object-oriented quality design guidelines improves the maintainability of designs | moderate | Two controlled experiments, replicating each other, on Coad and Yourdon guidelines. The authors state the result likely generalises only to programmers with little object-oriented experience | [58] | — |
+| code_quality-37 | The SOLID principles specifically improve maintainability and scalability | folklore | The literature advancing SOLID is expository, or prototype-scale metric exercises with no controlled comparison and no defect or effort outcome. [58] supports design guidelines in general, not these five | [60] | — |
+| code_quality-38 | Using GoF design patterns improves software quality | folklore | A systematic review of 611 candidate papers found firm support for none of the claims made for patterns in general, with qualitative indication they do not help novices learn design. Later maintainability-index studies are small and measure a metric, not an outcome | [59][62] | — |
+| code_quality-39 | Cyclomatic complexity carries information about a program that lines of code does not | contested | [63] predicts roughly 90% of cyclomatic complexity variance from lines of code alone across 1.2 million files, and [64] argues it is often outperformed by size. [65] disputes the strength of that linearity, and [68] finds the correlation nearly absent in test code | [63][64][65][68] | — |
+| code_quality-40 | Cognitive Complexity measures code understandability better than traditional size and control-flow metrics | folklore | Introduced in 2018 for exactly this purpose and tested twice by the same group: models using it perform extremely close to models without it. [56] separately found the SonarSource measure deviates considerably from measured programmer cognitive load | [56][66][67] | — |
+| code_quality-41 | Structural code measures alone cannot predict code understandability to a useful accuracy | moderate | One study with students on real maintenance tasks; average prediction error around 30 percent. Argues process measures are needed, which is untested here | [67] | — |
+| code_quality-42 | Increases in perceived code quality are followed by increases in self-reported developer productivity, and not the reverse | moderate | Lagged panel analysis at Google, self-reported on both sides; the strongest directional evidence available and still one company | [55] | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-08-22 | L1 | 7 | 29 claims, ungraded |
+| 2 | 2026-08-30 | L2 | 4 | 29 claims graded, 13 claims added (5 folklore), 27 sources |
 
 ### Queries already run
 
@@ -57,67 +71,53 @@ Verbatim, so a later pass can target what these did not reach.
 - `refactoring effect on software maintainability and defects empirical study`
 - `pair programming effect on quality and effort meta-analysis`
 - `code readability comprehension identifier naming comments empirical study`
+- `clean code rules short functions naming empirical evaluation readability`
+- `developer perceptions of code quality versus measured code quality`
+- `SOLID design principles DRY empirical evidence maintainability object-oriented`
+- `cyclomatic complexity predicts maintainability beyond lines of code correlation`
 
 ## Open gaps
 
-**Grade first at L2:** `code_quality-06` through `code_quality-09` (TDD) and
-`code_quality-20` through `code_quality-22` (pair programming). Both clusters
-have meta-analytic anchors with high citation counts ([8], [25]) *and* named
-disconfirming industrial work ([12], [27]), which is exactly the shape that
-separates a `strong` claim from a `contested` one. They are also the two
-practices the banks most plausibly assume are unambiguously good — `clean_coder.ts#1`
-is the TDD cycle question.
+**The folklore shortfall closed here, and this is why.** `security` finished
+with 9 folklore rows against 40 questions and `system_design` with 6, because a
+findings-only pass produces none. Aiming two of four queries at practitioner
+*belief* rather than at findings produced five folklore rows in one pass
+(`-31`, `-34`, `-37`, `-38`, `-40`) plus three contested ones. Code quality is
+the richest ground for this in the repo, because most of its practitioner
+literature is assertion: SOLID, design patterns and Clean Code are all argued
+rather than measured, and the measurement that exists disagrees with them.
+Later areas should copy the query shape, not the topic.
 
-**Grade second:** `code_quality-10` through `code_quality-14` (code smells) and
-`code_quality-15` through `code_quality-19` (refactoring). Sources here are
-strong on citation count and venue (Palomba, Khomh, Tufano, Bavota, Kim), and
-the claims are mutually qualifying rather than mutually reinforcing — 10 vs 11,
-15 vs 16, 17 vs 18 — so L2 must decide each on its own evidence rather than
-grading the cluster.
+**What is now keyable.** Twenty `strong` and `moderate` claims sit uncovered,
+which is more than two tiers can absorb. The three in-scope tiers hold 30
+questions and every one of them is a definitional "What is X?" item, so
+conversion is a total replacement rather than a supplement.
 
-**Weakest sourcing, treat with caution:** `code_quality-29` rests on [40] (a
-0-citation 2026 conference paper) and [41] (well-cited but a 21-participant
-lines-of-code-added/deleted proxy). It should not be graded above `moderate`
-without corroboration, and it may be the wrong area for it — AI-assisted
-development is arguably a `devops` or new-area concern.
+**Still not reached, and worth a query each at L3:**
 
-**What these seven queries did not reach, and should be targeted next:**
-
-- **Design principles as claims.** Nothing was asked about SOLID, DRY/YAGNI,
-  Law of Demeter, tell-don't-ask, CQS or connascence as *practices with
-  outcomes*. This is the single largest gap, because 12 of the 30 in-scope
-  questions are definitions of exactly these. `code_quality-27` is the closest
-  thing to evidence and it is about metrics, not principles.
-- **Cyclomatic complexity as a maintainability predictor beyond size** —
-  `software_craftsperson.ts#8` asserts it matters; nothing here supports or
-  contradicts that independent of LOC.
-- ~~**Coverage thresholds and mutation testing**~~ — **resolved 2026-08-22:
-  these belong to `software_testing`, not here.** `clean_coder.ts#9`,
-  `principal_engineer.ts#6` and `principal_engineer.ts#10` rest on claims about
-  what coverage does and does not measure; those claims are now
-  `software_testing-06` through `software_testing-13` in
-  `docs/research/practice/software_testing.md`. This area should not spend
-  queries on them, and the L4 pass here must assess those three questions
-  against that ledger rather than this one.
+- **DRY, YAGNI, Law of Demeter, tell-don't-ask, connascence.** The SOLID query
+  returned nothing on any of them. `-37` covers SOLID only; the others stay
+  ungraded rather than graded `unsupported`, because nothing was asked.
 - **Legacy-code practice** — seams, characterisation testing, Strangler Fig and
-  the Mikado Method (`principal_engineer.ts#1,3,5,8`) are four questions with no
-  claim behind them at all.
-- **Design patterns** — `software_craftsperson.ts#3,5,7` test Strategy,
-  Decorator and Observer. Whether pattern use predicts any quality outcome went
-  unasked.
+  the Mikado Method (`principal_engineer.ts#1,3,5,8`). Four questions with no
+  claim behind them, unchanged from pass 1.
+- **Comment *conventions*** as distinct from comment presence. `-26` is
+  contested on whether comments help at all; nothing addresses Javadoc, TODO
+  hygiene, or the "a comment is a failure to express intent in code" assertion,
+  which is the strongest remaining folklore candidate in this area.
+- **DRY against the measured cost of duplication.** Duplicated-code studies
+  exist and were not reached by any of the eleven queries above.
 
-**Question mapping (defer to L4, but the shape is already visible):** all 30
-in-scope questions are "What is X?" definitional items. Not one of them keys a
-claim in this ledger. The L4 pass will be a near-total rewrite recommendation
-rather than a spot-check, and step 6 authoring should expect to displace rather
-than supplement.
+~~**Coverage thresholds and mutation testing**~~ — **resolved 2026-08-22: these
+belong to `software_testing`.** `clean_coder.ts#9`, `principal_engineer.ts#6`
+and `principal_engineer.ts#10` rest on `software_testing-06` through `-13`. The
+authoring pass here must assess those three against that ledger, not this one.
 
 **Validator note:** `countQuestions` in `validate-ledger.mjs` hard-excludes
 `rookie.ts` only. This area's entry tier is `code_reviewer.ts` (mmr 250), which
-the validator will happily accept as a question target. Before any L4 or
-authoring pass records a `Questions` reference, that exclusion needs
-generalising — the same generalisation `software_testing` will need for
-`junior_tester.ts`.
+is deliberately absent from the `Banks:` line above and so cannot carry a
+reference; the exclusion does not need generalising as long as `Banks:` stays
+authoritative.
 
 ## Sources
 
@@ -162,3 +162,30 @@ generalising — the same generalisation `software_testing` will need for
 39. [Replicated Case Studies for Investigating Quality Factors in Object-Oriented Designs](https://consensus.app/papers/details/cfe782ff77315986af5f80bb817e78dc/?utm_source=claude_desktop) (L. Briand et al., 2001, 195 citations, Empirical Software Engineering, DOI: 10.1023/a:1009815306478)
 40. [Vibe Coding and its Quality Implication: An Empirical Study of AI-Native Development Practices on Software Reliability](https://consensus.app/papers/details/cdd6e65038555f2cb99f0ed56191ebb8/?utm_source=claude_desktop) (Somasundaraprabhu Suryanarayanan, 2026, 0 citations, ICICI 2026, DOI: 10.1109/icici68773.2026.11581171)
 41. [Is GitHub Copilot a Substitute for Human Pair-programming? An Empirical Study](https://consensus.app/papers/details/3902cb4af62d57c2b4293606f7628304/?utm_source=claude_desktop) (Saki Imai, 2022, 208 citations, ICSE-Companion 2022, DOI: 10.1145/3510454.3522684)
+42. [Evaluating Code Readability and Legibility: An Examination of Human-centric Studies](https://consensus.app/papers/details/141d1a2754ff50f086c52d14c62c3e59/?utm_source=claude_desktop) (Delano Oliveira et al., 2020, 71 citations, ICSME 2020, DOI: 10.1109/icsme46990.2020.00041)
+43. [An eye tracking study assessing source code readability rules for program comprehension](https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop) (Kang-il Park et al., 2024, 11 citations, Empirical Software Engineering, DOI: 10.1007/s10664-024-10532-x)
+44. [An Empirical Study Assessing Source Code Readability in Comprehension](https://consensus.app/papers/details/daf3cb306ec3520eaf1b1a7fb3b93f1c/?utm_source=claude_desktop) (John Johnson et al., 2019, 42 citations, ICSME 2019, DOI: 10.1109/icsme.2019.00085)
+45. [Clean and Dirty Code Comprehension by Eye-tracking Based Evaluation using GP3 Eye Tracker](https://consensus.app/papers/details/ab54ed9d07215bc48e1863b2e6f9c808/?utm_source=claude_desktop) (József Katona, 2021, 31 citations, Acta Polytechnica Hungarica, DOI: 10.12700/aph.18.1.2021.1.6)
+46. [On the comprehensibility of functional decomposition: An empirical study](https://consensus.app/papers/details/2a2b02aea6d6501d95ed567d741ea71a/?utm_source=claude_desktop) (E. Tempero et al., 2024, 8 citations, ICPC 2024, DOI: 10.1145/3643916.3644432)
+47. [Effects of Clean Code on Understandability: An Experiment and Analysis](https://consensus.app/papers/details/0bd89ea2e80f5db9b531c92adee5a449/?utm_source=claude_desktop) (H. Koller, 2016, 6 citations, Unknown Journal)
+48. [Learning a Metric for Code Readability](https://consensus.app/papers/details/af4dacb3cbcd5970aa0ed447652558db/?utm_source=claude_desktop) (Raymond P. L. Buse et al., 2010, 432 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2009.70)
+49. [Assessing code readability in Python programming courses using eye-tracking](https://consensus.app/papers/details/2e39b5b3a4515950a0b289dd14e65c62/?utm_source=claude_desktop) (M. Segedinac et al., 2023, 6 citations, Computer Applications in Engineering Education, DOI: 10.1002/cae.22685)
+50. [Developers talking about code quality](https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop) (J. Börstler et al., 2023, 29 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10381-0)
+51. [Improving Code: The (Mis) Perception of Quality Metrics](https://consensus.app/papers/details/eb48ccc57e5e5d9ba7dae4d292d27eaf/?utm_source=claude_desktop) (Jevgenija Pantiuchina et al., 2018, 64 citations, ICSME 2018, DOI: 10.1109/icsme.2018.00017)
+52. ["I know it when I see it" Perceptions of Code Quality: ITiCSE '17 Working Group Report](https://consensus.app/papers/details/769776da036e5a9ea72bd27c861c8ae7/?utm_source=claude_desktop) (J. Börstler et al., 2018, 61 citations, ITiCSE Working Group Reports, DOI: 10.1145/3174781.3174785)
+53. [How have views on Software Quality differed over time? Research and practice viewpoints](https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop) (Ifeanyi G. Ndukwe et al., 2022, 11 citations, Journal of Systems and Software, DOI: 10.1016/j.jss.2022.111524)
+54. [Improving Source Code Readability: Theory and Practice](https://consensus.app/papers/details/2cd491879e4a55d298b5f3fcd231c8ca/?utm_source=claude_desktop) (Sarah Fakhoury et al., 2019, 70 citations, ICPC 2019, DOI: 10.1109/icpc.2019.00014)
+55. [What improves developer productivity at google? code quality](https://consensus.app/papers/details/6ed1ffbc13c6533da75849d9dbbcb822/?utm_source=claude_desktop) (Lan Cheng et al., 2022, 28 citations, ESEC/FSE 2022, DOI: 10.1145/3540250.3558940)
+56. [On the accuracy of code complexity metrics: A neuroscience-based guideline for improvement](https://consensus.app/papers/details/084bbd86690e5e63a8391b7551ced036/?utm_source=claude_desktop) (Gao Hao et al., 2023, 21 citations, Frontiers in Neuroscience, DOI: 10.3389/fnins.2022.1065366)
+57. [Process Aspects and Social Dynamics of Contemporary Code Review: Insights from Open Source Development and Industrial Practice at Microsoft](https://consensus.app/papers/details/752cda1dcba25c619b0afca4752a5649/?utm_source=claude_desktop) (A. Bosu et al., 2016, 155 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2016.2576451)
+58. [A Controlled Experiment for Evaluating Quality Guidelines on the Maintainability of Object-Oriented Designs](https://consensus.app/papers/details/fb07591e80b75d7eab2d8923db1bbe97/?utm_source=claude_desktop) (L. Briand et al., 2001, 227 citations, IEEE Trans. Software Eng., DOI: 10.1109/32.926174)
+59. [What Do We Know about the Effectiveness of Software Design Patterns?](https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop) (Cheng Zhang et al., 2012, 141 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2011.79)
+60. [Effect of SOLID Design Principles on Quality of Software: An Empirical Assessment](https://consensus.app/papers/details/ebe25a215d2f52bab6d6e343998b5b84/?utm_source=claude_desktop) (Syed Harmeet Singh et al., 2015, 16 citations, Unknown Journal)
+61. [Empirical evidence on the link between object-oriented measures and external quality attributes: a systematic literature review](https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop) (Ronald Jabangwe et al., 2014, 112 citations, Empirical Software Engineering, DOI: 10.1007/s10664-013-9291-7)
+62. [An Empirical Study on Maintainability Index of Software Design Patterns](https://consensus.app/papers/details/e92e48e470f95dd4a977392b02dabcff/?utm_source=claude_desktop) (Mahmoud O. Elish, 2025, 3 citations, IEEE/ACIS SERA 2025, DOI: 10.1109/sera65747.2025.11154571)
+63. [Cyclomatic Complexity and Lines of Code: Empirical Evidence of a Stable Linear Relationship](https://consensus.app/papers/details/e0d7cd8dc0c95f518319ed1b7e7c0756/?utm_source=claude_desktop) (Graylin Jay et al., 2009, 105 citations, J. Softw. Eng. Appl., DOI: 10.4236/jsea.2009.23020)
+64. [A critique of cyclomatic complexity as a software metric](https://consensus.app/papers/details/d4ebdca92b055210963f324ad77c8c2d/?utm_source=claude_desktop) (M. Shepperd, 1988, 271 citations, Softw. Eng. J., DOI: 10.1049/sej.1988.0003)
+65. [Empirical analysis of the relationship between CC and SLOC in a large corpus of Java methods and C functions](https://consensus.app/papers/details/aae8a3165efa5b7e948ccb61d614ba89/?utm_source=claude_desktop) (D. Landman et al., 2016, 54 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.1760)
+66. [An empirical evaluation of the "Cognitive Complexity" measure as a predictor of code understandability](https://consensus.app/papers/details/70aafd5de61e5e9fbca964b896d9f591/?utm_source=claude_desktop) (L. Lavazza et al., 2022, 24 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2022.111561)
+67. [An empirical study on software understandability and its dependence on code characteristics](https://consensus.app/papers/details/46c14e17ca0f5699bbe874453cbbc7da/?utm_source=claude_desktop) (L. Lavazza et al., 2023, 20 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10396-7)
+68. [Predictors of Software Metric Correlation: A Non-parametric Analysis](https://consensus.app/papers/details/88fdd7c88b225316815eb6c4fef9f8bc/?utm_source=claude_desktop) (Daniel Afriyie et al., 2021, 2 citations, IEEE QRS 2021, DOI: 10.1109/qrs54544.2021.00063)

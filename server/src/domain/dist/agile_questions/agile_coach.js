@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const agileCoachQuestions = [
     {
-        question: 'A team deploys once a quarter and asks why that number matters to delivery performance.',
-        a: 'It tells you how many developers are cleared to ship to production',
-        b: 'It tracks how often work is merged into the main branch',
-        c: 'Infrequent deploys mean large batches, which carry more risk each time',
-        d: 'The rate of release stands proxy for the size of each change',
-        e: 'It counts the features shipped each quarter across all the teams',
-        f: 'It gauges pipeline efficiency rather than delivery performance itself',
+        setup: 'A team deploys once a quarter and asks why that number matters to delivery performance.',
+        question: 'What does the interval imply?',
+        a: 'Careful releases',
+        b: 'Stable requirements',
+        c: 'Large batches',
+        d: 'Low demand',
+        e: 'Strong testing',
+        f: 'Mature process',
         mmr: 350,
-        tags: ['DORA', 'Measurement']
+        tags: ['Delivery', 'Flow'],
+        explanation: 'Deploy frequency is a proxy for batch size. Three months of change arriving at once means more that ' +
+            'can go wrong per release, a harder diagnosis when it does, and a longer wait before anyone learns whether the ' +
+            'work was right. What deployment frequency predicts about delivery performance belongs to the devops evidence ' +
+            'base rather than this one, and is mapped there.'
     },
     {
-        question: 'Your DORA lead time looks fine but the Kanban board shows work stuck for days. Why both?',
-        a: 'They are the same measurement given different names by two frameworks',
-        b: 'Lead time covers only the deploy step while cycle time covers every phase',
-        c: 'DORA measures commit to production; the board measures start to done',
-        d: 'One watches the delivery pipeline, the other watches the workflow',
-        e: 'Cycle time comes out shorter than lead time for changes in every team',
-        f: 'DORA lead time includes the customer\'s wait, so it should have caught it',
+        setup: 'Your delivery lead time looks fine but the board shows work stuck for days.',
+        question: 'Why can both be true?',
+        a: 'Measurement error',
+        b: 'Board lag',
+        c: 'Different start points',
+        d: 'Weekend exclusion',
+        e: 'Tool disagreement',
+        f: 'Deliberate gaming',
         mmr: 350,
-        tags: ['DORA', 'Kanban']
+        tags: ['Flow', 'Measurement'],
+        explanation: 'Delivery lead time in the four-metric sense runs from commit to running in production. Board cycle ' +
+            'time runs from when work starts to when it is done. A team can commit and ship quickly while items sit ' +
+            'untouched in a column for days, because the clock the first measure runs has not started yet. Neither is ' +
+            'wrong; they answer different questions and the gap between them is where the waiting lives.'
     },
     {
-        question: 'Retrospectives are polite and nothing real surfaces, though everyone knows the problem. Diagnosis?',
-        a: 'An HR issue, since staff are protected from raising workplace concerns',
-        b: 'The facilitator needs a livelier format to draw the team out',
-        c: 'Low psychological safety — the interpersonal risk is not worth taking',
-        d: 'Nobody is confident that speaking up will go unpunished',
-        e: 'The team lacks an agreement to keep retrospective discussion confidential',
-        f: 'The team is high-performing, and open conflict has naturally disappeared',
+        setup: 'Retrospectives are polite, nothing real surfaces, and everyone already knows the problem.',
+        question: 'What raises the level of reflection?',
+        a: 'More time',
+        b: 'Smaller groups',
+        c: 'Structured formats',
+        d: 'Anonymous notes',
+        e: 'Senior facilitation',
+        f: 'Written agendas',
         mmr: 350,
-        tags: ['Team Health', 'Facilitation']
+        tags: ['Retrospectives', 'Facilitation'],
+        explanation: 'Structured formats, including retrospective games and scaffolding that prompts people to justify a ' +
+            'strategy rather than merely state it, measurably raise the depth of reflection. That matters because holding ' +
+            'the meeting does not produce it on its own. One study of student retrospectives found only about one ' +
+            'statement in eight offered any justification at all. Politeness is a symptom; the format is the lever.'
     },
     {
-        question: 'A sponsor wants a fixed date and scope for a twelve-month programme. What do you cite?',
-        a: 'A risk model mapping probability of failure against elapsed time',
-        b: 'A diagram showing velocity becoming less predictable as teams grow',
-        c: 'The Cone of Uncertainty — estimates narrow only as delivery reveals more',
-        d: 'Estimates made now can be out by a factor of four',
-        e: 'A method for calculating the contingency reserve to hold per phase',
-        f: 'A way of visualising capacity uncertainty during sprint planning',
+        setup: 'A sponsor wants a fixed date and fixed scope for a twelve-month programme.',
+        question: 'What should you tell them?',
+        a: 'Promise convergence',
+        b: 'Add a buffer',
+        c: 'Fix one only',
+        d: 'Re-estimate monthly',
+        e: 'Estimate in hours',
+        f: 'Add more people',
         mmr: 350,
-        tags: ['Estimation', 'Measurement']
+        tags: ['Estimation', 'Delivery'],
+        explanation: 'Fixing date and scope together leaves quality as the only variable that can move, and it is the one ' +
+            'nobody agreed to trade. The comfortable answer, that estimates narrow as delivery reveals more, is exactly ' +
+            'what this ledger records as contested: one line of evidence finds agile estimation accuracy does not improve ' +
+            'over time. Promising convergence is therefore a weaker position than it feels, which is why it is not the key.'
     },
     {
-        question: 'A team says its blocker is "we do not trust each other." Is that an impediment to remove?',
-        a: 'Yes — the Scrum Master should remove it as they would any other blocker',
-        b: 'No, because impediments are technical and this is a people problem',
-        c: 'No: an impediment is an external blocker, this is a behavioural pattern',
-        d: 'One gets cleared away, the other has to be coached over time',
-        e: 'No, because impediments belong to the Scrum Master and this to HR',
-        f: 'Yes, but it should be escalated upward rather than handled in the team',
+        setup: 'A team says its blocker is that the members do not trust each other.',
+        question: 'What kind of problem is it?',
+        a: 'External blocker',
+        b: 'Technical blocker',
+        c: 'Behavioural pattern',
+        d: 'Process gap',
+        e: 'Tooling gap',
+        f: 'Resourcing gap',
         mmr: 350,
-        tags: ['Scrum', 'Team Health']
+        tags: ['Facilitation', 'Team Dynamics'],
+        explanation: 'An impediment is something outside the team that blocks it and can be cleared by someone with the ' +
+            'authority to clear it. Distrust is a pattern inside the team, and treating it as a ticket to be escalated is ' +
+            'how it hardens. It is worked on rather than removed, over time and by the team. This is a distinction of ' +
+            'definition rather than a research finding, and no claim in this ledger measures it.'
     },
     {
-        question: 'One band on your cumulative flow diagram keeps widening while the others stay thin. Meaning?',
-        a: 'The count of bugs introduced is outpacing the count being fixed',
-        b: 'The sprint is forecast to complete later than originally planned',
-        c: 'Work arrives at that stage faster than it leaves — a bottleneck',
-        d: 'Items are piling up in the stage whose band keeps growing',
-        e: 'Cumulative points completed across the release are still rising',
-        f: 'Planned and actual delivery dates are diverging across recent sprints',
+        setup: 'One band on your cumulative flow diagram keeps widening while the others stay thin.',
+        question: 'What does the widening band mean?',
+        a: 'A fast stage',
+        b: 'An idle stage',
+        c: 'A bottleneck',
+        d: 'A staffing gap',
+        e: 'A tooling fault',
+        f: 'A reporting error',
         mmr: 350,
-        tags: ['Kanban', 'Flow']
+        tags: ['Kanban', 'Flow'],
+        explanation: 'The band grows because work arrives at that stage faster than it leaves, so the queue in front of it ' +
+            'builds. Making that visible is the point of the diagram, and work visibility is one of the Kanban benefits ' +
+            'carrying the most empirical confidence, alongside flow, lead time and productivity. Note the limit of that ' +
+            'confidence: Kanban research is largely descriptive, and negative results are essentially absent from it.'
     },
     {
-        question: 'A team boasts of a 2% change failure rate but takes a day to recover. What is the picture?',
-        a: 'One counts deployment errors, the other measures developer response time',
-        b: 'Both are stability metrics capturing the same underlying phenomenon',
-        c: 'They rarely break production, but when they do the impact runs long',
-        d: 'Failure is rare and recovery is slow — two separate stability problems',
-        e: 'MTTR covers infrastructure only, so it does not reflect their deployments',
-        f: 'Change failure rate belongs to security and MTTR to the SRE team',
+        setup: 'A team boasts of a two percent change failure rate but takes a day to recover.',
+        question: 'What does that pair describe?',
+        a: 'Uniformly strong',
+        b: 'Rare, long outages',
+        c: 'Frequent short outages',
+        d: 'Uniformly weak',
+        e: 'Untrustworthy data',
+        f: 'Nothing meaningful',
         mmr: 350,
-        tags: ['DORA', 'Measurement']
+        tags: ['Delivery', 'Measurement'],
+        explanation: 'They rarely break production and pay heavily when they do. The two measures answer different ' +
+            'questions, which is why the four are read together rather than singly: a team can look excellent on one and ' +
+            'expose the business badly on another. What the pairing predicts about outcomes sits in the devops evidence ' +
+            'base, not this one.'
     },
     {
-        question: 'What are the five dysfunctions of a team (Lencioni) and how do they affect agile delivery?',
-        a: 'Technical debt, poor tooling, unclear requirements, slow feedback, weak leadership',
-        b: 'Communication failure, missed deadlines, scope creep, overspend and low morale',
-        c: 'Absence of trust, fear of conflict, weak commitment, no accountability, ignored results',
-        d: 'A pyramid where each dysfunction undermines the one above it',
-        e: 'Five anti-patterns specific to distributed teams collaborating remotely',
-        f: 'A model for diagnosing the performance of individuals within a team',
+        setup: 'A colleague argues that a team lacking trust will still deliver if the process is followed.',
+        question: 'What sits at the base?',
+        a: 'Accountability',
+        b: 'Commitment',
+        c: 'Trust',
+        d: 'Results',
+        e: 'Conflict',
+        f: 'Process',
         mmr: 350,
-        tags: ['Team Health', 'Fundamentals']
+        tags: ['Team Dynamics', 'Facilitation'],
+        explanation: 'The model stacks: absence of trust makes people avoid conflict, avoided conflict produces weak ' +
+            'commitment, weak commitment removes accountability, and without accountability results are ignored. Trust sits ' +
+            'at the base, so process discipline higher up cannot substitute for it. This is a widely used practitioner ' +
+            'framework rather than a measured finding, and this ledger records no claim that tests it.'
     },
     {
-        question: 'A team keeps pulling in stories nobody understands, then stalls mid-sprint. What is absent?',
-        a: 'Nothing — the two definitions cover the same ground at different times',
-        b: 'A Product Owner willing to set the standard for the development team',
-        c: 'A Definition of Ready, gating what may be pulled into a sprint at all',
-        d: 'An entry condition to match the exit condition they already have',
-        e: 'A rule applying to epics, as distinct from individual user stories',
-        f: 'A mandatory artefact, since only the Definition of Done is optional',
+        setup: 'A team keeps pulling in stories nobody understands, then stalls mid-sprint.',
+        question: 'What is absent?',
+        a: 'Sprint goal',
+        b: 'Story owner',
+        c: 'Readiness criteria',
+        d: 'Done criteria',
+        e: 'Risk register',
+        f: 'Capacity plan',
         mmr: 350,
-        tags: ['Scrum', 'Facilitation']
+        tags: ['Scrum', 'Requirements'],
+        explanation: 'A Definition of Ready gates what may be pulled into a sprint at all, so an item nobody understands ' +
+            'does not get committed to in the first place. The Definition of Done is the closest wrong answer and sits at ' +
+            'the other end: it decides when work may leave, not when it may enter. Whether a Definition of Ready changes ' +
+            'delivery outcomes is a named gap here, so the reasoning is mechanical rather than evidential.'
     },
     {
-        question: 'You need to order sixty roadmap items nobody has analysed. Points would take days. Alternative?',
-        a: 'Derive the sprint capacity from the size of the team instead',
-        b: 'Rank the developers by output and weight their estimates accordingly',
-        c: 'T-shirt sizing — rough relative buckets, enough to order without precision',
-        d: 'Group them quickly when ordering matters more than accuracy',
-        e: 'A Kanban-only method for items that resist being split into stories',
-        f: 'Accept that estimate accuracy is determined by how large the team is',
+        setup: 'You need to order sixty roadmap items nobody has analysed, and points would take days.',
+        question: 'What does the evidence say about alternatives?',
+        a: 'Poker is best',
+        b: 'Buckets are best',
+        c: 'Methods perform alike',
+        d: 'Affinity is worst',
+        e: 'Poker is worst',
+        f: 'Buckets are worst',
         mmr: 350,
-        tags: ['Estimation', 'Flow']
+        tags: ['Estimation', 'Measurement'],
+        explanation: 'Planning Poker, the Bucket System and Affinity Estimation do not differ meaningfully in the accuracy ' +
+            'they produce, so for sixty unanalysed items the right criterion is speed rather than method loyalty. Rough ' +
+            'relative buckets get the ordering you need without pretending to a precision nobody has yet. Choosing on ' +
+            'accuracy grounds here is choosing on a difference the measurements do not find.'
     }
 ];
 exports.default = agileCoachQuestions;

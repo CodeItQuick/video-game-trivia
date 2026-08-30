@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing
+// Areas included: software_testing, security, system_design, agile, devops
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -13,6 +13,199 @@ exports.citationsByStem = void 0;
  * keeps this honest when a stem is reworded.
  */
 exports.citationsByStem = {
+    "How certain is the mirroring?": [
+        {
+            "area": "agile",
+            "claimId": "agile-45",
+            "claim": "The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Conway's Law Revisited: The Evidence for a Task-Based Perspective",
+                    "url": "https://consensus.app/papers/details/5e50db105dda5d06884bb5632264ee61/?utm_source=claude_desktop",
+                    "authors": "Irwin Kwan et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "How did behaviour change compare?": [
+        {
+            "area": "security",
+            "claimId": "security-19",
+            "claim": "Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Assessing the effect of cybersecurity training on End-users: A Meta-analysis",
+                    "url": "https://consensus.app/papers/details/82ab1ab494dc540ab449354762cf60b1/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How did measured reuse respond?": [
+        {
+            "area": "security",
+            "claimId": "security-31",
+            "claim": "Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Let's Go in for a Closer Look: Observing Passwords in Their Natural Habitat",
+                    "url": "https://consensus.app/papers/details/a70f8c73c2c851529472c75950d8d7f8/?utm_source=claude_desktop",
+                    "authors": "Sarah Pearman et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How did the two answers compare?": [
+        {
+            "area": "security",
+            "claimId": "security-02",
+            "claim": "The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Security in agile software development: A practitioner survey",
+                    "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
+                    "authors": "Kalle Rindell et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How do mature teams actually split?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-50",
+            "claim": "Splitting a monolith along business capabilities is what successful teams do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How do their change patterns differ?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How far apart was throughput?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "How long does one alarm take?": [
+        {
+            "area": "security",
+            "claimId": "security-37",
+            "claim": "False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+                    "url": "https://consensus.app/papers/details/55adca2d59fc54fa81e92099ec30fcea/?utm_source=claude_desktop",
+                    "authors": "Xueying Du et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "Mitigating False Positive Static Analysis Warnings: Progress, Challenges, and Opportunities",
+                    "url": "https://consensus.app/papers/details/1255de1af4575f33a42c1789e476740a/?utm_source=claude_desktop",
+                    "authors": "Zhaoqiang Guo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many companies still required it?": [
+        {
+            "area": "security",
+            "claimId": "security-33",
+            "claim": "Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Evolution of Password Expiry in Companies: Measuring the Adoption of Recommendations by the German Federal Office for Information Security",
+                    "url": "https://consensus.app/papers/details/dd45e9034fd752ed92a3e2dd9e392a34/?utm_source=claude_desktop",
+                    "authors": "Eva Gerlitz et al.",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How many JUnit test classes carry at least one smell?": [
         {
             "area": "software_testing",
@@ -48,6 +241,89 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
                     "authors": "L. Martins et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many real vulnerabilities do scanners miss?": [
+        {
+            "area": "security",
+            "claimId": "security-34",
+            "claim": "Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "An empirical study on the effectiveness of static C code analyzers for vulnerability detection",
+                    "url": "https://consensus.app/papers/details/d949a357f8f35adfb99fdd50dcdf98b0/?utm_source=claude_desktop",
+                    "authors": "Stephan Lipp et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java",
+                    "url": "https://consensus.app/papers/details/ee7e48980c0853f4beaf9666d93b4fef/?utm_source=claude_desktop",
+                    "authors": "Kaixuan Li et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 32,
+                    "title": "On the capability of static code analysis to detect security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
+                    "authors": "K. Goseva-Popstojanova et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "How much throughput does that cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How often does the warning describe it?": [
+        {
+            "area": "security",
+            "claimId": "security-38",
+            "claim": "Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "An Empirical Study of Static Analysis Tools for Secure Code Review",
+                    "url": "https://consensus.app/papers/details/3d2ace70aa3d507eb2c93d78e4904842/?utm_source=claude_desktop",
+                    "authors": "Wachiraphan Charoenwet et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -118,6 +394,126 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What actually raises detection eightfold?": [
+        {
+            "area": "security",
+            "claimId": "security-42",
+            "claim": "Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Less is More: Supporting Developers in Vulnerability Detection during Code Review",
+                    "url": "https://consensus.app/papers/details/2cc85dc537625b55892839147a065072/?utm_source=claude_desktop",
+                    "authors": "Larissa Braz et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What actually triggers refactoring?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What affects agility more?": [
+        {
+            "area": "agile",
+            "claimId": "agile-07",
+            "claim": "No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "What Makes Agile Software Development Agile?",
+                    "url": "https://consensus.app/papers/details/0b998031fef7528c816de75168fdbf49/?utm_source=claude_desktop",
+                    "authors": "M. Kuhrmann et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What causes appear most often?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What change strengthens passwords most?": [
+        {
+            "area": "security",
+            "claimId": "security-28",
+            "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Designing Password Policies for Strength and Usability",
+                    "url": "https://consensus.app/papers/details/a2c3c8622e49552e81930d6325acc668/?utm_source=claude_desktop",
+                    "authors": "Richard Shay et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 29,
+                    "title": "Of passwords and people: measuring the effect of password-composition policies",
+                    "url": "https://consensus.app/papers/details/1d2a5ef5118255ba8a45a84333f3f756/?utm_source=claude_desktop",
+                    "authors": "Saranga Komanduri et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-55",
+            "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What combines with that?": [
         {
             "area": "software_testing",
@@ -134,6 +530,170 @@ exports.citationsByStem = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "What debt do practitioners report most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-51",
+            "claim": "Loose coupling means a microservice system avoids architectural technical debt",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What decides the payoff?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did Chromium data show?": [
+        {
+            "area": "security",
+            "claimId": "security-43",
+            "claim": "Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "An empirical investigation of socio-technical code review metrics and security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/f6f55eb3001c5e79842a52f22150f282/?utm_source=claude_desktop",
+                    "authors": "Andrew Meneely et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did comparison of variants find?": [
+        {
+            "area": "security",
+            "claimId": "security-47",
+            "claim": "The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "An empirical investigation into human judgments of security threats",
+                    "url": "https://consensus.app/papers/details/9bdab9d4f9775172a0f0817896d4171b/?utm_source=claude_desktop",
+                    "authors": "W. Mbaka",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did controlled review experiments show?": [
+        {
+            "area": "security",
+            "claimId": "security-44",
+            "claim": "No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "An Empirical Study on the Effectiveness of Security Code Review",
+                    "url": "https://consensus.app/papers/details/402474bfff965e1c8e1af2eebaf31c39/?utm_source=claude_desktop",
+                    "authors": "A. Edmundson et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What did head-to-head evaluation find?": [
+        {
+            "area": "security",
+            "claimId": "security-35",
+            "claim": "Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50%",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the capability of static code analysis to detect security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
+                    "authors": "K. Goseva-Popstojanova et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did large-scale measurement find?": [
+        {
+            "area": "security",
+            "claimId": "security-25",
+            "claim": "Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "The security of modern password expiration: an algorithmic framework and empirical analysis",
+                    "url": "https://consensus.app/papers/details/922c2bacd15c50a4a2e3036476afaf32/?utm_source=claude_desktop",
+                    "authors": "Yinqian Zhang et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 42,
+                    "title": "Quantifying the security advantage of password expiration policies",
+                    "url": "https://consensus.app/papers/details/e7c7af3f68d959d1a083a9d5783fd695/?utm_source=claude_desktop",
+                    "authors": "Sonia Chiasson et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 43,
+                    "title": "Revisiting password rules: facilitating human management of passwords",
+                    "url": "https://consensus.app/papers/details/eb1d51ba9e2459049eb7db1df58745a2/?utm_source=claude_desktop",
+                    "authors": "L. Zhang-Kennedy et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-49",
+            "claim": "Requiring users to change their passwords periodically improves account security",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did measurement of real developers show?": [
@@ -154,6 +714,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did reviews of measured outcomes report?": [
+        {
+            "area": "security",
+            "claimId": "security-20",
+            "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "A Systematic Review of Residual Risk in Cybersecurity Awareness Training",
+                    "url": "https://consensus.app/papers/details/42d94ee1679053b7965842977a012fcc/?utm_source=claude_desktop",
+                    "authors": "Venkat Laxmi Sateesh Nutulapati",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did successful teams build first?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-42",
+            "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did the controlled comparison find?": [
         {
             "area": "software_testing",
@@ -170,6 +766,143 @@ exports.citationsByStem = {
                     "year": 2007
                 }
             ]
+        }
+    ],
+    "What did the trial measure?": [
+        {
+            "area": "security",
+            "claimId": "security-22",
+            "claim": "Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Effectiveness of and user preferences for security awareness training methodologies",
+                    "url": "https://consensus.app/papers/details/71d7799963cf568c9895010842cffd05/?utm_source=claude_desktop",
+                    "authors": "Kai Florian Tschakert et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do adoption surveys show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-52",
+            "claim": "Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Empirical Study of Agile Software Development Methodologies: A Comparative Analysis",
+                    "url": "https://consensus.app/papers/details/0aea1cad42d151ca828da1952ac24df4/?utm_source=claude_desktop",
+                    "authors": "G. Matharu et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do agile teams mostly use?": [
+        {
+            "area": "agile",
+            "claimId": "agile-17",
+            "claim": "Expert-based estimation — planning poker, analogy and expert judgement — remains the most frequently used approach in agile, with story points the dominant size metric",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "An Update on Effort Estimation in Agile Software Development: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/5ea735a8094057489ca235eb34dd73e7/?utm_source=claude_desktop",
+                    "authors": "M. Fernández-Diego et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 23,
+                    "title": "Effort estimation in agile software development: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/15ecb74d00505aef90076261f2d41a05/?utm_source=claude_desktop",
+                    "authors": "M. Usman et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 24,
+                    "title": "Effort estimation in agile software development: a survey on the state of the practice",
+                    "url": "https://consensus.app/papers/details/1643717fd47654b799fa30b15668caef/?utm_source=claude_desktop",
+                    "authors": "M. Usman et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do case studies observe?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do critics of CAP argue?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What do industrial systems show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-49",
+            "claim": "Microservices let each team choose its own language and database, and teams do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What do measured project suites show?": [
@@ -203,6 +936,56 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do practitioners report instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do production systems do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
+                }
+            ]
         }
     ],
     "What do the accumulated studies find?": [
@@ -248,6 +1031,68 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do toggles cost?": [
+        {
+            "area": "devops",
+            "claimId": "devops-17",
+            "claim": "Adopting feature toggles reduces average merge effort but increases the average total time needed to fix defects",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "How the adoption of feature toggles affects branch merges and defects in open-source projects?",
+                    "url": "https://consensus.app/papers/details/98842ce0b07d50d0994f9b9a602030e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Smil Prutchi et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 7,
+                    "title": "How the adoption of feature toggles correlates with branch merges and defects in open‐source projects?",
+                    "url": "https://consensus.app/papers/details/353450cd63665fbb9ed500eafce95539/?utm_source=claude_desktop",
+                    "authors": "Eduardo Smil Prutchi et al.",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-18",
+            "claim": "Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent",
+            "grade": "moderate",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Feature Toggles: Practitioner Practices and a Case Study",
+                    "url": "https://consensus.app/papers/details/b3f2d5f0090c5a12bb3de14281d80f78/?utm_source=claude_desktop",
+                    "authors": "Md Tajmilur Rahman et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 34,
+                    "title": "On the Removal of Feature Toggles",
+                    "url": "https://consensus.app/papers/details/d85f8ed9a0e35aae9f0742db9a59a1ca/?utm_source=claude_desktop",
+                    "authors": "J. Hoyos et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Feature Toggle Dynamics in Large-Scale Systems: Prevalence, Growth, Lifespan, and Benchmarking",
+                    "url": "https://consensus.app/papers/details/455d1b78018e5ffaa5c9dfba31864689/?utm_source=claude_desktop",
+                    "authors": "Xhevahire Tërnava",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Feature toggles as code: Heuristics and metrics for structuring feature toggles",
+                    "url": "https://consensus.app/papers/details/d38d5ae612e75616bf71d6155b751326/?utm_source=claude_desktop",
+                    "authors": "Rezvan Mahdavi-Hezaveh et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What do you need to know first?": [
         {
             "area": "software_testing",
@@ -279,6 +1124,132 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does a WIP limit do?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does accumulated debt affect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does adding a second analyser cost?": [
+        {
+            "area": "security",
+            "claimId": "security-36",
+            "claim": "Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "An empirical study on the effectiveness of static C code analyzers for vulnerability detection",
+                    "url": "https://consensus.app/papers/details/d949a357f8f35adfb99fdd50dcdf98b0/?utm_source=claude_desktop",
+                    "authors": "Stephan Lipp et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java",
+                    "url": "https://consensus.app/papers/details/ee7e48980c0853f4beaf9666d93b4fef/?utm_source=claude_desktop",
+                    "authors": "Kaixuan Li et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does adoption usually look like?": [
+        {
+            "area": "agile",
+            "claimId": "agile-58",
+            "claim": "Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 86,
+                    "title": "Scaling Agile across the Global Organization: An Early Stage Industrial SAFe Self-Assessment",
+                    "url": "https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop",
+                    "authors": "M. Razzak et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does an unusable policy actually cost?": [
+        {
+            "area": "security",
+            "claimId": "security-32",
+            "claim": "Unusable password policies impose measurable productivity costs and drive users into insecure workarounds",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "The true cost of unusable password policies: password use in the wild",
+                    "url": "https://consensus.app/papers/details/e6dd7f689dfe5139a1c0250121dea01b/?utm_source=claude_desktop",
+                    "authors": "P. Inglesant et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 44,
+                    "title": "The compliance budget: managing security behaviour in organisations",
+                    "url": "https://consensus.app/papers/details/4c18bccb45dd5a28ba1cfb284139e793/?utm_source=claude_desktop",
+                    "authors": "A. Beautement et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 45,
+                    "title": "Why we hate IT: two surveys on pre-generated and expiring passwords in an academic setting",
+                    "url": "https://consensus.app/papers/details/71911f5b957a56afa8c1200b3dd45874/?utm_source=claude_desktop",
+                    "authors": "Michael Farcasin et al.",
+                    "year": 2015
+                }
+            ]
         }
     ],
     "What does Arrange-Act-Assert fix here?": [
@@ -345,6 +1316,304 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does explicit partition handling allow?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-44",
+            "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does holding them not guarantee?": [
+        {
+            "area": "agile",
+            "claimId": "agile-25",
+            "claim": "Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Reflection in Agile Retrospectives",
+                    "url": "https://consensus.app/papers/details/d66b441a04e75c2389ca716ead806073/?utm_source=claude_desktop",
+                    "authors": "Yanti Andriyani et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does its feedback mostly address?": [
+        {
+            "area": "security",
+            "claimId": "security-48",
+            "claim": "General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "GitHub's Copilot Code Review: Can AI Spot Security Flaws Before You Commit?",
+                    "url": "https://consensus.app/papers/details/0c81e1e0c31f5ba79316347ea8087252/?utm_source=claude_desktop",
+                    "authors": "A. Amro et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does modular maintenance shift?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does restructuring require to work?": [
+        {
+            "area": "agile",
+            "claimId": "agile-40",
+            "claim": "In a large-scale transformation, team interchangeability can be limited and specialisation may be required; without a common framework and sufficient training and coaching, the implementation lacks common direction",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Large-scale agile transformation at Ericsson: a case study",
+                    "url": "https://consensus.app/papers/details/3f3fe545a09855f79c5361c27b0c222b/?utm_source=claude_desktop",
+                    "authors": "M. Paasivaara et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does SAFe most reliably deliver?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does Scrum success depend on?": [
+        {
+            "area": "agile",
+            "claimId": "agile-13",
+            "claim": "Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Mastering scrum with a focus on team maturity and key components of scrum",
+                    "url": "https://consensus.app/papers/details/f0c1a2c9c9da5b69bdfee68c989d9e24/?utm_source=claude_desktop",
+                    "authors": "M. Kadenic et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does self-service buy them?": [
+        {
+            "area": "devops",
+            "claimId": "devops-14",
+            "claim": "In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Psychological Safety in Agile Software Development Teams: Work Design Antecedents and Performance Consequences",
+                    "url": "https://consensus.app/papers/details/9e975470d49550848f79e955dbb60582/?utm_source=claude_desktop",
+                    "authors": "M. Buvik et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Psychological safety in software workplaces: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop",
+                    "authors": "Beatriz Santana et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does shortening it trade against?": [
+        {
+            "area": "devops",
+            "claimId": "devops-22",
+            "claim": "Reducing continuous-integration build duration and reducing build breakage can trade off against each other",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Studying the Interplay Between the Durations and Breakages of Continuous Integration Builds",
+                    "url": "https://consensus.app/papers/details/50cc2dc0ba10571fbadd04bdb6434e9b/?utm_source=claude_desktop",
+                    "authors": "T. A. Ghaleb et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 46,
+                    "title": "Uncovering the Benefits and Challenges of Continuous Integration Practices",
+                    "url": "https://consensus.app/papers/details/d8b765ef358f59708eee6a3a606ee9d9/?utm_source=claude_desktop",
+                    "authors": "Omar Elazhary et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does that budget miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that cost the team?": [
+        {
+            "area": "agile",
+            "claimId": "agile-49",
+            "claim": "Team autonomy and agile communication contribute to psychological empowerment, which produces innovative team behaviour, which in turn affects project performance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Agile practices and performance: Examining the role of psychological empowerment",
+                    "url": "https://consensus.app/papers/details/e4493a0cf78b5774b5b9fd2c05600fce/?utm_source=claude_desktop",
+                    "authors": "Mohsin Malik et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does that count overstate?": [
+        {
+            "area": "security",
+            "claimId": "security-12",
+            "claim": "A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Toward effective secure code reviews: an empirical study of security-related coding weaknesses",
+                    "url": "https://consensus.app/papers/details/e87b4a26705f576bba777e403bdb4ffa/?utm_source=claude_desktop",
+                    "authors": "Wachiraphan Charoenwet et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 47,
+                    "title": "Security Defect Detection via Code Review: A Study of the OpenStack and Qt Communities",
+                    "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Yu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does that mismatch produce?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that number actually count?": [
         {
             "area": "software_testing",
@@ -378,6 +1647,42 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does that ordering miss?": [
+        {
+            "area": "security",
+            "claimId": "security-15",
+            "claim": "Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that predict about culture?": [
+        {
+            "area": "security",
+            "claimId": "security-09",
+            "claim": "Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Measuring Secure Coding Practice and Culture: A Finger Pointing at the Moon is not the Moon",
+                    "url": "https://consensus.app/papers/details/3d29c6c62d75501b955ef1d3bbef8849/?utm_source=claude_desktop",
+                    "authors": "Ita Ryan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What does that suite look like six months on?": [
         {
             "area": "software_testing",
@@ -391,6 +1696,333 @@ exports.citationsByStem = {
                     "title": "Mock objects for testing java systems",
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the audit result tell you?": [
+        {
+            "area": "security",
+            "claimId": "security-10",
+            "claim": "Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Security versus Compliance: An Empirical Study of the Impact of Industry Standards Compliance on Application Security",
+                    "url": "https://consensus.app/papers/details/384010011d4c517592ae0d118bde391b/?utm_source=claude_desktop",
+                    "authors": "H. Stewart",
+                    "year": 2022
+                },
+                {
+                    "n": 38,
+                    "title": "Mandatory Standards and Organizational Information Security",
+                    "url": "https://consensus.app/papers/details/89b52e1ad749582a956e07678b1e482a/?utm_source=claude_desktop",
+                    "authors": "Chul-Ho Lee et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 39,
+                    "title": "Health-Care Security Strategies for Data Protection and Regulatory Compliance",
+                    "url": "https://consensus.app/papers/details/60c9e9aa41235726a62d3b0ec54630b6/?utm_source=claude_desktop",
+                    "authors": "Juhee Kwon et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 40,
+                    "title": "Beyond the Firewall: A Critical Analysis of Payment Card Industry Data Security Standard",
+                    "url": "https://consensus.app/papers/details/48111f7466465e51b7ac4fabcda295d0/?utm_source=claude_desktop",
+                    "authors": "Faith Tinonetsana et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Examining Differences between Companies that are Compliant and Have Experienced a Data Breach",
+                    "url": "https://consensus.app/papers/details/7a103834253958c7855922951dd8154b/?utm_source=claude_desktop",
+                    "authors": "É. David",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-50",
+            "claim": "Passing a security compliance audit means the system is secure",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does the comparison evidence show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-43",
+            "claim": "Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Comparing Methods for Large-Scale Agile Software Development: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/b8499e5b9939500c9e6312159b24d89d/?utm_source=claude_desktop",
+                    "authors": "Henry Edison et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the evidence base contain?": [
+        {
+            "area": "security",
+            "claimId": "security-41",
+            "claim": "No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Multivocal Literature Review on the Effectiveness of Security Threat Modeling",
+                    "url": "https://consensus.app/papers/details/2ac266a09c515457ade3405a67d8a294/?utm_source=claude_desktop",
+                    "authors": "Anh-Duy Tran et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-54",
+            "claim": "Threat modelling has been shown to reduce vulnerabilities in shipped software",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does the evidence favour?": [
+        {
+            "area": "devops",
+            "claimId": "devops-06",
+            "claim": "Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Branching Strategies for Developing New Features within the Context of Continuous Delivery",
+                    "url": "https://consensus.app/papers/details/98e56c41101b5c2ca31eaf62f6bc0205/?utm_source=claude_desktop",
+                    "authors": "K. Schneid",
+                    "year": 2017
+                },
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-20",
+            "claim": "Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does the evidence report?": [
+        {
+            "area": "devops",
+            "claimId": "devops-02",
+            "claim": "Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Redefining Speed and Stability: A Meta Analysis of CI/CD Performance through DORA Metrics",
+                    "url": "https://consensus.app/papers/details/85b4f1c5b7a252599872cdfc13f78f24/?utm_source=claude_desktop",
+                    "authors": "Sugianto Universitas Jayabaya",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "Continuous Deployment at Facebook and OANDA",
+                    "url": "https://consensus.app/papers/details/f0fa2281285553bc801876a3b271eb81/?utm_source=claude_desktop",
+                    "authors": "T. Savor et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Continuous deployment of mobile software at facebook (showcase)",
+                    "url": "https://consensus.app/papers/details/42e1ade6041c5063889e72ddf94efcd5/?utm_source=claude_desktop",
+                    "authors": "Chuck Rossi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 20,
+                    "title": "On the importance of CI/CD practices for database applications",
+                    "url": "https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "Measuring the Benefits of CI/CD Practices for Database Application Development",
+                    "url": "https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 22,
+                    "title": "DevOps Capabilities, Practices, and Challenges: Insights from a Case Study",
+                    "url": "https://consensus.app/papers/details/d908285b5a2e53929c4c3ce19c57598d/?utm_source=claude_desktop",
+                    "authors": "Mali Senapathi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about alternatives?": [
+        {
+            "area": "agile",
+            "claimId": "agile-22",
+            "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Agile Effort Estimation: Comparing the Accuracy and Efficiency of Planning Poker, Bucket System, and Affinity Estimation methods",
+                    "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
+                    "authors": "Marko Pozenel et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the joint session buy?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the literature offer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the widening band mean?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
                     "year": 2018
                 }
             ]
@@ -427,6 +2059,31 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What dominates the literature instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
         }
     ],
     "What explains the green result?": [
@@ -486,6 +2143,70 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What fixes the anchoring?": [
+        {
+            "area": "agile",
+            "claimId": "agile-60",
+            "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "On using planning poker for estimating user stories",
+                    "url": "https://consensus.app/papers/details/74a11f62a54d5733952f39f78744f519/?utm_source=claude_desktop",
+                    "authors": "V. Mahnic et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 55,
+                    "title": "Using planning poker for combining expert estimates in software projects",
+                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 56,
+                    "title": "Combining Estimates with Planning Poker--An Empirical Study",
+                    "url": "https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 57,
+                    "title": "Group Processes in Software Effort Estimation",
+                    "url": "https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 58,
+                    "title": "Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus",
+                    "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
+                    "authors": "T. Gandomani et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What happens past a certain count?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What happens to bugs found?": [
         {
             "area": "software_testing",
@@ -507,6 +2228,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
                     "authors": "Gordon Fraser et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What happens to false positives?": [
+        {
+            "area": "security",
+            "claimId": "security-40",
+            "claim": "Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Comparison of Static Application Security Testing Tools and Large Language Models for Repo-level Vulnerability Detection",
+                    "url": "https://consensus.app/papers/details/fe8b4a17a0965054aa335e67866cab8b/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Large Language Models Versus Static Code Analysis Tools: A Systematic Benchmark for Vulnerability Detection",
+                    "url": "https://consensus.app/papers/details/898b91f3d86f577b964417ea163f6ed7/?utm_source=claude_desktop",
+                    "authors": "Damian Gnieciak et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happens to the cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -599,6 +2370,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the likely bottleneck?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -741,6 +2530,361 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is the worst reported cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What limits that evidence?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What limits the security benefit?": [
+        {
+            "area": "security",
+            "claimId": "security-45",
+            "claim": "Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Security Defect Detection via Code Review: A Study of the OpenStack and Qt Communities",
+                    "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Yu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What makes simulation training work?": [
+        {
+            "area": "security",
+            "claimId": "security-23",
+            "claim": "Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Assessing the Efficacy of Security Awareness Training in Mitigating Phishing Attacks: A Review",
+                    "url": "https://consensus.app/papers/details/8f15fb217be058818a72ff5f9474423e/?utm_source=claude_desktop",
+                    "authors": "2025",
+                    "year": null
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-51",
+            "claim": "Security awareness training changes what employees actually do, not only what they know",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What makes them measurably work?": [
+        {
+            "area": "agile",
+            "claimId": "agile-59",
+            "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The impact of project retrospectives on process improvement initiatives: A case study",
+                    "url": "https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop",
+                    "authors": "D. Hayes et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 74,
+                    "title": "Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning",
+                    "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
+                    "authors": "Alf Magnus Stålesen et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What most commonly blocks adoption?": [
+        {
+            "area": "devops",
+            "claimId": "devops-10",
+            "claim": "Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Challenges Affecting the Successful Adoption of DevOps Practices: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/0a91db543e4c5acaa247b250202e77e9/?utm_source=claude_desktop",
+                    "authors": "Akalanka Nayanajith et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "Management challenges for DevOps adoption within UK SMEs",
+                    "url": "https://consensus.app/papers/details/e77558f54ae25c569a9b6f522e5e7af9/?utm_source=claude_desktop",
+                    "authors": "Stephen D. Jones et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-11",
+            "claim": "DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-12",
+            "claim": "Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Capabilities and Practices in DevOps: A Multivocal Literature Review",
+                    "url": "https://consensus.app/papers/details/de065ff059c35238981ac36e4d81276f/?utm_source=claude_desktop",
+                    "authors": "Ricardo Amaro et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What most predicts transformation success?": [
+        {
+            "area": "agile",
+            "claimId": "agile-37",
+            "claim": "The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Challenges and success factors for large-scale agile transformations: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/09caf9809b345639a8d4ff80e269746e/?utm_source=claude_desktop",
+                    "authors": "Kim-Karol Dikert et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What often happens to complexity?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What order does adoption actually take?": [
+        {
+            "area": "security",
+            "claimId": "security-08",
+            "claim": "Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Infiltrating security into development: exploring the world's largest software security study",
+                    "url": "https://consensus.app/papers/details/f7ea4b9a6f2a5a0f8a86ab7373df3aa0/?utm_source=claude_desktop",
+                    "authors": "Charles Weir et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What produced that confidence?": [
+        {
+            "area": "security",
+            "claimId": "security-27",
+            "claim": "Repeated security advice is internalised by users as important even when the evidence supporting it is scant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "User Behaviors and Attitudes Under Password Expiration Policies",
+                    "url": "https://consensus.app/papers/details/265d283a911059c4b4a2fe574a3f133f/?utm_source=claude_desktop",
+                    "authors": "Hana Habib et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
+    "What raises detection most?": [
+        {
+            "area": "security",
+            "claimId": "security-39",
+            "claim": "Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "On Combining Static, Dynamic and Interactive Analysis Security Testing Tools to Improve OWASP Top Ten Security Vulnerability Detection in Web Applications",
+                    "url": "https://consensus.app/papers/details/3468d12429bb5289aa91c09bd2210d6c/?utm_source=claude_desktop",
+                    "authors": "Francesc Mateo Tudela et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What raises the level of reflection?": [
+        {
+            "area": "agile",
+            "claimId": "agile-28",
+            "claim": "Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Game-based Sprint retrospectives: multiple action research",
+                    "url": "https://consensus.app/papers/details/6d1865aa62c0569d944bf709e3ad97d4/?utm_source=claude_desktop",
+                    "authors": "Adam Przybyłek et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 33,
+                    "title": "Improving Agile Retrospectives through Metacognitive Scaffolding",
+                    "url": "https://consensus.app/papers/details/89b620859b3e5893b9bdebf477f96579/?utm_source=claude_desktop",
+                    "authors": "Ahsun Tariq et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What ranked highest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What reduces the cost most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What removes the coupling?": [
         {
             "area": "software_testing",
@@ -826,6 +2970,64 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What still trades against consistency?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What weakens that evidence base?": [
+        {
+            "area": "security",
+            "claimId": "security-21",
+            "claim": "Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A systematic review of current cybersecurity training methods",
+                    "url": "https://consensus.app/papers/details/6ab7bfea9d445e46a814c51dfd9e70e7/?utm_source=claude_desktop",
+                    "authors": "Julia Prümmer et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What would have caught that gap?": [
         {
             "area": "software_testing",
@@ -887,6 +3089,168 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
                     "authors": "Dong Jae Kim et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "When does CAP actually constrain you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "Where does detection actually concentrate?": [
+        {
+            "area": "security",
+            "claimId": "security-14",
+            "claim": "Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does format actually matter?": [
+        {
+            "area": "security",
+            "claimId": "security-24",
+            "claim": "Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Assessment of the Impact of Information Security Awareness Training Methods on Knowledge, Attitude, and Behavior",
+                    "url": "https://consensus.app/papers/details/a4a9d32a8f545c3d86d51a989067b914/?utm_source=claude_desktop",
+                    "authors": "Bader Alkhazi et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where does its adoption actually sit?": [
+        {
+            "area": "security",
+            "claimId": "security-13",
+            "claim": "Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 48,
+                    "title": "A Multivocal Literature Review on the Effectiveness of Security Threat Modeling",
+                    "url": "https://consensus.app/papers/details/2ac266a09c515457ade3405a67d8a294/?utm_source=claude_desktop",
+                    "authors": "Anh-Duy Tran et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does the bundle pay off most?": [
+        {
+            "area": "security",
+            "claimId": "security-06",
+            "claim": "Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where does the cost actually concentrate?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where is that effort going?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -959,6 +3323,24 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "Which changes carry most risk?": [
+        {
+            "area": "security",
+            "claimId": "security-46",
+            "claim": "Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Identifying the characteristics of vulnerable code changes: an empirical study",
+                    "url": "https://consensus.app/papers/details/024a7f2592fd58ff9afd1b41aba2260d/?utm_source=claude_desktop",
+                    "authors": "A. Bosu et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which characteristic correlates most strongly?": [
         {
             "area": "software_testing",
@@ -977,6 +3359,277 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which checks matter most?": [
+        {
+            "area": "security",
+            "claimId": "security-04",
+            "claim": "Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Do Software Security Practices Yield Fewer Vulnerabilities?",
+                    "url": "https://consensus.app/papers/details/c28244a36db75e15b1825779fc30b771/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 4,
+                    "title": "Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which components cost most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which consumes more CPU and energy?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which effectiveness factor is missing?": [
+        {
+            "area": "agile",
+            "claimId": "agile-12",
+            "claim": "Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A Theory of Scrum Team Effectiveness",
+                    "url": "https://consensus.app/papers/details/788f7fd5186f5903a4b30b38aea5372c/?utm_source=claude_desktop",
+                    "authors": "Christiaan Verwijs et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which factor most affects team productivity?": [
+        {
+            "area": "agile",
+            "claimId": "agile-14",
+            "claim": "Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Interpretative case studies on agile team productivity and management",
+                    "url": "https://consensus.app/papers/details/96f5235d099456939e20dcd51c4a0f5e/?utm_source=claude_desktop",
+                    "authors": "C. Melo et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which factor tracked actual use?": [
+        {
+            "area": "security",
+            "claimId": "security-16",
+            "claim": "Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Surveying Security Practice Adherence in Software Development",
+                    "url": "https://consensus.app/papers/details/b1f6e196172e508c8b0d8f6f35652367/?utm_source=claude_desktop",
+                    "authors": "P. Morrison et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which ones deserve priority?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which performs better there?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-48",
+            "claim": "Migrating a system to microservices makes it faster",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "Which phase do practitioners rate highest?": [
+        {
+            "area": "security",
+            "claimId": "security-01",
+            "claim": "Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Security in agile software development: A practitioner survey",
+                    "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
+                    "authors": "Kalle Rindell et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which practice was most likely skipped?": [
+        {
+            "area": "agile",
+            "claimId": "agile-02",
+            "claim": "Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Perceived impact of agile principles: Insights from a survey-based study on agile software development project success",
+                    "url": "https://consensus.app/papers/details/b8995210a398585896726d2cc151f1f0/?utm_source=claude_desktop",
+                    "authors": "Yulianus Palopak et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which produced better security outcomes?": [
+        {
+            "area": "security",
+            "claimId": "security-17",
+            "claim": "Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Software security in practice: knowledge and motivation",
+                    "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
+                    "authors": "Hala Assal et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which risk does that not address?": [
+        {
+            "area": "agile",
+            "claimId": "agile-08",
+            "claim": "Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Agile requirements engineering practices and challenges: an empirical study",
+                    "url": "https://consensus.app/papers/details/e359202561075b9eb2992d25dbfa6ed5/?utm_source=claude_desktop",
+                    "authors": "B. Ramesh et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which scaling approach costs less?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-02",
+            "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-52",
+            "claim": "Horizontal scaling is the cost-effective way to add capacity",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Which strategy corrected the most defects?": [
         {
             "area": "software_testing",
@@ -991,6 +3644,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e4be36b130035b67a206d7e9f3a7d02c/?utm_source=claude_desktop",
                     "authors": "Jeffery A. Solheim et al.",
                     "year": 1993
+                }
+            ]
+        }
+    ],
+    "Which uses resources more efficiently?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1013,6 +3684,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Why does that not follow?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-51",
+            "claim": "Loose coupling means a microservice system avoids architectural technical debt",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Why does that technique transfer badly?": [
         {
             "area": "software_testing",
@@ -1027,6 +3738,47 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Why is naming the person costly?": [
+        {
+            "area": "devops",
+            "claimId": "devops-19",
+            "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Psychological Safety and Learning Behavior in Work Teams",
+                    "url": "https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop",
+                    "authors": "A. Edmondson",
+                    "year": 1999
+                },
+                {
+                    "n": 41,
+                    "title": "Psychological Safety: A Meta‐Analytic Review and Extension",
+                    "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
+                    "authors": "J. Nightingale et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-16",
+            "claim": "Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues",
+            "grade": "moderate",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "The role of psychological safety in promoting software quality in agile teams",
+                    "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
+                    "authors": "Adam Alami et al.",
+                    "year": 2024
                 }
             ]
         }

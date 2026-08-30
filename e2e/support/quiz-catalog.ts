@@ -25,8 +25,6 @@ export interface Quiz {
     answerStyle: string;
     /** Displayed options per question. */
     answerCount: number;
-    /** Likert surveys advance themselves; multiple-choice waits for a click. */
-    autoAdvance: boolean;
     /**
      * The sentence this quiz's own GameOver.vue renders. The whole point of the
      * smoke test: a mis-wired quiz falls back to `quizRegistry[0]` and shows the
@@ -44,9 +42,6 @@ const numericField = (source: string, name: string): number | undefined => {
     const found = source.match(new RegExp(`\\b${name}:\\s*(\\d+)`));
     return found ? Number(found[1]) : undefined;
 };
-
-const booleanField = (source: string, name: string): boolean =>
-    source.match(new RegExp(`\\b${name}:\\s*(true|false)`))?.[1] === 'true';
 
 const decodeEntities = (text: string): string =>
     text.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'");
@@ -93,7 +88,6 @@ export function loadQuizzes(): Quiz[] {
             totalQuestions,
             answerStyle: field(source, 'answerStyle') ?? 'multiple-choice',
             answerCount,
-            autoAdvance: booleanField(source, 'autoAdvance'),
             gameOverSentence,
         });
     }

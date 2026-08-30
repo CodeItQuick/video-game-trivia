@@ -4,6 +4,8 @@
 
 - **Derived from commit:** eae38859243e30509ab3517b3f7c80bed18218b4
 - **Generated:** 2026-08-08
+- **Amended:** 2026-08-29 — the Surfaces line cited a Lambda/Netlify deployment
+  that was deleted by QUIZ-062. Everything else is still as generated.
 
 ## Derived
 
@@ -12,7 +14,7 @@ Facts grounded in this repository. Every line cites at least one path.
 - **What it is:** A self-serve quiz platform intended for HR teams to assess candidates and employees across technical ability, soft skills, and personality dimensions; 11 quiz types are registered today (`jira.md`, `frontend/src/quiz-registry/quiz-registry.ts`).
 - **Users and tenancy:** No accounts, no login, no roles, and no tenancy of any kind. A "player" is an unauthenticated name string supplied on a query param and defaulted to `"Jeff"` (`server/src/app.js:81`). Sessions are anonymous random UUIDs held in a per-process `Map` (`server/src/session-store.js`).
 - **Business model:** None evident. No billing SDK, plan definitions, entitlement checks, quotas, or metering appear in any manifest or route (`package.json`, `frontend/package.json`, `domain/package.json`, `server/src/app.js`).
-- **Surfaces:** A Vue 3 SPA (`frontend/src`) and a read-only Fastify JSON API of six `GET` routes under `/api/` (`server/src/app.js`). Also deployable as an AWS Lambda / Netlify function (`server/src/lambda.js`, `functions/server.js`). No public API contract, CLI, webhooks, or integrations.
+- **Surfaces:** A Vue 3 SPA (`frontend/src`) and a read-only Fastify JSON API of six `GET` routes under `/api/` (`server/src/app.js`). The only way to run it is `npm start`, which serves the built SPA from the same Fastify process (`server/package.json`). No public API contract, CLI, webhooks, or integrations.
 - **Sensitive data:** No personal data is currently collected or stored — only a free-text display name, held in memory and discarded. Nothing is written to disk or to any database. Candidate email collection is planned but unbuilt (`jira.md` QUIZ-033).
 - **Delivery:** GitHub Actions contains only the two Claude assistant workflows; no job runs tests, type-checking, or a build, so nothing gates a merge (`.github/workflows/`). Compiled domain output is hand-committed into `server/src/domain/dist/` rather than built in CI (`CLAUDE.md`, `server/CLAUDE.md`). No feature flag system and no staged rollout capability.
 - **Maturity signals:** 303 commits. Vitest suites cover the domain (6 files), the server (2 files), and the frontend; the domain question banks and questioners are the most heavily tested area, which is where the team treats correctness as load-bearing (`domain/tests/`, `server/tests/`). Error handling is thin — routes return `{ error }` bodies with mixed status codes and there is no error tracking or structured logging (`server/src/app.js`). A 50-ticket backlog is maintained in-repo with completion status (`jira.md`).

@@ -1,113 +1,162 @@
 const sreQuestions = [
     {
-        question: 'You need a log-shipping sidecar to see the same filesystem and localhost as your app. What do you reach for?',
-        a: 'Two Deployments with a shared volume claim mounted into both',
-        b: 'A namespace grouping the two workloads under one resource quota',
-        c: 'One pod holding both containers, sharing its network and storage',
-        d: 'Put them in the same pod so they can talk over localhost',
-        e: 'A DaemonSet, so the sidecar lands on every node in the cluster',
-        f: 'A Service fronting both containers so traffic reaches either one',
-        mmr: 300,
-        tags: ['Kubernetes', 'Fundamentals']
+        setup: 'A log-shipping sidecar needs the same filesystem and localhost as your app.',
+        question: 'What do you reach for?',
+        a: 'Two deployments',
+        b: 'A shared volume',
+        c: 'One pod',
+        d: 'A service mesh',
+        e: 'A daemon set',
+        f: 'A host mount',
+        mmr: 200,
+        tags: ['Kubernetes', 'Containers'],
+        explanation: 'Containers in one pod share a network namespace and can share volumes, so the sidecar reaches the app ' +
+            'on localhost and reads the same files. Anything that puts them in separate pods loses both, whatever else it ' +
+            'adds. A shared volume alone gets you the filesystem and not localhost, which is the closest wrong answer and ' +
+            'the one that looks sufficient until the sidecar cannot connect.'
     },
     {
-        question: 'Your Postgres pods keep coming back with new hostnames and empty volumes after a restart. What went wrong?',
-        a: 'The pods were scheduled onto nodes without persistent storage attached',
-        b: 'The replica count is too high for a database to tolerate safely',
-        c: 'They run under a Deployment, which treats pods as interchangeable',
-        d: 'A StatefulSet was needed to pin identity across rescheduling',
-        e: 'The database migrations never ran, so the volumes appear empty',
-        f: 'Ephemeral storage was requested where persistent storage was required',
-        mmr: 300,
-        tags: ['Kubernetes', 'Reliability']
+        setup: 'Your database pods come back with new hostnames and empty volumes after a restart.',
+        question: 'What is the workload wrong for?',
+        a: 'Stateless services',
+        b: 'Batch jobs',
+        c: 'Stateful services',
+        d: 'Cron jobs',
+        e: 'Init containers',
+        f: 'Sidecar containers',
+        mmr: 200,
+        tags: ['Kubernetes', 'Reliability'],
+        explanation: 'A Deployment treats pods as interchangeable, so it gives them generated names and does not tie a pod ' +
+            'back to its storage. That is exactly right for stateless replicas and exactly wrong for a database. A ' +
+            'StatefulSet exists for the other case: stable identity, stable storage, ordered start and stop.'
     },
     {
-        question: 'What is Terraform and what problem does it solve?',
-        a: 'A container orchestration platform positioned as a competitor to Kubernetes',
-        b: 'A monitoring tool that reports when infrastructure drifts from its desired state',
-        c: 'An IaC tool declaring cloud infrastructure and applying changes idempotently',
-        d: 'A way to define infrastructure in code and manage its lifecycle',
-        e: 'A CI/CD tool that automates deployment pipelines for cloud applications',
-        f: 'A cloud-agnostic runtime for containerised workloads that replaces Kubernetes',
-        mmr: 300,
-        tags: ['IaC', 'Fundamentals']
+        setup: 'Your team asks what a mature build and release pipeline actually buys.',
+        question: 'What does the evidence report?',
+        a: 'Speed only',
+        b: 'Stability only',
+        c: 'Both together',
+        d: 'Neither reliably',
+        e: 'Cost only',
+        f: 'Morale only',
+        mmr: 200,
+        tags: ['CI/CD', 'Delivery'],
+        explanation: 'Mature CI/CD is reported to increase deployment frequency and reduce lead time while also improving ' +
+            'stability through a lower change failure rate. The trade-off people expect, moving faster at the cost of ' +
+            'breaking more, is not what the measurements show. Speed and stability rise together, which is the finding ' +
+            'that makes the investment arguable to someone who cares only about reliability.'
     },
     {
-        question: 'An internal API should be reachable by other pods but never from the public internet. Which Service type?',
-        a: 'NodePort, restricted afterwards by a firewall rule on each node',
-        b: 'LoadBalancer, with the cloud load balancer marked as internal',
-        c: 'ClusterIP — an internal virtual IP, unreachable from outside the cluster',
-        d: 'ClusterIP, which is also the default if you specify no type',
-        e: 'NodePort, since it exposes the service only on the cluster network',
-        f: 'ExternalName, which aliases the service to an in-cluster DNS record',
-        mmr: 300,
-        tags: ['Kubernetes', 'Fundamentals']
+        setup: 'An internal API must be reachable by other pods and never from the public internet.',
+        question: 'Which service type fits?',
+        a: 'NodePort',
+        b: 'LoadBalancer',
+        c: 'ClusterIP',
+        d: 'ExternalName',
+        e: 'Ingress',
+        f: 'Headless',
+        mmr: 200,
+        tags: ['Kubernetes', 'Network Security'],
+        explanation: 'ClusterIP gives the service an internal virtual address reachable from inside the cluster and from ' +
+            'nowhere else, which is the default for good reason. NodePort and LoadBalancer both deliberately open a path ' +
+            'from outside. A headless service is a different axis entirely: it skips the virtual IP so clients resolve ' +
+            'individual pods, and says nothing about who may reach them.'
     },
     {
-        question: 'Every dashboard is green, yet a customer reports checkout failing. What does this expose about your setup?',
-        a: 'Nothing — green dashboards mean the fault must lie with the customer',
-        b: 'The dashboards need a faster refresh interval to catch short failures',
-        c: 'You can see the failures you predicted, but cannot ask new questions',
-        d: 'Monitoring covers known modes; this failure was not one of them',
-        e: 'Observability applies to distributed systems only, so it would not help',
-        f: 'The metrics pipeline is dropping data before it reaches the dashboards',
-        mmr: 300,
-        tags: ['Observability', 'Reliability']
+        setup: 'Every dashboard is green and a customer reports that checkout is failing.',
+        question: 'What does that expose?',
+        a: 'Broken alerting',
+        b: 'Stale dashboards',
+        c: 'Unasked questions',
+        d: 'Wrong thresholds',
+        e: 'Missing logs',
+        f: 'Slow scraping',
+        mmr: 200,
+        tags: ['Observability', 'Reliability'],
+        explanation: 'Dashboards show the failures somebody predicted when they built them. A green board means none of ' +
+            'those is happening, and says nothing about a mode nobody anticipated. The useful property is being able to ask ' +
+            'a question you did not prepare for, which needs high-cardinality data rather than more panels. Adding another ' +
+            'dashboard for this specific failure fixes today and not the class.'
     },
     {
-        question: 'The same image must run in dev and prod with different endpoints. Where does that config belong?',
-        a: 'Baked into a separate image built per environment at release time',
-        b: 'In the pod spec\'s resource limits, set differently per environment',
-        c: 'A ConfigMap, injected as environment variables or mounted files',
-        d: 'Outside the image, so one build serves every environment',
-        e: 'In a NetworkPolicy that routes each environment to its own endpoint',
-        f: 'In cluster DNS, so the same hostname resolves differently per cluster',
-        mmr: 300,
-        tags: ['Kubernetes', 'Delivery']
+        setup: 'A teammate proposes feature toggles everywhere so nothing ever needs a long-lived branch.',
+        question: 'What do toggles cost?',
+        a: 'Nothing measurable',
+        b: 'Integration effort',
+        c: 'Longer defect fixes',
+        d: 'Build duration',
+        e: 'Release frequency',
+        f: 'Test coverage',
+        mmr: 200,
+        tags: ['CI/CD', 'Technical Debt'],
+        explanation: 'Toggles do reduce average merge effort, which is the reason to adopt them, and they increase the ' +
+            'average total time needed to fix a defect, because the code has more live paths through it. They also ' +
+            'accumulate: removal lags addition and a small fraction become permanent. Developing on mainline still suits ' +
+            'continuous delivery better than branching per feature; the toggle is a real trade rather than a free win.'
     },
     {
-        question: 'What are the three pillars of observability?',
-        a: 'Alerting rules, dashboards, and the runbooks that on-call engineers follow',
-        b: 'CPU utilisation, memory consumption, and network throughput metrics',
-        c: 'Metrics, logs, and traces — three complementary views of behaviour',
-        d: 'Aggregated measurements, timestamped events, and request flows across services',
-        e: 'Uptime percentage, request latency, and the overall error rate',
-        f: 'Health checks, synthetic monitoring, and automated anomaly detection',
-        mmr: 300,
-        tags: ['Observability', 'Fundamentals']
+        setup: 'Your continuous integration build takes forty minutes and the team has started ignoring it.',
+        question: 'What does shortening it trade against?',
+        a: 'Nothing',
+        b: 'Release frequency',
+        c: 'Breakage detection',
+        d: 'Integration conflicts',
+        e: 'Code coverage',
+        f: 'Review latency',
+        mmr: 200,
+        tags: ['CI/CD', 'Delivery'],
+        explanation: 'Build duration and build breakage can trade off against each other: the fastest way to shorten a ' +
+            'build is to run less in it, and the thing you stop running is what would have caught a break. Both matter and ' +
+            'the right balance is a judgement rather than a target. A forty-minute build the team ignores is failing at ' +
+            'both ends, which is why this is worth deciding deliberately rather than by attrition.'
     },
     {
-        question: 'You are copying the same twelve YAML files per environment, editing four values each time. What fixes this?',
-        a: 'A Deployment, which already handles the rollout differences per environment',
-        b: 'A dashboard that visualises which values differ between the environments',
-        c: 'A Helm chart — templated manifests, versioned and installed as a unit',
-        d: 'Templating the manifests so the values become install-time inputs',
-        e: 'A policy engine that validates each copy before it is applied',
-        f: 'A service mesh config that abstracts the differences between environments',
-        mmr: 300,
-        tags: ['Kubernetes', 'Automation']
+        setup: 'You are copying the same twelve manifests per environment, editing four values each time.',
+        question: 'What fixes the duplication?',
+        a: 'A shell script',
+        b: 'A shared volume',
+        c: 'Templated manifests',
+        d: 'More namespaces',
+        e: 'A second cluster',
+        f: 'Manual review',
+        mmr: 200,
+        tags: ['Kubernetes', 'Infrastructure as Code'],
+        explanation: 'Templating the manifests and supplying per-environment values turns twelve near-identical copies into ' +
+            'one definition plus four numbers, versioned and installable as a unit. A script that copies and edits ' +
+            'automates the duplication rather than removing it, which is the tempting answer because it feels like ' +
+            'progress. The duplication is the defect; the manual editing is only how it hurts.'
     },
     {
-        question: 'A release goes bad and you need to be back on the old version within seconds. What deployment style buys that?',
-        a: 'Deploying to production and staging together behind shared traffic',
-        b: 'Shifting traffic gradually between versions, segmented by class of user',
-        c: 'Blue-green — two identical environments with traffic switched between them',
-        d: 'Keeping the previous environment running so rollback is a switch',
-        e: 'Trying the release on a small share of users before rolling out further',
-        f: 'Running the same version across several cloud providers simultaneously',
-        mmr: 300,
-        tags: ['CI/CD', 'Delivery']
+        setup: 'A release goes bad and you need to be back on the old version within seconds.',
+        question: 'Which release style buys that?',
+        a: 'Rolling update',
+        b: 'Canary release',
+        c: 'Blue-green',
+        d: 'Recreate',
+        e: 'Feature toggle',
+        f: 'Shadow traffic',
+        mmr: 200,
+        tags: ['Deployment', 'Reliability'],
+        explanation: 'Blue-green keeps two complete environments and switches traffic between them, so reverting is one ' +
+            'switch rather than a redeploy. Canary limits blast radius during a release and still needs a rollback to ' +
+            'undo it. A rolling update replaces instances gradually, so going back means rolling forward again. Seconds is ' +
+            'the requirement and only a traffic switch meets it.'
     },
     {
-        question: 'Traffic triples every weekday at 09:00 and your pods saturate. What should you configure?',
-        a: 'A controller that adds nodes to the cluster when capacity runs short',
-        b: 'A resource that caps the maximum CPU any single pod may consume',
-        c: 'An HPA, scaling replica count against observed CPU or custom metrics',
-        d: 'Autoscaling the replica count, assuming resource requests are set sensibly',
-        e: 'A scheduler plugin that spreads pods evenly across the available nodes',
-        f: 'Vertical scaling that raises each pod\'s CPU and memory as load grows',
-        mmr: 300,
-        tags: ['Kubernetes', 'Reliability']
+        setup: 'Traffic triples every weekday morning and your pods saturate.',
+        question: 'What should you configure?',
+        a: 'Bigger nodes',
+        b: 'Fixed replicas',
+        c: 'Metric-driven scaling',
+        d: 'Longer timeouts',
+        e: 'More namespaces',
+        f: 'Larger queues',
+        mmr: 200,
+        tags: ['Kubernetes', 'Scalability'],
+        explanation: 'Scaling replica count against an observed metric handles a predictable daily peak without paying for ' +
+            'peak capacity all night. Bigger nodes solve it by permanently overprovisioning, which works and costs more. A ' +
+            'longer timeout makes saturation less visible without making it less real, and is the answer that turns a ' +
+            'capacity problem into a latency problem nobody is watching.'
     }
 ];
 

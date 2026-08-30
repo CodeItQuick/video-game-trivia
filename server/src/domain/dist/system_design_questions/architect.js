@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const architectQuestions = [
     {
-        question: 'What is the primary purpose of a load balancer in a distributed system?',
-        a: 'To encrypt traffic between services',
-        b: 'To compress data before transmission',
-        c: 'To distribute incoming traffic across multiple servers to improve availability and throughput',
-        d: 'To route requests evenly so no single server is overwhelmed',
-        e: 'To cache responses at the network edge',
-        f: 'To translate between different network protocols',
+        setup: 'A colleague says your design must sacrifice one of consistency, availability or partition tolerance.',
+        question: 'When does CAP actually constrain you?',
+        a: 'At all times',
+        b: 'At peak traffic',
+        c: 'During a partition',
+        d: 'At design time',
+        e: 'Only when replicated',
+        f: 'Never in practice',
         mmr: 250,
-        tags: ['Load Balancing', 'Scalability']
+        tags: ['Distributed Systems', 'Consistency'],
+        explanation: 'CAP describes what happens when the network splits. It says nothing about what a system may do while ' +
+            'the network is healthy, and reading it as a permanent three-way choice is the misapplication its own authors ' +
+            'have written about. Brewer\'s later work goes further: by detecting partitions and handling them explicitly, a ' +
+            'designer can trade off all three properties rather than surrendering one outright.'
     },
     {
-        question: 'What is the key difference between horizontal and vertical scaling?',
-        a: 'Horizontal scaling is always cheaper than vertical scaling',
-        b: 'Vertical scaling requires more complex software changes',
-        c: 'Horizontal scaling adds more machines; vertical scaling adds more resources to an existing machine',
-        d: 'Horizontal scaling distributes load across nodes; vertical scaling upgrades a single node\'s capacity',
-        e: 'Horizontal scaling is only suitable for stateless applications',
-        f: 'Vertical scaling eliminates the need for load balancing',
+        setup: 'Your web app needs more capacity. It serves a few hundred concurrent users on one server.',
+        question: 'Which scaling approach costs less?',
+        a: 'A second server',
+        b: 'A read cache',
+        c: 'A bigger server',
+        d: 'A message queue',
+        e: 'A service split',
+        f: 'An edge cache',
         mmr: 250,
-        tags: ['Scalability', 'Distributed Systems']
+        tags: ['Scalability', 'Architecture Decisions'],
+        explanation: 'Controlled experiments across three cloud deployment environments found vertical scaling more ' +
+            'cost-effective than horizontal scaling for applications without very large concurrent user counts. Scaling out ' +
+            'is the reflex answer and it is the expensive one at this size. The advice to scale horizontally comes from ' +
+            'organisations operating at a scale where a single machine genuinely will not do, which is not most systems.'
     },
     {
-        question: 'What is the primary role of a Content Delivery Network (CDN)?',
-        a: 'To provide database replication across data centres',
-        b: 'To encrypt end-to-end traffic between users and servers',
-        c: 'To serve static assets from edge nodes close to the user, reducing latency',
-        d: 'To cache content geographically near users so they experience lower load times',
-        e: 'To load balance requests across multiple origin servers',
-        f: 'To compress and minify assets before delivery',
+        setup: 'One machine, no replication. You compare a monolith against the same app split into microservices.',
+        question: 'Which performs better there?',
+        a: 'The microservices',
+        b: 'Both equally',
+        c: 'The monolith',
+        d: 'Depends on language',
+        e: 'Depends on framework',
+        f: 'Depends on database',
         mmr: 250,
-        tags: ['Scalability', 'Caching']
+        tags: ['Microservices', 'Scalability'],
+        explanation: 'On a single machine with nothing replicated, the monolith outperformed its microservice counterpart, ' +
+            'and the implementation language made no noticeable difference to that result. The replication state is the ' +
+            'whole question: once both versions are replicated and scaled out, the microservice version uses memory and CPU ' +
+            'more efficiently and reaches its best performance with fewer replicas. Neither result holds without the other stated.'
     },
     {
-        question: 'What does the CAP theorem state?',
-        a: 'A system must choose between cost, availability, and performance',
-        b: 'Consistency requires atomic transactions in all cases',
-        c: 'A distributed system can guarantee at most two of: Consistency, Availability, and Partition tolerance',
-        d: 'In the presence of a network partition, you must choose between consistency and availability',
-        e: 'CAP only applies to relational databases, not NoSQL systems',
-        f: 'Partition tolerance can be achieved without sacrificing either consistency or availability',
+        setup: 'Your single-region cluster switches from eventual to strong consistency for every read and write.',
+        question: 'How much throughput does that cost?',
+        a: 'Under one percent',
+        b: 'About one twentieth',
+        c: 'About one fifth',
+        d: 'About one half',
+        e: 'About one third',
+        f: 'Nearly all',
         mmr: 250,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Consistency', 'Database Selection'],
+        explanation: 'Benchmarks of replicated stores in a single region put the cost of strong consistency at roughly ten to ' +
+            'twenty-five percent of throughput. That is the cheap case. Specific workloads have shown reductions up to ' +
+            'ninety-five percent, and spreading the same cluster across regions produced latency increases of several ' +
+            'hundred percent. Where the replicas sit matters more than which consistency level is selected.'
     },
     {
-        question: 'What is a message queue used for in a distributed system?',
-        a: 'To synchronise clocks between distributed services',
-        b: 'To compress and batch network requests',
-        c: 'To decouple producers and consumers so they can operate at different rates and independently',
-        d: 'To buffer work between services and enable asynchronous communication',
-        e: 'To provide guaranteed at-most-once delivery of messages',
-        f: 'To replace the need for a database in event-driven systems',
+        setup: 'You add instances to a scaled-out service and watch response time as the instance count rises.',
+        question: 'What happens past a certain count?',
+        a: 'Gains flatten out',
+        b: 'Gains keep growing',
+        c: 'Performance degrades',
+        d: 'Cost falls sharply',
+        e: 'Latency halves again',
+        f: 'Errors disappear',
         mmr: 250,
-        tags: ['Messaging', 'Microservices']
+        tags: ['Scalability', 'Distributed Systems'],
+        explanation: 'Beyond a certain number of instances the application got slower, not merely no faster. Coordination and ' +
+            'communication overhead grows with the instance count and eventually outweighs the added capacity. Flattening ' +
+            'returns would be the comfortable answer and it is not what the measurements show, which matters because it ' +
+            'means there is a wrong number of instances to run, not just an unnecessary one.'
     },
     {
-        question: 'What is database sharding?',
-        a: 'Creating read-only replicas of a primary database',
-        b: 'Compressing database records to save storage',
-        c: 'Partitioning data across multiple database instances so each holds a subset of the total data',
-        d: 'Splitting a large database horizontally across nodes to scale write throughput',
-        e: 'Encrypting sensitive columns within a single database',
-        f: 'Caching query results in memory to reduce database load',
+        setup: 'You survey teams who already migrated to microservices about why they did it.',
+        question: 'What ranked highest?',
+        a: 'Raw performance',
+        b: 'Lower cost',
+        c: 'Maintainability and scalability',
+        d: 'Hiring appeal',
+        e: 'Vendor support',
+        f: 'Security posture',
         mmr: 250,
-        tags: ['Database Selection', 'Scalability']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Across several practitioner surveys, maintainability and scalability rank consistently at the top of ' +
+            'the stated motivations, ahead of raw performance. Respondents expected the return on investment to take a long ' +
+            'time and considered the reduced maintenance effort worth it anyway. Migrating for speed is arguing for a ' +
+            'benefit the people who have done it do not put first.'
     },
     {
-        question: 'What is a reverse proxy and what is its primary use?',
-        a: 'A server that encrypts outbound traffic on behalf of clients',
-        b: 'A database proxy that caches query results',
-        c: 'A server that sits in front of backend servers, forwarding client requests and returning responses on their behalf',
-        d: 'An intermediary that handles routing, SSL termination, and load balancing for backend services',
-        e: 'A proxy that anonymises client requests to protect user identity',
-        f: 'A caching layer that stores entire web pages at the edge',
+        setup: 'You measure maintenance cost per component across a codebase with twenty thousand components.',
+        question: 'Which components cost most?',
+        a: 'The newest',
+        b: 'The largest',
+        c: 'The tightly coupled',
+        d: 'The oldest',
+        e: 'The least tested',
+        f: 'The most edited',
         mmr: 250,
-        tags: ['Load Balancing', 'API Design']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Measuring coupling across two systems of similar size but very different shape, the tightly coupled ' +
+            'core components cost significantly more to maintain than the loosely coupled peripheral ones, and the effect ' +
+            'held across both designs. A small number of components generate a large share of total cost. Size correlates ' +
+            'too, but coupling is the property that survives when size is controlled for.'
     },
     {
-        question: 'What is the difference between latency and throughput?',
-        a: 'Latency measures data size; throughput measures request count',
-        b: 'They are two names for the same metric in distributed systems',
-        c: 'Latency is the time to complete one request; throughput is the number of requests completed per unit time',
-        d: 'Latency measures response time for a single operation; throughput measures how many operations a system handles per second',
-        e: 'Latency decreases as throughput increases in all distributed systems',
-        f: 'Throughput measures CPU usage; latency measures network delay',
+        setup: 'Three NoSQL products are benchmarked on the same workload and the same hardware.',
+        question: 'How far apart was throughput?',
+        a: 'Within ten percent',
+        b: 'Within a quarter',
+        c: 'Over tenfold',
+        d: 'Within a half',
+        e: 'About triple',
+        f: 'About double',
         mmr: 250,
-        tags: ['Scalability', 'Distributed Systems']
+        tags: ['Database Selection', 'Distributed Systems'],
+        explanation: 'A comparison for a large healthcare organisation measured throughput from about 225 to about 3,200 ' +
+            'operations per second across three products on one workload, with read latency varying by a factor of five. ' +
+            'The highest-throughput product also had the highest latency, so there is no single best choice. Product ' +
+            'selection moves performance further than most tuning does, and it has to be tested against your own workload.'
     },
     {
-        question: 'What is REST and what makes an API RESTful?',
-        a: 'REST is a binary protocol like gRPC that uses protocol buffers',
-        b: 'REST requires a stateful server that remembers client sessions',
-        c: 'REST is an architectural style where resources are addressed by URL, accessed via HTTP verbs, with a stateless server',
-        d: 'REST uses HTTP verbs (GET, POST, PUT, DELETE) and treats everything as a resource identified by a URL',
-        e: 'REST requires JSON for all request and response payloads',
-        f: 'REST is defined by a formal specification maintained by the IETF',
+        setup: 'A teammate says microservices let every team pick its own language and database.',
+        question: 'What do industrial systems show?',
+        a: 'Wide diversity',
+        b: 'Growing diversity',
+        c: 'Little diversity',
+        d: 'Total uniformity',
+        e: 'Diversity by domain',
+        f: 'Diversity by size',
         mmr: 250,
-        tags: ['API Design']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Interviews covering fourteen service-based systems found companies relying on well-established, shared ' +
+            'technologies, without the technological diversity the style is usually sold on. Very few teams strictly ran what ' +
+            'they built. Mature teams reported avoiding multiple languages deliberately, because it destroys the chance to ' +
+            'reuse anything across services. The freedom is real and is mostly declined on purpose.'
     },
     {
-        question: 'What is the primary trade-off when adding a caching layer to a system?',
-        a: 'Caches always improve both read and write latency equally',
-        b: 'Caching removes the need for a persistent database layer',
-        c: 'Caching improves read performance at the cost of potential data staleness and cache invalidation complexity',
-        d: 'Faster reads at the risk of serving stale data if invalidation is not handled correctly',
-        e: 'Caching is only effective for static content and not dynamic queries',
-        f: 'A caching layer reduces write latency but increases read latency',
+        setup: 'You are planning a monolith decomposition and expect finding the service boundaries to be hardest.',
+        question: 'What do practitioners report instead?',
+        a: 'Boundary discovery',
+        b: 'Team restructuring',
+        c: 'Data and communication',
+        d: 'Tool selection',
+        e: 'Deployment scripting',
+        f: 'Test coverage',
         mmr: 250,
-        tags: ['Caching', 'Distributed Systems']
+        tags: ['Microservices', 'Data Management'],
+        explanation: 'Reviews of migration cases put inter-service communication and database decomposition at the top of the ' +
+            'difficulty list, while most of the published research concentrates on decomposing the monolith. Splitting the ' +
+            'code is the part that gets the attention and the tooling; splitting the data is the part that hurts. Teams ' +
+            'consistently report data consistency across services as the challenge that persists after migration.'
     }
 ];
 exports.default = architectQuestions;

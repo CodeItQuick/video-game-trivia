@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const distinguishedQuestions = [
     {
-        question: 'What is the core difference between the Paxos and Raft consensus algorithms?',
-        a: 'Paxos is faster than Raft because it uses fewer message rounds',
-        b: 'Raft cannot handle leader failures; Paxos can',
-        c: 'Both achieve the same safety guarantees but Raft is designed around understandability with a strong leader and explicit log structure; Paxos is more flexible but notoriously difficult to implement correctly',
-        d: 'Raft uses a strong leader that owns all log decisions making the protocol easier to reason about; Paxos is more general but its flexibility makes correct implementation significantly harder',
-        e: 'Paxos is used for leader election; Raft is used for data replication only',
-        f: 'Raft requires synchronous replication; Paxos supports asynchronous replication',
+        setup: 'Your architecture doc says the system gives up availability, because CAP forces the choice.',
+        question: 'What does explicit partition handling allow?',
+        a: 'Strict binary choice',
+        b: 'Availability only',
+        c: 'Partial trade-offs',
+        d: 'Consistency only',
+        e: 'Nothing additional',
+        f: 'Partition immunity',
         mmr: 400,
-        tags: ['Distributed Systems']
+        tags: ['Distributed Systems', 'Consistency'],
+        explanation: 'Brewer\'s own revisit of the theorem argues that a designer who detects partitions, enters an explicit ' +
+            'partition mode, and runs a recovery process afterwards can optimise consistency and availability together, ' +
+            'achieving some trade-off of all three rather than surrendering one. The binary reading treats a design ' +
+            'constraint as a design decision, and it forecloses the mode where most of the useful engineering happens.'
     },
     {
-        question: 'How do you design a system for multi-region active-active writes with strong consistency requirements?',
-        a: 'Use synchronous cross-region replication for all writes with zero tolerance for latency',
-        b: 'Active-active strong consistency is not achievable due to the speed of light',
-        c: 'Accept the latency cost of synchronous cross-region consensus (e.g. via Paxos/Raft across regions), or relax the consistency requirement by using CRDTs or accepting eventual consistency for specific data types',
-        d: 'Either pay the latency cost of cross-region synchronous consensus, or redesign the data model to use conflict-free data types (CRDTs) or partition data so each region owns its subset',
-        e: 'Active-active strong consistency is achievable using two-phase commit across regions',
-        f: 'Use a global coordinator node in a neutral region to serialise all cross-region writes',
+        setup: 'You cite the CAP theorem in a design review as settled formal ground.',
+        question: 'What do critics of CAP argue?',
+        a: 'Proof is wrong',
+        b: 'Scope is narrow',
+        c: 'Definitions are ambiguous',
+        d: 'Authors retracted it',
+        e: 'Hardware invalidates it',
+        f: 'Cloud supersedes it',
         mmr: 400,
-        tags: ['Distributed Systems', 'Scalability']
+        tags: ['Distributed Systems', 'Consistency'],
+        explanation: 'The critique is not that the theorem is false within its model. It is that the definitions of ' +
+            'consistency, availability and partition tolerance are used inconsistently, that the formalisation has ' +
+            'problems, and that the common inference from CAP to "eventually consistent systems are more available" needs ' +
+            'more careful reasoning than it usually gets. That casts doubt on CAP as a practical reasoning tool, not as mathematics.'
     },
     {
-        question: 'What is the difference between an LSM tree and a B-tree storage engine, and when would you choose each?',
-        a: 'B-trees are always better for write-heavy workloads because they write in-place',
-        b: 'LSM trees are only used in NoSQL databases; B-trees are only used in relational databases',
-        c: 'LSM trees optimise write throughput by batching sequential disk writes but amplify reads and compaction overhead; B-trees optimise read performance with predictable page access but suffer higher write amplification for random writes',
-        d: 'LSM trees convert random writes to sequential writes for high write throughput but require compaction and have read amplification; B-trees give faster point reads with lower read amplification but have higher write amplification for random insertions',
-        e: 'LSM trees always outperform B-trees on SSDs because of sequential access patterns',
-        f: 'B-trees guarantee O(1) reads; LSM trees have O(log n) reads in all cases',
+        setup: 'A specific read-heavy workload runs on a replicated store. You switch it to strong consistency.',
+        question: 'What is the worst reported cost?',
+        a: 'About one fifth',
+        b: 'About one third',
+        c: 'Nearly all throughput',
+        d: 'About one half',
+        e: 'About one tenth',
+        f: 'About two thirds',
         mmr: 400,
-        tags: ['Database Selection']
+        tags: ['Consistency', 'Distributed Systems'],
+        explanation: 'Benchmarking consistency levels across cloud-distributed stores, the number of operations per second ' +
+            'fell by as much as 95 percent for specific workloads, and enforcing strong consistency in one store produced ' +
+            'execution times more than twenty times slower. The ten-to-twenty-five percent figure is the typical case, not ' +
+            'the bound. Which workload you run decides which end of that range you land on.'
     },
     {
-        question: 'What is write amplification and why does it matter in storage systems?',
-        a: 'Write amplification is when a write operation fails and must be retried multiple times',
-        b: 'Write amplification is the latency added to writes when a write-through cache is used',
-        c: 'Write amplification is the ratio of actual bytes written to storage versus the bytes in the original write; high write amplification increases SSD wear, reduces throughput, and shortens hardware lifespan',
-        d: 'The ratio of physical bytes written to disk compared to logical bytes the application wrote; high write amplification degrades SSD endurance and can become a throughput bottleneck at scale',
-        e: 'Write amplification only matters in HDD-based storage systems, not SSDs',
-        f: 'Write amplification is eliminated by using RAID storage configurations',
+        setup: 'You need strong consistency and your latency budget is already tight.',
+        question: 'What reduces the cost most?',
+        a: 'More replicas',
+        b: 'Faster hardware',
+        c: 'Paired read-write settings',
+        d: 'Bigger page cache',
+        e: 'Fewer indexes',
+        f: 'Larger batches',
         mmr: 400,
-        tags: ['Database Selection', 'Scalability']
+        tags: ['Consistency', 'Database Selection'],
+        explanation: 'Strong consistency is a property of the read and write quorums together, so tuning them as a pair ' +
+            'rather than separately minimises delay while still guaranteeing it. The best setting depends on the ratio of ' +
+            'reads to writes in the actual workload. The cost of strong consistency is therefore partly a configuration ' +
+            'choice rather than a fixed price, which is the part most teams leave on the table.'
     },
     {
-        question: 'How do vector clocks differ from Lamport timestamps for tracking causality in distributed systems?',
-        a: 'Lamport timestamps detect concurrent events; vector clocks only detect sequential ordering',
-        b: 'Vector clocks require a central coordinator; Lamport timestamps are fully decentralised',
-        c: 'Lamport timestamps establish a total order but cannot distinguish causally unrelated concurrent events; vector clocks track per-node logical time, enabling detection of causality, concurrency, and conflict between events',
-        d: 'Lamport clocks give a partial order but cannot tell if two events are concurrent; vector clocks can detect whether event A caused B, B caused A, or they are concurrent',
-        e: 'Vector clocks and Lamport timestamps provide identical causality guarantees',
-        f: 'Vector clocks scale linearly with the number of nodes making them impractical beyond 10 nodes',
+        setup: 'You track one enterprise system across forty-eight client firms for ten years.',
+        question: 'What does accumulated debt affect?',
+        a: 'Delivery velocity',
+        b: 'Team morale',
+        c: 'System reliability',
+        d: 'Licensing cost',
+        e: 'Nothing measurable',
+        f: 'Onboarding time',
         mmr: 400,
-        tags: ['Distributed Systems']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'A competing-risks analysis over a ten-year lifecycle established that technical debt decreases the ' +
+            'reliability of enterprise systems, separating client-introduced errors from vendor platform errors to do it. ' +
+            'Debt is usually argued as a velocity cost, which is the easier case to make internally. The reliability cost is ' +
+            'the one that reaches the business, and it is the one this study puts numbers against.'
     },
     {
-        question: 'What are the trade-offs between fanout-on-write and fanout-on-read in social feed systems?',
-        a: 'Fanout-on-write is always preferable for social feeds because it guarantees real-time delivery',
-        b: 'Fanout-on-read is always preferable because it avoids unnecessary precomputation',
-        c: 'Fanout-on-write pre-pushes content to each follower\'s feed at write time (fast reads, expensive writes for high-follower accounts); fanout-on-read computes the feed at query time (cheaper writes, slower reads)',
-        d: 'Fanout-on-write precomputes feeds at write time for O(1) reads but is expensive for celebrities with millions of followers; fanout-on-read is write-cheap but merges and sorts at read time',
-        e: 'Fanout-on-write is only used for push notifications, not feed generation',
-        f: 'Fanout-on-read eliminates all storage requirements for precomputed feeds',
+        setup: 'You can spend the maintenance budget on modular cleanup or on architectural restructuring.',
+        question: 'What does modular maintenance shift?',
+        a: 'Nothing measurable',
+        b: 'Cost to schedule',
+        c: 'Risk to platform',
+        d: 'Risk to clients',
+        e: 'Work to vendors',
+        f: 'Blame to teams',
         mmr: 400,
-        tags: ['Scalability', 'Distributed Systems']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Modular maintenance was about 53 percent more effective than architectural maintenance at reducing ' +
+            'failures caused by client errors, and it increased the chance of failure from vendor platform errors by about ' +
+            '83 percent more than architectural maintenance did. It does not remove risk; it moves it from the part you ' +
+            'control to the part you do not. Which trade is right depends on where your failures actually originate.'
     },
     {
-        question: 'When would you choose a column-oriented database over a row-oriented one?',
-        a: 'Column-oriented databases are always faster for OLTP workloads because of their compression',
-        b: 'You should use column-oriented databases when your queries update individual rows frequently',
-        c: 'Column-oriented databases excel at analytical workloads that scan a few columns across many rows, benefiting from columnar compression and vectorised execution; row-oriented databases are better for OLTP that reads or writes entire rows',
-        d: 'Use column stores for OLAP queries that aggregate across many rows on a small set of columns; use row stores for OLTP that accesses all columns of individual rows with random lookups',
-        e: 'Column-oriented databases support ACID transactions; row-oriented databases do not',
-        f: 'Column-oriented databases are only used in big data systems like Hadoop',
+        setup: 'You are starting a microservice programme and debating what to build first.',
+        question: 'What did successful teams build first?',
+        a: 'Service boundaries',
+        b: 'Domain models',
+        c: 'Shared infrastructure',
+        d: 'API contracts',
+        e: 'Deployment scripts',
+        f: 'Monitoring dashboards',
         mmr: 400,
-        tags: ['Database Selection']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Teams running microservices commercially for at least two years named robust and shared ' +
+            'infrastructural support, established early in development, as one of the main factors behind their success. ' +
+            'Not a decomposition rule, not a boundary heuristic. The decomposition arguments get the attention because they ' +
+            'are the interesting part, and the teams who have done this credit the boring part instead.'
     },
     {
-        question: 'How do you handle distributed transactions across microservices without using two-phase commit?',
-        a: 'Avoid all cross-service data mutations by aggregating all data into a single service',
-        b: 'Use synchronous HTTP calls with rollback endpoints to coordinate transactions',
-        c: 'Use the saga pattern with compensating transactions, or design services to own their data boundaries and use eventual consistency with idempotent event-driven coordination',
-        d: 'Replace 2PC with sagas (each step publishes events; compensating transactions undo on failure) or redesign boundaries so transactions are local to a single service',
-        e: 'Distributed transactions across services are always handled using XA transactions',
-        f: 'Use a shared database for all services to avoid distributed transaction complexity',
+        setup: 'A colleague cites thirty-six studies reporting that Domain-Driven Design improves systems.',
+        question: 'What limits that evidence?',
+        a: 'Conflicting outcomes',
+        b: 'Narrow domains',
+        c: 'Missing evaluations',
+        d: 'Small samples',
+        e: 'Vendor funding',
+        f: 'Old publications',
         mmr: 400,
-        tags: ['Microservices', 'Distributed Systems', 'Database Selection']
+        tags: ['Architecture Decisions', 'Microservices'],
+        explanation: 'The systematic review reports Domain-Driven Design as effective and widely applied to microservice ' +
+            'decomposition, and also reports that a number of the studies making that claim carried no empirical evaluation ' +
+            'at all. Reported effectiveness and demonstrated effectiveness are different quantities. The reviewers ' +
+            'explicitly call for more empirical work, which is a fair summary of where this sits.'
     },
     {
-        question: 'What is the read-your-writes consistency model and why is it important?',
-        a: 'Read-your-writes means all users can immediately read any other user\'s writes',
-        b: 'Read-your-writes is only achievable with synchronous replication across all nodes',
-        c: 'Read-your-writes guarantees that after a client writes a value, any subsequent reads by the same client will see that value, preventing confusing experiences where edits appear to disappear',
-        d: 'A consistency guarantee where a client always sees its own writes in subsequent reads; ensures a user who updates their profile does not immediately see the old version, even on a replica',
-        e: 'Read-your-writes is a stronger guarantee than linearisability',
-        f: 'Read-your-writes is automatically provided by all distributed databases',
+        setup: 'You look for controlled experiments comparing architecture evaluation methods.',
+        question: 'What dominates the literature instead?',
+        a: 'Controlled experiments',
+        b: 'Meta-analyses',
+        c: 'Case studies',
+        d: 'Simulations',
+        e: 'Opinion surveys',
+        f: 'Formal proofs',
         mmr: 400,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Architecture Decisions', 'Maintainability'],
+        explanation: 'Across 247 primary studies, roughly three fifths of the empirical work in software architecture uses ' +
+            'the case study method, with experiments at about a fifth and experience reports at about a seventh. ' +
+            'Architecture evaluation is one of the more mature sub-areas by volume, and it is still mostly observational. ' +
+            'That bounds how strongly any claim about an architectural method can be stated.'
     },
     {
-        question: 'What is the difference between leader-based and leaderless replication architecture?',
-        a: 'Leaderless replication is always preferred because it eliminates single points of failure',
-        b: 'Leader-based replication cannot scale reads; leaderless replication cannot scale writes',
-        c: 'Leader-based replication serialises writes through one node for strong consistency; leaderless systems accept writes on any node using quorum reads/writes, offering higher availability at the cost of potential conflicts',
-        d: 'In leader-based systems, the leader serialises all writes ensuring ordering; in leaderless systems, any replica accepts writes and quorum is used to resolve conflicts, improving availability but requiring conflict resolution',
-        e: 'Leaderless replication guarantees linearisability by default through quorum reads',
-        f: 'Leader-based replication requires a service mesh for inter-node communication',
+        setup: 'Your microservice system was designed for loose coupling and low technical debt.',
+        question: 'What do case studies observe?',
+        a: 'Debt stays low',
+        b: 'Debt falls steadily',
+        c: 'Rapid debt cycles',
+        d: 'Debt never appears',
+        e: 'Debt grows slowly',
+        f: 'Debt moves outward',
         mmr: 400,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Microservices', 'Maintainability'],
+        explanation: 'A study of a system with more than a hundred microservices found them cycling quickly through ' +
+            'accumulating debt and resolving it, a pattern the authors call the microservice architecture technical debt ' +
+            'gamble. Maintainability and evolvability are the qualities the style promises and also the ones most exposed ' +
+            'to debt, because a small service is cheap to compromise and the compromises are numerous.'
     }
 ];
 exports.default = distinguishedQuestions;

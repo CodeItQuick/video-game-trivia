@@ -36,6 +36,14 @@ Not for: question *form*, meaning guessability, answer length, tone. That is
 
 Order of operations is wiring → evidence → substance → form.
 
+**`keying-a-bank-to-its-ledger` spans that whole order** and is the skill to
+reach for when an area needs to go from nothing to a converted bank. This one
+still owns the ledger and still stops before `domain/src/`; that one owns the
+handoff, including the step neither of these covers, which is adding the area to
+`ENABLED_AREAS` in `scripts/generate-citations.mjs`. Skipping it leaves a ledger
+full of references that resolve to nothing at runtime, which is the state
+`agile.md` is in today with 13 keyed references and no citations displayed.
+
 | `adding-a-quiz` | This skill | `research-backed-questions` | `sharpening-quiz-questions` |
 |---|---|---|---|
 | Is the quiz wired end to end? | Is this worth testing, per the evidence? | Does this item measure its construct? | Can the answer be guessed from form? |
@@ -44,13 +52,53 @@ Order of operations is wiring → evidence → substance → form.
 
 ## Scope
 
-**In, in priority order:** `devops`, `software_testing`, `code_quality`.
+**In, in priority order:** `devops`, `software_testing`, `code_quality`,
+`security`, `system_design`.
 
-**Out permanently:** `dsa` (mathematics, no practice literature),
-`general_questions` (trivia), `work_style` (owned elsewhere),
-`dev_personality_questions` (MBTI).
+**Out permanently:** `general_questions` (trivia), `work_style` (owned
+elsewhere), `dev_personality_questions` (MBTI).
 
-**Deferred pending an L1 pass:** `agile`, `security`, `system_design`.
+**Deferred pending an L1 pass:** `agile`.
+
+**`dsa` was moved out of "Out permanently" on 2026-08-30 by QUIZ-071**, on the
+`frontend` precedent: an area does not need a citable bank to deserve a ledger.
+Its old grounds still hold for most of the bank, and they bound what its ledger
+may claim. There is no study finding that a hash lookup is amortised constant
+time, and recording settled mathematics as a graded empirical finding would
+destroy the distinction this whole apparatus runs on. What has literature is how
+people *reason* about algorithms: where learners' mental models of recursion and
+complexity go wrong, which structures are read correctly, and whether
+interview-style algorithm assessment predicts job performance. Expect a thin,
+lopsided ledger and let it stay thin. See QUIZ-093.
+
+**`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
+same way. Most of it is definitional: what SAST stands for, what a salt is, the
+difference between authentication and authorisation. None of that is an empirical
+claim and none of it may enter the ledger. What does have literature, and
+strongly, is **what practitioners believe works**: password expiration, awareness
+training, static analysis effectiveness, and whether compliance implies security.
+Those are the claims a candidate can hold confidently and wrongly, which is the
+condition this skill exists for.
+
+**`system_design` was taken up on 2026-08-30 by QUIZ-094**, resolving its
+deferral. Roughly two thirds of that bank asks what a thing is: CDNs, reverse
+proxies, sharding, CQRS, vector clocks. Those are correct questions and will
+never key a claim. What has literature is **what happens when teams adopt these
+designs** — whether microservices deliver the performance they are adopted for,
+what strong consistency measurably costs, and how coupling shows up in the
+maintenance bill. Expect the ledger to reach a minority of the bank by design.
+
+**`security` and `system_design` list all four of their tiers**, for the same
+reason `software_testing` lists `junior_tester.ts`: every candidate starts at the
+entry tier and most never leave it.
+
+**Three areas now share one shape**, and it is worth naming rather than
+rediscovering. A bank of "What is X?" questions splits into a definitional
+majority that must stay out of the ledger and a minority about *adoption
+outcomes* that is where all the gradable evidence lives. `frontend`, `security`
+and `system_design` were each admitted on that reading, and each records the
+split in its own `## Open gaps`. Treat the split as the expected result of an L1
+pass on a vocabulary-heavy bank.
 
 **`frontend` was moved in deliberately, on 2026-08-28, and the reason bounds
 what its ledger may claim.** It sat under **Out permanently** on the grounds

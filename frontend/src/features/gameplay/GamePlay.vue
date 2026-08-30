@@ -1,8 +1,6 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue';
+import { ref, computed } from 'vue';
 import ButtonGroup from '../../components/ButtonGroup.vue';
-import QuestionReview from '../../components/QuestionReview.vue';
-import type { QuestionReviewData } from '../../components/question-review-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -19,28 +17,16 @@ const emit = defineEmits<{
 const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
 const isMultipleChoice = computed(() => quizDefinition.answerStyle === 'multiple-choice');
 
-const currentPlayer = ref(props.initialPlayer);
 const currentCategory = ref('Default Category');
 const currentQuestion = ref<string | (string | undefined)[]>('Default Question');
-const currentTags = ref<string[]>([]);
 // The scenario the question asks about. Empty for banks whose stem carries it.
 const currentSetup = ref('');
-const correctAnswer = ref<boolean | 'partial' | undefined>(undefined);
-const currentPlayerCoins = ref(0);
 const totalQuestionsAnswered = ref(0);
 const totalQuestionsNeeded = ref(quizDefinition.totalQuestions);
-const currentPlayerMMR = ref(2000);
-const turn = ref('start');
-const questionReview = ref<QuestionReviewData | null>(null);
-const hasEvidence = computed(() => (questionReview.value?.citations ?? []).length > 0);
-// A wrong answer always opens the review. A correct one opens it only when the
-// question carries an explanation or cited evidence, so banks without either
-// behave as before.
-const showQuestionReview = computed(() =>
-  isMultipleChoice.value
-  && questionReview.value !== null
-  && (correctAnswer.value !== true || Boolean(questionReview.value.explanation) || hasEvidence.value)
-);
+// True from the moment an answer is submitted until the next question has been
+// asked. Every quiz auto-advances, so the options are replaced in place and a
+// second click would otherwise land on a question nobody has read yet.
+const answering = ref(false);
 const questionError = ref<string | null>(null);
 const actionError = ref<string | null>(null);
 
@@ -53,18 +39,17 @@ const askQuestion = async () => {
     console.log(askQuestionResponse);
     currentCategory.value = askQuestionResponse?.category || '';
     currentQuestion.value = askQuestionResponse?.question || '';
-    currentTags.value = askQuestionResponse?.tags || [];
     currentSetup.value = askQuestionResponse?.setup || '';
     totalQuestionsAnswered.value = askQuestionResponse?.totalQuestionsAnswered || 0;
     totalQuestionsNeeded.value = askQuestionResponse?.totalQuestionsNeeded || quizDefinition.totalQuestions;
-    currentPlayerCoins.value = askQuestionResponse?.currentPlayerCoins || 0;
-    currentPlayerMMR.value = askQuestionResponse?.currentPlayerMMR || 2000;
   } catch (e) {
     questionError.value = 'Failed to load question. Please try again.';
   }
 };
 
 const answerQuestion = async (answerIdx: number) => {
+  if (answering.value) return;
+  answering.value = true;
   actionError.value = null;
   try {
     const response = await fetch(`${props.hostAddress}/api/answer-question?answer_idx=${answerIdx}&session_id=${props.sessionId}`);
@@ -77,21 +62,17 @@ const answerQuestion = async (answerIdx: number) => {
       return;
     }
 
-    currentPlayer.value = answerQuestionResponse?.currentPlayer;
-    correctAnswer.value = answerQuestionResponse?.correctAnswer || false;
-    questionReview.value = answerQuestionResponse?.questionReview || null;
-    currentPlayerCoins.value = answerQuestionResponse?.currentPlayerCoins || 0;
     totalQuestionsAnswered.value = answerQuestionResponse?.totalQuestionsAnswered || 0;
-    currentPlayerMMR.value = answerQuestionResponse?.currentPlayerMMR || 0;
 
-    if (quizDefinition.autoAdvance) {
-      await endTurn();
-      await askQuestion();
-    } else {
-      turn.value = 'answered';
-    }
+    // Every quiz advances straight to the next question. Answers are reviewed
+    // together on the game-over screen, which is where the explanations and
+    // citations are shown.
+    await endTurn();
+    await askQuestion();
   } catch (e) {
     actionError.value = 'Failed to submit answer. Please try again.';
+  } finally {
+    answering.value = false;
   }
 };
 
@@ -99,15 +80,10 @@ const answerQuestion = async (answerIdx: number) => {
 const endTurn = async () => {
   actionError.value = null;
   try {
+    // The rotated-player payload is no longer rendered anywhere, so the call is
+    // made for its server-side effect and the body is discarded.
     const response = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`);
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
-    const rotatedPlayer = await response.json();
-
-    currentPlayer.value = rotatedPlayer?.currentPlayer;
-    correctAnswer.value = rotatedPlayer.correctAnswer;
-    currentPlayerCoins.value = rotatedPlayer?.currentPlayerCoins || 0;
-    currentPlayerMMR.value = rotatedPlayer?.currentPlayerMMR || 2000;
-    turn.value = 'start';
   } catch (e) {
     actionError.value = 'Failed to advance turn. Please try again.';
   }
@@ -115,13 +91,6 @@ const endTurn = async () => {
 
 // Initialize question when component mounts
 askQuestion();
-
-// Ask new question when player changes
-watch(turn, async () => {
-  if (turn.value === 'start') {
-    await askQuestion();
-  }
-});
 
 </script>
 
@@ -152,20 +121,9 @@ watch(turn, async () => {
 
     <!-- Question Display -->
     <div
-      v-if="currentCategory !== 'Default Category' && turn === 'start'"
+      v-if="currentCategory !== 'Default Category'"
       class="my-4"
     >
-      <!-- Display Tags as Badges (only for developer quiz, not MBTI) -->
-      <div v-if="currentTags.length > 0 && quizDefinition.showTags" class="flex flex-wrap gap-2 mb-4">
-        <span
-          v-for="tag in currentTags"
-          :key="tag"
-          class="px-3 py-1 text-sm font-semibold rounded-full bg-blue-500 bg-opacity-20 text-blue-300 border border-blue-500 border-opacity-40"
-        >
-          {{ tag }}
-        </span>
-      </div>
-
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'">
         <p v-if="currentSetup" class="max-w-2xl mx-auto mb-3 text-xl leading-relaxed text-center">{{ currentSetup }}</p>
         <h3 class="mb-6 font-semibold text-center" :class="currentSetup ? 'text-base' : 'text-xl'">{{ currentQuestion[0] }}</h3>
@@ -174,7 +132,8 @@ watch(turn, async () => {
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
                 id: String(i + 1),
                 label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
-                variant: 'primary' as const
+                variant: 'primary' as const,
+                disabled: answering
               }))"
               :direction="isMultipleChoice ? 'grid' : 'vertical'"
               max-width="max-w-2xl"
@@ -183,45 +142,6 @@ watch(turn, async () => {
           />
         </div>
       </div>
-    </div>
-
-    <!-- End Turn Button and Result -->
-    <div v-if="turn === 'answered'" class="my-4">
-      <!-- Show feedback only for Developer Quiz -->
-      <div v-if="isMultipleChoice"
-        class="p-4 rounded mb-4"
-        :class="{
-          'bg-green-500 bg-opacity-30': correctAnswer === true,
-          'bg-orange-500 bg-opacity-30': correctAnswer === 'partial',
-          'bg-red-500 bg-opacity-30': correctAnswer === false
-        }"
-      >
-        <span v-if="correctAnswer === true">
-          Correct! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
-        </span>
-        <span v-else-if="correctAnswer === 'partial'">
-          Partially Correct (50%)! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
-        </span>
-        <span v-else>
-          Wrong! {{ totalQuestionsAnswered }}/{{ totalQuestionsNeeded }} questions answered ({{ currentPlayerCoins }} correct) - MMR: {{ currentPlayerMMR }}
-        </span>
-      </div>
-
-      <!-- Post-answer review: the answer list, plus why, when the question explains itself -->
-      <QuestionReview
-        v-if="showQuestionReview && questionReview"
-        :review="questionReview"
-        heading="Question Review"
-      />
-
-      <button
-        v-if="!quizDefinition.autoAdvance"
-        class="px-6 py-3 bg-gray-600 text-white hover:bg-gray-700 border border-gray-600 rounded transition-colors"
-        type="button"
-        @click="endTurn"
-      >
-        Next Question
-      </button>
     </div>
   </div>
 </template>

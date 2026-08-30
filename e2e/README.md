@@ -56,5 +56,6 @@ two `.vue` components, which only resolve inside Vite.
 - No `data-testid` unless there is no accessible selector. There are none today:
   the lobby CTA carries the quiz label in an `sr-only` span, and answers render
   as `(a) …` buttons.
-- Branch on the quiz definition, not on what is on screen. `isVisible()` does
-  not wait, so probing races the re-render; `autoAdvance` tells you the answer.
+- Do not branch on what is on screen. `isVisible()` does not wait, so probing
+  races the re-render. Every quiz auto-advances since QUIZ-073, so there is one
+  path: click, then wait for the question text to change.

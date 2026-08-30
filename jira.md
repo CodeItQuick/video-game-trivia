@@ -1,6 +1,17 @@
 # Jira Backlog — HR Assessment Platform
 
-> **Product Vision:** A self-serve quiz platform for HR teams to assess candidates and employees across technical ability, soft skills, and personality dimensions. Candidates complete a structured quiz; results are stored, shareable, and comparable across cohorts.
+> **Product Vision:** Evidence-graded question banks, licensed to vendors, with a
+> public site that shows them off. The banks are the product; the authoring
+> pipeline in `.claude/skills/` is the thing that makes them cheap to produce and
+> expensive to copy, so it is kept rather than sold.
+>
+> **Revised 2026-08-30.** This previously read "a self-serve quiz platform for HR
+> teams to assess candidates". A grilling session on the project's purpose
+> replaced it: selling an assessment *service* requires durable persistence and
+> per-person records, which are deliberately not being built (see E11). What is
+> left is selling *content*, which needs neither. The HR-shaped tickets in E6, E7
+> and E8 are kept — a licensing buyer may well be building exactly that — but
+> they are no longer what this project is for.
 
 ---
 
@@ -18,6 +29,8 @@
 | E8 | Security & Anti-Cheat | Protect assessment integrity |
 | E9 | User Profile & History | Per-user historical scores and trends over time |
 | E10 | Infrastructure | Deployment, scalability, environment management |
+| E11 | Replayability | Give a returning player a reason to come back, without a durable store |
+| E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 
 ---
 
@@ -87,6 +100,194 @@ Every `fetch()` call across `GamePlay.vue`, `GameOver.vue`, `Statistics.vue`, an
 
 **Acceptance Criteria:**
 - The orphaned `celebrity-mbti-questioner.js` and `celebrity_personality_questions/` files are deleted from `server/src/domain/dist/`
+
+---
+
+### QUIZ-061 · Stop the server crashing on boot when `NODE_ENV` is unset
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** the server coverage pass
+
+**Shipped:** `server/src/app.js:15` now reads `(process.env.NODE_ENV ?? '').trim()`,
+so an unset variable falls through to the non-dev path instead of throwing. Six
+tests in the new `boot` describe of `server/tests/app.test.js` cover both sides:
+the app builds and serves with `NODE_ENV` absent, allows `http://localhost:5173`
+back when it is `dev` — trailing whitespace included — and does not in production.
+Reverting the one-character fix turns three of them red. Server suite 54 passing.
+
+`server/src/app.js:15` reads `process.env.NODE_ENV.trim() === 'dev'` to decide
+whether to register CORS. When `NODE_ENV` is not set the property is `undefined`
+and `.trim()` throws at import time, before Fastify is ever built:
+
+```
+TypeError: Cannot read properties of undefined (reading 'trim')
+    at Object.<anonymous> (server/src/app.js:15:26)
+```
+
+`npm start` is `npm run build --prefix ../frontend && node src/app.js` and sets
+no `NODE_ENV`, so the documented way to start the server in production is the
+path that crashes. It has gone unnoticed because `npm run dev` sets `NODE_ENV=dev`
+and Vitest sets `NODE_ENV=test`, so every route the suite exercises runs with the
+variable already populated.
+
+Coverage confirms nothing exercises the other side: line 15 is a partly-covered
+branch, and the `if` body — the CORS registration — never runs under test.
+
+**Value alone:** the server starts under `npm start`, and the boot path stops
+depending on an environment variable nobody sets.
+
+**Acceptance Criteria:**
+- `node src/app.js` with `NODE_ENV` unset builds the app rather than throwing
+- The dev-only CORS registration still happens when `NODE_ENV` is `dev`, trailing
+  whitespace included — the `.trim()` is there for a reason, keep the tolerance
+- A test covers both sides of the branch, so the unset case cannot regress
+- `cd server && npm test` passes
+
+---
+
+### QUIZ-062 · Fix the Lambda entry point, which calls the wrong export
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** the server coverage pass
+
+**Shipped:** deleted, 2026-08-29. **Correction to the ticket below:** it claimed
+nothing in the repo deploys to Lambda. There was a live-looking entry — Netlify's
+`functions/server.js` re-exported the handler, and `webpack.config.netlify.js`
+built it. That scaffold was dormant, not wired: no `netlify.toml`, no deploy
+script, and none of `webpack`, `webpack-node-externals` or `dotenv-safe` is
+installed anywhere in the repo. It arrived in one commit, `3150cc8 netlify it`,
+and nothing has touched it since.
+
+Removed `server/src/lambda.js`, `functions/` (`server.js` and its `CLAUDE.md`)
+and `webpack.config.netlify.js`; dropped `aws-lambda-fastify` from
+`frontend/package.json`, where it was listed rather than the server's; and cut
+the two `src/lambda.js` lines from `server/CLAUDE.md`. Server 54 passing,
+frontend 668 passing, `vue-tsc -b` clean.
+
+Reopen this if Netlify or Lambda deployment is wanted: the adapter is four lines
+against `require('./app').fastify`, and it needs a `netlify.toml` and the build
+dependencies that were never installed.
+
+`server/src/lambda.js` does:
+
+```js
+const init = require('./app');
+const proxy = awsLambdaFastify(init())
+```
+
+`app.js` exports a request handler function with the Fastify instance hung off
+it as `handler.fastify`, not a factory. So `init()` invokes the handler with
+`req` and `res` both `undefined` and returns a Promise, and
+`aws-lambda-fastify` is handed that Promise instead of a Fastify instance. The
+file cannot work as written; it is almost certainly a leftover from an earlier
+shape of `app.js`.
+
+`lambda.js` is reached by no test at all — it is absent from the coverage report
+entirely — which is why an entry point that cannot run has survived.
+
+Whether the fix is `awsLambdaFastify(require('./app').fastify)` or deleting the
+file is the open question: nothing in the repo deploys to Lambda today, and a
+broken entry point is worse than no entry point. Decide that first.
+
+**Value alone:** either the Lambda entry works, or it stops claiming to.
+
+**Acceptance Criteria:**
+- A decision is recorded: keep and fix, or delete
+- If kept, `lambda.js` passes `aws-lambda-fastify` the Fastify instance, and a
+  test asserts the exported handler is callable
+- If deleted, `aws-lambda-fastify` comes out of the dependency list with it —
+  note that it is currently listed in `frontend/package.json`, not the server's
+- `cd server && npm test` passes
+
+---
+
+### QUIZ-073 · Auto-advance every quiz and drop the per-question review
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** All twelve quizzes auto-advance and none shows tag badges
+during play. `GamePlay.vue` went from 275 lines to 138.
+
+Both flags are **gone from `QuizDefinition`**, not just flipped: with one value
+across all twelve definitions and a branch that always went the same way, they
+stopped earning their place. The `turn` ref and its watcher went with them, since
+`turn === 'answered'` became unreachable.
+
+**Three refs were removed that the criteria did not list.** `currentPlayer`,
+`currentPlayerCoins` and `currentPlayerMMR` were rendered only by the deleted
+feedback banner, leaving nine assignments and zero reads. Write-only state that
+looks live is the same defect this ticket was closing, so they went too. The
+`gameOver` emit reads the response directly and was unaffected.
+
+18 tests deleted rather than adapted: 2 tag tests, the 15-test feedback-panel
+block, and the Next Question button test. The `endTurn` block was **kept and
+rewritten** — end-turn and the re-ask still happen, only the trigger moved from a
+click to answering, so deleting those would have lost coverage of surviving
+behaviour.
+
+650 frontend tests pass, `vue-tsc` clean. The question `tags` are untouched.
+
+**QUIZ-053 was not bundled.** It ships next, immediately, as its own diff.
+
+**Rewritten 2026-08-30.** This was filed as a bug claiming the review is never
+shown when `autoAdvance` is true. **That was wrong, and the correction is the
+point of the ticket.** `features/game-over/GameOver.vue:41` already renders a
+"Review Your Answers" button on every quiz's game-over screen. It opens
+`QuestionHistory.vue`, which fetches `/api/question-history` and renders a
+`QuestionReview` per question, explanations and citations included. The server
+accumulates `session.reviews` as the player goes (`server/src/app.js:207`), so
+auto-advancing loses nothing.
+
+The intended flow is therefore: **answer all ten quickly, then review at the end
+with an optional why per question.** It is already built and already the better
+UX. What is inconsistent is which quizzes use it.
+
+`autoAdvance` is true on frontend, leadership, mbti, software-testing and
+work-style. It is false on agile, code-quality, developer, devops, dsa, security
+and system-design, so those seven stop after every answer for a feedback banner
+and a "Next Question" button.
+
+`showTags` splits the same way and gets settled here too. software-testing and
+frontend are `false`; the other ten are `true`, so they print tag badges above
+every question. The badges name the topic before the player has answered, which
+is a hint on a diagnostic question, and they are the visible half of the same
+"does this quiz look finished" problem.
+
+**Do the bank tickets first.** QUIZ-063 through QUIZ-072, then flip all twelve in
+one change. The order matters and is not a preference: the seven quizzes being
+flipped have **zero `setup` and zero `explanation` fields today**, so their
+end-of-quiz review would list right and wrong answers with no why at all, while
+the per-question banner this ticket deletes at least reports correct/wrong and
+MMR. Flipping first would make those seven faster and less informative until
+their banks landed. Flipping after means every quiz gains the software-testing
+experience on the same day.
+
+**Value alone:** every quiz plays at the same pace, and the review is in one
+place at the end instead of split across two.
+
+**Acceptance Criteria:**
+- `autoAdvance: true` on all twelve quiz definitions
+- `showTags: false` on all twelve, matching software-testing
+- The `turn === 'answered'` block in `GamePlay.vue` is removed, along with
+  whatever it alone kept alive: the feedback banner, the "Next Question" button,
+  the inline `QuestionReview`, and the `correctAnswer`, `questionReview`,
+  `showQuestionReview` and `hasEvidence` refs
+- "Review Your Answers" on the game-over screen shows every question from the
+  run, with explanation and citations where the bank has them
+- `autoAdvance` and `showTags` stay in `QuizDefinition` only if something still
+  reads them. A field with the same value in all twelve definitions and one
+  branch that always goes the same way is dead; delete both if so
+- The tag-badge block in `GamePlay.vue` goes with `showTags`. **The `tags` on the
+  questions themselves stay.** Only the badges during play are going; statistics
+  already break down by tag, and E11's mastery map (QUIZ-076) is built on them
+- Tests asserting the removed banner or button are deleted, not adapted
+- `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
+
+**Do QUIZ-053 first or in the same change.** A second answer click currently
+answers two questions. With no intermediate state between questions there is
+nothing to absorb a double click, so this ticket makes that defect easier to hit
+on every quiz rather than five of them.
+
+**Splittable** into the flag flip and the dead-code removal, but do not ship the
+first without the second: the removed block is only dead *because* of the flip,
+and unreachable code that looks reachable is what the next reader trips on.
 
 ---
 
@@ -448,10 +649,49 @@ per-quiz line removes the thing that can be forgotten.
 
 ---
 
+### QUIZ-090 · Give `sharpening-quiz-questions` a Scope and a Stop section
+**Type:** Tech Debt | **Priority:** P2
+
+**Discovered by:** the 2026-08-29 sequencing memo, which listed it under Open.
+Refiled 2026-08-30 when that memo was deleted, because the item had no ticket and
+would have gone with it.
+
+`sharpening-quiz-questions` rewrites question banks in place, and it is the only
+skill of the four that mutates `domain/src/` without saying where it stops.
+`evidence-based-practice-questions` has both a **Scope** section naming the areas
+it may touch and a **Stop** step whose default outcome is "a committed ledger and
+nothing else, do not open a file in `domain/src/`". `adding-a-quiz` and
+`maintaining-the-backlog` both declare scope. This one declares neither, so a run
+has no stated boundary and no stated finish.
+
+That matters because its own **Process** step 5 says "repeat for the next
+dimension set or move to the next file". Without a Stop, an invocation aimed at
+one file can walk a whole directory, and the diff stops being reviewable.
+
+**Value alone:** an invocation of the skill has a stated boundary and a stated
+end, so its diff can be reviewed.
+
+**Acceptance Criteria:**
+- A **Scope** section naming what the skill may edit, and what it may not
+- A **Stop** step naming the default outcome of one invocation, in the shape
+  `evidence-based-practice-questions` uses
+- The one-file-at-a-time rule already implied by "prompting between files" in
+  Short-Form Conversion is stated once, where a reader will find it
+- The existing gate commands are unchanged; this is documentation of the
+  boundary, not a new check
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped, reopened, and closed again 2026-08-30.** The bank shipped long ago and
+was reopened because seven questions carried a single tag against its own two-tag
+criterion. QUIZ-064 replaced all 40 questions and every one now carries two tags,
+so the criterion is met and `validate-quiz.mjs` reports `PASS system-design`.
+Verified against the code, not against the commit that closed QUIZ-064.
 
 Questions covering: distributed systems, CAP theorem, database selection, caching strategies, API design, scalability patterns, load balancing, microservices vs monolith trade-offs.
 
@@ -622,6 +862,845 @@ Sample questions per factor (see `9-questions-example.md` for the full seed set)
 Evidence review is partial: `docs/research/work-style/` holds a cited note for
 `locus-of-control` only, so the other eight factors are still authored on
 intuition. `research-backed-questions` owns closing that, one factor per run.
+
+---
+
+### QUIZ-063 · Bring the Security Awareness bank up to standard
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-092
+
+**Shipped 2026-08-30**, four commits, one per tier file. All 40 questions were
+Replace rather than Reword: every stem was "What is X?" and every `c` a 25 to 35
+word definition against 10-word distractors, and a definition at three words is a
+vocabulary item the short form bans.
+
+The bank is now entirely short form, with `setup`, one-sentence stem, six 1-3
+word options and an `explanation` on all 40. **0 flags on `short-form-stats.mjs`
+and 0 on `question-friction.mjs` across the directory**, no dashes, 72 questions
+cited across two areas, `validate-quiz.mjs` PASS on `security`, 174 tests, build
+and lint green. `security` was added to `ENABLED_AREAS` so the citations resolve
+and the build gate covers them.
+
+40 claims keyed. Nine folklore distractors landed across the four tiers, short of
+the one-per-question the criteria first asked for; the shortfall was accepted
+deliberately and the reasoning is in `security.md` under `## Open gaps`.
+
+**Seven keyable claims remain uncovered:** security-03, 07, 11, 18, 26, 29, 30.
+They are not a defect, since the tiers are full at ten questions each and
+displacing a keyed question to cover them would be a straight swap. They are
+where a future question goes if one of these forty is ever retired.
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+> **Amended 2026-08-30, twice over.**
+>
+> **Convert to the short form**, not prose with setup and explanation bolted on.
+> `setup` carries the scenario, `question` is one sentence, every answer is one to
+> three words. At three words a length deviation and a grammatical shape tell
+> **cannot exist**, so both gates below stop being a fight to win forty times and
+> become impossible to fail. `junior_tester.ts` is the reference.
+>
+> Measured 2026-08-30: 40/40 length flags, 20/40 parallelism, 0 `setup`, 0
+> `explanation`. And a fourth defect no gate measures — nearly every stem is
+> "What is X?" or "What is the difference between X and Y?", so the bank tests
+> vocabulary rather than judgement. `security_engineer.ts#1` puts a 30-word
+> parenthetical definition in `c` against 10-word distractors; it is pickable
+> without being read. The short form is what fixes that, not a trim.
+>
+> **Security now gets an evidence ledger (QUIZ-092), so this ticket keys claims.**
+> The original text said "no ledger work in this ticket". That still holds — this
+> ticket does not *research* — but it now *reads* the ledger and records
+> references, which is what makes an explanation say what was measured rather than
+> what sounds right. It cannot start until QUIZ-092 reaches L2, because only
+> `strong` and `moderate` claims may key an answer.
+
+The worst-off bank of the nine. **All 40 questions** are flagged by
+`answer-length-stats.mjs`, which the skill reads as a systematic tell rather than
+noise: the correct answer is consistently longer than the wrong ones, so a
+candidate can score above chance without knowing any security. A further 20 are
+flagged by `option-parallelism.mjs`, and no question carries a `setup` or an
+`explanation`.
+
+`sharpening-quiz-questions` owns the rewrite. Both gates and the setup and
+explanation fields land in one pass per file, because trimming for length is what
+creates the shape tells the second gate catches — fixing them separately means
+fixing them twice.
+
+**Value alone:** the security quiz stops being guessable from answer length, and
+starts explaining itself after each answer.
+
+**Acceptance Criteria:**
+- All four `security_questions/*.ts` files are in the short form: `setup` holds
+  the scenario, `question` is one sentence, all six answers are one to three
+  words, and every question carries an `explanation`
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- Each question keys a `strong` or `moderate` claim from
+  `docs/research/practice/security.md`, recorded in that claim's `Questions`
+  column as `<file>#<index>:<role>`. Where no claim genuinely fits, the question
+  is left uncited and the gap is named under the ledger's `## Open gaps`. A
+  contrived reference is worse than an honest gap
+- Distractors draw on real `folklore`-graded beliefs wherever the ledger has one
+  that fits, since that is what makes a question measure calibration instead of
+  recall. **Where none fits, leave the distractors invented and record the gap**
+  rather than manufacturing a folklore row to fill a quota. Grading something
+  `folklore` on a shallow search is the failure the rubric warns about most, and
+  a contrived row costs more than a plain wrong answer. Amended 2026-08-30 after
+  the first two tiers reached five of ten and two of ten; the reasoning is in
+  `security.md` under `## Open gaps`
+- No index is reordered or deleted. Ledger references are `file#index`, so a moved
+  question silently re-points at another claim
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** Grading claims is QUIZ-092. This ticket reads
+  the ledger and writes questions against it
+
+**One tier file per sitting**, prompting between files, per the skill's
+Short-Form Conversion process.
+
+---
+
+### QUIZ-064 · Bring the System Design bank up to standard
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-094
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions were Replace:
+every stem was "What is X?" with a long definition in `c`.
+
+The bank is short form throughout, with `setup`, a one-sentence stem, six 1-3 word
+options and an `explanation` on all 40. **0 flags on `short-form-stats.mjs` and 0
+on `question-friction.mjs` across the directory**, no dashes, 112 questions cited
+across three areas, `validate-quiz.mjs` PASS on `system-design`, 174 tests, build
+and lint green. `system_design` added to `ENABLED_AREAS`.
+
+**The CAP question was keying the folklore.** It marked "can guarantee at most two
+of three" correct and parked the accurate statement in `d`, which is never
+displayed. Three questions now cover it properly: when CAP actually binds
+(`architect#1`), what explicit partition handling buys (`distinguished#1`), and
+what its critics dispute (`distinguished#2`).
+
+**A regime rule is enforced in the questions themselves.** `architect#3` and
+`principal#1` compare a monolith against microservices and key opposite answers,
+because replication state decides it. Both state their regime in the setup. So do
+`principal#7` and its pair. A future question comparing the two without saying
+whether anything is replicated should be rejected.
+
+41 claims keyed, 6 folklore distractors placed. **Five keyable claims remain
+uncovered:** system_design-04, 06, 08, 24, 39, 46. The tiers are full at ten, so
+covering them means displacing a keyed question.
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+**Amended 2026-08-30 to match QUIZ-063.** Convert to the short form and key the
+ledger; do not bolt `setup` and `explanation` onto the prose. Read QUIZ-063 first,
+which carries the full argument for the form.
+
+The same systematic length tell as QUIZ-063: **all 40 questions** flagged by
+`answer-length-stats.mjs`, plus 10 by `option-parallelism.mjs`, and no `setup` or
+`explanation` anywhere in the bank.
+
+Worth doing beside QUIZ-063 rather than after it, since the same rewrite habit
+produced both and the fix is the same shape.
+
+**Value alone:** the system design quiz measures architectural judgement instead
+of rewarding whoever notices the long option.
+
+**Acceptance Criteria:**
+- All four `system_design_questions/*.ts` files are in the short form: `setup`
+  holds the scenario, `question` is one sentence, all six answers are one to three
+  words, and every question carries an `explanation`
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- Each question keys a `strong` or `moderate` claim from
+  `docs/research/practice/system_design.md`, recorded as `<file>#<index>:<role>`.
+  Where none fits, the question stays uncited and the gap is named under
+  `## Open gaps`
+- At least one distractor per question is a real `folklore`-graded belief
+- No index is reordered or deleted
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** That is QUIZ-094
+
+**One tier file per sitting**, prompting between files.
+
+---
+
+### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions are short
+form with `setup` and `explanation`, **0 flags on `short-form-stats.mjs` and 0 on
+`question-friction.mjs`** across the directory, no dashes, `validate-quiz.mjs`
+PASS, 135 questions cited repo-wide.
+
+**This bank was Reword-heavy, not Replace-heavy**, unlike security and system
+design where all 80 questions were Replace. Its stems were already scenarios, so
+the work was splitting them into `setup` plus a one-sentence question and
+shrinking the prose options. Worth knowing before the remaining banks: the
+starting state varies more than the two converted areas suggested.
+
+**Four keys were wrong and the ledger had already said so.** `scrum_master#6`
+asserted a method-to-context fit contradicted by agile-07; `enterprise_coach#4`
+claimed feature teams outperform, which agile-40 pushes back on;
+`enterprise_coach#9` rested on agile-09, graded `unsupported` and barred from
+every role. A fourth was found during conversion: `enterprise_coach#3` stated
+Conway's Law as certain, while agile-45 says mirroring does not necessarily apply
+to software and agile-46 says open-source largely does not obey it. All four now
+key a supported claim, and the ledger's L4 notes record the fixes in place.
+
+23 of 40 questions key a claim. The 17 that do not are the ones the ledger's own
+analysis says should not: four belong to the devops ledger when it reaches L4,
+several are definitional, and the rest sit on named gaps where fourteen queries
+established nothing. Their explanations say so rather than implying evidence.
+
+**Zero folklore distractors**, because `agile.md` holds exactly one folklore
+claim and it concerns SAFe productivity, an enterprise-tier topic. Same shortfall
+as the previous two areas, recorded rather than manufactured.
+
+The ledger's `Banks:` line now includes `team_member.ts`, on the reason
+`software_testing` lists `junior_tester.ts`: every candidate starts at the entry
+tier and most never leave it.
+
+> **QUIZ-095 enabled agile citations before this ran**, which QUIZ-070 warned
+> against. Nine `key` references now resolve against the current stems, and
+> `generate-citations.mjs` exits non-zero on a reference that stops resolving, so
+> **rewriting these stems will break the build until they are re-keyed.** That is
+> the tripwire working rather than a problem: re-key as part of this ticket, in
+> the same commit as the rewrite.
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+Answer length is fine — 1 flag across 40. The problems are shape and silence: 16
+questions flagged by `option-parallelism.mjs`, and no `setup` or `explanation` on
+any of the 40.
+
+**This bank is the one where order bites.** `agile.md` already carries 9 `key`
+references, and the generator keys citations to stem text and fails the build
+when one no longer resolves. Rewriting these stems therefore breaks those nine,
+and re-resolving them belongs in this ticket rather than being discovered by
+QUIZ-069.
+
+**Value alone:** the agile quiz explains its answers, and its nine existing
+evidence links survive the rewrite instead of blocking it.
+
+**Acceptance Criteria:**
+- All four `agile_questions/*.ts` files carry a `setup` and an `explanation` on
+  every question
+- Both sharpening gates report no unaccepted flags
+- The 9 existing `key` references in `docs/research/practice/agile.md` point at
+  the reworded stems
+- `node scripts/generate-citations.mjs --area agile --dry-run` resolves every
+  reference
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-093
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+**Amended 2026-08-30 to match QUIZ-063.** Convert to the short form. QUIZ-071
+resolved the ledger question: DSA gets one, filed as QUIZ-093.
+
+2 length flags and 14 parallelism flags across 40, and no `setup` or
+`explanation` on any question.
+
+**Expect most of this bank to stay uncited, and do not force it.** QUIZ-093's
+ledger is deliberately thin: complexity is mathematics and has nothing to grade.
+A question about hash lookup cost is a fine question and will never key a claim.
+Only the questions touching how people *reason* about algorithms have literature
+behind them. Uncited questions here are the norm, not a shortfall to close.
+
+**Value alone:** the DSA quiz reads as a set of situations rather than a
+vocabulary test, and explains each answer.
+
+**Acceptance Criteria:**
+- All four `dsa_questions/*.ts` files are in the short form, with an
+  `explanation` on every question
+- `short-form-stats.mjs` and `question-friction.mjs` pass on the directory
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- Questions that genuinely fit a `strong` or `moderate` claim in
+  `docs/research/practice/dsa.md` key it and are recorded there. **A low citation
+  count is an accepted outcome**, and `## Open gaps` says which parts of the bank
+  no claim can reach
+- No `explanation` states a mathematical fact as though it were a research finding
+- No index is reordered or deleted
+- `npm run generate:citations`, then
+  `cd domain && npm test -- --run && npm run build && npm run lint`
+- **No research in this ticket.** That is QUIZ-093
+
+**One tier file per sitting**, prompting between files.
+
+---
+
+### QUIZ-067 · Bring the Code Quality & Clean Code bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The cleanest of the six on length — 0 flags — but 12 parallelism flags, and no
+`setup` or `explanation` on any of the 40.
+
+**Value alone:** the code quality quiz explains why the answer was the answer,
+which is the half candidates learn from.
+
+**Acceptance Criteria:**
+- All four `code_quality_questions/*.ts` files carry a `setup` and an
+  `explanation` on every question
+- Both sharpening gates report no unaccepted flags
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-068 · Bring the DevOps & Cloud bank up to standard
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions are short
+form with `setup` and `explanation`, `validate-quiz.mjs` PASS, 142 questions
+cited repo-wide.
+
+**This ticket also wired the area.** `devops.md` had 16 keyable claims and zero
+question references before today, so the research reached nobody. `devops` is now
+in `ENABLED_AREAS` and 7 questions key claims.
+
+**Five tool-recall questions were replaced with evidence-keyed ones**, which the
+evidence skill permits explicitly: tiers are full at ten, so evidence questions
+displace rather than accumulate. This is the gap that skill's own overview names,
+that roughly four of forty devops questions touched anything the research speaks
+to. Terraform-the-definition and the three pillars of observability became
+questions on what mature CI/CD buys (devops-02), what feature toggles cost
+(devops-17 and -18), what shortening a build trades against (devops-22), what
+blocks adoption when the tools are already bought (devops-10), and what the
+evidence favours over long-lived branches (devops-06 with devops-20).
+
+**The rookie tier stays uncited and out of the `Banks:` line.** That is the
+opposite of the widening applied to security, system design and agile, and the
+reason is the tier's content: containers, Dockerfiles and cloud regions are
+definitions rather than claims, and `evidence-based-practice-questions` excludes
+devops rookie by name.
+
+**One flag accepted rather than fixed:** `rookie#6`'s `b` parses as an action
+where the other five parse as noun-phrases, across three rewordings. It is not
+`c`, and a lone deviant that is not the key gives nothing away.
+
+**A defect worth recording: `staff#4` shipped from the first draft with the
+correct answer in `b` and a wrong answer in `c`.** Nothing catches that. The
+gates measure shape, length and friction, and the citation generator only checks
+that references resolve. It was found by eye during the flag loop. Every `c` in
+the bank was then re-read against its question.
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+1 length flag and 10 parallelism flags across 40, and no `setup` or `explanation`
+on any question.
+
+**Value alone:** the DevOps quiz explains its answers, and stops leaking the
+correct one through grammatical shape.
+
+**Acceptance Criteria:**
+- All four `devops_questions/*.ts` files carry a `setup` and an `explanation` on
+  every question
+- Both sharpening gates report no unaccepted flags
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-069 · Enable evidence citations for Frontend Specialisation
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+The cheapest evidence win in the backlog, and the only one that can start today.
+`frontend_questions/` already carries a `setup` and an `explanation` on all 40
+questions and passes both sharpening gates, so its stems are stable and nothing
+here will be redone. `docs/research/practice/frontend.md` holds 20 claims and
+**zero** question references.
+
+Steps 1 through 4 of `docs/research/practice/README.md`. The judgement-heavy part
+is step 1, filling the `Questions` column; `evidence-based-practice-questions`
+owns it.
+
+**Value alone:** frontend candidates see an Evidence panel on the questions that
+have one, which today only the software testing quiz offers.
+
+**Acceptance Criteria:**
+- `docs/research/practice/frontend.md` links claims to `frontend_questions`
+  stems in the `Questions` column
+- `validate-ledger.mjs` passes on the ledger
+- `frontend` is added to `ENABLED_AREAS` in `scripts/generate-citations.mjs` and
+  `practice-citations.ts` is regenerated and committed with the ledger
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-070 · Enable evidence citations for Agile & Team Practices
+**Type:** Content | **Priority:** P2
+**Depends on:** QUIZ-065
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+`agile.md` is the second-largest ledger — 65 claims — and already carries 9 `key`
+references, so the README calls it ready for steps 2 to 4. It is not ready
+*first*: QUIZ-065 rewrites these stems, and the generator fails on a reference
+that no longer resolves. Doing this before QUIZ-065 means doing the links twice.
+
+**Value alone:** the agile quiz gains an Evidence panel, and the largest unwired
+ledger in the repo stops being research nobody can see.
+
+**Acceptance Criteria:**
+- The `Questions` column covers the agile banks, not only the 9 already linked
+- `validate-ledger.mjs` passes
+- `agile` is added to `ENABLED_AREAS` and the generated file is regenerated and
+  committed alongside
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+### QUIZ-071 · Decide whether DSA, Security and System Design get evidence ledgers
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** the decision is **all three get a ledger**, taken 2026-08-30. Filed
+as QUIZ-092 (security), QUIZ-093 (DSA) and QUIZ-094 (system design). The bank
+tickets QUIZ-063, QUIZ-066 and QUIZ-064 now depend on them.
+
+The reasoning below argued security was a clear yes and the other two were not,
+because complexity theory has nothing to grade. **That argument was answered
+rather than accepted**, and the answer is the `frontend` precedent: an area does
+not need a fully citable bank to deserve a ledger. `frontend` was moved in on
+2026-08-28 knowing most of its bank would stay uncited forever, because the few
+subjects that *do* have literature are the ones a candidate can hold a wrong
+belief about. DSA and system design are the same shape. Each ledger states its own
+bounds and its `## Open gaps` names the parts of the bank no claim can reach.
+
+`evidence-based-practice-questions` lists `dsa` under **Out permanently**. That
+line is now wrong and QUIZ-093 amends it.
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+Six areas have a ledger under `docs/research/practice/`. These three have none,
+and it is not obvious they should. The evidence apparatus grades empirical claims
+about *practices* — does TDD reduce defects, does pairing help review. A question
+about the complexity of a hash lookup is not that kind of claim: it is settled
+computer science with nothing to grade, and forcing it into the ledger format
+would produce citations that add ceremony and no information.
+
+Security may differ from the other two — practice claims about password rotation
+or security training effectiveness are exactly the contested empirical ground the
+ledger was built for.
+
+The output of this ticket is the answer, written down. No ledger is authored here.
+
+**Value alone:** three areas stop sitting in an undefined state, and whoever
+picks up the next evidence ticket knows whether these are on the list.
+
+**Acceptance Criteria:**
+- A short note in `docs/notes/` records the decision per area, with the reason
+- If any area is a yes, its ledger ticket is filed with the next free id
+- If an area is a no, `docs/research/practice/README.md` says so, so the question
+  is not reopened by the next person to notice the gap
+
+---
+
+### QUIZ-096 · Grade the code quality ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Blocks:** QUIZ-067
+**Discovered by:** planning E3 on 2026-08-30.
+
+`docs/research/practice/code_quality.md` sits at L1 with 29 claims and **zero
+graded**, so nothing in it may key an answer. QUIZ-067 assumes a usable ledger
+and cannot start.
+
+The mechanism is in QUIZ-092 and is not repeated. One rung per run, so this is a
+single L1 to L2 invocation.
+
+**Aim some queries at practitioner belief, not only at findings.** `security` and
+`system_design` both finished short of the folklore distractors the rubric wants,
+because a findings-only pass produces none. Code quality is the richest folklore
+ground in the repo, since most of its practitioner literature is assertion.
+
+**Value alone:** a graded account of what is known about code quality practice.
+
+**Acceptance Criteria:**
+- `code_quality.md` at Maturity L2 with every claim graded
+- Folklore rows added for the beliefs the findings correct
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/code_quality.md`
+- **No questions authored here.** That is QUIZ-067
+
+**Shipped:** `code_quality.md` at L2, 42 claims — 11 `strong`, 22 `moderate`,
+4 `contested`, 5 `folklore`. Four queries, two of them aimed at belief rather
+than findings, which is what produced the folklore rows: small functions aid
+comprehension (`-31`), metrics capture developer-perceived improvement (`-34`),
+SOLID improves maintainability (`-37`), GoF patterns improve quality (`-38`),
+Cognitive Complexity beats traditional measures (`-40`). The belief-query shape
+is the transferable part and is recorded in `## Open gaps`. Twenty keyable
+claims are uncovered and all 30 in-scope questions are definitional, so
+QUIZ-067 is a total replacement. Not reached: DRY, YAGNI, Law of Demeter,
+legacy-code practice, comment conventions.
+
+---
+
+### QUIZ-097 · Grade the frontend ledger at L2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Blocks:** QUIZ-069
+**Discovered by:** planning E3 on 2026-08-30.
+
+Same defect as QUIZ-096. `frontend.md` is at L1 with 20 claims and **zero
+graded**, so QUIZ-069's premise that it is "the cheapest evidence win and the
+only one that can start today" was wrong: the column it wants to fill has nothing
+keyable to fill it with.
+
+`frontend`'s scope is deliberately narrow, per
+`evidence-based-practice-questions`: accessibility conformance and what automated
+checking catches, lab against field performance measurement, and comprehension of
+the code implementing both. Most of the bank stays uncited forever and that is
+correct.
+
+**Value alone:** the frontend claims become usable, and the ledger stops being
+research nobody can act on.
+
+**Acceptance Criteria:**
+- `frontend.md` at Maturity L2 with every claim graded
+- `## Open gaps` still names the parts of the bank no claim can reach
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/frontend.md`
+- **No questions authored here.** That is QUIZ-069
+
+**Shipped:** `frontend.md` at L2, 29 claims — 7 `strong`, 18 `moderate`, 1
+`contested`, 3 `folklore`. Two queries, both aimed at belief, reusing the shape
+that worked on QUIZ-096: accessibility overlays make a site conformant (`-21`),
+the per-100ms conversion figure transfers between sites (`-28`), and a high lab
+performance score means users experience the page as fast (`-29`). `-12` moved
+to `contested` because the famous two-second tolerance figure is the least
+supported of the three numbers in the literature. The ceiling on cited questions
+stays five to seven of forty and the reason is the bank, not the ledger. Not
+reached: SPA and bundle-size claims, design systems, mobile-first as a practice.
+
+---
+
+### QUIZ-072 · Bring the developer bank up to standard
+**Type:** Content | **Priority:** P2
+**Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
+
+**Rewritten 2026-08-30.** This was a spike asking whether to sharpen, curate or
+abandon the bank. That question is answered: **sharpen it.** `dev_questions/` is
+the only bank in the repo that grew from real use rather than from a quiz ticket,
+and it is the one the other nine are imitations of. It is not the candidate for
+cutting.
+
+The bank is 552 questions across five files against 40 everywhere else, with no
+`setup`, no `explanation`, no ledger, 69 length flags and 72 parallelism flags.
+
+**Do this last**, after QUIZ-063 through QUIZ-071. Those banks are 40 questions
+each and will have taught whoever does this what one pass actually costs.
+
+#### Scope, corrected 2026-08-30
+
+An earlier revision of this ticket scoped the work to 200 questions, because
+`TieredQuestioner` truncated every tier to the smallest and 349 of the 552 could
+never be served. **That truncation is gone** (commit `1dc5811`), so the whole
+bank is reachable and the whole bank is in scope. The file counts are junior 50,
+mid 162, senior 170, staff 167.
+
+**`junior_dev_diagnostic.ts` is imported by nothing.** Three questions, wired to
+no questioner, reachable from nowhere. Confirmed by grep across `domain/src` and
+`server/src`. It is dead and its fate is decided here rather than left for the
+next sweep to re-derive.
+
+**Value alone:** the bank that carries the product's original questions reaches
+the standard the newer banks are held to.
+
+**Acceptance Criteria:**
+- Every question carries a `setup` and an `explanation`
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags that a
+  reviewer has not consciously accepted, with the reason recorded
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
+- `junior_dev_diagnostic.ts` is deleted, or wired to something and brought to
+  standard with the rest. Leaving it dead and unexplained is not an outcome
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- No ledger work in this ticket. Stems are the citation key, so evidence links
+  come after the rewrite, never before
+
+**Split it when you start.** At 552 questions this is fourteen times QUIZ-063 and
+by a wide margin the largest thing in the backlog. File one ticket per tier file,
+sized like QUIZ-063, rather than working this ticket directly. If that still
+proves too big, the seam below it is the tier file split by difficulty band, not
+by activity.
+
+**A warning from doing the truncation fix.** Unhiding those questions broke a
+test that had been passing on the narrower range for as long as it existed
+(`199ea8c`). Expect more of that here: this bank is the oldest in the repo and
+the tests around it encode its current shape. A failure during this work is more
+likely to be a test that was always unsound than a rewrite that went wrong.
+
+---
+
+### QUIZ-092 · Open a security evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Blocks:** QUIZ-063
+
+**Shipped 2026-08-30**, two passes, commits `b4fc4c3` and `48e54c6`.
+`docs/research/practice/security.md` is at L2 with 55 claims: 9 strong, 38
+moderate, 1 contested, 7 folklore. `evidence-based-practice-questions` Scope
+lists `security` with all four tiers.
+
+**Marked done late.** QUIZ-063 was closed on the strength of it and this ticket
+was left open, which is the drift `maintaining-the-backlog` exists to catch:
+the work was verified against the ledger file, not against this row.
+
+**Decided 2026-08-30**, resolving the security half of QUIZ-071. Security is the
+one of those three areas where the evidence apparatus earns its place: password
+rotation, security training effectiveness and mandatory complexity rules are
+claims practitioners hold strongly and the literature often contradicts. That is
+exactly the folklore-against-finding gap the ledger exists to record.
+
+#### How a ledger gets populated
+
+`evidence-based-practice-questions` owns this end to end. The mechanism, since
+this ticket exists partly to write it down:
+
+1. **Read the existing ledger first.** Its **Maturity** field says what this run
+   does; its `### Queries already run` list says what this run may not ask again.
+   No file means the area is L0 and this run is an L1 landscape pass.
+2. **Query the Consensus connector**, `mcp__claude_ai_Consensus__search`, with
+   `query` only. No year or study-type filters: the foundational work is not
+   recent and a filter removes what a landscape pass needs. **Two queries at a
+   time** — three reliably rate-limits, and a rate-limited call is not a null
+   result, so re-run it rather than recording the area as under-sourced.
+3. **Query shape follows the level.** L1 is `<area> practices outcomes empirical
+   study` and `<area> systematic literature review`, to enumerate what claims
+   exist. L2 is one query per claim, phrased as the claim, to find support or its
+   absence. L3 looks for moderating factors. L4 runs no queries at all; it maps
+   the ledger onto the bank.
+4. **Grade each claim** per `references/grading-rubric.md`: `strong`, `moderate`,
+   `contested`, `folklore`, `unsupported` or `retired`. `folklore` means the
+   literature was consulted and did not back the claim, which is a finding.
+   `unsupported` means nothing came back either way, which is a coverage gap.
+   Merging the two destroys the distinction the whole apparatus runs on.
+5. **Append, never rewrite.** Claim IDs are permanent because questions reference
+   them; a wrong claim is graded `retired` in place.
+
+**The single rule that makes it worth anything: no citation that did not come
+back from a tool call.** Not a recalled paper, not a canonical reference that
+must exist. A fabricated citation in a document justifying an assessment
+instrument is worse than no document at all.
+
+#### Why L2, not L1
+
+**One rung per run**, so this is at least two invocations: L0 to L1, then L1 to
+L2. L1 only enumerates claims; nothing is graded, and **only `strong` and
+`moderate` claims may key an answer**. QUIZ-063 cannot write a single keyed
+question until L2 exists. For scale, `software_testing` took seven passes to
+reach L4.
+
+**Value alone:** a graded account of what is actually known about security
+practice, useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section moves `security` out of
+  "Deferred pending an L1 pass" and into the in-scope list, with its `Banks:` line
+  naming the tier files that may carry references
+- `docs/research/practice/security.md` exists at Maturity **L2**, following
+  `references/ledger-template.md`
+- Claims carry a grade, a boundary condition, and sources that came back from a
+  tool call
+- The verbatim queries are logged, and a Research log row records each pass
+- `## Open gaps` names what a later pass should reach for
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/security.md`
+- **No questions are authored here.** That is QUIZ-063
+
+---
+
+### QUIZ-093 · Open a DSA evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P2
+**Blocks:** QUIZ-066
+
+**Decided 2026-08-30** by QUIZ-071. The mechanism for populating a ledger is
+written out in QUIZ-092 and is not repeated here.
+
+**This is the hard one, and its bounds matter more than its coverage.**
+`evidence-based-practice-questions` currently lists `dsa` under **Out
+permanently**, on the grounds that it is mathematics with no practice literature.
+That grounding is right about most of the bank: no study finds that a hash lookup
+is amortised constant time, and a ledger must never pretend otherwise. Recording
+settled computer science as a graded empirical claim would be the single worst
+thing this apparatus could do to itself.
+
+What does have literature is how people *reason* about algorithms:
+
+- computer-science education research on where learners' mental models of
+  recursion, complexity and data structure choice go wrong
+- program comprehension, and which structures are actually read correctly
+- whether interview-style algorithm assessment predicts job performance, which is
+  contested and directly relevant to what this product is
+
+Expect a thin, lopsided ledger. **That is the correct outcome, not a coverage
+failure**, exactly as it was for `frontend`.
+
+**Value alone:** a graded account of which algorithm beliefs are measured and
+which are folklore, plus an explicit written boundary on what the ledger may not
+claim.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** moves `dsa` out of **Out
+  permanently**, with the reason and the bounds recorded the way `frontend`'s move
+  was on 2026-08-28
+- `docs/research/practice/dsa.md` exists at Maturity **L2**
+- `## Open gaps` explicitly names the parts of the bank no claim can ever reach,
+  so the next pass does not chase them
+- No claim states a mathematical fact as an empirical finding
+- Sources came back from a tool call, and the queries are logged
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/dsa.md`
+- **No questions are authored here.** That is QUIZ-066
+
+---
+
+### QUIZ-094 · Open a system design evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Blocks:** QUIZ-064
+
+**Shipped 2026-08-30**, two passes, two commits. `docs/research/practice/system_design.md`
+is at L2 with 52 claims: 11 strong, 35 moderate, 6 folklore, 0 contested.
+`evidence-based-practice-questions` Scope moves `system_design` out of deferral.
+QUIZ-064 is unblocked.
+
+The evidence is better than the bank's vocabulary surface suggests, and three
+clusters carry it: microservice adoption outcomes, the measured cost of strong
+consistency, and how architectural coupling shows up in maintenance bills.
+
+**The CAP cluster is the most valuable thing here.** The literature documents
+that the theorem is routinely misapplied: it constrains a system only during a
+partition and says nothing about normal operation, and handling partitions
+explicitly lets a designer trade off all three properties rather than surrender
+one. The bank's existing CAP question tests the misreading.
+
+**Decided 2026-08-30** by QUIZ-071. The mechanism is in QUIZ-092.
+
+`evidence-based-practice-questions` lists `system_design` under **Deferred pending
+an L1 pass**, so this is the deferral being taken up rather than an exclusion
+being overturned.
+
+Better placed than DSA: microservice migration outcomes, the cost of distributed
+transactions, whether service decomposition delivers the autonomy it promises,
+and the empirical work on architectural coupling are all live, contested, and
+widely believed in one direction. This is a bank where a confident practitioner
+is frequently wrong, which is the condition the apparatus was built for.
+
+**Value alone:** a graded account of what is known about architectural practice,
+separate from what conference talks assert.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** moves `system_design` into the
+  in-scope list with a `Banks:` line naming its tier files
+- `docs/research/practice/system_design.md` exists at Maturity **L2**
+- Claims carry a grade, a boundary condition, and tool-returned sources
+- The verbatim queries are logged and `## Open gaps` is written for the next pass
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/system_design.md`
+- **No questions are authored here.** That is QUIZ-064
+
+---
+
+### QUIZ-095 · Enable agile citations, which are recorded but unreachable
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** One word added to `ENABLED_AREAS`. Every reference in
+`agile.md` resolved on the first run, so nothing in the ledger needed correcting;
+the references were right and simply unread.
+
+**9 of 10 stems now cited across three files** where 0 were before:
+`agile_coach.ts` 2, `scrum_master.ts` 3, `enterprise_coach.ts` 4. That is all 9
+`key` references. The other 4 of the 13 are role `d`, which
+`generate-citations.mjs` excludes deliberately because `d` is the unscored slot no
+player can pick. `team_member.ts` shows 0 and stays that way: the ledger's
+`Banks:` line does not list the entry tier.
+
+Total citations across the repo went 112 to 121.
+**Discovered by:** `validate-citation-wiring.mjs`, written while extracting
+`keying-a-bank-to-its-ledger` on 2026-08-30.
+
+`docs/research/practice/agile.md` carries **13 keyed question references** and
+`agile` is not in `ENABLED_AREAS` in `scripts/generate-citations.mjs`. Measured:
+**0 of 10 `agile_coach.ts` stems appear in the generated citations file.**
+
+Nothing is failing, which is the problem. `generate-citations.mjs` validates only
+the areas it is told about, so an unlisted area is not under-cited, it is unread.
+The ledger validates, the build is green, and the player sees no sources.
+
+Somebody did the research and wrote the references. The work exists and does not
+reach anyone.
+
+**Value alone:** the agile quiz starts showing the evidence its ledger already
+records.
+
+**Acceptance Criteria:**
+- `agile` added to `ENABLED_AREAS`
+- `npm run generate:citations` resolves every reference in `agile.md`, or any that
+  fails to resolve is corrected in the ledger rather than deleted from it
+- `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`
+  passes
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+- **Form is out of scope.** The agile bank is still prose and unconverted; that is
+  QUIZ-065. This ticket only makes the existing references reachable
+
+---
+
+### QUIZ-083 · Author the first book-based question bank
+**Type:** Feature | **Priority:** P2
+
+**Decided in the 2026-08-30 grilling session.** Banks keyed to well-known books
+are the most saleable content this project can produce, because a licensing
+buyer recognises the title. They also collide with the evidence ledger, and the
+resolution matters more than the bank does.
+
+**A book bank tests what the book says, not whether the book is right.** Most
+practitioner books are assertion from experience, so under
+`evidence-based-practice-questions/references/grading-rubric.md` they cannot
+reach `strong` or `moderate` and may not key an answer. Attempting it would
+quietly destroy the distinction the ledger exists to make. The book is the
+authority for a comprehension question, and nothing more.
+
+The differentiated half lives in `explanation`: "the book claims X; the
+measurement found Y". Only this project can write that line, because only this
+project has the ledger. Where an area has no ledger, the explanation simply says
+what the book argues, and that is an honest outcome rather than a gap.
+
+**Value alone:** one recognisable bank a licensing conversation can open with.
+
+**Acceptance Criteria:**
+- One book chosen and recorded, with the reason it was picked first
+- A tier bank in the short form, following `sharpening-quiz-questions`
+- Questions test the book's ideas. Its prose is never reproduced
+- Where a graded claim in `docs/research/practice/` speaks to the same subject,
+  `explanation` names both what the book claims and what was measured
+- No `Questions` reference is added to any ledger for these items, since the book
+  is not the evidence
+- `question-friction.mjs` and `short-form-stats.mjs` pass on the bank
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+
+---
+
+### QUIZ-084 · Open a prompting evidence ledger at L1
+**Type:** Feature | **Priority:** P2
+
+**Decided in the 2026-08-30 grilling session**, which started as "how do I pivot
+this to AI" and ended somewhere better: do not pivot the product to AI, point the
+research machine at AI.
+
+An LLM is trained on what practitioners wrote, and practitioners write folklore
+in far greater volume than researchers publish findings. **The model reproduces
+both with identical fluency**, which is precisely why someone prompting it cannot
+tell whether they understand the subject. A graded ledger is the only artifact
+that separates the two, and AI practice is currently the widest
+folklore-to-evidence gap available: enormous assertion, thin measurement.
+
+`evidence-based-practice-questions` lists no prompting area today, so its
+**Scope** section needs amending as part of this, with the reason recorded the
+way `frontend` was moved in on 2026-08-28. Expect a thin ledger and say so.
+
+**Value alone:** a graded answer to "what is actually known about prompting",
+which is useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `prompting`, with
+  the reason and the bounds on what its ledger may claim
+- `docs/research/practice/prompting.md` exists at Maturity L1, following
+  `references/ledger-template.md`
+- Claims are graded per the rubric, with boundaries and verbatim queries logged
+- No citation appears that did not come back from a tool call
+- `## Open gaps` names what a later pass should reach for
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
+- **One rung only.** No questions are authored in this ticket
 
 ---
 
@@ -909,6 +1988,42 @@ A candidate can currently navigate away, refresh, or open dev tools to restart w
 
 ---
 
+### QUIZ-091 · Make the answer buttons taller and easier to hit
+**Type:** Feature | **Priority:** P1
+
+**Asked for 2026-08-30.** The answer buttons are hard to click. `ButtonGroup.vue:72`
+sets `px-8 py-2.5`, which is 10px of vertical padding, so a button is barely
+taller than its own text.
+
+The 2x2 layout is correct and stays. `ButtonGroup.vue:52` already lays a grid out
+as `grid grid-cols-1 sm:grid-cols-2`, which puts four answers in 2x2 and collapses
+to a single column on narrow screens. **Do not change it to four across.** Answers
+in the prose banks run long and would wrap badly at a quarter width.
+
+Height is the whole ask.
+
+**Value alone:** answers are easier to click, on a touch screen especially.
+
+**Acceptance Criteria:**
+- Answer buttons are materially taller, driven by a minimum height rather than
+  padding alone, so the two buttons in a row match even when one answer wraps to
+  two lines and the other does not
+- The 2x2 grid and its single-column collapse are unchanged
+- Every button in a group is the same height
+- The target is comfortable on a touch screen; 44px is the usual floor and this
+  should clear it
+- Long answers still wrap rather than overflow or truncate
+- Likert quizzes, which use `direction: 'vertical'`, are checked too, since they
+  share the component
+- `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
+
+**Note:** `ButtonGroup` is shared. Changing the base class list moves every
+button in the app, not just answers. If that turns out to be unwanted, the size
+belongs on the answer call site in `GamePlay.vue` rather than in the component's
+defaults.
+
+---
+
 ## E7 — HR Dashboard
 
 ### QUIZ-035 · Implement simple API key authentication for HR endpoints
@@ -982,7 +2097,30 @@ Currently the full question and all answers (including the correct one, as posit
 ---
 
 ### QUIZ-053 · Ignore a second answer click while the first is in flight
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** An `answering` ref guards the top of `answerQuestion` and
+is released in a `finally`, so it stays true across `endTurn()` and the next
+`askQuestion()`. The buttons carry `disabled: answering`, which `ButtonGroup`
+already honours on the element and styles with `opacity-50 cursor-not-allowed`.
+Both halves were needed: the ref is the fix, the disabled state is what makes it
+legible.
+
+Covered three ways, each verified to fail without the guard: two unit tests (two
+synchronous clicks submit one answer; the buttons report disabled mid-flight) and
+a Playwright spec that counts `/api/answer-question` requests rather than reading
+the screen, because multiple-choice quizzes render no progress counter.
+
+**QUIZ-073 had broken the e2e suite and this ticket found it.** The support
+helpers branched on `quiz.autoAdvance`, which the catalog parsed out of the quiz
+definitions — a field QUIZ-073 deleted. `booleanField` returns `false` for a
+missing field, so every quiz took the "wait for Next Question" path and timed
+out. The branch, the dead `advancePastFeedback` helper, the catalog field and the
+README line are all gone; there is one path now. `journeys.spec.ts` also asserted
+the removed feedback line, and was rewritten to assert the final MMR and rank on
+the game-over screen, which is the only place the score is now shown.
+
+19 e2e pass, 652 frontend unit tests pass, `vue-tsc` clean.
 **Discovered by:** QUIZ-052
 
 `answerQuestion` in `frontend/src/features/gameplay/GamePlay.vue:67` awaits the
@@ -1223,6 +2361,330 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 
 ---
 
+## E11 — Replayability
+
+> **Why this epic exists.** A 2026-08-30 grilling session on the purpose of the
+> project settled three things that bound every ticket below.
+>
+> The site has almost no reason to return. `tiered-questioner.ts:121` splices a
+> question out within a session, but the questioner is rebuilt per session and
+> reloads from source, so session two re-asks what session one already answered.
+> `onAnswerResult` finds a player's level every session and throws it away.
+>
+> **Durable persistence is deliberately out of scope for all of these.** No Neon,
+> no SQL, for a good while. Identity is a name and a GUID in `localStorage`
+> against a long-TTL server session; a deploy drops it, which is accepted because
+> there is no usable product yet. This is a business-model choice and not a
+> delay: it rules out every path where a *service* is sold, and the B2B
+> certification mechanics that were also wanted — an expiring credential, an
+> assigned re-test, a report a player uses in a review — are parked with it.
+> They resume when QUIZ-027 does.
+>
+> Replayability here is for a stranger. The author of a bank cannot be taught by
+> it.
+
+### QUIZ-074 · Stop re-asking questions a player has already answered
+**Type:** Feature | **Priority:** P0
+
+The foundation ticket, sliced to deliver a visible outcome rather than an
+identity mechanism nobody can see. A player who returns should meet new
+questions.
+
+A topic bank holds 40 questions, 10 per tier, and a session serves 10. Without
+memory a bank feels exhausted after two sittings, because the second one repeats
+the first.
+
+**Value alone:** a second session is not a rerun of the first.
+
+**Acceptance Criteria:**
+- A player enters a name and receives a GUID, stored in `localStorage` and sent
+  with subsequent requests
+- `server/src/session-store.js` holds that player's state under a long TTL
+- Answered question ids are recorded and filtered out when a questioner is built
+- A player who has exhausted a bank is told so, rather than silently repeating
+- Losing the GUID, or a server restart, starts the player fresh with no error
+- No player data is written to disk and no email is collected
+- Server and frontend tests cover the returning-player path and the reset
+
+---
+
+### QUIZ-075 · Resume a player at the tier they reached
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-074
+
+`TieredQuestioner.onAnswerResult` already climbs on two consecutive correct and
+drops on three consecutive wrong. The adaptation is finished; only the memory is
+missing, so every session re-derives a level the app already knew.
+
+**Value alone:** a returning player starts where they left off instead of at easy.
+
+**Acceptance Criteria:**
+- The reached tier is stored with the player's session state and restored on
+  return
+- A new player still starts at easy
+- `onAnswerResult` is unchanged. This ticket stores its result, it does not
+  re-tune it
+- Domain tests cover restoring each of the four tiers
+
+---
+
+### QUIZ-076 · Show a per-tag mastery map with the gaps visible
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-074
+
+Named in the grilling session as one of the two most valuable mechanics. An
+unfinished thing pulls; a score does not. Per-tag statistics already exist —
+"track performance by topic tags" and "show strongest and weakest topics" are
+both struck through in `README.md` — so this is a view over state, not new
+measurement.
+
+**Value alone:** a player can see which topics they have not covered and pick one.
+
+**Acceptance Criteria:**
+- A map of tags for the current quiz, each showing covered, correct, and untouched
+- Untouched tags read as gaps rather than as zero scores
+- The existing tag statistics are reused
+- A player with no history sees the full map as unattempted, not an empty state
+
+---
+
+### QUIZ-077 · Rank a score against an anonymous cohort histogram
+**Type:** Feature | **Priority:** P0
+
+The other mechanic named most valuable. It needs a **counter, not an identity** —
+an append-only histogram of scores per bank, with no accounts, no user rows and
+no PII, so it carries none of the persistence cost this epic is avoiding. A flat
+file is enough.
+
+**Cold start is answered honestly.** Show the raw score until enough real plays
+accumulate, then switch the percentile on. Do not seed a fabricated distribution:
+on a site whose pitch is "here is what was actually measured", that is the one
+credibility hit that cannot be taken back.
+
+**Value alone:** a finished quiz says whether that score is normal.
+
+**Acceptance Criteria:**
+- Completing a quiz appends its score to a per-bank histogram
+- The histogram holds counts only, and cannot be traced to a player
+- Below a stated threshold of plays, the results screen shows the raw score and
+  says the comparison is not available yet
+- Above it, a percentile is shown against real recorded plays
+- The threshold is named in the ticket's implementation note and configurable
+- Server tests cover both sides of the threshold
+
+---
+
+### QUIZ-078 · Let a player draft the topics they are asked about
+**Type:** Feature | **Priority:** P2
+
+Needs no identity and no stored state, so it can land at any point in this epic.
+Choosing narrows a 40-question bank into something a player can deliberately
+practise.
+
+**Value alone:** a player picks three tags and is asked only about those.
+
+**Acceptance Criteria:**
+- Before starting, a player may pick up to three tags from the quiz's tag set
+- The questioner draws only from questions carrying at least one picked tag
+- Picking nothing behaves exactly as today
+- A selection with too few questions to fill a session says so before starting
+
+---
+
+### QUIZ-079 · Requeue the questions a player got wrong
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-074
+
+The scheduling half of "remember, then schedule". Wrong answers return in later
+sessions instead of being lost. QUIZ-073 supplies the reason they were wrong, so
+a requeued question is a second attempt at something explained, not a repeat.
+
+**Value alone:** a question answered wrongly comes back.
+
+**Acceptance Criteria:**
+- Wrong answers are recorded against the player and preferred when a later
+  session selects questions
+- A requeued question answered correctly leaves the queue
+- The queue never crowds out unseen questions entirely; the mix is stated and
+  tested
+- Interaction with QUIZ-074's exclusion is explicit: a requeued question is not
+  filtered as "already seen"
+
+---
+
+### QUIZ-080 · Expose ledger claim grades and add the folklore hunt mode
+**Type:** Feature | **Priority:** P2
+
+The first of three modes that no competitor can copy, because each needs a graded
+ledger to exist. Sliced together with the data it needs, so the enabler is not a
+ticket that delivers nothing alone.
+
+`domain/src/generated/practice-citations.ts` carries citations but not grades, so
+the frontend cannot currently tell a `strong` claim from `folklore`.
+
+**Value alone:** a playable mode that asks which of four widely-held beliefs the
+research does not support.
+
+**Acceptance Criteria:**
+- The generated citations module carries each claim's grade alongside its sources
+- `scripts/generate-citations.mjs` and its `--check` build gate still pass
+- A mode presents four claims, one graded `folklore`, and asks which is unsupported
+- The reveal names the grade and shows the sources for the supported claims
+- Only areas with a ledger offer the mode; the rest do not show it
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+
+---
+
+### QUIZ-081 · Add the grade-the-claim mode
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-080
+
+**Value alone:** a mode showing one claim and asking whether the evidence is
+`strong`, `contested` or `folklore`.
+
+**Acceptance Criteria:**
+- A claim is shown and the player picks a grade
+- The reveal gives the real grade, its boundary condition, and its sources
+- `unsupported` and `retired` claims are never offered, per the rubric
+- Scoring treats an adjacent grade differently from an opposite one, or the
+  ticket records why it does not
+
+---
+
+### QUIZ-082 · Show a belief audit at the end of a run
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-080
+
+The mechanic that makes the problem this project is aimed at legible to a player:
+an LLM reproduces folklore as fluently as findings, so confidence is uncorrelated
+with correctness. The audit shows a player which of their own answers were the
+widely-held belief rather than the measured one.
+
+**Value alone:** a finished run tells a player which of their beliefs are folklore.
+
+**Acceptance Criteria:**
+- After a run, wrong answers that correspond to a `folklore`-graded claim are
+  listed as such
+- Each names what was measured instead, and links its sources
+- A run with no folklore-graded wrong answers says so rather than showing an
+  empty panel
+- Works from the same generated grade data as QUIZ-080, with no new pipeline
+
+---
+
+### QUIZ-085 · Surface newly released banks so a drop is a reason to return
+**Type:** Feature | **Priority:** P2
+
+Shipping a bank is the one return mechanic that costs no extra work, because
+authoring is happening anyway. It only functions as one if a returning player can
+see that something is new; today every quiz looks the same age.
+
+This is also the phase that pays twice: the authoring is the project owner's own
+learning loop, and it is the product's content cadence.
+
+**Value alone:** a returning player can see what is new since their last visit.
+
+**Acceptance Criteria:**
+- Each quiz definition carries a release date
+- The lobby marks banks released recently, and orders or badges them so a new one
+  is findable without reading every card
+- "Recently" is a named constant, not scattered comparisons
+- A player with no history sees the lobby unchanged rather than everything marked
+  new
+- `GameLobby.test.ts` covers a new bank and an old one
+
+---
+
+### QUIZ-086 · Expire a completed certification after a fixed period
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027
+
+**Parked until durable persistence exists.** Filed now because it was chosen
+deliberately in the 2026-08-30 grilling session as the strongest B2B return
+mechanic, and an unrecorded decision is indistinguishable from an oversight
+later.
+
+A credential that lapses is how every compliance vendor creates a reason to
+return that does not depend on the player enjoying the product. It cannot be
+built against `server/src/session-store.js`, whose per-process `Map` loses
+everything on deploy — an expiry date is worthless if the record expires first.
+
+**Acceptance Criteria (provisional, revisit when QUIZ-027 lands):**
+- Completing a quiz above a threshold records a dated certification
+- The certification reports as lapsed after a configured period
+- A lapsed certification is renewable by re-taking, and the history of both
+  attempts survives
+
+---
+
+### QUIZ-087 · Let a buyer assign a re-test to a group
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027, QUIZ-086
+
+**Parked with QUIZ-086.** The honest B2B observation from the grilling session:
+a player usually returns because someone told them to, so the retention worth
+designing is the *buyer's* reason to re-run the assessment, not the player's.
+
+**Acceptance Criteria (provisional):**
+- A buyer schedules an assessment for a named group
+- Participants receive a link tied to that assignment
+- The buyer sees who has completed it and who has not
+
+---
+
+### QUIZ-088 · Give a player a result they can use outside the site
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027
+
+**Parked with QUIZ-086.** A result a player brings to a review or a 1:1 gives
+them a reason to return that the site does not have to manufacture. It needs a
+record that outlives a deploy, so it waits.
+
+Distinct from QUIZ-032's shareable link, which shares one session. This is a
+standing summary of a person.
+
+**Acceptance Criteria (provisional):**
+- A player can export or link a summary of their results across sessions
+- The summary states what was measured and its limits, so it cannot be read as a
+  hiring credential
+- No employer-facing ranking view is built. That was ruled out deliberately: it
+  turns a development tool into an employment-decision tool and pulls NYC LL144
+  and the EU AI Act's high-risk classification into scope
+
+---
+
+## E12 — Bank Licensing
+
+### QUIZ-089 · Serve a licensed vendor the banks over a keyed API
+**Type:** Feature | **Priority:** P2
+
+The delivery half of the business model settled on 2026-08-30: vendors license
+the banks, and the public site is the showcase that sells them.
+
+**Deliberately deferred until a vendor asks.** The content changes quarterly at
+most, so a live API buys uptime obligations, key management and a support burden
+for data that sits still. A versioned export is the right first answer, and this
+ticket exists so the API is a decision rather than a default.
+
+Keys are static configuration. This ticket introduces no accounts and no
+database, consistent with E11.
+
+**Value alone:** a paying vendor can pull banks without a file being emailed.
+
+**Acceptance Criteria:**
+- `GET` routes serving a bank by area, returning the same `RawQuestion` shape the
+  domain uses, with tags, `mmr`, `setup` and `explanation`
+- A version or release identifier per bank, so a vendor can tell what changed
+- Access requires a key from environment configuration; an unkeyed request is
+  refused
+- Requests are logged well enough to tell one vendor's usage from another
+- Evidence citations are included where a bank has them, since they are the
+  reason the content is worth more than a scraped list
+- Existing public API contracts are unchanged
+- Server tests cover a keyed read, an unkeyed refusal, and an unknown area
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1236,7 +2698,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | Yes       |
 | QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 | Yes       |
-| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | No        |
+| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
@@ -1279,7 +2741,7 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
 | QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
-| QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | No        |
+| QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | Yes       |
 | QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
 | QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
 | QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |
@@ -1287,3 +2749,40 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
 | QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |
 | QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
+| QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
+| QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
+| QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
+| QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
+| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
+| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
+| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
+| QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
+| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
+| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
+| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
+| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
+| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
+| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
+| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |
+| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
+| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
+| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
+| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | No        |
+| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | No        |
+| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
+| QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
+| QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
+| QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
+| QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
+| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
+| QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
+| QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
+| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
+| QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
+| QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
+| QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
+| QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |

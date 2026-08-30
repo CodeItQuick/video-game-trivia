@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -406,5 +406,74 @@ describe('API endpoints', () => {
             expect(body.workStyleProfile).toBeUndefined();
             expect(body.workStyleTopFactor).toBeUndefined();
         });
+    });
+});
+
+// ---------------------------------------------------------------------------
+// Boot — QUIZ-061. app.js reads NODE_ENV at import time to decide whether to
+// register the dev-only CORS plugin, so both sides of that branch are a boot
+// concern rather than a request one, and each needs its own app.
+// ---------------------------------------------------------------------------
+
+const ORIGINAL_NODE_ENV = process.env.NODE_ENV;
+const DEV_ORIGIN = 'http://localhost:5173';
+
+/** Imports app.js with NODE_ENV set to `nodeEnv`, then restores the real value. */
+function buildAppWithNodeEnv(nodeEnv) {
+    process.env.NODE_ENV = nodeEnv;
+    const app = buildApp();
+    process.env.NODE_ENV = ORIGINAL_NODE_ENV;
+    return app;
+}
+
+/** Imports app.js with NODE_ENV absent, as `npm start` leaves it. */
+function buildAppWithoutNodeEnv() {
+    delete process.env.NODE_ENV;
+    const app = buildApp();
+    process.env.NODE_ENV = ORIGINAL_NODE_ENV;
+    return app;
+}
+
+/** The origin app.js allows back, or undefined when CORS was not registered. */
+async function allowedOrigin(app) {
+    await app.ready();
+    const res = await app.inject({
+        method: 'GET',
+        url: '/api/',
+        headers: { origin: DEV_ORIGIN }
+    });
+    return res.headers['access-control-allow-origin'];
+}
+
+describe('boot', () => {
+    afterEach(() => {
+        process.env.NODE_ENV = ORIGINAL_NODE_ENV;
+    });
+
+    it('builds the app when NODE_ENV is not set', () => {
+        expect(() => buildAppWithoutNodeEnv()).not.toThrow();
+    });
+
+    it('serves requests when NODE_ENV is not set', async () => {
+        const app = buildAppWithoutNodeEnv();
+        await app.ready();
+        const res = await app.inject({ method: 'GET', url: '/api/' });
+        expect(res.statusCode).toBe(200);
+    });
+
+    it('does not allow the dev frontend origin when NODE_ENV is not set', async () => {
+        expect(await allowedOrigin(buildAppWithoutNodeEnv())).toBeUndefined();
+    });
+
+    it('allows the dev frontend origin when NODE_ENV is dev', async () => {
+        expect(await allowedOrigin(buildAppWithNodeEnv('dev'))).toBe(DEV_ORIGIN);
+    });
+
+    it('tolerates whitespace around dev', async () => {
+        expect(await allowedOrigin(buildAppWithNodeEnv(' dev\n'))).toBe(DEV_ORIGIN);
+    });
+
+    it('does not allow the dev frontend origin in production', async () => {
+        expect(await allowedOrigin(buildAppWithNodeEnv('production'))).toBeUndefined();
     });
 });

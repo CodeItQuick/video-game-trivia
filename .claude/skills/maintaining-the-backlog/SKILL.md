@@ -38,9 +38,8 @@ consistent and wrong.
 - A ticket's acceptance criteria are worth checking against what shipped
 
 Not for: doing the work a ticket describes, or deciding priority order across the
-whole backlog. Sequencing lives in `docs/notes/` — see
-`2026-08-29-backlog-sequencing.md` — because it is an argument with a date on it,
-not a field on a ticket.
+whole backlog. Sequencing lives in `NOW.md`, because it is an argument that ages
+and a ticket field looks permanent.
 
 ## The seam with `adding-a-quiz`
 
@@ -60,8 +59,18 @@ owns everything else: reconciling tickets nobody updated, and filing new ones.
 code, and the `Shipped:` and skip notes that make a status readable later.
 
 **Out:** doing the work a ticket describes, and priority ordering across the
-backlog. Ordering is an argument that ages, so it lives in a dated memo under
-`docs/notes/`, not in a field that looks permanent.
+backlog. Ordering is an argument that ages, so it lives in `NOW.md`, not in a
+field that looks permanent.
+
+**Changed 2026-08-30.** Ordering used to live in a dated memo under
+`docs/notes/`, and `2026-08-29-backlog-sequencing.md` was the only one ever
+written. It lasted a day: a grilling session on the project's purpose closed the
+storage decision the memo called open, which superseded two of its three steps.
+`NOW.md` already held the same ordering in ten lines, was already injected into
+every prompt, and has a standing rule that it be kept current. The memo was a
+second copy of a thing that drifts, so it was deleted rather than rewritten.
+Sequencing that needs more than ten lines of argument is a sign the order is not
+actually decided.
 
 **Deferred:** an acceptance-criteria checker. QUIZ-010 shipped while failing its
 own two-tag rule, and a script could have caught it, but the criteria are prose
@@ -83,9 +92,10 @@ Check with `node .claude/skills/maintaining-the-backlog/scripts/validate-backlog
 - **A ticket is filed, not fixed, when it is found mid-task.** Folding an
   unrelated fix into the current change is how a reviewable diff stops being one.
 - **`jira.md` is not the only file a status change touches.** Skipping QUIZ-044
-  also required amending `docs/notes/2026-08-29-backlog-sequencing.md`, which had
-  it as step one. A status change that contradicts a written plan invalidates the
-  plan.
+  also required amending the sequencing that had it as step one. A status change
+  that contradicts a written plan invalidates the plan. `NOW.md` is the file that
+  most often needs the matching edit, and CLAUDE.md requires it in the same task
+  rather than as a follow-up chore.
 
 ## Statuses
 
