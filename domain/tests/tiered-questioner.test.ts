@@ -74,6 +74,20 @@ describe('TieredQuestioner', () => {
         expect(q.displayCategory()).toBe('Hard Label');
     });
 
+    it('draws from the whole of an uneven tier, not the size of the smallest one', () => {
+        // dev_questions is easy 50 / medium 162 / hard 170 / extreme 167. A
+        // Math.min across the four truncated every tier to 50, hiding 349
+        // questions from every player. A short easy tier must not cap medium.
+        const questioner = new TieredQuestioner(
+            makeStubs(2), makeStubs(12), makeStubs(12), makeStubs(12), labels
+        );
+        questioner.onAnswerResult(2, 0);
+
+        const stems = drawStems(questioner, 12);
+
+        expect(new Set(stems).size).toBe(12);
+    });
+
     it('totalQuestionsNeeded is 10', () => {
         const q = makeQuestioner();
         expect(q.totalQuestionsNeeded).toBe(10);

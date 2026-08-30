@@ -45,14 +45,17 @@ class TieredQuestioner {
     ];
     constructor(easyRaw, mediumRaw, hardRaw, extremeRaw, categoryLabels) {
         this.categoryLabels = categoryLabels;
-        const numberOfQuestions = Math.min(easyRaw.length, mediumRaw.length, hardRaw.length, extremeRaw.length, 160);
-        this.easy = this.loadQuestions(easyRaw, 100, numberOfQuestions);
-        this.medium = this.loadQuestions(mediumRaw, 200, numberOfQuestions);
-        this.hard = this.loadQuestions(hardRaw, 300, numberOfQuestions);
-        this.extreme = this.loadQuestions(extremeRaw, 400, numberOfQuestions);
+        // Every tier loads whole. Tiers are drawn from independently and a
+        // sitting asks 10 questions, so an uneven bank costs nothing; the
+        // previous Math.min across all four truncated every tier to the
+        // smallest, which hid 349 of dev_questions' 552 from every player.
+        this.easy = this.loadQuestions(easyRaw, 100);
+        this.medium = this.loadQuestions(mediumRaw, 200);
+        this.hard = this.loadQuestions(hardRaw, 300);
+        this.extreme = this.loadQuestions(extremeRaw, 400);
     }
-    loadQuestions(rawList, defaultMmr, limit) {
-        return rawList.slice(0, limit).map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
+    loadQuestions(rawList, defaultMmr) {
+        return rawList.map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
         // Keyed by stem, since a bank array carries no file identity here.
         // scripts/generate-citations.mjs fails the build if a ledger
         // reference stops resolving, so a miss here means "not researched",
