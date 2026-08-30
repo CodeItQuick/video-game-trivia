@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** E3 is one ticket from done. QUIZ-072 (developer bank, 552 questions) is all that remains, and it is several sittings. QUIZ-098 (frontend conversion) rides alongside.
+**Next:** QUIZ-099, the name-entry 404. Every bank is now converted and no player can reach one. Then E3 tails: QUIZ-098 (frontend conversion), QUIZ-083 (book bank), QUIZ-084 (prompting ledger).
 
 **Then:** E11 replayability from QUIZ-074. QUIZ-099 (name entry 404s on the deployed site) outranks it: the product is unusable until that is fixed.
 

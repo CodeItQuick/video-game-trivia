@@ -1553,7 +1553,7 @@ reached: SPA and bundle-size claims, design systems, mobile-first as a practice.
 ---
 
 ### QUIZ-072 · Bring the developer bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 **Rewritten 2026-08-30.** This was a spike asking whether to sharpen, curate or
@@ -1628,8 +1628,16 @@ each. QUIZ-100 goes first because it is the smallest and prices the rest.
 that criterion here. Three questions, imported by nothing, confirmed by grep
 across `domain/src`, `server/src` and `frontend/src`.
 
-**Correction to the counts above:** `senior_dev.ts` holds 171 questions, not
-170, so the bank is 550 rather than 552 once the dead file is removed.
+**Correction to the counts above:** `senior_dev.ts` holds 170 questions, not
+171: the earlier count included the type annotation line, which also names
+`question`. The bank is 549 once the dead file is removed.
+
+#### Complete, 2026-08-30
+
+All four slices are done: QUIZ-100 through QUIZ-103, 549 questions, every one
+carrying a `setup` and an `explanation`, and **both sharpening gates at zero on
+all four files**. `junior_dev_diagnostic.ts` deleted. This ticket is closed as
+the parent; the work and its findings are recorded on the slices.
 
 ---
 
@@ -2079,7 +2087,7 @@ other files did not need.
 ---
 
 ### QUIZ-103 · Bring dev_questions/staff_dev.ts up to standard
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Parent:** QUIZ-072. **Depends on:** QUIZ-100.
 
 **Measured 2026-08-30:** 167 questions, 0 `setup`, 0 `explanation`, 0 dashes.
@@ -2087,6 +2095,29 @@ other files did not need.
 **Value alone:** the staff tier explains its answers.
 
 **Acceptance Criteria:** as QUIZ-100, against `staff_dev.ts`.
+
+**Shipped:** all 167 questions carry a `setup` and an `explanation`, and **both
+gates report 0 of 167**, from a baseline of 16 length flags and 12 parallelism
+flags. Question set and order verified identical to `HEAD`.
+
+**Same defect as `senior_dev`:** `c` carried a real answer while `b` was a
+two-or-three word placeholder ("Never address debt", "No standards ever",
+"Just trust internal") and the displayed `e` was often a joke. Every weak `b`
+became a plausible wrong answer, usually the reasonable-but-insufficient one
+that makes the question worth asking.
+
+**The gate then moved the flag, exactly as `sharpening-quiz-questions` warns.**
+Strengthening `b` raised the a/b/e average, so 46 questions where `c` had looked
+fine now read short: length flags went 16 → 46 before coming down to 0. Fixing
+distractors and fixing `c` are one loop, not two steps, and re-running after
+each pass rather than batching is what kept it visible. Ended at 54 rewrites of
+`c` plus 7 follow-ups.
+
+**Both files needed the same second pass and the two earlier ones did not.**
+`junior_dev` and `mid_level_dev` were written with real distractors throughout;
+`senior_dev` and `staff_dev` were generated to a template with filler in `b`,
+`e` and `f`. Worth knowing before anyone estimates a bank from its question
+count.
 
 ---
 
@@ -3146,7 +3177,7 @@ database, consistent with E11.
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | Yes       |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | Yes       |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
-| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
@@ -3177,4 +3208,4 @@ database, consistent with E11.
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
-| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | No        |
+| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
