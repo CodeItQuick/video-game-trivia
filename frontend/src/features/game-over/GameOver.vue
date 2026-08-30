@@ -28,7 +28,7 @@ const requestNewInstance = () => {
 
 <template>
   <div class="p-4 text-center">
-    <h1 class="text-3xl font-bold mb-4">Game Over! Congratulations {{ currentPlayer }}!</h1>
+    <h1 class="text-3xl font-bold mb-4 font-heading">Game Over! Congratulations {{ currentPlayer }}!</h1>
 
     <component
       :is="quizDefinition.gameOverComponent"
@@ -37,11 +37,13 @@ const requestNewInstance = () => {
       :host-address="hostAddress"
     />
 
-    <div class="flex flex-col gap-4 mt-8 max-w-md mx-auto">
+    <!-- One primary action. Reviewing the answers is what the sitting was for,
+         so it takes the accent; the other two stay neutral. -->
+    <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto">
       <button
         type="button"
         @click="showQuestionHistory = true"
-        class="px-8 py-4 text-lg border-0 rounded-lg cursor-pointer transition-all duration-300 font-semibold text-white bg-gradient-to-br from-sky-500 to-teal-600 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(56,189,248,0.4)]"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-sage hover:bg-sage-hover"
       >
         Review Your Answers
       </button>
@@ -49,7 +51,7 @@ const requestNewInstance = () => {
       <button
         type="button"
         @click="showStatistics = true"
-        class="px-8 py-4 text-lg border-0 rounded-lg cursor-pointer transition-all duration-300 font-semibold text-white bg-gradient-to-br from-indigo-500 to-purple-600 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(102,126,234,0.4)]"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
         View Detailed Statistics
       </button>
@@ -57,7 +59,7 @@ const requestNewInstance = () => {
       <button
         type="button"
         @click="requestNewInstance"
-        class="px-8 py-4 text-lg border-0 rounded-lg cursor-pointer transition-all duration-300 font-semibold text-white bg-gradient-to-br from-pink-400 to-red-500 hover:-translate-y-0.5 hover:shadow-[0_4px_12px_rgba(245,87,108,0.4)]"
+        class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
         Start New Game
       </button>
