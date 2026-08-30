@@ -40,7 +40,7 @@ const getVariantClasses = (variant?: string) => {
   // Quiz answers are peers, so none takes the accent at rest. The accent
   // arrives on hover and focus, where it marks the one being chosen.
   const variants = {
-    primary: 'bg-surface text-text-primary border-border hover:border-sage hover:bg-sage/5',
+    primary: 'bg-surface text-text-primary border-border-control hover:border-sage hover:bg-sage/5',
     secondary: 'bg-white text-gray-700 hover:bg-gray-100 border-gray-300 dark:bg-gray-900 dark:text-gray-300 dark:border-gray-700 dark:hover:bg-gray-800',
     danger: 'bg-red-600 text-white hover:bg-red-700 border-red-600',
     success: 'bg-sage text-white hover:bg-sage-hover border-sage'
