@@ -1296,7 +1296,7 @@ checking platform recall, on the subset where evidence exists.
 ---
 
 ### QUIZ-070 · Enable evidence citations for Agile & Team Practices
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-065
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
@@ -1314,6 +1314,24 @@ ledger in the repo stops being research nobody can see.
 - `agile` is added to `ENABLED_AREAS` and the generated file is regenerated and
   committed alongside
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** by QUIZ-065, not separately. Verified against the code on
+2026-08-30 rather than promoted from the table: `agile.md` carries 27
+references spread over all four banks, `agile` is in `ENABLED_AREAS`,
+`validate-ledger.mjs` and `validate-quiz.mjs` both pass, and the generator
+reports 23 of 40 questions cited (team_member 8, enterprise_coach 8,
+scrum_master 4, agile_coach 3).
+
+**The remaining 17 stay uncited deliberately**, and this was checked question by
+question rather than assumed. They split two ways. Most are definitional and no
+claim reaches them: lead time against cycle time, what the Manifesto values, the
+Definition of Done, the shape of a burndown. The rest sit on things this ledger
+names as gaps in its own `## Open gaps` and therefore cannot be keyed at all:
+`team_member.ts#10` and `enterprise_coach.ts#8` both rest on velocity inflating
+under a target, which fourteen queries across four passes established nothing
+about, and `agile_coach.ts#8` rests on a trust pyramid that is practitioner
+assertion. 34 keyable claims remain uncovered; covering one means displacing a
+question, which is QUIZ-065's territory and not this ticket's.
 
 ---
 
@@ -2825,7 +2843,7 @@ database, consistent with E11.
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | Yes       |
-| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
+| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | Yes       |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
