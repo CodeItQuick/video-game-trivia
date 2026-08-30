@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const rookieQuestions = [
     {
-        question: 'Your team merges code that nobody built or tested until release day. What does a CI/CD pipeline change?',
-        a: 'It provisions the cloud infrastructure the application will eventually run on',
-        b: 'It stores the source code and keeps a history of every change',
-        c: 'Every change is built, tested and deployed automatically instead of in a batch',
-        d: 'Problems surface at merge time rather than on release day',
-        e: 'It watches how the application performs once it is live in production',
-        f: 'It applies the team\'s code style and formatting rules to each commit',
-        mmr: 250,
-        tags: ['CI/CD', 'Delivery']
+        setup: 'Your team merges code that nobody built or tested until release day.',
+        question: 'What does a pipeline change?',
+        a: 'Release frequency',
+        b: 'Test coverage',
+        c: 'Feedback timing',
+        d: 'Test ownership',
+        e: 'Branch policy',
+        f: 'Target environments',
+        mmr: 100,
+        tags: ['CI/CD', 'Fundamentals'],
+        explanation: 'Every change gets built and tested as it lands rather than in one batch at the end, so a break shows ' +
+            'up at the merge that caused it instead of on release day among a hundred other changes. Nothing about a ' +
+            'pipeline writes tests for you or forces more releases. It moves the moment you find out, and finding out ' +
+            'earlier is what makes the fix cheap.'
     },
     {
-        question: 'What is a Docker container?',
-        a: 'A virtual machine that boots and runs a full guest operating system',
-        b: 'A cloud service that runs application code without any servers to manage',
-        c: 'An isolated runtime packaging an application together with its dependencies',
-        d: 'A portable bundle of code and dependencies that runs the same anywhere',
-        e: 'A tool that orchestrates many services across a cluster of machines',
-        f: 'A network namespace that isolates traffic passing between services',
-        mmr: 250,
-        tags: ['Containerization', 'Fundamentals']
+        setup: 'A colleague describes a container as a lightweight virtual machine.',
+        question: 'What does a container actually package?',
+        a: 'An operating system',
+        b: 'A whole machine',
+        c: 'An application bundle',
+        d: 'A kernel',
+        e: 'A hypervisor',
+        f: 'A network stack',
+        mmr: 100,
+        tags: ['Containers', 'Fundamentals'],
+        explanation: 'A container is an isolated runtime holding an application together with the libraries and files it ' +
+            'needs, so it behaves the same wherever it runs. What it does not carry is its own operating system: it uses ' +
+            'the host kernel. That is the whole difference from a virtual machine, and it is why the "lightweight VM" ' +
+            'shorthand misleads people about both cost and isolation.'
     },
     {
-        question: '"It works in staging but not production." Both were set up by hand. What would IaC have prevented?',
-        a: 'Nothing — the application code is what differs between the environments',
-        b: 'It would have caught the difference through the provider\'s web console',
-        c: 'The drift, since both environments would come from the same committed definition',
-        d: 'Each environment could be rebuilt from a file rather than from memory',
-        e: 'It would have moved the infrastructure logic inside the application itself',
-        f: 'It would have scaled production up automatically to match staging\'s load',
-        mmr: 250,
-        tags: ['IaC', 'Automation']
+        setup: 'It works in staging but not production, and both were set up by hand.',
+        question: 'What would infrastructure as code prevent?',
+        a: 'Application bugs',
+        b: 'Network outages',
+        c: 'Environment drift',
+        d: 'Slow deploys',
+        e: 'Failed tests',
+        f: 'Bad configuration',
+        mmr: 100,
+        tags: ['Infrastructure as Code', 'Fundamentals'],
+        explanation: 'Two environments built by hand diverge, because nobody records the small decisions and nobody ' +
+            'repeats them identically. Defining both in committed files means they come from the same source and can be ' +
+            'rebuilt from it. It does not stop a configuration being wrong; it stops the two from being wrong differently, ' +
+            'which is the failure this scenario describes.'
     },
     {
-        question: 'Your pipeline runs every test and stops, waiting for someone to click deploy. Which practice is that?',
-        a: 'Continuous deployment, since the pipeline reaches production unaided',
-        b: 'Neither — a manual gate disqualifies it from both practices',
-        c: 'Continuous delivery: always releasable, with a human approving the release',
-        d: 'Continuous delivery, one approval short of continuous deployment',
-        e: 'Continuous integration, because the tests are the only automated stage',
-        f: 'Continuous delivery, but only if the gate sits before the staging environment',
-        mmr: 250,
-        tags: ['CI/CD', 'Delivery']
+        setup: 'Your pipeline runs every test and then stops, waiting for someone to click deploy.',
+        question: 'Which practice is that?',
+        a: 'Continuous integration',
+        b: 'Continuous deployment',
+        c: 'Continuous delivery',
+        d: 'Trunk-based development',
+        e: 'Blue-green release',
+        f: 'Canary release',
+        mmr: 100,
+        tags: ['CI/CD', 'Fundamentals'],
+        explanation: 'Continuous delivery means every change is proven releasable and a human decides when it goes. ' +
+            'Continuous deployment removes that click and ships automatically, which is the closest wrong answer and one ' +
+            'approval away. Continuous integration is earlier still: it is about merging and verifying frequently, and ' +
+            'says nothing about whether the result reaches production.'
     },
     {
-        question: 'What is a cloud region?',
-        a: 'A group of servers racked together inside one single data centre',
-        b: 'A pricing tier that providers use to charge different rates by market',
-        c: 'A geographic area where a provider runs a cluster of data centres',
-        d: 'A physical location holding several availability zones you can deploy into',
-        e: 'A network boundary separating public cloud resources from private ones',
-        f: 'A set of cloud services made available only in particular countries',
-        mmr: 250,
-        tags: ['Cloud Native', 'Fundamentals']
+        setup: 'A colleague uses the words region and availability zone interchangeably.',
+        question: 'What does a region contain?',
+        a: 'One data centre',
+        b: 'One server rack',
+        c: 'Several zones',
+        d: 'One zone',
+        e: 'Several providers',
+        f: 'Several accounts',
+        mmr: 100,
+        tags: ['Cloud', 'Fundamentals'],
+        explanation: 'A region is a geographic area holding several availability zones, and a zone is an isolated ' +
+            'grouping of data centres within it. The distinction is the whole point: zones inside one region are meant to ' +
+            'fail independently, which is what makes spreading across them worth doing. Treating the two words as ' +
+            'synonyms is how a deployment ends up with no redundancy while looking like it has some.'
     },
     {
-        question: 'One of your three application instances starts returning errors. What should the load balancer do?',
-        a: 'Encrypt the traffic being sent to the instance that is failing',
-        b: 'Buffer the failing instance\'s share of requests until it recovers',
-        c: 'Stop sending it requests and spread them across the healthy instances',
-        d: 'Route around it, provided a health check is actually configured',
-        e: 'Cache the last good response and serve that to users instead',
-        f: 'Compress the traffic to the failing instance to lighten its load',
-        mmr: 250,
-        tags: ['Cloud Native', 'Reliability']
+        setup: 'One of your three application instances starts returning errors.',
+        question: 'What should the load balancer do?',
+        a: 'Restart it',
+        b: 'Ignore it',
+        c: 'Remove it',
+        d: 'Shut everything',
+        e: 'Alert someone',
+        f: 'Redeploy it',
+        mmr: 100,
+        tags: ['Load Balancing', 'Reliability'],
+        explanation: 'It takes the unhealthy instance out of rotation and spreads requests across the two that are ' +
+            'working, which requires a health check to actually be configured. Restarting and redeploying are recovery ' +
+            'actions belonging to something else. Continuing to route to a failing instance while alerting is the ' +
+            'behaviour that turns one broken instance into a third of requests failing.'
     },
     {
-        question: 'What is a Dockerfile?',
-        a: 'A configuration file describing how to orchestrate several containers together',
-        b: 'A network policy controlling which containers may talk to each other',
-        c: 'A text file of instructions for building a Docker image',
-        d: 'A recipe assembling a container image one layer at a time',
-        e: 'A manifest stating how many replicas of a container should run',
-        f: 'A security policy restricting what a container may access on its host',
-        mmr: 250,
-        tags: ['Containerization', 'Fundamentals']
+        setup: 'You are asked what the file at the root of the repository named Dockerfile does.',
+        question: 'What is in that file?',
+        a: 'A running container',
+        b: 'A built image',
+        c: 'A build recipe',
+        d: 'A network config',
+        e: 'A deployment plan',
+        f: 'A dependency list',
+        mmr: 100,
+        tags: ['Containers', 'Fundamentals'],
+        explanation: 'It is a text file of instructions that builds an image, one layer per step. Three things get ' +
+            'confused here and are worth separating: the Dockerfile is the recipe, the image is what building it produces, ' +
+            'and the container is a running instance of that image. A dependency list is part of what the recipe installs, ' +
+            'not the recipe itself.'
     },
     {
-        question: 'You run three instances of your service, all in one availability zone. What risk remains?',
-        a: 'The three instances will compete for the same billing quota and throttle',
-        b: 'Nothing meaningful — three instances is enough redundancy on its own',
-        c: 'One zone losing power or network takes down all three at once',
-        d: 'The instances share a failure domain, so they can fail together',
-        e: 'Data residency rules may be breached by keeping all copies together',
-        f: 'The provider may reclaim the hardware since it is not reserved',
-        mmr: 250,
-        tags: ['Cloud Native', 'Reliability']
+        setup: 'You run three instances of your service, all in one availability zone.',
+        question: 'What risk does that leave?',
+        a: 'Slower responses',
+        b: 'Higher cost',
+        c: 'Correlated failure',
+        d: 'Version drift',
+        e: 'Uneven load',
+        f: 'Data loss only',
+        mmr: 100,
+        tags: ['Cloud', 'Reliability'],
+        explanation: 'Three instances protect against one instance failing and not against the thing they have in common. ' +
+            'A zone losing power or network takes all three down together, because they share a failure domain. Counting ' +
+            'replicas tells you nothing on its own; what matters is how many independent ways they can fail, and here the ' +
+            'answer is one.'
     },
     {
-        question: 'What is the primary role of a version control system in a CI/CD workflow?',
-        a: 'To apply code formatting and style rules to every commit automatically',
-        b: 'To push the finished application code out to production environments',
-        c: 'To be the source of truth whose commits trigger the pipeline',
-        d: 'To record every change so pipeline runs have something to build from',
-        e: 'To hold the secrets and credentials that deployments need at runtime',
-        f: 'To store the build artefacts and container images a pipeline produces',
-        mmr: 250,
-        tags: ['CI/CD', 'Fundamentals']
+        setup: 'A teammate asks why the pipeline is wired to the repository at all.',
+        question: 'What does version control provide?',
+        a: 'Test execution',
+        b: 'Build hardware',
+        c: 'Canonical state',
+        d: 'Deployment approval',
+        e: 'Access control',
+        f: 'Failure alerting',
+        mmr: 100,
+        tags: ['CI/CD', 'Fundamentals'],
+        explanation: 'The repository holds the definitive state of the code, and a commit to it is what triggers a run and ' +
+            'what that run builds. Everything downstream is derived from it and reproducible from it. The pipeline ' +
+            'executes tests and gates releases, but it takes its input and its trigger from version control, which is why ' +
+            'the wiring exists.'
     },
     {
-        question: 'A container starts in under a second; the VM beside it takes a minute. Why the difference?',
-        a: 'Containers are allocated faster storage than virtual machines receive',
-        b: 'The VM is larger, and size is the only thing separating the two',
-        c: 'The VM boots its own kernel and OS; the container reuses the host\'s',
-        d: 'The container skips the operating system boot entirely',
-        e: 'Containers start faster only because a hypervisor pre-warms them',
-        f: 'The VM must be scheduled onto hardware while containers never are',
-        mmr: 250,
-        tags: ['Containerization', 'Fundamentals']
+        setup: 'A container starts in under a second and the virtual machine beside it takes a minute.',
+        question: 'What explains the difference?',
+        a: 'Smaller disk image',
+        b: 'Faster network',
+        c: 'Shared host kernel',
+        d: 'Fewer processes',
+        e: 'Better compression',
+        f: 'Cached dependencies',
+        mmr: 100,
+        tags: ['Containers', 'Cloud'],
+        explanation: 'The virtual machine boots its own kernel and operating system before anything of yours runs. The ' +
+            'container reuses the host kernel and starts a process, so there is no boot to wait for. Image size and ' +
+            'caching affect how long a pull takes and are a different measurement; the startup gap is the operating system ' +
+            'that is not there.'
     }
 ];
 exports.default = rookieQuestions;
