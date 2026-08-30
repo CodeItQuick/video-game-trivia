@@ -1,6 +1,17 @@
 # Jira Backlog — HR Assessment Platform
 
-> **Product Vision:** A self-serve quiz platform for HR teams to assess candidates and employees across technical ability, soft skills, and personality dimensions. Candidates complete a structured quiz; results are stored, shareable, and comparable across cohorts.
+> **Product Vision:** Evidence-graded question banks, licensed to vendors, with a
+> public site that shows them off. The banks are the product; the authoring
+> pipeline in `.claude/skills/` is the thing that makes them cheap to produce and
+> expensive to copy, so it is kept rather than sold.
+>
+> **Revised 2026-08-30.** This previously read "a self-serve quiz platform for HR
+> teams to assess candidates". A grilling session on the project's purpose
+> replaced it: selling an assessment *service* requires durable persistence and
+> per-person records, which are deliberately not being built (see E11). What is
+> left is selling *content*, which needs neither. The HR-shaped tickets in E6, E7
+> and E8 are kept — a licensing buyer may well be building exactly that — but
+> they are no longer what this project is for.
 
 ---
 
@@ -18,6 +29,8 @@
 | E8 | Security & Anti-Cheat | Protect assessment integrity |
 | E9 | User Profile & History | Per-user historical scores and trends over time |
 | E10 | Infrastructure | Deployment, scalability, environment management |
+| E11 | Replayability | Give a returning player a reason to come back, without a durable store |
+| E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 
 ---
 
@@ -183,6 +196,45 @@ broken entry point is worse than no entry point. Decide that first.
 - If deleted, `aws-lambda-fastify` comes out of the dependency list with it —
   note that it is currently listed in `frontend/package.json`, not the server's
 - `cd server && npm test` passes
+
+---
+
+### QUIZ-073 · Show the question review on auto-advancing quizzes
+**Type:** Bug | **Priority:** P0
+
+**Discovered by:** the 2026-08-30 grilling session on what makes the site worth
+replaying.
+
+`GamePlay.vue:87` branches on `quizDefinition.autoAdvance`. When it is true the
+handler calls `endTurn()` and then `askQuestion()` immediately, so
+`questionReview` is assigned on line 82 and replaced before anything renders it.
+`software-testing-quiz.definition.ts` sets `autoAdvance: true`.
+
+That bank is the only one carrying evidence citations, and its `explanation`
+fields were written from a ledger at L4 across seven research passes. **None of
+it is ever shown to a player.** The reveal — you were confident, you were wrong,
+here is what was measured and the paper it came from — is the core loop of the
+product, and it is currently discarded on the one quiz that has it.
+
+**Value alone:** a player finishing a software-testing question sees why the
+answer is what it is.
+
+**Acceptance Criteria:**
+- A player answering a software-testing question sees the review, with the
+  explanation and any citations, before the next question loads
+- The review component and `hasEvidence` (`GamePlay.vue:34-42`) are reused, not
+  rewritten
+- Whether this is fixed by clearing `autoAdvance` on the definition or by having
+  the auto-advance path wait for the review is a judgement call for whoever takes
+  it; both are acceptable if the review is legible
+- Quizzes that carry neither an explanation nor citations still advance without a
+  dead pause, which is the behaviour `showQuestionReview` already encodes
+- `frontend/test/features/gameplay/GamePlay.test.ts` covers the auto-advance path
+  showing the review
+
+**Note:** QUIZ-053 (a second answer click skipping a question) also skips a
+reveal. Both want doing before anyone is invited to the site, but they are
+separate defects and get separate diffs.
 
 ---
 
@@ -970,6 +1022,75 @@ unpriced unknown sitting behind every other bank ticket.
 
 ---
 
+### QUIZ-083 · Author the first book-based question bank
+**Type:** Feature | **Priority:** P2
+
+**Decided in the 2026-08-30 grilling session.** Banks keyed to well-known books
+are the most saleable content this project can produce, because a licensing
+buyer recognises the title. They also collide with the evidence ledger, and the
+resolution matters more than the bank does.
+
+**A book bank tests what the book says, not whether the book is right.** Most
+practitioner books are assertion from experience, so under
+`evidence-based-practice-questions/references/grading-rubric.md` they cannot
+reach `strong` or `moderate` and may not key an answer. Attempting it would
+quietly destroy the distinction the ledger exists to make. The book is the
+authority for a comprehension question, and nothing more.
+
+The differentiated half lives in `explanation`: "the book claims X; the
+measurement found Y". Only this project can write that line, because only this
+project has the ledger. Where an area has no ledger, the explanation simply says
+what the book argues, and that is an honest outcome rather than a gap.
+
+**Value alone:** one recognisable bank a licensing conversation can open with.
+
+**Acceptance Criteria:**
+- One book chosen and recorded, with the reason it was picked first
+- A tier bank in the short form, following `sharpening-quiz-questions`
+- Questions test the book's ideas. Its prose is never reproduced
+- Where a graded claim in `docs/research/practice/` speaks to the same subject,
+  `explanation` names both what the book claims and what was measured
+- No `Questions` reference is added to any ledger for these items, since the book
+  is not the evidence
+- `question-friction.mjs` and `short-form-stats.mjs` pass on the bank
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+
+---
+
+### QUIZ-084 · Open a prompting evidence ledger at L1
+**Type:** Feature | **Priority:** P2
+
+**Decided in the 2026-08-30 grilling session**, which started as "how do I pivot
+this to AI" and ended somewhere better: do not pivot the product to AI, point the
+research machine at AI.
+
+An LLM is trained on what practitioners wrote, and practitioners write folklore
+in far greater volume than researchers publish findings. **The model reproduces
+both with identical fluency**, which is precisely why someone prompting it cannot
+tell whether they understand the subject. A graded ledger is the only artifact
+that separates the two, and AI practice is currently the widest
+folklore-to-evidence gap available: enormous assertion, thin measurement.
+
+`evidence-based-practice-questions` lists no prompting area today, so its
+**Scope** section needs amending as part of this, with the reason recorded the
+way `frontend` was moved in on 2026-08-28. Expect a thin ledger and say so.
+
+**Value alone:** a graded answer to "what is actually known about prompting",
+which is useful whether or not a question is ever written from it.
+
+**Acceptance Criteria:**
+- `evidence-based-practice-questions`' **Scope** section names `prompting`, with
+  the reason and the bounds on what its ledger may claim
+- `docs/research/practice/prompting.md` exists at Maturity L1, following
+  `references/ledger-template.md`
+- Claims are graded per the rubric, with boundaries and verbatim queries logged
+- No citation appears that did not come back from a tool call
+- `## Open gaps` names what a later pass should reach for
+- `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
+- **One rung only.** No questions are authored in this ticket
+
+---
+
 ## E4 — New Quizzes
 
 ### QUIZ-018 · Build System Design Quiz (domain + frontend)
@@ -1568,6 +1689,330 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 
 ---
 
+## E11 — Replayability
+
+> **Why this epic exists.** A 2026-08-30 grilling session on the purpose of the
+> project settled three things that bound every ticket below.
+>
+> The site has almost no reason to return. `tiered-questioner.ts:121` splices a
+> question out within a session, but the questioner is rebuilt per session and
+> reloads from source, so session two re-asks what session one already answered.
+> `onAnswerResult` finds a player's level every session and throws it away.
+>
+> **Durable persistence is deliberately out of scope for all of these.** No Neon,
+> no SQL, for a good while. Identity is a name and a GUID in `localStorage`
+> against a long-TTL server session; a deploy drops it, which is accepted because
+> there is no usable product yet. This is a business-model choice and not a
+> delay: it rules out every path where a *service* is sold, and the B2B
+> certification mechanics that were also wanted — an expiring credential, an
+> assigned re-test, a report a player uses in a review — are parked with it.
+> They resume when QUIZ-027 does.
+>
+> Replayability here is for a stranger. The author of a bank cannot be taught by
+> it.
+
+### QUIZ-074 · Stop re-asking questions a player has already answered
+**Type:** Feature | **Priority:** P0
+
+The foundation ticket, sliced to deliver a visible outcome rather than an
+identity mechanism nobody can see. A player who returns should meet new
+questions.
+
+A topic bank holds 40 questions, 10 per tier, and a session serves 10. Without
+memory a bank feels exhausted after two sittings, because the second one repeats
+the first.
+
+**Value alone:** a second session is not a rerun of the first.
+
+**Acceptance Criteria:**
+- A player enters a name and receives a GUID, stored in `localStorage` and sent
+  with subsequent requests
+- `server/src/session-store.js` holds that player's state under a long TTL
+- Answered question ids are recorded and filtered out when a questioner is built
+- A player who has exhausted a bank is told so, rather than silently repeating
+- Losing the GUID, or a server restart, starts the player fresh with no error
+- No player data is written to disk and no email is collected
+- Server and frontend tests cover the returning-player path and the reset
+
+---
+
+### QUIZ-075 · Resume a player at the tier they reached
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-074
+
+`TieredQuestioner.onAnswerResult` already climbs on two consecutive correct and
+drops on three consecutive wrong. The adaptation is finished; only the memory is
+missing, so every session re-derives a level the app already knew.
+
+**Value alone:** a returning player starts where they left off instead of at easy.
+
+**Acceptance Criteria:**
+- The reached tier is stored with the player's session state and restored on
+  return
+- A new player still starts at easy
+- `onAnswerResult` is unchanged. This ticket stores its result, it does not
+  re-tune it
+- Domain tests cover restoring each of the four tiers
+
+---
+
+### QUIZ-076 · Show a per-tag mastery map with the gaps visible
+**Type:** Feature | **Priority:** P0
+**Depends on:** QUIZ-074
+
+Named in the grilling session as one of the two most valuable mechanics. An
+unfinished thing pulls; a score does not. Per-tag statistics already exist —
+"track performance by topic tags" and "show strongest and weakest topics" are
+both struck through in `README.md` — so this is a view over state, not new
+measurement.
+
+**Value alone:** a player can see which topics they have not covered and pick one.
+
+**Acceptance Criteria:**
+- A map of tags for the current quiz, each showing covered, correct, and untouched
+- Untouched tags read as gaps rather than as zero scores
+- The existing tag statistics are reused
+- A player with no history sees the full map as unattempted, not an empty state
+
+---
+
+### QUIZ-077 · Rank a score against an anonymous cohort histogram
+**Type:** Feature | **Priority:** P0
+
+The other mechanic named most valuable. It needs a **counter, not an identity** —
+an append-only histogram of scores per bank, with no accounts, no user rows and
+no PII, so it carries none of the persistence cost this epic is avoiding. A flat
+file is enough.
+
+**Cold start is answered honestly.** Show the raw score until enough real plays
+accumulate, then switch the percentile on. Do not seed a fabricated distribution:
+on a site whose pitch is "here is what was actually measured", that is the one
+credibility hit that cannot be taken back.
+
+**Value alone:** a finished quiz says whether that score is normal.
+
+**Acceptance Criteria:**
+- Completing a quiz appends its score to a per-bank histogram
+- The histogram holds counts only, and cannot be traced to a player
+- Below a stated threshold of plays, the results screen shows the raw score and
+  says the comparison is not available yet
+- Above it, a percentile is shown against real recorded plays
+- The threshold is named in the ticket's implementation note and configurable
+- Server tests cover both sides of the threshold
+
+---
+
+### QUIZ-078 · Let a player draft the topics they are asked about
+**Type:** Feature | **Priority:** P2
+
+Needs no identity and no stored state, so it can land at any point in this epic.
+Choosing narrows a 40-question bank into something a player can deliberately
+practise.
+
+**Value alone:** a player picks three tags and is asked only about those.
+
+**Acceptance Criteria:**
+- Before starting, a player may pick up to three tags from the quiz's tag set
+- The questioner draws only from questions carrying at least one picked tag
+- Picking nothing behaves exactly as today
+- A selection with too few questions to fill a session says so before starting
+
+---
+
+### QUIZ-079 · Requeue the questions a player got wrong
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-074
+
+The scheduling half of "remember, then schedule". Wrong answers return in later
+sessions instead of being lost. QUIZ-073 supplies the reason they were wrong, so
+a requeued question is a second attempt at something explained, not a repeat.
+
+**Value alone:** a question answered wrongly comes back.
+
+**Acceptance Criteria:**
+- Wrong answers are recorded against the player and preferred when a later
+  session selects questions
+- A requeued question answered correctly leaves the queue
+- The queue never crowds out unseen questions entirely; the mix is stated and
+  tested
+- Interaction with QUIZ-074's exclusion is explicit: a requeued question is not
+  filtered as "already seen"
+
+---
+
+### QUIZ-080 · Expose ledger claim grades and add the folklore hunt mode
+**Type:** Feature | **Priority:** P2
+
+The first of three modes that no competitor can copy, because each needs a graded
+ledger to exist. Sliced together with the data it needs, so the enabler is not a
+ticket that delivers nothing alone.
+
+`domain/src/generated/practice-citations.ts` carries citations but not grades, so
+the frontend cannot currently tell a `strong` claim from `folklore`.
+
+**Value alone:** a playable mode that asks which of four widely-held beliefs the
+research does not support.
+
+**Acceptance Criteria:**
+- The generated citations module carries each claim's grade alongside its sources
+- `scripts/generate-citations.mjs` and its `--check` build gate still pass
+- A mode presents four claims, one graded `folklore`, and asks which is unsupported
+- The reveal names the grade and shows the sources for the supported claims
+- Only areas with a ledger offer the mode; the rest do not show it
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+
+---
+
+### QUIZ-081 · Add the grade-the-claim mode
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-080
+
+**Value alone:** a mode showing one claim and asking whether the evidence is
+`strong`, `contested` or `folklore`.
+
+**Acceptance Criteria:**
+- A claim is shown and the player picks a grade
+- The reveal gives the real grade, its boundary condition, and its sources
+- `unsupported` and `retired` claims are never offered, per the rubric
+- Scoring treats an adjacent grade differently from an opposite one, or the
+  ticket records why it does not
+
+---
+
+### QUIZ-082 · Show a belief audit at the end of a run
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-080
+
+The mechanic that makes the problem this project is aimed at legible to a player:
+an LLM reproduces folklore as fluently as findings, so confidence is uncorrelated
+with correctness. The audit shows a player which of their own answers were the
+widely-held belief rather than the measured one.
+
+**Value alone:** a finished run tells a player which of their beliefs are folklore.
+
+**Acceptance Criteria:**
+- After a run, wrong answers that correspond to a `folklore`-graded claim are
+  listed as such
+- Each names what was measured instead, and links its sources
+- A run with no folklore-graded wrong answers says so rather than showing an
+  empty panel
+- Works from the same generated grade data as QUIZ-080, with no new pipeline
+
+---
+
+### QUIZ-085 · Surface newly released banks so a drop is a reason to return
+**Type:** Feature | **Priority:** P2
+
+Shipping a bank is the one return mechanic that costs no extra work, because
+authoring is happening anyway. It only functions as one if a returning player can
+see that something is new; today every quiz looks the same age.
+
+This is also the phase that pays twice: the authoring is the project owner's own
+learning loop, and it is the product's content cadence.
+
+**Value alone:** a returning player can see what is new since their last visit.
+
+**Acceptance Criteria:**
+- Each quiz definition carries a release date
+- The lobby marks banks released recently, and orders or badges them so a new one
+  is findable without reading every card
+- "Recently" is a named constant, not scattered comparisons
+- A player with no history sees the lobby unchanged rather than everything marked
+  new
+- `GameLobby.test.ts` covers a new bank and an old one
+
+---
+
+### QUIZ-086 · Expire a completed certification after a fixed period
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027
+
+**Parked until durable persistence exists.** Filed now because it was chosen
+deliberately in the 2026-08-30 grilling session as the strongest B2B return
+mechanic, and an unrecorded decision is indistinguishable from an oversight
+later.
+
+A credential that lapses is how every compliance vendor creates a reason to
+return that does not depend on the player enjoying the product. It cannot be
+built against `server/src/session-store.js`, whose per-process `Map` loses
+everything on deploy — an expiry date is worthless if the record expires first.
+
+**Acceptance Criteria (provisional, revisit when QUIZ-027 lands):**
+- Completing a quiz above a threshold records a dated certification
+- The certification reports as lapsed after a configured period
+- A lapsed certification is renewable by re-taking, and the history of both
+  attempts survives
+
+---
+
+### QUIZ-087 · Let a buyer assign a re-test to a group
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027, QUIZ-086
+
+**Parked with QUIZ-086.** The honest B2B observation from the grilling session:
+a player usually returns because someone told them to, so the retention worth
+designing is the *buyer's* reason to re-run the assessment, not the player's.
+
+**Acceptance Criteria (provisional):**
+- A buyer schedules an assessment for a named group
+- Participants receive a link tied to that assignment
+- The buyer sees who has completed it and who has not
+
+---
+
+### QUIZ-088 · Give a player a result they can use outside the site
+**Type:** Feature | **Priority:** P3
+**Depends on:** QUIZ-027
+
+**Parked with QUIZ-086.** A result a player brings to a review or a 1:1 gives
+them a reason to return that the site does not have to manufacture. It needs a
+record that outlives a deploy, so it waits.
+
+Distinct from QUIZ-032's shareable link, which shares one session. This is a
+standing summary of a person.
+
+**Acceptance Criteria (provisional):**
+- A player can export or link a summary of their results across sessions
+- The summary states what was measured and its limits, so it cannot be read as a
+  hiring credential
+- No employer-facing ranking view is built. That was ruled out deliberately: it
+  turns a development tool into an employment-decision tool and pulls NYC LL144
+  and the EU AI Act's high-risk classification into scope
+
+---
+
+## E12 — Bank Licensing
+
+### QUIZ-089 · Serve a licensed vendor the banks over a keyed API
+**Type:** Feature | **Priority:** P2
+
+The delivery half of the business model settled on 2026-08-30: vendors license
+the banks, and the public site is the showcase that sells them.
+
+**Deliberately deferred until a vendor asks.** The content changes quarterly at
+most, so a live API buys uptime obligations, key management and a support burden
+for data that sits still. A versioned export is the right first answer, and this
+ticket exists so the API is a decision rather than a default.
+
+Keys are static configuration. This ticket introduces no accounts and no
+database, consistent with E11.
+
+**Value alone:** a paying vendor can pull banks without a file being emailed.
+
+**Acceptance Criteria:**
+- `GET` routes serving a bank by area, returning the same `RawQuestion` shape the
+  domain uses, with tags, `mmr`, `setup` and `explanation`
+- A version or release identifier per bank, so a vendor can tell what changed
+- Access requires a key from environment configuration; an unkeyed request is
+  refused
+- Requests are logged well enough to tell one vendor's usage from another
+- Evidence citations are included where a bank has them, since they are the
+  reason the content is worth more than a scraped list
+- Existing public API contracts are unchanged
+- Server tests cover a keyed read, an unkeyed refusal, and an unknown area
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -1644,3 +2089,20 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
 | QUIZ-072 | Decide what to do with the 552-question developer bank | E3 Question Banks | P2 | No        |
+| QUIZ-073 | Show the question review on auto-advancing quizzes | E1 Bug Fixes | P0 | No        |
+| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
+| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
+| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
+| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
+| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
+| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |
+| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
+| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
+| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
+| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | No        |
+| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | No        |
+| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
+| QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
+| QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
+| QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
+| QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
