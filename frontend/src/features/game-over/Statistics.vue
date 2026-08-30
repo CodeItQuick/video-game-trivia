@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import TagMasteryMap from '../../components/TagMasteryMap.vue';
@@ -42,18 +42,47 @@ watch(() => props.show, (newValue) => {
     fetchStatistics();
   }
 }, { immediate: true });
+
+// Native <dialog> carries the four things this modal used to lack: a focus
+// trap, Escape to dismiss, an inert background and focus restored to the
+// trigger. jsdom implements none of the API, so every call is optional and the
+// real behaviour is covered in e2e.
+const dialog = ref<HTMLDialogElement | null>(null);
+
+watch(() => props.show, async (show) => {
+  await nextTick();
+  const el = dialog.value;
+  if (!el) return;
+  if (show && !el.open) el.showModal?.();
+  if (!show && el.open) el.close?.();
+});
+
+// Escape and any other native dismissal route back through the parent's state.
+// Guarded on props.show so closing from the parent does not emit a second time.
+const closeFromNative = () => {
+  if (props.show) emit('close');
+};
+
+// On a <dialog> the backdrop is the element itself, so a click that lands on
+// it rather than on the content is a click outside.
+const closeFromBackdrop = (event: MouseEvent) => {
+  if (event.target === dialog.value) emit('close');
+};
 </script>
 
 <template>
-  <div
+  <dialog
+    ref="dialog"
     id="statistics-overlay"
-    v-if="show"
-    class="fixed inset-0 bg-black/80 flex items-center justify-center z-[1000] p-4"
-    @click="emit('close')"
+    aria-labelledby="statistics-title"
+    class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/80"
+    @close="closeFromNative"
+    @click="closeFromBackdrop"
   >
     <div
+      v-if="show"
       id="statistics-modal"
-      class="bg-[#1a1a2e] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-white [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-white/30"
+      class="bg-[#1a1a2e] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-white [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-white/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-white/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-white/30"
       @click.stop
     >
       <button
@@ -63,7 +92,7 @@ watch(() => props.show, (newValue) => {
         @click="emit('close')"
       ><span aria-hidden="true">✕</span></button>
 
-      <h2 class="mt-0 mb-6 text-[#61dafb] text-[2rem]">📊 Performance Statistics</h2>
+      <h2 id="statistics-title" class="mt-0 mb-6 text-[#61dafb] text-[2rem]">📊 Performance Statistics</h2>
 
       <div v-if="loading" class="text-center p-8 text-[#ccc]">Loading statistics...</div>
 
@@ -96,5 +125,5 @@ watch(() => props.show, (newValue) => {
         <BeliefAudit v-if="stats.beliefAudit" :entries="stats.beliefAudit" />
       </div>
     </div>
-  </div>
+  </dialog>
 </template>

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 import QuestionReview from '../../components/QuestionReview.vue';
 import type { QuestionReviewData } from '../../components/question-review-types';
 
@@ -37,18 +37,47 @@ watch(() => props.show, (newValue) => {
     fetchQuestionHistory();
   }
 }, { immediate: true });
+
+// Native <dialog> carries the four things this modal used to lack: a focus
+// trap, Escape to dismiss, an inert background and focus restored to the
+// trigger. jsdom implements none of the API, so every call is optional and the
+// real behaviour is covered in e2e.
+const dialog = ref<HTMLDialogElement | null>(null);
+
+watch(() => props.show, async (show) => {
+  await nextTick();
+  const el = dialog.value;
+  if (!el) return;
+  if (show && !el.open) el.showModal?.();
+  if (!show && el.open) el.close?.();
+});
+
+// Escape and any other native dismissal route back through the parent's state.
+// Guarded on props.show so closing from the parent does not emit a second time.
+const closeFromNative = () => {
+  if (props.show) emit('close');
+};
+
+// On a <dialog> the backdrop is the element itself, so a click that lands on
+// it rather than on the content is a click outside.
+const closeFromBackdrop = (event: MouseEvent) => {
+  if (event.target === dialog.value) emit('close');
+};
 </script>
 
 <template>
-  <div
+  <dialog
+    ref="dialog"
     id="question-history-overlay"
-    v-if="show"
-    class="fixed inset-0 bg-black/80 flex items-center justify-center z-[1000] p-4"
-    @click="emit('close')"
+    aria-labelledby="question-history-title"
+    class="hidden open:flex fixed inset-0 m-0 w-full h-full max-w-none max-h-none items-center justify-center border-0 bg-transparent p-4 backdrop:bg-black/80"
+    @close="closeFromNative"
+    @click="closeFromBackdrop"
   >
     <div
+      v-if="show"
       id="question-history-modal"
-      class="bg-[#FFFFFF] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-[#1E2328] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-black/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-black/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-black/30"
+      class="bg-[#FFFFFF] rounded-xl p-8 max-w-[800px] w-full max-h-[90vh] overflow-y-auto overscroll-contain relative shadow-[0_4px_20px_rgba(0,0,0,0.5)] text-[#1E2328] [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-black/5 [&::-webkit-scrollbar-track]:rounded [&::-webkit-scrollbar-thumb]:bg-black/20 [&::-webkit-scrollbar-thumb]:rounded [&::-webkit-scrollbar-thumb:hover]:bg-black/30"
       @click.stop
     >
       <button
@@ -58,7 +87,7 @@ watch(() => props.show, (newValue) => {
         @click="emit('close')"
       ><span aria-hidden="true">✕</span></button>
 
-      <h2 class="mt-0 mb-6 text-[#4A7C6B] text-[2rem]">📝 Your Answers</h2>
+      <h2 id="question-history-title" class="mt-0 mb-6 text-[#4A7C6B] text-[2rem]">📝 Your Answers</h2>
 
       <div v-if="loading" class="text-center p-8 text-[#6B7280]">Loading your answers...</div>
 
@@ -86,5 +115,5 @@ watch(() => props.show, (newValue) => {
 
       <div v-else class="text-center p-8 text-[#6B7280]">No answers to review.</div>
     </div>
-  </div>
+  </dialog>
 </template>
