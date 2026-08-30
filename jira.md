@@ -199,42 +199,51 @@ broken entry point is worse than no entry point. Decide that first.
 
 ---
 
-### QUIZ-073 · Show the question review on auto-advancing quizzes
-**Type:** Bug | **Priority:** P0
+### QUIZ-073 · Auto-advance every quiz and drop the per-question review
+**Type:** Feature | **Priority:** P0
 
-**Discovered by:** the 2026-08-30 grilling session on what makes the site worth
-replaying.
+**Rewritten 2026-08-30.** This was filed as a bug claiming the review is never
+shown when `autoAdvance` is true. **That was wrong, and the correction is the
+point of the ticket.** `features/game-over/GameOver.vue:41` already renders a
+"Review Your Answers" button on every quiz's game-over screen. It opens
+`QuestionHistory.vue`, which fetches `/api/question-history` and renders a
+`QuestionReview` per question, explanations and citations included. The server
+accumulates `session.reviews` as the player goes (`server/src/app.js:207`), so
+auto-advancing loses nothing.
 
-`GamePlay.vue:87` branches on `quizDefinition.autoAdvance`. When it is true the
-handler calls `endTurn()` and then `askQuestion()` immediately, so
-`questionReview` is assigned on line 82 and replaced before anything renders it.
-`software-testing-quiz.definition.ts` sets `autoAdvance: true`.
+The intended flow is therefore: **answer all ten quickly, then review at the end
+with an optional why per question.** It is already built and already the better
+UX. What is inconsistent is which quizzes use it.
 
-That bank is the only one carrying evidence citations, and its `explanation`
-fields were written from a ledger at L4 across seven research passes. **None of
-it is ever shown to a player.** The reveal — you were confident, you were wrong,
-here is what was measured and the paper it came from — is the core loop of the
-product, and it is currently discarded on the one quiz that has it.
+`autoAdvance` is true on frontend, leadership, mbti, software-testing and
+work-style. It is false on agile, code-quality, developer, devops, dsa, security
+and system-design, so those seven stop after every answer for a feedback banner
+and a "Next Question" button.
 
-**Value alone:** a player finishing a software-testing question sees why the
-answer is what it is.
+**Value alone:** every quiz plays at the same pace, and the review is in one
+place at the end instead of split across two.
 
 **Acceptance Criteria:**
-- A player answering a software-testing question sees the review, with the
-  explanation and any citations, before the next question loads
-- The review component and `hasEvidence` (`GamePlay.vue:34-42`) are reused, not
-  rewritten
-- Whether this is fixed by clearing `autoAdvance` on the definition or by having
-  the auto-advance path wait for the review is a judgement call for whoever takes
-  it; both are acceptable if the review is legible
-- Quizzes that carry neither an explanation nor citations still advance without a
-  dead pause, which is the behaviour `showQuestionReview` already encodes
-- `frontend/test/features/gameplay/GamePlay.test.ts` covers the auto-advance path
-  showing the review
+- `autoAdvance: true` on all twelve quiz definitions
+- The `turn === 'answered'` block in `GamePlay.vue` is removed, along with
+  whatever it alone kept alive: the feedback banner, the "Next Question" button,
+  the inline `QuestionReview`, and the `correctAnswer`, `questionReview`,
+  `showQuestionReview` and `hasEvidence` refs
+- "Review Your Answers" on the game-over screen shows every question from the
+  run, with explanation and citations where the bank has them
+- `autoAdvance` itself stays in `QuizDefinition` only if something still reads
+  it. If nothing does, it goes too
+- Tests asserting the removed banner or button are deleted, not adapted
+- `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
 
-**Note:** QUIZ-053 (a second answer click skipping a question) also skips a
-reveal. Both want doing before anyone is invited to the site, but they are
-separate defects and get separate diffs.
+**Do QUIZ-053 first or in the same change.** A second answer click currently
+answers two questions. With no intermediate state between questions there is
+nothing to absorb a double click, so this ticket makes that defect easier to hit
+on every quiz rather than five of them.
+
+**Splittable** into the flag flip and the dead-code removal, but do not ship the
+first without the second: the removed block is only dead *because* of the flip,
+and unreachable code that looks reachable is what the next reader trips on.
 
 ---
 
@@ -1431,6 +1440,42 @@ A candidate can currently navigate away, refresh, or open dev tools to restart w
 
 ---
 
+### QUIZ-091 · Make the answer buttons taller and easier to hit
+**Type:** Feature | **Priority:** P1
+
+**Asked for 2026-08-30.** The answer buttons are hard to click. `ButtonGroup.vue:72`
+sets `px-8 py-2.5`, which is 10px of vertical padding, so a button is barely
+taller than its own text.
+
+The 2x2 layout is correct and stays. `ButtonGroup.vue:52` already lays a grid out
+as `grid grid-cols-1 sm:grid-cols-2`, which puts four answers in 2x2 and collapses
+to a single column on narrow screens. **Do not change it to four across.** Answers
+in the prose banks run long and would wrap badly at a quarter width.
+
+Height is the whole ask.
+
+**Value alone:** answers are easier to click, on a touch screen especially.
+
+**Acceptance Criteria:**
+- Answer buttons are materially taller, driven by a minimum height rather than
+  padding alone, so the two buttons in a row match even when one answer wraps to
+  two lines and the other does not
+- The 2x2 grid and its single-column collapse are unchanged
+- Every button in a group is the same height
+- The target is comfortable on a touch screen; 44px is the usual floor and this
+  should clear it
+- Long answers still wrap rather than overflow or truncate
+- Likert quizzes, which use `direction: 'vertical'`, are checked too, since they
+  share the component
+- `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
+
+**Note:** `ButtonGroup` is shared. Changing the base class list moves every
+button in the app, not just answers. If that turns out to be unwanted, the size
+belongs on the answer call site in `GamePlay.vue` rather than in the component's
+defaults.
+
+---
+
 ## E7 — HR Dashboard
 
 ### QUIZ-035 · Implement simple API key authentication for HR endpoints
@@ -2145,7 +2190,7 @@ database, consistent with E11.
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | No        |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
-| QUIZ-073 | Show the question review on auto-advancing quizzes | E1 Bug Fixes | P0 | No        |
+| QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | No        |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
@@ -2163,3 +2208,4 @@ database, consistent with E11.
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
+| QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
