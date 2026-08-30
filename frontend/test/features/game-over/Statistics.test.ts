@@ -356,6 +356,27 @@ describe('Statistics – developer all topics section', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Mastery map – QUIZ-076
+// ---------------------------------------------------------------------------
+
+describe('Statistics – mastery map', () => {
+  it('shows the map beside the quiz panel when the server sends one', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+      tagMastery: [{ tag: 'algorithms', questions: 4, covered: 0, correct: 0, untouched: true }],
+    }));
+
+    expect(wrapper.find('#tag-mastery-map').exists()).toBe(true);
+    expect(wrapper.find('#mastery-chip-algorithms').text()).toContain('not asked yet');
+  });
+
+  it('shows no map for a survey, which has no bank to cover', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ tagMastery: null }));
+
+    expect(wrapper.find('#tag-mastery-map').exists()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Developer quiz – performance CSS classes
 // ---------------------------------------------------------------------------
 

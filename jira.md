@@ -517,6 +517,15 @@ definitions, and asserts that a hidden quiz has no card.
 **The two defects are still open.** This ticket hid the quiz; it did not fix the
 scoring, and no MBTI test changed.
 
+**All three Likert quizzes are hidden now, on the reading above being wrong.**
+Asked on 2026-08-30 to hide the personality panels, the answer named every
+Personality Assessment card, so `HIDDEN_QUIZ_IDS` holds `work-style` and
+`leadership` as well. **The server still starts both of them**: adding them to
+`HIDDEN_QUESTIONER_TYPES` failed five server tests that play a work-style
+survey through `/api/`, and closing that side needs those tests rewritten. A
+saved URL with `questioner_type=work-style` therefore still works. The Likert
+e2e journey has nothing playable and skips itself.
+
 ---
 
 
@@ -3448,7 +3457,7 @@ missing, so every session re-derives a level the app already knew.
 ---
 
 ### QUIZ-076 · Show a per-tag mastery map with the gaps visible
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 Named in the grilling session as one of the two most valuable mechanics. An
@@ -3464,6 +3473,29 @@ measurement.
 - Untouched tags read as gaps rather than as zero scores
 - The existing tag statistics are reused
 - A player with no history sees the full map as unattempted, not an empty state
+
+**Shipped:** 2026-08-30.
+
+- `domain/src/mastery-map.ts` counts the bank by tag and sorts the least
+  covered tags first, so the gaps are what a player reads first.
+- `server/src/player-questioner.js` exports `bankQuestions`, the **unfiltered**
+  bank. QUIZ-074 removes answered questions from the questioner it hands out,
+  and a map built from that one would lose exactly the tags it must report.
+- `/api/statistics` merges the map into the payload rather than
+  `statisticsPayload` building it. The map reads the player's whole history,
+  and a stored result is a record of one sitting, so the two must not share a
+  shape.
+- `frontend/src/components/TagMasteryMap.vue` renders once beside the per-quiz
+  panel. The nine tiered panels are nine copies of one template, and a tenth
+  section in each of them is nine places to forget.
+
+**`covered` and `correct` disagree, deliberately.** Coverage counts every
+sitting, because the answered-question history holds it. Correctness counts the
+current sitting, because nothing stores it. A returning player therefore reads
+coverage with this run's accuracy beside it, not a lifetime score.
+
+**A survey has no map.** `tagMastery` is null for a Likert quiz, the same way
+`questionsRemaining` is, and for the same reason: there is no bank to cover.
 
 ---
 
@@ -3783,7 +3815,7 @@ database, consistent with E11.
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
-| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
+| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |

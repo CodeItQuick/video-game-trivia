@@ -5,6 +5,19 @@ export interface TagPerformance {
   percentage: number;
 }
 
+/**
+ * One tag of the current quiz's bank. QUIZ-076: `covered` counts every sitting
+ * this player has had, while `correct` counts the current one, because
+ * correctness is not stored between sittings.
+ */
+export interface TagMastery {
+  tag: string;
+  questions: number;
+  covered: number;
+  correct: number;
+  untouched: boolean;
+}
+
 export interface DifficultyStats {
   correct: number;
   total: number;
@@ -32,6 +45,9 @@ export interface StatisticsData {
   accuracyRate: number;
   totalMmrGained: number;
   tagPerformance: TagPerformance[];
+  // The whole bank by tag, gaps included. Null for a survey, which has no bank
+  // to cover. QUIZ-076.
+  tagMastery?: TagMastery[] | null;
   strongestTopics: TagPerformance[];
   weakestTopics: TagPerformance[];
   difficultyBreakdown: {

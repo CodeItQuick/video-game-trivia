@@ -10,8 +10,9 @@ const { createResultsRepository } = require('./results-repository');
 const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
-const { questionerForPlayer } = require('./player-questioner');
+const { questionerForPlayer, bankQuestions } = require('./player-questioner');
 const { questionKey } = require('./question-key');
+const { masteryMap } = require('./domain/dist/mastery-map');
 
 const fastify = Fastify({
     logger: true
@@ -299,11 +300,38 @@ fastify.get('/api/answer-question', async function (request, reply) {
     })
 });
 
+/**
+ * The per-tag mastery map for this player and this quiz. QUIZ-076.
+ *
+ * It is built here rather than in `statisticsPayload`, because it reads the
+ * answered-question history and the stored result of a finished session must
+ * stay a record of that sitting alone.
+ *
+ * A player who sends no id has no history, so every tag reads as a gap. That
+ * is what losing the GUID looks like everywhere else as well.
+ */
+async function tagMasteryFor(session) {
+    const bank = bankQuestions(session.questionerType);
+    if (!bank) return null;
+
+    const alreadyAnswered = session.playerId
+        ? await answered.keysFor(session.playerId, session.questionerType)
+        : new Set();
+
+    return masteryMap(
+        bank.map(question => ({
+            tags: question.tags(),
+            covered: alreadyAnswered.has(questionKey(question))
+        })),
+        session.game.getStatistics().getTagPerformance()
+    );
+}
+
 fastify.get('/api/statistics', async function (request, reply) {
     const session = await requireSession(request, reply);
     if (!session) return;
 
-    reply.send(statisticsPayload(session));
+    reply.send({ ...statisticsPayload(session), tagMastery: await tagMasteryFor(session) });
 });
 
 // QUIZ-029. The list behind the HR dashboard. A single result is protected by

@@ -28,14 +28,37 @@ function questionerForPlayer(questionerType, answeredKeys) {
     }
 
     let remaining = 0;
-    for (const [field, value] of Object.entries(questioner)) {
-        if (!Array.isArray(value) || value.length === 0) continue;
-        if (!value.every(item => item instanceof Question)) continue;
-
+    for (const [field, value] of bankFields(questioner)) {
         questioner[field] = value.filter(question => !answeredKeys.has(questionKey(question)));
         remaining += questioner[field].length;
     }
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }
 
-module.exports = { questionerForPlayer };
+/**
+ * The tier arrays a questioner holds, by field name. A tiered questioner keeps
+ * one per difficulty and names them itself, so the fields are found by what
+ * they hold rather than by a list this file would have to keep in step.
+ */
+function* bankFields(questioner) {
+    for (const [field, value] of Object.entries(questioner)) {
+        if (!Array.isArray(value) || value.length === 0) continue;
+        if (!value.every(item => item instanceof Question)) continue;
+        yield [field, value];
+    }
+}
+
+/**
+ * Every question of an unfiltered bank, or null when the quiz has no tiers.
+ * QUIZ-076 needs the whole bank rather than what is left of it: a tag the
+ * player has covered is missing from a filtered questioner, and a map built
+ * from one would lose exactly the tags it is meant to report.
+ */
+function bankQuestions(questionerType) {
+    const questioner = QuestionerFactory.create(questionerType);
+    if (!(questioner instanceof TieredQuestioner)) return null;
+
+    return [...bankFields(questioner)].flatMap(([, questions]) => questions);
+}
+
+module.exports = { questionerForPlayer, bankQuestions };

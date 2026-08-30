@@ -143,3 +143,58 @@ describe('a survey, which measures rather than teaches', () => {
         expect(second.questionsRemaining).toBeNull();
     });
 });
+
+
+/**
+ * QUIZ-076. The map is a view over the history above: coverage across every
+ * sitting, with the accuracy of the current one beside it.
+ */
+async function masteryMap(sessionId) {
+    const res = await handler.fastify.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
+    return JSON.parse(res.body).tagMastery;
+}
+
+describe('the per-tag mastery map', () => {
+    it('names every tag of the bank, not only the tags of this sitting', async () => {
+        const sitting = await sit(player, 'security', 1);
+
+        const map = await masteryMap(sitting.sessionId);
+
+        expect(map.length).toBeGreaterThan(1);
+        expect(map.filter(tag => tag.untouched).length).toBeGreaterThan(0);
+    });
+
+    it('reads a tag the player has never met as a gap rather than a zero score', async () => {
+        const sitting = await sit(player, 'security', 1);
+
+        const gap = (await masteryMap(sitting.sessionId)).find(tag => tag.untouched);
+
+        expect(gap.covered).toBe(0);
+        expect(gap.questions).toBeGreaterThan(0);
+    });
+
+    it('counts a tag as covered once the player has been asked one of its questions', async () => {
+        await sit(player, 'security', 10);
+        const second = await sit(player, 'security', 1);
+
+        const covered = (await masteryMap(second.sessionId)).filter(tag => !tag.untouched);
+
+        expect(covered.length).toBeGreaterThan(0);
+    });
+
+    it('sorts the gaps first, so the least covered tag is the one a player reads', async () => {
+        await sit(player, 'security', 10);
+        const second = await sit(player, 'security', 1);
+
+        const map = await masteryMap(second.sessionId);
+        const covered = map.map(tag => tag.covered / tag.questions);
+
+        expect([...covered].sort((first, next) => first - next)).toEqual(covered);
+    });
+
+    it('is absent for a survey, which has no bank to cover', async () => {
+        const sitting = await sit(player, 'leadership', 1);
+
+        expect(await masteryMap(sitting.sessionId)).toBeNull();
+    });
+});

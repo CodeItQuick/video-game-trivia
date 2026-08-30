@@ -2,6 +2,7 @@
 import { ref, watch, computed } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import TagMasteryMap from '../../components/TagMasteryMap.vue';
 
 const props = defineProps<{
   show: boolean;
@@ -76,6 +77,9 @@ watch(() => props.show, (newValue) => {
 
       <div v-else-if="stats" class="flex flex-col gap-8">
         <component :is="quizDefinition.statisticsComponent" :stats="stats" />
+        <!-- QUIZ-076. One map for every quiz with a bank, rather than a tenth
+             section in each of the nine tiered panels. -->
+        <TagMasteryMap v-if="stats.tagMastery" :mastery="stats.tagMastery" />
       </div>
     </div>
   </div>

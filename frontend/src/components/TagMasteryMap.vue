@@ -1,0 +1,45 @@
+<script setup lang="ts">
+import { computed } from 'vue';
+import type { TagMastery } from '../quizzes/statistics-types';
+
+/**
+ * The per-tag mastery map. QUIZ-076.
+ *
+ * A score says how a sitting went, and a player has no reason to return for a
+ * bigger one. A map says what is left, so the tags nobody has asked yet lead
+ * the list and read as gaps rather than as a zero.
+ *
+ * It renders for every quiz that has a bank, so it lives beside the per-quiz
+ * panels rather than inside the nine copies of the tiered one.
+ */
+const props = defineProps<{
+  mastery: TagMastery[];
+}>();
+
+const untouched = computed(() => props.mastery.filter(tag => tag.untouched).length);
+</script>
+
+<template>
+  <section v-if="mastery.length > 0" id="tag-mastery-map" class="bg-white/5 rounded-lg p-5">
+    <h3 class="mt-0 mb-2 text-white text-[1.3rem]">🗺️ Your Mastery Map</h3>
+    <p id="mastery-gap-count" class="mt-0 mb-4 text-[0.85rem] text-[#a0aec0]">
+      {{ untouched }} of {{ mastery.length }} topics not asked yet.
+    </p>
+
+    <div class="flex flex-wrap gap-2">
+      <div
+        v-for="tag in mastery"
+        :key="tag.tag"
+        :id="`mastery-chip-${tag.tag}`"
+        class="flex items-center gap-[0.4rem] px-3 py-[0.3rem] rounded-full text-[0.8rem] font-medium"
+        :class="tag.untouched
+          ? 'border border-dashed border-[#a0aec0] text-[#a0aec0]'
+          : 'bg-[rgba(99,179,237,0.2)] text-[#63b3ed]'"
+      >
+        <span :id="`mastery-name-${tag.tag}`">{{ tag.tag }}</span>
+        <span v-if="tag.untouched" class="opacity-75">not asked yet</span>
+        <span v-else class="opacity-75">{{ tag.covered }}/{{ tag.questions }} seen</span>
+      </div>
+    </div>
+  </section>
+</template>
