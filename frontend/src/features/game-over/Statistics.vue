@@ -66,11 +66,11 @@ watch(() => props.show, (newValue) => {
 
       <div v-if="loading" class="text-center p-8 text-[#ccc]">Loading statistics...</div>
 
-      <div v-else-if="error" class="flex items-center justify-between p-4 bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+      <div v-else-if="error" class="error-banner">
         <span>{{ error }}</span>
         <button
           type="button"
-          class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+          class="error-dismiss"
           @click="fetchStatistics"
         >
           Retry

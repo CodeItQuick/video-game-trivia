@@ -48,11 +48,11 @@ const handleSubmit = async (formData: Record<string, string | number>) => {
 
 <template>
   <div class="flex flex-col p-1 justify-center items-center">
-    <div v-if="error" class="flex items-center justify-between p-4 mb-4 w-full max-w-md bg-red-500 bg-opacity-20 border border-red-500 rounded text-red-300">
+    <div v-if="error" class="error-banner mb-4 w-full max-w-md">
       <span>{{ error }}</span>
       <button
         type="button"
-        class="ml-4 px-4 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded transition-colors text-sm"
+        class="error-dismiss"
         @click="error = null"
       >
         Dismiss
