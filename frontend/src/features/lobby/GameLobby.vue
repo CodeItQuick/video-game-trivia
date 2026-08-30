@@ -267,6 +267,8 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 
 /* ── Card ── */
 .quiz-card {
+  position: relative;
+  cursor: pointer;
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
@@ -440,6 +442,16 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 .quiz-card__cta:disabled {
   cursor: not-allowed;
   opacity: 0.8;
+}
+
+/* The card reads as one unit, so the whole surface starts the sitting rather
+   than the bar at the foot of it. The button stays the only interactive
+   element: it is unpositioned, so this stretches to the card instead. Wrapping
+   the card in a button would swallow the topic picker's own buttons. */
+.quiz-card__cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 /* ── Spinner ── */
