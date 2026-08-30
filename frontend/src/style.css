@@ -10,7 +10,9 @@
   --color-sage-hover: #3A6357;
   --color-rose: #C4756A;
   --color-text-primary: #1E2328;
-  --color-text-secondary: #6B7280;
+  /* Darkened from #6B7280, which measured 4.40:1 on --color-bg and missed the
+     4.5 floor. Same hue (220deg) and saturation, four points of lightness. */
+  --color-text-secondary: #626875;
   --color-error-bg: #fef2f2;
   --color-error-border: #fca5a5;
   --color-error-text: #b91c1c;
