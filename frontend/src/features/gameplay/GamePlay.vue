@@ -121,7 +121,7 @@ askQuestion();
          to tell question two from question nine. -->
     <div class="max-w-2xl mx-auto mb-8">
       <div class="flex justify-between items-baseline mb-2">
-        <span class="text-sm font-semibold">
+        <span class="text-sm font-semibold tabular-nums">
           Question {{ Math.min(totalQuestionsAnswered + 1, totalQuestionsNeeded) }}
           <span class="font-normal text-text-secondary">of {{ totalQuestionsNeeded }}</span>
         </span>
