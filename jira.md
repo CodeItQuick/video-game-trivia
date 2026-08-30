@@ -2034,7 +2034,7 @@ about four writing passes.
 ---
 
 ### QUIZ-102 · Bring dev_questions/senior_dev.ts up to standard
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Parent:** QUIZ-072. **Depends on:** QUIZ-100.
 
 **Measured 2026-08-30:** 171 questions, 0 `setup`, 0 `explanation`, 0 dashes.
@@ -2043,6 +2043,38 @@ The largest of the four.
 **Value alone:** the senior tier explains its answers.
 
 **Acceptance Criteria:** as QUIZ-100, against `senior_dev.ts`.
+
+**Shipped:** all 170 questions carry a `setup` and an `explanation`, and **both
+gates report 0 of 170**, from a baseline of 52 length flags and 5 parallelism
+flags. The file count is 170, not the 171 the split ticket estimated: the
+earlier number counted the type annotation line, which also names `question`.
+
+**This file was different from the other three, and the gate said so.** It
+opened with *"Over 30% of questions flagged: length is likely a systematic tell
+in this file, not noise"*, and it was right. The pattern was uniform: `c`
+carried a real answer while `a`, `b` and `e` were three-word placeholders
+("To reduce costs", "To minimize complexity", "Reduced storage needs") padded
+out with jokes in the displayed `e` slot ("To sell magazines online", "To add
+wheels to server racks", "To randomly fire employees"). A candidate could pick
+`c` by discarding the unserious options without reading any of them.
+
+So the fix was **strengthening distractors, not trimming `c`**. Every weak `b`
+became a plausible wrong answer, and the displayed jokes were replaced with the
+neighbouring pattern that is genuinely easy to confuse: canary against
+blue-green, cache-aside against write-through, competing consumers against
+publish-subscribe. Where `c` itself was the outlier, 6 long and 12 short, it was
+rewritten to match. `f` was left alone throughout, since it is never displayed.
+
+**One question was dropped during assembly and caught by diffing the question
+list against `HEAD` before committing.** Chaos engineering went missing between
+two write passes. Verified twice over: the question set is identical to the
+original, and so is the order, which matters because indices are how a ledger
+would reference these. Worth keeping as the check to run on any multi-pass
+rewrite of a large file.
+
+**Cost:** eight writing passes plus two gate passes, against four writing passes
+for `mid_level_dev`'s 162. The extra came from repairing distractors, which the
+other files did not need.
 
 ---
 
@@ -3144,5 +3176,5 @@ database, consistent with E11.
 | QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
-| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | No        |
+| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | No        |
