@@ -24,7 +24,7 @@ covered.
 | frontend-05 | Image alt text, link names and colour contrast are the most prevalent accessibility failures in large-scale scans, and the large majority of failures are against Level A rather than AA | moderate | Large scan, single country and sector | [4] | — |
 | frontend-06 | Most real-world sites scanned in the literature fail WCAG Level A, so failing AA is the normal case rather than the exception | moderate | Systematic review plus one large scan; both skew toward educational and government sites, which are the sectors under legal obligation and so probably better than average | [3][4] | — |
 | frontend-07 | Large language models classify more WCAG criteria than traditional tools but are less reliable at deciding applicability, so they suit human-in-the-loop review rather than replacing it | moderate | One 2026 study; the models tested will date quickly | [11] | — |
-| frontend-08 | Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab | strong | Two independent lines of evidence, one analytic and one a large crowdsourced perception study in which onLoad and time-to-first-byte matched majority human perception less than 60% of the time | [12][42] | — |
+| frontend-08 | Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab | strong | Two independent lines of evidence, one analytic and one a large crowdsourced perception study in which onLoad and time-to-first-byte matched majority human perception less than 60% of the time | [12][42] | `senior_frontend.ts#3:key` |
 | frontend-09 | Quality-of-experience metrics designed for desktop do not transfer to mobile: metrics focusing on fast initiation or fast completion of page load fail to estimate actual experience, and measuring only the above-the-fold area is insufficient | moderate | Single study | [13] | — |
 | frontend-10 | A user's experience is a series of waiting times across a session rather than one page load, and the interactive-load-time curve deviates from the page-load-time curve | moderate | Single study; consistent with the checkout-stage sensitivity in `-27` | [14] | — |
 | frontend-11 | Longer page load time is associated with lower conversion and higher abandonment, but the effect size varies enough between sites, metrics and acquisition channels that it has to be measured per site | strong | Four independent commercial settings plus a controlled online-retail study; direction is not in doubt, magnitude always is | [15][16][17][18][40] | — |
@@ -74,12 +74,27 @@ out of the existing performance claims once they were read as the correction to
 a belief rather than as findings. Three folklore rows against a ledger this
 small is a good return, and it is the query shape that produced them.
 
-### What is now keyable
+### The ceiling was five to seven. It is one.
 
-Eight `strong` claims and eighteen `moderate` ones. The realistic ceiling on
-cited questions is unchanged at roughly five to seven out of forty, because the
-constraint is the bank, not the ledger: most of these forty questions are
-specification behaviour and no claim will ever reach them.
+QUIZ-069 wired this ledger and found exactly **one** question in the forty that
+a graded claim reaches: `senior_frontend.ts#3`, the Lighthouse score of 98
+against a failing field metric, keying `-08`. That is the measured outcome, not
+an estimate, and it is well under the five to seven this section predicted at
+L1.
+
+The four the L1 pass nominated do not survive contact. `ui_developer.ts#3`
+(semantic markup) and `#8` (responsive against a separate mobile site),
+`frontend_developer.ts#6` (what WCAG AA means) and `#8` (lazy loading), and
+`senior_frontend.ts#7` (what ARIA supplies) are all correct, all useful, and all
+testing what the platform specifies rather than a belief the evidence corrects.
+A claim can sit adjacent to such a question without keying it, and recording
+that adjacency as a reference would make the Evidence panel a decoration.
+
+**The constraint is the bank, not the ledger.** Twenty-six keyable claims sit
+here with one reference between them. Closing that needs the treatment
+`code_quality` got in QUIZ-067: replace the questions, keying each to a claim,
+rather than annotate the ones already written. Filed as its own ticket, because
+it is a content rewrite and not a wiring change.
 
 ### What the evidence can never reach
 

@@ -1217,7 +1217,7 @@ correct one through grammatical shape.
 ---
 
 ### QUIZ-069 · Enable evidence citations for Frontend Specialisation
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 The cheapest evidence win in the backlog, and the only one that can start today.
@@ -1239,6 +1239,58 @@ have one, which today only the software testing quiz offers.
 - `validate-ledger.mjs` passes on the ledger
 - `frontend` is added to `ENABLED_AREAS` in `scripts/generate-citations.mjs` and
   `practice-citations.ts` is regenerated and committed with the ledger
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** `frontend` added to `ENABLED_AREAS`, the ledger wired, everything
+green. The result is one citation, not the five to seven the ledger predicted:
+`senior_frontend.ts#3` keys `frontend-08`, and no other stem in the forty is
+reached by a graded claim.
+
+**The ticket's premise was wrong twice over.** It called this "the cheapest
+evidence win and the only one that can start today". QUIZ-097 found the first
+error, that the ledger was ungraded. This found the second: the bank's stems
+being stable is what makes it cheap to wire and is exactly why there is nothing
+to wire. Those forty questions were written before the ledger existed and test
+what the platform specifies. The four candidates the L1 pass nominated were read
+individually and rejected; a claim sitting adjacent to a question does not key
+it, and recording adjacency would make the Evidence panel decorative. Reasoning
+in `frontend.md`'s `## Open gaps`. QUIZ-098 files the real fix.
+
+---
+
+### QUIZ-098 · Convert the Frontend bank to key its ledger
+**Type:** Content | **Priority:** P3
+**Discovered by:** QUIZ-069, which wired the ledger and got one citation out of
+forty questions.
+
+`frontend.md` reached L2 with 26 keyable claims and the bank keys one of them.
+The bank is not defective: it passes both sharpening gates, carries a `setup`
+and an `explanation` throughout, and its questions are good. They test what the
+platform specifies, which is a different thing from what the evidence corrects,
+and no amount of wiring closes that gap.
+
+The fix is the treatment `code_quality` got in QUIZ-067: choose claims per tier
+first, then replace questions at the same indices. Unlike code quality this is
+**not** a whole-bank rewrite. Most of these forty questions should survive
+untouched, because the box model and the microtask queue are worth testing and
+no ledger will ever reach them. `frontend.md`'s `## Open gaps` names which.
+
+Aim at the three folklore rows, which is where a frontend candidate most
+plausibly holds a wrong belief: accessibility overlays make a site conformant
+(`-21`), the per-100ms conversion figures transfer between sites (`-28`), and a
+high lab score means users experience the page as fast (`-29`, already keyed
+once).
+
+**Value alone:** the frontend quiz starts correcting beliefs rather than only
+checking platform recall, on the subset where evidence exists.
+
+**Acceptance Criteria:**
+- At least one tier converted, each new question keying a `strong` or
+  `moderate` claim
+- Questions that test specification behaviour are left alone and the ledger
+  says why
+- Both sharpening gates report no unaccepted flags
+- `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
 ---
@@ -2772,7 +2824,7 @@ database, consistent with E11.
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
-| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
+| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | Yes       |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
@@ -2801,3 +2853,4 @@ database, consistent with E11.
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
+| QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |

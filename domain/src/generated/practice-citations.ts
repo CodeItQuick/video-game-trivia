@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend
 
 export type EvidenceGrade =
     | 'strong'
@@ -196,6 +196,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
                     "authors": "John Klein et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "How is that possible?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-08",
+            "claim": "Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Measuring the Quality of Experience of Web users",
+                    "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/?utm_source=claude_desktop",
+                    "authors": "E. Bocchi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 42,
+                    "title": "Perceived Performance of Top Retail Webpages In the Wild: Insights from Large-scale Crowdsourcing of Above-the-Fold QoE",
+                    "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
+                    "authors": "Qingzhu Gao et al.",
+                    "year": 2017
                 }
             ]
         }
