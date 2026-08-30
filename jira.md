@@ -2204,7 +2204,7 @@ count.
 ---
 
 ### QUIZ-104 · Rehome the CSP question into the security bank
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ⏭️ Skipped
 **Discovered by:** QUIZ-098, which replaced the question that held it.
 
 `principal_frontend.ts#3` asked what limits the blast radius of a reflected XSS
@@ -2232,10 +2232,27 @@ already written and already good.
 - Both gates for that bank report no unaccepted flag
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
+**Skipped 2026-08-30, after checking the bank rather than assuming it had room.**
+All forty indices in `security_questions` key a claim: 10 of 10 in each of
+`security_analyst`, `penetration_tester`, `security_engineer` and `ciso`. So
+rehoming costs a measured question and buys one that measures nothing, because
+no claim in `security.md` reaches Content-Security-Policy, browser-enforced
+mitigation, or defence in depth. The ticket asked for the question to key a
+claim or for the ledger to say why not, and the honest answer turned out to be
+that the trade is not worth making.
+
+**The question is not lost.** It is recorded verbatim in `security.md`'s
+`## Open gaps`, with both reasons.
+
+**Revisit when either condition is met:** a later research pass grades
+browser-enforced mitigation, so the question can key a claim, or an L3 pass
+retires a claim and frees an index. Either one turns this from a net loss into
+a straight swap.
+
 ---
 
 ### QUIZ-105 · Make the Clean Code bank reachable by a player
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-083, which authored the bank and could not wire it.
 
 `domain/src/book_questions/clean_code.ts` holds ten questions that pass both
@@ -2263,7 +2280,71 @@ conversation can be shown rather than described.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` passes for it
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
+**Shipped:** the quiz plays end to end as `clean-code-book`. `validate-quiz.mjs`
+reports **13 of 13 registered quizzes complete**, and e2e passes 20 of 20,
+including the case that the new quiz reaches its own Game Over screen rather
+than the developer fallback.
+
+**The tier decision went the other way, and the reason is worth keeping.** This
+ticket recommended a single-tier questioner. Two things found after filing
+overrule it. `validate-quiz.mjs` enforces four tier files of ten for any
+non-Likert quiz, and more importantly a one-tier bank cannot adapt: the
+questioner moves a player up after two correct and down after three wrong, and
+with one tier there is nowhere to move. So the bank became
+`clean_code_questions/{reader,practitioner,reviewer,architect}.ts`, thirty new
+questions on top of the ten from QUIZ-083, both gates 0 of 40.
+
+**The bank moved out of `book_questions/`.** One directory per book collides
+with the `<topic>_questions` convention that the questioner, the validator and
+the citation generator all read. QUIZ-083 named the old path in its own
+`Shipped:` note; the file is now `clean_code_questions/practitioner.ts`.
+
+**Nine stems were byte-identical**, all of them `What does Clean Code
+prescribe?`. That stalled the e2e wait for the next question, and it would have
+thrown in the citation generator had this area ever been cited. Every stem in
+the bank is now distinct. The same defect exists in `dev_questions` and is
+filed as QUIZ-106.
+
 ---
+
+### QUIZ-106 · Duplicate stems in dev_questions stall a quiz at random
+**Type:** Bugfix | **Priority:** P2
+**Discovered by:** QUIZ-105, whose e2e run failed on `developer` before the new
+quiz existed.
+
+`dev_questions` holds several byte-identical stems across its four tiers, for
+example `What is the purpose of the gatekeeper pattern?` and `What do you do?`.
+They predate the QUIZ-100 to QUIZ-103 rewrites: the same duplicates are present
+at commit `b7778d1`.
+
+**What it costs.** When the questioner happens to serve two identical stems in a
+row, the heading does not change between questions. The e2e helper waits for
+that change and times out, so `developer reaches its own Game Over screen` fails
+at random. It passed on the very next run with no code change, which is what
+makes this expensive: an intermittent failure in the one test that proves a quiz
+is wired correctly trains everyone to rerun it.
+
+A player sees the milder version: two questions in a row that look like the same
+question.
+
+**It is also a latent build break.** `scripts/generate-citations.mjs` throws when
+two questions share a byte-identical stem. `dev_questions` is not a cited area
+today, so nothing fails. The day it becomes one, the build stops.
+
+**Value alone:** the e2e suite stops failing at random, which is what makes it
+worth trusting.
+
+**Acceptance Criteria:**
+- `grep -h "        question:" domain/src/dev_questions/*.ts | sort | uniq -d`
+  returns nothing
+- Only the stem changes. **Never delete or reorder an index**, and leave the
+  options and the `explanation` alone
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no new flag
+- `npm run e2e` passes, run twice, since the failure is intermittent
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
 
 
 
@@ -3340,5 +3421,6 @@ database, consistent with E11.
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
-| QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | No        |
-| QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | No        |
+| QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | Skipped   |
+| QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
+| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | No        |

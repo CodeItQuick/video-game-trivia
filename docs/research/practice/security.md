@@ -99,6 +99,31 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
+### A displaced question with no home, 2026-08-30
+
+QUIZ-098 replaced `principal_frontend.ts#3`, which asked what limits the blast
+radius of a reflected cross-site scripting flaw once the code fix is already
+shipping, and keyed the Content-Security-Policy header. It is security rather
+than frontend practice, so it belongs to this area. It is recorded here because
+it has nowhere to go and should not be lost:
+
+    setup:    'A pen test finds reflected XSS. The code fix is shipping, but you
+               want a second layer.'
+    question: 'What limits the blast radius?'
+    a: 'IP blocking'      b: 'Input sanitising'   c: 'CSP header'
+    d: 'Output encoding'  e: 'TLS verification'   f: 'Sandboxed process'
+
+**Two reasons it stays here rather than in the bank.** All forty indices in
+`security_questions` key a claim, so inserting it displaces a measured question
+for one that measures nothing. And no claim in this ledger reaches
+Content-Security-Policy, browser-enforced controls, or defence in depth at all:
+the ledger covers practices, tooling and human factors, and says nothing about
+specific mitigations.
+
+**Recover it when either changes.** A later pass that grades browser-enforced
+mitigation would let the question key a claim, and an L3 pass that retires one
+would free an index. QUIZ-104 was skipped on this reasoning.
+
 **The L3 pass finds boundaries**, querying each keyable claim for moderating
 factors. Every `strong` and `moderate` claim above still has `—` in its Boundary
 column, and the validator starts requiring those at L3.
