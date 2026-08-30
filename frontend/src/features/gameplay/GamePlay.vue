@@ -85,7 +85,10 @@ const endTurn = async () => {
     const response = await fetch(`${props.hostAddress}/api/end-turn?session_id=${props.sessionId}`);
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
   } catch (e) {
-    actionError.value = 'Failed to advance turn. Please try again.';
+    // Deliberately not shown. There is no turn-advance control, so "try again"
+    // named an action the player cannot take, and the next question loads
+    // regardless, leaving a stale banner over a working screen.
+    console.error('end-turn failed', e);
   }
 };
 
