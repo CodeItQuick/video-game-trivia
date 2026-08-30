@@ -13,7 +13,6 @@ export const softwareTestingQuizDefinition: QuizDefinition = {
   questionerType: 'software-testing',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  estimatedMinutes: 3,
   gameOverComponent: SoftwareTestingGameOver,
   statisticsComponent: SoftwareTestingStatistics,
 };

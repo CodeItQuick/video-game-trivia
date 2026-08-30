@@ -93,3 +93,96 @@ describe('PostgresResultsRepository with the database down', () => {
         expect(await repositoryWithoutADatabase().findById('session-1')).toBeNull();
     });
 });
+
+const EARLIER = { ...SITTING, sessionId: 'session-0', completedAt: '2026-08-29T12:00:00.000Z' };
+const LATER = { ...SITTING, sessionId: 'session-2', playerName: 'Sam', questionerType: 'security', completedAt: '2026-08-31T12:00:00.000Z' };
+
+/** An in-memory repository holding three sittings across three days. */
+async function threeSittings() {
+    const repository = new InMemoryResultsRepository();
+    for (const sitting of [SITTING, EARLIER, LATER]) await repository.save(sitting);
+
+    return repository;
+}
+
+const ALL = { limit: 10, offset: 0 };
+
+describe('InMemoryResultsRepository.findAll', () => {
+    it('returns the sittings newest first', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll(ALL);
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1', 'session-0']);
+    });
+
+    it('keeps only the quiz the caller named', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll({ ...ALL, questionerType: 'security' });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+    });
+
+    it('keeps only the player the caller named', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll({ ...ALL, playerName: 'Sam' });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+    });
+
+    it('drops a sitting finished before the from date', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll({ ...ALL, from: '2026-08-30T00:00:00.000Z' });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1']);
+    });
+
+    it('drops a sitting finished after the to date', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll({ ...ALL, to: '2026-08-30T23:59:59.000Z' });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-1', 'session-0']);
+    });
+
+    it('pages from the offset the caller gave', async () => {
+        const repository = await threeSittings();
+
+        const found = await repository.findAll({ limit: 1, offset: 1 });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-1']);
+    });
+});
+
+describe('PostgresResultsRepository.findAll with the database down', () => {
+    it('lists the sittings from memory', async () => {
+        const repository = repositoryWithoutADatabase();
+        await repository.save(SITTING);
+        await repository.save(LATER);
+
+        const found = await repository.findAll(ALL);
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2', 'session-1']);
+    });
+
+    // Every filter at once, because each one adds a placeholder to the WHERE
+    // that the tagged template cannot express.
+    it('applies every filter the caller supplied', async () => {
+        const repository = repositoryWithoutADatabase();
+        await repository.save(SITTING);
+        await repository.save(LATER);
+
+        const found = await repository.findAll({
+            ...ALL,
+            questionerType: 'security',
+            playerName: 'Sam',
+            from: '2026-08-30T00:00:00.000Z',
+            to: '2026-09-01T00:00:00.000Z'
+        });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-2']);
+    });
+});

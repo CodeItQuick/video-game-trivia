@@ -48,7 +48,6 @@ class GameRunner {
         for (const player of playerNames) {
             game.add(player);
         }
-        return true;
     }
     static evaluateAnswer(game, answerIdx) {
         console.log("ANSWER: ", answerIdx);
@@ -79,19 +78,6 @@ class GameRunner {
             winner = GameRunner.evaluateAnswer(game, answerIdx);
         }
         return winner;
-    }
-    static async askQuestion(game) {
-        const [category, question] = game.askQuestion();
-        return [{ category, question }, undefined];
-    }
-    static async answerQuestion(game, runner) {
-        const answerIdx = await runner.promptAnswer(0, 4, "answer");
-        if (!answerIdx) {
-            return false;
-        }
-        const winner = GameRunner.evaluateAnswer(game, answerIdx);
-        const currentPlayer = game.currentPlayer();
-        return [winner, currentPlayer];
     }
 }
 exports.GameRunner = GameRunner;

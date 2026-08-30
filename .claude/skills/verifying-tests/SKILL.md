@@ -42,6 +42,26 @@ the numbers below are what the same commands report now.
 | `work-style-questioner.ts` mutation score | 81.54%, 12 survivors |
 | The three files still under 80% statements | `game-runner.ts`, `displayMessages.ts`, `game.ts` |
 
+**Re-measured again 2026-08-30**, after a sweep of `domain` and `server`.
+
+| | |
+|---|---|
+| `domain` logic-only statements | 97.7% across 28 files |
+| `frontend` logic-only statements | 96.2% across 43 files |
+| `server` logic-only statements | 96.5% across 10 files |
+| The one file still under 80% in `domain` | `game-runner.ts`, and what is left is its readline prompter |
+| `answered-questions.js` mutation score | 68.33% covered before four tests, 75.00% after |
+
+**Exclusions are per package and they are not all in one place.** The
+`NOT_LOGIC` list in `weakest-covered.mjs` drops question banks, generated
+tables, test support, `.d.ts` and `*.definition.ts` — the last because
+`frontend`'s fifteen quiz definitions are one-statement config objects that sit
+at 100% and lift an unweighted mean. Everything else belongs in the package's
+own `coverage.exclude`, so the headline is honest too: `server` excludes
+`src/domain/dist/**`, which is the domain package built into it. Before that
+exclusion, 92 of the 104 files in `server`'s report were another package's code
+and four of them were the whole of its weak list.
+
 The second questioner is the sharper illustration: its tests were rewritten the
 same day, it covers 96% of statements, and a third of its mutants still lived.
 Four tests moved it eleven points — not by chasing mutants, but by asserting
@@ -142,7 +162,7 @@ node ../.claude/skills/verifying-tests/scripts/weakest-covered.mjs domain
 cd domain && npx stryker run --mutate src/<file>.ts --buildCommand "" --reporters clear-text
 ```
 
-**Two traps, both hit on the first run here.**
+**Three traps, all hit on a first run here.**
 
 `buildCommand` in `stryker.config.json` is `npm run build`, which is
 `node ../scripts/generate-citations.mjs --check && tsc`. Stryker copies the
@@ -153,6 +173,13 @@ works because the vitest runner transpiles TypeScript itself.
 `.stryker-tmp/` survives a failed run, and vitest then collects the sandbox copy
 as well as the real tests — every test executes twice and the coverage report
 lists both. Delete it before trusting a coverage number.
+
+`vitest.related` cannot trace `server`'s tests to their source, because they
+reach it through `createRequire` rather than an `import`. Every run exited with
+`No tests were executed. Stryker will exit prematurely.` Fixed on 2026-08-30 by
+setting `"vitest": { "related": false }` in `server/stryker.config.json`, so the
+command above now works there unchanged. A new package written in the same style
+will need the same line.
 
 ## Process
 

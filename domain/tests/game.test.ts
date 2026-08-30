@@ -5,6 +5,7 @@ import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
 import {Questioner} from "../src/questioner";
 import {MBTIQuestioner} from "../src/mbti-questioner.js";
+import {WorkStyleQuestioner} from "../src/work-style-questioner.js";
 import {TieredQuestioner} from "../src/tiered-questioner.js";
 import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
 import {
@@ -14,8 +15,12 @@ import {
     CLIMB_TO_STAFF,
     indicesOtherThan,
     mmrOf,
+    questionerScoring,
     takeTurns,
 } from "./support/games.js";
+
+/** A player wins on their tenth answered question. */
+const QUESTIONS_TO_WIN = 10;
 
 const runner = {
     names: [] as string[],
@@ -957,5 +962,72 @@ describe('Game streak resets', () => {
 
         // Four wrong answers in total, but never three in a row.
         expect(game.askQuestion()[0]).to.eq('The category is Mid-Level Developer');
+    });
+});
+
+describe('GameRunner turn loop', () => {
+    // The loop reads an answer from the prompter, then routes it to one of the
+    // three scoring paths. The correct and wrong paths are exercised above
+    // through Game; these two cover what only the loop decides.
+
+    /** A prompter that reads its answers in order, then offers none. */
+    function prompterOffering(answers: number[]) {
+        return { promptAnswer: () => answers.shift() ?? 0 };
+    }
+
+    it('routes an answer worth partial credit to the partial credit path', async () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new WorkStyleQuestioner(), consoleWrapper);
+        game.add("Chet");
+
+        await GameRunner.takeTurnsIn(game, prompterOffering([2]));
+
+        const messages = consoleWrapper.getMessages();
+        expect(messages.some(m => m.includes('Question was partially answered correctly'))).to.eq(true);
+        expect(messages.some(m => m.includes('Question was incorrectly answered'))).to.eq(false);
+    });
+
+    it('stops the game when the prompter offers no answer', async () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+
+        const winner = await GameRunner.takeTurnsIn(game, prompterOffering([]));
+
+        expect(winner).to.eq(false);
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+    });
+
+    it('penalises an answer that earns no credit', async () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(questionerScoring({ isCorrect: false, partialCredit: 0 }), consoleWrapper);
+        game.add("Chet");
+        const before = mmrOf(game);
+
+        await GameRunner.takeTurnsIn(game, prompterOffering([1]));
+
+        expect(consoleWrapper.getMessages().some(m => m.includes('Question was incorrectly answered'))).to.eq(true);
+        expect(mmrOf(game)).to.be.lessThan(before);
+    });
+
+    it('passes play to the next player after a turn that does not win', async () => {
+        const game = new Game(questionerScoring({ isCorrect: true, partialCredit: 1 }), new ConsoleWrapper());
+        game.add("Chet");
+        game.add("Pat");
+
+        await GameRunner.takeTurnsIn(game, prompterOffering([1]));
+
+        expect(game.currentPlayer()?.name).to.eq("Pat");
+    });
+
+    it('keeps the winner as the current player', async () => {
+        const game = new Game(questionerScoring({ isCorrect: true, partialCredit: 1 }), new ConsoleWrapper());
+        game.add("Chet");
+        game.add("Pat");
+        answerCorrectly(game, QUESTIONS_TO_WIN - 1);
+
+        const winner = await GameRunner.takeTurnsIn(game, prompterOffering([1]));
+
+        expect(winner).to.eq(true);
+        expect(game.currentPlayer()?.name).to.eq("Chet");
     });
 });

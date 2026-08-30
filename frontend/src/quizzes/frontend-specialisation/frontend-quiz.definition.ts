@@ -13,7 +13,6 @@ export const frontendQuizDefinition: QuizDefinition = {
   questionerType: 'frontend',
   answerStyle: 'multiple-choice',
   answerCount: 4,
-  estimatedMinutes: 3,
   gameOverComponent: FrontendGameOver,
   statisticsComponent: FrontendStatistics,
 };
