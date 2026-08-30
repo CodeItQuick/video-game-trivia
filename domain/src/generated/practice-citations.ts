@@ -2202,6 +2202,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence require?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-28",
+            "claim": "There is no universal quality model: the design-measure-to-fault-proneness relationship holds in broad shape across systems but must be calibrated locally",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Replicated Case Studies for Investigating Quality Factors in Object-Oriented Designs",
+                    "url": "https://consensus.app/papers/details/cfe782ff77315986af5f80bb817e78dc/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
     "What does the evidence say about alternatives?": [
         {
             "area": "agile",
@@ -2417,6 +2435,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What explained the difference best?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-09",
+            "claim": "The task being developed determines external quality in TDD experiments more than the development approach does",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What explains the green result?": [
         {
             "area": "software_testing",
@@ -2584,6 +2620,52 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/898b91f3d86f577b964417ea163f6ed7/?utm_source=claude_desktop",
                     "authors": "Damian Gnieciak et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What happens to inheritance measures?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-27",
+            "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "A Validation of Object-Oriented Design Metrics as Quality Indicators",
+                    "url": "https://consensus.app/papers/details/361ab63e9f255f1c86421ea6335a7cbd/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 36,
+                    "title": "A comprehensive empirical validation of design measures for object-oriented systems",
+                    "url": "https://consensus.app/papers/details/8cfdd722eb765898901e883de23b0e7d/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 37,
+                    "title": "A Validation of Object-oriented Metrics",
+                    "url": "https://consensus.app/papers/details/59514cc14cde5ac09af803e779098516/?utm_source=claude_desktop",
+                    "authors": "K. Emam et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 38,
+                    "title": "A Systematic Review of the Empirical Validation of Object-Oriented Metrics towards Fault-proneness Prediction",
+                    "url": "https://consensus.app/papers/details/4d0b98cc08335a5fb70b42079c660c46/?utm_source=claude_desktop",
+                    "authors": "Bassey Isong et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 61,
+                    "title": "Empirical evidence on the link between object-oriented measures and external quality attributes: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop",
+                    "authors": "Ronald Jabangwe et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -3419,6 +3501,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What rose alongside the speed?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-29",
+            "claim": "AI-assisted code generation reduces development time while raising defect density and cyclomatic complexity relative to manual implementation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Vibe Coding and its Quality Implication: An Empirical Study of AI-Native Development Practices on Software Reliability",
+                    "url": "https://consensus.app/papers/details/cdd6e65038555f2cb99f0ed56191ebb8/?utm_source=claude_desktop",
+                    "authors": "Somasundaraprabhu Suryanarayanan",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Is GitHub Copilot a Substitute for Human Pair-programming? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3902cb4af62d57c2b4293606f7628304/?utm_source=claude_desktop",
+                    "authors": "Saki Imai",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What separates their external quality?": [
         {
             "area": "code_quality",
@@ -3804,6 +3911,38 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the effect run larger?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-06",
+            "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 9,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 10,
+                    "title": "Considering rigor and relevance when evaluating test driven development: A systematic review",
+                    "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
+                    "authors": "Hussan Munir et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -4384,6 +4523,38 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which source ranked lowest for practitioners?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-35",
+            "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Developers talking about code quality",
+                    "url": "https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "\"I know it when I see it\" Perceptions of Code Quality: ITiCSE '17 Working Group Report",
+                    "url": "https://consensus.app/papers/details/769776da036e5a9ea72bd27c861c8ae7/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 53,
+                    "title": "How have views on Software Quality differed over time? Research and practice viewpoints",
+                    "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
+                    "authors": "Ifeanyi G. Ndukwe et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "Which strategy corrected the most defects?": [

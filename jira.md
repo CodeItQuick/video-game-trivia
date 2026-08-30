@@ -1090,6 +1090,21 @@ evidence links survive the rewrite instead of blocking it.
   reference
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
+**Shipped:** all four tiers converted to short form against the L2 ledger from
+QUIZ-096. Every question was a Replace: the bank was 40 definitional "What is
+X?" items and carried no `setup` or `explanation` at all. 36 of 40 now key or
+carry a claim; `code_quality` was added to `ENABLED_AREAS`, without which the
+citations resolve and reach no player. `Banks:` widened to include
+`code_reviewer.ts`, matching what `software_testing` did with `junior_tester`.
+Four folklore rows land as distractors: SOLID and patterns on
+`clean_coder.ts#8`, metrics-capture-perceived-improvement on
+`software_craftsperson.ts#10`, Cognitive Complexity on `code_reviewer.ts#10`.
+`principal_engineer.ts#7` to `#10` are deliberately uncited, on legacy-code
+practice, which two research passes confirm no claim reaches. Gates: friction
+clean on all 40, 3 shape flags accepted because in each the deviating option is
+a, e or f, so nothing marks `c`. Pre-existing lint errors in `mbti-questioner`
+and `work-style-bank.test` are unrelated and left alone.
+
 ---
 
 ### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
@@ -1132,7 +1147,7 @@ vocabulary test, and explains each answer.
 ---
 
 ### QUIZ-067 · Bring the Code Quality & Clean Code bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 The cleanest of the six on length — 0 flags — but 12 parallelism flags, and no
@@ -2755,7 +2770,7 @@ database, consistent with E11.
 | QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
-| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
