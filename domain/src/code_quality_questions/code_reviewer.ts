@@ -1,114 +1,164 @@
 const codeReviewerQuestions = [
     {
-        question: 'What does the Single Responsibility Principle (SRP) state?',
-        a: 'A class should expose at most one public method, keeping its API surface minimal',
-        b: 'A module should import from only one external library to limit its dependencies',
-        c: 'A class should have one reason to change — it answers to a single concern',
-        d: 'A unit of code should do one thing well instead of mixing unrelated jobs',
-        e: 'Functions should call at most one other function, keeping the call graph flat',
-        f: 'Each file should export exactly one symbol so that imports resolve unambiguously',
+        setup: 'A teammate says code review is worth the time because it catches bugs before release.',
+        question: 'What outcome do developers actually report?',
+        a: 'Defect detection',
+        b: 'Style consistency',
+        c: 'Knowledge transfer',
+        d: 'Faster merges',
+        e: 'Fewer rollbacks',
+        f: 'Lower cost',
         mmr: 250,
-        tags: ['SOLID', 'Design Principles']
+        tags: ['Code Review', 'Team Practice'],
+        explanation: 'Finding defects is the stated motivation and it is not what surveyed developers say they get. ' +
+            'Across open source and industry the realised outcomes are dominated by knowledge transfer, team awareness ' +
+            'and the generation of alternative solutions. That matters for how you argue for review: defending it purely ' +
+            'as a defect filter puts it in competition with tooling that filters defects more cheaply.'
     },
     {
-        question: 'You describe a 300-line method in review as "a code smell." What are you claiming?',
-        a: 'That it will throw an unhandled exception once it reaches real production traffic',
-        b: 'That a profiler would show it as the bottleneck under a realistic load test',
-        c: 'That it works, but its shape hints at a design problem underneath',
-        d: 'That it is hard to change safely, even though nothing is broken yet',
-        e: 'That it violates a lint rule the static analysis config should already flag',
-        f: 'That it contains unused variables and dead imports from an incomplete refactor',
+        setup: 'A reviewer asks you to rename d to daysUntilRenewal, and you think it is bikeshedding.',
+        question: 'How much faster are full words read?',
+        a: 'No difference',
+        b: 'About twice',
+        c: 'About a fifth',
+        d: 'About tenfold',
+        e: 'About a third',
+        f: 'About half',
         mmr: 250,
-        tags: ['Code Smells', 'Refactoring']
+        tags: ['Naming', 'Readability'],
+        explanation: 'Professional developers located defects about a fifth faster with word identifiers than with single ' +
+            'letters or abbreviations, and there was no measurable gap between letters and abbreviations. So the ' +
+            'interesting boundary is not short against long, it is meaningless against meaningful. Shortening a real word ' +
+            'costs you nothing extra; the cost was already paid when the name stopped carrying its concept.'
     },
     {
-        question: 'What does DRY stand for and what does it mean?',
-        a: 'Delete Redundant Yield — strip generator functions that emit duplicate values',
-        b: 'Declarative Reuse Yardstick — a metric for how composable a codebase is',
-        c: 'Don\'t Repeat Yourself — each piece of knowledge needs one authoritative home',
-        d: 'Don\'t Repeat Yourself — copy-pasted code is a liability, so factor it out',
-        e: 'Develop Robust Yields — a principle about generating representative test inputs',
-        f: 'Don\'t Rewrite Yesterday — a guideline against refactoring code that already works',
+        setup: 'Three colleagues each describe good code differently, and none of them is obviously wrong.',
+        question: 'What did interviews with practitioners find?',
+        a: 'One shared standard',
+        b: 'Rough consensus',
+        c: 'No shared definition',
+        d: 'Agreement on metrics',
+        e: 'Two rival schools',
+        f: 'Convergence over time',
         mmr: 250,
-        tags: ['Design Principles', 'Refactoring']
+        tags: ['Code Quality', 'Team Practice'],
+        explanation: 'Interviews with students, educators and professional developers produced no common definition of ' +
+            'code quality, within any group or across them. Quality was described through indicators instead, and ' +
+            'readability was the one all three named most often. Formal education ranked lowest as a source of quality ' +
+            'knowledge in every group, which is worth sitting with before assuming a shared standard exists to appeal to.'
     },
     {
-        question: 'The team is behind, and someone proposes skipping code review this sprint. Your response?',
-        a: 'Agree — review mainly catches style issues, and the linter already covers those',
-        b: 'Agree, but require that every skipped PR be reviewed retroactively next sprint',
-        c: 'Push back: review spreads knowledge as well as catching defects, and both are lost',
-        d: 'Push back, because nobody else will have seen the code that just shipped',
-        e: 'Agree, since velocity is the metric under pressure and review is the slowest gate',
-        f: 'Agree for small PRs only, on the basis that defect risk scales with diff size',
+        setup: 'Your reviewer flags a class for code smells, and the author replies that it works fine.',
+        question: 'What is measurably different about it?',
+        a: 'Slower execution',
+        b: 'Larger binaries',
+        c: 'More faults',
+        d: 'Lower coverage',
+        e: 'Longer builds',
+        f: 'More reviewers',
         mmr: 250,
-        tags: ['Code Review', 'Team Practices']
+        tags: ['Code Smells', 'Maintainability'],
+        explanation: 'Classes carrying smells are both more change-prone and more fault-prone than smell-free ones, ' +
+            'replicated across two large studies. The author is right that nothing is broken; the claim is about what ' +
+            'happens next, not what happens now. Worth knowing the limit too: the effect is not uniform across smell ' +
+            'types, and the ones built from long or complex code carry most of it.'
     },
     {
-        question: 'What is "dead code"?',
-        a: 'Code that throws an uncaught exception and terminates the running process',
-        b: 'Code that executes only under end-to-end tests and never on a production path',
-        c: 'Code that ships with the program but can never be reached during any execution',
-        d: 'Code that nothing calls any more, left behind after a feature was removed',
-        e: 'Legacy code that has not been modified in more than six months of history',
-        f: 'Code that depends on a deprecated library already scheduled for removal',
+        setup: 'Your team is deciding whether to adopt test-driven development for a new service.',
+        question: 'What effect on external quality?',
+        a: 'Large positive',
+        b: 'Moderate positive',
+        c: 'Small positive',
+        d: 'Small negative',
+        e: 'Large negative',
+        f: 'Moderate negative',
         mmr: 250,
-        tags: ['Code Smells', 'Refactoring']
+        tags: ['Testing', 'Development Practice'],
+        explanation: 'A meta-analysis and two systematic reviews agree on a small positive effect on external quality, ' +
+            'with little to no effect on productivity. Both the quality gain and the productivity cost run larger in ' +
+            'industry than in academic studies. Small is the honest word: it is not nothing, and it is not the ' +
+            'transformation the practice is usually sold as.'
     },
     {
-        question: 'What does it mean for a function to have a "side effect"?',
-        a: 'It runs slower in practice than its stated Big-O complexity would suggest',
-        b: 'It calls itself recursively deeply enough to risk overflowing the stack',
-        c: 'It changes state outside its own scope in addition to returning a value',
-        d: 'It does something observable beyond computing a result — writes, logs, mutations',
-        e: 'It returns a different result each time it is called with identical arguments',
-        f: 'It allocates enough short-lived objects inside a loop to pressure the collector',
+        setup: 'A manager asks what pairing two developers on one task costs and what it buys.',
+        question: 'What happens to total effort?',
+        a: 'Falls slightly',
+        b: 'Holds steady',
+        c: 'Rises moderately',
+        d: 'Falls sharply',
+        e: 'Rises sharply',
+        f: 'Rises slightly',
         mmr: 250,
-        tags: ['Design Principles', 'Functional']
+        tags: ['Pair Programming', 'Team Practice'],
+        explanation: 'The meta-analysis reports a medium negative effect on effort, alongside a medium positive effect on ' +
+            'duration and a small positive one on quality. So a pair finishes sooner and spends more person-hours doing ' +
+            'it. That is a trade to make deliberately, and the moderator matters: the quality benefit concentrates on ' +
+            'complex tasks and less experienced developers, so pairing on simple work buys speed at the cost of quality.'
     },
     {
-        question: 'A reviewer leaves one comment on your line `if (age > 86400)` — just "what is 86400?"',
-        a: 'They suspect the comparison should use >= so the boundary case is included',
-        b: 'They want the value moved into a config file so operators can tune it at runtime',
-        c: 'The literal carries meaning the reader has to guess at rather than read',
-        d: 'It should be a named constant that says what the number actually represents',
-        e: 'They are checking that the value cannot overflow the integer type being compared',
-        f: 'They want a comment above the line explaining where the number came from',
+        setup: 'A colleague says smells creep into a file gradually across years of maintenance.',
+        question: 'When are most smells introduced?',
+        a: 'Gradually over time',
+        b: 'During refactoring',
+        c: 'At first commit',
+        d: 'At release time',
+        e: 'During review',
+        f: 'After handover',
         mmr: 250,
-        tags: ['Code Smells', 'Naming']
+        tags: ['Code Smells', 'Maintainability'],
+        explanation: 'Mining the commit history of many projects found most smells present in the file the day it was ' +
+            'created, and persisting for a long time afterwards. The gradual-decay story is the intuitive one and it is ' +
+            'not what the history shows. It changes where the leverage is: the moment a file is written is worth more ' +
+            'scrutiny than the hundredth change to it.'
     },
     {
-        question: 'A method on `Order` calls six getters on `Customer` and barely touches its own fields.',
-        a: 'That is fine — reaching across objects is what getters exist to allow',
-        b: 'The problem is that `Customer` has too many public methods and should be trimmed',
-        c: 'Feature envy: the method wants `Customer`\'s data more than its own class\'s',
-        d: 'The logic is in the wrong class and belongs nearer the data it uses',
-        e: 'It duplicates logic that already exists on `Customer`, so one copy should go',
-        f: 'It breaks encapsulation only if those getters return mutable internal references',
+        setup: 'A reviewer asks you to flatten three levels of nesting in a method that already works.',
+        question: 'What does flattening measurably improve?',
+        a: 'Bug detection',
+        b: 'Execution speed',
+        c: 'Reading time',
+        d: 'Test coverage',
+        e: 'Memory use',
+        f: 'Binary size',
         mmr: 250,
-        tags: ['Code Smells', 'Coupling']
+        tags: ['Readability', 'Refactoring'],
+        explanation: 'Minimising nesting decreased the time developers spent reading code and raised their confidence in ' +
+            'their own understanding, in an online study and again under an eye tracker. It did not significantly improve ' +
+            'their ability to find bugs, which is the benefit people usually claim for it. Faster to read and no better ' +
+            'at catching errors is a real result, not a disappointing one.'
     },
     {
-        question: 'A reviewer asks you to rename `d` to `daysUntilRenewal`. Why does that actually matter?',
-        a: 'Longer identifiers compress better, so the bundled output ends up slightly smaller',
-        b: 'The linter enforces a minimum identifier length and the build will otherwise fail',
-        c: 'The name now carries the intent a comment would otherwise have to explain',
-        d: 'The next reader understands the line without tracing where the value came from',
-        e: 'It makes auto-complete unambiguous when several short names collide in scope',
-        f: 'Descriptive naming is required for ISO 9001 software quality certification',
+        setup: 'Two components ship in one release and one arrives with far more post-release defects.',
+        question: 'Which review property most predicts that?',
+        a: 'Review speed',
+        b: 'Comment count',
+        c: 'Reviewer participation',
+        d: 'Team seniority',
+        e: 'Tool choice',
+        f: 'Review length',
         mmr: 250,
-        tags: ['Naming', 'Design Principles']
+        tags: ['Code Review', 'Defects'],
+        explanation: 'Review coverage, reviewer participation and reviewer expertise are each significantly associated ' +
+            'with post-release defect density. Participation is the one teams most often let slide, because a review that ' +
+            'happened is easy to count and a review someone engaged with is not. This is observational work across large ' +
+            'open-source projects, so read it as association rather than as a lever you can pull directly.'
     },
     {
-        question: 'You inherit a 200-line method. It works and it is not slow. What is the cost of leaving it?',
-        a: 'None worth acting on — working code that performs well should simply be left alone',
-        b: 'It will fail the team\'s limit on parameters per signature at the next lint upgrade',
-        c: 'Nobody can hold it in their head at once, so every future change is risky',
-        d: 'It is doing several jobs, and each one deserves its own name',
-        e: 'Long methods defeat the JIT compiler\'s inlining, so it will degrade over time',
-        f: 'Its nested conditionals will eventually exceed the language\'s block depth limit',
+        setup: 'You are choosing a structural measure to watch for classes likely to carry faults.',
+        question: 'Which measures predict fault-proneness best?',
+        a: 'Cohesion measures',
+        b: 'Inheritance depth',
+        c: 'Coupling and size',
+        d: 'Cognitive complexity',
+        e: 'Comment density',
+        f: 'Method count',
         mmr: 250,
-        tags: ['Code Smells', 'Refactoring']
-    },
+        tags: ['Metrics', 'Defects'],
+        explanation: 'Coupling and size are the strongest structural predictors, confirmed by vote counting across 99 ' +
+            'primary studies. Most cohesion and inheritance measures add little once class size is controlled for. ' +
+            'Cognitive complexity is the modern candidate and was introduced specifically to beat the traditional ' +
+            'measures; tested twice, models using it perform about the same as models without it.'
+    }
 ];
 
 export default codeReviewerQuestions;

@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops
+// Areas included: software_testing, security, system_design, agile, devops, code_quality
 
 export type EvidenceGrade =
     | 'strong'
@@ -310,6 +310,45 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How much faster are full words read?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-23",
+            "claim": "Full-word identifier names are comprehended faster and more accurately than single letters or abbreviations, with the gap largest on tasks requiring semantic understanding",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 29,
+                    "title": "Descriptive Compound Identifier Names Improve Source Code Comprehension",
+                    "url": "https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop",
+                    "authors": "Andrea Schankin et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 30,
+                    "title": "Effective identifier names for comprehension and memory",
+                    "url": "https://consensus.app/papers/details/858e3e0adeac57c2a339aeb562f5a3fe/?utm_source=claude_desktop",
+                    "authors": "Dawn J Lawrie et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 43,
+                    "title": "An eye tracking study assessing source code readability rules for program comprehension",
+                    "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
+                    "authors": "Kang-il Park et al.",
+                    "year": 2024
+                }
+            ]
         }
     ],
     "How much throughput does that cost?": [
@@ -679,6 +718,38 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
                     "authors": "K. Goseva-Popstojanova et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did interviews with practitioners find?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-35",
+            "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Developers talking about code quality",
+                    "url": "https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "\"I know it when I see it\" Perceptions of Code Quality: ITiCSE '17 Working Group Report",
+                    "url": "https://consensus.app/papers/details/769776da036e5a9ea72bd27c861c8ae7/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 53,
+                    "title": "How have views on Software Quality differed over time? Research and practice viewpoints",
+                    "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
+                    "authors": "Ifeanyi G. Ndukwe et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -1367,6 +1438,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does flattening measurably improve?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-32",
+            "claim": "Minimising nesting reduces the time spent reading code and raises the reader's confidence in their understanding",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "An eye tracking study assessing source code readability rules for program comprehension",
+                    "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
+                    "authors": "Kang-il Park et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 44,
+                    "title": "An Empirical Study Assessing Source Code Readability in Comprehension",
+                    "url": "https://consensus.app/papers/details/daf3cb306ec3520eaf1b1a7fb3b93f1c/?utm_source=claude_desktop",
+                    "authors": "John Johnson et al.",
+                    "year": 2019
+                }
+            ]
         }
     ],
     "What does holding them not guarantee?": [
@@ -2113,6 +2209,38 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What effect on external quality?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-06",
+            "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 9,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 10,
+                    "title": "Considering rigor and relevance when evaluating test driven development: A systematic review",
+                    "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
+                    "authors": "Hussan Munir et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What explains the green result?": [
         {
             "area": "software_testing",
@@ -2305,6 +2433,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
                     "authors": "Saulo Ferreira et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happens to total effort?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-20",
+            "claim": "Pair programming has a small positive overall effect on quality, a medium positive effect on duration, and a medium negative effect on effort",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "The effectiveness of pair programming: A meta-analysis",
+                    "url": "https://consensus.app/papers/details/1b2f19124125581a961cd1977bf0bf58/?utm_source=claude_desktop",
+                    "authors": "J. Hannay et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What is measurably different about it?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-10",
+            "claim": "Classes containing code smells are more change-prone and more fault-prone than smell-free classes",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "On the diffuseness and the impact on maintainability of code smells: a large scale empirical investigation",
+                    "url": "https://consensus.app/papers/details/b97c49bb00f15324a32d61b65fb195e6/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 14,
+                    "title": "An Exploratory Study of the Impact of Code Smells on Software Change-proneness",
+                    "url": "https://consensus.app/papers/details/a11f93389c3e5db498861f5206be1676/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2009
                 }
             ]
         }
@@ -2794,6 +2965,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What outcome do developers actually report?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-04",
+            "claim": "Defect-finding is the stated motivation for code review, but the outcomes developers actually realise are dominated by knowledge transfer, team awareness and generation of alternative solutions",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 57,
+                    "title": "Process Aspects and Social Dynamics of Contemporary Code Review: Insights from Open Source Development and Industrial Practice at Microsoft",
+                    "url": "https://consensus.app/papers/details/752cda1dcba25c619b0afca4752a5649/?utm_source=claude_desktop",
+                    "authors": "A. Bosu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What produced that confidence?": [
         {
             "area": "security",
@@ -3093,6 +3289,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "When are most smells introduced?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-13",
+            "claim": "Most code smells are introduced when the affected file is first committed, contradicting the common belief that smells accumulate gradually through evolutionary maintenance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "When and Why Your Code Starts to Smell Bad (and Whether the Smells Go Away)",
+                    "url": "https://consensus.app/papers/details/ce1ec644d1d954b19ad6fe105483c2b7/?utm_source=claude_desktop",
+                    "authors": "Michele Tufano et al.",
+                    "year": 2017
+                }
+            ]
         }
     ],
     "When are test smells usually introduced?": [
@@ -3515,6 +3729,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which measures predict fault-proneness best?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-27",
+            "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "A Validation of Object-Oriented Design Metrics as Quality Indicators",
+                    "url": "https://consensus.app/papers/details/361ab63e9f255f1c86421ea6335a7cbd/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 36,
+                    "title": "A comprehensive empirical validation of design measures for object-oriented systems",
+                    "url": "https://consensus.app/papers/details/8cfdd722eb765898901e883de23b0e7d/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 37,
+                    "title": "A Validation of Object-oriented Metrics",
+                    "url": "https://consensus.app/papers/details/59514cc14cde5ac09af803e779098516/?utm_source=claude_desktop",
+                    "authors": "K. Emam et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 38,
+                    "title": "A Systematic Review of the Empirical Validation of Object-Oriented Metrics towards Fault-proneness Prediction",
+                    "url": "https://consensus.app/papers/details/4d0b98cc08335a5fb70b42079c660c46/?utm_source=claude_desktop",
+                    "authors": "Bassey Isong et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 61,
+                    "title": "Empirical evidence on the link between object-oriented measures and external quality attributes: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop",
+                    "authors": "Ronald Jabangwe et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-40",
+            "claim": "Cognitive Complexity measures code understandability better than traditional size and control-flow metrics",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "On the accuracy of code complexity metrics: A neuroscience-based guideline for improvement",
+                    "url": "https://consensus.app/papers/details/084bbd86690e5e63a8391b7551ced036/?utm_source=claude_desktop",
+                    "authors": "Gao Hao et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 66,
+                    "title": "An empirical evaluation of the \"Cognitive Complexity\" measure as a predictor of code understandability",
+                    "url": "https://consensus.app/papers/details/70aafd5de61e5e9fbca964b896d9f591/?utm_source=claude_desktop",
+                    "authors": "L. Lavazza et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 67,
+                    "title": "An empirical study on software understandability and its dependence on code characteristics",
+                    "url": "https://consensus.app/papers/details/46c14e17ca0f5699bbe874453cbbc7da/?utm_source=claude_desktop",
+                    "authors": "L. Lavazza et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which ones deserve priority?": [
         {
             "area": "system_design",
@@ -3609,6 +3899,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which review property most predicts that?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-02",
+            "claim": "Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "An empirical study of the impact of modern code review practices on software quality",
+                    "url": "https://consensus.app/papers/details/9dea1065648b551c9fc55580884f63e2/?utm_source=claude_desktop",
+                    "authors": "Shane McIntosh et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 3,
+                    "title": "The impact of code review coverage and code review participation on software quality: a case study of the qt, VTK, and ITK projects",
+                    "url": "https://consensus.app/papers/details/9df353c159125748a2059e3dd7a7388c/?utm_source=claude_desktop",
+                    "authors": "Shane McIntosh et al.",
+                    "year": 2014
                 }
             ]
         }
