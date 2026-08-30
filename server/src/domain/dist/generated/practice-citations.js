@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, dsa
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -326,6 +326,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How much does being watched cost?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-14",
+            "claim": "Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Does stress impact technical interview performance?",
+                    "url": "https://consensus.app/papers/details/e5d99377a82c56179aecb37892c5fb58/?utm_source=claude_desktop",
+                    "authors": "Mahnaz Behroozi et al.",
+                    "year": 2020
+                }
+            ]
         }
     ],
     "How much faster are full words read?": [
@@ -1104,6 +1122,75 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do measurements usually favour?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-27",
+            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-25",
+            "claim": "A linked list is the right structure when insertion and deletion are frequent",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 32,
+                    "title": "Making Pointer-Based Data Structures Cache Conscious",
+                    "url": "https://consensus.app/papers/details/d57d3b9f4b12551fbb7bab5f15b07fed/?utm_source=claude_desktop",
+                    "authors": "Trishul M. Chilimbi et al.",
+                    "year": 2000
+                }
+            ]
         }
     ],
     "What do practitioners report instead?": [
@@ -4374,6 +4461,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which part is most often wrong?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-04",
+            "claim": "Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "The case of base cases: why are they so difficult to recognize? student difficulties with recursion",
+                    "url": "https://consensus.app/papers/details/f3cf958fce4f599496a0fce7c99b2c33/?utm_source=claude_desktop",
+                    "authors": "B. Haberman et al.",
+                    "year": 2002
+                }
+            ]
+        }
+    ],
     "Which performs better there?": [
         {
             "area": "system_design",
@@ -4521,6 +4626,24 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which shape do novices find hardest?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-09",
+            "claim": "Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Mental Models of Recursion: A Secondary Analysis of Novice Learners' Steps and Errors in Java Exercises",
+                    "url": "https://consensus.app/papers/details/f4e880f54d445a179b7d994a8da1f08d/?utm_source=claude_desktop",
+                    "authors": "Natalie Kiesler",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "Which source ranked lowest for practitioners?": [
