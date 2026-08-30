@@ -2,37 +2,23 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GameLobby from '../../../src/features/lobby/GameLobby.vue';
 import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
+import { HOST } from '../../support/api';
+import { mockFetchJson } from '../../support/fetch-stubs';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-const HOST = 'http://localhost:3000';
 
 const mountLobby = (gameInstance = false) =>
   mount(GameLobby, {
     props: { gameInstance, hostAddress: HOST },
   });
 
-const mockFetchSuccess = (sessionId: string) => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ gameInstanceMade: true, sessionId }),
-    }),
-  );
-};
+const mockGameMade = (sessionId: string) =>
+  mockFetchJson({ gameInstanceMade: true, sessionId });
 
-const mockFetchGameNotMade = () => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ gameInstanceMade: false, sessionId: null }),
-    }),
-  );
-};
+const mockGameNotMade = () =>
+  mockFetchJson({ gameInstanceMade: false, sessionId: null });
 
 // ---------------------------------------------------------------------------
 // Rendering – no active game instance
@@ -134,7 +120,7 @@ describe('GameLobby – rendering when a game instance is active', () => {
 
 describe('GameLobby – fetch call on button click', () => {
   beforeEach(() => {
-    mockFetchSuccess('session-1');
+    mockGameMade('session-1');
   });
 
   it('calls fetch when the developer button is clicked', async () => {
@@ -299,7 +285,7 @@ describe('GameLobby – fetch call on button click', () => {
 
 describe('GameLobby – gameCreated event on successful backend response', () => {
   beforeEach(() => {
-    mockFetchSuccess('session-abc');
+    mockGameMade('session-abc');
   });
 
   it('emits gameCreated after a successful developer quiz request', async () => {
@@ -326,7 +312,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with the sessionId from the backend – mbti', async () => {
-    mockFetchSuccess('session-xyz');
+    mockGameMade('session-xyz');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[1]?.trigger('click');
     await flushPromises();
@@ -343,7 +329,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "system-design" when the system-design button is clicked', async () => {
-    mockFetchSuccess('session-sd');
+    mockGameMade('session-sd');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[2]?.trigger('click');
     await flushPromises();
@@ -352,7 +338,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "devops" when the devops button is clicked', async () => {
-    mockFetchSuccess('session-dv');
+    mockGameMade('session-dv');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[3]?.trigger('click');
     await flushPromises();
@@ -361,7 +347,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "agile" when the agile button is clicked', async () => {
-    mockFetchSuccess('session-ag');
+    mockGameMade('session-ag');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[4]?.trigger('click');
     await flushPromises();
@@ -370,7 +356,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "security" when the security button is clicked', async () => {
-    mockFetchSuccess('session-sec');
+    mockGameMade('session-sec');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[5]?.trigger('click');
     await flushPromises();
@@ -379,7 +365,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "dsa" when the dsa button is clicked', async () => {
-    mockFetchSuccess('session-dsa');
+    mockGameMade('session-dsa');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[6]?.trigger('click');
     await flushPromises();
@@ -388,7 +374,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "frontend" when the frontend button is clicked', async () => {
-    mockFetchSuccess('session-fe');
+    mockGameMade('session-fe');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[7]?.trigger('click');
     await flushPromises();
@@ -397,7 +383,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
   });
 
   it('emits gameCreated with questionerType "code-quality" when the code-quality button is clicked', async () => {
-    mockFetchSuccess('session-cq');
+    mockGameMade('session-cq');
     const wrapper = mountLobby();
     await wrapper.findAll('button')[8]?.trigger('click');
     await flushPromises();
@@ -419,7 +405,7 @@ describe('GameLobby – gameCreated event on successful backend response', () =>
 
 describe('GameLobby – gameCreated NOT emitted when backend fails', () => {
   it('does not emit gameCreated when gameInstanceMade is false', async () => {
-    mockFetchGameNotMade();
+    mockGameNotMade();
     const wrapper = mountLobby();
     await wrapper.findAll('button')[0]?.trigger('click');
     await flushPromises();

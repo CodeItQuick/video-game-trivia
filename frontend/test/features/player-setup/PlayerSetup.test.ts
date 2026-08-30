@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import PlayerSetup from '../../../src/features/player-setup/PlayerSetup.vue';
+import { HOST, SESSION } from '../../support/api';
+import { mockFetchJson } from '../../support/fetch-stubs';
 
 // Stub SimpleForm so tests drive PlayerSetup behaviour directly,
 // without depending on SimpleForm's internal DOM or submit mechanics.
@@ -16,9 +18,6 @@ vi.mock('../../../src/components/SimpleForm.vue', () => ({
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-const HOST = 'http://localhost:3000';
-const SESSION = 'session-42';
 
 interface MountOptions {
   gameInstance?: boolean;
@@ -37,25 +36,9 @@ const mountSetup = ({
     props: { gameInstance, sessionId, questionerType, hostAddress },
   });
 
-const mockFetchSuccess = () => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ newGameCreated: true }),
-    }),
-  );
-};
+const mockGameCreated = () => mockFetchJson({ newGameCreated: true });
 
-const mockFetchFailure = () => {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue({
-      ok: true,
-      json: () => Promise.resolve({ newGameCreated: false }),
-    }),
-  );
-};
+const mockGameNotCreated = () => mockFetchJson({ newGameCreated: false });
 
 const submitForm = async (wrapper: ReturnType<typeof mountSetup>, playerName = 'Alice') => {
   await wrapper.findComponent({ name: 'SimpleForm' }).vm.$emit('submit', { playerName });
@@ -132,7 +115,7 @@ describe('PlayerSetup – rendering when no game instance exists', () => {
 
 describe('PlayerSetup – fetch URL on form submit', () => {
   beforeEach(() => {
-    mockFetchSuccess();
+    mockGameCreated();
   });
 
   it('calls fetch when the form is submitted', async () => {
@@ -180,7 +163,7 @@ describe('PlayerSetup – fetch URL on form submit', () => {
 
 describe('PlayerSetup – playersAdded event on successful backend response', () => {
   beforeEach(() => {
-    mockFetchSuccess();
+    mockGameCreated();
   });
 
   it('emits playersAdded after a successful response', async () => {
@@ -216,7 +199,7 @@ describe('PlayerSetup – playersAdded event on successful backend response', ()
 
 describe('PlayerSetup – playersAdded NOT emitted when backend fails', () => {
   it('does not emit playersAdded when newGameCreated is false', async () => {
-    mockFetchFailure();
+    mockGameNotCreated();
     const wrapper = mountSetup();
     await submitForm(wrapper);
     expect(wrapper.emitted('playersAdded')).toBeFalsy();
