@@ -64,7 +64,9 @@ function gradeQuestion(claim) {
     ], 100, [(0, folklore_questioner_js_1.areaLabel)(claim.area), 'evidence grading'], `Graded ${claim.grade}. ${claim.boundary || 'The ledger records no boundary for this one.'}`, [claim], claim.claim);
 }
 class GradeTheClaimQuestioner {
-    questions = shuffled(gradeQuestions());
+    // Interleaved by area for the reason QUIZ-080 gives: the stems differ
+    // only by area, and a repeated stem reads as the same question twice.
+    questions = (0, folklore_questioner_js_1.interleaveByArea)(gradeQuestions());
     currentQuestion;
     currentGrades = [];
     currentOrdering = [0, 1, 2, 4];

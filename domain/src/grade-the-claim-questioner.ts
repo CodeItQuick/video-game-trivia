@@ -1,7 +1,7 @@
 import { Question } from './question.js';
 import { IQuestioner } from './questioner-interface.js';
 import { EvidenceGrade, PracticeCitation } from './generated/practice-citations.js';
-import { areaLabel, gradedClaims } from './folklore-questioner.js';
+import { areaLabel, gradedClaims, interleaveByArea } from './folklore-questioner.js';
 
 /**
  * Grade the claim. QUIZ-081.
@@ -77,7 +77,9 @@ function gradeQuestion(claim: PracticeCitation): Question {
 }
 
 export class GradeTheClaimQuestioner implements IQuestioner {
-    private questions: Question[] = shuffled(gradeQuestions());
+    // Interleaved by area for the reason QUIZ-080 gives: the stems differ
+    // only by area, and a repeated stem reads as the same question twice.
+    private questions: Question[] = interleaveByArea(gradeQuestions());
     private currentQuestion?: Question;
     private currentGrades: EvidenceGrade[] = [];
     private currentOrdering: number[] = [0, 1, 2, 4];

@@ -6,6 +6,7 @@ import DeveloperGameOver from '../../src/quizzes/developer/GameOver.vue';
 import DevopsGameOver from '../../src/quizzes/devops/GameOver.vue';
 import DsaGameOver from '../../src/quizzes/dsa/GameOver.vue';
 import FolkloreGameOver from '../../src/quizzes/folklore/GameOver.vue';
+import GradeTheClaimGameOver from '../../src/quizzes/grade-the-claim/GameOver.vue';
 import FrontendGameOver from '../../src/quizzes/frontend-specialisation/GameOver.vue';
 import SecurityGameOver from '../../src/quizzes/security/GameOver.vue';
 import SoftwareTestingGameOver from '../../src/quizzes/software-testing/GameOver.vue';
@@ -126,6 +127,18 @@ export const rankedGameOvers: RankedGameOver[] = [
       { below: 3500, rank: 'Senior Frontend Engineer' },
       { below: 4000, rank: 'Lead Frontend Engineer' },
       { below: Infinity, rank: '\u{1F3C6} Frontend Legend' },
+    ],
+  },
+  {
+    id: 'grade-the-claim',
+    component: GradeTheClaimGameOver,
+    intro: 'You completed the Grade The Claim mode by grading 10 claims!',
+    bands: [
+      { below: 2000, rank: 'Takes It On Faith' },
+      { below: 2500, rank: 'Spots The Weak Ones' },
+      { below: 3000, rank: 'Weighs The Evidence' },
+      { below: 3500, rank: 'Reads The Boundary' },
+      { below: Infinity, rank: '\u{1F3C6} Grades It Like The Ledger' },
     ],
   },
   {

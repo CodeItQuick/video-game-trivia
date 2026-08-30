@@ -95,6 +95,17 @@ describe('GradeTheClaimQuestioner', () => {
         expect(credits).toContain(0.5);
     });
 
+    it('does not ask about the same area twice running while another area is left', () => {
+        const questioner = new GradeTheClaimQuestioner();
+
+        const areas = Array.from({ length: 10 }, () => {
+            draw(questioner);
+            return questioner.getCurrentCategory();
+        });
+
+        expect(areas.some((area, index) => index > 0 && area === areas[index - 1])).toBe(false);
+    });
+
     it('reports the area as its category, so the statistics break down by area', () => {
         const questioner = new GradeTheClaimQuestioner();
         draw(questioner);

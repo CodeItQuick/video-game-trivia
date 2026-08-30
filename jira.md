@@ -3727,7 +3727,7 @@ mode gets used.
 ---
 
 ### QUIZ-081 · Add the grade-the-claim mode
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-080
 
 **Value alone:** a mode showing one claim and asking whether the evidence is
@@ -3739,6 +3739,23 @@ mode gets used.
 - `unsupported` and `retired` claims are never offered, per the rubric
 - Scoring treats an adjacent grade differently from an opposite one, or the
   ticket records why it does not
+
+**Shipped:** 2026-08-30, as a registered quiz called Grade The Claim.
+
+- **The generator now carries each claim's boundary.** QUIZ-080 needed no
+  pipeline change; this one did, because a grade without its boundary reads as
+  a verdict on the practice rather than on what one study measured. The
+  `--check` gate still passes.
+- The claim is the question's `setup` and the stem stays one sentence, which is
+  the shape the bank format already uses.
+- **A neighbour on the ladder earns half credit**, anything further earns none.
+  `GRADE_LADDER` runs strong, moderate, contested, folklore. Calling a moderate
+  finding strong misreads how far it generalises; calling folklore strong is a
+  different mistake.
+- `unsupported` and `retired` are never offered, per the rubric: both would ask
+  the player to guess a bookkeeping state rather than read evidence.
+- Questions are interleaved by area for QUIZ-080's reason. The stems differ
+  only by area, and the e2e smoke test waits for the heading to change.
 
 ---
 
@@ -4001,7 +4018,7 @@ database, consistent with E11.
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | Yes       |
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | Yes       |
-| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
+| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | Yes       |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | Yes       |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |

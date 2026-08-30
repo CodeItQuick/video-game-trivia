@@ -13,7 +13,7 @@ interface MountOptions {
   show?: boolean;
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'dsa' | 'frontend' | 'code-quality' | 'clean-code-book' | 'software-testing' | 'work-style' | 'leadership' | 'folklore';
+  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'dsa' | 'frontend' | 'code-quality' | 'clean-code-book' | 'software-testing' | 'work-style' | 'leadership' | 'folklore' | 'grade-the-claim';
 }
 
 const statisticsProps = ({

@@ -30,7 +30,7 @@ for (const quiz of rankedGameOvers) {
 }
 
 describe('the ranked game-over catalog', () => {
-  it('covers the ten quizzes that rank a final MMR', () => {
+  it('covers the eleven quizzes that rank a final MMR', () => {
     expect(rankedGameOvers.map(quiz => quiz.id)).toEqual([
       'agile',
       'code-quality',
@@ -39,6 +39,7 @@ describe('the ranked game-over catalog', () => {
       'dsa',
       'folklore',
       'frontend-specialisation',
+      'grade-the-claim',
       'security',
       'software-testing',
       'system-design',

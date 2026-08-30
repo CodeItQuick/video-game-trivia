@@ -13,6 +13,7 @@ import { softwareTestingQuizDefinition } from '../quizzes/software-testing/softw
 import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
 import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
 import { folkloreQuizDefinition } from '../quizzes/folklore/folklore-quiz.definition';
+import { gradeTheClaimQuizDefinition } from '../quizzes/grade-the-claim/grade-the-claim-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -46,6 +47,7 @@ export const quizRegistry: QuizDefinition[] = [
   workStyleQuizDefinition,
   leadershipQuizDefinition,
   folkloreQuizDefinition,
+  gradeTheClaimQuizDefinition,
 ];
 
 /**
