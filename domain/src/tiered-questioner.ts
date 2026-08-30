@@ -27,6 +27,8 @@ export type CategoryLabels = {
     extreme: string;
 };
 
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
+
 export class TieredQuestioner implements IQuestioner {
     private easy: Question[] = [];
     private medium: Question[] = [];
@@ -34,7 +36,7 @@ export class TieredQuestioner implements IQuestioner {
     private extreme: Question[] = [];
     private currentQuestionIdxOrdering = 0;
     private currentQuestion?: Question;
-    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
+    private currentQuestionDifficulty: Difficulty = 'easy';
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
@@ -141,7 +143,7 @@ export class TieredQuestioner implements IQuestioner {
      * question actually came from.
      */
     private poolToDrawFrom(): Question[] {
-        const tiers: ['easy' | 'medium' | 'hard' | 'extreme', Question[]][] = [
+        const tiers: [Difficulty, Question[]][] = [
             ['easy', this.easy],
             ['medium', this.medium],
             ['hard', this.hard],
@@ -159,6 +161,17 @@ export class TieredQuestioner implements IQuestioner {
 
         this.currentQuestionDifficulty = found[0];
         return found[1];
+    }
+
+    /**
+     * Starts this sitting at the tier a returning player reached. QUIZ-075.
+     *
+     * `onAnswerResult` already climbs and drops; only the memory was missing,
+     * so this stores its result rather than re-tuning it. A new player is
+     * never told a tier and starts at easy.
+     */
+    public resumeAt(tier: Difficulty): void {
+        this.currentQuestionDifficulty = tier;
     }
 
     public displayCategory(): string {

@@ -271,3 +271,47 @@ describe('TieredQuestioner', () => {
         );
     });
 });
+
+
+// QUIZ-075. The climb and the fall were already finished; only the memory of
+// where a player got to was missing.
+describe('TieredQuestioner resuming a returning player', () => {
+    const TIERS = ['easy', 'medium', 'hard', 'extreme'] as const;
+
+    for (const tier of TIERS) {
+        it(`starts a sitting at ${tier} when the player reached it`, () => {
+            const questioner = makeQuestioner();
+
+            questioner.resumeAt(tier);
+            questioner.displayQuestionAndAnswers();
+
+            expect(questioner.getCurrentCategory()).toBe(tier);
+        });
+
+        it(`names the ${tier} label after resuming there`, () => {
+            const questioner = makeQuestioner();
+
+            questioner.resumeAt(tier);
+            questioner.displayQuestionAndAnswers();
+
+            expect(questioner.displayCategory()).toBe(labels[tier]);
+        });
+    }
+
+    it('starts a player who reached nothing at easy', () => {
+        const questioner = makeQuestioner();
+
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.getCurrentCategory()).toBe('easy');
+    });
+
+    it('climbs from the tier it resumed at, rather than from easy', () => {
+        const questioner = makeQuestioner();
+
+        questioner.resumeAt('hard');
+        questioner.onAnswerResult(2, 0);
+
+        expect(questioner.getCurrentCategory()).toBe('extreme');
+    });
+});

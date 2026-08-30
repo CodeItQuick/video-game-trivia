@@ -198,6 +198,11 @@ export class Game {
         return this.statistics;
     }
 
+    /** The tier or dimension the next question comes from. QUIZ-075 stores it. */
+    public getCurrentCategory(): string {
+        return this.questioner.getCurrentCategory();
+    }
+
     public getCurrentQuestionTags(): string[] {
         return this.questioner.getCurrentQuestionTags();
     }

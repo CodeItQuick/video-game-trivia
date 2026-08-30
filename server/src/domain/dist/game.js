@@ -134,6 +134,10 @@ class Game {
     getStatistics() {
         return this.statistics;
     }
+    /** The tier or dimension the next question comes from. QUIZ-075 stores it. */
+    getCurrentCategory() {
+        return this.questioner.getCurrentCategory();
+    }
     getCurrentQuestionTags() {
         return this.questioner.getCurrentQuestionTags();
     }

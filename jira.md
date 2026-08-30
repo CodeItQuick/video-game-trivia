@@ -3437,7 +3437,7 @@ statistics say where the question came from.
 ---
 
 ### QUIZ-075 · Resume a player at the tier they reached
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 `TieredQuestioner.onAnswerResult` already climbs on two consecutive correct and
@@ -3453,6 +3453,36 @@ missing, so every session re-derives a level the app already knew.
 - `onAnswerResult` is unchanged. This ticket stores its result, it does not
   re-tune it
 - Domain tests cover restoring each of the four tiers
+
+**Shipped:** 2026-08-30.
+
+- `TieredQuestioner.resumeAt` is the whole domain change. `onAnswerResult` is
+  untouched, as the ticket asked: this stores its result rather than re-tuning
+  it.
+- `server/migrations/004_player_tier.sql` holds one row per player and quiz,
+  overwritten as the tier moves. It carries a GUID, a quiz and a tier, the same
+  as `answered_questions`, and identifies nobody.
+- `server/src/player-tier.js` is the repository, in the shape
+  `answered-questions.js` already uses. **A failed read answers null**, which
+  starts the player at easy: that is the behaviour before this ticket, while a
+  stale tier would put a player somewhere they never reached.
+- The tier is written after **every** answer, not at the end. A sitting a
+  player abandons is still one they learned from, and nothing marks the end of
+  one for a player who closes the tab.
+- `Game.getCurrentCategory` delegates to the questioner, so `app.js` reads the
+  tier without reaching through the game into a private field.
+
+**A survey stores nothing.** `getCurrentCategory` answers a dimension name
+there, which is not a tier and which only a tiered questioner could resume, so
+`app.js` writes a row only for the four tier names.
+
+**The tests read the store through `require`, not `import`.** The app reaches
+its stores through `require`, and a test file is a module, so an import builds
+a second in-memory store and reads an empty one. `tests/support/app.js` already
+had the same problem and the same fix.
+
+**`npm run migrate` has not run.** The new table does not exist on the deployed
+database yet, where the store falls back to memory.
 
 ---
 
@@ -3814,7 +3844,7 @@ database, consistent with E11.
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
-| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
+| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | Yes       |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |

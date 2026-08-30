@@ -1,5 +1,10 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
+
+// The app reaches its stores through require, and this file is a module, so an
+// import here would build a second in-memory store and read an empty one.
+const require = createRequire(import.meta.url);
 
 /**
  * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
@@ -34,12 +39,14 @@ async function sit(playerId, questionerType, count) {
     await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
     const asked = [];
+    const categories = [];
     for (let answeredSoFar = 0; answeredSoFar < count; answeredSoFar++) {
         const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
         asked.push(JSON.parse(question.body).question);
+        categories.push(JSON.parse(question.body).category);
         await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
     }
-    return { ...body, asked };
+    return { ...body, asked, categories };
 }
 
 describe('a player who comes back', () => {
@@ -196,5 +203,63 @@ describe('the per-tag mastery map', () => {
         const sitting = await sit(player, 'leadership', 1);
 
         expect(await masteryMap(sitting.sessionId)).toBeNull();
+    });
+});
+
+
+/**
+ * QUIZ-075. The tier is stored, and the questioner names it by its own label,
+ * so the two are compared through the label the player actually reads.
+ */
+const tierStore = require('../src/player-tier.js').createPlayerTier();
+
+function labelFor(questionerType, tier) {
+    const { QuestionerFactory } = require('../src/domain/dist/questioner-factory.js');
+    const questioner = QuestionerFactory.create(questionerType);
+    questioner.resumeAt(tier);
+    return questioner.displayCategory();
+}
+
+describe('a player who reached a tier', () => {
+    it('starts their first sitting at easy, like every new player', async () => {
+        const first = await sit(player, 'security', 1);
+
+        expect(first.categories[0]).toBe(labelFor('security', 'easy'));
+    });
+
+    it('has the tier they reached remembered', async () => {
+        await sit(player, 'security', 10);
+
+        expect(['easy', 'medium', 'hard', 'extreme'])
+            .toContain(await tierStore.tierFor(player, 'security'));
+    });
+
+    it('starts the next sitting there rather than back at easy', async () => {
+        await sit(player, 'security', 10);
+        const reached = await tierStore.tierFor(player, 'security');
+
+        const second = await sit(player, 'security', 1);
+
+        expect(second.categories[0]).toBe(labelFor('security', reached));
+    });
+
+    it("keeps one quiz's tier out of another's", async () => {
+        await sit(player, 'security', 10);
+
+        expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
+    });
+
+    it('is a stranger again without a GUID, and starts at easy', async () => {
+        await sit(player, 'security', 10);
+
+        const stranger = await sit(null, 'security', 1);
+
+        expect(stranger.categories[0]).toBe(labelFor('security', 'easy'));
+    });
+
+    it('leaves a survey out of the store, which has no tier to reach', async () => {
+        await sit(player, 'leadership', 4);
+
+        expect(await tierStore.tierFor(player, 'leadership')).toBeNull();
     });
 });

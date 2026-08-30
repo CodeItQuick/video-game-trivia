@@ -110,6 +110,16 @@ class TieredQuestioner {
         this.currentQuestionDifficulty = found[0];
         return found[1];
     }
+    /**
+     * Starts this sitting at the tier a returning player reached. QUIZ-075.
+     *
+     * `onAnswerResult` already climbs and drops; only the memory was missing,
+     * so this stores its result rather than re-tuning it. A new player is
+     * never told a tier and starts at easy.
+     */
+    resumeAt(tier) {
+        this.currentQuestionDifficulty = tier;
+    }
     displayCategory() {
         return this.categoryLabels[this.currentQuestionDifficulty];
     }

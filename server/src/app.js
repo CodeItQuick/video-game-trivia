@@ -10,6 +10,7 @@ const { createResultsRepository } = require('./results-repository');
 const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
+const { createPlayerTier } = require('./player-tier');
 const { questionerForPlayer, bankQuestions } = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
@@ -47,6 +48,10 @@ const snapshots = createSessionSnapshots({ logger: fastify.log });
 // QUIZ-074. What each player has already been asked, so a second sitting is
 // not a rerun of the first. Keyed by a GUID the browser keeps and nothing else.
 const answered = createAnsweredQuestions({ logger: fastify.log });
+
+// QUIZ-075. The tier each player reached, so a returning player starts there
+// rather than at easy. Keyed the same way, and holding nothing else.
+const tiers = createPlayerTier({ logger: fastify.log });
 
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
@@ -97,6 +102,26 @@ async function recordCompletion(sessionId, session) {
 
 function generateSessionId() {
     return crypto.randomUUID();
+}
+
+/**
+ * Remembers the tier this sitting has reached. QUIZ-075.
+ *
+ * Written after every answer rather than at the end, because a sitting a
+ * player abandons is still a sitting they learned from, and because nothing
+ * marks the end of one for a player who simply closes the tab.
+ */
+const TIERS = new Set(['easy', 'medium', 'hard', 'extreme']);
+
+async function recordTier(session) {
+    if (!session.playerId) return;
+
+    // A survey answers its current dimension here, which is not a tier and
+    // nothing reads: only a tiered questioner can resume.
+    const tier = session.game.getCurrentCategory();
+    if (!TIERS.has(tier)) return;
+
+    await tiers.record(session.playerId, session.questionerType, tier);
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -153,6 +178,12 @@ fastify.get('/api/', async function (request, reply) {
         : new Set();
 
     const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered);
+
+    // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
+    // both start where they always did.
+    const reachedTier = playerId ? await tiers.tierFor(playerId, questionerType) : null;
+    if (reachedTier && typeof questioner.resumeAt === 'function') questioner.resumeAt(reachedTier);
+
     if (exhausted) {
         reply.send({
             gameInstanceMade: false,
@@ -283,6 +314,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     }
 
     await recordCompletion(request.query.session_id, session);
+    await recordTier(session);
 
     const currentPlayer = session.game.currentPlayer()
     await persist(request.query.session_id, session);
