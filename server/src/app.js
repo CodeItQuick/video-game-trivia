@@ -6,6 +6,7 @@ const FastifyStatic = require('@fastify/static');
 const FastifyCors = require('@fastify/cors');
 
 const { SessionStore } = require('./session-store');
+const { InMemoryResultsRepository } = require('./results-repository');
 
 const fastify = Fastify({
     logger: true
@@ -27,6 +28,56 @@ fastify.register(FastifyStatic, {
 // Session management
 const store = new SessionStore({ logger: fastify.log });
 store.startCleanupInterval();
+
+// Finished sessions outlive the in-memory session above, so QUIZ-032 can link
+// back to a result after the session expires.
+const results = new InMemoryResultsRepository();
+
+/** The statistics the client reads, and the payload stored for a finished session. */
+function statisticsPayload(session) {
+    const stats = session.game.getStatistics();
+    const isMbti = session.questionerType === 'mbti';
+    const isWorkStyle = session.questionerType === 'work-style';
+    const isLeadership = session.questionerType === 'leadership';
+
+    return {
+        totalAttempts: stats.getTotalAttempts(),
+        correctAnswers: stats.getCorrectAnswers(),
+        incorrectAnswers: stats.getIncorrectAnswers(),
+        accuracyRate: stats.getAccuracyRate(),
+        totalMmrGained: stats.getTotalMmrGained(),
+        tagPerformance: stats.getTagPerformance(),
+        strongestTopics: stats.getStrongestTopics(5),
+        weakestTopics: stats.getWeakestTopics(5),
+        difficultyBreakdown: stats.getDifficultyBreakdown(),
+        categoryBreakdown: stats.getCategoryBreakdown(),
+        questionerType: session.questionerType,
+        mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
+        mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
+        workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
+        workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
+        leadershipStyle: isLeadership ? session.game.getPersonalityType() : undefined,
+        leadershipScores: isLeadership ? session.game.getPersonalityScores() : undefined,
+        attempts: stats.getAttempts()
+    };
+}
+
+/**
+ * Stores the result the first time a session is won. Both /api/end-turn and
+ * /api/answer-question can flip the winner, and a won session keeps answering
+ * requests, so the flag makes the write happen once.
+ */
+async function recordCompletion(sessionId, session) {
+    if (!session.winner || session.recorded) return;
+    session.recorded = true;
+    await results.save({
+        sessionId,
+        questionerType: session.questionerType,
+        playerName: session.game.currentPlayer()?.name ?? null,
+        completedAt: new Date().toISOString(),
+        statistics: statisticsPayload(session)
+    });
+}
 
 function generateSessionId() {
     return crypto.randomUUID();
@@ -61,6 +112,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
     if (!session) return;
 
     session.winner = session.game.currentPlayerWon();
+    await recordCompletion(request.query.session_id, session);
 
     if (!session.winner) {
         console.log('rotated')
@@ -157,6 +209,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
         session.reviews.push(questionReview);
     }
 
+    await recordCompletion(request.query.session_id, session);
+
     const currentPlayer = session.game.currentPlayer()
 
     reply.send({
@@ -175,31 +229,18 @@ fastify.get('/api/statistics', async function (request, reply) {
     const session = requireSession(request, reply);
     if (!session) return;
 
-    const stats = session.game.getStatistics();
-    const isMbti = session.questionerType === 'mbti';
-    const isWorkStyle = session.questionerType === 'work-style';
-    const isLeadership = session.questionerType === 'leadership';
+    reply.send(statisticsPayload(session));
+});
 
-    reply.send({
-        totalAttempts: stats.getTotalAttempts(),
-        correctAnswers: stats.getCorrectAnswers(),
-        incorrectAnswers: stats.getIncorrectAnswers(),
-        accuracyRate: stats.getAccuracyRate(),
-        totalMmrGained: stats.getTotalMmrGained(),
-        tagPerformance: stats.getTagPerformance(),
-        strongestTopics: stats.getStrongestTopics(5),
-        weakestTopics: stats.getWeakestTopics(5),
-        difficultyBreakdown: stats.getDifficultyBreakdown(),
-        categoryBreakdown: stats.getCategoryBreakdown(),
-        questionerType: session.questionerType,
-        mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
-        mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
-        workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
-        workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
-        leadershipStyle: isLeadership ? session.game.getPersonalityType() : undefined,
-        leadershipScores: isLeadership ? session.game.getPersonalityScores() : undefined,
-        attempts: stats.getAttempts()
-    });
+// The shareable link behind QUIZ-032. The session id is the only secret, so
+// this needs no authentication.
+fastify.get('/api/results/:sessionId', async function (request, reply) {
+    const record = await results.findById(request.params.sessionId);
+    if (!record) {
+        reply.code(404).send({ error: 'Result not found' });
+        return;
+    }
+    reply.send(record);
 });
 
 // Every review of the session, in answer order. Quizzes that advance straight
@@ -217,6 +258,7 @@ const handler = async function handler(req, res) {
 };
 handler.fastify = fastify;
 handler.sessionStore = store;
+handler.resultsRepository = results;
 module.exports = handler;
 
 // called directly i.e. "node app"

@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { createRequire } from 'module';
+import { playToGameOver, startSitting } from './support/sittings.js';
 
 const require = createRequire(import.meta.url);
 
@@ -405,6 +406,48 @@ describe('API endpoints', () => {
             const body = JSON.parse(res.body);
             expect(body.workStyleProfile).toBeUndefined();
             expect(body.workStyleTopFactor).toBeUndefined();
+        });
+    });
+
+    // QUIZ-026. The result outlives the session, so a link still resolves after
+    // the session itself expires.
+    describe('GET /api/results/:sessionId', () => {
+        it('returns the stored result for a finished sitting', async () => {
+            const finishedSessionId = await playToGameOver(app, 'developer');
+
+            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+
+            expect(res.statusCode).toBe(200);
+            const body = JSON.parse(res.body);
+            expect(body.sessionId).toBe(finishedSessionId);
+            expect(body.questionerType).toBe('developer');
+            expect(body.playerName).toBe('Evan');
+            expect(typeof body.completedAt).toBe('string');
+        });
+
+        it('stores the same statistics the live session reports', async () => {
+            const finishedSessionId = await playToGameOver(app, 'developer');
+            const live = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${finishedSessionId}` });
+
+            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+
+            expect(JSON.parse(res.body).statistics).toEqual(JSON.parse(live.body));
+        });
+
+        it('returns 404 for an unknown session id', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/results/unknown' });
+
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body).error).toBe('Result not found');
+        });
+
+        it('returns 404 while the session is still in progress', async () => {
+            const unfinishedSessionId = await startSitting(app, 'developer');
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${unfinishedSessionId}` });
+
+            const res = await app.inject({ method: 'GET', url: `/api/results/${unfinishedSessionId}` });
+
+            expect(res.statusCode).toBe(404);
         });
     });
 });
