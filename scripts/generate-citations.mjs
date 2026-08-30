@@ -33,7 +33,7 @@ const OUT_FILE = join(ROOT, 'domain/src/generated/practice-citations.ts');
 
 // Areas whose citations reach players. Adding one here is the only code change
 // needed to roll out an area; everything else is derived from its ledger.
-const ENABLED_AREAS = ['software_testing', 'security', 'system_design'];
+const ENABLED_AREAS = ['software_testing', 'security', 'system_design', 'agile'];
 
 // Roles worth showing. `d` is the partial-credit slot, which is no longer
 // displayed or scored, so a `d` link would cite an answer nobody can pick.

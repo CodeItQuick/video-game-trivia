@@ -1404,7 +1404,20 @@ separate from what conference talks assert.
 ---
 
 ### QUIZ-095 · Enable agile citations, which are recorded but unreachable
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** One word added to `ENABLED_AREAS`. Every reference in
+`agile.md` resolved on the first run, so nothing in the ledger needed correcting;
+the references were right and simply unread.
+
+**9 of 10 stems now cited across three files** where 0 were before:
+`agile_coach.ts` 2, `scrum_master.ts` 3, `enterprise_coach.ts` 4. That is all 9
+`key` references. The other 4 of the 13 are role `d`, which
+`generate-citations.mjs` excludes deliberately because `d` is the unscored slot no
+player can pick. `team_member.ts` shows 0 and stays that way: the ledger's
+`Banks:` line does not list the entry tier.
+
+Total citations across the repo went 112 to 121.
 **Discovered by:** `validate-citation-wiring.mjs`, written while extracting
 `keying-a-bank-to-its-ledger` on 2026-08-30.
 
@@ -2559,4 +2572,4 @@ database, consistent with E11.
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
-| QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | No        |
+| QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |

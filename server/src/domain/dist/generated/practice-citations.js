@@ -3,7 +3,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design
+// Areas included: software_testing, security, system_design, agile
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.citationsByStem = void 0;
 /**
@@ -13,6 +13,102 @@ exports.citationsByStem = void 0;
  * keeps this honest when a stem is reworded.
  */
 exports.citationsByStem = {
+    "A leader asks why ten teams should lose two days to plan together. Your justification?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "A transformation improved ceremonies but delivery got slower over two years. Likeliest cause?": [
+        {
+            "area": "agile",
+            "claimId": "agile-02",
+            "claim": "Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Perceived impact of agile principles: Insights from a survey-based study on agile software development project success",
+                    "url": "https://consensus.app/papers/details/b8995210a398585896726d2cc151f1f0/?utm_source=claude_desktop",
+                    "authors": "Yulianus Palopak et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Forty teams keep colliding on releases and nobody owns the dependencies. What does SAFe offer?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How did behaviour change compare?": [
         {
             "area": "security",
@@ -342,6 +438,95 @@ exports.citationsByStem = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "In estimation the most senior engineer speaks first and everyone lands on their number. Fix?": [
+        {
+            "area": "agile",
+            "claimId": "agile-60",
+            "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "On using planning poker for estimating user stories",
+                    "url": "https://consensus.app/papers/details/74a11f62a54d5733952f39f78744f519/?utm_source=claude_desktop",
+                    "authors": "V. Mahnic et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 55,
+                    "title": "Using planning poker for combining expert estimates in software projects",
+                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 56,
+                    "title": "Combining Estimates with Planning Poker--An Empirical Study",
+                    "url": "https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 57,
+                    "title": "Group Processes in Software Effort Estimation",
+                    "url": "https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 58,
+                    "title": "Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus",
+                    "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
+                    "authors": "T. Gandomani et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "One band on your cumulative flow diagram keeps widening while the others stay thin. Meaning?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "Standups happen, boards exist, and managers use both to track individuals. What is this?": [
+        {
+            "area": "agile",
+            "claimId": "agile-58",
+            "claim": "Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 86,
+                    "title": "Scaling Agile across the Global Organization: An Early Stage Industrial SAFe Self-Assessment",
+                    "url": "https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop",
+                    "authors": "M. Razzak et al.",
+                    "year": 2018
+                }
+            ]
         }
     ],
     "What actually predicted the quality gains?": [
@@ -2907,6 +3092,67 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "You need to order sixty roadmap items nobody has analysed. Points would take days. Alternative?": [
+        {
+            "area": "agile",
+            "claimId": "agile-22",
+            "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Agile Effort Estimation: Comparing the Accuracy and Efficiency of Planning Poker, Bucket System, and Affinity Estimation methods",
+                    "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
+                    "authors": "Marko Pozenel et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Your board shows fourteen items in progress across five developers. What would a WIP limit do?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "Your retrospectives generate long lists of actions that nobody ever completes. What changes?": [
+        {
+            "area": "agile",
+            "claimId": "agile-59",
+            "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The impact of project retrospectives on process improvement initiatives: A case study",
+                    "url": "https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop",
+                    "authors": "D. Hayes et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 74,
+                    "title": "Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning",
+                    "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
+                    "authors": "Alf Magnus Stålesen et al.",
+                    "year": 2015
                 }
             ]
         }

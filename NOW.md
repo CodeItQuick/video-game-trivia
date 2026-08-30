@@ -2,9 +2,9 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-095, enable agile citations. Thirteen references are recorded and unreachable; the new skill's own gate found it.
+**Next:** QUIZ-073, flipping all twelve quizzes to auto-advance, with QUIZ-053 and QUIZ-091. Three banks are at standard now, so the reveal has something to say.
 
-**Then:** QUIZ-073, flipping all twelve quizzes to auto-advance at once, with QUIZ-053 and QUIZ-091. After that, E11 replayability from QUIZ-074.
+**Then:** E11 replayability from QUIZ-074. The remaining bank tickets (QUIZ-065 to QUIZ-070) can ride alongside.
 
 **On the radar:** QUIZ-027 (Neon) when a service is worth selling; until then E11 assumes no durable store. QUIZ-051 before the next Likert quiz.
 
