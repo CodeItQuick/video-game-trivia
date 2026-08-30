@@ -2,8 +2,8 @@
 
 - **Area:** `dsa`
 - **Banks:** `domain/src/dsa_questions/{junior_developer,software_engineer,senior_engineer,principal_engineer}.ts`
-- **Maturity:** L1
-- **Passes:** 1
+- **Maturity:** L2
+- **Passes:** 2
 - **Last researched:** 2026-08-30
 
 This area was moved out of **Out permanently** on 2026-08-30 by QUIZ-093. The
@@ -20,36 +20,45 @@ See `## Open gaps` for what can never be covered.
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| dsa-01 | Seven data structures and algorithms concept inventories yield a catalog of 92 distinct student misconceptions and difficulties, mapped onto the 2023 curriculum recommendations |  |  | [1] | — |
-| dsa-02 | Students construct several non-viable mental models of recursion alongside the viable copies model, including looping, active, step, magic and return-value models |  |  | [2][3] | — |
-| dsa-03 | A student who can correctly trace a recursive function may still misunderstand it: those with viable trace models had difficulty with the active flow, confusion about the passive flow, and misconceptions about the limiting case |  |  | [5] | — |
-| dsa-04 | Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all |  |  | [6] | — |
-| dsa-05 | Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions |  |  | [7] | — |
-| dsa-06 | Recursion remains among the concepts educators find hardest to teach twenty years after the same survey, and most secondary educators judge that it does not belong in a first course |  |  | [8] | — |
-| dsa-07 | Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence |  |  | [4] | — |
-| dsa-08 | Explicit instruction in efficiency is near-universally omitted from secondary recursion teaching materials, across four national education systems that otherwise differ substantially |  |  | [9] | — |
-| dsa-09 | Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them |  |  | [10] | — |
-| dsa-10 | How students use an algorithm visualisation has a greater impact on its effectiveness than what the visualisation shows them |  |  | [12] | — |
-| dsa-11 | Learning from algorithm visualisation increases with engagement level: interacting with a visualisation and answering embedded questions beat merely viewing it |  |  | [13] | — |
-| dsa-12 | The single most important feature of an algorithm visualisation is direct control over its pace, while a pseudocode display, guiding questions and the ability to step backwards showed no significant effect on learning |  |  | [14] | — |
-| dsa-13 | The engagement-level result does not replicate uniformly: one controlled comparison of viewing against changing against constructing found no significant learning difference, and another found differences only after regrouping students by observed rather than assigned behaviour |  |  | [15][16] | — |
-| dsa-14 | Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load |  |  | [17] | — |
-| dsa-15 | Solving the same problems at a whiteboard rather than on paper produces shorter fixation durations and around three times as many regressions, indicating higher cognitive load |  |  | [18] | — |
-| dsa-16 | Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse |  |  | [19] | — |
-| dsa-17 | Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies |  |  | [20] | — |
-| dsa-18 | Employment interview assessments show criterion-related validity around .30 for task performance and .28 for contextual performance, and evaluations predict the targeted construct better than alternative constructs |  |  | [21] | — |
-| dsa-19 | Preparation for technical interviews is unequally available: in one multi-university sample, students differed systematically in when they began preparing, how long they prepared and how many offers they received, with cultural and caring obligations affecting availability |  |  | [22] | — |
-| dsa-20 | The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture |  |  | [23] | — |
-| dsa-21 | Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change |  |  | [24] | — |
-| dsa-22 | Automatically selecting a data structure for a given program, input and microarchitecture produced average performance improvements of 27% and 33% on two microarchitectures |  |  | [25] | — |
-| dsa-23 | Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better |  |  | [26] | — |
-| dsa-24 | Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks |  |  | [27] | — |
+| dsa-01 | Seven data structures and algorithms concept inventories yield a catalog of 92 distinct student misconceptions and difficulties, mapped onto the 2023 curriculum recommendations | moderate | One systematic review, recent and not yet cited; the catalog is assembled from nine reports of varying rigour | [1] | — |
+| dsa-02 | Students construct several non-viable mental models of recursion alongside the viable copies model, including looping, active, step, magic and return-value models | strong | Replicated across cohorts and confirmed by a review of the research literature; the model names are one research group's taxonomy | [2][3] | — |
+| dsa-03 | A student who can correctly trace a recursive function may still misunderstand it: those with viable trace models had difficulty with the active flow, confusion about the passive flow, and misconceptions about the limiting case | moderate | One study, fifteen interviews, first-year students | [5] | — |
+| dsa-04 | Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all | moderate | Single study from 2002; the difficulty is widely reported since, but this is the source that isolates it | [6] | — |
+| dsa-05 | Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions | moderate | A replication at larger scale across institution types, which is why this is not graded lower; still interview-based and qualitative | [7] | — |
+| dsa-06 | Recursion remains among the concepts educators find hardest to teach twenty years after the same survey, and most secondary educators judge that it does not belong in a first course | moderate | Survey of 178 educators replicating a 2004 instrument; perceptions of difficulty, not measured student outcomes | [8] | — |
+| dsa-07 | Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence | strong | A review of 224 papers finding absence of efficacy evidence. Read it precisely: it says the methods are untested, not that they fail | [4] | — |
+| dsa-08 | Explicit instruction in efficiency is near-universally omitted from secondary recursion teaching materials, across four national education systems that otherwise differ substantially | moderate | Document analysis across four national systems; what materials contain, not what teachers do | [9] | — |
+| dsa-09 | Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them | moderate | Eleven first-year students, think-aloud protocol | [10] | — |
+| dsa-10 | How students use an algorithm visualisation has a greater impact on its effectiveness than what the visualisation shows them | strong | Meta-study over 24 experimental studies, and the single most quoted finding in this literature | [12] | — |
+| dsa-11 | Learning from algorithm visualisation increases with engagement level: interacting with a visualisation and answering embedded questions beat merely viewing it | moderate | One multi-university study; the engagement effect does not replicate uniformly, see `-13` | [13] | — |
+| dsa-12 | The single most important feature of an algorithm visualisation is direct control over its pace, while a pseudocode display, guiding questions and the ability to step backwards showed no significant effect on learning | moderate | Two experiments, one research group, 2004 tooling | [14] | — |
+| dsa-13 | The engagement-level result does not replicate uniformly: one controlled comparison of viewing against changing against constructing found no significant learning difference, and another found differences only after regrouping students by observed rather than assigned behaviour | moderate | Two studies. In one the effect appeared only after regrouping by observed rather than assigned behaviour, which is a real finding about compliance and also weakens the design | [15][16] | — |
+| dsa-14 | Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load | moderate | Randomised controlled trial, but 48 computer science students rather than practising engineers, on interview-style tasks. The direction is hard to dismiss; the magnitude should not be quoted as though it were measured on professionals | [17] | — |
+| dsa-15 | Solving the same problems at a whiteboard rather than on paper produces shorter fixation durations and around three times as many regressions, indicating higher cognitive load | moderate | Eleven participants, eye-tracking feasibility study by the same group as `-14` | [18] | — |
+| dsa-16 | Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse | moderate | Exploratory study, 32 students, explicitly offered as a theory for later testing rather than as a result | [19] | — |
+| dsa-17 | Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies | moderate | 70 evaluations across 9 companies, mock interviews | [20] | — |
+| dsa-18 | Employment interview assessments show criterion-related validity around .30 for task performance and .28 for contextual performance, and evaluations predict the targeted construct better than alternative constructs | strong | Meta-analysis, k = 37, N = 30,646. Employment interviews generally, not technical interviews specifically, which is the gap that matters here | [21] | — |
+| dsa-19 | Preparation for technical interviews is unequally available: in one multi-university sample, students differed systematically in when they began preparing, how long they prepared and how many offers they received, with cultural and caring obligations affecting availability | moderate | One multi-university survey in a single US state; the mechanism proposed, unequal availability of preparation time, is better supported than any particular group difference | [22] | — |
+| dsa-20 | The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture | moderate | One study, and its domain is non-dominated set structures rather than general-purpose collections. The pattern it reports is corroborated by [30] and [26] | [23] | — |
+| dsa-21 | Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change | moderate | One study mining 10,986 projects and benchmarking six libraries; Java specific and library versions date | [24] | — |
+| dsa-22 | Automatically selecting a data structure for a given program, input and microarchitecture produced average performance improvements of 27% and 33% on two microarchitectures | moderate | Machine-learned selection evaluated on two microarchitectures; the 27% and 33% figures are that setup, not a general expectation | [25] | — |
+| dsa-23 | Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better | moderate | Single study across three microbenchmarks; the size of the effect is the alarming part and rests on one design | [26] | — |
+| dsa-24 | Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks | moderate | One tool, Java collections; directly contradicts single-method benchmarking, which is why it is worth recording rather than folding into `-20` | [27] | — |
+| dsa-25 | A linked list is the right structure when insertion and deletion are frequent | folklore | The asymptotic advantage is real and the measured outcome usually is not: array-based lists run much faster than linked lists for sequential access, often by a factor of ten, and array-based alternatives generally win on both memory and execution speed. The reason is spatial locality, which the complexity analysis does not model. Cache-conscious list variants recover much of the gap, which shows the loss was layout, not linking | [29][30][31][32] | — |
+| dsa-26 | The hashing scheme with the better theoretical behaviour performs better in practice | folklore | Measured directly: despite the theoretical superiority of double hashing and chaining, linear probing often outperformed both for random lookups, because probing a contiguous run is cache-friendly. One study, 1998 hardware, and the mechanism has only become more pronounced since | [30] | — |
+| dsa-27 | Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count | moderate | Measured on 1998 hardware and again in cache-conscious STL work reporting 5x to 10x faster traversals; the direction is stable across decades, the multiplier is not a constant to quote | [29][30][31] | — |
+| dsa-28 | Asymptotic complexity identifies which of two implementations will run faster on real input | folklore | This is the practical inference, not the mathematics, and it is the inference the measurements contradict. Structures with the lowest big O are not always the best performing, rankings invert across architectures, and the benchmark harness alone can move reported results by 10x to 100x. **Nothing here disputes the asymptotics.** The claim being graded is that they answer the question a developer is actually asking | [23][26][27][29][30] | — |
+| dsa-29 | General mental ability is the strongest single predictor of job performance for entry-level jobs, with mean validity around .53, and work sample tests are slightly higher at .54 for selection on current performance | strong | Large meta-analysis, and the most cited work in this ledger by an order of magnitude. It is about jobs generally rather than software specifically, and the authors record adverse impact on minority groups as a finding, not a footnote | [33] | — |
+| dsa-30 | Self-rated experience does not correlate with actual performance on comprehension tasks, although confidence in a specific answer does track its correctness | moderate | Aggregated across several student experiments, on model comprehension rather than algorithm tasks; it matters here because self-rated experience is what most tier placement rests on | [34] | — |
+| dsa-31 | Whether cognitive ability tests predict programming performance is unsettled: a review spanning 1960 to 2020 found contradictory findings on the tests and their significance | contested | The contradiction is the finding. It sits directly against `-29`, and the difference is that `-29` measures job performance generally while this measures programming performance specifically | [35] | — |
+| dsa-32 | Competitive programming ability predicts on-the-job software engineering performance | unsupported | Searched for directly and not found. What exists predicts contest ranking, employability categories, or hiring outcomes, which are proxies chosen because they are recordable, not because they were validated against job performance. `unsupported` rather than `folklore`: one query is a thin search, and the honest statement is that this ledger has not established it either way | [37] | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-08-30 | L1 | 4 | 24 claims, ungraded |
+| 2 | 2026-08-30 | L2 | 2 | 24 claims graded, 8 claims added (3 folklore), 9 sources |
 
 ### Queries already run
 
@@ -59,14 +68,25 @@ Verbatim, so a later pass can target what these did not reach.
 - `technical interview whiteboard algorithm assessment predicts software engineer job performance`
 - `algorithm visualization effectiveness student engagement learning outcomes meta-analysis`
 - `developers data structure selection performance practice empirical study collections`
+- `linked list versus array cache locality practice performance belief premature optimization`
+- `competitive programming ability transfer software engineering job performance predictive validity`
 
 ## Open gaps
 
-### This is an L1 pass, so nothing is graded
+### Three folklore rows, and where they came from
 
-Every claim above landed ungraded, which is what L1 produces. No `Questions`
-reference may be added and `dsa` must stay out of `ENABLED_AREAS` in
-`scripts/generate-citations.mjs` until an L2 pass grades these claims.
+Both L2 queries went at practitioner belief, which is the shape that produced
+folklore rows in `code_quality` and `frontend`. `-25` (linked lists suit
+frequent insertion), `-26` (the better hashing theory wins) and `-28` (big O
+tells you which implementation is faster) are the result.
+
+**`-28` is the one this area exists for.** It is also the one most easily
+misread, so its boundary says it twice: nothing here disputes the asymptotics.
+The graded claim is the *inference* from them to which implementation runs
+faster on a given input on a given machine, and that inference is contradicted
+by measurement in every source that looked. A question keying it must make the
+distinction explicit in its `explanation`, or it will teach that complexity
+analysis is wrong, which would be a worse error than the folklore it corrects.
 
 ### The boundary this ledger must not cross
 
@@ -103,26 +123,22 @@ hunting:
 **These are good questions and should stay.** An uncited question here is the
 normal case, not a shortfall to engineer around, and QUIZ-066 says the same.
 
-### Where the second pass should go
+### Where a third pass should go
 
-- **`dsa-14` first.** A randomised controlled trial finding that being watched
-  halves performance is the most consequential claim here for what this product
-  is, and it is also the most quotable, which is a reason to grade it carefully
-  rather than eagerly. Check the sample, the task and whether anything replicates
-  it.
-- **`dsa-20` and `dsa-24` next**, because they are the two that can carry a
-  question a working developer will get wrong, and both need their boundaries
-  written precisely enough that the question cannot be read as denying the
-  asymptotics.
-- **Aim at least one query at practitioner belief**, which is what produced the
-  folklore rows in `code_quality` and `frontend`. Candidates worth testing:
-  that linked lists are the right structure for frequent insertion, that
-  premature optimisation makes measurement unnecessary, and that
-  interview-style algorithm performance predicts on-the-job performance. The
-  last is partly reached by `dsa-16` and `dsa-18` and deserves its own query.
-- **Not yet asked at all:** whether competitive-programming ability transfers to
-  software engineering work, and whether algorithm knowledge predicts anything
-  about code a developer later writes.
+- **`-32` deserves a proper search.** One query established only that the
+  published work predicts proxies. If a study measuring competitive programming
+  against supervisor-rated performance exists, it changes what this product can
+  honestly claim; if two or three more queries find nothing, the grade moves to
+  `folklore`, which is a stronger result than the `unsupported` sitting there
+  now.
+- **`-14` wants a replication.** A randomised trial finding that observation
+  halves performance is the most quotable claim here, and it rests on 48
+  students. Look for anything measuring practising engineers before a question
+  quotes the magnitude rather than the direction.
+- **Not yet asked:** whether algorithm knowledge predicts anything about the
+  code a developer later writes, and whether the cache-locality results
+  (`-25`, `-27`) hold on current hardware, since the strongest sources date
+  from 1998 and 2009.
 
 ## Sources
 
@@ -154,3 +170,12 @@ normal case, not a shortfall to engineer around, and QUIZ-066 says the same.
 26. [Performance Anomalies in Concurrent Data Structure Microbenchmarks](https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop) (Rosina F. Kharal et al., 2022, 3 citations, ArXiv, DOI: 10.48550/arxiv.2208.08469)
 27. [JBrainy: Micro-benchmarking Java Collections with Interference](https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop) (N. Couderc et al., 2020, 3 citations, ICPE Companion 2020, DOI: 10.1145/3375555.3383760)
 28. [Darwinian data structure selection](https://consensus.app/papers/details/ab47918742865dd8ba36f560af39d469/?utm_source=claude_desktop) (Michail Basios et al., 2017, 40 citations, ESEC/FSE 2018, DOI: 10.1145/3236024.3236043)
+29. [RIP Linked List](https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop) (B. Sonntag et al., 2023, 0 citations, ArXiv, DOI: 10.48550/arxiv.2306.06942)
+30. [Graph and Hashing Algorithms for Modern Architectures: Design and Performance](https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop) (John R. Black et al., 1998, 33 citations, Unknown Journal)
+31. [Lists revisited: Cache-conscious STL lists](https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop) (Leonor Frias et al., 2009, 7 citations, ACM J. Exp. Algorithmics, DOI: 10.1145/1498698.1564505)
+32. [Making Pointer-Based Data Structures Cache Conscious](https://consensus.app/papers/details/d57d3b9f4b12551fbb7bab5f15b07fed/?utm_source=claude_desktop) (Trishul M. Chilimbi et al., 2000, 109 citations, Computer, DOI: 10.1109/2.889095)
+33. [Validity and Utility of Alternative Predictors of Job Performance](https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop) (J. Hunter et al., 1984, 2292 citations, Psychological Bulletin, DOI: 10.1037/0033-2909.96.1.72)
+34. [Reliability of self-rated experience and confidence as predictors for student performance in software engineering](https://consensus.app/papers/details/7ee6fbc57b3f5921916c99a1ee46d96f/?utm_source=claude_desktop) (Marian Daun et al., 2021, 21 citations, Empirical Software Engineering, DOI: 10.1007/s10664-021-09972-6)
+35. [Exploring The Use Of Cognitive Tests To Predict Programming Performance: A Systematic Literature Review](https://consensus.app/papers/details/583ab3a979d35fdc978088cb550c297d/?utm_source=claude_desktop) (Ayman Aboulmagd Farghaly et al., 2021, 4 citations, ICCTA 2021, DOI: 10.1109/iccta54562.2021.9916610)
+36. [Construction and Validation of an Instrument for Measuring Programming Skill](https://consensus.app/papers/details/7e7a23eb91fe590da3656b77d966e073/?utm_source=claude_desktop) (Gunnar R. Bergersen et al., 2014, 75 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2014.2348997)
+37. [From Code to Career: Assessing Competitive Programmers for Industry Placement](https://consensus.app/papers/details/e642292d180f5b9a954c630be1a4fc36/?utm_source=claude_desktop) (Marliyanti N. R. Akib et al., 2025, 0 citations, ArXiv, DOI: 10.48550/arxiv.2508.00772)

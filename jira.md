@@ -291,6 +291,78 @@ and unreachable code that looks reachable is what the next reader trips on.
 
 ---
 
+### QUIZ-099 · Entering a name slowly 404s, because the session is gone
+**Type:** Bug | **Priority:** P1
+**Discovered by:** reported from the deployed site on 2026-08-30. Taking about
+30 seconds over the name field makes the next request fail.
+
+**Symptom.** Pick a quiz, spend ~30s typing a name, submit, and the request
+fails with `404 {"error":"Session not found"}`. Fast typing usually works.
+
+**The window is structural.** The session is created when the quiz tile is
+clicked, not when the name is submitted:
+
+- `frontend/src/features/lobby/GameLobby.vue:95` calls `GET /api/`
+- `server/src/app.js:49` generates the id and calls `store.create(...)`
+- `frontend/src/features/player-setup/PlayerSetup.vue:36` then calls
+  `GET /api/create-new-game?...&session_id=...`
+- `server/src/app.js:42` returns the 404 when `store.get(sessionId)` is
+  undefined
+
+So the entire name-typing period sits between the only two requests that have
+to agree about a session, and nothing else touches the server in between.
+
+**Cause: the store is per-process memory on a serverless host.**
+`server/src/session-store.js` holds sessions in a private `Map`. On Vercel each
+request is served by a function instance that is frozen and recycled when idle,
+and concurrent requests can land on different instances, so a `Map` written by
+one request is not guaranteed to exist for the next. This was already recorded
+on 2026-08-29 while scoping QUIZ-027: the in-memory `SessionStore` does not
+survive in production.
+
+**It is not the TTL.** `SESSION_TTL_MS` defaults to 28,800,000, eight hours, and
+`cleanup()` only removes entries older than that. Thirty seconds is nowhere near
+it. **30s is not a threshold** — it is roughly how long an idle instance
+survives. The same failure can happen in two seconds if the second request is
+routed to a different instance, and never happens locally, because `npm start`
+is one long-lived node process that keeps the `Map`.
+
+**This is not the deploy-drops-sessions trade already accepted.** E11 accepts
+losing sessions across a deploy. This loses them *between two consecutive
+requests by the same player*, which makes the product unusable rather than
+forgetful. Worth separating, because the accepted trade is why nobody looked.
+
+**Options, in ascending cost. Not decided here:**
+
+1. **Create the session at name submit instead of at quiz click.** Narrows the
+   window and does not close it: every later request still needs the same
+   instance, so gameplay stays exposed. Cheap and wrong on its own.
+2. **Run the server as a durable process** (Fly, Render, a container) instead of
+   serverless. The `Map` then behaves as written and nothing in the code
+   changes. **The smallest change that actually fixes it**, and it does not
+   require QUIZ-027 or any database, which is why it is worth pricing first
+   given that persistence is deliberately parked.
+3. **Make the server stateless**, carrying game state in the client. Large, and
+   it hands the player the answer key unless the state is signed.
+4. **An external store** (Vercel KV, Redis, Neon). This is QUIZ-027, deliberately
+   parked until a service is worth selling.
+
+**Value alone:** a player who types their name at a normal speed can start a
+quiz. Nothing else in the product matters until this holds.
+
+**Acceptance Criteria:**
+- Starting a quiz, waiting 60 seconds on the name field, then submitting,
+  succeeds against the deployed site
+- The chosen option is recorded here with its reasoning, since options 2 and 4
+  are different bets about what this product is
+- A regression test covers the gap. Note that no unit test can catch this:
+  the failure is that two requests hit different processes, so it needs an
+  e2e test against a real deployment, or a test that starts two server
+  instances and sends the second request to the other one
+- `docs/research/practice/` untouched; this is not a bank change
+
+---
+
 ## E2 — Tech Debt
 
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
@@ -2872,3 +2944,4 @@ database, consistent with E11.
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |
+| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
