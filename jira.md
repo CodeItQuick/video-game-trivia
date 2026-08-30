@@ -1943,7 +1943,7 @@ which is useful whether or not a question is ever written from it.
 ---
 
 ### QUIZ-100 · Bring dev_questions/junior_dev.ts up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Parent:** QUIZ-072, split per its own instruction on 2026-08-30.
 
 **Measured 2026-08-30:** 50 questions, **0 with a `setup`**, **0 with an
@@ -1966,6 +1966,31 @@ answers, which is the half candidates learn from.
   not consciously accepted here, with the reason
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 - **No ledger work.** Stems are the citation key, so evidence comes after
+
+**Shipped:** all 50 questions carry a `setup` and an `explanation`, 20 dashes
+removed, and **both gates report 0 of 50**, down from 8 parallelism flags. No
+flag was accepted; every one was fixed.
+
+**All 9 parallelism flags were on `c`**, which is the shape that actually leaks:
+`c` was the only option carrying a subordinate clause (`which`, `when`, `if`,
+`since`, `because`, `so`), or the only passive one, or the only one opening on a
+noun where `a`, `b` and `e` opened on a pronoun. A candidate could pick it
+without reading it. The rewrites keep the meaning and match the shape of the
+other three. Nine on 50 against eight on the original 50 is not a regression from
+the rewrite: the original count came from the same measure and the rewrite
+briefly added one before all nine were cleared.
+
+**One test failed and the test was wrong**, exactly as QUIZ-072 warned.
+`game.test.ts` asserted `getCurrentQuestionSetup()` returns `''` for the
+developer bank, which was true only because that bank had no setups. It recorded
+one bank's shape rather than the fallback contract, so adding setups broke it.
+Replaced with two tests against `Question` itself: the default is empty, and a
+supplied setup comes back. Those survive QUIZ-101 through QUIZ-103 converting
+the other three tiers, which the old test would not have.
+
+**Cost, for pricing the rest:** one sitting for 50 questions, most of it writing
+explanations. On that rate `mid_level_dev` is roughly three sittings,
+`senior_dev` and `staff_dev` three to four each.
 
 ---
 
@@ -3093,7 +3118,7 @@ database, consistent with E11.
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |
 | QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
-| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | No        |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | No        |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | No        |
