@@ -28,7 +28,7 @@ const requestNewInstance = () => {
 
 <template>
   <div class="p-4 text-center">
-    <h1 class="text-3xl font-bold mb-4 font-heading">Game Over! Congratulations {{ currentPlayer }}!</h1>
+    <h1 class="text-3xl font-bold mb-4 font-heading">Assessment complete, {{ currentPlayer }}</h1>
 
     <component
       :is="quizDefinition.gameOverComponent"
@@ -45,7 +45,7 @@ const requestNewInstance = () => {
         @click="showQuestionHistory = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-white bg-sage hover:bg-sage-hover"
       >
-        Review Your Answers
+        Review your answers
       </button>
 
       <button
@@ -53,7 +53,7 @@ const requestNewInstance = () => {
         @click="showStatistics = true"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
-        View Detailed Statistics
+        View detailed statistics
       </button>
 
       <button
@@ -61,7 +61,7 @@ const requestNewInstance = () => {
         @click="requestNewInstance"
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
-        Start New Game
+        Start another assessment
       </button>
     </div>
 

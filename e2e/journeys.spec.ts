@@ -5,7 +5,7 @@ import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate'
 /**
  * Two full candidate journeys and one error path.
  *
- * The smoke suite proves every quiz reaches its own Game Over. These cover the
+ * The smoke suite proves every quiz reaches its own results screen. These cover the
  * things a candidate actually does on the way: watching the score move, opening
  * the statistics, and meeting a broken API.
  */
@@ -20,7 +20,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
     await startQuiz(page, tiered.label, 'Tiered Candidate');
     await playToGameOver(page, tiered);
 
-    await expect(page.getByText('Game Over!')).toBeVisible();
+    await expect(page.getByText('Assessment complete')).toBeVisible();
     await expect(page.getByText(tiered.gameOverSentence)).toBeVisible();
 
     // Since QUIZ-073 the score is not shown during play at all: every quiz
@@ -30,7 +30,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
     await expect(page.getByText(/^\d{3,5}$/)).toBeVisible();
     await expect(page.getByText(/Code Apprentice|Junior Developer|Software Engineer|Senior|Principal/)).toBeVisible();
 
-    await page.getByRole('button', { name: 'View Detailed Statistics' }).click();
+    await page.getByRole('button', { name: 'View detailed statistics' }).click();
     await expect(page.getByRole('heading', { name: /Performance Statistics/ })).toBeVisible();
 });
 
@@ -41,7 +41,7 @@ test('a Likert survey produces a personality result', async ({ page }) => {
 
     await playToGameOver(page, likert!);
 
-    await expect(page.getByText('Game Over!')).toBeVisible();
+    await expect(page.getByText('Assessment complete')).toBeVisible();
 
     // The result itself, not just the screen: four letters, one per dimension.
     // An empty placeholder here means the server sent no leadershipStyle, which

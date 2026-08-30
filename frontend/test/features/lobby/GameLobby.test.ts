@@ -96,9 +96,9 @@ describe('GameLobby – rendering when no game instance exists', () => {
 // ---------------------------------------------------------------------------
 
 describe('GameLobby – header content', () => {
-  it('renders the "Select Your Assessment" heading when no game instance', () => {
+  it('renders the "Select your assessment" heading when no game instance', () => {
     const wrapper = mountLobby(false);
-    expect(wrapper.find('h1').text()).toContain('Select Your Assessment');
+    expect(wrapper.find('h1').text()).toContain('Select your assessment');
   });
 
   it('renders the subtitle text when no game instance', () => {

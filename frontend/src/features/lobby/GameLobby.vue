@@ -2,7 +2,7 @@
   <div class="lobby-page">
     <!-- Page Header -->
     <header class="lobby-header">
-      <h1 class="lobby-title">Select Your Assessment</h1>
+      <h1 class="lobby-title">Select your assessment</h1>
       <div class="lobby-title-bar" aria-hidden="true"></div>
       <p class="lobby-subtitle">Choose the quiz that matches your role.</p>
     </header>
@@ -88,7 +88,7 @@
           @click="requestNewInstance(quiz.questionerType, quiz.id)"
         >
           <span v-if="loadingQuizId === quiz.id" class="cta-spinner" aria-hidden="true"></span>
-          <span>{{ loadingQuizId === quiz.id ? 'Starting…' : 'Start Assessment' }}</span>
+          <span>{{ loadingQuizId === quiz.id ? 'Starting…' : 'Start assessment' }}</span>
           <span class="sr-only">{{ quiz.label }}</span>
         </button>
       </div>
