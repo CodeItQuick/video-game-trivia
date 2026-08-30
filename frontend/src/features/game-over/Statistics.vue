@@ -92,7 +92,7 @@ const closeFromBackdrop = (event: MouseEvent) => {
         @click="emit('close')"
       ><span aria-hidden="true">✕</span></button>
 
-      <h2 id="statistics-title" class="mt-0 mb-6 text-[#61dafb] text-[2rem]">📊 Performance Statistics</h2>
+      <h2 id="statistics-title" class="mt-0 mb-6 text-[#61dafb] text-2xl">📊 Performance Statistics</h2>
 
       <div v-if="loading" class="text-center p-8 text-[#ccc]">Loading statistics...</div>
 
