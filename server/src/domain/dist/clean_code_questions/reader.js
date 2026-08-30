@@ -71,7 +71,7 @@ const cleanCodeReaderQuestions = [
     },
     {
         setup: 'A function is called as render(true) in one place and as render(false) in another.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What should replace the flag?',
         a: 'Rename the parameter',
         b: 'Document the flag',
         c: 'Separate functions',
@@ -87,7 +87,7 @@ const cleanCodeReaderQuestions = [
     },
     {
         setup: 'A file carries thirty lines of commented-out code that nobody has touched for a year.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What should happen to it?',
         a: 'Date the block',
         b: 'Move it lower',
         c: 'Delete it',
@@ -134,7 +134,7 @@ const cleanCodeReaderQuestions = [
     },
     {
         setup: 'A method named checkPassword also initialises the user session when the password matches.',
-        question: 'What does the book call that?',
+        question: 'What has the method hidden?',
         a: 'A guard clause',
         b: 'A boundary case',
         c: 'A side effect',

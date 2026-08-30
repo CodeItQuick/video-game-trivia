@@ -6,7 +6,7 @@
 const cleanCodeReviewerQuestions = [
     {
         setup: 'A legacy API returns error codes, and every caller checks the return value on the next line.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What should replace the codes?',
         a: 'Codes plus logging',
         b: 'Codes with constants',
         c: 'Throw exceptions',
@@ -69,7 +69,7 @@ const cleanCodeReviewerQuestions = [
     },
     {
         setup: 'A vendor Map type appears in the method signatures of forty classes across your system.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What contains the vendor type?',
         a: 'A shared alias',
         b: 'A base class',
         c: 'A wrapper class',
@@ -85,7 +85,7 @@ const cleanCodeReviewerQuestions = [
     },
     {
         setup: 'A test method asserts five unrelated behaviours of the same class in sequence.',
-        question: 'What does Clean Code prescribe?',
+        question: 'How should the test be split?',
         a: 'Add comments',
         b: 'Order the asserts',
         c: 'One concept each',

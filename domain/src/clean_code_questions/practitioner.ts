@@ -74,7 +74,7 @@ const cleanCodePractitionerQuestions = [
     },
     {
         setup: 'A method in review returns null when it finds no matching record.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What does the book require here?',
         a: 'Return null freely',
         b: 'Log and continue',
         c: 'Never return null',
@@ -142,7 +142,7 @@ const cleanCodePractitionerQuestions = [
     },
     {
         setup: 'A function in review has four levels of nested conditionals.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What should replace the nesting?',
         a: 'Add explaining comments',
         b: 'Split into classes',
         c: 'Extract nested blocks',

@@ -6,7 +6,7 @@
 const cleanCodeArchitectQuestions = [
     {
         setup: 'Objects are constructed lazily inside the methods that first need them, throughout the system.',
-        question: 'What does Clean Code prescribe?',
+        question: 'Where should construction happen?',
         a: 'Service locators',
         b: 'Eager singletons',
         c: 'Separate startup',
@@ -53,7 +53,7 @@ const cleanCodeArchitectQuestions = [
     },
     {
         setup: 'Threading code is spread through the same classes that hold the business rules.',
-        question: 'What does Clean Code prescribe?',
+        question: 'What should change first?',
         a: 'More locking',
         b: 'Fewer threads',
         c: 'Separate the concerns',
