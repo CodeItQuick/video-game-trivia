@@ -1295,7 +1295,7 @@ picks up the next evidence ticket knows whether these are on the list.
 ---
 
 ### QUIZ-096 · Grade the code quality ledger at L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Blocks:** QUIZ-067
 **Discovered by:** planning E3 on 2026-08-30.
 
@@ -1318,6 +1318,17 @@ ground in the repo, since most of its practitioner literature is assertion.
 - Folklore rows added for the beliefs the findings correct
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/code_quality.md`
 - **No questions authored here.** That is QUIZ-067
+
+**Shipped:** `code_quality.md` at L2, 42 claims — 11 `strong`, 22 `moderate`,
+4 `contested`, 5 `folklore`. Four queries, two of them aimed at belief rather
+than findings, which is what produced the folklore rows: small functions aid
+comprehension (`-31`), metrics capture developer-perceived improvement (`-34`),
+SOLID improves maintainability (`-37`), GoF patterns improve quality (`-38`),
+Cognitive Complexity beats traditional measures (`-40`). The belief-query shape
+is the transferable part and is recorded in `## Open gaps`. Twenty keyable
+claims are uncovered and all 30 in-scope questions are definitional, so
+QUIZ-067 is a total replacement. Not reached: DRY, YAGNI, Law of Demeter,
+legacy-code practice, comment conventions.
 
 ---
 
@@ -2763,5 +2774,5 @@ database, consistent with E11.
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
-| QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | No        |
+| QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | No        |
