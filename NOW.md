@@ -2,9 +2,9 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-106, the duplicate stems in `dev_questions`. QUIZ-099 shipped a Postgres session store, unverified against the deployed site until the migration runs.
+**Next:** E2 tech debt, nine open tickets from QUIZ-051. E1 is complete.
 
-**Then:** the rest of E2 tech debt, then E11 replayability from QUIZ-074.
+**Then:** E11 replayability from QUIZ-074.
 
 **On the radar:** run `npm run migrate` in `server/` and check the 60 second wait on the deployed site; QUIZ-107 only after that. Set `RESULTS_API_KEY` when the HR list has a caller.
 

@@ -163,7 +163,7 @@ const juniorDevQuestions = [
     },
     {
         setup: 'While fixing a typo in a button label, you notice the whole component could use a pattern you just learned.',
-        question: 'What do you do?',
+        question: 'How do you proceed?',
         a: 'Refactor the whole component first, then fix the typo',
         b: 'Hold the typo fix back until the refactor is finished',
         c: 'Fix the typo, ship it, and file the refactor separately',
@@ -581,7 +581,7 @@ const juniorDevQuestions = [
     },
     {
         setup: 'Your ticket needs a list of twelve items rendered, and you reach for a virtualisation library built for lists of a hundred thousand.',
-        question: "What's the issue?",
+        question: "What is the problem here?",
         a: 'Virtualisation should be the default for rendering any list',
         b: 'A list of twelve items should not be rendered dynamically at all',
         c: 'The tool solves a scale problem this task does not have',
@@ -646,7 +646,7 @@ const juniorDevQuestions = [
     },
     {
         setup: "You've been heads-down on a ticket for three days. The product priorities shifted on day two and you did not check back in.",
-        question: "What's the risk?",
+        question: "What is the danger here?",
         a: 'No risk, provided the original ticket is technically complete',
         b: 'The estimate slips quietly without anyone downstream being told',
         c: 'The finished work no longer matches the current need',
@@ -678,7 +678,7 @@ const juniorDevQuestions = [
     },
     {
         setup: 'A dev finishes a two-week feature exactly as originally scoped, then learns the underlying business need changed in week one.',
-        question: 'What went wrong?',
+        question: 'What went wrong in those two weeks?',
         a: 'Nothing went wrong, since the ticket was completed as written',
         b: 'The feature should never have been started in the first place',
         c: 'Nobody checked whether the scope still matched the current need',
@@ -694,7 +694,7 @@ const juniorDevQuestions = [
     },
     {
         setup: 'A teammate says that once they start a ticket they do not look up until it is done, because checking in breaks focus.',
-        question: "What's the risk in that habit?",
+        question: "What is the risk in that approach?",
         a: 'No risk, because protecting focus is worth more than checking in',
         b: 'The risk applies to remote teams but not to co-located ones',
         c: 'They can spend days building toward a target that already moved',
@@ -710,7 +710,7 @@ const juniorDevQuestions = [
     },
     {
         setup: 'Halfway through building a feature, you realise the original ask may have been a proxy for a different, more specific need.',
-        question: "What's the right move?",
+        question: "What is the better move?",
         a: 'Keep building exactly as specified and mention none of it',
         b: 'Quietly redesign it around what you believe they really need',
         c: 'Surface what you are seeing before you finish the build',

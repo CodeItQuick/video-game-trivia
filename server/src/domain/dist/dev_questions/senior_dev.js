@@ -1874,7 +1874,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'A new environment must be created and the only record of the last one is somebody\'s memory.',
-        question: 'What is the main benefit of infrastructure as code?',
+        question: 'What does infrastructure as code give you here?',
         a: 'Improved system performance significantly',
         b: 'Cheaper hosting than manual provisioning',
         c: 'Reproducibility and version control',
@@ -2114,7 +2114,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'Password resets and bulk exports share a queue, and resets wait behind hour-long exports.',
-        question: 'What is the purpose of the priority queue pattern?',
+        question: 'Why does a priority queue help here?',
         a: 'To improve security controls significantly',
         b: 'To hold messages until a worker is free',
         c: 'To process critical messages first',
@@ -2242,7 +2242,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'A public endpoint receives untrusted input and sits in the same process as your core logic.',
-        question: 'What is the purpose of the gatekeeper pattern?',
+        question: 'What does the gatekeeper pattern do for this endpoint?',
         a: 'To balance system load efficiently',
         b: 'To cache responses for repeat requests',
         c: 'To validate and sanitize requests',
@@ -2258,7 +2258,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'A partner API changes its field names twice a year and your domain code follows each time.',
-        question: 'What is the main benefit of the anti-corruption layer?',
+        question: 'What is the benefit of the anti-corruption layer here?',
         a: 'Improved system performance significantly',
         b: 'Fewer requests made to the partner API',
         c: 'Protecting domain model from external changes',
@@ -2610,7 +2610,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'A price changes in the database and four cache nodes keep serving the previous value.',
-        question: 'What is the primary challenge with distributed caching?',
+        question: 'Which distributed caching problem is this?',
         a: 'High storage overhead consistently',
         b: 'Choosing how large each cache node should be',
         c: 'Cache coherence and invalidation',
@@ -2658,7 +2658,7 @@ const seniorDevQuestions = [
     },
     {
         setup: 'A traffic spike is about to exhaust the service and degrade it for every user.',
-        question: 'What is the primary purpose of the throttling pattern?',
+        question: 'Why does throttling help here?',
         a: 'To improve security controls significantly',
         b: 'To queue the excess until capacity returns',
         c: 'To control consumption and prevent overload',

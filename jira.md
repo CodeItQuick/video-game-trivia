@@ -2366,7 +2366,7 @@ filed as QUIZ-106.
 ---
 
 ### QUIZ-106 · Duplicate stems in dev_questions stall a quiz at random
-**Type:** Bugfix | **Priority:** P2
+**Type:** Bugfix | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-105, whose e2e run failed on `developer` before the new
 quiz existed.
 
@@ -2398,6 +2398,15 @@ worth trusting.
 - Only the stem changes. **Never delete or reorder an index**, and leave the
   options and the `explanation` alone
 - `answer-length-stats.mjs` and `option-parallelism.mjs` report no new flag
+
+**Shipped:** 2026-08-30. Twelve pairs shared a stem, six in `junior_dev.ts` and
+six in `senior_dev.ts`. The second of each pair was reworded to name what its
+own setup asks about, for example `What went wrong?` became `What went wrong in
+those two weeks?`. Only the stem line changed in each case.
+
+The `uniq -d` check across `dev_questions` now returns nothing, and both gates
+report 0 flags on the two files. `scripts/generate-citations.mjs --check` passes,
+so the latent build break is closed as well.
 - `npm run e2e` passes, run twice, since the failure is intermittent
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
@@ -3518,5 +3527,5 @@ database, consistent with E11.
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | Skipped   |
 | QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
-| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | No        |
+| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-107 | Shrink the session snapshot, which carries every unasked question | E2 Tech Debt | P2 | No        |
