@@ -232,6 +232,40 @@ fastify.get('/api/statistics', async function (request, reply) {
     reply.send(statisticsPayload(session));
 });
 
+// QUIZ-029. The list behind the HR dashboard. A single result is protected by
+// its unguessable id, but a list is not, so this one needs a key. An unset
+// RESULTS_API_KEY authorises nobody.
+const DEFAULT_PAGE_SIZE = 20;
+const MAX_PAGE_SIZE = 100;
+
+function requireApiKey(request, reply) {
+    const configuredKey = process.env.RESULTS_API_KEY;
+    if (!configuredKey || request.headers['x-api-key'] !== configuredKey) {
+        reply.code(401).send({ error: 'Unauthorized' });
+        return false;
+    }
+    return true;
+}
+
+fastify.get('/api/results', async function (request, reply) {
+    if (!requireApiKey(request, reply)) return;
+
+    const requestedLimit = Number(request.query?.limit) || DEFAULT_PAGE_SIZE;
+    const limit = Math.min(Math.max(requestedLimit, 1), MAX_PAGE_SIZE);
+    const offset = Math.max(Number(request.query?.offset) || 0, 0);
+
+    const records = await results.findAll({
+        questionerType: request.query?.quizType,
+        playerName: request.query?.playerName,
+        from: request.query?.from,
+        to: request.query?.to,
+        limit,
+        offset
+    });
+
+    reply.send({ results: records, limit, offset });
+});
+
 // The shareable link behind QUIZ-032. The session id is the only secret, so
 // this needs no authentication.
 fastify.get('/api/results/:sessionId', async function (request, reply) {

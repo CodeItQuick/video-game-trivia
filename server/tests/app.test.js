@@ -5,12 +5,17 @@ import { playToGameOver, startSitting } from './support/sittings.js';
 const require = createRequire(import.meta.url);
 
 function buildApp() {
+    return buildHandler().fastify;
+}
+
+/** The whole module, when a test needs the results store as well as the app. */
+function buildHandler() {
     Object.keys(require.cache).forEach(key => {
         if (key.includes('app.js') || key.includes('domain/dist')) {
             delete require.cache[key];
         }
     });
-    return require('../src/app.js').fastify;
+    return require('../src/app.js');
 }
 
 describe('API endpoints', () => {
@@ -518,5 +523,118 @@ describe('boot', () => {
 
     it('does not allow the dev frontend origin in production', async () => {
         expect(await allowedOrigin(buildAppWithNodeEnv('production'))).toBeUndefined();
+    });
+});
+
+// ---------------------------------------------------------------------------
+// QUIZ-029. The HR list. Sittings are written straight to the store: the write
+// path itself belongs to QUIZ-026's tests, and playing four quizzes to the end
+// would say nothing more about filtering.
+// ---------------------------------------------------------------------------
+
+const API_KEY = 'test-key';
+const ORIGINAL_API_KEY = process.env.RESULTS_API_KEY;
+
+function sitting(sessionId, questionerType, playerName, completedAt) {
+    return { sessionId, questionerType, playerName, completedAt, statistics: { totalAttempts: 1 } };
+}
+
+const SITTINGS = [
+    sitting('s1', 'developer', 'Evan', '2026-08-01T00:00:00.000Z'),
+    sitting('s2', 'developer', 'Sam', '2026-08-02T00:00:00.000Z'),
+    sitting('s3', 'mbti', 'Evan', '2026-08-03T00:00:00.000Z'),
+    sitting('s4', 'mbti', 'Sam', '2026-08-04T00:00:00.000Z')
+];
+
+describe('GET /api/results', () => {
+    let app;
+
+    beforeEach(async () => {
+        process.env.RESULTS_API_KEY = API_KEY;
+        const handler = buildHandler();
+        app = handler.fastify;
+        await app.ready();
+        for (const record of SITTINGS) await handler.resultsRepository.save(record);
+    });
+
+    afterEach(() => {
+        process.env.RESULTS_API_KEY = ORIGINAL_API_KEY;
+        if (ORIGINAL_API_KEY === undefined) delete process.env.RESULTS_API_KEY;
+    });
+
+    /** The session ids the endpoint returns for a query, newest sitting first. */
+    async function listedIds(query) {
+        const res = await app.inject({
+            method: 'GET',
+            url: `/api/results${query}`,
+            headers: { 'x-api-key': API_KEY }
+        });
+        return JSON.parse(res.body).results.map(record => record.sessionId);
+    }
+
+    it('returns 401 without an api key', async () => {
+        const res = await app.inject({ method: 'GET', url: '/api/results' });
+
+        expect(res.statusCode).toBe(401);
+        expect(JSON.parse(res.body).error).toBe('Unauthorized');
+    });
+
+    it('returns 401 for the wrong api key', async () => {
+        const res = await app.inject({
+            method: 'GET',
+            url: '/api/results',
+            headers: { 'x-api-key': 'wrong' }
+        });
+
+        expect(res.statusCode).toBe(401);
+    });
+
+    it('lists every sitting newest first', async () => {
+        expect(await listedIds('')).toEqual(['s4', 's3', 's2', 's1']);
+    });
+
+    it('reports a default page size of 20', async () => {
+        const res = await app.inject({
+            method: 'GET',
+            url: '/api/results',
+            headers: { 'x-api-key': API_KEY }
+        });
+
+        expect(JSON.parse(res.body).limit).toBe(20);
+    });
+
+    it('filters by quiz type', async () => {
+        expect(await listedIds('?quizType=developer')).toEqual(['s2', 's1']);
+    });
+
+    it('filters by player name', async () => {
+        expect(await listedIds('?playerName=Evan')).toEqual(['s3', 's1']);
+    });
+
+    it('filters by quiz type and player name together', async () => {
+        expect(await listedIds('?quizType=mbti&playerName=Sam')).toEqual(['s4']);
+    });
+
+    it('filters by a date range', async () => {
+        expect(await listedIds('?from=2026-08-02T00:00:00.000Z&to=2026-08-03T00:00:00.000Z'))
+            .toEqual(['s3', 's2']);
+    });
+
+    it('returns the first page for a limit', async () => {
+        expect(await listedIds('?limit=2')).toEqual(['s4', 's3']);
+    });
+
+    it('returns the second page for a limit and an offset', async () => {
+        expect(await listedIds('?limit=2&offset=2')).toEqual(['s2', 's1']);
+    });
+
+    it('caps an oversized page at 100', async () => {
+        const res = await app.inject({
+            method: 'GET',
+            url: '/api/results?limit=5000',
+            headers: { 'x-api-key': API_KEY }
+        });
+
+        expect(JSON.parse(res.body).limit).toBe(100);
     });
 });

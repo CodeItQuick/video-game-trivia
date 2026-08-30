@@ -5,6 +5,9 @@ const { neon } = require('@neondatabase/serverless');
  * implementation can replace the in-memory one without touching app.js.
  *
  * A record is: { sessionId, questionerType, playerName, completedAt, statistics }.
+ *
+ * findAll takes { questionerType, playerName, from, to, limit, offset }, each
+ * optional except the paging pair, and returns newest first.
  */
 class InMemoryResultsRepository {
     #records = new Map();
@@ -16,6 +19,21 @@ class InMemoryResultsRepository {
     async findById(sessionId) {
         return this.#records.get(sessionId) ?? null;
     }
+
+    async findAll(filter) {
+        return [...this.#records.values()]
+            .filter(record => matches(record, filter))
+            .sort((older, newer) => newer.completedAt.localeCompare(older.completedAt))
+            .slice(filter.offset, filter.offset + filter.limit);
+    }
+}
+
+/** True when a record satisfies every filter the caller supplied. */
+function matches(record, { questionerType, playerName, from, to }) {
+    return (!questionerType || record.questionerType === questionerType)
+        && (!playerName || record.playerName === playerName)
+        && (!from || record.completedAt >= from)
+        && (!to || record.completedAt <= to);
 }
 
 /** Maps one row of the `results` table back to the record shape above. */
@@ -70,6 +88,40 @@ class PostgresResultsRepository {
             return this.#fallback.findById(sessionId);
         }
     }
+
+    async findAll(filter) {
+        const [where, values] = whereClause(filter);
+        try {
+            const rows = await this.#sql.query(
+                `SELECT * FROM results ${where} ORDER BY completed_at DESC LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+                [...values, filter.limit, filter.offset]
+            );
+            return rows.map(toRecord);
+        } catch (error) {
+            this.#logger.error(`[results] list fell back to memory: ${error.message}`);
+            return this.#fallback.findAll(filter);
+        }
+    }
+}
+
+/**
+ * Builds the WHERE for the filters the caller supplied, as placeholders rather
+ * than literals. The tagged template cannot express an optional condition.
+ */
+function whereClause({ questionerType, playerName, from, to }) {
+    const conditions = [];
+    const values = [];
+    const add = (sql, value) => {
+        values.push(value);
+        conditions.push(`${sql} $${values.length}`);
+    };
+
+    if (questionerType) add('questioner_type =', questionerType);
+    if (playerName) add('player_name =', playerName);
+    if (from) add('completed_at >=', from);
+    if (to) add('completed_at <=', to);
+
+    return [conditions.length ? `WHERE ${conditions.join(' AND ')}` : '', values];
 }
 
 /** Postgres when DATABASE_URL names one, memory otherwise. */
