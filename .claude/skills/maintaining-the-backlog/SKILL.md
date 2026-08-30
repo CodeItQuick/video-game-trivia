@@ -199,9 +199,18 @@ found it, and what it costs. QUIZ-051 is worth acting on because it says a
 Likert quiz that skips one line renders blank with no error, and that this was
 found building QUIZ-025. Without that it reads as a preference.
 
-**Edit with the `Edit` tool, not `perl -0pi`.** `jira.md` has CRLF line endings,
-so a multi-line pattern with `\n` matches nothing and reports success. Single-line
-table rows are safe either way; ticket headings are not.
+**Detect the line ending, never assume it.** `jira.md` was CRLF and is **LF as
+of 2026-08-30**. Git is configured to convert on checkout, so what is on disk
+depends on the machine, and a rule naming either ending will be wrong somewhere.
+A multi-line pattern with the wrong ending matches nothing and exits 0, so the
+edit looks applied and is not. Single-line table rows are safe either way;
+ticket headings are not.
+
+The failure this replaces is real and recent: a ticket filed on 2026-08-30 was
+written with `\r\n` because this file still said `jira.md` is CRLF, leaving 74
+mixed-ending lines in an LF file. The validator passed, because it reads content
+and not bytes. Either read a line off the file first, or normalise the whole
+file and write it back consistently.
 
 ### 4. Re-run and stop
 
@@ -224,8 +233,9 @@ outcome is a corrected backlog and nothing else.
   it.
 - **Updating the heading and forgetting the row, or the reverse.** The exact
   cause of the baseline. The validator catches it; run it.
-- **Using `perl -0pi -e` with `\n` on `jira.md`.** CRLF endings make the pattern
-  fail silently and exit 0, so the edit looks applied and is not.
+- **Hard-coding either line ending for `jira.md`.** It was CRLF, it is now LF,
+  and Git converts on checkout, so both directions have now been wrong. The
+  pattern fails silently and exits 0, so the edit looks applied and is not.
 - **Filing a ticket with no provenance.** "Refactor the payload" invites an
   argument. "A Likert quiz that skips this line renders blank, found building
   QUIZ-025" ends one.

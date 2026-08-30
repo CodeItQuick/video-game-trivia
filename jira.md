@@ -1660,7 +1660,7 @@ practice, useful whether or not a question is ever written from it.
 ---
 
 ### QUIZ-093 · Open a DSA evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Blocks:** QUIZ-066
 
 **Decided 2026-08-30** by QUIZ-071. The mechanism for populating a ledger is
@@ -1700,6 +1700,37 @@ claim.
 - Sources came back from a tool call, and the queries are logged
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/dsa.md`
 - **No questions are authored here.** That is QUIZ-066
+
+**Shipped:** `docs/research/practice/dsa.md` at L2 in two passes, 32 claims: 5
+`strong`, 22 `moderate`, 1 `contested`, 3 `folklore`, 1 `unsupported`. The
+Scope move was already made by QUIZ-071, so this ticket only had to honour the
+bounds it set.
+
+**The boundary is written before the gaps, deliberately.** No claim states a
+mathematical fact. What keeps `-20` and `-25` through `-28` legitimate is that
+they are claims about what happens when the mathematics meets a machine: cache
+behaviour, constant factors, and measured rankings that disagree with
+asymptotic ones. The ledger says twice that none of this disputes the
+asymptotics.
+
+**Three folklore rows**, both L2 queries aimed at belief, reusing the shape from
+QUIZ-096: a linked list suits frequent insertion (`-25`), the better hashing
+theory wins in practice (`-26`), and **big O identifies which implementation
+runs faster on real input (`-28`)**. `-28` is the row this area exists for and
+the one most easily misread, so QUIZ-066 must make the distinction explicit in
+any `explanation` that keys it, or the question will teach that complexity
+analysis is wrong, which is a worse error than the folklore it corrects.
+
+`-32`, whether competitive programming predicts job performance, is graded
+`unsupported` rather than `folklore`: one query is a thin search, and the
+honest statement is that this ledger has not settled it. Everything found
+predicts contest ranking or employability categories, which are proxies chosen
+because they are recordable.
+
+Unexpected finding worth carrying: the interviewing cluster (`-14`, `-17`,
+`-18`, `-19`, `-29`) is the richest evidence in this area and has nothing to do
+with algorithms. It speaks directly to what this product is, and E12 may want it
+more than QUIZ-066 does.
 
 ---
 
@@ -2938,7 +2969,7 @@ database, consistent with E11.
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
-| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
+| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
