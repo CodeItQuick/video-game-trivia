@@ -1150,7 +1150,41 @@ which is the half candidates learn from.
 ---
 
 ### QUIZ-068 · Bring the DevOps & Cloud bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions are short
+form with `setup` and `explanation`, `validate-quiz.mjs` PASS, 142 questions
+cited repo-wide.
+
+**This ticket also wired the area.** `devops.md` had 16 keyable claims and zero
+question references before today, so the research reached nobody. `devops` is now
+in `ENABLED_AREAS` and 7 questions key claims.
+
+**Five tool-recall questions were replaced with evidence-keyed ones**, which the
+evidence skill permits explicitly: tiers are full at ten, so evidence questions
+displace rather than accumulate. This is the gap that skill's own overview names,
+that roughly four of forty devops questions touched anything the research speaks
+to. Terraform-the-definition and the three pillars of observability became
+questions on what mature CI/CD buys (devops-02), what feature toggles cost
+(devops-17 and -18), what shortening a build trades against (devops-22), what
+blocks adoption when the tools are already bought (devops-10), and what the
+evidence favours over long-lived branches (devops-06 with devops-20).
+
+**The rookie tier stays uncited and out of the `Banks:` line.** That is the
+opposite of the widening applied to security, system design and agile, and the
+reason is the tier's content: containers, Dockerfiles and cloud regions are
+definitions rather than claims, and `evidence-based-practice-questions` excludes
+devops rookie by name.
+
+**One flag accepted rather than fixed:** `rookie#6`'s `b` parses as an action
+where the other five parse as noun-phrases, across three rewordings. It is not
+`c`, and a lone deviant that is not the key gives nothing away.
+
+**A defect worth recording: `staff#4` shipped from the first draft with the
+correct answer in `b` and a wrong answer in `c`.** Nothing catches that. The
+gates measure shape, length and friction, and the citation generator only checks
+that references resolve. It was found by eye during the flag loop. Every `c` in
+the bank was then re-read against its question.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 1 length flag and 10 parallelism flags across 40, and no `setup` or `explanation`
@@ -2701,7 +2735,7 @@ database, consistent with E11.
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
-| QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |

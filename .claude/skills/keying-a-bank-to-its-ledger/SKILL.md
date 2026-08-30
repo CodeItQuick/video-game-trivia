@@ -215,5 +215,12 @@ landed against how many were wanted, and which claims stay uncovered.
   promises that refactoring buys throughput.
 - **Batching gate fixes.** Fixing three flags then re-running hides which fix
   created which new flag, and length fixes create shape flags by design.
+- **Writing the correct answer into a slot that is not `c`.** `devops/staff.ts#4`
+  shipped from its first draft with the right answer in `b` and a wrong one in `c`,
+  and every gate passed: they measure shape, length and friction, and the citation
+  generator only checks that references resolve. Nothing verifies that the key is
+  the true answer, and nothing can. **Re-read every `c` against its own question
+  before committing a tier**, as a separate pass from the flag loop:
+  `grep -h "        c: " domain/src/<area>_questions/*.ts` next to the stems.
 - **Forgetting `ENABLED_AREAS`.** Everything passes. The ledger validates, the
   build is green, and the player sees no sources at all.

@@ -1498,6 +1498,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does self-service buy them?": [
+        {
+            "area": "devops",
+            "claimId": "devops-14",
+            "claim": "In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Psychological Safety in Agile Software Development Teams: Work Design Antecedents and Performance Consequences",
+                    "url": "https://consensus.app/papers/details/9e975470d49550848f79e955dbb60582/?utm_source=claude_desktop",
+                    "authors": "M. Buvik et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Psychological safety in software workplaces: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop",
+                    "authors": "Beatriz Santana et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does shortening it trade against?": [
         {
             "area": "devops",
@@ -1799,6 +1824,75 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does the evidence favour?": [
+        {
+            "area": "devops",
+            "claimId": "devops-06",
+            "claim": "Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Branching Strategies for Developing New Features within the Context of Continuous Delivery",
+                    "url": "https://consensus.app/papers/details/98e56c41101b5c2ca31eaf62f6bc0205/?utm_source=claude_desktop",
+                    "authors": "K. Schneid",
+                    "year": 2017
+                },
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-20",
+            "claim": "Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
         }
     ],
     "What does the evidence report?": [
