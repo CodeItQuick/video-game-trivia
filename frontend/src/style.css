@@ -59,6 +59,20 @@ body {
   background-color: var(--color-error-action-hover);
 }
 
+/* Motion is opt-in. The lobby spinner runs infinite, which is the case that
+   actually hurts, so the guard is global rather than per component. Anything
+   that needs to survive the freeze must carry a static cue of its own. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
