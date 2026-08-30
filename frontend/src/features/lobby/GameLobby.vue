@@ -339,8 +339,14 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 }
 
 /* ── Topic picker ── */
+/* Its own layer, so the stretched CTA in the next commit cannot swallow it. */
 .quiz-card__topics {
+  position: relative;
+  z-index: 1;
   padding: 0 24px 16px;
+  /* A deliberate hole in the card's hit target, so it must not take the card's
+     pointer. Its own buttons set theirs back. */
+  cursor: default;
 }
 
 .topics-toggle {
