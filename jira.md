@@ -1037,18 +1037,13 @@ The bank is 552 questions across five files against 40 everywhere else, with no
 **Do this last**, after QUIZ-063 through QUIZ-071. Those banks are 40 questions
 each and will have taught whoever does this what one pass actually costs.
 
-#### Two measurements that set the real scope
+#### Scope, corrected 2026-08-30
 
-**Only 200 of the 552 questions can ever be served.**
-`tiered-questioner.ts:82` computes
-`Math.min(easy, medium, hard, extreme, 160)` and truncates every tier to it. The
-file counts are junior 50, mid 162, senior 170, staff 167, so the minimum is 50
-and each tier loads its first 50. **349 questions are unreachable at runtime**,
-and sharpening them would be work no player can see.
-
-That gives the scope a seam the sweep could not: sharpen what loads. Raising the
-junior tier to unlock the rest is a separate decision and a separate ticket, not
-a silent part of this one.
+An earlier revision of this ticket scoped the work to 200 questions, because
+`TieredQuestioner` truncated every tier to the smallest and 349 of the 552 could
+never be served. **That truncation is gone** (commit `1dc5811`), so the whole
+bank is reachable and the whole bank is in scope. The file counts are junior 50,
+mid 162, senior 170, staff 167.
 
 **`junior_dev_diagnostic.ts` is imported by nothing.** Three questions, wired to
 no questioner, reachable from nowhere. Confirmed by grep across `domain/src` and
@@ -1059,23 +1054,27 @@ next sweep to re-derive.
 the standard the newer banks are held to.
 
 **Acceptance Criteria:**
-- Every question that a questioner can actually load carries a `setup` and an
-  `explanation`
-- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags on those
-  files that a reviewer has not consciously accepted, with the reason recorded
-- No em dash, en dash, or lone colon-gloss anywhere in the touched files
-- The 349 unreachable questions are left in place and a comment in
-  `dev_questions/` records that they are unreachable and why, so the next sweep
-  does not count them again
+- Every question carries a `setup` and an `explanation`
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flags that a
+  reviewer has not consciously accepted, with the reason recorded
+- No em dash, en dash, or lone colon-gloss anywhere in the bank
 - `junior_dev_diagnostic.ts` is deleted, or wired to something and brought to
   standard with the rest. Leaving it dead and unexplained is not an outcome
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 - No ledger work in this ticket. Stems are the citation key, so evidence links
   come after the rewrite, never before
 
-**Split it when you start.** Even at 200 questions this is five times QUIZ-063.
-File one ticket per tier file, sized like QUIZ-063, rather than working this
-ticket directly.
+**Split it when you start.** At 552 questions this is fourteen times QUIZ-063 and
+by a wide margin the largest thing in the backlog. File one ticket per tier file,
+sized like QUIZ-063, rather than working this ticket directly. If that still
+proves too big, the seam below it is the tier file split by difficulty band, not
+by activity.
+
+**A warning from doing the truncation fix.** Unhiding those questions broke a
+test that had been passing on the narrower range for as long as it existed
+(`199ea8c`). Expect more of that here: this bank is the oldest in the repo and
+the tests around it encode its current shape. A failure during this work is more
+likely to be a test that was always unsound than a rewrite that went wrong.
 
 ---
 
