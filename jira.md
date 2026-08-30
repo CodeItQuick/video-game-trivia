@@ -4075,6 +4075,49 @@ the modal themes and QUIZ-113 for the missing Tailwind-utility guard.
 
 ---
 
+### QUIZ-115 · Ease the result modals open
+**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
+
+Both modals are native `<dialog>`, so `showModal()` puts them in the top layer
+in one frame. Nothing bridges the jump from the results screen to a full-width
+panel over a dimmed page.
+
+`opacity: 0 -> 1` with `scale(0.97) -> 1` over `220ms var(--ease-out)`. They
+stay centred: a modal gets no directional origin, unlike a popover, which grows
+from its trigger.
+
+A `<dialog>` needs `@starting-style` and `transition-behavior: allow-discrete`
+to animate, because `display` changes with the open state. Where those are
+unsupported the modal appears as it does today, which is an acceptable
+degradation rather than a broken one. The backdrop fades on its own
+`::backdrop` rule.
+
+Movement, not just opacity, so this stays under the global reduced-motion guard
+in `style.css`. Do not give it the exception the question crossfade has.
+
+Locations: `features/game-over/QuestionHistory.vue`, `features/game-over/Statistics.vue`.
+
+---
+
+### QUIZ-116 · Ease the lobby topic picker open
+**Type:** Feature | **Priority:** P4 | **Status:** Open
+**Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
+
+`GameLobby.vue` renders the topic list behind `v-if`, so opening it snaps the
+chips in, pushes the CTA down and resizes the card in one frame. The card is a
+click target, so it moves under the pointer that opened it.
+
+`grid-template-rows: 0fr -> 1fr` on a wrapper with `overflow: hidden`, over
+`200ms var(--ease-out)`, with opacity on the list inside. That animates height
+without committing to a pixel value the content has to match.
+
+The lowest-value of the three suggestions the sweep produced, and the ticket
+says so: the picker is optional and most sittings never open it. It is filed
+because the layout jump is real, not because it is next.
+
+---
+
 ### QUIZ-112 · Give the two result modals one theme
 **Type:** Defect | **Priority:** P3 | **Status:** Open
 **Discovered by:** a `sleak` frontend audit on 2026-08-30
@@ -4241,6 +4284,8 @@ database, consistent with E11.
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
 | QUIZ-114 | Close out the frontend interface audit | Frontend | P3 | No        |
+| QUIZ-115 | Ease the result modals open | Frontend | P3 | No        |
+| QUIZ-116 | Ease the lobby topic picker open | Frontend | P4 | No        |
 | QUIZ-112 | Give the two result modals one theme | Frontend | P3 | No        |
 | QUIZ-113 | Add a guard against Tailwind utilities that no longer exist | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
