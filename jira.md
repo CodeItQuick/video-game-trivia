@@ -3585,7 +3585,7 @@ database yet, where the store falls back to memory.
 ---
 
 ### QUIZ-078 · Let a player draft the topics they are asked about
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 Needs no identity and no stored state, so it can land at any point in this epic.
 Choosing narrows a 40-question bank into something a player can deliberately
@@ -3598,6 +3598,30 @@ practise.
 - The questioner draws only from questions carrying at least one picked tag
 - Picking nothing behaves exactly as today
 - A selection with too few questions to fill a session says so before starting
+
+**Shipped:** 2026-08-30, and it stores nothing. The picks travel in the request
+that starts the sitting, so closing the tab forgets them, which is what the
+ticket meant by needing no identity.
+
+- `GET /api/tags?questioner_type=` names the bank's tags with how many
+  questions hold each, most common first, so a player drafts from what can
+  actually be asked.
+- `GET /api/?tags=a,b,c` narrows the bank before QUIZ-074's exclusion and
+  QUIZ-079's requeue, because a player asked for these questions and not
+  others.
+- **A fourth tag is dropped rather than refused.** The picker cannot offer one,
+  so a fourth comes from a URL, and cutting the list is the smaller surprise.
+- A selection that cannot fill a sitting answers `tooFewQuestions`, and **not**
+  `bankExhausted`: the picks are the problem, not the bank, so the message asks
+  for another pick rather than another quiz.
+- The picker is on the card, because the session is built when the card is
+  clicked and the player setup screen comes after that.
+- A survey offers no topics. Its questioner has no tiers to draw from and its
+  draw is fixed per factor.
+
+**Two lobby specs stopped clicking by position.** The card now holds a second
+button, so `clickQuiz` goes through `#start-<id>`. QUIZ-108 had already moved
+these tests once for the same kind of reason.
 
 ---
 
@@ -3905,7 +3929,7 @@ database, consistent with E11.
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | Yes       |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | Yes       |
-| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
+| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | Yes       |
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |

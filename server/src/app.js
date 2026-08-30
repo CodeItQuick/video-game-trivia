@@ -12,7 +12,7 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createScoreHistogram } = require('./score-histogram');
-const { questionerForPlayer, bankQuestions } = require('./player-questioner');
+const { questionerForPlayer, bankQuestions, bankTags, MAX_DRAFTED_TAGS } = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
@@ -209,7 +209,16 @@ fastify.get('/api/', async function (request, reply) {
         ? await answered.wrongKeysFor(playerId, questionerType)
         : new Set();
 
-    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered, gotWrong);
+    // QUIZ-078. Up to three topics, and anything past the third is dropped
+    // rather than refused: extra tags come from a URL, not from the picker.
+    const drafted = String(request.query?.tags ?? '')
+        .split(',')
+        .map(tag => tag.trim())
+        .filter(Boolean)
+        .slice(0, MAX_DRAFTED_TAGS);
+
+    const { questioner, remaining, exhausted } =
+        questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
@@ -219,7 +228,11 @@ fastify.get('/api/', async function (request, reply) {
     if (exhausted) {
         reply.send({
             gameInstanceMade: false,
-            bankExhausted: true,
+            // A drafted selection that cannot fill a sitting is not an
+            // exhausted bank: the player picks again rather than gives up.
+            bankExhausted: drafted.length === 0,
+            tooFewQuestions: drafted.length > 0,
+            draftedTags: drafted,
             questionsRemaining: remaining,
             questionerType
         });
@@ -233,8 +246,20 @@ fastify.get('/api/', async function (request, reply) {
         gameInstanceMade: true,
         sessionId,
         questionerType,
-        questionsRemaining: remaining
+        questionsRemaining: remaining,
+        draftedTags: drafted
     })
+})
+
+/** The topics a player can draft from, with how many questions each holds. */
+fastify.get('/api/tags', async function (request, reply) {
+    const questionerType = request.query?.questioner_type || 'developer';
+    if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
+        reply.code(404).send({ error: 'Quiz not available' });
+        return;
+    }
+
+    reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

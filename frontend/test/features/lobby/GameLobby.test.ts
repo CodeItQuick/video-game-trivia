@@ -11,12 +11,12 @@ import { mountLobby } from '../../support/lobby';
 // ---------------------------------------------------------------------------
 
 /**
- * Clicks the card for one quiz. The lobby renders the playable quizzes in
- * order, so the card's position is that quiz's position in the list, and a
- * hidden quiz shifts every card after it. QUIZ-108.
+ * Clicks the start button of one quiz's card, by id. QUIZ-108 hid a quiz and
+ * repointed every index-based click at its neighbour; QUIZ-078 then added a
+ * second button to each card, so a position means even less than it did.
  */
 const clickQuiz = (wrapper: ReturnType<typeof mountLobby>, quizId: string) =>
-  wrapper.findAll('button')[playableQuizzes.findIndex(quiz => quiz.id === quizId)]?.trigger('click');
+  wrapper.find(`#start-${quizId}`).trigger('click');
 
 const mockGameMade = (sessionId: string) =>
   mockFetchJson({ gameInstanceMade: true, sessionId });
@@ -31,7 +31,7 @@ const mockGameNotMade = () =>
 describe('GameLobby – rendering when no game instance exists', () => {
   it('renders one quiz selection button per playable quiz when gameInstance is false', () => {
     const wrapper = mountLobby(false);
-    expect(wrapper.findAll('button')).toHaveLength(playableQuizzes.length);
+    expect(wrapper.findAll('.quiz-card__cta')).toHaveLength(playableQuizzes.length);
   });
 
   it('renders the Senior Developer Quiz button', () => {

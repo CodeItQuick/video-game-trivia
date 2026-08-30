@@ -21,7 +21,7 @@ const { questionKey } = require('./question-key');
  * `work-style-questioner.ts:interleaveByFactor` relies on. Removing items would
  * break the draw rather than shorten it.
  */
-function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()) {
+function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set(), tags = []) {
     const questioner = QuestionerFactory.create(questionerType);
     if (!(questioner instanceof TieredQuestioner)) {
         return { questioner, remaining: null, exhausted: false };
@@ -34,6 +34,10 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     let remaining = 0;
     for (const [field, value] of bankFields(questioner)) {
         questioner[field] = value.filter(question => {
+            // QUIZ-078. A drafted topic narrows the bank before anything else
+            // does, because a player asked for these questions and not others.
+            if (tags.length && !question.tags().some(tag => tags.includes(tag))) return false;
+
             const key = questionKey(question);
             // A requeued question is not filtered as "already seen": that
             // exclusion is QUIZ-074's, and this is the one case it must not
@@ -63,6 +67,9 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
  */
 const REQUEUE_LIMIT = 3;
 
+/** How many topics a player may draft. QUIZ-078. */
+const MAX_DRAFTED_TAGS = 3;
+
 /**
  * The tier arrays a questioner holds, by field name. A tiered questioner keeps
  * one per difficulty and names them itself, so the fields are found by what
@@ -74,6 +81,25 @@ function* bankFields(questioner) {
         if (!value.every(item => item instanceof Question)) continue;
         yield [field, value];
     }
+}
+
+/**
+ * The tags a quiz's bank carries, each with how many questions hold it, most
+ * common first. QUIZ-078: a player drafts from this list, so it names what can
+ * actually be asked rather than what a question happens to be tagged with once.
+ */
+function bankTags(questionerType) {
+    const bank = bankQuestions(questionerType);
+    if (!bank) return null;
+
+    const counts = new Map();
+    for (const question of bank) {
+        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+
+    return [...counts.entries()]
+        .map(([tag, questions]) => ({ tag, questions }))
+        .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
 }
 
 /**
@@ -89,4 +115,4 @@ function bankQuestions(questionerType) {
     return [...bankFields(questioner)].flatMap(([, questions]) => questions);
 }
 
-module.exports = { questionerForPlayer, bankQuestions, REQUEUE_LIMIT };
+module.exports = { questionerForPlayer, bankQuestions, bankTags, REQUEUE_LIMIT, MAX_DRAFTED_TAGS };
