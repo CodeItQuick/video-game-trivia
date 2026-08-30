@@ -34,3 +34,7 @@ dist-ssr
 coverage/
 .stryker-tmp/
 reports/
+
+# Database credentials from `vercel env pull`
+.env
+.vercel

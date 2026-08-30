@@ -6,8 +6,8 @@
 
 **Then:** E11 replayability from QUIZ-074. QUIZ-099 (name entry 404s on the deployed site) outranks it: the product is unusable until that is fixed.
 
-**On the radar:** QUIZ-027 (Neon) when a service is worth selling; until then E11 assumes no durable store. QUIZ-051 before the next Likert quiz.
+**On the radar:** set `RESULTS_API_KEY` when the HR list has a caller; until then `GET /api/results` is 401 to everyone. QUIZ-051 before the next Likert quiz.
 
-**Not doing:** CI (QUIZ-044, skipped). Durable persistence, and with it the B2B certification mechanics — parked deliberately, see E11's note.
+**Not doing:** CI (QUIZ-044, skipped). E5 shipped 2026-08-30, so E11's no-durable-store assumption is stale and its parked tickets need re-reading before E11 starts.
 
 <!-- Keep this under ten lines. This file is the sequencing; there is no separate memo. -->

@@ -2456,7 +2456,15 @@ generic payload in QUIZ-051 replaces.
 ## E5 — Persistence & Backend
 
 ### QUIZ-026 · Persist a completed session and read it back by id
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+
+**Shipped:** `server/src/results-repository.js` holds the `ResultsRepository`
+interface and `InMemoryResultsRepository`. `server/src/app.js` writes through
+`recordCompletion()` where `session.winner` flips true, in both `/api/end-turn`
+and `/api/answer-question`, and serves `GET /api/results/:sessionId`. The
+statistics payload moved into `statisticsPayload()`, so the stored copy and the
+live endpoint cannot drift, and a test asserts they are equal. Four endpoint
+tests in `server/tests/app.test.js`, driven by `server/tests/support/sittings.js`.
 
 **Re-sliced 2026-08-29.** This ticket and QUIZ-027 used to be "design and
 implement storage" then "choose and integrate a persistence layer" — a split by
@@ -2485,11 +2493,34 @@ provision.
 - Existing API contracts are unchanged
 - Local development and the full test suite need no database
 
+**Selection by absent `DATABASE_URL` is not enough.** Neon suspends compute when
+a free-tier account exhausts its 100 monthly hours. The variable stays present,
+so the in-memory fallback never triggers and every write throws. The repository
+must also fall back when a connection fails at runtime, not only when the
+variable is missing. A quiz must remain playable while the store is down. Only
+the saved result is lost.
+
 ---
 
 ### QUIZ-027 · Back the results repository with Neon Postgres
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-026
+
+**Shipped:** `PostgresResultsRepository` on `@neondatabase/serverless`, selected
+by `createResultsRepository()` from `DATABASE_URL`. Schema in
+`server/migrations/001_results.sql`, applied by `npm run migrate` in `server/`.
+Eight tests in `server/tests/results-repository.test.js`.
+
+**Verified against the real database 2026-08-30.** The Neon project is
+provisioned and `001_results.sql` is applied. A save, a `findById` round trip, a
+matching `findAll` filter and a non-matching one all ran against production
+without the fallback firing. `DATABASE_URL` is set for Production and Preview
+only, so local development and the test suite stay on the in-memory
+implementation, which is what QUIZ-026 asked for.
+
+`RESULTS_API_KEY` is **not** set in any environment, so `GET /api/results`
+answers 401 to everyone until someone adds it. That is the fail-closed default,
+not a defect.
 
 Swap a durable store in behind the interface QUIZ-026 built. Behaviour does not
 change; the data stops disappearing.
@@ -2539,8 +2570,14 @@ A public, read-only endpoint that returns the stored statistics for a completed 
 ---
 
 ### QUIZ-029 · Add `GET /api/results?quizType=&limit=` list endpoint
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-027
+
+**Shipped:** `findAll()` on both repository implementations, filtered by
+`quizType`, `playerName`, `from` and `to`, newest first, paged at 20 and capped
+at 100. `GET /api/results` in `server/src/app.js` behind an `X-API-Key` header
+checked against `RESULTS_API_KEY`; an unset key authorises nobody. Eleven tests
+in `server/tests/app.test.js`. This is the key auth QUIZ-035 generalises.
 
 An authenticated endpoint that lists completed sessions, filterable by quiz type, date range, and player name. This powers the HR dashboard.
 
@@ -3343,10 +3380,10 @@ database, consistent with E11.
 | QUIZ-023 | Build Frontend Specialisation Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-024 | Build Code Quality & Clean Code Quiz | E4 New Quizzes | P3 | Yes       |
 | QUIZ-025 | Build Leadership & Communication Style Quiz | E4 New Quizzes | P2 | Yes       |
-| QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 | No        |
-| QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 | No        |
+| QUIZ-026 | Design and implement session result storage | E5 Persistence | P0 | Yes       |
+| QUIZ-027 | Choose and integrate a persistence layer | E5 Persistence | P0 | Yes       |
 | QUIZ-028 | Add `GET /api/results/:sessionId` endpoint | E5 Persistence | P0 | Skipped   |
-| QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 | No        |
+| QUIZ-029 | Add `GET /api/results` list endpoint | E5 Persistence | P1 | Yes       |
 | QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 | No        |
 | QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 | No        |
 | QUIZ-032 | Add shareable results link on Game Over screen | E6 Candidate UX | P0 | No        |
