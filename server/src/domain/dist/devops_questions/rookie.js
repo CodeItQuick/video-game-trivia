@@ -7,9 +7,7 @@ const rookieQuestions = [
         a: 'Release frequency',
         b: 'Test coverage',
         c: 'Feedback timing',
-        d: 'Test ownership',
         e: 'Branch policy',
-        f: 'Target environments',
         mmr: 100,
         tags: ['CI/CD', 'Fundamentals'],
         explanation: 'Every change gets built and tested as it lands rather than in one batch at the end, so a break shows ' +
@@ -23,9 +21,7 @@ const rookieQuestions = [
         a: 'An operating system',
         b: 'A whole machine',
         c: 'An application bundle',
-        d: 'A kernel',
         e: 'A hypervisor',
-        f: 'A network stack',
         mmr: 100,
         tags: ['Containers', 'Fundamentals'],
         explanation: 'A container is an isolated runtime holding an application together with the libraries and files it ' +
@@ -39,9 +35,7 @@ const rookieQuestions = [
         a: 'Application bugs',
         b: 'Network outages',
         c: 'Environment drift',
-        d: 'Slow deploys',
         e: 'Failed tests',
-        f: 'Bad configuration',
         mmr: 100,
         tags: ['Infrastructure as Code', 'Fundamentals'],
         explanation: 'Two environments built by hand diverge, because nobody records the small decisions and nobody ' +
@@ -55,9 +49,7 @@ const rookieQuestions = [
         a: 'Continuous integration',
         b: 'Continuous deployment',
         c: 'Continuous delivery',
-        d: 'Trunk-based development',
         e: 'Blue-green release',
-        f: 'Canary release',
         mmr: 100,
         tags: ['CI/CD', 'Fundamentals'],
         explanation: 'Continuous delivery means every change is proven releasable and a human decides when it goes. ' +
@@ -71,9 +63,7 @@ const rookieQuestions = [
         a: 'One data centre',
         b: 'One server rack',
         c: 'Several zones',
-        d: 'One zone',
         e: 'Several providers',
-        f: 'Several accounts',
         mmr: 100,
         tags: ['Cloud', 'Fundamentals'],
         explanation: 'A region is a geographic area holding several availability zones, and a zone is an isolated ' +
@@ -87,9 +77,7 @@ const rookieQuestions = [
         a: 'Restart it',
         b: 'Ignore it',
         c: 'Remove it',
-        d: 'Shut everything',
         e: 'Alert someone',
-        f: 'Redeploy it',
         mmr: 100,
         tags: ['Load Balancing', 'Reliability'],
         explanation: 'It takes the unhealthy instance out of rotation and spreads requests across the two that are ' +
@@ -103,9 +91,7 @@ const rookieQuestions = [
         a: 'A running container',
         b: 'A built image',
         c: 'A build recipe',
-        d: 'A network config',
         e: 'A deployment plan',
-        f: 'A dependency list',
         mmr: 100,
         tags: ['Containers', 'Fundamentals'],
         explanation: 'It is a text file of instructions that builds an image, one layer per step. Three things get ' +
@@ -119,9 +105,7 @@ const rookieQuestions = [
         a: 'Slower responses',
         b: 'Higher cost',
         c: 'Correlated failure',
-        d: 'Version drift',
         e: 'Uneven load',
-        f: 'Data loss only',
         mmr: 100,
         tags: ['Cloud', 'Reliability'],
         explanation: 'Three instances protect against one instance failing and not against the thing they have in common. ' +
@@ -135,9 +119,7 @@ const rookieQuestions = [
         a: 'Test execution',
         b: 'Build hardware',
         c: 'Canonical state',
-        d: 'Deployment approval',
         e: 'Access control',
-        f: 'Failure alerting',
         mmr: 100,
         tags: ['CI/CD', 'Fundamentals'],
         explanation: 'The repository holds the definitive state of the code, and a commit to it is what triggers a run and ' +
@@ -151,9 +133,7 @@ const rookieQuestions = [
         a: 'Smaller disk image',
         b: 'Faster network',
         c: 'Shared host kernel',
-        d: 'Fewer processes',
         e: 'Better compression',
-        f: 'Cached dependencies',
         mmr: 100,
         tags: ['Containers', 'Cloud'],
         explanation: 'The virtual machine boots its own kernel and operating system before anything of yours runs. The ' +

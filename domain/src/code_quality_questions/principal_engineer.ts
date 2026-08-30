@@ -5,9 +5,7 @@ const principalEngineerQuestions = [
         a: 'Team experience',
         b: 'Language choice',
         c: 'The task itself',
-        d: 'Tooling quality',
         e: 'Session length',
-        f: 'Test framework',
         mmr: 2000,
         tags: ['Testing', 'Development Practice'],
         explanation: 'Across a family of experiments, the task being developed determined external quality more than the ' +
@@ -21,9 +19,7 @@ const principalEngineerQuestions = [
         a: 'Universal thresholds',
         b: 'More metrics',
         c: 'Local calibration',
-        d: 'Standard tooling',
         e: 'Bigger samples',
-        f: 'Fewer predictors',
         mmr: 2000,
         tags: ['Metrics', 'Defects'],
         explanation: 'Replicated case studies found the relationship between design measures and fault-proneness holds in ' +
@@ -37,9 +33,7 @@ const principalEngineerQuestions = [
         a: 'Test coverage',
         b: 'Review depth',
         c: 'Defect density',
-        d: 'Team morale',
         e: 'Code reuse',
-        f: 'Documentation quality',
         mmr: 2000,
         tags: ['Code Quality', 'Development Practice'],
         explanation: 'The available studies report reduced development time alongside raised defect density and higher ' +
@@ -53,9 +47,7 @@ const principalEngineerQuestions = [
         a: 'In academia',
         b: 'Equally in both',
         c: 'In industry',
-        d: 'Neither setting',
         e: 'Only in startups',
-        f: 'Only in research',
         mmr: 2000,
         tags: ['Testing', 'Delivery'],
         explanation: 'Both the quality gain and the productivity cost come out larger in industrial settings than in ' +
@@ -69,9 +61,7 @@ const principalEngineerQuestions = [
         a: 'They strengthen',
         b: 'They invert',
         c: 'They add little',
-        d: 'They dominate',
         e: 'They stabilise',
-        f: 'They diverge',
         mmr: 2000,
         tags: ['Metrics', 'Defects'],
         explanation: 'Once class size is controlled for, most cohesion and inheritance measures add little to fault ' +
@@ -85,9 +75,7 @@ const principalEngineerQuestions = [
         a: 'Colleagues',
         b: 'Open source',
         c: 'Formal education',
-        d: 'Books',
         e: 'Code review',
-        f: 'Online forums',
         mmr: 2000,
         tags: ['Code Quality', 'Team Practice'],
         explanation: 'Asked where their notions of code quality came from, students, educators and professional ' +
@@ -101,9 +89,7 @@ const principalEngineerQuestions = [
         a: 'Scheduled cutover',
         b: 'Parallel rewrite',
         c: 'Incremental interception',
-        d: 'Frozen maintenance',
         e: 'Full rewrite',
-        f: 'Vendor replacement',
         mmr: 2000,
         tags: ['Legacy Code', 'Architecture'],
         explanation: 'You put a layer in front of the old system, route one capability at a time to new code behind it, ' +
@@ -117,9 +103,7 @@ const principalEngineerQuestions = [
         a: 'A rewrite',
         b: 'A mock library',
         c: 'A seam',
-        d: 'A coverage gate',
         e: 'A new class',
-        f: 'A test runner',
         mmr: 2000,
         tags: ['Legacy Code', 'Testing'],
         explanation: 'A seam is a place where you can change behaviour without editing the code at that place: extract ' +
@@ -133,9 +117,7 @@ const principalEngineerQuestions = [
         a: 'Observed defects',
         b: 'Specified behaviour',
         c: 'Current behaviour',
-        d: 'Desired behaviour',
         e: 'Performance limits',
-        f: 'Interface shape',
         mmr: 2000,
         tags: ['Legacy Code', 'Testing'],
         explanation: 'Characterisation tests pin down what the code does today, bugs included, so that any later ' +
@@ -149,9 +131,7 @@ const principalEngineerQuestions = [
         a: 'Peer review',
         b: 'A design doc',
         c: 'Reversible steps',
-        d: 'A time box',
         e: 'Test writing',
-        f: 'A branch',
         mmr: 2000,
         tags: ['Refactoring', 'Legacy Code'],
         explanation: 'A refactoring done as a sequence of small green-to-green steps can be abandoned at any point and ' +

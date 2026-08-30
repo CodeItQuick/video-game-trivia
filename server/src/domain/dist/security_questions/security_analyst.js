@@ -7,9 +7,7 @@ const securityAnalystQuestions = [
         a: 'Attackers locked out',
         b: 'Access briefly interrupted',
         c: 'New password derivable',
-        d: 'Attack cost doubled',
         e: 'Reuse eliminated',
-        f: 'Breaches halved',
         mmr: 250,
         tags: ['Authentication', 'Passwords'],
         explanation: 'A study of more than 7700 accounts built a search that starts from a user\'s old password and finds the ' +
@@ -23,9 +21,7 @@ const securityAnalystQuestions = [
         a: 'Add more classes',
         b: 'Shorten expiry',
         c: 'Require more length',
-        d: 'Ban dictionary words',
         e: 'Add a captcha',
-        f: 'Add security questions',
         mmr: 250,
         tags: ['Authentication', 'Passwords'],
         explanation: 'Studies across more than 20,000 participants compared 15 policies and found that requirements built on ' +
@@ -39,9 +35,7 @@ const securityAnalystQuestions = [
         a: 'Matched knowledge gains',
         b: 'Exceeded knowledge gains',
         c: 'Far below knowledge',
-        d: 'Reversed entirely',
         e: 'Identical across methods',
-        f: 'Grew over time',
         mmr: 250,
         tags: ['Security Awareness', 'Training'],
         explanation: 'A meta-analysis of 69 studies found a large effect on what people know and believe, and a much smaller ' +
@@ -55,9 +49,7 @@ const securityAnalystQuestions = [
         a: 'Auditor was negligent',
         b: 'Breach was insider',
         c: 'Little about security',
-        d: 'Controls were bypassed',
         e: 'Standard was outdated',
-        f: 'Scope was complete',
         mmr: 250,
         tags: ['Compliance', 'Risk Management'],
         explanation: 'Work across regulated industries keeps finding the same gap: passing an audit certifies that documented ' +
@@ -71,9 +63,7 @@ const securityAnalystQuestions = [
         a: 'Almost none',
         b: 'About a quarter',
         c: 'Most of them',
-        d: 'About a half',
         e: 'Every single one',
-        f: 'About a tenth',
         mmr: 250,
         tags: ['Static Analysis', 'Tooling'],
         explanation: 'Evaluated against real reported vulnerabilities rather than synthetic test suites, static analysers missed ' +
@@ -87,9 +77,7 @@ const securityAnalystQuestions = [
         a: 'Fell sharply',
         b: 'Fell slightly',
         c: 'Did not change',
-        d: 'Rose sharply',
         e: 'Rose slightly',
-        f: 'Fell then recovered',
         mmr: 250,
         tags: ['Authentication', 'Passwords'],
         explanation: 'Instrumenting the machines of 154 people for roughly five months each showed password managers with no ' +
@@ -103,9 +91,7 @@ const securityAnalystQuestions = [
         a: 'About one hundredth',
         b: 'About one fiftieth',
         c: 'About one eighth',
-        d: 'About one half',
         e: 'About four fifths',
-        f: 'About one third',
         mmr: 250,
         tags: ['Security Awareness', 'Phishing'],
         explanation: 'Reviewing 26 studies of what remains after training, post-training phishing susceptibility commonly sat ' +
@@ -119,9 +105,7 @@ const securityAnalystQuestions = [
         a: 'Nothing measurable',
         b: 'Only user goodwill',
         c: 'Productivity and security',
-        d: 'Audit findings only',
         e: 'Slower logins only',
-        f: 'Training budget',
         mmr: 250,
         tags: ['Authentication', 'Security Culture'],
         explanation: 'Diary studies of real workplace password use found staff who wanted to be secure but could not meet ' +
@@ -135,9 +119,7 @@ const securityAnalystQuestions = [
         a: 'Personal experience',
         b: 'Published evidence',
         c: 'Repeated advice',
-        d: 'Regulatory mandate',
         e: 'Breach coverage',
-        f: 'Vendor marketing',
         mmr: 250,
         tags: ['Security Awareness', 'Security Culture'],
         explanation: 'Surveys of people under expiration policies found they overwhelmingly rated periodic changes as important ' +
@@ -151,9 +133,7 @@ const securityAnalystQuestions = [
         a: 'Cheapest fixes',
         b: 'Newest classes',
         c: 'Rare severe flaws',
-        d: 'Scanner blind spots',
         e: 'Duplicate reports',
-        f: 'Compliance priorities',
         mmr: 250,
         tags: ['Risk Management', 'Vulnerability Management'],
         explanation: 'A survey of practitioners found no association between how often a vulnerability class is seen and how ' +

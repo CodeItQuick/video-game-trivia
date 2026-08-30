@@ -5,9 +5,7 @@ const seniorEngineerQuestions = [
         a: 'Cycles appear',
         b: 'Costs overflow',
         c: 'Settled nodes reopen',
-        d: 'The heap breaks',
         e: 'Order reverses',
-        f: 'Edges duplicate',
         mmr: 350,
         tags: ['Algorithms', 'Graphs'],
         explanation: 'Dijkstra finalises a node the moment it is the cheapest unfinished one, betting that no later path ' +
@@ -21,9 +19,7 @@ const seniorEngineerQuestions = [
         a: 'A hash map',
         b: 'A sorted list',
         c: 'A Fenwick tree',
-        d: 'A heap',
         e: 'A trie',
-        f: 'A bloom filter',
         mmr: 350,
         tags: ['Data Structures', 'Algorithms'],
         explanation: 'Prefix sums answer a range in one step and cost a full rebuild on every update, which is why they ' +
@@ -37,9 +33,7 @@ const seniorEngineerQuestions = [
         a: 'A shortest path',
         b: 'A spanning tree',
         c: 'A topological order',
-        d: 'A maximum flow',
         e: 'A strong component',
-        f: 'A minimum cut',
         mmr: 350,
         tags: ['Algorithms', 'Graphs'],
         explanation: 'Every dependency is an edge saying one task precedes another, and a linear order respecting all of ' +
@@ -53,9 +47,7 @@ const seniorEngineerQuestions = [
         a: 'The hardware',
         b: 'The language',
         c: 'The harness',
-        d: 'The compiler',
         e: 'The data',
-        f: 'The metric',
         mmr: 350,
         tags: ['Performance', 'Measurement'],
         explanation: 'Comparing three popular microbenchmark suites found that the design of the benchmark itself moves ' +
@@ -69,9 +61,7 @@ const seniorEngineerQuestions = [
         a: 'Their confidence',
         b: 'Their tier',
         c: 'Their performance',
-        d: 'Their team fit',
         e: 'Their learning speed',
-        f: 'Their code quality',
         mmr: 350,
         tags: ['Assessment', 'Measurement'],
         explanation: 'Aggregated across several experiments, self-rated experience did not correlate with actual ' +
@@ -86,9 +76,7 @@ const seniorEngineerQuestions = [
         a: 'A hash map',
         b: 'A graph search',
         c: 'A disjoint set',
-        d: 'A balanced tree',
         e: 'A trie',
-        f: 'A bit set',
         mmr: 350,
         tags: ['Data Structures', 'Algorithms'],
         explanation: 'A disjoint set keeps one representative per group, so merging is pointing one representative at ' +
@@ -102,9 +90,7 @@ const seniorEngineerQuestions = [
         a: 'Worst case',
         b: 'Average case',
         c: 'Amortised constant',
-        d: 'Best case',
         e: 'Expected linear',
-        f: 'Randomised bound',
         mmr: 350,
         tags: ['Complexity', 'Data Structures'],
         explanation: 'Doubling the capacity means the expensive copy happens rarely enough that its cost, spread over ' +
@@ -118,9 +104,7 @@ const seniorEngineerQuestions = [
         a: 'Greedy search',
         b: 'Dynamic programming',
         c: 'Backtracking',
-        d: 'Bounded search',
         e: 'Annealing',
-        f: 'Relaxation',
         mmr: 350,
         tags: ['Algorithms', 'Fundamentals'],
         explanation: 'Committing to a choice, exploring, and stepping back to the last decision when the constraints ' +
@@ -134,9 +118,7 @@ const seniorEngineerQuestions = [
         a: 'Slower coding',
         b: 'Wrong language',
         c: 'Unstated criteria',
-        d: 'Weaker algorithms',
         e: 'Fewer optimisations',
-        f: 'Nervous delivery',
         mmr: 350,
         tags: ['Interviewing', 'Assessment'],
         explanation: 'Studying real interviewer evaluations found candidates and interviewers disagree about what is ' +
@@ -151,9 +133,7 @@ const seniorEngineerQuestions = [
         a: 'Repeated Dijkstra',
         b: 'Breadth-first',
         c: 'Floyd-Warshall',
-        d: 'Kruskal',
         e: 'Prim',
-        f: 'Topological sort',
         mmr: 350,
         tags: ['Algorithms', 'Graphs'],
         explanation: 'Floyd-Warshall fills a table of every pair by asking, for each possible intermediate city, whether ' +

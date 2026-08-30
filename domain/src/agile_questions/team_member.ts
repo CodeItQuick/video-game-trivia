@@ -5,9 +5,7 @@ const teamMemberQuestions = [
         a: 'Kanban leads',
         b: 'Lean leads',
         c: 'Scrum leads',
-        d: 'Extreme Programming leads',
         e: 'SAFe leads',
-        f: 'Waterfall leads',
         mmr: 250,
         tags: ['Scrum', 'Fundamentals'],
         explanation: 'Scrum remains the most frequently adopted agile method in industry, ahead of both Extreme Programming ' +
@@ -21,9 +19,7 @@ const teamMemberQuestions = [
         a: 'Meeting time',
         b: 'Manager visibility',
         c: 'Team autonomy',
-        d: 'Story accuracy',
         e: 'Backlog clarity',
-        f: 'Release cadence',
         mmr: 250,
         tags: ['Scrum', 'Facilitation'],
         explanation: 'The event belongs to the developers, for replanning their own route to the sprint goal. Turning it ' +
@@ -37,9 +33,7 @@ const teamMemberQuestions = [
         a: 'Estimation error',
         b: 'Technical debt',
         c: 'Customer disagreement',
-        d: 'Team turnover',
         e: 'Tooling gaps',
-        f: 'Release timing',
         mmr: 250,
         tags: ['Agile Principles', 'Requirements'],
         explanation: 'Two requirements risks stay intractable to agile practices however well they are run: customers who ' +
@@ -53,9 +47,7 @@ const teamMemberQuestions = [
         a: 'Tool choice',
         b: 'Team size',
         c: 'Team management',
-        d: 'Office layout',
         e: 'Story format',
-        f: 'Sprint length',
         mmr: 250,
         tags: ['Scrum', 'Facilitation'],
         explanation: 'Agile team management is the single most influential factor on agile team productivity, ahead of team ' +
@@ -69,9 +61,7 @@ const teamMemberQuestions = [
         a: 'Team autonomy',
         b: 'Continuous improvement',
         c: 'Stakeholder concern',
-        d: 'Management support',
         e: 'Responsiveness',
-        f: 'Technical skill',
         mmr: 250,
         tags: ['Scrum', 'Agile Principles'],
         explanation: 'Scrum team effectiveness rests on five factors: responsiveness, stakeholder concern, continuous ' +
@@ -85,9 +75,7 @@ const teamMemberQuestions = [
         a: 'Reviewer seniority',
         b: 'Acceptance criteria',
         c: 'Definition of Done',
-        d: 'Product Owner',
         e: 'Sprint goal',
-        f: 'Team vote',
         mmr: 250,
         tags: ['Scrum', 'Fundamentals'],
         explanation: 'The Definition of Done is the shared standard every increment must meet, agreed in advance precisely ' +
@@ -101,9 +89,7 @@ const teamMemberQuestions = [
         a: 'Elapsed hours',
         b: 'Function points',
         c: 'Story points',
-        d: 'T-shirt sizes',
         e: 'Ideal days',
-        f: 'Lines of code',
         mmr: 250,
         tags: ['Estimation', 'Measurement'],
         explanation: 'Expert-based estimation, meaning planning poker, analogy and expert judgement, remains the most ' +
@@ -117,9 +103,7 @@ const teamMemberQuestions = [
         a: 'Attendance',
         b: 'Action items',
         c: 'Real reflection',
-        d: 'Team morale',
         e: 'Meeting length',
-        f: 'Sprint velocity',
         mmr: 250,
         tags: ['Retrospectives', 'Fundamentals'],
         explanation: 'Holding the meeting does not by itself produce the deeper reflection the practice exists for. The ' +
@@ -133,9 +117,7 @@ const teamMemberQuestions = [
         a: 'Two roles',
         b: 'One role',
         c: 'All three roles',
-        d: 'Four roles',
         e: 'Five roles',
-        f: 'No fixed roles',
         mmr: 250,
         tags: ['Scrum', 'Facilitation'],
         explanation: 'Success at Scrum is reported to depend on team maturity, on team composition, on the Scrum values, on ' +
@@ -149,9 +131,7 @@ const teamMemberQuestions = [
         a: 'They stay stable',
         b: 'They get smaller',
         c: 'They get larger',
-        d: 'They stop entirely',
         e: 'They become hourly',
-        f: 'They become exact',
         mmr: 250,
         tags: ['Scrum', 'Measurement'],
         explanation: 'Velocity is a forecasting aid derived from a team\'s own past work, and it is not comparable between ' +

@@ -5,9 +5,7 @@ const cleanCoderQuestions = [
         a: 'Writing tests first',
         b: 'Higher coverage',
         c: 'Small uniform cycles',
-        d: 'Refactor steps',
         e: 'Test isolation',
-        f: 'Mocking discipline',
         mmr: 500,
         tags: ['Testing', 'Development Practice'],
         explanation: 'Dissecting the process found the benefits attributed to test-driven development come from working ' +
@@ -22,9 +20,7 @@ const cleanCoderQuestions = [
         a: 'Uniform improvement',
         b: 'Uniform decline',
         c: 'Opposing effects',
-        d: 'Unchanged quality',
         e: 'Improvement then decline',
-        f: 'Slow improvement',
         mmr: 500,
         tags: ['Refactoring', 'Maintainability'],
         explanation: 'A systematic review and independent empirical work agree that individual refactoring scenarios push ' +
@@ -38,9 +34,7 @@ const cleanCoderQuestions = [
         a: 'Rename symbol',
         b: 'Extract method',
         c: 'Pull up method',
-        d: 'Inline variable',
         e: 'Move field',
-        f: 'Extract constant',
         mmr: 500,
         tags: ['Refactoring', 'Defects'],
         explanation: 'Refactorings are not uniformly safe. Mining real projects found the ones touching a class hierarchy, ' +
@@ -54,9 +48,7 @@ const cleanCoderQuestions = [
         a: 'Simple tasks',
         b: 'Greenfield tasks',
         c: 'Complex tasks',
-        d: 'Short tasks',
         e: 'Urgent tasks',
-        f: 'Familiar tasks',
         mmr: 500,
         tags: ['Pair Programming', 'Team Practice'],
         explanation: 'The meta-analysis and the large controlled experiment under it agree that the quality benefit of ' +
@@ -70,9 +62,7 @@ const cleanCoderQuestions = [
         a: 'Naming violations',
         b: 'Deep inheritance',
         c: 'Long complex code',
-        d: 'Data clumps',
         e: 'Dead code',
-        f: 'Wide interfaces',
         mmr: 500,
         tags: ['Code Smells', 'Defects'],
         explanation: 'The impact of smells is not uniform. The ones characterised by long or complex code are both the ' +
@@ -86,9 +76,7 @@ const cleanCoderQuestions = [
         a: 'Everyone equally',
         b: 'Nobody at all',
         c: 'Beginners only',
-        d: 'Experts only',
         e: 'Reviewers only',
-        f: 'Tooling only',
         mmr: 500,
         tags: ['Naming', 'Readability'],
         explanation: 'Identifier casing style affects accuracy and effort for beginners, and has little effect on ' +
@@ -102,9 +90,7 @@ const cleanCoderQuestions = [
         a: 'Strong correlation',
         b: 'Moderate correlation',
         c: 'Little correlation',
-        d: 'Inverse correlation',
         e: 'Perfect correlation',
-        f: 'Growing correlation',
         mmr: 500,
         tags: ['Code Review', 'Code Smells'],
         explanation: 'Review process smells, meaning approvals with no substance, habitual review pairings, reviews left ' +
@@ -118,9 +104,7 @@ const cleanCoderQuestions = [
         a: 'SOLID improves maintainability',
         b: 'Guidelines help experts',
         c: 'Guidelines help novices',
-        d: 'Patterns improve quality',
         e: 'Only tooling helps',
-        f: 'Effects reverse later',
         mmr: 500,
         tags: ['Design Principles', 'Maintainability'],
         explanation: 'Two replicating controlled experiments found object-oriented quality design guidelines improve the ' +
@@ -135,9 +119,7 @@ const cleanCoderQuestions = [
         a: 'About one percent',
         b: 'About five percent',
         c: 'About thirty percent',
-        d: 'About ten percent',
         e: 'About sixty percent',
-        f: 'About ninety percent',
         mmr: 500,
         tags: ['Metrics', 'Readability'],
         explanation: 'Models built from structural measures predicted how long developers took on real maintenance tasks ' +
@@ -151,9 +133,7 @@ const cleanCoderQuestions = [
         a: 'Slower builds',
         b: 'Larger files',
         c: 'Design anti-patterns',
-        d: 'More dependencies',
         e: 'Longer reviews',
-        f: 'Fewer commits',
         mmr: 500,
         tags: ['Code Review', 'Maintainability'],
         explanation: 'Components with low review coverage or low review participation are more prone to design ' +

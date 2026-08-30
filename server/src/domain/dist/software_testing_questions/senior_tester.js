@@ -7,9 +7,7 @@ const seniorTesterQuestions = [
         a: 'Stricter review',
         b: 'Full end-to-end',
         c: 'Contract testing',
-        d: 'Schema validation',
         e: 'API versioning',
-        f: 'Published changelog',
         mmr: 350,
         tags: ['Contract Testing', 'Test Strategy'],
         explanation: 'Contract testing records what each consumer actually relies on and checks your service against those ' +
@@ -25,9 +23,7 @@ const seniorTesterQuestions = [
         a: 'Wrong ratio',
         b: 'Slow feedback',
         c: 'Lost trust',
-        d: 'Ignored failures',
         e: 'Missing coverage',
-        f: 'High maintenance',
         mmr: 350,
         tags: ['Test Strategy', 'Test Reliability'],
         explanation: 'The hour of manual re-runs is the tell: the team no longer believes a red result. Survey and interview ' +
@@ -42,9 +38,7 @@ const seniorTesterQuestions = [
         a: 'Branch coverage',
         b: 'Repeated runs',
         c: 'Mutation testing',
-        d: 'Checked coverage',
         e: 'Higher threshold',
-        f: 'Assertion linting',
         mmr: 350,
         tags: ['Mutation Testing', 'Test Quality'],
         explanation: 'The bug slipped through a line the suite ran but never checked, so any measure that counts execution will ' +
@@ -60,9 +54,7 @@ const seniorTesterQuestions = [
         a: 'Markedly fewer',
         b: 'Slightly fewer',
         c: 'Equal or better',
-        d: 'Equal but noisier',
         e: 'Far more',
-        f: 'Slightly more',
         mmr: 350,
         tags: ['Exploratory Testing', 'Test Strategy'],
         explanation: 'Measured per session, exploratory testing detected defects at least as efficiently as testing driven by ' +
@@ -77,9 +69,7 @@ const seniorTesterQuestions = [
         a: 'Framework bug',
         b: 'Delayed reporting',
         c: 'Unawaited promise',
-        d: 'Missing return',
         e: 'Silent timeout',
-        f: 'Cached result',
         mmr: 350,
         tags: ['Async Testing', 'Test Reliability'],
         explanation: 'The test function returned before the callback ran, so the assertion failed after the runner had already ' +
@@ -94,9 +84,7 @@ const seniorTesterQuestions = [
         a: 'Test-first ordering',
         b: 'Suite size',
         c: 'Step granularity',
-        d: 'Cycle length',
         e: 'Tool support',
-        f: 'Team seniority',
         mmr: 350,
         tags: ['TDD', 'Test Strategy'],
         explanation: 'The benefits attributed to test-driven development do not come from the test-first ordering. What predicts ' +
@@ -111,9 +99,7 @@ const seniorTesterQuestions = [
         a: 'Fixed ordering',
         b: 'Database reseed',
         c: 'Per-test data',
-        d: 'Isolated fixtures',
         e: 'Longer timeouts',
-        f: 'Serial execution',
         mmr: 350,
         tags: ['Test Data', 'Test Strategy'],
         explanation: 'Both tests reach for the same row and one of them changes it, so the result depends on which ran first. ' +
@@ -128,9 +114,7 @@ const seniorTesterQuestions = [
         a: 'Fewer workers',
         b: 'Longer timeouts',
         c: 'Unique paths',
-        d: 'Per-worker scoping',
         e: 'Automatic retries',
-        f: 'Different framework',
         mmr: 350,
         tags: ['CI', 'Test Strategy'],
         explanation: 'Running in parallel means those tests now overlap in time, and three of them write to one path, so they ' +
@@ -145,9 +129,7 @@ const seniorTesterQuestions = [
         a: 'Proportional rise',
         b: 'Slight rise',
         c: 'Unchanged count',
-        d: 'Steep rise',
         e: 'Sharp drop',
-        f: 'Slight drop',
         mmr: 350,
         tags: ['Test Generation', 'Test Quality'],
         explanation: 'Generated tests execute code, but with no maintained statement of what the result should be they pin ' +
@@ -161,9 +143,7 @@ const seniorTesterQuestions = [
         a: 'Edge inputs',
         b: 'Error paths',
         c: 'Concurrent demand',
-        d: 'Slow queries',
         e: 'Rare branches',
-        f: 'Data volume',
         mmr: 350,
         tags: ['Performance Testing', 'Test Strategy'],
         explanation: 'Two hundred simultaneous users is a question about behaviour under demand: contention for connections, ' +

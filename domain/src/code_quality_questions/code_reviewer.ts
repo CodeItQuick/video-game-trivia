@@ -5,9 +5,7 @@ const codeReviewerQuestions = [
         a: 'Defect detection',
         b: 'Style consistency',
         c: 'Knowledge transfer',
-        d: 'Faster merges',
         e: 'Fewer rollbacks',
-        f: 'Lower cost',
         mmr: 250,
         tags: ['Code Review', 'Team Practice'],
         explanation: 'Finding defects is the stated motivation and it is not what surveyed developers say they get. ' +
@@ -21,9 +19,7 @@ const codeReviewerQuestions = [
         a: 'No difference',
         b: 'About twice',
         c: 'About a fifth',
-        d: 'About tenfold',
         e: 'About a third',
-        f: 'About half',
         mmr: 250,
         tags: ['Naming', 'Readability'],
         explanation: 'Professional developers located defects about a fifth faster with word identifiers than with single ' +
@@ -37,9 +33,7 @@ const codeReviewerQuestions = [
         a: 'One shared standard',
         b: 'Rough consensus',
         c: 'No shared definition',
-        d: 'Agreement on metrics',
         e: 'Two rival schools',
-        f: 'Convergence over time',
         mmr: 250,
         tags: ['Code Quality', 'Team Practice'],
         explanation: 'Interviews with students, educators and professional developers produced no common definition of ' +
@@ -53,9 +47,7 @@ const codeReviewerQuestions = [
         a: 'Slower execution',
         b: 'Larger binaries',
         c: 'More faults',
-        d: 'Lower coverage',
         e: 'Longer builds',
-        f: 'More reviewers',
         mmr: 250,
         tags: ['Code Smells', 'Maintainability'],
         explanation: 'Classes carrying smells are both more change-prone and more fault-prone than smell-free ones, ' +
@@ -69,9 +61,7 @@ const codeReviewerQuestions = [
         a: 'Large positive',
         b: 'Moderate positive',
         c: 'Small positive',
-        d: 'Small negative',
         e: 'Large negative',
-        f: 'Moderate negative',
         mmr: 250,
         tags: ['Testing', 'Development Practice'],
         explanation: 'A meta-analysis and two systematic reviews agree on a small positive effect on external quality, ' +
@@ -85,9 +75,7 @@ const codeReviewerQuestions = [
         a: 'Falls slightly',
         b: 'Holds steady',
         c: 'Rises moderately',
-        d: 'Falls sharply',
         e: 'Rises sharply',
-        f: 'Rises slightly',
         mmr: 250,
         tags: ['Pair Programming', 'Team Practice'],
         explanation: 'The meta-analysis reports a medium negative effect on effort, alongside a medium positive effect on ' +
@@ -101,9 +89,7 @@ const codeReviewerQuestions = [
         a: 'Gradually over time',
         b: 'During refactoring',
         c: 'At first commit',
-        d: 'At release time',
         e: 'During review',
-        f: 'After handover',
         mmr: 250,
         tags: ['Code Smells', 'Maintainability'],
         explanation: 'Mining the commit history of many projects found most smells present in the file the day it was ' +
@@ -117,9 +103,7 @@ const codeReviewerQuestions = [
         a: 'Bug detection',
         b: 'Execution speed',
         c: 'Reading time',
-        d: 'Test coverage',
         e: 'Memory use',
-        f: 'Binary size',
         mmr: 250,
         tags: ['Readability', 'Refactoring'],
         explanation: 'Minimising nesting decreased the time developers spent reading code and raised their confidence in ' +
@@ -133,9 +117,7 @@ const codeReviewerQuestions = [
         a: 'Review speed',
         b: 'Comment count',
         c: 'Reviewer participation',
-        d: 'Team seniority',
         e: 'Tool choice',
-        f: 'Review length',
         mmr: 250,
         tags: ['Code Review', 'Defects'],
         explanation: 'Review coverage, reviewer participation and reviewer expertise are each significantly associated ' +
@@ -149,9 +131,7 @@ const codeReviewerQuestions = [
         a: 'Cohesion measures',
         b: 'Inheritance depth',
         c: 'Coupling and size',
-        d: 'Cognitive complexity',
         e: 'Comment density',
-        f: 'Method count',
         mmr: 250,
         tags: ['Metrics', 'Defects'],
         explanation: 'Coupling and size are the strongest structural predictors, confirmed by vote counting across 99 ' +

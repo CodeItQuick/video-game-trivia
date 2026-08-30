@@ -13,8 +13,8 @@ class TieredQuestioner {
     currentQuestionDifficulty = 'easy';
     categoryLabels;
     totalQuestionsNeeded = 10;
-    // Original answer positions that reach the player: a, b, c, e.
-    // Position 2 (c) is the correct answer; d and f are authored but never offered.
+    // Original answer positions that reach the player: a, b, c, e. Position 2
+    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
     static DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
     randIdx = [
@@ -55,7 +55,10 @@ class TieredQuestioner {
         this.extreme = this.loadQuestions(extremeRaw, 400);
     }
     loadQuestions(rawList, defaultMmr) {
-        return rawList.map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
+        return rawList.map(raw => new question_js_1.Question(raw.question, 
+        // Slots 3 and 5 stay empty. Question holds a six-tuple because the
+        // Likert questioners fill all six; a tiered bank offers four.
+        [raw.a, raw.b, raw.c, '', raw.e, ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
         // Keyed by stem, since a bank array carries no file identity here.
         // scripts/generate-citations.mjs fails the build if a ledger
         // reference stops resolving, so a miss here means "not researched",

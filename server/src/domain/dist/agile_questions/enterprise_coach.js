@@ -7,9 +7,7 @@ const enterpriseCoachQuestions = [
         a: 'Faster delivery',
         b: 'Lower cost',
         c: 'Visibility',
-        d: 'Fewer defects',
         e: 'Smaller teams',
-        f: 'Simpler architecture',
         mmr: 400,
         tags: ['Scaling', 'Delivery'],
         explanation: 'The benefits most consistently reported from SAFe adoption are transparency and visibility, and ' +
@@ -23,9 +21,7 @@ const enterpriseCoachQuestions = [
         a: 'Better estimates',
         b: 'Shorter backlogs',
         c: 'Surfaced dependencies',
-        d: 'Higher morale',
         e: 'Fewer meetings',
-        f: 'Cheaper delivery',
         mmr: 400,
         tags: ['Scaling', 'Facilitation'],
         explanation: 'Dependencies between ten teams surface in an afternoon of people in one room, or over weeks of ' +
@@ -39,9 +35,7 @@ const enterpriseCoachQuestions = [
         a: 'Always mirrors',
         b: 'Usually mirrors',
         c: 'Not necessarily',
-        d: 'Never mirrors',
         e: 'Mirrors backwards',
-        f: 'Mirrors slowly',
         mmr: 400,
         tags: ['Architecture', 'Scaling'],
         explanation: 'Conway\'s Law is quoted with more confidence than the software evidence carries. Mirroring of ' +
@@ -55,9 +49,7 @@ const enterpriseCoachQuestions = [
         a: 'Nothing further',
         b: 'Smaller teams',
         c: 'Training and coaching',
-        d: 'More specialists',
         e: 'New tooling',
-        f: 'Longer quarters',
         mmr: 400,
         tags: ['Scaling', 'Team Dynamics'],
         explanation: 'Cutting teams so one can deliver a whole slice is the standard advice and it is not free. In ' +
@@ -71,9 +63,7 @@ const enterpriseCoachQuestions = [
         a: 'More detail',
         b: 'Earlier deadlines',
         c: 'Measurable outcomes',
-        d: 'Named owners',
         e: 'Tighter scope',
-        f: 'Executive sign-off',
         mmr: 400,
         tags: ['Measurement', 'Delivery'],
         explanation: 'Output was tracked and outcome was not, so nobody can tell a useful quarter from a busy one. ' +
@@ -87,9 +77,7 @@ const enterpriseCoachQuestions = [
         a: 'LeSS wins',
         b: 'SAFe wins',
         c: 'Barely any comparison',
-        d: 'Both fail equally',
         e: 'Context decides it',
-        f: 'Scrum beats both',
         mmr: 400,
         tags: ['Scaling', 'Architecture'],
         explanation: 'Large-scale agile methods had not been compared against each other on empirical evidence until very ' +
@@ -103,9 +91,7 @@ const enterpriseCoachQuestions = [
         a: 'Full replacement',
         b: 'Clean rollout',
         c: 'Partial adoption',
-        d: 'Complete rejection',
         e: 'Rapid maturity',
-        f: 'Uniform practice',
         mmr: 400,
         tags: ['Scaling', 'Team Dynamics'],
         explanation: 'Most organisations adopting a scaled framework keep running a mix of old and new methods and take up ' +
@@ -119,9 +105,7 @@ const enterpriseCoachQuestions = [
         a: 'Too infrequent',
         b: 'Too coarse',
         c: 'Scales differ',
-        d: 'Data is late',
         e: 'Teams object',
-        f: 'Tooling lacks it',
         mmr: 400,
         tags: ['Measurement', 'Scaling'],
         explanation: 'A point is defined by the team that estimated it, so two teams\' velocities are numbers on different ' +
@@ -135,9 +119,7 @@ const enterpriseCoachQuestions = [
         a: 'Upfront planning',
         b: 'Tooling choice',
         c: 'Management support',
-        d: 'Team size',
         e: 'Framework brand',
-        f: 'Contract structure',
         mmr: 400,
         tags: ['Scaling', 'Delivery'],
         explanation: 'The most salient success factors for large-scale agile transformation are management support, ' +
@@ -151,9 +133,7 @@ const enterpriseCoachQuestions = [
         a: 'Daily standups',
         b: 'Backlog refinement',
         c: 'Technical excellence',
-        d: 'Sprint reviews',
         e: 'Estimation sessions',
-        f: 'Stakeholder demos',
         mmr: 400,
         tags: ['Delivery', 'Scaling'],
         explanation: 'Adopting agile principles relates significantly to project success, and regular delivery and ' +

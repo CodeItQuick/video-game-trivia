@@ -15,7 +15,7 @@ Take a flag near the boundary as a prompt to look, not a verdict. If `c` cannot 
 
 **Confirmed baseline:** running `scripts/answer-length-stats.mjs` against this repo's own `software_testing_questions/*.ts` files showed `c` and `d` averaging 2x the word count of the wrong answers, with every question flagged. This is the default failure mode, so assume it's present until measured otherwise.
 
-**Answer format:** a question offers exactly four answers: `a`, `b`, `c` and `e`, shuffled. `c` is the only correct one. There is no partial credit. Fields `d` and `f` are still present in the bank files but are never displayed or scored; they are pending deletion, so do not spend effort on them.
+**Answer format:** a question carries exactly four answers: `a`, `b`, `c` and `e`, shuffled before display. `c` is the only correct one. There is no partial credit.
 
 **Explanation field:** a question may also carry an optional `explanation`, one short paragraph saying why `c` is correct and why the other three are not. It is shown after the player answers, right or wrong. It is optional per question, so a bank without it behaves exactly as before. When you write or revise one, the two Hard Constraints below apply to it as they do to any other text, and keep it out of the length comparison: it is prose, not an option.
 
@@ -103,7 +103,7 @@ The failure mode this form actually has is **two options that mean the same thin
 
 1. **Two answer shapes only.** *Next move* — the answer is a 1-3 word action. *Calibration* — the answer is a magnitude. Both still measure how far a belief sits from the research findings, which prose distractors used to carry.
 2. **Never a pure vocabulary item.** "Which term is this?" is what the short form degrades into if unwatched. Symptom-to-cause is allowed only when all six cause names are genuinely disjoint. "Shared state" and "Order dependence" are not.
-3. **All six options share a shape.** All actions, or all magnitudes. `d` and `f` are never displayed, but they rotate into future edits, so they get the same care as the four that ship.
+3. **All four options share a shape.** All actions, or all magnitudes.
 4. **No two options collapse.** A shared head noun is fine and wanted — "False positive" / "False negative" is parallelism. What is banned is two options whose *differing* words are synonyms.
 5. **The scenario lives in `setup`, never in the stem.** A stem under eight words with no `setup` has no referent at all.
 
@@ -130,11 +130,9 @@ Scenario into `setup`, one sentence into `question`. The stem must be **distinct
 from every other stem in the area**: `scripts/generate-citations.mjs` throws when
 two questions share a byte-identical stem, and short generic stems collide easily.
 
-### 3. Rewrite all six options
+### 3. Rewrite all four options
 
-1-3 words, in one of the two shapes from Rule 1. Author `d` and `f` with the same
-care as the displayed four; they are never shown, but they rotate into later
-edits, so a synonym parked in `d` is a defect waiting to surface.
+1-3 words, in one of the two shapes from Rule 1.
 
 ### 4. Rewrite `explanation` from the keyed claim
 
@@ -231,7 +229,7 @@ invitation to improve it.
 
 **Reword** — the scenario survives being retold in 22 words, and the answer is
 still one thing after the options shrink to three words. Split into `setup` plus
-a one-sentence stem, then rewrite all six options.
+a one-sentence stem, then rewrite all four options.
 
 **Replace** — overwrite the index with a new question. Any one of these is enough:
 
@@ -360,7 +358,7 @@ Each pass, pick 2-3 dimensions with the worst signal in the file. Don't try to f
 4. **Verify.** Re-run the length-stats script; confirm the flagged count dropped. Cold-read a sample again.
 5. **Repeat** for the next dimension set or move to the next file. Two to three passes per file is normal, since one giant pass tends to under-fix everything.
 6. If a question carries an `explanation`, re-read it against the revised answers. A rewrite that changes what `c` says leaves a stale explanation behind, which is worse than none.
-7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (still needs `a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`; `d` and `f` are optional).
+7. After all files in a directory are done, run this repo's standard domain check: `cd domain && npm test -- --run && npm run build && npm run lint` to confirm nothing broke the `RawQuestion` shape (`a`, `b`, `c`, `e`, `mmr`, and `tags.length >= 2`).
 8. **Stop.** Report the gate counts before and after, and the dimensions you fixed. Report any question you judged unfixable inside its current shape, and why, rather than contorting it to pass a gate. **Do not open a second bank file.** The default outcome of this skill is one revised file with its gates re-run, and nothing else.
 
 ## Common Mistakes

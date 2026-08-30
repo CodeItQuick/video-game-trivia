@@ -7,9 +7,7 @@ const uiDeveloperQuestions = [
         a: 'Default margin',
         b: 'Parent rounding',
         c: 'Content box',
-        d: 'Border box',
         e: 'Inherited sizing',
-        f: 'Doubled padding',
         mmr: 250,
         tags: ['CSS', 'Fundamentals'],
         explanation: 'Under the default box-sizing of content-box, width sets the content area only, so padding and border are ' +
@@ -23,9 +21,7 @@ const uiDeveloperQuestions = [
         a: 'Hidden default',
         b: 'Flex override',
         c: 'Inline display',
-        d: 'Block override',
         e: 'Deprecated element',
-        f: 'Viewport sizing',
         mmr: 250,
         tags: ['CSS', 'Layout'],
         explanation: 'A span is display inline by default, and an inline box flows within a line of text, so it takes its size ' +
@@ -39,9 +35,7 @@ const uiDeveloperQuestions = [
         a: 'Nothing measurable',
         b: 'File size',
         c: 'Conveyed structure',
-        d: 'Landmark navigation',
         e: 'Lint compliance',
-        f: 'Behaviour separation',
         mmr: 250,
         tags: ['HTML', 'Accessibility', 'Semantics'],
         explanation: 'A div and a span carry no meaning, so a page built from them alone renders the same but conveys nothing ' +
@@ -55,9 +49,7 @@ const uiDeveloperQuestions = [
         a: 'Hover tooltip',
         b: 'Fallback URL',
         c: 'Text alternative',
-        d: 'Accessible name',
         e: 'Outline entry',
-        f: 'Caption text',
         mmr: 250,
         tags: ['Accessibility', 'HTML'],
         explanation: 'The alt attribute is the text that stands in for the image: a screen reader announces it, and a browser ' +
@@ -71,9 +63,7 @@ const uiDeveloperQuestions = [
         a: 'Earlier position',
         b: 'File timestamps',
         c: 'Higher specificity',
-        d: 'ID selector',
         e: 'Component scoping',
-        f: 'Parent inheritance',
         mmr: 250,
         tags: ['CSS', 'Fundamentals'],
         explanation: 'The cascade compares specificity before it compares source order, so a more specific selector wins no ' +
@@ -87,9 +77,7 @@ const uiDeveloperQuestions = [
         a: 'String comparison',
         b: 'Stricter matching',
         c: 'Undefined coercion',
-        d: 'Intentional choice',
         e: 'Assignment mistake',
-        f: 'Deprecated operator',
         mmr: 250,
         tags: ['JavaScript', 'Fundamentals'],
         explanation: 'Loose equality against null also matches undefined, so this check catches both. That is often exactly ' +
@@ -103,9 +91,7 @@ const uiDeveloperQuestions = [
         a: 'JavaScript runtime',
         b: 'CSS specification',
         c: 'Live node tree',
-        d: 'Object tree',
         e: 'Virtual copy',
-        f: 'Security model',
         mmr: 250,
         tags: ['JavaScript', 'Browser', 'DOM'],
         explanation: 'The Document Object Model is the tree of nodes the browser builds from your HTML, and it is live: change ' +
@@ -120,9 +106,7 @@ const uiDeveloperQuestions = [
         a: 'Duplicate pages',
         b: 'Deferred images',
         c: 'Adaptive layout',
-        d: 'Fluid grids',
         e: 'Re-rendering framework',
-        f: 'Browser scaling',
         mmr: 250,
         tags: ['CSS', 'Responsive Design'],
         explanation: 'One codebase whose layout responds to the width available serves every screen, using fluid sizing and ' +
@@ -137,9 +121,7 @@ const uiDeveloperQuestions = [
         a: 'Class listening',
         b: 'Conditional fetching',
         c: 'Conditional styling',
-        d: 'At-rule wrapper',
         e: 'Property selector',
-        f: 'Build plugin',
         mmr: 250,
         tags: ['CSS', 'Responsive Design'],
         explanation: 'A media query is an at-rule that wraps a block of styles in a condition about the viewport or the device, ' +
@@ -153,9 +135,7 @@ const uiDeveloperQuestions = [
         a: 'Full re-initialisation',
         b: 'Origin restriction',
         c: 'Parent listener',
-        d: 'Event delegation',
         e: 'Component dispatch',
-        f: 'Handler queueing',
         mmr: 250,
         tags: ['JavaScript', 'DOM', 'Events'],
         explanation: 'A listener is attached to an element that exists at the time, so rows created later never get one. ' +

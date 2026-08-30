@@ -7,9 +7,7 @@ const scrumMasterQuestions = [
         a: 'Higher throughput',
         b: 'Fewer meetings',
         c: 'Visible queues',
-        d: 'Earlier finishing',
         e: 'Shorter sprints',
-        f: 'Better estimates',
         mmr: 300,
         tags: ['Kanban', 'Flow'],
         explanation: 'A limit caps what each stage may hold, so work piles up where it is stuck and the queue becomes ' +
@@ -23,9 +21,7 @@ const scrumMasterQuestions = [
         a: 'More discussion',
         b: 'Manager arbitration',
         c: 'Simultaneous reveal',
-        d: 'Historical averages',
         e: 'Longer sessions',
-        f: 'Written justifications',
         mmr: 300,
         tags: ['Estimation', 'Facilitation'],
         explanation: 'Planning poker exists to stop exactly this: everyone commits privately and reveals at once, so the ' +
@@ -39,9 +35,7 @@ const scrumMasterQuestions = [
         a: 'Cycle time',
         b: 'Throughput',
         c: 'Lead time',
-        d: 'Velocity',
         e: 'Takt time',
-        f: 'Touch time',
         mmr: 300,
         tags: ['Flow', 'Measurement'],
         explanation: 'Cycle time starts when work begins. Lead time starts when the customer asks, so it includes the ' +
@@ -55,9 +49,7 @@ const scrumMasterQuestions = [
         a: 'Deployment frequency',
         b: 'Lead time',
         c: 'Team velocity',
-        d: 'Change failure rate',
         e: 'Time to restore',
-        f: 'Pipeline duration',
         mmr: 300,
         tags: ['Measurement', 'Delivery'],
         explanation: 'The four are deployment frequency, lead time for changes, change failure rate and time to restore ' +
@@ -71,9 +63,7 @@ const scrumMasterQuestions = [
         a: 'Work went quickly',
         b: 'Estimates ran low',
         c: 'Nothing finished early',
-        d: 'Everyone was blocked',
         e: 'Scope was cut',
-        f: 'Sprint ran short',
         mmr: 300,
         tags: ['Scrum', 'Measurement'],
         explanation: 'A burndown falls when work reaches done, so a flat line means everything was in progress and nothing ' +
@@ -87,9 +77,7 @@ const scrumMasterQuestions = [
         a: 'The method chosen',
         b: 'The tool chosen',
         c: 'The practices chosen',
-        d: 'The team size',
         e: 'The cadence chosen',
-        f: 'The board layout',
         mmr: 300,
         tags: ['Kanban', 'Agile Principles'],
         explanation: 'No development method guarantees or prevents agility. Which practices a team selects affects the ' +
@@ -103,9 +91,7 @@ const scrumMasterQuestions = [
         a: 'Longer sessions',
         b: 'More actions',
         c: 'Owners and follow-up',
-        d: 'External facilitator',
         e: 'Anonymous input',
-        f: 'Manager attendance',
         mmr: 300,
         tags: ['Retrospectives', 'Facilitation'],
         explanation: 'Retrospectives measurably improve process when the action items are given owners and revisited, ' +
@@ -119,9 +105,7 @@ const scrumMasterQuestions = [
         a: 'A story point',
         b: 'A sprint label',
         c: 'A testable criterion',
-        d: 'An assigned owner',
         e: 'A due date',
-        f: 'A component tag',
         mmr: 300,
         tags: ['Requirements', 'Scrum'],
         explanation: 'There is no concrete user, no real goal and nothing that would let anyone agree it was finished. ' +
@@ -135,9 +119,7 @@ const scrumMasterQuestions = [
         a: 'Planning length',
         b: 'Team size',
         c: 'Backlog refinement',
-        d: 'Tooling',
         e: 'Estimation training',
-        f: 'Sprint length',
         mmr: 300,
         tags: ['Scrum', 'Requirements'],
         explanation: 'Planning is where unclear items surface, not where they should be resolved. Refinement is the ' +
@@ -151,9 +133,7 @@ const scrumMasterQuestions = [
         a: 'Tools over people',
         b: 'Documents over software',
         c: 'People over process',
-        d: 'Contracts over collaboration',
         e: 'Plans over change',
-        f: 'Process over outcomes',
         mmr: 300,
         tags: ['Agile Principles', 'Fundamentals'],
         explanation: 'The four values are individuals and interactions over processes and tools, working software over ' +

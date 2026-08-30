@@ -10,9 +10,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Its type',
         b: 'Its scope',
         c: 'Its intent',
-        d: 'Its units',
         e: 'Its owner',
-        f: 'Its lifetime',
         mmr: 200,
         tags: ['Clean Code', 'Naming', 'Readability'],
         explanation: 'The book opens with intention-revealing names: a name should answer why the thing exists, what it ' +
@@ -27,9 +25,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Faster execution',
         b: 'Fewer arguments',
         c: 'Easier comprehension',
-        d: 'Less duplication',
         e: 'Smaller binaries',
-        f: 'Simpler deployment',
         mmr: 200,
         tags: ['Clean Code', 'Functions', 'Readability'],
         explanation: 'The book is emphatic here: functions should be small, then smaller than that, and should do one ' +
@@ -44,9 +40,7 @@ const cleanCodePractitionerQuestions = [
         a: 'A design smell',
         b: 'A maintenance cost',
         c: 'A failure',
-        d: 'A last resort',
         e: 'A reader aid',
-        f: 'A review artifact',
         mmr: 200,
         tags: ['Clean Code', 'Comments', 'Readability'],
         explanation: 'The book treats a comment as a failure to express yourself in code, and says that the proper use of ' +
@@ -61,9 +55,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Single responsibility',
         b: 'Open closed',
         c: 'Law of Demeter',
-        d: 'Tell not ask',
         e: 'Dependency inversion',
-        f: 'Interface segregation',
         mmr: 200,
         tags: ['Clean Code', 'Design', 'Coupling'],
         explanation: 'The Law of Demeter says a method should call methods on its own object, its parameters, objects it ' +
@@ -78,9 +70,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Return null freely',
         b: 'Log and continue',
         c: 'Never return null',
-        d: 'Return empty collections',
         e: 'Document the contract',
-        f: 'Guard at entry',
         mmr: 200,
         tags: ['Clean Code', 'Error Handling', 'Design'],
         explanation: 'The book argues that returning null pushes a null check onto every caller, and that one missing ' +
@@ -95,9 +85,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Flag the module',
         b: 'File a ticket',
         c: 'Leave it cleaner',
-        d: 'Test the change',
         e: 'Ask the owner',
-        f: 'Note the debt',
         mmr: 200,
         tags: ['Clean Code', 'Refactoring', 'Process'],
         explanation: 'The Boy Scout Rule: leave the campground cleaner than you found it. The book claims continuous small ' +
@@ -112,9 +100,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Faster tests',
         b: 'Smaller binaries',
         c: 'Easier maintenance',
-        d: 'Fewer classes',
         e: 'Better performance',
-        f: 'Simpler naming',
         mmr: 200,
         tags: ['Clean Code', 'Design', 'SOLID'],
         explanation: 'This is the Single Responsibility Principle, and the book expects it to make a system easier to ' +
@@ -129,9 +115,7 @@ const cleanCodePractitionerQuestions = [
         a: 'The private helpers',
         b: 'The imports only',
         c: 'The broad concepts',
-        d: 'The longest functions',
         e: 'The recent changes',
-        f: 'The public fields',
         mmr: 200,
         tags: ['Clean Code', 'Formatting', 'Readability'],
         explanation: 'The newspaper metaphor asks for the highest level of abstraction at the top of the file and the ' +
@@ -146,9 +130,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Add explaining comments',
         b: 'Split into classes',
         c: 'Extract nested blocks',
-        d: 'Invert the conditions',
         e: 'Rename the variables',
-        f: 'Introduce polymorphism',
         mmr: 200,
         tags: ['Clean Code', 'Functions', 'Readability'],
         explanation: 'The book says the blocks inside control statements should be one line long, and that line should be ' +
@@ -163,9 +145,7 @@ const cleanCodePractitionerQuestions = [
         a: 'Long functions',
         b: 'Deep inheritance',
         c: 'Duplication',
-        d: 'Global state',
         e: 'Missing tests',
-        f: 'Large classes',
         mmr: 200,
         tags: ['Clean Code', 'Design', 'Duplication'],
         explanation: 'The book names duplication as the primary enemy of a well-designed system, on the grounds that every ' +

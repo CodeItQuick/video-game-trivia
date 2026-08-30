@@ -7,9 +7,7 @@ const midTesterQuestions = [
         a: 'Faster to run',
         b: 'Largely unchanged',
         c: 'Welded to internals',
-        d: 'Cheaper to maintain',
         e: 'More reliable overall',
-        f: 'Slower to run',
         mmr: 300,
         tags: ['Test Doubles', 'Mocking'],
         explanation: 'Mocking increases coupling between test and production code. A mock introduced with a test persists for that ' +
@@ -24,9 +22,7 @@ const midTesterQuestions = [
         a: 'Large quality gain',
         b: 'Large productivity gain',
         c: 'Small quality gain',
-        d: 'Zero measurable effect',
         e: 'Small productivity loss',
-        f: 'Large quality loss',
         mmr: 300,
         tags: ['TDD', 'Test Strategy'],
         explanation: 'Across the accumulated studies test-driven development has a small positive effect on external quality and ' +
@@ -40,9 +36,7 @@ const midTesterQuestions = [
         a: 'Guaranteed isolation',
         b: 'Faster feedback',
         c: 'New test smells',
-        d: 'Fewer flaky tests',
         e: 'Better coverage',
-        f: 'Simpler assertions',
         mmr: 300,
         tags: ['Test Doubles', 'Mocking'],
         explanation: 'Test doubles are test code, and like any test code they can carry smells and outright mistakes of their own. ' +
@@ -56,9 +50,7 @@ const midTesterQuestions = [
         a: 'Around 10%',
         b: 'Around 25%',
         c: 'Around 86%',
-        d: 'Around 50%',
         e: 'Around 95%',
-        f: 'Around 5%',
         mmr: 300,
         tags: ['Test Smells', 'Test Design'],
         explanation: 'Test smells are highly prevalent: around 86% of JUnit test classes carry at least one, so a duplicated test ' +
@@ -72,9 +64,7 @@ const midTesterQuestions = [
         a: 'Framework bugs',
         b: 'Machine load',
         c: 'Async waits',
-        d: 'Order dependency',
         e: 'Recent merges',
-        f: 'Compiler settings',
         mmr: 300,
         tags: ['Test Reliability', 'Flaky Tests'],
         explanation: 'Flakiness is pervasive across ecosystems and is dominated by a small number of root causes: waiting on async ' +
@@ -88,9 +78,7 @@ const midTesterQuestions = [
         a: 'During later edits',
         b: 'During code review',
         c: 'At first commit',
-        d: 'During refactoring',
         e: 'At release time',
-        f: 'During merges',
         mmr: 300,
         tags: ['Test Smells', 'Test Structure'],
         explanation: 'Test smells are usually there from the moment the test code is first committed, and they survive a long time ' +
@@ -104,9 +92,7 @@ const midTesterQuestions = [
         a: 'Bottom-up integration',
         b: 'Big-bang integration',
         c: 'Top-down integration',
-        d: 'Sandwich integration',
         e: 'Random integration',
-        f: 'Threaded integration',
         mmr: 300,
         tags: ['Integration Testing', 'Test Strategy'],
         explanation: 'Integration strategy does affect defect detection, and top-down integration corrected the most defects of the ' +
@@ -120,9 +106,7 @@ const midTesterQuestions = [
         a: 'Assertion count',
         b: 'Test age',
         c: 'Execution time',
-        d: 'Author count',
         e: 'File size',
-        f: 'Mock count',
         mmr: 300,
         tags: ['Flaky Tests', 'Test Reliability'],
         explanation: 'Average test execution time is the test characteristic most strongly correlated with flakiness rate, and ' +
@@ -136,9 +120,7 @@ const midTesterQuestions = [
         a: 'About half',
         b: 'About three quarters',
         c: 'About a quarter',
-        d: 'Almost none',
         e: 'Nearly all',
-        f: 'About two thirds',
         mmr: 300,
         tags: ['Test Strategy', 'Fundamentals'],
         explanation: 'Developers substantially over-estimate how much they test. Asked, they say about half their time; measured, it ' +
@@ -152,9 +134,7 @@ const midTesterQuestions = [
         a: 'Cheaper execution',
         b: 'Tool defaults',
         c: 'Higher defect yield',
-        d: 'Program dependence',
         e: 'Style requirements',
-        f: 'Historical habit',
         mmr: 300,
         tags: ['Test Design', 'Edge Cases'],
         explanation: 'Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random ' +

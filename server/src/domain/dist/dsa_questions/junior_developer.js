@@ -7,9 +7,7 @@ const juniorDeveloperQuestions = [
         a: 'About nothing',
         b: 'About a tenth',
         c: 'Over half',
-        d: 'About a fifth',
         e: 'About a quarter',
-        f: 'About a third',
         mmr: 250,
         tags: ['Interviewing', 'Assessment'],
         explanation: 'In a randomised trial comparing a private whiteboard against one with an interviewer watching, ' +
@@ -23,9 +21,7 @@ const juniorDeveloperQuestions = [
         a: 'A queue',
         b: 'A heap',
         c: 'A stack',
-        d: 'A set',
         e: 'A tree',
-        f: 'A ring buffer',
         mmr: 250,
         tags: ['Data Structures', 'Fundamentals'],
         explanation: 'Undo is last in, first out, which is exactly what a stack gives you: the action you push most ' +
@@ -39,9 +35,7 @@ const juniorDeveloperQuestions = [
         a: 'The parameters',
         b: 'The return type',
         c: 'The base case',
-        d: 'The recursion',
         e: 'The variables',
-        f: 'The call order',
         mmr: 250,
         tags: ['Recursion', 'Fundamentals'],
         explanation: 'Recognising the base case is the specific difficulty the research isolates. Learners write ' +
@@ -55,9 +49,7 @@ const juniorDeveloperQuestions = [
         a: 'A linked list',
         b: 'A skip list',
         c: 'An array',
-        d: 'A tree',
         e: 'A hash map',
-        f: 'A deque',
         mmr: 250,
         tags: ['Data Structures', 'Performance'],
         explanation: 'The linked list has the better insertion complexity and usually loses anyway. Array-based lists ' +
@@ -72,9 +64,7 @@ const juniorDeveloperQuestions = [
         a: 'A sorted list',
         b: 'A hash map',
         c: 'A heap',
-        d: 'A stack',
         e: 'A queue',
-        f: 'A plain array',
         mmr: 250,
         tags: ['Data Structures', 'Fundamentals'],
         explanation: 'A heap keeps the smallest element available at the root while letting you add new work cheaply, ' +
@@ -88,9 +78,7 @@ const juniorDeveloperQuestions = [
         a: 'Result caching',
         b: 'Prior indexing',
         c: 'Halving each step',
-        d: 'Hash lookup',
         e: 'Parallel scanning',
-        f: 'Sequential scanning',
         mmr: 250,
         tags: ['Algorithms', 'Fundamentals'],
         explanation: 'Each comparison rules out half of what is left, so a million records take about twenty steps ' +
@@ -104,9 +92,7 @@ const juniorDeveloperQuestions = [
         a: 'Still constant',
         b: 'Logarithmic',
         c: 'Linear',
-        d: 'Quadratic',
         e: 'Faster',
-        f: 'Exponential',
         mmr: 250,
         tags: ['Data Structures', 'Performance'],
         explanation: 'With every key in one bucket the table degenerates into a single list, so finding a key means ' +
@@ -120,9 +106,7 @@ const juniorDeveloperQuestions = [
         a: 'Depth-first',
         b: 'Random walk',
         c: 'Breadth-first',
-        d: 'Greedy descent',
         e: 'Backtracking',
-        f: 'Iterative deepening',
         mmr: 250,
         tags: ['Algorithms', 'Graphs'],
         explanation: 'Exploring every position one move away, then every position two moves away, means the first ' +
@@ -136,9 +120,7 @@ const juniorDeveloperQuestions = [
         a: 'A single call',
         b: 'A loop instead',
         c: 'Two recursive calls',
-        d: 'A tail call',
         e: 'A helper function',
-        f: 'An early return',
         mmr: 250,
         tags: ['Recursion', 'Learning'],
         explanation: 'Tasks with more than one recursive call are markedly harder for novices than tasks with one, ' +
@@ -152,9 +134,7 @@ const juniorDeveloperQuestions = [
         a: 'Constant',
         b: 'Logarithmic',
         c: 'Linear',
-        d: 'Quadratic',
         e: 'Exponential',
-        f: 'Linearithmic',
         mmr: 250,
         tags: ['Complexity', 'Fundamentals'],
         explanation: 'Doubling the input and doubling the time is the definition of linear growth. Constant time would ' +

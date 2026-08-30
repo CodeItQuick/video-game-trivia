@@ -7,9 +7,7 @@ const juniorTesterQuestions = [
         a: 'Assertion count',
         b: 'Dependency isolation',
         c: 'Phase boundaries',
-        d: 'Section tidiness',
         e: 'Execution speed',
-        f: 'Naming discipline',
         mmr: 250,
         tags: ['Unit Testing', 'Test Structure'],
         explanation: 'Arrange-Act-Assert names the three phases a test already has and puts a visible boundary between them, so a ' +
@@ -23,9 +21,7 @@ const juniorTesterQuestions = [
         a: 'Unit test',
         b: 'Smoke test',
         c: 'Integration test',
-        d: 'System test',
         e: 'Contract test',
-        f: 'Acceptance test',
         mmr: 250,
         tags: ['Unit Testing', 'Fundamentals'],
         explanation: 'A unit test is defined by isolation, not by speed and not by who owns the dependencies. This one starts a ' +
@@ -39,9 +35,7 @@ const juniorTesterQuestions = [
         a: 'Runner bug',
         b: 'Timing jitter',
         c: 'Leftover data',
-        d: 'Overlapping assertions',
         e: 'Duplicate coverage',
-        f: 'Missing dependency',
         mmr: 250,
         tags: ['Test Design', 'Fundamentals'],
         explanation: 'Passing alone and failing after another test is the signature of shared state: the first test leaves behind ' +
@@ -55,9 +49,7 @@ const juniorTesterQuestions = [
         a: 'Defects prevented',
         b: 'Assertions written',
         c: 'Lines executed',
-        d: 'Branches taken',
         e: 'Requirements met',
-        f: 'Bugs fixed',
         mmr: 250,
         tags: ['Code Coverage', 'Fundamentals'],
         explanation: 'Coverage counts which lines the suite ran, and running a line proves nothing about whether the test checked ' +
@@ -71,9 +63,7 @@ const juniorTesterQuestions = [
         a: 'False negative',
         b: 'Silent failure',
         c: 'False positive',
-        d: 'Regression',
         e: 'Broken build',
-        f: 'Escaped defect',
         mmr: 250,
         tags: ['Test Reliability', 'Fundamentals'],
         explanation: 'A test that fails while the code is correct is a false positive: the alarm is real, the defect is not. A ' +
@@ -87,9 +77,7 @@ const juniorTesterQuestions = [
         a: 'Close agreement',
         b: 'Gradual convergence',
         c: 'Rare agreement',
-        d: 'Perfect inversion',
         e: 'Exact proportions',
-        f: 'Universal adoption',
         mmr: 250,
         tags: ['Testing Pyramid', 'Test Strategy'],
         explanation: 'Studies of real projects find their suites do not hold the proportions the pyramid prescribes, and the ' +
@@ -103,9 +91,7 @@ const juniorTesterQuestions = [
         a: 'Public contract',
         b: 'Observable output',
         c: 'Internal structure',
-        d: 'Naming convention',
         e: 'Runtime performance',
-        f: 'Compiler warnings',
         mmr: 250,
         tags: ['Test Design', 'Refactoring'],
         explanation: 'The feature behaves exactly as before, so the only thing that changed is the shape of the code inside. A ' +
@@ -119,9 +105,7 @@ const juniorTesterQuestions = [
         a: 'Coverage report',
         b: 'Generated double',
         c: 'Starting state',
-        d: 'Saved output',
         e: 'Final assertion',
-        f: 'Runner plugin',
         mmr: 250,
         tags: ['Test Structure', 'Fundamentals'],
         explanation: 'A fixture is the known starting state a test is handed: the rows, objects or configuration that exist before ' +
@@ -134,9 +118,7 @@ const juniorTesterQuestions = [
         a: 'Wrong output',
         b: 'Slow execution',
         c: 'Thrown exception',
-        d: 'Null return',
         e: 'Compile error',
-        f: 'Missing description',
         mmr: 250,
         tags: ['Fundamentals', 'Assertions'],
         explanation: 'A test with no check has no way to report a wrong result, so the only thing that can fail it is the code ' +
@@ -149,9 +131,7 @@ const juniorTesterQuestions = [
         a: 'Deeper review',
         b: 'Faster pipeline',
         c: 'Regression test',
-        d: 'Rollback plan',
         e: 'Release checklist',
-        f: 'Pairing session',
         mmr: 250,
         tags: ['Test Strategy', 'Fundamentals'],
         explanation: 'A regression test is written for one specific past bug and runs on every change, so the moment that ' +

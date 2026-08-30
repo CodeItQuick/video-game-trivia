@@ -5,9 +5,7 @@ const seniorFrontendQuestions = [
         a: 'Frame dispatch',
         b: 'Garbage collection',
         c: 'Forced reflow',
-        d: 'Batched writes',
         e: 'Stylesheet reparse',
-        f: 'Animation restart',
         mmr: 350,
         tags: ['Browser', 'Performance', 'Rendering'],
         explanation: 'The browser batches style writes and flushes them lazily. Reading a geometric property like offsetWidth ' +
@@ -21,9 +19,7 @@ const seniorFrontendQuestions = [
         a: 'Per-class output',
         b: 'Media-split CSS',
         c: 'Route-based chunks',
-        d: 'Vendor chunk',
         e: 'Separate build targets',
-        f: 'Minification pass',
         mmr: 350,
         tags: ['Performance', 'Build Tools'],
         explanation: 'Splitting the bundle along route boundaries means the login page downloads only its own chunk, and the ' +
@@ -38,9 +34,7 @@ const seniorFrontendQuestions = [
         a: 'Unrelated metrics',
         b: 'DevTools-only collection',
         c: 'Real-world conditions',
-        d: 'Cached results',
         e: 'Lighthouse aggregate',
-        f: 'Stricter budget',
         mmr: 350,
         tags: ['Performance', 'Core Web Vitals'],
         explanation: 'A lab run is one synthetic device on one throttled connection with no advertising, no consent banner and ' +
@@ -55,9 +49,7 @@ const seniorFrontendQuestions = [
         a: 'Virtual DOM',
         b: 'Cascade polyfill',
         c: 'Shadow DOM',
-        d: 'Iframe embedding',
         e: 'Inheritance blocking',
-        f: 'Render caching',
         mmr: 350,
         tags: ['Web Components', 'Browser', 'CSS'],
         explanation: 'A shadow root gives the widget its own style tree. Selectors written outside cannot reach into it, and ' +
@@ -72,9 +64,7 @@ const seniorFrontendQuestions = [
         a: 'Duplicate installs',
         b: 'Retained CSS',
         c: 'CommonJS exports',
-        d: 'Minifier settings',
         e: 'Lazy evaluation',
-        f: 'Inlined helper',
         mmr: 350,
         tags: ['Build Tools', 'Performance', 'JavaScript'],
         explanation: 'Tree shaking works by reading the import and export statements statically, before anything runs. A ' +
@@ -89,9 +79,7 @@ const seniorFrontendQuestions = [
         a: 'Worker output',
         b: 'Node error',
         c: 'Empty shell',
-        d: 'Rendered markup',
         e: 'Stale cache',
-        f: 'Framework warning',
         mmr: 350,
         tags: ['Rendering', 'Performance', 'Frameworks'],
         explanation: 'A client-rendered app returns an almost empty HTML document with a script tag, and the content only ' +
@@ -105,9 +93,7 @@ const seniorFrontendQuestions = [
         a: 'Keyframe definitions',
         b: 'Declarative handlers',
         c: 'Roles and states',
-        d: 'Style hooks',
         e: 'Tab ordering',
-        f: 'Search metadata',
         mmr: 350,
         tags: ['Accessibility', 'ARIA', 'HTML'],
         explanation: 'A div-based dropdown looks like a dropdown and announces as nothing. ARIA supplies the role that says ' +
@@ -121,9 +107,7 @@ const seniorFrontendQuestions = [
         a: 'Web Worker',
         b: 'Server prerendering',
         c: 'Service Worker',
-        d: 'Local database',
         e: 'Off-thread scripts',
-        f: 'State persistence',
         mmr: 350,
         tags: ['Browser', 'Web APIs', 'PWA'],
         explanation: 'A service worker sits between the page and the network as a proxy the site installs. It intercepts each ' +
@@ -137,9 +121,7 @@ const seniorFrontendQuestions = [
         a: 'Overflow rules',
         b: 'Scoped styles',
         c: 'CSS containment',
-        d: 'Transform hint',
         e: 'Variable isolation',
-        f: 'Paint batching',
         mmr: 350,
         tags: ['CSS', 'Performance', 'Rendering'],
         explanation: 'The contain property promises the browser that a subtree is independent, so a change inside it cannot ' +
@@ -154,9 +136,7 @@ const seniorFrontendQuestions = [
         a: 'Promise all',
         b: 'Promise race',
         c: 'Promise allSettled',
-        d: 'Promise any',
         e: 'Sequential awaits',
-        f: 'Caught all',
         mmr: 350,
         tags: ['JavaScript', 'Async', 'Promises'],
         explanation: 'allSettled waits for every promise and reports each outcome separately, so five widgets render and the ' +

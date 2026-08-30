@@ -109,8 +109,7 @@ class Game {
             question[1] || '',
             question[2] || '',
             question[3] || '',
-            question[4] || '',
-            ...(this.questioner.getAnswerCount() === 6 ? [question[5] || '', question[6] || ''] : [])
+            question[4] || ''
         ];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);

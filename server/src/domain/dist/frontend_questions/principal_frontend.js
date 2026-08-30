@@ -7,9 +7,7 @@ const principalFrontendQuestions = [
         a: 'Nearly all',
         b: 'About four fifths',
         c: 'About one third',
-        d: 'All of them',
         e: 'Almost none',
-        f: 'About two thirds',
         mmr: 400,
         tags: ['Accessibility', 'WCAG', 'Testing'],
         explanation: 'Measurement across several tools puts completeness between 14% and 38% of the success criteria, and ' +
@@ -23,9 +21,7 @@ const principalFrontendQuestions = [
         a: 'Pick one tool',
         b: 'Average the counts',
         c: 'Combine both tools',
-        d: 'Rescan after changes',
         e: 'Escalate to vendors',
-        f: 'Sample one page',
         mmr: 400,
         tags: ['Accessibility', 'Testing', 'Tooling'],
         explanation: 'Four independent comparisons found tools disagreeing on the same page, and in none of them was a ' +
@@ -39,9 +35,7 @@ const principalFrontendQuestions = [
         a: 'Full conformance',
         b: 'Keyboard navigation',
         c: 'Missing alt text',
-        d: 'Screen reader flow',
         e: 'Legal exposure',
-        f: 'Colour contrast',
         mmr: 400,
         tags: ['Accessibility', 'WCAG', 'Tooling'],
         explanation: 'Four evaluations agree on both halves of this. Overlays do fix a narrow class of failures, mainly ' +
@@ -55,9 +49,7 @@ const principalFrontendQuestions = [
         a: 'Stricter thresholds',
         b: 'More scan tools',
         c: 'Testing with users',
-        d: 'Expert inspection',
         e: 'Longer scan runs',
-        f: 'Manual code review',
         mmr: 400,
         tags: ['Accessibility', 'Testing', 'Process'],
         explanation: 'A meta-analysis over 38 studies puts automated coverage under 40% of accessibility problem types on ' +
@@ -71,9 +63,7 @@ const principalFrontendQuestions = [
         a: 'Very rare',
         b: 'About one fifth',
         c: 'Most criteria',
-        d: 'Universal disagreement',
         e: 'About one third',
-        f: 'Only edge cases',
         mmr: 400,
         tags: ['Accessibility', 'WCAG', 'Process'],
         explanation: 'In one study, 65% of the success criteria failed to reach 80% agreement between evaluators, and 86% ' +
@@ -87,9 +77,7 @@ const principalFrontendQuestions = [
         a: 'The exact figure',
         b: 'The revenue model',
         c: 'The direction only',
-        d: 'The measurement method',
         e: 'Nothing at all',
-        f: 'The device split',
         mmr: 400,
         tags: ['Performance', 'Metrics', 'Business'],
         explanation: 'Longer load time costs conversion in every setting where it has been measured, so the direction is not ' +
@@ -103,9 +91,7 @@ const principalFrontendQuestions = [
         a: 'Server capacity',
         b: 'Cache warmth',
         c: 'Familiarity and device',
-        d: 'Journey stage',
         e: 'Bundle size',
-        f: 'Render order',
         mmr: 400,
         tags: ['Performance', 'Metrics', 'UX'],
         explanation: 'The cost of a given delay is moderated rather than uniform. Familiarity with the site, the breadth of ' +
@@ -119,9 +105,7 @@ const principalFrontendQuestions = [
         a: 'One second',
         b: 'Two seconds',
         c: 'Four seconds',
-        d: 'Eight seconds',
         e: 'Six seconds',
-        f: 'Ten seconds',
         mmr: 400,
         tags: ['Performance', 'UX', 'Metrics'],
         explanation: 'Performance and behavioural intentions stopped declining much beyond about four seconds, and attitudes ' +
@@ -135,9 +119,7 @@ const principalFrontendQuestions = [
         a: 'Real user speed',
         b: 'Server health',
         c: 'Little about mobile',
-        d: 'Desktop experience only',
         e: 'Correct budget setting',
-        f: 'Network capacity',
         mmr: 400,
         tags: ['Performance', 'Metrics', 'Mobile'],
         explanation: 'Quality-of-experience metrics designed for desktop do not estimate the mobile experience: metrics ' +
@@ -151,9 +133,7 @@ const principalFrontendQuestions = [
         a: 'Most issues',
         b: 'About half',
         c: 'Under a fifth',
-        d: 'About a third',
         e: 'No measurable effect',
-        f: 'Nearly all',
         mmr: 400,
         tags: ['Code Quality', 'Maintainability', 'JavaScript'],
         explanation: 'A causal-inference study on web applications put the contribution of code smells to issues, bugs and ' +

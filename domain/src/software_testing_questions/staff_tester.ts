@@ -5,9 +5,7 @@ const staffTesterQuestions = [
         a: 'Nothing whatsoever',
         b: 'Own end-to-end',
         c: 'Published expectations',
-        d: 'Recorded usage',
         e: 'Central specification',
-        f: 'Independent QA',
         mmr: 400,
         tags: ['Contract Testing', 'Test Strategy'],
         explanation: 'In a consumer-driven approach each consumer publishes what it actually uses, and your pipeline verifies ' +
@@ -23,9 +21,7 @@ const staffTesterQuestions = [
         a: 'Failure frequency',
         b: 'Faster machines',
         c: 'Shared causes',
-        d: 'Repeated runs',
         e: 'Blanket quarantine',
-        f: 'Higher retries',
         mmr: 400,
         tags: ['Flaky Tests', 'Test Reliability'],
         explanation: 'Flaky failures cluster rather than occurring independently. In one study of Java projects roughly three ' +
@@ -40,9 +36,7 @@ const staffTesterQuestions = [
         a: 'Hardware headroom',
         b: 'Team ownership',
         c: 'Failure causes',
-        d: 'Investigation cost',
         e: 'Noisiest tests',
-        f: 'Suite size',
         mmr: 400,
         tags: ['CI', 'Test Signal'],
         explanation: 'Most of what is red is not a defect in the code under test. Across a large set of projects a substantial ' +
@@ -58,9 +52,7 @@ const staffTesterQuestions = [
         a: 'Slower pipelines',
         b: 'Weaker coverage',
         c: 'Process-bound traces',
-        d: 'Missing tooling',
         e: 'Flaky results',
-        f: 'Higher cost',
         mmr: 400,
         tags: ['Microservices', 'Test Strategy'],
         explanation: 'End-to-end regression test selection works by recording which code each test executes, and those traces ' +
@@ -75,9 +67,7 @@ const staffTesterQuestions = [
         a: 'Bigger machines',
         b: 'Weekly runs',
         c: 'Cost-aware prioritisation',
-        d: 'Change-based selection',
         e: 'Deleting old tests',
-        f: 'Compiled language',
         mmr: 400,
         tags: ['CI', 'Test Strategy'],
         explanation: 'Parallel execution and test prioritisation are orthogonal optimisations that combine, and under parallel ' +
@@ -92,9 +82,7 @@ const staffTesterQuestions = [
         a: 'Exhaustive testing',
         b: 'Random inputs',
         c: 'Pairwise coverage',
-        d: 'Single-flag tests',
         e: 'Default states',
-        f: 'Longer soaks',
         mmr: 400,
         tags: ['Feature Flags', 'Test Strategy'],
         explanation: 'Each flag doubles the number of paths through the code, and this fault lives in a combination rather ' +
@@ -110,9 +98,7 @@ const staffTesterQuestions = [
         a: 'Bigger team',
         b: 'Lint scoring',
         c: 'Failure history',
-        d: 'Per-test metrics',
         e: 'Coverage data',
-        f: 'Fresh rewrite',
         mmr: 400,
         tags: ['Test Observability', 'Test Strategy'],
         explanation: 'The question cannot be answered because nothing records how each test has behaved over time. Once that ' +
@@ -127,9 +113,7 @@ const staffTesterQuestions = [
         a: 'Clock drift',
         b: 'Release schedule',
         c: 'Unfixed clock',
-        d: 'Date boundary',
         e: 'Random failure',
-        f: 'Wrong assertion',
         mmr: 400,
         tags: ['Test Reliability', 'Determinism'],
         explanation: 'The test reads the clock at the moment it runs, so its result depends on when it runs, and a 24 hour ' +
@@ -143,9 +127,7 @@ const staffTesterQuestions = [
         a: 'Settled positive',
         b: 'Settled negative',
         c: 'Genuinely disputed',
-        d: 'Methodologically confounded',
         e: 'Largely unstudied',
-        f: 'Universally rejected',
         mmr: 400,
         tags: ['Code Coverage', 'Test Quality'],
         explanation: 'Both teammates are reporting real results. Studies using real bugs in large systems have found ' +
@@ -160,9 +142,7 @@ const staffTesterQuestions = [
         a: 'Existing unit tests',
         b: 'Assigned team',
         c: 'Cross-team contracts',
-        d: 'Flow ownership',
         e: 'Service merge',
-        f: 'Shared dashboards',
         mmr: 400,
         tags: ['Microservices', 'Test Strategy'],
         explanation: 'Nobody owns the flow, so the work is coordination: contracts between the services so each knows what ' +

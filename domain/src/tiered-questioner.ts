@@ -11,7 +11,7 @@ export type {
 
 export type RawQuestion = {
     question: string;
-    a: string; b: string; c: string; d?: string; e: string; f?: string;
+    a: string; b: string; c: string; e: string;
     mmr?: number;
     tags?: string[];
     // Optional: why c is correct and why the others are not. Shown after answering.
@@ -39,8 +39,8 @@ export class TieredQuestioner implements IQuestioner {
 
     readonly totalQuestionsNeeded = 10;
 
-    // Original answer positions that reach the player: a, b, c, e.
-    // Position 2 (c) is the correct answer; d and f are authored but never offered.
+    // Original answer positions that reach the player: a, b, c, e. Position 2
+    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
     protected static readonly DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
 
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
@@ -92,7 +92,9 @@ export class TieredQuestioner implements IQuestioner {
     private loadQuestions(rawList: RawQuestion[], defaultMmr: number): Question[] {
         return rawList.map(raw => new Question(
             raw.question,
-            [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''],
+            // Slots 3 and 5 stay empty. Question holds a six-tuple because the
+            // Likert questioners fill all six; a tiered bank offers four.
+            [raw.a, raw.b, raw.c, '', raw.e, ''],
             raw.mmr ?? defaultMmr,
             raw.tags ?? [],
             raw.explanation ?? '',

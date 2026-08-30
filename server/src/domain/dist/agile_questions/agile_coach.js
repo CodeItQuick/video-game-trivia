@@ -7,9 +7,7 @@ const agileCoachQuestions = [
         a: 'Careful releases',
         b: 'Stable requirements',
         c: 'Large batches',
-        d: 'Low demand',
         e: 'Strong testing',
-        f: 'Mature process',
         mmr: 350,
         tags: ['Delivery', 'Flow'],
         explanation: 'Deploy frequency is a proxy for batch size. Three months of change arriving at once means more that ' +
@@ -23,9 +21,7 @@ const agileCoachQuestions = [
         a: 'Measurement error',
         b: 'Board lag',
         c: 'Different start points',
-        d: 'Weekend exclusion',
         e: 'Tool disagreement',
-        f: 'Deliberate gaming',
         mmr: 350,
         tags: ['Flow', 'Measurement'],
         explanation: 'Delivery lead time in the four-metric sense runs from commit to running in production. Board cycle ' +
@@ -39,9 +35,7 @@ const agileCoachQuestions = [
         a: 'More time',
         b: 'Smaller groups',
         c: 'Structured formats',
-        d: 'Anonymous notes',
         e: 'Senior facilitation',
-        f: 'Written agendas',
         mmr: 350,
         tags: ['Retrospectives', 'Facilitation'],
         explanation: 'Structured formats, including retrospective games and scaffolding that prompts people to justify a ' +
@@ -55,9 +49,7 @@ const agileCoachQuestions = [
         a: 'Promise convergence',
         b: 'Add a buffer',
         c: 'Fix one only',
-        d: 'Re-estimate monthly',
         e: 'Estimate in hours',
-        f: 'Add more people',
         mmr: 350,
         tags: ['Estimation', 'Delivery'],
         explanation: 'Fixing date and scope together leaves quality as the only variable that can move, and it is the one ' +
@@ -71,9 +63,7 @@ const agileCoachQuestions = [
         a: 'External blocker',
         b: 'Technical blocker',
         c: 'Behavioural pattern',
-        d: 'Process gap',
         e: 'Tooling gap',
-        f: 'Resourcing gap',
         mmr: 350,
         tags: ['Facilitation', 'Team Dynamics'],
         explanation: 'An impediment is something outside the team that blocks it and can be cleared by someone with the ' +
@@ -87,9 +77,7 @@ const agileCoachQuestions = [
         a: 'A fast stage',
         b: 'An idle stage',
         c: 'A bottleneck',
-        d: 'A staffing gap',
         e: 'A tooling fault',
-        f: 'A reporting error',
         mmr: 350,
         tags: ['Kanban', 'Flow'],
         explanation: 'The band grows because work arrives at that stage faster than it leaves, so the queue in front of it ' +
@@ -103,9 +91,7 @@ const agileCoachQuestions = [
         a: 'Uniformly strong',
         b: 'Rare, long outages',
         c: 'Frequent short outages',
-        d: 'Uniformly weak',
         e: 'Untrustworthy data',
-        f: 'Nothing meaningful',
         mmr: 350,
         tags: ['Delivery', 'Measurement'],
         explanation: 'They rarely break production and pay heavily when they do. The two measures answer different ' +
@@ -119,9 +105,7 @@ const agileCoachQuestions = [
         a: 'Accountability',
         b: 'Commitment',
         c: 'Trust',
-        d: 'Results',
         e: 'Conflict',
-        f: 'Process',
         mmr: 350,
         tags: ['Team Dynamics', 'Facilitation'],
         explanation: 'The model stacks: absence of trust makes people avoid conflict, avoided conflict produces weak ' +
@@ -135,9 +119,7 @@ const agileCoachQuestions = [
         a: 'Sprint goal',
         b: 'Story owner',
         c: 'Readiness criteria',
-        d: 'Done criteria',
         e: 'Risk register',
-        f: 'Capacity plan',
         mmr: 350,
         tags: ['Scrum', 'Requirements'],
         explanation: 'A Definition of Ready gates what may be pulled into a sprint at all, so an item nobody understands ' +
@@ -151,9 +133,7 @@ const agileCoachQuestions = [
         a: 'Poker is best',
         b: 'Buckets are best',
         c: 'Methods perform alike',
-        d: 'Affinity is worst',
         e: 'Poker is worst',
-        f: 'Buckets are worst',
         mmr: 350,
         tags: ['Estimation', 'Measurement'],
         explanation: 'Planning Poker, the Bucket System and Affinity Estimation do not differ meaningfully in the accuracy ' +

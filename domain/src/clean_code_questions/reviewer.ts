@@ -10,9 +10,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Codes plus logging',
         b: 'Codes with constants',
         c: 'Throw exceptions',
-        d: 'Return null',
         e: 'Runtime assertions',
-        f: 'Wrap the caller',
         mmr: 300,
         tags: ['Clean Code', 'Error Handling', 'Design'],
         explanation: 'The book argues that return codes clutter the caller: the error handling and the work end up ' +
@@ -26,9 +24,7 @@ const cleanCodeReviewerQuestions = [
         a: 'The guard style',
         b: 'The parameter order',
         c: 'Passing null',
-        d: 'The exception type',
         e: 'The method length',
-        f: 'The naming',
         mmr: 300,
         tags: ['Clean Code', 'Error Handling', 'Design'],
         explanation: 'The book has two symmetrical rules and this is the harder one: do not return null, and do not pass ' +
@@ -41,9 +37,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Fewer classes',
         b: 'Faster failure',
         c: 'Simpler callers',
-        d: 'Better logging',
         e: 'Stronger typing',
-        f: 'Cleaner stack traces',
         mmr: 300,
         tags: ['Clean Code', 'Error Handling', 'Boundaries'],
         explanation: 'The book defines exception classes by the needs of the caller, not by the source of the error. When ' +
@@ -57,9 +51,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Your own code',
         b: 'The build setup',
         c: 'The library behaviour',
-        d: 'The upgrade path',
         e: 'The license terms',
-        f: 'The performance profile',
         mmr: 300,
         tags: ['Clean Code', 'Boundaries', 'Testing'],
         explanation: 'The book calls these learning tests: experiments that record what the library actually does, run as ' +
@@ -73,9 +65,7 @@ const cleanCodeReviewerQuestions = [
         a: 'A shared alias',
         b: 'A base class',
         c: 'A wrapper class',
-        d: 'An interface only',
         e: 'A vendor upgrade',
-        f: 'A static import',
         mmr: 300,
         tags: ['Clean Code', 'Boundaries', 'Coupling'],
         explanation: 'The book asks you to keep a third-party boundary inside a class you own, so the vendor type appears ' +
@@ -89,9 +79,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Add comments',
         b: 'Order the asserts',
         c: 'One concept each',
-        d: 'One assert each',
         e: 'Rename the method',
-        f: 'Split the class',
         mmr: 300,
         tags: ['Clean Code', 'Testing', 'Readability'],
         explanation: 'The book raises the single-assert rule and then softens it deliberately: the number of asserts should ' +
@@ -105,9 +93,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Tests may rot',
         b: 'Tests rank lower',
         c: 'Tests rank equal',
-        d: 'Stale test removal',
         e: 'Generate them instead',
-        f: 'Prefer integration tests',
         mmr: 300,
         tags: ['Clean Code', 'Testing', 'Maintainability'],
         explanation: 'The chapter is blunt that test code is as important as production code, on the grounds that dirty ' +
@@ -121,9 +107,7 @@ const cleanCodeReviewerQuestions = [
         a: 'High coupling',
         b: 'Deep inheritance',
         c: 'Low cohesion',
-        d: 'Too many fields',
         e: 'Poor naming',
-        f: 'Weak encapsulation',
         mmr: 300,
         tags: ['Clean Code', 'Classes', 'Design'],
         explanation: 'Cohesion in the book is measured by how many of the fields each method uses: maximal cohesion is ' +
@@ -137,9 +121,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Single responsibility',
         b: 'Interface segregation',
         c: 'Open closed',
-        d: 'Liskov substitution',
         e: 'Dependency inversion',
-        f: 'Least knowledge',
         mmr: 300,
         tags: ['Clean Code', 'Classes', 'SOLID'],
         explanation: 'Open closed asks that new behaviour arrive as new code rather than as edits to working code, and a ' +
@@ -154,9 +136,7 @@ const cleanCodeReviewerQuestions = [
         a: 'Poor cohesion',
         b: 'Train wreck',
         c: 'Feature envy',
-        d: 'Hidden coupling',
         e: 'Weak naming',
-        f: 'God class',
         mmr: 300,
         tags: ['Clean Code', 'Smells', 'Design'],
         explanation: 'Feature envy: the method wants to live in the other class, because that is where the data it uses ' +
