@@ -101,10 +101,10 @@ async function requireSession(request, reply) {
     let session = store.get(sessionId);
     if (!session) {
         const snapshot = await snapshots.load(sessionId);
-        if (snapshot) {
-            session = decodeSession(snapshot);
-            store.put(sessionId, session);
-        }
+        // decodeSession answers null when the bank moved under the snapshot,
+        // which reads as a session that is gone rather than a broken one.
+        session = snapshot ? decodeSession(snapshot) : null;
+        if (session) store.put(sessionId, session);
     }
 
     if (!session) {

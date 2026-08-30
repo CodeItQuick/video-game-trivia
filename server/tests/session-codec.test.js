@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { encodeSession, decodeSession } = require('../src/session-codec.js');
 const { SessionStore } = require('../src/session-store.js');
+const { gzipSync, gunzipSync } = require('node:zlib');
 
 const silent = { info() {}, error() {} };
 
@@ -55,5 +56,27 @@ describe('session codec', () => {
         const restored = decodeSession(encodeSession(playedSession('leadership')));
 
         expect(restored.game.askQuestion()[1][0].length).toBeGreaterThan(0);
+    });
+});
+
+/**
+ * A snapshot whose first question key names a question no bank holds, which is
+ * what a deploy that rewords a stem leaves behind. The stem is part of the key,
+ * so rewording one and deleting it are the same event to a snapshot.
+ */
+function snapshotOfARewordedBank(questionerType) {
+    const encoded = encodeSession(playedSession(questionerType));
+    const text = gunzipSync(Buffer.from(encoded, 'base64')).toString();
+
+    return gzipSync(Buffer.from(text.replace(/"q":"[^"]+"/, '"q":"gone"'))).toString('base64');
+}
+
+describe('a snapshot taken against a bank that has since changed', () => {
+    it('reports the session as gone rather than one with a hole in it', () => {
+        expect(decodeSession(snapshotOfARewordedBank('developer'))).toBeNull();
+    });
+
+    it('keeps a sitting whose questions are all still in the bank', () => {
+        expect(decodeSession(encodeSession(playedSession('developer')))).not.toBeNull();
     });
 });
