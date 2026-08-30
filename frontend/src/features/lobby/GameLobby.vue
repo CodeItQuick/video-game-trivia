@@ -27,7 +27,7 @@
 
       <!-- Quiz Cards -->
       <div
-        v-for="quiz in playableQuizzes"
+        v-for="quiz in orderedQuizzes"
         :key="quiz.id"
         class="quiz-card"
       >
@@ -42,6 +42,8 @@
 
           <!-- Right: info chips -->
           <div class="quiz-card__chips">
+            <!-- QUIZ-085. A drop is only a reason to return if it is visible. -->
+            <span v-if="isNew(quiz)" :id="`new-badge-${quiz.id}`" class="chip chip--new">New</span>
             <span class="chip">{{ quiz.totalQuestions }} Questions</span>
             <span class="chip">~{{ estimatedTime(quiz) }} min</span>
             <span class="chip">{{ answerStyleLabel(quiz) }}</span>
@@ -97,9 +99,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { playableQuizzes } from '../../quiz-registry/quiz-registry';
-import { playerId } from '../../player-identity';
+import { computed, onMounted, ref } from 'vue';
+import { isNewlyReleased, playableQuizzes } from '../../quiz-registry/quiz-registry';
+import { lastVisit, playerId, recordVisit } from '../../player-identity';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -113,6 +115,18 @@ const emit = defineEmits<{
 
 const error = ref<string | null>(null);
 const loadingQuizId = ref<string | null>(null);
+
+// QUIZ-085. Read before this visit is recorded, so a bank released since the
+// last one is still new on the screen the player is looking at.
+const visitedBefore = lastVisit();
+onMounted(() => recordVisit());
+
+const isNew = (quiz: QuizDefinition): boolean => isNewlyReleased(quiz, new Date(), visitedBefore);
+
+/** New banks first, and the rest in the order the registry lists them. */
+const orderedQuizzes = computed(() =>
+  [...playableQuizzes].sort((first, second) => Number(isNew(second)) - Number(isNew(first))),
+);
 
 // QUIZ-078. The picks live here and nowhere else: a drafted sitting stores
 // nothing, so closing the tab forgets them.
@@ -340,6 +354,13 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   gap: 6px;
   flex-shrink: 0;
   align-items: flex-end;
+}
+
+.chip--new {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+  font-weight: 600;
 }
 
 .chip {

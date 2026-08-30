@@ -8,6 +8,8 @@ export const frontendQuizDefinition: QuizDefinition = {
   emoji: '🎨',
   buttonColor: 'bg-amber-500 hover:bg-amber-600 focus:bg-amber-600',
   totalQuestions: 10,
+  // The day this bank first shipped. QUIZ-085.
+  releasedOn: '2026-04-05',
   questionerType: 'frontend',
   answerStyle: 'multiple-choice',
   answerCount: 4,

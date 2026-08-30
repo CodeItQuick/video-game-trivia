@@ -106,6 +106,7 @@ export const topicQuizDefinition: QuizDefinition = {
   emoji: '🧮',
   buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700',
   totalQuestions: 10,
+  releasedOn: '2026-08-30',    // required; the lobby marks a recent bank as new
   questionerType: 'topic',     // must match the factory branch exactly
   showTags: true,
   answerStyle: 'multiple-choice',

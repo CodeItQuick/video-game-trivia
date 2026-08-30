@@ -3736,7 +3736,7 @@ widely-held belief rather than the measured one.
 ---
 
 ### QUIZ-085 · Surface newly released banks so a drop is a reason to return
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 Shipping a bank is the one return mechanic that costs no extra work, because
 authoring is happening anyway. It only functions as one if a returning player can
@@ -3755,6 +3755,26 @@ learning loop, and it is the product's content cadence.
 - A player with no history sees the lobby unchanged rather than everything marked
   new
 - `GameLobby.test.ts` covers a new bank and an old one
+
+**Shipped:** 2026-08-30.
+
+- **`RECENTLY_RELEASED_DAYS` is 30**, in `quiz-registry.ts` beside
+  `isNewlyReleased`, which is the only place a release date is compared.
+- Each definition carries `releasedOn`. The dates are **the day each definition
+  file was first committed**, read out of git rather than invented, so the
+  badge tells the truth about the two banks that shipped this month.
+- A returning player sees a badge only on banks released **since their last
+  visit**, which `player-identity.ts` keeps beside the GUID. A first visitor
+  sees whatever is genuinely recent: marking everything a stranger has not seen
+  would mark the whole lobby and say nothing.
+- The lobby records the visit on mount, after reading the previous one, so the
+  screen the player is looking at still shows the badge.
+- New banks sort to the front. `Array.prototype.sort` is stable, so everything
+  else keeps the registry's order.
+- The `adding-a-quiz` checklist carries the new required field.
+
+**The tests freeze the clock rather than edit the dates**, so they run against
+the real definitions and would catch a date the registry stops reading.
 
 ---
 
@@ -3936,7 +3956,7 @@ database, consistent with E11.
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
-| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
+| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |

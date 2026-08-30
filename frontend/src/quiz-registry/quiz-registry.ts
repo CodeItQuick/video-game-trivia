@@ -19,6 +19,8 @@ export interface QuizDefinition {
   emoji: string;
   buttonColor: string;
   totalQuestions: number;
+  /** The day this bank first shipped, as YYYY-MM-DD. QUIZ-085. */
+  releasedOn: string;
   questionerType: string;
   answerStyle: 'multiple-choice' | 'likert';
   answerCount: number;
@@ -56,6 +58,34 @@ export const quizRegistry: QuizDefinition[] = [
  * developer views. Only the lobby reads the filtered list.
  */
 export const HIDDEN_QUIZ_IDS: readonly string[] = ['mbti', 'work-style', 'leadership'];
+
+/**
+ * How long a bank counts as new. QUIZ-085: shipping a bank is the one return
+ * mechanic that costs no extra work, and it only works if a returning player
+ * can see that something is new.
+ */
+export const RECENTLY_RELEASED_DAYS = 30;
+
+/**
+ * True when this bank shipped inside the window, and after the player's last
+ * visit when there was one.
+ *
+ * A first visit marks only what is genuinely recent. Marking everything a
+ * stranger has never seen would mark the whole lobby, which says nothing.
+ */
+export function isNewlyReleased(
+  quiz: QuizDefinition,
+  now: Date = new Date(),
+  lastVisit: Date | null = null,
+): boolean {
+  const released = new Date(`${quiz.releasedOn}T00:00:00Z`);
+  if (Number.isNaN(released.getTime())) return false;
+
+  const days = (now.getTime() - released.getTime()) / 86_400_000;
+  if (days < 0 || days > RECENTLY_RELEASED_DAYS) return false;
+
+  return lastVisit === null || released > lastVisit;
+}
 
 /** The quizzes the lobby offers. */
 export const playableQuizzes: QuizDefinition[] =

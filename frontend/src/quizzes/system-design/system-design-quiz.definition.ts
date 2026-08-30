@@ -8,6 +8,8 @@ export const systemDesignQuizDefinition: QuizDefinition = {
   emoji: '🏗️',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
   totalQuestions: 10,
+  // The day this bank first shipped. QUIZ-085.
+  releasedOn: '2026-04-04',
   questionerType: 'system-design',
   answerStyle: 'multiple-choice',
   answerCount: 4,
