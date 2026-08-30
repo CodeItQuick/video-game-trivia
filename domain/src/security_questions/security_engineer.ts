@@ -5,9 +5,7 @@ const securityEngineerQuestions = [
         a: 'Testing',
         b: 'Deployment',
         c: 'Requirements',
-        d: 'Maintenance',
         e: 'Release',
-        f: 'Monitoring',
         mmr: 350,
         tags: ['Secure Coding', 'Secure Design'],
         explanation: 'Surveyed on 40 security engineering practices, developers rated the activities that happen earliest, in ' +
@@ -21,9 +19,7 @@ const securityEngineerQuestions = [
         a: 'Impact exceeded use',
         b: 'Impact matched use',
         c: 'Impact trailed use',
-        d: 'Impact was unmeasured',
         e: 'Use trailed awareness',
-        f: 'Impact varied randomly',
         mmr: 350,
         tags: ['Secure Coding', 'Security Culture'],
         explanation: 'Practices were used more than their perceived impact justified. The researchers read that as selection ' +
@@ -37,9 +33,7 @@ const securityEngineerQuestions = [
         a: 'Licence and badges',
         b: 'Signed releases',
         c: 'Maintenance and review',
-        d: 'Fuzzing and SBOM',
         e: 'Dependency pinning',
-        f: 'Issue templates',
         mmr: 350,
         tags: ['Vulnerability Management', 'Tooling'],
         explanation: 'Modelling npm and PyPI packages against externally reported vulnerabilities, the practices with the ' +
@@ -53,9 +47,7 @@ const securityEngineerQuestions = [
         a: 'Prevention first',
         b: 'Simultaneous adoption',
         c: 'Detection first',
-        d: 'Neither adopted',
         e: 'Random order',
-        f: 'Prevention only',
         mmr: 350,
         tags: ['Secure Coding', 'Security Culture'],
         explanation: 'Tracking 121 security activities across 675,000 developers, activities for detecting and responding to ' +
@@ -69,9 +61,7 @@ const securityEngineerQuestions = [
         a: 'Culture equally strong',
         b: 'Culture slightly stronger',
         c: 'Culture may lag',
-        d: 'Culture always follows',
         e: 'Culture leads practice',
-        f: 'Culture becomes irrelevant',
         mmr: 350,
         tags: ['Security Culture', 'Secure Coding'],
         explanation: 'A survey of 1,100 developers in 59 countries measured practice and culture separately and found they do ' +
@@ -85,9 +75,7 @@ const securityEngineerQuestions = [
         a: 'Fewer vulnerabilities',
         b: 'Equal vulnerabilities',
         c: 'More vulnerabilities',
-        d: 'Fewer after training',
         e: 'Fewer initially only',
-        f: 'Fewer new files',
         mmr: 350,
         tags: ['Code Review', 'Risk Management'],
         explanation: 'Across 159,254 code reviews and 667 post-release vulnerabilities, files reviewed by more developers were ' +
@@ -101,9 +89,7 @@ const securityEngineerQuestions = [
         a: 'Reviewer capability',
         b: 'Tool integration',
         c: 'Attention to security',
-        d: 'Review turnaround time',
         e: 'Team size',
-        f: 'Change frequency',
         mmr: 350,
         tags: ['Code Review', 'Secure Coding'],
         explanation: 'Manual analysis of nearly 21,000 review comments across OpenStack and Qt found security defects are ' +
@@ -117,9 +103,7 @@ const securityEngineerQuestions = [
         a: 'First variant better',
         b: 'Second variant better',
         c: 'Neither variant better',
-        d: 'Both underperformed',
         e: 'Newer variant better',
-        f: 'Depends on seniority',
         mmr: 350,
         tags: ['Threat Modelling', 'Secure Design'],
         explanation: 'Controlled replication of STRIDE variants found the choice between them had no practical effect on ' +
@@ -133,9 +117,7 @@ const securityEngineerQuestions = [
         a: 'Injection flaws',
         b: 'Access control',
         c: 'Style and typos',
-        d: 'Cryptographic misuse',
         e: 'Dependency risk',
-        f: 'Deserialisation bugs',
         mmr: 350,
         tags: ['Code Review', 'Tooling'],
         explanation: 'Evaluated against labelled vulnerable samples across several languages, a shipped AI code review feature ' +
@@ -149,9 +131,7 @@ const securityEngineerQuestions = [
         a: 'Nothing measurable',
         b: 'Licence fees only',
         c: 'More flagged code',
-        d: 'Slower builds only',
         e: 'Reduced accuracy',
-        f: 'Developer trust',
         mmr: 350,
         tags: ['Static Analysis', 'Tooling'],
         explanation: 'Combining static analysers cut the share of missed vulnerabilities substantially, and the price was ' +

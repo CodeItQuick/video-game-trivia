@@ -2,6 +2,7 @@ import {ConsoleWrapper} from "./consoleWrapper.js";
 import {Turn} from "./turn.js";
 import {DisplayMessages} from "./displayMessages.js";
 import {Player} from "./player.js";
+import {Question} from "./question.js";
 import {Statistics} from "./statistics.js";
 import {IQuestioner} from "./questioner-interface.js";
 import {PracticeCitation} from "./generated/practice-citations.js";
@@ -156,19 +157,15 @@ export class Game {
             return ['', [], false];
         }
 
-        const question = this.questioner.displayQuestionAndAnswers() || [];
+        // displayQuestionAndAnswers always answers a seven-slot tuple of
+        // strings, empty ones included, so nothing here needs a fallback.
+        const question = this.questioner.displayQuestionAndAnswers();
         const category = this.questioner.displayCategory();
 
         this.currentQuestionMmr = this.questioner.getCurrentQuestionMmr();
 
-        this.lastQuestionText = question[0] || '';
-        this.lastQuestionAnswers = [
-            question[1] || '',
-            question[2] || '',
-            question[3] || '',
-            question[4] || '',
-            ...(this.questioner.getAnswerCount() === 6 ? [question[5] || '', question[6] || ''] : [])
-        ];
+        this.lastQuestionText = question[0];
+        this.lastQuestionAnswers = [question[1], question[2], question[3], question[4]];
         this.lastAnswerOrdering = this.questioner.getCurrentAnswerOrdering();
         this.lastCorrectAnswerIndex = this.lastAnswerOrdering.indexOf(2);
         this.lastQuestionExplanation = this.questioner.getCurrentQuestion()?.explanation() ?? '';
@@ -176,7 +173,7 @@ export class Game {
         this.lastQuestionSetup = this.questioner.getCurrentQuestion()?.setup() ?? '';
 
         this.console.log(category);
-        this.console.log(question?.[0] || '');
+        this.console.log(question[0]);
 
         return [category, question, false];
     }
@@ -209,6 +206,11 @@ export class Game {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
     }
 
+    /** The question on the table, for a caller that needs the whole of it. */
+    public getCurrentQuestion(): Question | undefined {
+        return this.questioner.getCurrentQuestion();
+    }
+
     public getLastQuestionDetails(): {
         questionText: string;
         answers: string[];
@@ -229,14 +231,6 @@ export class Game {
 
     public getTotalQuestionsNeeded(): number {
         return this.totalQuestionsNeeded;
-    }
-
-    public getMBTIPersonalityType(): string {
-        return this.getPersonalityType();
-    }
-
-    public getMBTIScores(): Record<string, number> | null {
-        return this.getPersonalityScores();
     }
 
     public getPersonalityType(): string {

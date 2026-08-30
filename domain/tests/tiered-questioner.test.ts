@@ -171,12 +171,36 @@ describe('TieredQuestioner', () => {
         expect(new Set(stems).size).toBe(20);
     });
 
-    it('goes blank once a difficulty pool is exhausted', () => {
+    // QUIZ-074 changed this. A tier can empty inside one sitting, and a
+    // returning player can arrive with it already empty, so a blank question
+    // was reachable in normal play rather than only in a contrived bank.
+    it('draws from the nearest stocked tier when its own has run out', () => {
         const q = new TieredQuestioner(
             tierQuestions('easy', 1), tierQuestions('medium', 1),
             tierQuestions('hard', 1), tierQuestions('extreme', 1), TIER_LABELS,
         );
         q.displayQuestionAndAnswers();
+
+        expect(q.displayQuestionAndAnswers()[0]).toContain('medium');
+    });
+
+    it('says which tier the question actually came from', () => {
+        const q = new TieredQuestioner(
+            tierQuestions('easy', 1), tierQuestions('medium', 1),
+            tierQuestions('hard', 1), tierQuestions('extreme', 1), TIER_LABELS,
+        );
+        q.displayQuestionAndAnswers();
+        q.displayQuestionAndAnswers();
+
+        expect(q.getCurrentCategory()).toBe('medium');
+    });
+
+    it('goes blank only once every tier is empty', () => {
+        const q = new TieredQuestioner(
+            tierQuestions('easy', 1), tierQuestions('medium', 1),
+            tierQuestions('hard', 1), tierQuestions('extreme', 1), TIER_LABELS,
+        );
+        drawStems(q, 4);
 
         expect(q.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
     });

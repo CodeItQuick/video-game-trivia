@@ -26,8 +26,8 @@ const fetchProfile = async () => {
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const stats = await response.json();
-    factors.value = toFactorScores(stats.workStyleProfile);
-    topFactor.value = stats.workStyleTopFactor ?? '';
+    factors.value = toFactorScores(stats.personalityScores);
+    topFactor.value = stats.personalityType ?? '';
   } catch {
     error.value = 'Failed to load your work style profile. Please try again.';
   }

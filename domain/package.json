@@ -7,7 +7,9 @@
     "test": "vitest",
     "build": "node ../scripts/generate-citations.mjs --check && tsc",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
+    "mutate": "stryker run --buildCommand \"\" --mutate"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.3",

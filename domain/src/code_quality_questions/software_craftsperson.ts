@@ -5,9 +5,7 @@ const softwareCraftspersonQuestions = [
         a: 'Defect count',
         b: 'Build time',
         c: 'Resolution predictability',
-        d: 'Team size',
         e: 'Line count',
-        f: 'Language choice',
         mmr: 1000,
         tags: ['Code Quality', 'Delivery'],
         explanation: 'Low-quality code carries substantially more defects and takes markedly longer to change, and the ' +
@@ -21,9 +19,7 @@ const softwareCraftspersonQuestions = [
         a: 'Smell density',
         b: 'Total smell count',
         c: 'Expert judgement',
-        d: 'Lines of code',
         e: 'Detector agreement',
-        f: 'Defect counts',
         mmr: 1000,
         tags: ['Code Smells', 'Metrics'],
         explanation: 'Smell counts are strongly confounded by system size, so comparing them across systems of different ' +
@@ -37,9 +33,7 @@ const softwareCraftspersonQuestions = [
         a: 'Changes nothing',
         b: 'Degrades maintainability',
         c: 'Improves maintainability',
-        d: 'Improves performance',
         e: 'Raises coverage',
-        f: 'Reduces size',
         mmr: 1000,
         tags: ['Refactoring', 'Maintainability'],
         explanation: 'An industrial study found single refactorings make little difference and sometimes make things ' +
@@ -53,9 +47,7 @@ const softwareCraftspersonQuestions = [
         a: 'More faults',
         b: 'Unchanged faults',
         c: 'Fewer faults',
-        d: 'More changes',
         e: 'Slower builds',
-        f: 'Larger classes',
         mmr: 1000,
         tags: ['Refactoring', 'Defects'],
         explanation: 'In a commercial C# system, refactored classes were significantly less fault-prone during and after ' +
@@ -69,9 +61,7 @@ const softwareCraftspersonQuestions = [
         a: 'Minor annoyance',
         b: 'Small delay',
         c: 'Substantial risk',
-        d: 'Tool support',
         e: 'Automatic gains',
-        f: 'Lower effort',
         mmr: 1000,
         tags: ['Refactoring', 'Team Practice'],
         explanation: 'Interviewed at Microsoft, developers described refactoring as carrying substantial cost and risk, ' +
@@ -85,9 +75,7 @@ const softwareCraftspersonQuestions = [
         a: 'Consistent gains',
         b: 'Larger gains',
         c: 'Inconsistent gains',
-        d: 'Consistent losses',
         e: 'Neutral outcomes',
-        f: 'Reversed effects',
         mmr: 1000,
         tags: ['Pair Programming', 'Delivery'],
         explanation: 'A multiple case study of real industrial projects did not find the quality or productivity benefits ' +
@@ -101,9 +89,7 @@ const softwareCraftspersonQuestions = [
         a: 'No association',
         b: 'Inverse association',
         c: 'Positive association',
-        d: 'Causal association',
         e: 'Spurious association',
-        f: 'Perfect association',
         mmr: 1000,
         tags: ['Naming', 'Metrics'],
         explanation: 'Identifier naming flaws are statistically associated with static-analysis-detected quality issues at ' +
@@ -117,9 +103,7 @@ const softwareCraftspersonQuestions = [
         a: 'Test-first wins',
         b: 'Test-last wins',
         c: 'Nothing measurable',
-        d: 'Coverage differs',
         e: 'Speed differs',
-        f: 'Both decline',
         mmr: 1000,
         tags: ['Testing', 'Development Practice'],
         explanation: 'Once cycle granularity is held constant, test-first and iterative test-last produce external quality ' +
@@ -133,9 +117,7 @@ const softwareCraftspersonQuestions = [
         a: 'Detector errors',
         b: 'Smell severity',
         c: 'Interaction effects',
-        d: 'File size',
         e: 'Change history',
-        f: 'Test coverage',
         mmr: 1000,
         tags: ['Code Smells', 'Maintainability'],
         explanation: 'Interactions between co-located and coupled smells degrade maintainability beyond the effect of the ' +
@@ -149,9 +131,7 @@ const softwareCraftspersonQuestions = [
         a: 'Speed then quality',
         b: 'Unclear direction',
         c: 'Quality then productivity',
-        d: 'Both simultaneously',
         e: 'Metrics settle it',
-        f: 'No relationship',
         mmr: 1000,
         tags: ['Code Quality', 'Delivery'],
         explanation: 'A lagged panel analysis at Google found increases in perceived code quality tend to be followed by ' +

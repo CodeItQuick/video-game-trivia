@@ -7,6 +7,11 @@ const FastifyCors = require('@fastify/cors');
 
 const { SessionStore } = require('./session-store');
 const { createResultsRepository } = require('./results-repository');
+const { createSessionSnapshots } = require('./session-snapshots');
+const { encodeSession, decodeSession } = require('./session-codec');
+const { createAnsweredQuestions } = require('./answered-questions');
+const { questionerForPlayer } = require('./player-questioner');
+const { questionKey } = require('./question-key');
 
 const fastify = Fastify({
     logger: true
@@ -33,12 +38,23 @@ store.startCleanupInterval();
 // back to a result after the session expires.
 const results = createResultsRepository({ logger: fastify.log });
 
+// QUIZ-099. The session above is a Map in one process, and a serverless host
+// serves the next request from another one, so every mutating request writes
+// the session here and a process that has never seen it reads it back.
+const snapshots = createSessionSnapshots({ logger: fastify.log });
+
+// QUIZ-074. What each player has already been asked, so a second sitting is
+// not a rerun of the first. Keyed by a GUID the browser keeps and nothing else.
+const answered = createAnsweredQuestions({ logger: fastify.log });
+
+/** Records the state a later request has to find. Call after every mutation. */
+async function persist(sessionId, session) {
+    await snapshots.save(sessionId, encodeSession(session));
+}
+
 /** The statistics the client reads, and the payload stored for a finished session. */
 function statisticsPayload(session) {
     const stats = session.game.getStatistics();
-    const isMbti = session.questionerType === 'mbti';
-    const isWorkStyle = session.questionerType === 'work-style';
-    const isLeadership = session.questionerType === 'leadership';
 
     return {
         totalAttempts: stats.getTotalAttempts(),
@@ -52,12 +68,11 @@ function statisticsPayload(session) {
         difficultyBreakdown: stats.getDifficultyBreakdown(),
         categoryBreakdown: stats.getCategoryBreakdown(),
         questionerType: session.questionerType,
-        mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
-        mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
-        workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
-        workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
-        leadershipStyle: isLeadership ? session.game.getPersonalityType() : undefined,
-        leadershipScores: isLeadership ? session.game.getPersonalityScores() : undefined,
+        // QUIZ-051. Two fields for every quiz, rather than a pair per quiz that
+        // a new Likert quiz can forget to add. A tiered questioner answers ''
+        // and null, so the call is safe to make unconditionally.
+        personalityType: session.game.getPersonalityType() || undefined,
+        personalityScores: session.game.getPersonalityScores() || undefined,
         attempts: stats.getAttempts()
     };
 }
@@ -83,13 +98,32 @@ function generateSessionId() {
     return crypto.randomUUID();
 }
 
-function requireSession(request, reply) {
+/** Remembers the question on the table, so this player is not asked it again. */
+async function recordAnswered(session) {
+    if (!session.playerId || session.winner) return;
+
+    const question = session.game.getCurrentQuestion();
+    if (!question) return;
+
+    await answered.record(session.playerId, session.questionerType, questionKey(question));
+}
+
+async function requireSession(request, reply) {
     const sessionId = request.query?.session_id;
     if (!sessionId) {
         reply.code(400).send({ error: 'session_id is required' });
         return null;
     }
-    const session = store.get(sessionId);
+
+    let session = store.get(sessionId);
+    if (!session) {
+        const snapshot = await snapshots.load(sessionId);
+        // decodeSession answers null when the bank moved under the snapshot,
+        // which reads as a session that is gone rather than a broken one.
+        session = snapshot ? decodeSession(snapshot) : null;
+        if (session) store.put(sessionId, session);
+    }
+
     if (!session) {
         reply.code(404).send({ error: 'Session not found' });
         return null;
@@ -97,18 +131,49 @@ function requireSession(request, reply) {
     return session;
 }
 
+// QUIZ-108. Hiding the card is not enough: a saved URL carries the type. The
+// list is here as well as in the frontend registry, because this is the side a
+// player cannot edit.
+const HIDDEN_QUESTIONER_TYPES = new Set(['mbti']);
+
 fastify.get('/api/', async function (request, reply) {
     const sessionId = generateSessionId();
-    const questionerType = request.query?.questioner_type || 'developer'; // 'developer' or 'mbti'
-    store.create(sessionId, questionerType);
+    const questionerType = request.query?.questioner_type || 'developer';
+    if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
+        reply.code(404).send({ error: 'Quiz not available' });
+        return;
+    }
+
+    // A player who sends no id is a stranger every time, which is what losing
+    // the GUID has to look like: a fresh start, not an error.
+    const playerId = request.query?.player_id || null;
+    const alreadyAnswered = playerId
+        ? await answered.keysFor(playerId, questionerType)
+        : new Set();
+
+    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered);
+    if (exhausted) {
+        reply.send({
+            gameInstanceMade: false,
+            bankExhausted: true,
+            questionsRemaining: remaining,
+            questionerType
+        });
+        return;
+    }
+
+    const session = store.create(sessionId, questionerType, questioner);
+    session.playerId = playerId;
+    await persist(sessionId, session);
     reply.send({
         gameInstanceMade: true,
         sessionId,
-        questionerType
+        questionerType,
+        questionsRemaining: remaining
     })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     session.winner = session.game.currentPlayerWon();
@@ -120,6 +185,7 @@ fastify.get('/api/end-turn', async function (request, reply) {
     }
 
     const currentPlayer = session.game.currentPlayer();
+    await persist(request.query.session_id, session);
 
     reply.send({
         currentPlayer: currentPlayer?.name,
@@ -131,14 +197,15 @@ fastify.get('/api/end-turn', async function (request, reply) {
 })
 fastify.get('/api/create-new-game', async function (request, reply) {
     const playerOne = request.query?.playerOne || "Evan";
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     session.game.add(playerOne);
+    await persist(request.query.session_id, session);
     reply.send({newGameCreated: true})
 })
 fastify.get('/api/ask-question', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     let question = { category: '', question: '', tags: [], setup: '' };
@@ -151,6 +218,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
         question.setup = session.game.getCurrentQuestionSetup() || '';
     }
     const currentPlayer = session.game.currentPlayer();
+    await persist(request.query.session_id, session);
     reply.send({
         ...question,
         currentPlayer: currentPlayer?.name,
@@ -162,7 +230,7 @@ fastify.get('/api/ask-question', async function (request, reply) {
 });
 
 fastify.get('/api/answer-question', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
     let answerIdx = request.query?.answer_idx - 1;
 
@@ -173,6 +241,10 @@ fastify.get('/api/answer-question', async function (request, reply) {
     }
 
     let questionReview = null;
+
+    // Recorded before the answer is scored, because scoring can end the sitting
+    // and the question on the table is the one that was just answered either way.
+    await recordAnswered(session);
 
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIdx);
@@ -212,6 +284,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     await recordCompletion(request.query.session_id, session);
 
     const currentPlayer = session.game.currentPlayer()
+    await persist(request.query.session_id, session);
 
     reply.send({
         gameOver: session.winner,
@@ -221,12 +294,13 @@ fastify.get('/api/answer-question', async function (request, reply) {
         currentPlayerMMR: currentPlayer?.mmr,
         correctAnswer: session.correctAnswer,
         questionReview,
-        mbtiPersonalityType: session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined
+        personalityType: session.game.getPersonalityType() || undefined,
+        personalityScores: session.game.getPersonalityScores() || undefined
     })
 });
 
 fastify.get('/api/statistics', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     reply.send(statisticsPayload(session));
@@ -280,7 +354,7 @@ fastify.get('/api/results/:sessionId', async function (request, reply) {
 // Every review of the session, in answer order. Quizzes that advance straight
 // to the next question show these at the end instead of after each answer.
 fastify.get('/api/question-history', async function (request, reply) {
-    const session = requireSession(request, reply);
+    const session = await requireSession(request, reply);
     if (!session) return;
 
     reply.send({ reviews: session.reviews });
@@ -293,6 +367,8 @@ const handler = async function handler(req, res) {
 handler.fastify = fastify;
 handler.sessionStore = store;
 handler.resultsRepository = results;
+handler.sessionSnapshots = snapshots;
+handler.answeredQuestions = answered;
 module.exports = handler;
 
 // called directly i.e. "node app"

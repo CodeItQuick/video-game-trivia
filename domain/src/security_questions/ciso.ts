@@ -5,9 +5,7 @@ const cisoQuestions = [
         a: 'Conflicting results',
         b: 'Outdated findings',
         c: 'Uncontrolled study designs',
-        d: 'Narrow topic range',
         e: 'Vendor authorship',
-        f: 'Unpublished data',
         mmr: 400,
         tags: ['Security Awareness', 'Training'],
         explanation: 'A systematic review of 142 studies found the great majority reporting training as effective, and the ' +
@@ -21,9 +19,7 @@ const cisoQuestions = [
         a: 'Large further drop',
         b: 'Moderate further drop',
         c: 'No further drop',
-        d: 'Susceptibility rose',
         e: 'Drop among seniors',
-        f: 'Drop then rebound',
         mmr: 400,
         tags: ['Security Awareness', 'Training'],
         explanation: 'A mixed factorial trial added instructor-led classroom training on top of an existing video, game and ' +
@@ -37,9 +33,7 @@ const cisoQuestions = [
         a: 'Annual delivery',
         b: 'Longer sessions',
         c: 'Repeated adaptive practice',
-        d: 'Senior facilitators',
         e: 'Certification tests',
-        f: 'Written policies',
         mmr: 400,
         tags: ['Security Awareness', 'Phishing'],
         explanation: 'Simulation-based training reduced susceptibility most where it was adaptive, aware of the individual\'s ' +
@@ -53,9 +47,7 @@ const cisoQuestions = [
         a: 'Raising knowledge',
         b: 'Raising completion',
         c: 'Changing behaviour',
-        d: 'Reducing cost',
         e: 'Meeting audit',
-        f: 'Scheduling load',
         mmr: 400,
         tags: ['Security Awareness', 'Training'],
         explanation: 'Testing several intervention strategies against knowledge, attitude and behaviour, all formats raised ' +
@@ -69,9 +61,7 @@ const cisoQuestions = [
         a: 'The mandate',
         b: 'Neither approach',
         c: 'The motivation',
-        d: 'Both equally',
         e: 'Mandate then motivation',
-        f: 'Depends on seniority',
         mmr: 400,
         tags: ['Security Culture', 'Secure Coding'],
         explanation: 'Interviews with developers, read through self-determination theory, associated better security outcomes ' +
@@ -85,9 +75,7 @@ const cisoQuestions = [
         a: 'Perceived ease',
         b: 'Perceived effectiveness',
         c: 'Prior training',
-        d: 'Team seniority',
         e: 'Tool availability',
-        f: 'Manager pressure',
         mmr: 400,
         tags: ['Security Awareness', 'Secure Coding'],
         explanation: 'Surveying security-focused projects against thirteen common practices, training correlated positively ' +
@@ -101,9 +89,7 @@ const cisoQuestions = [
         a: 'Almost none',
         b: 'About a tenth',
         c: 'About a half',
-        d: 'About a quarter',
         e: 'Nearly all',
-        f: 'About four fifths',
         mmr: 400,
         tags: ['Authentication', 'Compliance'],
         explanation: 'Surveyed three years after the German federal guidance removed password expiry, 45% of companies still ' +
@@ -117,9 +103,7 @@ const cisoQuestions = [
         a: 'Reviewer workload',
         b: 'Defect severity',
         c: 'Actual remediation',
-        d: 'Review coverage',
         e: 'Tool accuracy',
-        f: 'Release readiness',
         mmr: 400,
         tags: ['Code Review', 'Risk Management'],
         explanation: 'Across 135,560 review comments in OpenSSL and PHP, developers acted on roughly four in ten security ' +
@@ -133,9 +117,7 @@ const cisoQuestions = [
         a: 'Highest adoption rate',
         b: 'Second most adopted',
         c: 'Among least adopted',
-        d: 'Universally mandated',
         e: 'Rising fastest',
-        f: 'Steadily mid-range',
         mmr: 400,
         tags: ['Threat Modelling', 'Secure Design'],
         explanation: 'Practitioner surveys put threat modelling near the bottom of adoption, far behind penetration testing ' +
@@ -149,9 +131,7 @@ const cisoQuestions = [
         a: 'Newest teams',
         b: 'Smallest teams',
         c: 'Established busy teams',
-        d: 'Inactive projects',
         e: 'Equally everywhere',
-        f: 'Least dependent teams',
         mmr: 400,
         tags: ['Vulnerability Management', 'Risk Management'],
         explanation: 'Across 145,000 packages, the same measurable practices produced better outcomes in repositories that ' +

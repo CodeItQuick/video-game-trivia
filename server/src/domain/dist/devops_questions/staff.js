@@ -7,9 +7,7 @@ const staffQuestions = [
         a: 'Capacity planning',
         b: 'Budget freezing',
         c: 'Cost accountability',
-        d: 'Vendor negotiation',
         e: 'Instance rightsizing',
-        f: 'Spend forecasting',
         mmr: 400,
         tags: ['Cost', 'DevOps Culture'],
         explanation: 'The gap here is not that the bill is large, it is that nobody can attribute it. Joining engineering, ' +
@@ -23,9 +21,7 @@ const staffQuestions = [
         a: 'Memory is cheaper',
         b: 'CPU has priority',
         c: 'Memory cannot throttle',
-        d: 'CPU is reserved',
         e: 'Memory is shared',
-        f: 'CPU is burstable',
         mmr: 400,
         tags: ['Kubernetes', 'Reliability'],
         explanation: 'CPU is a compressible resource: exceed the limit and the process is slowed, which degrades and does ' +
@@ -39,9 +35,7 @@ const staffQuestions = [
         a: 'Load testing',
         b: 'Disaster planning',
         c: 'Failure injection',
-        d: 'Capacity testing',
         e: 'Penetration testing',
-        f: 'Runbook review',
         mmr: 400,
         tags: ['Reliability', 'SRE'],
         explanation: 'Injecting failure under controlled conditions turns an assumption into an observation, and it is the ' +
@@ -55,9 +49,7 @@ const staffQuestions = [
         a: 'Node unreachable',
         b: 'Scheduler idle',
         c: 'Eviction blocked',
-        d: 'Replicas pending',
         e: 'Image missing',
-        f: 'Quota exceeded',
         mmr: 400,
         tags: ['Kubernetes', 'Reliability'],
         explanation: 'A budget demanding that all replicas remain available leaves no room to evict even one, so the drain ' +
@@ -71,9 +63,7 @@ const staffQuestions = [
         a: 'Longer branches',
         b: 'Branch per team',
         c: 'Developing on mainline',
-        d: 'Branch per release',
         e: 'Branch per environment',
-        f: 'Mixed approaches',
         mmr: 400,
         tags: ['CI/CD', 'Delivery'],
         explanation: 'Developing on mainline, using feature toggles or branch by abstraction for larger changes, suits ' +
@@ -87,9 +77,7 @@ const staffQuestions = [
         a: 'A linting step',
         b: 'A code review',
         c: 'An admission controller',
-        d: 'A nightly audit',
         e: 'A written policy',
-        f: 'A namespace quota',
         mmr: 400,
         tags: ['Kubernetes', 'Network Security'],
         explanation: 'An admission controller intercepts the API request and rejects the object before it is ever stored, ' +
@@ -103,9 +91,7 @@ const staffQuestions = [
         a: 'Lower cost',
         b: 'Faster tickets',
         c: 'Autonomy',
-        d: 'Better tooling',
         e: 'Fewer meetings',
-        f: 'More headcount',
         mmr: 400,
         tags: ['DevOps Culture', 'Delivery'],
         explanation: 'Building paths teams can walk themselves removes your queue from their critical path, and the gain is ' +
@@ -119,9 +105,7 @@ const staffQuestions = [
         a: 'More alerts',
         b: 'More dashboards',
         c: 'High-cardinality telemetry',
-        d: 'Longer retention',
         e: 'Tighter thresholds',
-        f: 'More log volume',
         mmr: 400,
         tags: ['Observability', 'Reliability'],
         explanation: 'Every alert encodes a failure somebody predicted, and by definition none of this year\'s incidents ' +
@@ -135,9 +119,7 @@ const staffQuestions = [
         a: 'SLO and SLA',
         b: 'MTTR and MTBF',
         c: 'RTO and RPO',
-        d: 'SLI and SLO',
         e: 'MTTD and MTTR',
-        f: 'RPO and SLA',
         mmr: 400,
         tags: ['Reliability', 'SRE'],
         explanation: 'Four hours is how long recovery may take, the recovery time objective. A day of orders is how much ' +
@@ -151,9 +133,7 @@ const staffQuestions = [
         a: 'Which version',
         b: 'Which cloud',
         c: 'Who operates it',
-        d: 'How many brokers',
         e: 'What throughput',
-        f: 'Which client library',
         mmr: 400,
         tags: ['Cost', 'Reliability'],
         explanation: 'The licence saving is the visible half. The other half is upgrades, capacity planning, backups and ' +

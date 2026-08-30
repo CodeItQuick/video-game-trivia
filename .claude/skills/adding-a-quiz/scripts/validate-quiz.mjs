@@ -215,11 +215,13 @@ for (const symbol of targets) {
 }
 
 // Two frontend tests know about the quiz list and neither is in any checklist.
-// GameLobby.test.ts must derive its button count from quizRegistry.length, and
-// Statistics.test.ts carries a questionerType union that new quizzes fall out of.
+// GameLobby.test.ts must derive its button count from the list the lobby
+// renders, and Statistics.test.ts carries a questionerType union that new
+// quizzes fall out of. QUIZ-108 made playableQuizzes that list, so either name
+// counts: what matters is that the number is derived rather than written down.
 const lobbyTest = read(FRONTEND_TESTS[0]);
-if (lobbyTest !== null && !/quizRegistry\.length/.test(lobbyTest)) {
-    console.log('WARN  frontend/test/features/lobby/GameLobby.test.ts does not derive its button count from quizRegistry.length');
+if (lobbyTest !== null && !/(quizRegistry|playableQuizzes)\.length/.test(lobbyTest)) {
+    console.log('WARN  frontend/test/features/lobby/GameLobby.test.ts does not derive its button count from the rendered quiz list');
 }
 const statisticsTest = read(FRONTEND_TESTS[1]);
 if (statisticsTest !== null) {

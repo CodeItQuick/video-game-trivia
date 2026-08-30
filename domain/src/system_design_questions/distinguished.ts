@@ -5,9 +5,7 @@ const distinguishedQuestions = [
         a: 'Strict binary choice',
         b: 'Availability only',
         c: 'Partial trade-offs',
-        d: 'Consistency only',
         e: 'Nothing additional',
-        f: 'Partition immunity',
         mmr: 400,
         tags: ['Distributed Systems', 'Consistency'],
         explanation: 'Brewer\'s own revisit of the theorem argues that a designer who detects partitions, enters an explicit ' +
@@ -21,9 +19,7 @@ const distinguishedQuestions = [
         a: 'Proof is wrong',
         b: 'Scope is narrow',
         c: 'Definitions are ambiguous',
-        d: 'Authors retracted it',
         e: 'Hardware invalidates it',
-        f: 'Cloud supersedes it',
         mmr: 400,
         tags: ['Distributed Systems', 'Consistency'],
         explanation: 'The critique is not that the theorem is false within its model. It is that the definitions of ' +
@@ -37,9 +33,7 @@ const distinguishedQuestions = [
         a: 'About one fifth',
         b: 'About one third',
         c: 'Nearly all throughput',
-        d: 'About one half',
         e: 'About one tenth',
-        f: 'About two thirds',
         mmr: 400,
         tags: ['Consistency', 'Distributed Systems'],
         explanation: 'Benchmarking consistency levels across cloud-distributed stores, the number of operations per second ' +
@@ -53,9 +47,7 @@ const distinguishedQuestions = [
         a: 'More replicas',
         b: 'Faster hardware',
         c: 'Paired read-write settings',
-        d: 'Bigger page cache',
         e: 'Fewer indexes',
-        f: 'Larger batches',
         mmr: 400,
         tags: ['Consistency', 'Database Selection'],
         explanation: 'Strong consistency is a property of the read and write quorums together, so tuning them as a pair ' +
@@ -69,9 +61,7 @@ const distinguishedQuestions = [
         a: 'Delivery velocity',
         b: 'Team morale',
         c: 'System reliability',
-        d: 'Licensing cost',
         e: 'Nothing measurable',
-        f: 'Onboarding time',
         mmr: 400,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'A competing-risks analysis over a ten-year lifecycle established that technical debt decreases the ' +
@@ -85,9 +75,7 @@ const distinguishedQuestions = [
         a: 'Nothing measurable',
         b: 'Cost to schedule',
         c: 'Risk to platform',
-        d: 'Risk to clients',
         e: 'Work to vendors',
-        f: 'Blame to teams',
         mmr: 400,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Modular maintenance was about 53 percent more effective than architectural maintenance at reducing ' +
@@ -101,9 +89,7 @@ const distinguishedQuestions = [
         a: 'Service boundaries',
         b: 'Domain models',
         c: 'Shared infrastructure',
-        d: 'API contracts',
         e: 'Deployment scripts',
-        f: 'Monitoring dashboards',
         mmr: 400,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Teams running microservices commercially for at least two years named robust and shared ' +
@@ -117,9 +103,7 @@ const distinguishedQuestions = [
         a: 'Conflicting outcomes',
         b: 'Narrow domains',
         c: 'Missing evaluations',
-        d: 'Small samples',
         e: 'Vendor funding',
-        f: 'Old publications',
         mmr: 400,
         tags: ['Architecture Decisions', 'Microservices'],
         explanation: 'The systematic review reports Domain-Driven Design as effective and widely applied to microservice ' +
@@ -133,9 +117,7 @@ const distinguishedQuestions = [
         a: 'Controlled experiments',
         b: 'Meta-analyses',
         c: 'Case studies',
-        d: 'Simulations',
         e: 'Opinion surveys',
-        f: 'Formal proofs',
         mmr: 400,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Across 247 primary studies, roughly three fifths of the empirical work in software architecture uses ' +
@@ -149,9 +131,7 @@ const distinguishedQuestions = [
         a: 'Debt stays low',
         b: 'Debt falls steadily',
         c: 'Rapid debt cycles',
-        d: 'Debt never appears',
         e: 'Debt grows slowly',
-        f: 'Debt moves outward',
         mmr: 400,
         tags: ['Microservices', 'Maintainability'],
         explanation: 'A study of a system with more than a hundred microservices found them cycling quickly through ' +

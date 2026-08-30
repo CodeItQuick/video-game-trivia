@@ -5,9 +5,7 @@ const softwareEngineerQuestions = [
         a: 'The complexity',
         b: 'The newer one',
         c: 'The benchmark',
-        d: 'The simpler one',
         e: 'The vendor',
-        f: 'The default',
         mmr: 300,
         tags: ['Complexity', 'Performance'],
         explanation: 'The structure with the lowest big O is not always the fastest in practice, and measured rankings ' +
@@ -22,9 +20,7 @@ const softwareEngineerQuestions = [
         a: 'Cache locality',
         b: 'Stability',
         c: 'Extra memory',
-        d: 'Comparison count',
         e: 'Code size',
-        f: 'Parallelism',
         mmr: 300,
         tags: ['Algorithms', 'Performance'],
         explanation: 'Merge sort buys its worst-case guarantee with space: the standard implementation needs a buffer ' +
@@ -38,9 +34,7 @@ const softwareEngineerQuestions = [
         a: 'About a tenth',
         b: 'About a quarter',
         c: 'Most of it',
-        d: 'About a fifth',
         e: 'About nothing',
-        f: 'About a third',
         mmr: 300,
         tags: ['Data Structures', 'Performance'],
         explanation: 'Benchmarking six alternative collection libraries against the standard framework found memory ' +
@@ -54,9 +48,7 @@ const softwareEngineerQuestions = [
         a: 'A second sort',
         b: 'A hash lookup',
         c: 'Two pointers',
-        d: 'A binary search',
         e: 'A prefix sum',
-        f: 'A sliding window',
         mmr: 300,
         tags: ['Algorithms', 'Fundamentals'],
         explanation: 'Because the array is already sorted, one pointer at each end and a rule for which to move collapses ' +
@@ -70,9 +62,7 @@ const softwareEngineerQuestions = [
         a: 'Writing loops',
         b: 'Reading input',
         c: 'Choosing the technique',
-        d: 'Naming variables',
         e: 'Testing output',
-        f: 'Compiling code',
         mmr: 300,
         tags: ['Algorithms', 'Learning'],
         explanation: 'Observing students solve problems found the struggle concentrated in three places: recognising ' +
@@ -86,9 +76,7 @@ const softwareEngineerQuestions = [
         a: 'Rewrite iteratively',
         b: 'Add threads',
         c: 'Cache results',
-        d: 'Use bigger integers',
         e: 'Raise stack size',
-        f: 'Compile natively',
         mmr: 300,
         tags: ['Recursion', 'Performance'],
         explanation: 'The same subproblems are recomputed an exponential number of times, so remembering each answer the ' +
@@ -102,9 +90,7 @@ const softwareEngineerQuestions = [
         a: 'A hash map',
         b: 'A sorted array',
         c: 'A trie',
-        d: 'A heap',
         e: 'A bloom filter',
-        f: 'A balanced tree',
         mmr: 300,
         tags: ['Data Structures', 'Algorithms'],
         explanation: 'A trie walks one node per character of the prefix, so the work depends on how long the prefix is ' +
@@ -118,9 +104,7 @@ const softwareEngineerQuestions = [
         a: 'Divide and conquer',
         b: 'Binary search',
         c: 'Sliding window',
-        d: 'Recursive backtracking',
         e: 'Prefix sums',
-        f: 'Union find',
         mmr: 300,
         tags: ['Algorithms', 'Fundamentals'],
         explanation: 'Two indices bound a stretch with no repeat: extend the right edge, and when a repeat appears pull ' +
@@ -134,9 +118,7 @@ const softwareEngineerQuestions = [
         a: 'Years employed',
         b: 'Preferred language',
         c: 'Prior experience',
-        d: 'Team size',
         e: 'Job title',
-        f: 'Interview count',
         mmr: 300,
         tags: ['Interviewing', 'Assessment'],
         explanation: 'The better solvers had more programming experience and better exam grades. The study also found ' +
@@ -150,9 +132,7 @@ const softwareEngineerQuestions = [
         a: 'Breadth-first',
         b: 'Bellman-Ford',
         c: 'Dijkstra',
-        d: 'Depth-first',
         e: 'Topological sort',
-        f: 'Kruskal',
         mmr: 300,
         tags: ['Algorithms', 'Graphs'],
         explanation: 'Dijkstra always settles the cheapest unfinished node next, which is exactly the assumption that ' +

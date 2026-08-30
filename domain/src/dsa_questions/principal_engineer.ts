@@ -5,9 +5,7 @@ const principalEngineerQuestions = [
         a: 'Years of experience',
         b: 'Education level',
         c: 'General mental ability',
-        d: 'Interview rapport',
         e: 'Referral source',
-        f: 'Portfolio depth',
         mmr: 400,
         tags: ['Interviewing', 'Assessment'],
         explanation: 'The meta-analysis that settled this for entry-level jobs puts general mental ability at a mean ' +
@@ -22,9 +20,7 @@ const principalEngineerQuestions = [
         a: 'Manual substitution',
         b: 'Formal induction',
         c: 'The master theorem',
-        d: 'Recursion trees',
         e: 'Amortised analysis',
-        f: 'Direct expansion',
         mmr: 400,
         tags: ['Complexity', 'Algorithms'],
         explanation: 'The recurrence matches the master theorem pattern directly and the answer falls out in one step, ' +
@@ -38,9 +34,7 @@ const principalEngineerQuestions = [
         a: 'Fewer comparisons',
         b: 'Better locality',
         c: 'Shallow nodes',
-        d: 'Sorted input',
         e: 'Lazy evaluation',
-        f: 'Parallel sifting',
         mmr: 400,
         tags: ['Complexity', 'Data Structures'],
         explanation: 'Half the nodes are leaves and sift down zero levels, a quarter sift at most one, and so on. The ' +
@@ -54,9 +48,7 @@ const principalEngineerQuestions = [
         a: 'A hash map',
         b: 'A sorted array',
         c: 'A skip list',
-        d: 'A heap',
         e: 'A trie',
-        f: 'A B-tree',
         mmr: 400,
         tags: ['Data Structures', 'Algorithms'],
         explanation: 'A skip list reaches the same expected logarithmic bounds using randomised levels instead of ' +
@@ -70,9 +62,7 @@ const principalEngineerQuestions = [
         a: 'A repeated search',
         b: 'A regex each',
         c: 'An automaton',
-        d: 'A suffix array',
         e: 'A bloom filter',
-        f: 'A parallel scan',
         mmr: 400,
         tags: ['Algorithms', 'Performance'],
         explanation: 'Compiling all the signatures into a single automaton means the stream is read once and the cost ' +
@@ -86,9 +76,7 @@ const principalEngineerQuestions = [
         a: 'Nothing at all',
         b: 'Only the margin',
         c: 'The winner',
-        d: 'The memory use',
         e: 'The variance',
-        f: 'The compiler',
         mmr: 400,
         tags: ['Performance', 'Measurement'],
         explanation: 'Benchmarking with sequences of random method calls rather than one method at a time reversed the ' +
@@ -103,9 +91,7 @@ const principalEngineerQuestions = [
         a: 'Fewer comparisons',
         b: 'Simpler code',
         c: 'Fewer fetches',
-        d: 'Better balance',
         e: 'Lower memory',
-        f: 'Faster inserts',
         mmr: 400,
         tags: ['Data Structures', 'Performance'],
         explanation: 'Both are logarithmic and that is the point: the complexities agree, so the complexity cannot be ' +
@@ -120,9 +106,7 @@ const principalEngineerQuestions = [
         a: 'Exact substring search',
         b: 'Edit distance',
         c: 'Rolling hashes',
-        d: 'Regular expressions',
         e: 'Suffix automaton',
-        f: 'Token counting',
         mmr: 400,
         tags: ['Algorithms', 'Performance'],
         explanation: 'A rolling hash gives every window of the document a fingerprint that updates in constant time as ' +
@@ -136,9 +120,7 @@ const principalEngineerQuestions = [
         a: 'One clear winner',
         b: 'Two rival methods',
         c: 'Little efficacy evidence',
-        d: 'All methods work',
         e: 'Steady improvement',
-        f: 'Consistent replication',
         mmr: 400,
         tags: ['Learning', 'Assessment'],
         explanation: 'A systematic review of 224 papers found that while many teaching methods have been proposed, ' +
@@ -153,9 +135,7 @@ const principalEngineerQuestions = [
         a: 'Ask for benchmarks',
         b: 'Ask the constant',
         c: 'It is impossible',
-        d: 'Ask the language',
         e: 'Try it first',
-        f: 'Ask for source',
         mmr: 400,
         tags: ['Complexity', 'Algorithms'],
         explanation: 'Any sort that only compares elements must distinguish every possible ordering, and there are n ' +

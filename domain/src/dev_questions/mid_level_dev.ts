@@ -5,9 +5,7 @@ const midLevelDevQuestions = [
         a: 'SQL scales horizontally while NoSQL scales only vertically',
         b: 'NoSQL replaced SQL because relational joins proved too slow',
         c: 'SQL enforces a defined schema; NoSQL stores flexible structures',
-        d: 'One needs the shape agreed up front, the other does not',
         e: 'SQL can model only tabular data, never documents or graphs',
-        f: 'NoSQL engines have no concept of transactions or atomicity',
         mmr: 150,
         tags: ["Database & Data Persistence"],
         explanation: 'The dividing line is where the shape of the data is enforced: a relational engine rejects rows that ' +
@@ -22,9 +20,7 @@ const midLevelDevQuestions = [
         a: 'To resolve dependencies faster by caching them at startup',
         b: 'To let a container decide which concrete class the app uses',
         c: 'To supply collaborators from outside, so they can be substituted',
-        d: 'To loosen coupling, which makes a unit easier to test',
         e: 'To guarantee every dependency is constructed exactly once',
-        f: 'To manage the memory that long-lived dependencies occupy',
         mmr: 160,
         tags: ["Architecture & Design Patterns", "Testing & Quality Assurance"],
         explanation: 'The mechanism is that the class stops choosing its own collaborators, so whoever constructs it can ' +
@@ -38,9 +34,7 @@ const midLevelDevQuestions = [
         a: 'Separation of Concerns, keeping layers independent of each other',
         b: 'Stable Dependencies, pointing dependencies toward things that change least',
         c: 'Single Responsibility, meaning one reason for a unit to change',
-        d: 'Single Responsibility, meaning a class should do one job',
         e: 'Substitution, so a subtype works wherever its base type does',
-        f: 'Segregation, so clients depend only on methods they use',
         mmr: 155,
         tags: ["Architecture & Design Patterns"],
         explanation: 'One reason to change is the original formulation and it is sharper than the popular paraphrase, ' +
@@ -54,9 +48,7 @@ const midLevelDevQuestions = [
         a: 'Authentication covers humans, authorization covers service accounts',
         b: 'Authorization runs first and authentication confirms it afterwards',
         c: 'Authentication establishes who you are; authorization what you may do',
-        d: 'One proves identity, the other grants access rights',
         e: 'Authentication is handled by the app, authorization by the network',
-        f: 'Authorization is simply authentication repeated on every request',
         mmr: 145,
         tags: ["API Design & Communication"],
         explanation: 'Identity first, then permission, and the order matters because you cannot decide what somebody may ' +
@@ -70,9 +62,7 @@ const midLevelDevQuestions = [
         a: 'A function that has been frozen so its body cannot change',
         b: 'A function that runs immediately and discards its own scope',
         c: 'A function that keeps access to its outer scope after that returns',
-        d: 'A function carrying the variables it was defined alongside',
         e: 'A block that seals its variables away from any outer function',
-        f: 'A callback whose scope is rebound to whatever invokes it',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The outer function has returned and its variables are still reachable, because the inner function ' +
@@ -86,9 +76,7 @@ const midLevelDevQuestions = [
         a: 'To persist application data independently of the host filesystem',
         b: 'To emulate a full guest operating system on shared hardware',
         c: 'To package an app with its dependencies so it runs identically',
-        d: 'To make the runtime environment travel with the application',
         e: 'To virtualise hardware so several kernels can share one machine',
-        f: 'To compile application code ahead of a production release',
         mmr: 170,
         tags: ["DevOps & Infrastructure"],
         explanation: 'The value is that the environment ships with the code, so the thing you tested is the thing that ' +
@@ -102,9 +90,7 @@ const midLevelDevQuestions = [
         a: 'A system can achieve consistency, availability and partition tolerance together',
         b: 'Consistency and availability are the same guarantee under different names',
         c: 'Under a partition you must choose between consistency and availability',
-        d: 'Only two of consistency, availability and partition tolerance are attainable',
         e: 'Partition tolerance is optional for any system inside one datacentre',
-        f: 'Consistency, Aggregation and Persistence, the three storage guarantees',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'The theorem is conditional: the trade appears only while the network is partitioned, and the rest ' +
@@ -119,9 +105,7 @@ const midLevelDevQuestions = [
         a: 'PUT is cacheable by intermediaries whereas PATCH never is',
         b: 'PATCH transfers less data, so it is the faster of the two',
         c: 'PUT replaces the whole resource; PATCH applies a partial update',
-        d: 'PUT needs the full representation, PATCH only the changed fields',
         e: 'PATCH is safe and repeatable, whereas PUT changes state each time',
-        f: 'PATCH creates a resource if absent, while PUT only updates',
         mmr: 150,
         tags: ["API Design & Communication"],
         explanation: 'PUT means here is the resource, use this, so any field you omit is being set to absent. PATCH ' +
@@ -135,9 +119,7 @@ const midLevelDevQuestions = [
         a: 'Writing notes in code so future readers understand the intent',
         b: 'Keeping a value in memory rather than reading it from disk',
         c: 'Caching a function\'s result per input to avoid recomputing it',
-        d: 'Storing the output of an expensive call for reuse',
         e: 'Reserving memory up front so allocation never blocks later',
-        f: 'Compressing repeated data so it occupies less space',
         mmr: 165,
         tags: ["Performance & Optimization"],
         explanation: 'The result is keyed by the arguments, which is what separates memoization from caching in general ' +
@@ -151,9 +133,7 @@ const midLevelDevQuestions = [
         a: 'To compress responses so each server transmits less data',
         b: 'To queue requests until a server has spare capacity for them',
         c: 'To spread incoming traffic across several servers behind it',
-        d: 'To route each request to one of the available servers',
         e: 'To distribute queries evenly across the database replicas',
-        f: 'To cap the CPU any single request is allowed to consume',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Spreading the traffic is the job, and the part that makes it useful in practice is the health ' +
@@ -167,9 +147,7 @@ const midLevelDevQuestions = [
         a: 'Promise.all() runs sequentially while Promise.race() runs in parallel',
         b: 'Promise.race() returns every result but orders them by completion',
         c: 'all() waits for every promise; race() settles on the first',
-        d: 'One needs every promise to finish, the other only one',
         e: 'Promise.race() rejects unless all of its inputs eventually resolve',
-        f: 'Promise.all() short-circuits on the first success rather than failure',
         mmr: 170,
         tags: ["Concurrency & Async Programming"],
         explanation: 'Both start every promise immediately; the difference is only what they wait for. The detail that ' +
@@ -183,9 +161,7 @@ const midLevelDevQuestions = [
         a: 'To keep a running count of the rows held in each table',
         b: 'To store the table again in a second sorted physical order',
         c: 'To add a structure that lets the engine find rows without scanning',
-        d: 'To speed up reads at the cost of slower writes',
         e: 'To compress table data so that it occupies fewer pages',
-        f: 'To enforce that the indexed column never contains duplicates',
         mmr: 155,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'An index is a separate structure the engine can walk to reach the rows it wants, rather than ' +
@@ -199,9 +175,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that polls an object at intervals to detect changes',
         b: 'A pattern that logs every method call for later inspection',
         c: 'A subject notifies its registered dependents whenever its state changes',
-        d: 'Objects subscribe to a source and are told when something happens',
         e: 'A pattern that records state changes so they can be replayed',
-        f: 'A pattern routing events through a central broker between services',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The subject holds the list of dependents and pushes to them, so the observers know about the ' +
@@ -215,9 +189,7 @@ const midLevelDevQuestions = [
         a: 'Cookies are read synchronously while localStorage requires a callback',
         b: 'localStorage is shared across origins whereas cookies are scoped to one',
         c: 'Cookies travel with every matching request; localStorage stays in the browser',
-        d: 'One is sent to the server automatically and the other is not',
         e: 'localStorage has no size limit, unlike the four-kilobyte cookie cap',
-        f: 'Cookies cannot be read by JavaScript, which makes them inherently safer',
         mmr: 150,
         tags: ["API Design & Communication"],
         explanation: 'Automatic transmission is the property that decides the choice: anything in a cookie is added to ' +
@@ -231,9 +203,7 @@ const midLevelDevQuestions = [
         a: 'When a process consumes CPU faster than the scheduler can allocate',
         b: 'When two requests arrive so close together that one is dropped',
         c: 'When the result depends on the timing of concurrent access to shared state',
-        d: 'When execution order changes the outcome and nothing enforces it',
         e: 'When one thread is starved because another holds a lock too long',
-        f: 'When threads compete for CPU time and the slower one finishes late',
         mmr: 175,
         tags: ["Concurrency & Async Programming"],
         explanation: 'Two ingredients are needed: shared state, and no ordering guarantee over the access to it. Remove ' +
@@ -247,9 +217,7 @@ const midLevelDevQuestions = [
         a: 'To sit between the application and its database connections',
         b: 'To translate between the protocols two different services speak',
         c: 'To process a request before and after the route handler',
-        d: 'To intercept requests so cross-cutting work happens in one place',
         e: 'To handle authentication, which is the one concern it addresses',
-        f: 'To compress responses before they are written to the socket',
         mmr: 160,
         tags: ["Architecture & Design Patterns", "API Design & Communication"],
         explanation: 'Middleware wraps the handler, so it sees the request on the way in and the response on the way ' +
@@ -263,9 +231,7 @@ const midLevelDevQuestions = [
         a: 'An abstract class can be instantiated directly whereas an interface cannot',
         b: 'Interfaces may declare fields and constructors, abstract classes may not',
         c: 'An abstract class can carry implementation; an interface states a contract',
-        d: 'One can supply partial behaviour, the other only signatures',
         e: 'An abstract class may hold state, which interfaces traditionally cannot',
-        f: 'Abstract classes exist only in languages that lack multiple inheritance',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The abstract class can give you working code to inherit and charges for it with a single-inheritance ' +
@@ -279,9 +245,7 @@ const midLevelDevQuestions = [
         a: 'When a thread crashes and leaves its lock permanently held',
         b: 'When a process is repeatedly denied a resource it keeps requesting',
         c: 'When processes each hold a resource the other needs and neither proceeds',
-        d: 'When a circular wait means no participant can ever continue',
         e: 'When threads run so slowly that the system appears to have stopped',
-        f: 'When a process enters an infinite loop and never yields control',
         mmr: 180,
         tags: ["Concurrency & Async Programming"],
         explanation: 'Each participant is waiting for something another participant holds, so the cycle can never break ' +
@@ -295,9 +259,7 @@ const midLevelDevQuestions = [
         a: 'To group user sessions so they share one authenticated identity',
         b: 'To spread queries evenly across the available database replicas',
         c: 'To reuse open connections instead of paying setup cost per query',
-        d: 'To keep a set of live connections ready for the next caller',
         e: 'To encrypt the channel between the application and its database',
-        f: 'To cap the number of users allowed to query at once',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Opening a connection costs a handshake and often authentication, and doing it per query wastes ' +
@@ -311,9 +273,7 @@ const midLevelDevQuestions = [
         a: 'Horizontal scaling works out cheaper than vertical at every size',
         b: 'Vertical scaling distributes load while horizontal concentrates it',
         c: 'Horizontal adds more machines; vertical makes one machine bigger',
-        d: 'One scales out across servers, the other scales up',
         e: 'Vertical scaling means adding read replicas behind the primary',
-        f: 'Horizontal scaling is possible only on cloud infrastructure',
         mmr: 160,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Out versus up, and the real difference is what each demands of the software: vertical needs ' +
@@ -327,9 +287,7 @@ const midLevelDevQuestions = [
         a: 'To retry a failed handler until it eventually completes successfully',
         b: 'To guarantee a function runs at most once per fixed interval',
         c: 'To delay a call until the triggering activity has stopped',
-        d: 'To collapse a burst of events down to a single call',
         e: 'To release memory held by handlers that fired too frequently',
-        f: 'To catch errors thrown inside asynchronous event handlers',
         mmr: 170,
         tags: ["Performance & Optimization"],
         explanation: 'Debouncing waits for quiet: the timer restarts on every event, so nothing fires until the user ' +
@@ -343,9 +301,7 @@ const midLevelDevQuestions = [
         a: 'A shared database that every microservice reads from and writes to',
         b: 'A registry where services look up each other\'s network addresses',
         c: 'An infrastructure layer handling service-to-service traffic outside the application',
-        d: 'A sidecar proxy taking over networking concerns for each service',
         e: 'A dashboard aggregating health and latency data across the services',
-        f: 'An algorithm deciding which replica should receive the next request',
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'The point is that retries, transport security and tracing move out of application code, so the ' +
@@ -359,9 +315,7 @@ const midLevelDevQuestions = [
         a: 'Optimistic locking uses row locks while pessimistic uses table locks',
         b: 'Pessimistic locking detects conflicts after the transaction commits',
         c: 'Optimistic detects conflict at commit; pessimistic prevents it by locking',
-        d: 'One assumes conflicts are rare, the other assumes they are likely',
         e: 'Pessimistic locking applies to databases and never to in-memory state',
-        f: 'Optimistic locking removes the possibility of a conflict entirely',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Optimistic locking takes no lock at all: it reads a version, and refuses the write if the version ' +
@@ -375,9 +329,7 @@ const midLevelDevQuestions = [
         a: 'To let internal clients reach the internet through one exit point',
         b: 'To rewrite responses so the client cannot tell which server replied',
         c: 'To sit in front of servers and forward client requests to them',
-        d: 'To act as the single entry point for traffic reaching the backend',
         e: 'To terminate TLS, which is the only role it usefully performs',
-        f: 'To inspect requests and block the ones that look malicious',
         mmr: 165,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"],
         explanation: 'Reverse is the operative word: a forward proxy acts for the client reaching out, a reverse proxy ' +
@@ -391,9 +343,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for classes that expose exactly one public method',
         b: 'A pattern creating a fresh instance each time one is requested',
         c: 'A pattern restricting a class to one instance with global access',
-        d: 'A pattern ensuring only one object of that type ever exists',
         e: 'A pattern giving each thread its own private instance to use',
-        f: 'A pattern that pools instances and hands out whichever is free',
         mmr: 160,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Two properties, and the second is the one that causes trouble: global access means any code can ' +
@@ -407,9 +357,7 @@ const midLevelDevQuestions = [
         a: 'Every node reflects a write the instant that write is acknowledged',
         b: 'Reads return the latest value provided they go to the primary',
         c: 'Replicas converge on the same value once updates stop arriving',
-        d: 'Nodes agree in time, but a read may be stale meanwhile',
         e: 'Consistency is abandoned entirely in favour of availability',
-        f: 'Writes are ordered globally so no replica can ever disagree',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'The guarantee is convergence given a pause in writes, which is weaker than it first sounds: on a ' +
@@ -423,9 +371,7 @@ const midLevelDevQuestions = [
         a: 'To replicate the database across several geographic regions',
         b: 'To route each user to whichever origin server is least busy',
         c: 'To serve content from edge locations near the requesting user',
-        d: 'To cache assets geographically so the round trip is shorter',
         e: 'To compress and resize images automatically before delivery',
-        f: 'To keep user sessions available across multiple regions',
         mmr: 155,
         tags: ["Performance & Optimization", "DevOps & Infrastructure"],
         explanation: 'Distance costs time that no amount of server capacity recovers, so the fix is to put a copy ' +
@@ -439,9 +385,7 @@ const midLevelDevQuestions = [
         a: 'Stateful instances can be added and removed more freely',
         b: 'Stateless services keep their state in memory rather than on disk',
         c: 'Stateful keeps client context between requests; stateless keeps none',
-        d: 'One remembers previous interactions, the other treats each request alone',
         e: 'Stateless applications cannot be scaled out across many instances',
-        f: 'Stateful applications are barred from using an external database',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"],
         explanation: 'Stateless does not mean there is no state, it means the instance does not hold it, so any instance ' +
@@ -455,9 +399,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that pools objects so instances can be reused',
         b: 'A pattern that guarantees one shared instance for the whole process',
         c: 'A pattern creating objects without the caller naming the concrete class',
-        d: 'A pattern that hands object construction off somewhere else',
         e: 'A pattern that builds a complex object one step at a time',
-        f: 'A pattern restricted to classes whose names end in Factory',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The caller asks for a thing that satisfies an interface and never mentions which implementation, ' +
@@ -471,9 +413,7 @@ const midLevelDevQuestions = [
         a: 'To order database queries so the engine executes them efficiently',
         b: 'To retry failed requests until the receiving service accepts them',
         c: 'To let services communicate asynchronously without waiting on each other',
-        d: 'To decouple sender from receiver by buffering messages between them',
         e: 'To keep a permanent, searchable record of application logs',
-        f: 'To compress payloads before they travel between two services',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Concurrency & Async Programming"],
         explanation: 'The sender finishes when the message is accepted, so the receiver can be slow, restarting or ' +
@@ -487,9 +427,7 @@ const midLevelDevQuestions = [
         a: 'Tokens are stored server-side while cookies live in the browser',
         b: 'Cookies are encrypted by the browser whereas tokens travel in plain text',
         c: 'Tokens carry their own state; sessions need the server to remember',
-        d: 'One of the two works across domains without server-side session storage',
         e: 'Cookies always expire sooner than a token of the same age',
-        f: 'A token cannot be revoked once it has been issued',
         mmr: 170,
         tags: ["API Design & Communication"],
         explanation: 'A token carries its claims and a signature, so any instance can verify it without shared storage, ' +
@@ -503,9 +441,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for choosing which architecture a new project should use',
         b: 'A pattern that picks the fastest algorithm by measuring each one',
         c: 'A family of algorithms behind one interface, swappable at runtime',
-        d: 'A pattern letting the caller supply the behaviour it wants',
         e: 'A pattern that sequences algorithms so each feeds the next',
-        f: 'A pattern that creates algorithm instances on demand from a registry',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'One interface, several implementations, chosen when the code runs rather than when it is written, ' +
@@ -519,9 +455,7 @@ const midLevelDevQuestions = [
         a: 'To rescale numeric columns so they share a common range',
         b: 'To split large tables so each one fits inside a single page',
         c: 'To organise data so each fact lives in exactly one place',
-        d: 'To remove duplication by decomposing tables into related ones',
         e: 'To reduce the number of joins a typical query has to perform',
-        f: 'To shrink the physical size the tables occupy on disk',
         mmr: 160,
         tags: ["Database & Data Persistence"],
         explanation: 'One fact, one place, so an update cannot leave two copies disagreeing. The near miss names the ' +
@@ -535,9 +469,7 @@ const midLevelDevQuestions = [
         a: 'An endpoint your application polls on a fixed schedule for updates',
         b: 'A long-lived connection the client holds open awaiting server messages',
         c: 'An HTTP callback the provider sends you on each event',
-        d: 'A request pushed to your URL rather than one you fetch',
         e: 'A database trigger that fires an HTTP request on row changes',
-        f: 'A scheduled job that calls a remote API at set intervals',
         mmr: 155,
         tags: ["API Design & Communication"],
         explanation: 'The direction is inverted: you publish a URL and the provider calls you, so you learn about the ' +
@@ -551,9 +483,7 @@ const midLevelDevQuestions = [
         a: 'Shallow copy duplicates primitives while deep copy duplicates only references',
         b: 'A deep copy is produced automatically whenever an object is assigned',
         c: 'Shallow shares the nested objects; deep clones them all the way down',
-        d: 'One copies the top level only, the other copies everything',
         e: 'A deep copy uses more memory but is otherwise identical in behaviour',
-        f: 'A shallow copy writes its changes back into the original object',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A shallow copy duplicates the outer object and copies the references inside it, so both objects ' +
@@ -567,9 +497,7 @@ const midLevelDevQuestions = [
         a: 'To record an audit trail of every change made to the data',
         b: 'To batch several statements so they travel in one round trip',
         c: 'To make a group of operations succeed or fail as one unit',
-        d: 'To keep grouped operations atomic rather than partially applied',
         e: 'To reduce the time a long-running query holds the connection',
-        f: 'To lock every table involved until the last statement finishes',
         mmr: 170,
         tags: ["Database & Data Persistence"],
         explanation: 'All or nothing is the guarantee, and it is what stops a crash between two statements leaving an ' +
@@ -584,9 +512,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that adds behaviour by wrapping an object of the same type',
         b: 'A pattern that gives a simplified front door to a complex subsystem',
         c: 'A pattern letting two incompatible interfaces work together via translation',
-        d: 'A wrapper converting one interface into the one a client expects',
         e: 'A pattern that separates an abstraction from its implementation',
-        f: 'A pattern that stands in for an object to control access to it',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The adapter exists because two things that should fit do not, and it translates between them ' +
@@ -600,9 +526,7 @@ const midLevelDevQuestions = [
         a: 'To retry a failing call until the downstream service recovers',
         b: 'To cap how many requests each client may send in a window',
         c: 'To stop calling a failing dependency and contain the failure',
-        d: 'To fail fast rather than queue behind an unhealthy service',
         e: 'To restart a service automatically once its health check fails',
-        f: 'To shift traffic onto whichever replica is currently least loaded',
         mmr: 185,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'After enough failures the breaker opens and calls fail immediately without touching the network, ' +
@@ -616,9 +540,7 @@ const midLevelDevQuestions = [
         a: 'Encryption needs a key whereas hashing needs a certificate',
         b: 'Hashing protects data in transit and encryption protects it at rest',
         c: 'Encryption can be reversed with the key; hashing cannot be reversed',
-        d: 'One is designed to be undone, the other deliberately is not',
         e: 'Hashing is the stronger of the two and should be preferred',
-        f: 'Encryption is the correct way to store a user\'s password',
         mmr: 160,
         tags: ["API Design & Communication"],
         explanation: 'Reversibility is the whole distinction, and it decides the use: you encrypt what you need to read ' +
@@ -632,9 +554,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for annotating classes with metadata the framework reads',
         b: 'A pattern that alters a class definition before it is instantiated',
         c: 'A wrapper sharing the interface, adding behaviour and delegating the rest',
-        d: 'A way to add responsibilities without subclassing the original',
         e: 'A pattern that hides a subsystem behind one simplified interface',
-        f: 'A pattern converting an interface into a different expected one',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Sharing the interface is what makes decorators stackable: each one wraps the last and callers ' +
@@ -648,9 +568,7 @@ const midLevelDevQuestions = [
         a: 'To decide how long an entry stays valid before it is refetched',
         b: 'To choose which of several caches a given key should live in',
         c: 'To decide which entry to discard once the cache is full',
-        d: 'To evict on a rule rather than clearing the whole cache',
         e: 'To compress cached values so more of them fit in memory',
-        f: 'To keep the cache consistent with the database behind it',
         mmr: 175,
         tags: ["Performance & Optimization"],
         explanation: 'An eviction policy answers what to throw away, and least-recently-used bets that what you have ' +
@@ -664,9 +582,7 @@ const midLevelDevQuestions = [
         a: 'Synchronous copies whole tables while asynchronous copies individual rows',
         b: 'Asynchronous replication guarantees the replica never falls behind',
         c: 'Synchronous confirms the write on the replica before acknowledging it',
-        d: 'One waits for the replica, the other carries on immediately',
         e: 'Asynchronous replication is the more reliable of the two options',
-        f: 'Synchronous replication consumes less bandwidth between the nodes',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'Synchronous buys durability with latency: nothing is acknowledged until a second node has it, so ' +
@@ -680,9 +596,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for parsing arguments passed on the command line',
         b: 'A pattern that separates read operations from write operations',
         c: 'A request wrapped as an object, storable and undoable',
-        d: 'Turning an action into an object the caller can pass around',
         e: 'A pattern that hands work to the next handler in a chain',
-        f: 'A pattern that selects between interchangeable algorithms at runtime',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Once an action is an object rather than a call, it can be stored, queued, logged and reversed, ' +
@@ -695,9 +609,7 @@ const midLevelDevQuestions = [
         a: 'To cap the size of any single payload a client may upload',
         b: 'To slow every request equally so the server is never saturated',
         c: 'To bound how many requests a client may make per window',
-        d: 'To enforce a per-client quota over a period of time',
         e: 'To block distributed attacks, which is the threat it exists for',
-        f: 'To reduce hosting cost by serving fewer requests overall',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"],
         explanation: 'Per client and per window are both load-bearing: a global cap would punish everyone for one ' +
@@ -711,9 +623,7 @@ const midLevelDevQuestions = [
         a: 'A mock replaces a dependency while a stub replaces the unit itself',
         b: 'Stubs are written by hand whereas mocks are always generated',
         c: 'Mocks assert how they were called; stubs just return canned values',
-        d: 'One verifies the interaction, the other only supplies data',
         e: 'Stubs belong in unit tests and mocks in integration tests',
-        f: 'A mock records calls but can never itself fail a test',
         mmr: 170,
         tags: ["Testing & Quality Assurance"],
         explanation: 'A stub answers questions so the code under test can run; a mock additionally has expectations and ' +
@@ -727,9 +637,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for organising source files across version-controlled projects',
         b: 'A pattern that maps object fields onto database columns automatically',
         c: 'A collection-like abstraction sitting between the domain and its storage',
-        d: 'A layer hiding how and where the data is actually persisted',
         e: 'A pool that hands out database connections to the domain layer',
-        f: 'A unit of work that batches writes into a single transaction',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Collection-like is the useful half: the domain asks for objects as though from an in-memory ' +
@@ -743,9 +651,7 @@ const midLevelDevQuestions = [
         a: 'To split traffic between versions so each can be measured',
         b: 'To deploy to staging and production from the same pipeline run',
         c: 'To keep two identical environments and switch traffic between them',
-        d: 'To make rollback a traffic switch rather than a redeploy',
         e: 'To expose a new release to a small share of real users',
-        f: 'To spread load across two environments running at the same time',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Two complete environments, one live, and the release is a switch, so going back is another switch ' +
@@ -759,9 +665,7 @@ const midLevelDevQuestions = [
         a: 'REST returns JSON whereas GraphQL returns its own binary format',
         b: 'GraphQL requires fewer round trips because it caches more aggressively',
         c: 'REST exposes fixed endpoints; GraphQL lets the client shape the response',
-        d: 'One has many endpoints, the other has one that takes queries',
         e: 'GraphQL can only be served on top of a relational database',
-        f: 'REST is unable to represent nested or related resources',
         mmr: 170,
         tags: ["API Design & Communication"],
         explanation: 'The client describing what it wants is the difference, and it is what removes both the ' +
@@ -775,9 +679,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that adapts one interface into a different expected one',
         b: 'A pattern that presents a simple face over a complex subsystem',
         c: 'A stand-in with the same interface that controls access to the real object',
-        d: 'An intermediary the caller talks to instead of the real thing',
         e: 'A wrapper that adds behaviour around the object it decorates',
-        f: 'A pattern that creates the real object only once it is needed',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Same interface, and the purpose is control: whether the call is allowed, whether the real object ' +
@@ -791,9 +693,7 @@ const midLevelDevQuestions = [
         a: 'To archive old rows into cheaper storage away from the main table',
         b: 'To keep a full copy of the data on each of several servers',
         c: 'To split rows across databases by key so each holds a subset',
-        d: 'To partition data horizontally so no single database holds it all',
         e: 'To compress table files so the database occupies less disk',
-        f: 'To place a replica in each region so reads stay local',
         mmr: 180,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'Each shard holds a slice of the rows, so capacity grows with the number of shards, which ' +
@@ -807,9 +707,7 @@ const midLevelDevQuestions = [
         a: 'An endpoint that returns its response in a consistent schema',
         b: 'An endpoint that never changes any state on the server',
         c: 'An operation leaving the same state however often it runs',
-        d: 'An operation that is safe to retry after an uncertain failure',
         e: 'An operation guaranteed to complete within a fixed time budget',
-        f: 'An endpoint that keeps no session state between two requests',
         mmr: 175,
         tags: ["API Design & Communication"],
         explanation: 'One call or five leave the same state, which is what makes retrying safe when the client cannot ' +
@@ -822,9 +720,7 @@ const midLevelDevQuestions = [
         a: 'A pattern assigning each module a single owner accountable for it',
         b: 'A pattern where each handler transforms output for the next one',
         c: 'A request passes along handlers until one of them handles it',
-        d: 'Each handler gets a chance to deal with the request',
         e: 'A pattern that stores pending requests until a worker is free',
-        f: 'A pattern notifying every registered listener of the same event',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The chain stops at the first handler that takes the request, so the sender does not know which ' +
@@ -838,9 +734,7 @@ const midLevelDevQuestions = [
         a: 'To render the schema graphically so relationships can be inspected',
         b: 'To store a physical copy of query results refreshed on a schedule',
         c: 'To expose a stored query as though it were a table',
-        d: 'To give callers a virtual table defined by a query',
         e: 'To take a consistent snapshot of tables for backup purposes',
-        f: 'To let the planner index the columns a query touches most',
         mmr: 160,
         tags: ["Database & Data Persistence"],
         explanation: 'A view is a saved query wearing the shape of a table, so it runs when queried and stores no rows ' +
@@ -854,9 +748,7 @@ const midLevelDevQuestions = [
         a: 'TCP carries binary payloads whereas UDP carries only text',
         b: 'UDP retransmits lost packets, but does so out of order',
         c: 'TCP is connection-oriented and reliable; UDP sends without guarantees',
-        d: 'One acknowledges every segment, the other fires and forgets',
         e: 'UDP encrypts its payload by default, which TCP leaves to the application',
-        f: 'TCP consumes less bandwidth because it compresses its headers',
         mmr: 165,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'TCP guarantees delivery and order and pays with handshakes, acknowledgements and head-of-line ' +
@@ -870,9 +762,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that renders documents by substituting values into placeholders',
         b: 'A pattern that generates concrete classes from a shared prototype',
         c: 'A base class fixes the algorithm skeleton; subclasses fill in steps',
-        d: 'The order of the steps is fixed, but each step is overridable',
         e: 'A pattern that defers instantiation of a product to its subclasses',
-        f: 'A pattern that swaps whole algorithms behind a common interface',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The parent owns the order and the child owns the steps, which is exactly the shape in the ' +
@@ -886,9 +776,7 @@ const midLevelDevQuestions = [
         a: 'To keep a permanent archive of the statements the database ran',
         b: 'To cache the result of a query so repeat calls avoid recomputation',
         c: 'To run precompiled SQL on the server rather than from the client',
-        d: 'To put logic next to the data instead of in the application',
         e: 'To schedule maintenance jobs such as backups and index rebuilds',
-        f: 'To let the planner choose an index the query would otherwise miss',
         mmr: 165,
         tags: ["Database & Data Persistence"],
         explanation: 'Logic runs where the data is, so a batch of work costs one round trip instead of many, and every ' +
@@ -902,9 +790,7 @@ const midLevelDevQuestions = [
         a: 'Composition is resolved at compile time and inheritance at runtime',
         b: 'Inheritance couples objects loosely, composition couples them tightly',
         c: 'Composition assembles behaviour from parts; inheritance derives it from a parent',
-        d: 'One models has-a relationships, the other models is-a',
         e: 'Inheritance is the more flexible of the two under changing requirements',
-        f: 'Composition always results in fewer lines of code overall',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Composition holds a reference and delegates, so what it uses can change at runtime and the ' +
@@ -918,9 +804,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that stores application state in one central immutable store',
         b: 'A pattern that snapshots an object so its state can be restored',
         c: 'An object delegates to a state object, so behaviour changes with state',
-        d: 'The same call does different things depending on current state',
         e: 'A pattern giving each thread its own copy of the shared state',
-        f: 'A pattern that swaps algorithms chosen by the caller, not by state',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each state becomes an object holding the behaviour for that state, so the conditionals disappear ' +
@@ -934,9 +818,7 @@ const midLevelDevQuestions = [
         a: 'To record which clients called which endpoints over time',
         b: 'To let the server pick the newest implementation for every caller',
         c: 'To keep existing clients working while the API continues to change',
-        d: 'To let old and new consumers be served together',
         e: 'To signal that certain endpoints are scheduled for removal',
-        f: 'To improve throughput by routing versions to separate hosts',
         mmr: 160,
         tags: ["API Design & Communication"],
         explanation: 'You cannot make every client upgrade at once, especially a mobile one, so the old contract has to ' +
@@ -950,9 +832,7 @@ const midLevelDevQuestions = [
         a: 'White-box testing is automated whereas black-box testing is manual',
         b: 'Black-box testing runs before release and white-box afterwards',
         c: 'White-box tests against the internals; black-box tests only observable behaviour',
-        d: 'One requires knowledge of the code, the other does not',
         e: 'White-box tests run faster because they skip the user interface',
-        f: 'Black-box testing finds more defects per hour of effort spent',
         mmr: 165,
         tags: ["Testing & Quality Assurance"],
         explanation: 'The difference is what the test is allowed to know, not how it is run, so either can be automated ' +
@@ -966,9 +846,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for recording which users reached which parts of a system',
         b: 'A pattern giving a uniform way to walk a collection of elements',
         c: 'A pattern moving operations into a visitor, leaving classes untouched',
-        d: 'Behaviour lives outside the objects the behaviour acts upon',
         e: 'A pattern that caches traversal results to avoid rewalking a structure',
-        f: 'A pattern that exposes elements one at a time without revealing storage',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Adding an operation means adding one visitor rather than editing every node class, which is ' +
@@ -982,9 +860,7 @@ const midLevelDevQuestions = [
         a: 'To start a maintenance task when the server reaches a load threshold',
         b: 'To reject a statement whose syntax the parser cannot understand',
         c: 'To run code automatically in response to inserts, updates or deletes',
-        d: 'To fire logic off a data change without the application asking',
         e: 'To take an automatic backup whenever a table is modified',
-        f: 'To rewrite a slow query into a faster equivalent before execution',
         mmr: 165,
         tags: ["Database & Data Persistence"],
         explanation: 'The trigger fires on the data change itself, so it cannot be bypassed by a client that forgets, ' +
@@ -998,9 +874,7 @@ const midLevelDevQuestions = [
         a: 'Cookies are read asynchronously while the other two are synchronous',
         b: 'sessionStorage is shared between tabs and localStorage is not',
         c: 'Cookies go to the server, sessionStorage is per-tab, localStorage persists',
-        d: 'Only one is transmitted, and only one survives closing the tab',
         e: 'sessionStorage offers considerably more capacity than localStorage does',
-        f: 'Cookies cannot be read by scripts, which makes them the safe choice',
         mmr: 160,
         tags: ["API Design & Communication"],
         explanation: 'Three stores, three lifetimes: a cookie rides along with requests, sessionStorage is scoped to the ' +
@@ -1014,9 +888,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for arbitrating between two conflicting sources of truth',
         b: 'A pattern that queues messages until a consumer is ready for them',
         c: 'A pattern routing colleague interactions through one central object',
-        d: 'A central object coordinates interactions that would otherwise be direct',
         e: 'A pattern broadcasting an event to every registered subscriber',
-        f: 'A pattern that translates between two incompatible component interfaces',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Every component knows the mediator and none knows the others, which turns a web of references ' +
@@ -1030,9 +902,7 @@ const midLevelDevQuestions = [
         a: 'Containers isolate at the hardware level, virtual machines at the process level',
         b: 'A virtual machine reuses the host kernel while a container ships its own',
         c: 'Containers share the host kernel; virtual machines each run a full OS',
-        d: 'One virtualises the operating system, the other virtualises hardware',
         e: 'Virtual machines start faster because there is no image to unpack',
-        f: 'Containers consume more memory per workload than an equivalent VM',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'The shared kernel is the whole difference and everything else follows from it: containers start ' +
@@ -1046,9 +916,7 @@ const midLevelDevQuestions = [
         a: 'A server-side firewall rule deciding which addresses may connect',
         b: 'A header that encrypts requests travelling between two different origins',
         c: 'A browser rule naming which origins may read a server response',
-        d: 'A mechanism controlling which origins may call an API',
         e: 'A policy governing which sites are permitted to set cookies',
-        f: 'A protocol that authenticates requests arriving from another domain',
         mmr: 165,
         tags: ["API Design & Communication"],
         explanation: 'The enforcement is in the browser, which is exactly why curl is unaffected, and what is blocked ' +
@@ -1062,9 +930,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that frees memory an object no longer needs',
         b: 'A pattern that records each change as an event to be replayed',
         c: 'An externally held snapshot of state for later restoration',
-        d: 'A saved snapshot that lets an object be rolled back',
         e: 'A pattern that copies an object deeply whenever it is assigned',
-        f: 'A pattern that writes object state to durable storage on a schedule',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The originator produces the snapshot and only it can read one back, so the caretaker holding the ' +
@@ -1078,9 +944,7 @@ const midLevelDevQuestions = [
         a: 'To mark which column should be encrypted at rest',
         b: 'To join two tables automatically whenever either one is queried',
         c: 'To ensure a referenced row exists before the reference is stored',
-        d: 'To enforce referential integrity between two related tables',
         e: 'To build an index on the referencing column for faster joins',
-        f: 'To cascade a schema change from a parent table to its children',
         mmr: 155,
         tags: ["Database & Data Persistence"],
         explanation: 'The constraint is checked on write, so an order pointing at a customer that never existed is ' +
@@ -1094,9 +958,7 @@ const midLevelDevQuestions = [
         a: 'OAuth is the token format and JWT is the protocol using it',
         b: 'JWT supersedes OAuth, which is no longer recommended for new work',
         c: 'OAuth is a delegated authorization framework; JWT is a token format',
-        d: 'One is a protocol for granting access, the other encodes claims',
         e: 'JWT covers authentication while OAuth covers authorization only',
-        f: 'OAuth tokens are stateless whereas JWTs require a server lookup',
         mmr: 175,
         tags: ["API Design & Communication"],
         explanation: 'They sit at different layers, so they are not alternatives at all: OAuth describes how one party ' +
@@ -1110,9 +972,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for converting text between two natural languages',
         b: 'A pattern that compiles a grammar into a state machine ahead of time',
         c: 'A pattern making each grammar rule a class that evaluates itself',
-        d: 'A way to represent and evaluate a small language in code',
         e: 'An optimisation that rewrites an expression tree before evaluating it',
-        f: 'A tool that generates a parser from a grammar specification',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Rules become classes and evaluation is a walk over the resulting tree, which is tidy for a small ' +
@@ -1126,9 +986,7 @@ const midLevelDevQuestions = [
         a: 'To add artificial latency so clients cannot infer server load',
         b: 'To reject any request arriving while the server is above capacity',
         c: 'To slow or reject a client that exceeds its allotted request rate',
-        d: 'To hold traffic within a quota so one caller cannot starve others',
         e: 'To compress large responses so they consume less outbound bandwidth',
-        f: 'To serve popular responses from cache instead of recomputing them',
         mmr: 165,
         tags: ["API Design & Communication", "Performance & Optimization"],
         explanation: 'Throttling is what happens once the limit is hit, and the two responses are to delay or to ' +
@@ -1142,9 +1000,7 @@ const midLevelDevQuestions = [
         a: 'Integration tests run faster because they exercise fewer code paths',
         b: 'Unit tests use real dependencies whereas integration tests use doubles',
         c: 'Unit tests exercise one unit alone; integration tests exercise them together',
-        d: 'One isolates a component, the other checks components combined',
         e: 'Integration tests are run against the production environment directly',
-        f: 'Unit tests need a database because they verify persisted state',
         mmr: 160,
         tags: ["Testing & Quality Assurance"],
         explanation: 'Isolation is the axis, and the scenario is what isolation costs: every unit can be correct while ' +
@@ -1158,9 +1014,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that keeps classes small so each has one responsibility',
         b: 'A pattern that defers creating an object until it is first used',
         c: 'A pattern sharing one copy of state across many objects',
-        d: 'Intrinsic state is shared so instances cost far less memory',
         e: 'A pattern that evicts the least recently used objects under pressure',
-        f: 'A pattern that stores objects compressed and expands them on read',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'State splits in two: the part shared by many instances, such as a glyph and its font, is held ' +
@@ -1174,9 +1028,7 @@ const midLevelDevQuestions = [
         a: 'To decide the order in which the result rows are returned',
         b: 'To let the engine skip rows that the user lacks permission to see',
         c: 'To let the engine locate matching rows without scanning the table',
-        d: 'To make filtering cheap by looking rows up rather than reading all',
         e: 'To enforce that the filtered column contains no duplicate values',
-        f: 'To split the table so each filter reads a smaller partition',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The index gives the engine a route to the matching rows, so cost tracks the number of matches ' +
@@ -1190,9 +1042,7 @@ const midLevelDevQuestions = [
         a: 'Microservices share one deployable artefact split into modules',
         b: 'A monolith cannot be scaled horizontally the way services can',
         c: 'Microservices deploy independently; a monolith ships as one unit',
-        d: 'One is many separately released services, the other a single codebase',
         e: 'Monoliths scale better because every call stays inside one process',
-        f: 'Microservices are simpler to operate once more than one exists',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices"],
         explanation: 'Independent deployment is the property that matters, since it is what lets teams release without ' +
@@ -1206,9 +1056,7 @@ const midLevelDevQuestions = [
         a: 'A pattern connecting two networks so traffic can cross between them',
         b: 'A pattern that lets an object stand in for another controlling access',
         c: 'A pattern letting abstraction and implementation vary in separate hierarchies',
-        d: 'The interface and its implementation can change without affecting each other',
         e: 'A pattern converting an existing interface into a different expected one',
-        f: 'A pattern wrapping an object to add behaviour around its methods',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Two hierarchies joined by composition turn a multiplying problem into an adding one: three plus ' +
@@ -1222,9 +1070,7 @@ const midLevelDevQuestions = [
         a: 'To define the character encoding the database uses for text columns',
         b: 'To hold the SQL that runs each time a connection opens',
         c: 'To carry the host, credentials and database a client needs to connect',
-        d: 'To describe where the database is and how to reach it',
         e: 'To encrypt the credentials so they are safe to keep in source control',
-        f: 'To tune the connection so the driver negotiates the fastest protocol',
         mmr: 150,
         tags: ["Database & Data Persistence"],
         explanation: 'One string carries everything the driver needs: address, database, credentials and options. The ' +
@@ -1238,9 +1084,7 @@ const midLevelDevQuestions = [
         a: 'Strong consistency permits stale reads whereas eventual consistency does not',
         b: 'Eventual consistency applies to reads and strong consistency to writes',
         c: 'Strong returns the latest write always; eventual may return a stale value',
-        d: 'One guarantees the newest value, the other converges on it later',
         e: 'Eventual consistency is the more reliable choice for financial data',
-        f: 'Strong consistency uses less bandwidth because it replicates less often',
         mmr: 180,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'Strong costs coordination and latency on every read or write; eventual is cheap and available and ' +
@@ -1254,9 +1098,7 @@ const midLevelDevQuestions = [
         a: 'A pattern combining several small objects into one larger class',
         b: 'A pattern that walks a tree and applies an operation at each node',
         c: 'A pattern giving leaves and containers one shared interface',
-        d: 'A part-whole hierarchy the caller can handle without special cases',
         e: 'A pattern that builds a nested structure one level at a time',
-        f: 'A pattern that flattens a hierarchy into a single iterable sequence',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A folder and a file answer the same interface, so asking for a size works on either and the ' +
@@ -1270,9 +1112,7 @@ const midLevelDevQuestions = [
         a: 'To open a transaction before the first statement is executed',
         b: 'To validate a query against the schema before it is allowed to run',
         c: 'To send SQL and values separately, keeping input out of the query',
-        d: 'To separate the statement from its parameters, blocking injection',
         e: 'To convert query results into the types the application expects',
-        f: 'To keep a connection open so the next statement reuses it',
         mmr: 165,
         tags: ["Database & Data Persistence", "API Design & Communication"],
         explanation: 'The query is parsed before the values arrive, so a value can never become part of the statement ' +
@@ -1286,9 +1126,7 @@ const midLevelDevQuestions = [
         a: 'Shallow routing loads a fresh page whereas deep linking updates in place',
         b: 'Deep linking works only within an application, never from outside it',
         c: 'Shallow changes the URL without reloading; deep linking targets specific content',
-        d: 'One navigates without a reload, the other addresses a nested view',
         e: 'Deep linking holds more state in memory than shallow routing does',
-        f: 'Shallow routing has been superseded by the browser history API',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'They answer different questions and are often used together: shallow routing is about updating ' +
@@ -1302,9 +1140,7 @@ const midLevelDevQuestions = [
         a: 'A pattern describing how a build pipeline assembles an artefact',
         b: 'A pattern that returns a fully configured object from one constructor call',
         c: 'A builder assembles a complex object step by step',
-        d: 'Construction happens in stages rather than in a single call',
         e: 'A pattern deciding at runtime which concrete class to instantiate',
-        f: 'A pattern producing new objects by copying an existing instance',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each step is named, so the eleven arguments become eleven readable calls and the invalid ' +
@@ -1318,9 +1154,7 @@ const midLevelDevQuestions = [
         a: 'To copy files between two servers on a fixed schedule',
         b: 'To stream events continuously as they are produced by the source',
         c: 'To extract data, reshape it, and load it into a target system',
-        d: 'To move data between systems, changing its shape on the way',
         e: 'To take periodic backups of a database into cold storage',
-        f: 'To compress warehouse data so historical records cost less to keep',
         mmr: 175,
         tags: ["Database & Data Persistence"],
         explanation: 'Three steps, and the middle one is the reason the acronym exists: source systems disagree about ' +
@@ -1334,9 +1168,7 @@ const midLevelDevQuestions = [
         a: 'Server-side rendering produces JSON that the browser converts to markup',
         b: 'Client-side rendering requires the server to run the same framework',
         c: 'Server-side sends finished HTML; client-side sends a shell to fill',
-        d: 'One builds the markup before sending, the other after',
         e: 'Client-side rendering is safer because no template runs on the server',
-        f: 'Server-side rendering transfers less data on every subsequent navigation',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Where the markup is built decides what arrives first: finished HTML is visible and crawlable ' +
@@ -1350,9 +1182,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for throwaway code written to prove an idea works',
         b: 'A pattern where objects inherit behaviour from a shared parent object',
         c: 'A pattern producing new objects by copying a configured instance',
-        d: 'Creation happens by cloning rather than by calling a constructor',
         e: 'A pattern that chooses which subclass to instantiate at runtime',
-        f: 'A pattern that assembles an object through a sequence of steps',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Cloning a configured instance is cheaper than reconstructing one, and it means the caller does ' +
@@ -1366,9 +1196,7 @@ const midLevelDevQuestions = [
         a: 'To define how the engine measures and reports its own throughput',
         b: 'To describe the isolation levels a transaction may choose between',
         c: 'To guarantee a transaction is atomic, consistent, isolated and durable',
-        d: 'To make a transaction behave correctly even under failure',
         e: 'To let the planner reorder statements while preserving the result',
-        f: 'To compress committed data before it is written to disk',
         mmr: 170,
         tags: ["Database & Data Persistence"],
         explanation: 'Four guarantees: all or nothing, constraints still hold, concurrent transactions do not see each ' +
@@ -1382,9 +1210,7 @@ const midLevelDevQuestions = [
         a: 'Imperative code runs on a virtual machine and declarative compiles natively',
         b: 'Declarative code is interpreted whereas imperative code is compiled',
         c: 'Imperative spells out the steps; declarative states the desired result',
-        d: 'One describes how to do it, the other what is wanted',
         e: 'Declarative is the better paradigm for essentially every problem',
-        f: 'Imperative code uses less memory because nothing is inferred',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'How versus what, and the trade is control: declarative code is shorter and hands the strategy to ' +
@@ -1398,9 +1224,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that presents a false interface to hide a system\'s real one',
         b: 'A pattern that stands in for an object and controls access to it',
         c: 'A single simplified interface sits in front of a complex subsystem',
-        d: 'One entry point hides the complexity of what lies behind it',
         e: 'A pattern converting one interface into another a client expects',
-        f: 'A pattern wrapping an object to add behaviour around each call',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'One method the three callers can use, with the ordering held in one place instead of copied ' +
@@ -1414,9 +1238,7 @@ const midLevelDevQuestions = [
         a: 'To present a stored query as a virtual table computed on each read',
         b: 'To keep a second copy of a table for reporting workloads',
         c: 'To store a query\'s results physically for later reads to reuse',
-        d: 'To persist precomputed results, at the cost of them going stale',
         e: 'To split a wide table into narrower ones that normalise better',
-        f: 'To snapshot tables at a point in time for backup purposes',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The results are stored, so the nine seconds is paid on refresh rather than on every read. The near ' +
@@ -1430,9 +1252,7 @@ const midLevelDevQuestions = [
         a: 'Pessimistic updates render sooner because they skip validation',
         b: 'Optimistic updates apply only once the server has confirmed them',
         c: 'Pessimistic waits for the server; optimistic renders first and reverts on failure',
-        d: 'One shows the change before confirmation, the other after',
         e: 'Optimistic updates have no rollback path once they are applied',
-        f: 'Pessimistic updates cache the response so the next render is instant',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Optimistic rendering bets the request will succeed and shows the result immediately, which is what ' +
@@ -1446,9 +1266,7 @@ const midLevelDevQuestions = [
         a: 'A factory declared abstract so subclasses must implement its methods',
         b: 'A factory that returns an interface rather than a concrete type',
         c: 'An interface for creating families of related products without naming classes',
-        d: 'One factory produces a whole set of objects meant to go together',
         e: 'A pattern assembling one complex product through successive steps',
-        f: 'A pattern producing objects by copying a registered prototype',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The word doing the work is families: one factory produces a matching set, so you cannot ' +
@@ -1462,9 +1280,7 @@ const midLevelDevQuestions = [
         a: 'To undo a migration that normalised the schema incorrectly',
         b: 'To remove constraints so that writes complete more quickly',
         c: 'To duplicate data deliberately so reads need fewer joins',
-        d: 'To trade storage and write cost for faster queries',
         e: 'To compress tables by removing columns nothing reads any more',
-        f: 'To move integrity checks from the database into the application',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Deliberately is the word that separates this from a badly designed schema: the duplication is ' +
@@ -1478,9 +1294,7 @@ const midLevelDevQuestions = [
         a: 'Containers isolate more strongly because each has its own kernel',
         b: 'Virtual machines rely on namespaces where containers rely on a hypervisor',
         c: 'Virtual machines isolate at the hypervisor with their own kernel',
-        d: 'One boundary is the kernel itself, the other is inside it',
         e: 'Containers are the more secure option for running untrusted code',
-        f: 'Virtual machines pack workloads more densely onto the same host',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'A container is separated by kernel features while sharing that kernel, so a kernel vulnerability ' +
@@ -1494,9 +1308,7 @@ const midLevelDevQuestions = [
         a: 'A language construct that repeats a block until a condition fails',
         b: 'A pattern that applies an operation to every element of a structure',
         c: 'A pattern giving sequential access without exposing the representation',
-        d: 'A way to traverse a collection without knowing how it stores things',
         e: 'A pattern that loads elements lazily as the consumer requests them',
-        f: 'A pattern presenting several collections as though they were one',
         mmr: 165,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Without exposing the representation is the clause that matters: callers get one element after ' +
@@ -1510,9 +1322,7 @@ const midLevelDevQuestions = [
         a: 'To cap how long a single query is permitted to run',
         b: 'To close a connection once it has served a set number of statements',
         c: 'To stop a caller waiting indefinitely when a connection cannot be had',
-        d: 'To fail fast rather than block when the database is unreachable',
         e: 'To recycle connections so the pool never hands out a stale one',
-        f: 'To cap how many clients may hold a connection at once',
         mmr: 160,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Without a bound, an unreachable database converts into threads blocked forever and an outage ' +
@@ -1526,9 +1336,7 @@ const midLevelDevQuestions = [
         a: 'A saga holds locks for longer, whereas 2PC releases them immediately',
         b: 'Two-phase commit works across services while sagas work in one process',
         c: 'A saga compensates to undo; 2PC holds locks until all agree',
-        d: 'One rolls forward with compensation, the other blocks until everyone commits',
         e: 'Two-phase commit scales better because no coordinator is involved',
-        f: 'Sagas can only be run synchronously, step by step, in order',
         mmr: 185,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"],
         explanation: 'A saga commits each step for real and undoes earlier ones with compensating actions when a later ' +
@@ -1542,9 +1350,7 @@ const midLevelDevQuestions = [
         a: 'Dependencies should be resolved in reverse order of declaration',
         b: 'A container should construct and wire every object the app uses',
         c: 'High-level and low-level modules should both depend on abstractions',
-        d: 'Policy should not depend on the details that implement it',
         e: 'Every dependency should be passed in rather than constructed inside',
-        f: 'Concrete classes should be preferred over interfaces wherever possible',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Both sides depend on an interface, and the important detail is who owns it: the business rules ' +
@@ -1558,9 +1364,7 @@ const midLevelDevQuestions = [
         a: 'To report code quality metrics from each service to a dashboard',
         b: 'To confirm a service has enough capacity for the traffic it expects',
         c: 'To let the platform tell whether a service is alive and ready',
-        d: 'To signal when an instance should stop receiving traffic',
         e: 'To restart any service whose response times exceed a threshold',
-        f: 'To decide which instance the load balancer should favour next',
         mmr: 170,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Alive and ready are two different questions and the scenario needs both: liveness failing means ' +
@@ -1574,9 +1378,7 @@ const midLevelDevQuestions = [
         a: 'Horizontal autoscaling changes CPU limits while vertical adds replicas',
         b: 'Vertical scaling happens automatically whereas horizontal needs configuring',
         c: 'HPA changes how many pods run; vertical what each gets',
-        d: 'One adds replicas, the other enlarges the pods you already have',
         e: 'Vertical scaling responds faster because no scheduling is required',
-        f: 'Horizontal autoscaling works by editing the pod spec in place',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Count versus size. The practical difference is disruption: adding pods leaves the running ones ' +
@@ -1589,9 +1391,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that centralises all the null checks into one helper',
         b: 'A wrapper type that makes the absence of a value explicit',
         c: 'A stand-in object with neutral behaviour, used instead of returning null',
-        d: 'Callers get a harmless object rather than something they must check',
         e: 'A guard clause that returns early whenever an argument is null',
-        f: 'A shared instance representing the empty case for the whole process',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The absent case is represented by a real object that does nothing harmful, so callers stop ' +
@@ -1605,9 +1405,7 @@ const midLevelDevQuestions = [
         a: 'To reformat SQL so that it reads more clearly to the next developer',
         b: 'To rewrite queries into the dialect the target database prefers',
         c: 'To reduce the time and resources a query needs to return its result',
-        d: 'To make the engine reach the same answer by a cheaper path',
         e: 'To compress the result set before it travels back to the client',
-        f: 'To encrypt query text so it cannot be read from the query log',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The answer must not change; only the cost of reaching it. That constraint is what makes the ' +
@@ -1620,9 +1418,7 @@ const midLevelDevQuestions = [
         a: 'Synchronous calls return faster because there is no queue involved',
         b: 'Asynchronous APIs guarantee delivery whereas synchronous ones do not',
         c: 'Synchronous calls block until the response; asynchronous ones do not',
-        d: 'One makes the caller wait, the other lets it carry on',
         e: 'Asynchronous APIs hold no state between one request and the next',
-        f: 'Synchronous APIs are the ones implemented using callback functions',
         mmr: 160,
         tags: ["API Design & Communication", "Concurrency & Async Programming"],
         explanation: 'Whether the caller waits is the difference. For the scenario the asynchronous shape is the fit: ' +
@@ -1636,9 +1432,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that shares one instance across the whole application',
         b: 'A pattern that defers creating an object until it is first needed',
         c: 'A pattern keeping expensive objects and handing them out again',
-        d: 'A cache of ready instances borrowed and returned by callers',
         e: 'A technique that allocates a large block of memory in one go',
-        f: 'A strategy telling the collector which objects it may not reclaim',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'The cost of construction is paid once per object rather than once per use, which is why ' +
@@ -1652,9 +1446,7 @@ const midLevelDevQuestions = [
         a: 'To generate client libraries from the published API specification',
         b: 'To keep a registry of which services are currently reachable',
         c: 'One entry point handling auth, routing and rate limiting for many services',
-        d: 'To pull cross-cutting concerns out of each individual service',
         e: 'To cache every response so that backends are rarely called at all',
-        f: 'To translate between the protocols that different services speak',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "API Design & Communication"],
         explanation: 'Concerns every service needs and none should own move to the edge, so they are implemented once ' +
@@ -1668,9 +1460,7 @@ const midLevelDevQuestions = [
         a: 'Hot observables emit synchronously while cold ones emit asynchronously',
         b: 'Cold observables push values whereas hot ones must be pulled',
         c: 'Hot observables share one execution; cold ones run per subscriber',
-        d: 'Subscribing late to one loses values already emitted, to the other not',
         e: 'Cold observables can only ever produce values synchronously',
-        f: 'Hot observables retain every past value, which is why they cost memory',
         mmr: 180,
         tags: ["Concurrency & Async Programming"],
         explanation: 'A cold observable starts its work for each subscriber, so every subscriber sees the sequence from ' +
@@ -1684,9 +1474,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for keeping written requirements alongside the code',
         b: 'A pattern that validates input at the boundary of the application',
         c: 'A business rule becomes an object, combinable with others',
-        d: 'Predicates as objects, so rules compose with and, or and not',
         e: 'A fluent interface for assembling database queries programmatically',
-        f: 'A pattern that generates test cases from a written specification',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each rule is an object that can answer whether something satisfies it, and because they are ' +
@@ -1700,9 +1488,7 @@ const midLevelDevQuestions = [
         a: 'To keep an audit record of who changed which rows and when',
         b: 'To replicate committed changes out to the standby servers',
         c: 'To write changes to the log before the data pages, enabling recovery',
-        d: 'The log is durable first, which is what makes recovery possible',
         e: 'To batch small writes so the disk sees fewer, larger operations',
-        f: 'To compress transaction data before it is committed to storage',
         mmr: 180,
         tags: ["Database & Data Persistence"],
         explanation: 'Before is the entire idea: the intention is durable ahead of the change, so recovery can replay ' +
@@ -1716,9 +1502,7 @@ const midLevelDevQuestions = [
         a: 'REST runs over HTTP whereas RPC requires its own binary transport',
         b: 'RPC keeps no state between calls while REST maintains a session',
         c: 'REST models resources acted on by verbs; RPC exposes the actions themselves',
-        d: 'One names things and uses HTTP methods, the other names operations',
         e: 'RPC is faster in every case because its payloads are always smaller',
-        f: 'REST has no way to express an update, only a read of a resource',
         mmr: 170,
         tags: ["API Design & Communication"],
         explanation: 'Nouns against verbs. REST gets uniform semantics and cacheability from the small fixed method ' +
@@ -1732,9 +1516,7 @@ const midLevelDevQuestions = [
         a: 'A code smell where work is deferred until it becomes urgent',
         b: 'A pattern that constructs every dependency eagerly at startup',
         c: 'An object is not created until the first time something asks for it',
-        d: 'Construction is deferred to the point of first use',
         e: 'A cache that keeps the result of the first call for later reuse',
-        f: 'A technique that releases objects early to prevent memory leaks',
         mmr: 165,
         tags: ["Architecture & Design Patterns", "Performance & Optimization"],
         explanation: 'Nothing is built until it is needed, so the pages that never touch the component pay nothing. ' +
@@ -1748,9 +1530,7 @@ const midLevelDevQuestions = [
         a: 'To hold an archived copy of data that the primary has deleted',
         b: 'To split the rows across servers so each holds a distinct subset',
         c: 'To serve read traffic elsewhere, taking load off the primary',
-        d: 'Reads scale out, though a replica may lag behind the primary',
         e: 'To encrypt data at rest without slowing the primary database',
-        f: 'To compress historical tables so the primary stays small',
         mmr: 170,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'Every replica holds the whole dataset, so reads distribute and writes still go to one place, ' +
@@ -1764,9 +1544,7 @@ const midLevelDevQuestions = [
         a: 'Immutable structures are copied on read while mutable ones are not',
         b: 'Mutable structures are safe to share between threads without locking',
         c: 'Mutable values change in place; immutable ones cannot',
-        d: 'Changing an immutable structure means producing a new one',
         e: 'Immutable structures always consume more memory than mutable ones',
-        f: 'Mutable structures cannot be used as keys in a hash-based collection',
         mmr: 160,
         tags: ["Architecture & Design Patterns"],
         explanation: 'In place is the phrase that matters, and the scenario is the cost of it: sharing a mutable ' +
@@ -1780,9 +1558,7 @@ const midLevelDevQuestions = [
         a: 'A pattern describing how payment providers should be integrated',
         b: 'A pattern that stores amounts as floating-point values with rounding',
         c: 'A value object pairing amount with currency and its arithmetic',
-        d: 'Money is modelled as a type, not as a bare number',
         e: 'A wrapper ensuring decimal precision is preserved in calculations',
-        f: 'A service that converts between currencies at the current rate',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Carrying the currency with the amount is half the value and the arithmetic is the other half: ' +
@@ -1796,9 +1572,7 @@ const midLevelDevQuestions = [
         a: 'To keep a record of every query the database has executed',
         b: 'To hold the compiled plan so the query need not be reparsed',
         c: 'To return a stored result when the same query is asked again',
-        d: 'Repeated identical queries are answered without touching the tables',
         e: 'To reorganise tables so that the common queries touch fewer rows',
-        f: 'To encrypt result sets before they are sent back to the client',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The stored result skips the work entirely, which is a bigger saving than skipping the parse. ' +
@@ -1812,9 +1586,7 @@ const midLevelDevQuestions = [
         a: 'Optimistic control uses row versions while pessimistic uses timestamps',
         b: 'Pessimistic control detects the conflict once the transaction has committed',
         c: 'Optimistic lets writes proceed and fails at commit; pessimistic blocks first',
-        d: 'One assumes contention is rare, the other assumes it is common',
         e: 'Pessimistic control keeps no state, so nothing has to be released',
-        f: 'Optimistic control removes the possibility of a lost update entirely',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Both prevent the lost update in the scenario and they do it at opposite ends: optimistic detects ' +
@@ -1828,9 +1600,7 @@ const midLevelDevQuestions = [
         a: 'A handler that catches the exceptions an unusual input might raise',
         b: 'A branch at the top of a method dealing with the awkward inputs',
         c: 'A subclass encoding the unusual case, sparing callers a conditional',
-        d: 'Polymorphism carries the special behaviour instead of an if statement',
         e: 'A registry mapping each known edge case onto its own handler',
-        f: 'A flag on the object marking it as requiring different treatment',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A GuestCustomer type answers the same interface with the guest behaviour built in, so the checks ' +
@@ -1844,9 +1614,7 @@ const midLevelDevQuestions = [
         a: 'To move each table onto a database server of its own',
         b: 'To keep a full copy of every table on several machines',
         c: 'To split one table into pieces each query can scan selectively',
-        d: 'A large table is divided, usually by date or by key range',
         e: 'To take a backup of each section of the data independently',
-        f: 'To encrypt the columns holding the most sensitive information',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The engine can skip whole partitions that cannot contain matching rows, so a query about last ' +
@@ -1860,9 +1628,7 @@ const midLevelDevQuestions = [
         a: 'Discovery spreads traffic while load balancing keeps the address list',
         b: 'Load balancing happens at startup and discovery on every request',
         c: 'Discovery lists the instances; balancing chooses between them',
-        d: 'One finds the candidates, the other picks which one gets the call',
         e: 'Load balancing can only ever be done on the client side',
-        f: 'Discovery caches the responses so repeat lookups are avoided',
         mmr: 175,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'Two steps in sequence, and they are usually implemented together, which is why they get ' +
@@ -1876,9 +1642,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for emitting application events to a monitoring system',
         b: 'A pattern where services communicate only by publishing events',
         c: 'The stored sequence of changes yields the current state',
-        d: 'Events are the record of truth rather than the current row',
         e: 'A separate audit table recording every change made to the data',
-        f: 'A durable queue holding events until each consumer has read them',
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Nothing is overwritten: the events are the truth and current state is a fold over them, so the ' +
@@ -1892,9 +1656,7 @@ const midLevelDevQuestions = [
         a: 'To delete rows that have passed their configured retention period',
         b: 'To rebuild every index so lookups stop degrading over time',
         c: 'To reclaim space from dead rows and refresh the planner statistics',
-        d: 'To recover storage that updates and deletes left behind',
         e: 'To take a consistent backup while the database keeps serving',
-        f: 'To compress old table pages so they occupy less disk',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'In a multi-version engine an update writes a new row version and leaves the old one behind, which ' +
@@ -1908,9 +1670,7 @@ const midLevelDevQuestions = [
         a: 'Polling delivers the update the instant it happens on the server',
         b: 'Webhooks require the client to hold a connection open continuously',
         c: 'Polling asks repeatedly; a webhook arrives on the event itself',
-        d: 'One pulls on a schedule, the other is notified as things happen',
         e: 'Webhooks consume more bandwidth because each carries a full payload',
-        f: 'Polling is the more reliable option since nothing can be missed',
         mmr: 165,
         tags: ["API Design & Communication"],
         explanation: 'Pull against push. Polling wastes most of its requests and is simple, needs nothing publicly ' +
@@ -1924,9 +1684,7 @@ const midLevelDevQuestions = [
         a: 'A deployment approach where the old version is kept warm alongside',
         b: 'A rewrite carried out on a branch and merged once it is complete',
         c: 'New code takes over piece by piece until the legacy system can go',
-        d: 'A migration done incrementally rather than as one cutover',
         e: 'Two identical environments with traffic switched between them',
-        f: 'A plan for reverting quickly if a migration turns out badly',
         mmr: 180,
         tags: ["Architecture & Design Patterns", "DevOps & Infrastructure"],
         explanation: 'A facade in front routes each capability to whichever system owns it now, and capabilities move ' +
@@ -1940,9 +1698,7 @@ const midLevelDevQuestions = [
         a: 'To restrict which users are permitted to read a given table',
         b: 'To keep a table in memory so that queries against it stay fast',
         c: 'To serialise access so concurrent writes cannot corrupt the data',
-        d: 'To stop two transactions modifying the same rows at once',
         e: 'To hold a table steady while a backup of it is taken',
-        f: 'To let the planner assume the table will not change mid-query',
         mmr: 165,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Ordering the access is what protects the data, and a table lock is the blunt version: correct, ' +
@@ -1956,9 +1712,7 @@ const midLevelDevQuestions = [
         a: 'Active-active keeps one node idle while active-passive uses them all',
         b: 'Active-passive needs synchronous replication and active-active does not',
         c: 'Active-active serves from every node; active-passive holds one in reserve',
-        d: 'One runs them all live, the other keeps a standby waiting',
         e: 'Active-passive is the more reliable because nothing is shared',
-        f: 'Active-active needs less hardware since the load is spread out',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "DevOps & Infrastructure"],
         explanation: 'Active-active uses the capacity you are paying for and proves continuously that the second site ' +
@@ -1972,9 +1726,7 @@ const midLevelDevQuestions = [
         a: 'A rule that a method must not both return data and change state',
         b: 'A pattern requiring reads and writes to hit separate databases',
         c: 'A design giving reads and writes separately optimised models',
-        d: 'The query side and the command side get separate models',
         e: 'A repository split into one interface for reads and one for writes',
-        f: 'A prerequisite that must be in place before event sourcing can work',
         mmr: 185,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Two models rather than two databases: separate stores are one way to do it and are not required, ' +
@@ -1988,9 +1740,7 @@ const midLevelDevQuestions = [
         a: 'To determine which schemas a given connection is allowed to reach',
         b: 'To set how long a transaction may run before it is aborted',
         c: 'To control what one transaction can see of another\'s uncommitted work',
-        d: 'To trade consistency against concurrency, one level at a time',
         e: 'To encrypt each transaction so other sessions cannot observe it',
-        f: 'To decide which partition of a table a transaction may touch',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Each level permits a named set of anomalies: dirty reads, which is the scenario, then ' +
@@ -2004,9 +1754,7 @@ const midLevelDevQuestions = [
         a: 'A forward proxy terminates TLS while a reverse proxy passes it through',
         b: 'Reverse proxies sit on the client machine and forward proxies at the edge',
         c: 'A forward proxy acts for the client; a reverse proxy acts for the server',
-        d: 'One hides who is asking, the other hides who is answering',
         e: 'Reverse proxies exist purely to cache responses close to users',
-        f: 'Only a forward proxy is able to distribute load across backends',
         mmr: 170,
         tags: ["DevOps & Infrastructure", "Distributed Systems & Microservices"],
         explanation: 'Who the proxy represents is the whole distinction, and the near miss puts it memorably: one hides ' +
@@ -2019,9 +1767,7 @@ const midLevelDevQuestions = [
         a: 'A component that discovers the network addresses of running services',
         b: 'A pattern where each class constructs the collaborators it needs',
         c: 'A central registry classes ask for the dependency they want',
-        d: 'A lookup that hands back a collaborator on request',
         e: 'A container that injects dependencies through the constructor',
-        f: 'A factory that decides which concrete implementation to build',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The class pulls its dependencies instead of being handed them, which is the difference from ' +
@@ -2035,9 +1781,7 @@ const midLevelDevQuestions = [
         a: 'To record how many connections each application has opened',
         b: 'To decide which replica a pooled connection should be opened against',
         c: 'To bound pool size and decide when idle connections are discarded',
-        d: 'To set the minimum and maximum connections the pool will hold',
         e: 'To configure the encryption used on connections in the pool',
-        f: 'To spread queries evenly across the connections currently open',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The maximum is the one that matters here, because it is what stops one service consuming the ' +
@@ -2051,9 +1795,7 @@ const midLevelDevQuestions = [
         a: 'A thread pool can run on several cores while a process pool cannot',
         b: 'Process pools share memory whereas thread pools copy it per worker',
         c: 'Threads share the process memory; separate processes each have their own',
-        d: 'One shares address space, the other pays to isolate it',
         e: 'A process pool is the safer choice in every situation',
-        f: 'Thread pools consume more CPU because of the context switching',
         mmr: 175,
         tags: ["Concurrency & Async Programming"],
         explanation: 'Shared memory makes threads cheap to start and cheap to communicate between, and it is what ' +
@@ -2067,9 +1809,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that measures how much work a component performs',
         b: 'A pattern that opens a transaction around every repository call',
         c: 'A tracker holding changes in memory and committing them together',
-        d: 'One object records what changed and writes it in a single commit',
         e: 'A repository method that saves an entity and its children at once',
-        f: 'A manager holding one database session open per user request',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'Nothing is written until the end, so the four repositories contribute to one commit and the ' +
@@ -2083,9 +1823,7 @@ const midLevelDevQuestions = [
         a: 'To render a query in a form that is easier for people to read',
         b: 'To report how long a query took the last time it was executed',
         c: 'To show the path the planner chose, and what it expects that to cost',
-        d: 'To reveal whether the engine will scan or use an index',
         e: 'To lay the result set out in a more readable column format',
-        f: 'To check the query parses before it is sent for execution',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The plan is the engine telling you its strategy and its estimates, which turns tuning from ' +
@@ -2099,9 +1837,7 @@ const midLevelDevQuestions = [
         a: 'Eventual consistency is the stronger of the two guarantees',
         b: 'Causal consistency guarantees every replica agrees immediately',
         c: 'Causal preserves the order of related operations; eventual guarantees neither',
-        d: 'One keeps cause before effect, the other only converges',
         e: 'Eventual consistency is faster because fewer replicas are contacted',
-        f: 'Causal consistency depends on the machines having synchronised clocks',
         mmr: 185,
         tags: ["Distributed Systems & Microservices"],
         explanation: 'Causal consistency rules out exactly the anomaly in the scenario: operations that depend on each ' +
@@ -2115,9 +1851,7 @@ const midLevelDevQuestions = [
         a: 'A messaging approach where each message is deliberately sent twice',
         b: 'A pattern where a method is overloaded on two parameter types',
         c: 'A pattern where the runtime types of two objects choose the method',
-        d: 'Dispatch happens twice, so both participants influence the result',
         e: 'A pattern where a handler delegates to a second handler in turn',
-        f: 'A command that carries both its request and its compensating action',
         mmr: 180,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Ordinary method calls dispatch on one runtime type, the receiver, and overload resolution uses ' +
@@ -2131,9 +1865,7 @@ const midLevelDevQuestions = [
         a: 'To delete old log segments once the disk begins to fill up',
         b: 'To keep the log in memory so recovery does not need the disk',
         c: 'To retain log segments for restoring to any chosen moment',
-        d: 'Preserving the logs is what makes point-in-time recovery possible',
         e: 'To compress the database files so backups transfer more quickly',
-        f: 'To encrypt the log so its contents cannot be read from backup',
         mmr: 180,
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"],
         explanation: 'Restore the midnight backup, replay the archived log up to 14:04, and stop. Without the archive ' +
@@ -2147,9 +1879,7 @@ const midLevelDevQuestions = [
         a: 'A Deployment can mount persistent volumes and a StatefulSet cannot',
         b: 'StatefulSets replace pods in parallel while Deployments do so in order',
         c: 'A StatefulSet gives each pod a stable name and its own volume',
-        d: 'One treats pods as interchangeable, the other gives them identity',
         e: 'Deployments roll out faster because they skip the readiness check',
-        f: 'A StatefulSet cannot be scaled once it has been created',
         mmr: 180,
         tags: ["DevOps & Infrastructure"],
         explanation: 'A Deployment treats pods as interchangeable, which is right for stateless replicas and wrong for ' +
@@ -2163,9 +1893,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for mapping user accounts onto their access permissions',
         b: 'A pattern assigning every entity a globally unique identifier',
         c: 'A row read twice in one session returns the same object instance',
-        d: 'Each record is loaded once and reused for the rest of the session',
         e: 'A shared instance of each entity held for the life of the process',
-        f: 'A cache the repository consults before it queries the database',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'One instance per row per session, so the two code paths in the scenario hold the same object and ' +
@@ -2179,9 +1907,7 @@ const midLevelDevQuestions = [
         a: 'To mark a point a transaction can be rolled back to later',
         b: 'To pause writes briefly so a consistent snapshot can be taken',
         c: 'Dirty pages are flushed to disk, bounding how much replay recovery needs',
-        d: 'Writing pages out periodically shortens the work after a crash',
         e: 'To take a full backup of the database at a scheduled interval',
-        f: 'To rebuild the indexes whose statistics have drifted out of date',
         mmr: 175,
         tags: ["Database & Data Persistence"],
         explanation: 'Recovery only has to replay from the last checkpoint, so checkpointing more often shortens the ' +
@@ -2195,9 +1921,7 @@ const midLevelDevQuestions = [
         a: 'Fan-out sends to one consumer while fan-in sends to many',
         b: 'Fan-in delivers each message once whereas fan-out duplicates it',
         c: 'Fan-out spreads one message to many; fan-in gathers many into one',
-        d: 'One distributes work outward, the other collects results back',
         e: 'Fan-in consumes more memory because it must buffer every reply',
-        f: 'Fan-out is only possible where a message queue is already in place',
         mmr: 175,
         tags: ["Distributed Systems & Microservices", "Architecture & Design Patterns"],
         explanation: 'The scenario is both halves in sequence, which is how they usually appear: fan out the work, fan ' +
@@ -2210,9 +1934,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for transforming data into charts and visual displays',
         b: 'A pattern where the entity knows how to save and load itself',
         c: 'A separate layer moves data between objects and storage, keeping both ignorant',
-        d: 'The domain object has no knowledge of how it is persisted',
         e: 'A tool generating the SQL for each entity from its class definition',
-        f: 'A collection-like interface hiding where the entities are stored',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Database & Data Persistence"],
         explanation: 'The mapper knows about both sides and neither side knows about the mapper, which is what lets the ' +
@@ -2226,9 +1948,7 @@ const midLevelDevQuestions = [
         a: 'To encrypt each row separately so a leak exposes only one record',
         b: 'To grant or revoke access to whole tables on a per-user basis',
         c: 'To filter which rows each user may see, by policy',
-        d: 'The same query returns different rows depending on who runs it',
         e: 'To split rows across partitions according to who owns them',
-        f: 'To index the rows each user touches most for faster access',
         mmr: 175,
         tags: ["Database & Data Persistence"],
         explanation: 'The policy is applied by the database, so a query that forgets its tenant filter still returns ' +
@@ -2242,9 +1962,7 @@ const midLevelDevQuestions = [
         a: 'Blue-green shifts traffic gradually while canary switches all at once',
         b: 'Canary needs two full environments where blue-green needs only one',
         c: 'Blue-green cuts everyone over at once; canary exposes a share first',
-        d: 'One is an instant switch, the other a gradual increase',
         e: 'Canary consumes more resources because both versions run indefinitely',
-        f: 'Blue-green necessarily involves a window of downtime at cutover',
         mmr: 175,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Blue-green optimises for rollback speed and moves everyone together, so a defect reaches all ' +
@@ -2258,9 +1976,7 @@ const midLevelDevQuestions = [
         a: 'A plugin architecture for adding features to a browser',
         b: 'A language feature letting methods be added to an existing type',
         c: 'An object exposes extra interfaces that clients can query for at runtime',
-        d: 'New capabilities are attached without changing the original class',
         e: 'A wrapper adding behaviour around every call to the original object',
-        f: 'A translation layer letting one interface satisfy a different contract',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'A client asks an object whether it supports an interface and uses it if the answer is yes, which ' +
@@ -2274,9 +1990,7 @@ const midLevelDevQuestions = [
         a: 'To leave a comment explaining to readers what a query does',
         b: 'To tell the engine which rows it should expect the query to return',
         c: 'To override the plan the optimiser would otherwise have chosen',
-        d: 'To force a particular index or join strategy on the planner',
         e: 'To specify the format in which the result should be returned',
-        f: 'To check the statement parses before it is actually executed',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'A hint overrides the optimiser, and that is a decision frozen at the moment you wrote it. The ' +
@@ -2290,9 +2004,7 @@ const midLevelDevQuestions = [
         a: 'Async/await runs concurrently whereas callbacks always run in sequence',
         b: 'Callbacks propagate errors to the caller while async/await swallows them',
         c: 'Async/await expresses the same asynchrony in a sequential-looking form',
-        d: 'One reads top to bottom, the other nests each step',
         e: 'Callbacks are more reliable because no promise machinery is involved',
-        f: 'Async/await consumes more memory since every step allocates a frame',
         mmr: 165,
         tags: ["Concurrency & Async Programming"],
         explanation: 'The same asynchrony, written differently: nothing about concurrency changes, only the shape of ' +
@@ -2306,9 +2018,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for highlighting the currently selected interface element',
         b: 'An interface holding only constants that implementors inherit',
         c: 'An interface with no members, used purely to tag a type',
-        d: 'A type carries a fact about itself that code can test for',
         e: 'A field on the class recording which category it belongs to',
-        f: 'A declaration attached above a class to carry metadata about it',
         mmr: 170,
         tags: ["Architecture & Design Patterns"],
         explanation: 'The interface declares nothing and exists so code can test whether a type implements it, which ' +
@@ -2322,9 +2032,7 @@ const midLevelDevQuestions = [
         a: 'To measure how long the database takes to accept a connection',
         b: 'To open a second connection whenever the first becomes slow',
         c: 'To retry a transient failure rather than surface it',
-        d: 'Brief network problems recover without the request failing',
         e: 'To spread new connections across the available database replicas',
-        f: 'To encrypt the handshake so a retry cannot be intercepted',
         mmr: 165,
         tags: ["Database & Data Persistence", "DevOps & Infrastructure"],
         explanation: 'Transient is the word that bounds it: retrying helps a blip and makes a genuine outage worse by ' +
@@ -2338,9 +2046,7 @@ const midLevelDevQuestions = [
         a: 'A graceful shutdown completes sooner because nothing is waited on',
         b: 'A forced shutdown flushes buffers whereas a graceful one abandons them',
         c: 'A graceful shutdown finishes running work; a forced one stops now',
-        d: 'One drains in-flight requests, the other kills the process',
         e: 'A forced shutdown preserves in-memory state for the next start',
-        f: 'A graceful shutdown loses any request that was still in progress',
         mmr: 170,
         tags: ["DevOps & Infrastructure"],
         explanation: 'Stop taking new work, finish what is in hand, then exit, which is exactly what the scenario is ' +
@@ -2354,9 +2060,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for presenting information on a shared team display',
         b: 'A pattern where components communicate through a central event bus',
         c: 'A shared store independent components read and write until solved',
-        d: 'Specialists contribute to a common workspace rather than calling each other',
         e: 'A region of memory two processes map so both can read it',
-        f: 'A broker that routes each message to the component that handles it',
         mmr: 180,
         tags: ["Architecture & Design Patterns"],
         explanation: 'No component calls another; each watches the shared store, contributes what it can, and the ' +
@@ -2370,9 +2074,7 @@ const midLevelDevQuestions = [
         a: 'To limit how long a connection may sit idle before being closed',
         b: 'To bound the time a client waits for a connection from the pool',
         c: 'To cancel a query exceeding the limit instead of holding resources',
-        d: 'Runaway statements are killed rather than left to block others',
         e: 'To make the planner favour plans that complete inside the budget',
-        f: 'To cache the result once a query has run for long enough',
         mmr: 165,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'A bound on execution converts an unbounded outage into one failed query. The near miss states the ' +
@@ -2386,9 +2088,7 @@ const midLevelDevQuestions = [
         a: 'Application caching stores pages while database caching stores objects',
         b: 'Database caching must be invalidated manually and application caching not',
         c: 'One caches computed results, the other caches database pages',
-        d: 'Application caching can skip the query entirely, which the other cannot',
         e: 'Database caching is distributed across nodes by default',
-        f: 'Application caches outlive a restart whereas database caches do not',
         mmr: 170,
         tags: ["Performance & Optimization", "Architecture & Design Patterns"],
         explanation: 'They sit at different distances from the work: an application cache holds the finished answer and ' +
@@ -2402,9 +2102,7 @@ const midLevelDevQuestions = [
         a: 'A scheme for allocating each thread its own region of the heap',
         b: 'A pattern where each thread owns a private copy of the whole object',
         c: 'A variable that looks global but holds a distinct value per thread',
-        d: 'Each thread gets its own slot, so no locking is required',
         e: 'A primitive threads use to coordinate access to a shared value',
-        f: 'A policy deciding how many threads the pool should keep alive',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
         explanation: 'Global access with per-thread values, so nothing is shared and no locking is needed. The near ' +
@@ -2418,9 +2116,7 @@ const midLevelDevQuestions = [
         a: 'To delete rows automatically once they pass a retention threshold',
         b: 'To defragment the physical files so the tables occupy fewer pages',
         c: 'To reclaim dead rows and refresh statistics in the background',
-        d: 'Maintenance runs on its own, so tables do not slowly bloat',
         e: 'To take scheduled backups without an administrator triggering them',
-        f: 'To compress older partitions so historical data costs less to store',
         mmr: 170,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'The same work as a manual vacuum, triggered by thresholds rather than by a person, which is the ' +
@@ -2434,9 +2130,7 @@ const midLevelDevQuestions = [
         a: 'N+1 is the optimisation and batch loading the problem it replaces',
         b: 'Batch loading issues one query per row where N+1 issues one overall',
         c: 'N+1 queries once per row; batch loading fetches them all together',
-        d: 'One makes a round trip per item, the other makes a single trip',
         e: 'Batch loading is slower because the single query returns more data',
-        f: 'N+1 uses less memory, which is why some ORMs still default to it',
         mmr: 175,
         tags: ["Database & Data Persistence", "Performance & Optimization"],
         explanation: 'Fifty-one round trips become two, and the win is latency rather than data volume: each trip costs ' +
@@ -2450,9 +2144,7 @@ const midLevelDevQuestions = [
         a: 'A pattern for filtering unwanted records out of an incoming feed',
         b: 'A pattern where each stage decides which stage should run next',
         c: 'A chain of independent stages each transforming and passing data',
-        d: 'A chain where one step\'s output becomes the next step\'s input',
         e: 'A model where data flows continuously rather than in batches',
-        f: 'A buffer holding work between a producer and its consumer',
         mmr: 175,
         tags: ["Architecture & Design Patterns"],
         explanation: 'Each stage knows only its input and output, so stages can be reordered, reused and tested alone, ' +
@@ -2466,9 +2158,7 @@ const midLevelDevQuestions = [
         a: 'To decide which validation rules apply before a write is accepted',
         b: 'To set the isolation level a writing transaction will run under',
         c: 'To state how many nodes must confirm a write before acknowledgement',
-        d: 'You choose how much durability to demand before returning success',
         e: 'To batch small writes together so the disk sees fewer operations',
-        f: 'To check that written data conforms to the declared schema',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'It is a durability dial: acknowledge from one node and you are fast and can lose the write if ' +
@@ -2482,9 +2172,7 @@ const midLevelDevQuestions = [
         a: 'They are competing strategies, and only one can be used at a time',
         b: 'Version stamps apply to rows while optimistic concurrency applies to tables',
         c: 'Optimistic concurrency is the strategy; a version stamp implements it',
-        d: 'One is the approach, the other the mechanism that detects the clash',
         e: 'A version stamp holds a lock on the row until the write completes',
-        f: 'Optimistic concurrency can only be built on wall-clock timestamps',
         mmr: 180,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'They are not alternatives at all, which is what option a gets wrong: the strategy is to detect ' +
@@ -2498,9 +2186,7 @@ const midLevelDevQuestions = [
         a: 'A pattern that converts a failure into an exception for the caller',
         b: 'A pattern that blocks the caller until the object becomes ready',
         c: 'A call on an object in the wrong state returns at once, doing nothing',
-        d: 'The request is declined rather than queued when preconditions fail',
         e: 'A wrapper that retries the call until the state allows it through',
-        f: 'A substitute result returned whenever the real operation cannot run',
         mmr: 175,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
         explanation: 'Returning immediately and doing nothing is the whole behaviour, and it suits requests that are ' +
@@ -2514,9 +2200,7 @@ const midLevelDevQuestions = [
         a: 'To decide which columns a given reader is permitted to retrieve',
         b: 'To set how long a read may run before the server cancels it',
         c: 'To state how current and durable a read result must be',
-        d: 'You choose how much staleness a read is willing to tolerate',
         e: 'To let the planner pick a cheaper plan when precision is unimportant',
-        f: 'To keep frequent query results cached close to the reader',
         mmr: 175,
         tags: ["Database & Data Persistence", "Distributed Systems & Microservices"],
         explanation: 'The read side of the same dial as write concern: you can accept whatever the local node has, or ' +
@@ -2529,9 +2213,7 @@ const midLevelDevQuestions = [
         a: 'The pessimistic form is held in memory and the optimistic one in the database',
         b: 'An optimistic offline lock blocks other editors from opening the record',
         c: 'The pessimistic form reserves up front; the optimistic detects on save',
-        d: 'One stops a second editor starting, the other stops them finishing',
         e: 'An optimistic offline lock cannot fail, since nothing is ever contended',
-        f: 'The pessimistic form keeps no state between one request and the next',
         mmr: 185,
         tags: ["Architecture & Design Patterns", "Distributed Systems & Microservices", "Concurrency & Async Programming"],
         explanation: 'Offline means the lock spans several requests, which a database transaction cannot do, so the ' +
@@ -2545,9 +2227,7 @@ const midLevelDevQuestions = [
         a: 'A component that stores upcoming events against dates and times',
         b: 'A pattern where each task decides for itself when it should run',
         c: 'A single object decides the order and timing in which requests run',
-        d: 'Execution order is controlled centrally rather than by the callers',
         e: 'A framework for declaring recurring jobs with a cron expression',
-        f: 'A primitive that invokes a callback once a delay has elapsed',
         mmr: 170,
         tags: ["Architecture & Design Patterns", "Concurrency & Async Programming"],
         explanation: 'One object owns the policy, so ordering rules live in a single place instead of being negotiated ' +
@@ -2561,9 +2241,7 @@ const midLevelDevQuestions = [
         a: 'To take a lock whose boundaries the engine works out approximately',
         b: 'To hold a lock for a shorter time by narrowing what it covers',
         c: 'To cover a set of related objects with one lock',
-        d: 'Fewer, larger locks mean less bookkeeping than many small ones',
         e: 'To raise throughput by letting more transactions run concurrently',
-        f: 'To guarantee that a deadlock between two transactions cannot arise',
         mmr: 175,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Locking the aggregate rather than each row means the group is protected as a unit and there is ' +
@@ -2577,9 +2255,7 @@ const midLevelDevQuestions = [
         a: 'Implicit locks are written by the developer and explicit ones inferred',
         b: 'Explicit locking happens inside a transaction and implicit outside one',
         c: 'Implicit locks come from the engine; explicit ones you request',
-        d: 'One comes free with the statement, the other you request',
         e: 'Explicit locking is the safer choice in every situation',
-        f: 'Implicit locking has been superseded by declarative isolation levels',
         mmr: 170,
         tags: ["Database & Data Persistence", "Concurrency & Async Programming"],
         explanation: 'Who asks is the difference. Implicit locks are why a plain UPDATE is already safe against a ' +

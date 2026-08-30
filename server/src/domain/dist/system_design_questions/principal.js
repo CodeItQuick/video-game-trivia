@@ -7,9 +7,7 @@ const principalQuestions = [
         a: 'The monolith',
         b: 'Both equally',
         c: 'The microservices',
-        d: 'Neither scales',
         e: 'Depends on cache',
-        f: 'Depends on region',
         mmr: 300,
         tags: ['Microservices', 'Scalability'],
         explanation: 'Once the workload is replicated, the microservice version used memory more efficiently, exploited CPU ' +
@@ -23,9 +21,7 @@ const principalQuestions = [
         a: 'The database',
         b: 'The network',
         c: 'The API gateway',
-        d: 'The load balancer',
         e: 'The service mesh',
-        f: 'The message queue',
         mmr: 300,
         tags: ['Microservices', 'API Design'],
         explanation: 'A replicated microservice deployment hits a ceiling when the routing tier is left as a single ' +
@@ -39,9 +35,7 @@ const principalQuestions = [
         a: 'Nothing at all',
         b: 'Storage cost',
         c: 'Request latency',
-        d: 'Partition tolerance',
         e: 'Schema flexibility',
-        f: 'Backup frequency',
         mmr: 300,
         tags: ['Consistency', 'Distributed Systems'],
         explanation: 'Strong consistency requires replicas to coordinate, and coordination takes time whether or not anything ' +
@@ -55,9 +49,7 @@ const principalQuestions = [
         a: 'Global levels',
         b: 'Vendor default levels',
         c: 'Per-operation levels',
-        d: 'Strongest levels',
         e: 'Weakest levels',
-        f: 'Per-region levels',
         mmr: 300,
         tags: ['Consistency', 'Database Selection'],
         explanation: 'Real applications select consistency per operation, because the requirement genuinely differs between ' +
@@ -71,9 +63,7 @@ const principalQuestions = [
         a: 'Stays about equal',
         b: 'Falls slightly',
         c: 'Rises severalfold',
-        d: 'Falls sharply',
         e: 'Rises slightly',
-        f: 'Becomes unmeasurable',
         mmr: 300,
         tags: ['Consistency', 'Distributed Systems'],
         explanation: 'The same cluster split across regions showed read and write latency rising by several hundred percent ' +
@@ -87,9 +77,7 @@ const principalQuestions = [
         a: 'Duplicated logic',
         b: 'Missing tests',
         c: 'Shared databases',
-        d: 'Verbose logging',
         e: 'Stale documentation',
-        f: 'Manual deployment',
         mmr: 300,
         tags: ['Microservices', 'Data Management'],
         explanation: 'Interviews across seven large companies put shared databases and poor API design at the top of the ' +
@@ -103,9 +91,7 @@ const principalQuestions = [
         a: 'The monolith',
         b: 'Both equally',
         c: 'The microservices',
-        d: 'Neither measurably',
         e: 'Depends on language',
-        f: 'Depends on hardware',
         mmr: 300,
         tags: ['Microservices', 'Scalability'],
         explanation: 'Unreplicated, the microservice version consumed more CPU and more energy than the monolith, because the ' +
@@ -119,9 +105,7 @@ const principalQuestions = [
         a: 'By business capability',
         b: 'By team ownership',
         c: 'By resource consumption',
-        d: 'By data volume',
         e: 'By release cadence',
-        f: 'By language choice',
         mmr: 300,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Interviews with teams running microservices commercially for at least two years found them deviating ' +
@@ -135,9 +119,7 @@ const principalQuestions = [
         a: 'Testing effort',
         b: 'Licence costs',
         c: 'Organisational change',
-        d: 'Hardware capacity',
         e: 'Documentation work',
-        f: 'Training days',
         mmr: 300,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Studies of real migrations describe a long-running change to how the organisation works, not a bounded ' +
@@ -151,9 +133,7 @@ const principalQuestions = [
         a: 'Three main standards',
         b: 'One dominant standard',
         c: 'No agreed standard',
-        d: 'A vendor standard',
         e: 'An ISO standard',
-        f: 'Two competing standards',
         mmr: 300,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Systematic reviews of decomposition research report that standardised metrics, datasets and baselines ' +

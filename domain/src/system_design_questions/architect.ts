@@ -5,9 +5,7 @@ const architectQuestions = [
         a: 'At all times',
         b: 'At peak traffic',
         c: 'During a partition',
-        d: 'At design time',
         e: 'Only when replicated',
-        f: 'Never in practice',
         mmr: 250,
         tags: ['Distributed Systems', 'Consistency'],
         explanation: 'CAP describes what happens when the network splits. It says nothing about what a system may do while ' +
@@ -21,9 +19,7 @@ const architectQuestions = [
         a: 'A second server',
         b: 'A read cache',
         c: 'A bigger server',
-        d: 'A message queue',
         e: 'A service split',
-        f: 'An edge cache',
         mmr: 250,
         tags: ['Scalability', 'Architecture Decisions'],
         explanation: 'Controlled experiments across three cloud deployment environments found vertical scaling more ' +
@@ -37,9 +33,7 @@ const architectQuestions = [
         a: 'The microservices',
         b: 'Both equally',
         c: 'The monolith',
-        d: 'Depends on language',
         e: 'Depends on framework',
-        f: 'Depends on database',
         mmr: 250,
         tags: ['Microservices', 'Scalability'],
         explanation: 'On a single machine with nothing replicated, the monolith outperformed its microservice counterpart, ' +
@@ -53,9 +47,7 @@ const architectQuestions = [
         a: 'Under one percent',
         b: 'About one twentieth',
         c: 'About one fifth',
-        d: 'About one half',
         e: 'About one third',
-        f: 'Nearly all',
         mmr: 250,
         tags: ['Consistency', 'Database Selection'],
         explanation: 'Benchmarks of replicated stores in a single region put the cost of strong consistency at roughly ten to ' +
@@ -69,9 +61,7 @@ const architectQuestions = [
         a: 'Gains flatten out',
         b: 'Gains keep growing',
         c: 'Performance degrades',
-        d: 'Cost falls sharply',
         e: 'Latency halves again',
-        f: 'Errors disappear',
         mmr: 250,
         tags: ['Scalability', 'Distributed Systems'],
         explanation: 'Beyond a certain number of instances the application got slower, not merely no faster. Coordination and ' +
@@ -85,9 +75,7 @@ const architectQuestions = [
         a: 'Raw performance',
         b: 'Lower cost',
         c: 'Maintainability and scalability',
-        d: 'Hiring appeal',
         e: 'Vendor support',
-        f: 'Security posture',
         mmr: 250,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Across several practitioner surveys, maintainability and scalability rank consistently at the top of ' +
@@ -101,9 +89,7 @@ const architectQuestions = [
         a: 'The newest',
         b: 'The largest',
         c: 'The tightly coupled',
-        d: 'The oldest',
         e: 'The least tested',
-        f: 'The most edited',
         mmr: 250,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Measuring coupling across two systems of similar size but very different shape, the tightly coupled ' +
@@ -117,9 +103,7 @@ const architectQuestions = [
         a: 'Within ten percent',
         b: 'Within a quarter',
         c: 'Over tenfold',
-        d: 'Within a half',
         e: 'About triple',
-        f: 'About double',
         mmr: 250,
         tags: ['Database Selection', 'Distributed Systems'],
         explanation: 'A comparison for a large healthcare organisation measured throughput from about 225 to about 3,200 ' +
@@ -133,9 +117,7 @@ const architectQuestions = [
         a: 'Wide diversity',
         b: 'Growing diversity',
         c: 'Little diversity',
-        d: 'Total uniformity',
         e: 'Diversity by domain',
-        f: 'Diversity by size',
         mmr: 250,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'Interviews covering fourteen service-based systems found companies relying on well-established, shared ' +
@@ -149,9 +131,7 @@ const architectQuestions = [
         a: 'Boundary discovery',
         b: 'Team restructuring',
         c: 'Data and communication',
-        d: 'Tool selection',
         e: 'Deployment scripting',
-        f: 'Test coverage',
         mmr: 250,
         tags: ['Microservices', 'Data Management'],
         explanation: 'Reviews of migration cases put inter-service communication and database decomposition at the top of the ' +

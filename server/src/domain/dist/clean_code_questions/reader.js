@@ -12,9 +12,7 @@ const cleanCodeReaderQuestions = [
         a: 'Poor spelling',
         b: 'Wrong scope',
         c: 'False information',
-        d: 'Weak searchability',
         e: 'Mixed casing',
-        f: 'Missing type',
         mmr: 100,
         tags: ['Clean Code', 'Naming', 'Readability'],
         explanation: 'The book calls this disinformation: a name that carries a meaning the code does not honour is worse ' +
@@ -28,9 +26,7 @@ const cleanCodeReaderQuestions = [
         a: 'Faster lookup',
         b: 'Type safety',
         c: 'Easy searching',
-        d: 'Shorter lines',
         e: 'Fewer imports',
-        f: 'Better caching',
         mmr: 100,
         tags: ['Clean Code', 'Naming', 'Maintainability'],
         explanation: 'The book argues that a single digit is impossible to find in a large codebase, while a long ' +
@@ -44,9 +40,7 @@ const cleanCodeReaderQuestions = [
         a: 'A noun phrase',
         b: 'An adjective',
         c: 'A verb phrase',
-        d: 'A question',
         e: 'An abbreviation',
-        f: 'A prefix',
         mmr: 100,
         tags: ['Clean Code', 'Naming', 'Conventions'],
         explanation: 'Classes are named with nouns or noun phrases, methods with verbs or verb phrases: Customer and ' +
@@ -59,9 +53,7 @@ const cleanCodeReaderQuestions = [
         a: 'Three',
         b: 'Two',
         c: 'None',
-        d: 'One',
         e: 'Four',
-        f: 'Five',
         mmr: 100,
         tags: ['Clean Code', 'Functions', 'Design'],
         explanation: 'The ideal in the book is zero arguments, then one, then two. Three is described as needing special ' +
@@ -75,9 +67,7 @@ const cleanCodeReaderQuestions = [
         a: 'Rename the parameter',
         b: 'Document the flag',
         c: 'Separate functions',
-        d: 'Default the flag',
         e: 'Parameter reordering',
-        f: 'Wrap the call',
         mmr: 100,
         tags: ['Clean Code', 'Functions', 'Design'],
         explanation: 'The book treats a boolean argument as an admission that the function does more than one thing, and ' +
@@ -91,9 +81,7 @@ const cleanCodeReaderQuestions = [
         a: 'Date the block',
         b: 'Move it lower',
         c: 'Delete it',
-        d: 'Explain the reason',
         e: 'Keep for reference',
-        f: 'Convert to tests',
         mmr: 100,
         tags: ['Clean Code', 'Comments', 'Maintainability'],
         explanation: 'The argument is short: version control already remembers the code, so the commented block adds ' +
@@ -107,9 +95,7 @@ const cleanCodeReaderQuestions = [
         a: 'Position markers',
         b: 'Change logs',
         c: 'Intent explanations',
-        d: 'Closing braces',
         e: 'Attributions',
-        f: 'Commented code',
         mmr: 100,
         tags: ['Clean Code', 'Comments', 'Readability'],
         explanation: 'The accepted list is short: legal comments, explanations of intent, clarification of code you cannot ' +
@@ -123,9 +109,7 @@ const cleanCodeReaderQuestions = [
         a: 'File length',
         b: 'The visibility',
         c: 'The distance',
-        d: 'The ordering rule',
         e: 'The naming',
-        f: 'The indentation',
         mmr: 100,
         tags: ['Clean Code', 'Formatting', 'Readability'],
         explanation: 'Vertical distance is the rule: concepts that are closely related should be vertically close, so that ' +
@@ -138,9 +122,7 @@ const cleanCodeReaderQuestions = [
         a: 'A guard clause',
         b: 'A boundary case',
         c: 'A side effect',
-        d: 'A defensive check',
         e: 'A temporal coupling',
-        f: 'A cross-cutting concern',
         mmr: 100,
         tags: ['Clean Code', 'Functions', 'Design'],
         explanation: 'The name promises a check and the body performs an initialisation, so the function does two things ' +
@@ -154,9 +136,7 @@ const cleanCodeReaderQuestions = [
         a: 'Single responsibility',
         b: 'Command query separation',
         c: 'Single abstraction level',
-        d: 'Small functions',
         e: 'Side-effect freedom',
-        f: 'Short argument lists',
         mmr: 100,
         tags: ['Clean Code', 'Functions', 'Readability'],
         explanation: 'The book asks every statement in a function to sit at the same level of abstraction, so a reader can ' +

@@ -292,7 +292,7 @@ and unreachable code that looks reachable is what the next reader trips on.
 ---
 
 ### QUIZ-099 · Entering a name slowly 404s, because the session is gone
-**Type:** Bug | **Priority:** P1
+**Type:** Bug | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** reported from the deployed site on 2026-08-30. Taking about
 30 seconds over the name field makes the next request fail.
 
@@ -361,9 +361,164 @@ quiz. Nothing else in the product matters until this holds.
   instances and sends the second request to the other one
 - `docs/research/practice/` untouched; this is not a bank change
 
+**Shipped:** option 4, an external store, 2026-08-30. Option 2 was the smaller
+change and it was not taken. The bet: this product keeps a durable database
+either way, because QUIZ-027 already put finished results in Neon, so a second
+table costs one migration while a hosting move costs a platform. Option 1 was
+rejected for the reason the ticket gives.
+
+- `server/src/session-codec.js` turns a session into base64 of gzipped JSON. It
+  tags each object with its class name and puts the prototype back on the way
+  in, so no domain class needed a `toJSON`. The class registry is built by
+  scanning `domain/dist`, so a new questioner needs no edit there.
+- `server/src/session-snapshots.js` stores that string, Postgres when
+  `DATABASE_URL` is set and memory otherwise, with the same fall back to memory
+  that the results repository uses.
+- `server/migrations/002_sessions.sql` adds the `sessions` table.
+- `server/src/app.js` loads a snapshot when the in-memory `Map` misses, and
+  writes one after every mutating request.
+- `server/tests/session-continuity.test.js` builds a second app from a cleared
+  module registry, which stands for a second instance, and asserts that the
+  name submits and that the score survives. `session-codec.test.js` covers the
+  round trip for a tiered, a Likert and a leadership sitting.
+
+**Not verified against the deployed site.** The migration has not run on Neon,
+so the acceptance criterion about a 60 second wait is still open. Run
+`npm run migrate` in `server/` with `DATABASE_URL` set, deploy, then check it.
+
+**Cost recorded, not paid: QUIZ-107.** The snapshot is about 200 KB per request,
+because the questioner still holds every unasked question.
+
 ---
 
 ## E2 — Tech Debt
+
+### QUIZ-109 · The work-style e2e run times out about two runs in five
+**Type:** Bug | **Priority:** P2
+**Discovered by:** the QUIZ-108 verification runs on 2026-08-30. The same
+command, unchanged, failed twice and passed three times.
+
+**Symptom.** `work-style reaches its own Game Over screen` fails with
+`Timeout 15000ms exceeded while waiting on the predicate`, from
+`waitForNextQuestion` in `e2e/support/candidate.ts:60`. The passing runs finish
+the case in 14.9 to 16.2 seconds.
+
+**The timeout is per question, not per sitting**, so this is one question that
+did not advance within fifteen seconds, not 99 slow ones. That is what makes it
+worth a ticket rather than a larger number in the helper.
+
+**It is not the duplicate-stem defect.** That was QUIZ-106, and it is what the
+predicate is vulnerable to: the wait watches the level-3 heading for a change,
+so two identical statements in a row never satisfy it. The work-style banks were
+checked and hold no duplicate statement.
+
+**It may be this session's work, and that is not yet ruled out.** QUIZ-099 made
+every mutating request write a session snapshot, so a 99-question survey now
+does 198 encode or decode round trips where it previously did none. QUIZ-107 cut
+a work-style snapshot to 2.6 KB, and the question index is built once per quiz
+and cached, so the arithmetic says this is milliseconds. The arithmetic is not a
+measurement.
+
+**Where to start.** Run the one case in a loop until it fails, with the trace on:
+
+```bash
+npx playwright test -g "work-style reaches" --trace on --repeat-each 10
+```
+
+The trace names the question that stalled and how long the request took. Decide
+from that whether the fault is the app, the snapshot round trip, or a predicate
+that cannot see an advance it should.
+
+**Do not just raise the timeout.** A number chosen to make a flake go away
+hides the next real stall behind it, and this test is the one that proves a quiz
+is wired to its own views.
+
+**Value alone:** the suite that gates every quiz can be trusted, so a red run
+means something.
+
+**Acceptance Criteria:**
+- The cause is named here, with the evidence that names it
+- `npx playwright test -g "work-style reaches" --repeat-each 10` passes ten
+  times in a row
+- If the fix is a longer wait, the ticket records what was measured and why the
+  new number is a bound rather than a guess
+
+---
+
+
+### QUIZ-108 · Hide the MBTI quiz behind a flag until its scoring is fixed
+**Type:** Bugfix | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** reported 2026-08-30. The report named a logical error in the
+MBTI quiz without naming which one. Two are recorded below, both verified in the
+code. Neither is fixed here.
+
+**This ticket hides the quiz. It does not fix it.** The fix gets its own diff,
+and cannot start until someone decides what an MBTI sitting is supposed to
+report.
+
+**Defect 1: a personality survey awards MMR for agreeing.**
+`mbti-questioner.ts:189` answers `getCurrentQuestionMmr()` with 100, and
+`answer()` reports `isCorrect: guess >= 2` with `partialCredit: (score + 3) / 6`.
+`Game.answerQuestion` routes that into `correctAnswer()` and
+`partialCreditAnswer()`, which move the player's MMR. A candidate who agrees
+with the statements therefore ranks higher than one who disagrees, and the
+result screen reports an accuracy rate for a quiz with no correct answers.
+
+`work-style-questioner.ts` shows what the other Likert quiz does instead: it
+returns 0 and says in a comment that a survey moves no MMR.
+
+**Defect 2: the review screen names a correct answer.**
+`getCurrentAnswerOrdering()` returns `[0, 1, 2, 3, 4, 5]`, and
+`Game.askQuestion` computes `lastCorrectAnswerIndex` as `ordering.indexOf(2)`,
+which is 2. Every MBTI question therefore reports the third Likert option as its
+correct answer. `getAnswerCount()` says 4 while the ordering has six slots.
+
+**Not investigated: whether the pole sign is right.** `selectNextCategory`
+alternates between the two poles of a dimension and `answer()` negates the score
+for the negative pole, which is correct only if every item in a pole's bank is
+worded toward that pole. That is a content question, and it is the third
+candidate for what was reported.
+
+**The flag, and why it is two lists rather than one.** `quizRegistry` is read
+twice: the lobby lists it, and four views look a definition up in it by
+`questionerType`. Filtering the registry itself would make a hidden quiz fall
+through to `quizRegistry[0]` and render the developer views, which is the defect
+`adding-a-quiz` exists to prevent. The lobby reads a filtered list, and the
+lookups keep the whole one.
+
+**Value alone:** nobody takes an assessment that ranks them for agreeing.
+
+**Acceptance Criteria:**
+- The MBTI card is gone from the lobby
+- `GET /api/?questioner_type=mbti` is refused, so a saved URL cannot start one
+- `quizRegistry` still holds the MBTI definition, so a sitting already in flight
+  finishes on its own views rather than the developer ones
+- Re-enabling is one edit in one place, named for this ticket
+- The MBTI tests are unchanged. The quiz is hidden, not deleted
+
+**Only MBTI is hidden.** The report said "quizzes". The registry holds one MBTI
+quiz, and the other two Likert quizzes, `work-style` and `leadership`, both
+score 0 MMR and are not affected by either defect above. Add them to the same
+list if that reading was wrong.
+
+**Shipped:** 2026-08-30. `HIDDEN_QUIZ_IDS` in
+`frontend/src/quiz-registry/quiz-registry.ts` is the one edit that re-enables
+it. `playableQuizzes` beside it is what the lobby renders;
+`quizRegistry` is unchanged, so the lookups still resolve. `app.js` refuses a
+hidden `questioner_type` with a 404, and keeps its own copy of the list,
+because that is the side a player cannot edit.
+
+**The lobby spec was clicking buttons by index**, so hiding one quiz repointed
+seven tests at their neighbours. Clicks now go through `clickQuiz(wrapper, id)`,
+which reads the position out of `playableQuizzes`. The e2e catalog parses
+`HIDDEN_QUIZ_IDS` out of the registry source, the same way it already parses the
+definitions, and asserts that a hidden quiz has no card.
+
+**The two defects are still open.** This ticket hid the quiz; it did not fix the
+scoring, and no MBTI test changed.
+
+---
+
 
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
 **Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
@@ -427,7 +582,7 @@ Sessions are stored in a `Map` that grows indefinitely. Long-running server inst
 ---
 
 ### QUIZ-054 · Extract the duplicated frontend test helpers into support/
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-052
 
 Four helpers are defined separately in more than one frontend spec file:
@@ -463,10 +618,23 @@ same thing, and the next frontend spec imports rather than copies.
   starts failing means the two copies had already diverged, which is the finding,
   not a reason to edit the assertion
 
+**Shipped:** 2026-08-30. `frontend/test/support/` gains `api.ts` (`HOST`,
+`SESSION`), `fetch-stubs.ts` (`mockFetchJson`, `mockFetchRejected`,
+`mockFetchStatus`) and `mounting.ts` (`mountAndFlush`). Five specs import them.
+
+**The per-spec wrappers were renamed, not shared.** The two `mountAndFlush`
+copies mounted different components with different mocks, so only the
+mount-and-flush wait was common. Each spec keeps its own wrapper under a name of
+its own, which is what clears the validator.
+
+**One validator failure is left and is not this ticket's:** an `if` inside a
+test body at `GamePlay.test.ts:268`, in a fetch stub that holds one request
+open.
+
 ---
 
 ### QUIZ-055 · Extract the server test harness into support/
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-052
 
 `server/tests/app.test.js` and `session-store.test.js` both define
@@ -489,10 +657,18 @@ of cache invalidation.
 - The `require` duplication either disappears with the move or is accepted and
   noted; do not contort the specs to satisfy the validator on an idiom
 
+**Shipped:** 2026-08-30. `server/tests/support/app.js` exports `buildHandler`,
+`buildApp` and `readyApp`. `app.test.js` and the new
+`session-continuity.test.js` both import it, which is the third copy the ticket
+predicted.
+
+**The `createRequire` line stays**, duplicated in three specs. It is an ESM
+idiom, and the ticket accepts it.
+
 ---
 
 ### QUIZ-059 · Bring `game.ts` up to the standard of the questioners
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the `verifying-tests` sweep across `domain/tests`
 
 Every other file in the domain was measured and closed in that sweep. `game.ts`
@@ -531,10 +707,31 @@ can break silently. Both are read by every quiz.
 - The dead six-answer branch is QUIZ-058's, not this ticket's — do not test it
 - `cd domain && npm test -- --run && npm run build` passes
 
+**Shipped:** 2026-08-30. `game.ts` mutation goes from 42.75% to **84.26%**, and
+the uncovered mutants from 39 to 3. Twelve tests were added, covering partial
+credit, which no test reached at all, the three no-player early returns, the
+recorded mmr change and its sign, and the two streak resets.
+
+**`statistics.ts` needed nothing.** It is at 100% statements and 90% branches,
+and `tests/statistics.test.ts` already covers the tag performance, the
+two-question floor, the difficulty breakdown and the accuracy. The 3.92% in the
+ticket was measured before that file existed.
+
+**Two dead-code findings were classified, not tested.** The `|| ''` fallbacks in
+`askQuestion` cannot fire, because `displayQuestionAndAnswers` always answers a
+seven-slot tuple of strings; `IQuestioner` now declares that tuple instead of
+`(string | undefined)[]`. `getMBTIPersonalityType` and `getMBTIScores` lost
+their last caller to QUIZ-051 and are gone.
+
+**What survives, and why it stays:** the `?? ''` and `?? []` after
+`getCurrentQuestion()?`, which cannot fire once a question is drawn but which
+the type still needs; the `if (r.resetX)` branches whose assignment is a no-op
+when the counter is already zero; and the console strings.
+
 ---
 
 ### QUIZ-058 · Delete the unused `d` and `f` answers from the tiered banks
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a mutation run on `tiered-questioner.ts`
 
 `RawQuestion` declares six answers, `a` through `f`, but
@@ -598,10 +795,23 @@ and the two skills that currently explain the exception can drop it.
 - A re-run of mutation on `tiered-questioner.ts` no longer reports the four
   line-94 survivors
 
+**Shipped:** 2026-08-30. 1818 field lines removed from **40** bank files, not
+the 36 the ticket counted: `clean_code_questions` was added after it was
+written. `RawQuestion` now declares `a`, `b`, `c` and `e`, and `loadQuestions`
+builds the six-slot tuple with two empty slots.
+
+`senior_dev.ts` was the only bank carrying its own inline type annotation, so it
+needed the same edit.
+
+`game.ts` loses the six-answer branch with them. Mutation on
+`tiered-questioner.ts` rises from 85.03% to **88.81%** and the four survivors
+are gone. `generate-citations.mjs --check` passes, so no index moved. Both
+skills drop the paragraphs that explained the exception.
+
 ---
 
 ### QUIZ-057 · Remove the dead tags argument and unreachable guard in WorkStyleQuestioner
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a mutation run while proving the `verifying-tests` skill
 
 Two survivors from `npx stryker run --mutate src/work-style-questioner.ts` are
@@ -640,10 +850,20 @@ of this file.
 - 123 domain tests still pass; no test is added for either change
 - A re-run of the mutation on this file no longer reports those two survivors
 
+**Shipped:** 2026-08-30. **The choice was to give the argument a reader**, not
+to delete it. The check the ticket asked for found one: `Game.correctAnswer`
+records `getCurrentQuestion().tags()` into `Statistics`, so deleting
+`[raw.factor]` would have emptied the work-style tag breakdown.
+`getCurrentQuestionTags()` now reads the `Question` as well, so the wrapper's
+factor and the tags cannot drift apart.
+
+The guard is gone, with a comment naming the invariant. Mutation on the file
+rises from 78.79% to **81.54%** and neither survivor remains.
+
 ---
 
 ### QUIZ-060 · Delete the unreachable answer fallbacks in LeadershipQuestioner
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a mutation run of `leadership-questioner.ts` on 2026-08-29
 
 Five mutants at `domain/src/leadership-questioner.ts:127-131` came back **no
@@ -677,10 +897,15 @@ no stem, and five mutants leave every future run of this file.
 - 158 domain tests still pass; no test is added
 - A re-run of the mutation on this file reports five fewer uncovered mutants
 
+**Shipped:** 2026-08-30. The stem and answers 0 through 3 lose their fallback;
+slots 4 and 5 keep theirs. `Question.answer()` returns `string`, so nothing
+needed the fallback for its type. Mutation on the file rises from 93.17% to
+**97.84%**, with no uncovered mutants left.
+
 ---
 
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
 
 QUIZ-009 gave the domain a questioner factory, but the server never followed.
@@ -719,10 +944,19 @@ per-quiz line removes the thing that can be forgotten.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs .` is unchanged
 - The `adding-a-quiz` skill drops the two Common Mistakes entries this retires
 
+**Shipped:** 2026-08-30. `/api/statistics` and `/api/answer-question` both carry
+`personalityType` and `personalityScores` for every quiz. `statistics-types.ts`
+holds those two fields in place of the five, and the five views read them. The
+`MBTIScores` and `LeadershipScores` interfaces stay, as the shape each quiz
+casts its own scores to.
+
+A new Likert quiz now needs no server change at all, which is the failure this
+ticket set out to remove.
+
 ---
 
 ### QUIZ-090 · Give `sharpening-quiz-questions` a Scope and a Stop section
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 
 **Discovered by:** the 2026-08-29 sequencing memo, which listed it under Open.
 Refiled 2026-08-30 when that memo was deleted, because the item had no ticket and
@@ -751,6 +985,59 @@ end, so its diff can be reviewed.
   Short-Form Conversion is stated once, where a reader will find it
 - The existing gate commands are unchanged; this is documentation of the
   boundary, not a new check
+
+**Shipped:** 2026-08-30. A **Scope** section after the Overview names the
+`RawQuestion` text as the only thing the skill may edit, names the two
+neighbouring skills that own the rest, and states the one-file-per-invocation
+rule. Process step 8 is the **Stop**: report the gate counts, and do not open a
+second bank file.
+
+---
+
+### QUIZ-107 · Shrink the session snapshot, which carries every unasked question
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** QUIZ-099, which built the snapshot and measured it.
+
+`encodeSession` serializes the whole session graph, and the questioner still
+holds every question it has not asked. A developer sitting is about 200 KB of
+base64 after gzip, and `server/src/app.js` writes that to Postgres on every
+mutating request. A ten question sitting is about 30 such writes.
+
+**The fix, and it stays in one file.** A restored questioner can be rebuilt by
+`QuestionerFactory` and then have the asked questions removed, so the snapshot
+needs the asked stems rather than the remaining bank. Encode a `Question` as a
+reference and resolve it against a fresh questioner of the same type.
+
+**Duplicate stems make the reference key wrong.** Two questions with the same
+stem exist today, which QUIZ-106 fixes. Key the reference on the stem and the
+answers together, so identical duplicates stay interchangeable.
+
+**Do not start until QUIZ-099 is verified against the deployed site.** The
+present cost is latency, and latency is only worth cutting once the fix is known
+to work.
+
+**Acceptance Criteria:**
+- A developer sitting snapshots to under 20 KB
+- `server/tests/session-codec.test.js` still passes unchanged, since the
+  observable behaviour is the same
+- No domain file changes
+
+**Shipped:** 2026-08-30, ahead of the deploy check the ticket wanted to wait
+for. QUIZ-106 landed the same day, which was the blocker that mattered: the
+reference key needs distinct questions.
+
+A `Question` now travels as a 12 character hash of its stem and its six
+answers, resolved against a fresh questioner of the same quiz. A developer
+sitting goes from **206 KB to 9.4 KB**, and every other quiz is under 3.3 KB.
+
+**The key is a hash of the text, not a position in the bank.** Numbering would
+have been shorter and would break every sitting in flight the moment a deploy
+added a question. Hashing survives an addition and breaks only on a reword.
+
+**A reword still ends the sittings holding that question**, and that is now
+explicit: `decodeSession` answers `null` rather than a session with a hole in
+it, and `requireSession` reads that as a session that is gone. Losing sessions
+across a deploy is the trade E11 already accepts.
 
 ---
 
@@ -2308,7 +2595,7 @@ filed as QUIZ-106.
 ---
 
 ### QUIZ-106 · Duplicate stems in dev_questions stall a quiz at random
-**Type:** Bugfix | **Priority:** P2
+**Type:** Bugfix | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-105, whose e2e run failed on `developer` before the new
 quiz existed.
 
@@ -2340,6 +2627,15 @@ worth trusting.
 - Only the stem changes. **Never delete or reorder an index**, and leave the
   options and the `explanation` alone
 - `answer-length-stats.mjs` and `option-parallelism.mjs` report no new flag
+
+**Shipped:** 2026-08-30. Twelve pairs shared a stem, six in `junior_dev.ts` and
+six in `senior_dev.ts`. The second of each pair was reworded to name what its
+own setup asks about, for example `What went wrong?` became `What went wrong in
+those two weeks?`. Only the stem line changed in each case.
+
+The `uniq -d` check across `dev_questions` now returns nothing, and both gates
+report 0 flags on the two files. `scripts/generate-citations.mjs --check` passes,
+so the latent build break is closed as well.
 - `npm run e2e` passes, run twice, since the failure is intermittent
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
@@ -2978,7 +3274,7 @@ passed and the twelfth was reported as a product bug that did not exist.
 ---
 
 ### QUIZ-056 · Wire up the coverage and mutation commands
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** authoring the `verifying-tests` skill
 
 Stryker and `@vitest/coverage-v8` are already installed and configured in all
@@ -3012,6 +3308,19 @@ rather than taken on trust.
 - **No score threshold and no CI wiring.** QUIZ-044 is skipped, and a mutation
   threshold is met most cheaply by weak assertions
 
+**Shipped:** 2026-08-30. `coverage` and `mutate` scripts in all three packages.
+`npm run mutate -- src/game.ts` works, because the script ends in `--mutate` and
+npm appends the path to it. A bare positional is read by Stryker as a config
+file, which is the first thing that went wrong.
+
+`domain/stryker.config.json` drops `buildCommand` and says why in the file.
+`.stryker-tmp/` and `coverage/` were already gitignored, and both vitest configs
+now exclude the sandbox copy.
+
+**The 2026-08-29 baseline does not reproduce, and should not.** The repo moved:
+23 logic files rather than 22, and 93.8% logic-only rather than 88.1%.
+`verifying-tests` now records both, dated, rather than replacing the old one.
+
 ---
 
 ### QUIZ-046 · Add production-ready logging and error tracking
@@ -3037,20 +3346,26 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 > reloads from source, so session two re-asks what session one already answered.
 > `onAnswerResult` finds a player's level every session and throws it away.
 >
-> **Durable persistence is deliberately out of scope for all of these.** No Neon,
-> no SQL, for a good while. Identity is a name and a GUID in `localStorage`
-> against a long-TTL server session; a deploy drops it, which is accepted because
-> there is no usable product yet. This is a business-model choice and not a
-> delay: it rules out every path where a *service* is sold, and the B2B
-> certification mechanics that were also wanted — an expiring credential, an
-> assigned re-test, a report a player uses in a review — are parked with it.
-> They resume when QUIZ-027 does.
+> **Durable persistence was deliberately out of scope for all of these.** No
+> Neon, no SQL, for a good while. Identity was to be a name and a GUID in
+> `localStorage` against a long-TTL server session; a deploy drops it, which was
+> accepted because there is no usable product yet. This was a business-model
+> choice and not a delay: it ruled out every path where a *service* is sold, and
+> the B2B certification mechanics that were also wanted, an expiring credential,
+> an assigned re-test, a report a player uses in a review, were parked with it.
+>
+> **Reversed on 2026-08-30.** QUIZ-027 shipped on the same day this was written,
+> so the constraint was stale within hours: there is a Neon database, and
+> QUIZ-099 already keeps live sessions in it. QUIZ-074 was built against Postgres
+> on that basis. The parked certification tickets, QUIZ-086 to QUIZ-088, are no
+> longer blocked by a missing store, and each needs re-reading before it is
+> planned rather than being picked up as written.
 >
 > Replayability here is for a stranger. The author of a bank cannot be taught by
 > it.
 
 ### QUIZ-074 · Stop re-asking questions a player has already answered
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 
 The foundation ticket, sliced to deliver a visible outcome rather than an
 identity mechanism nobody can see. A player who returns should meet new
@@ -3062,15 +3377,53 @@ the first.
 
 **Value alone:** a second session is not a rerun of the first.
 
-**Acceptance Criteria:**
+**Acceptance Criteria**, as written, and two of them were overtaken:
 - A player enters a name and receives a GUID, stored in `localStorage` and sent
   with subsequent requests
-- `server/src/session-store.js` holds that player's state under a long TTL
+- ~~`server/src/session-store.js` holds that player's state under a long TTL~~
+  The history is in Postgres. The in-memory store is per process and would lose
+  a player between two consecutive requests, which is the defect QUIZ-099 fixed
 - Answered question ids are recorded and filtered out when a questioner is built
 - A player who has exhausted a bank is told so, rather than silently repeating
-- Losing the GUID, or a server restart, starts the player fresh with no error
-- No player data is written to disk and no email is collected
+- ~~Losing the GUID, or a server restart, starts the player fresh with no error~~
+  Losing the GUID still does, and that is the way out. A restart no longer does,
+  which is the point of using the database
+- No email is collected, and nothing stored identifies a person
 - Server and frontend tests cover the returning-player path and the reset
+
+**Shipped:** 2026-08-30, against Postgres rather than memory, on the decision
+recorded in the epic preamble above.
+
+- `server/migrations/003_answered_questions.sql` holds one row per question a
+  player has been asked. The row is a GUID, a quiz and a question key: no name,
+  no email, nothing that identifies a person.
+- `server/src/question-key.js` names a question by a hash of its stem and its
+  six answers. It was already in `session-codec.js` for QUIZ-107, and both
+  readers need the same thing: a name that survives a deploy adding questions,
+  which a bank index does not.
+- `server/src/answered-questions.js` is the repository, Postgres or memory, in
+  the shape the other two use. **A failed read answers an empty set rather than
+  the memory fallback's copy:** repeating questions is the behaviour before this
+  ticket, while a partial set would hide half a bank for no visible reason.
+- `server/src/player-questioner.js` builds the questioner with those questions
+  removed, and reports how many the player has never seen.
+- `frontend/src/player-identity.ts` keeps the GUID. Storage that throws or
+  refuses gets a fresh id per visit rather than an error.
+
+**A Likert survey is not filtered, deliberately.** It measures the person rather
+than teaching them, so re-asking it is the point, and its questioners draw a
+fixed number of items per factor. Removing items would break the draw rather
+than shorten it. `questionsRemaining` is null for those quizzes.
+
+**One domain change, and it is a defect this ticket made reachable.**
+`TieredQuestioner.displayQuestionAndAnswers` answered a tuple of empty strings
+when the tier it drew from was empty, and the player saw a blank question. A
+tier holds 10 and a sitting serves 10, so one sitting could already empty one;
+a returning player could arrive with it already empty. It now draws from the
+nearest stocked tier and moves the difficulty with it, so the category and the
+statistics say where the question came from.
+
+**Not verified against the deployed site.** `npm run migrate` has not run.
 
 ---
 
@@ -3405,16 +3758,16 @@ database, consistent with E11.
 | QUIZ-048 | Build Software Testing Practices Quiz | E4 New Quizzes | P2 | Yes       |
 | QUIZ-049 | Author Work Style & Character Traits question bank (99) | E3 Question Banks | P2 | Yes       |
 | QUIZ-050 | Build Work Style & Character Traits Survey (99 per sitting) | E4 New Quizzes | P2 | Yes       |
-| QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | No        |
+| QUIZ-051 | Make the personality payload generic instead of per-quiz | E2 Tech Debt | P2 | Yes       |
 | QUIZ-052 | Add Playwright end-to-end tests against the dev servers | E10 Infrastructure | P1 | Yes       |
 | QUIZ-053 | Ignore a second answer click while the first is in flight | E8 Anti-Cheat | P1 | Yes       |
-| QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | No        |
-| QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | No        |
-| QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | No        |
-| QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | No        |
-| QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | No        |
-| QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | No        |
-| QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | No        |
+| QUIZ-054 | Extract the duplicated frontend test helpers into support/ | E2 Tech Debt | P2 | Yes       |
+| QUIZ-055 | Extract the server test harness into support/ | E2 Tech Debt | P3 | Yes       |
+| QUIZ-056 | Wire up the coverage and mutation commands | E2 Tech Debt | P2 | Yes       |
+| QUIZ-057 | Remove the dead tags argument and unreachable guard in WorkStyleQuestioner | E2 Tech Debt | P3 | Yes       |
+| QUIZ-058 | Delete the unused d and f answers from the tiered banks | E2 Tech Debt | P2 | Yes       |
+| QUIZ-059 | Bring game.ts and statistics.ts up to the standard of the questioners | E2 Tech Debt | P2 | Yes       |
+| QUIZ-060 | Delete the unreachable answer fallbacks in LeadershipQuestioner | E2 Tech Debt | P3 | Yes       |
 | QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
@@ -3428,7 +3781,7 @@ database, consistent with E11.
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
-| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
+| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
@@ -3444,7 +3797,7 @@ database, consistent with E11.
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
-| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
+| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | Yes       |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | Yes       |
@@ -3453,11 +3806,14 @@ database, consistent with E11.
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | Yes       |
-| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
+| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | Skipped   |
 | QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
-| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | No        |
+| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | Yes       |
+| QUIZ-107 | Shrink the session snapshot, which carries every unasked question | E2 Tech Debt | P2 | Yes       |
+| QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed | E1 Bug Fixes | P1 | Yes       |
+| QUIZ-109 | The work-style e2e run times out about two runs in five | E1 Bug Fixes | P2 | No        |

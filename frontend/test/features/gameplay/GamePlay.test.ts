@@ -1,6 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import GamePlay from '../../../src/features/gameplay/GamePlay.vue';
+import { HOST, SESSION } from '../../support/api';
+import { mountAndFlush } from '../../support/mounting';
 
 // Stub ButtonGroup so tests drive answer selection via emits,
 // without depending on ButtonGroup's internal DOM.
@@ -17,8 +19,6 @@ vi.mock('../../../src/components/ButtonGroup.vue', () => ({
 // Helpers
 // ---------------------------------------------------------------------------
 
-const HOST = 'http://localhost:3000';
-const SESSION = 'session-42';
 const PLAYER = 'Alice';
 
 interface MountOptions {
@@ -28,15 +28,15 @@ interface MountOptions {
   questionerType?: 'developer' | 'mbti';
 }
 
-const mountGamePlay = ({
+const gameplayProps = ({
   initialPlayer = PLAYER,
   sessionId = SESSION,
   hostAddress = HOST,
   questionerType = 'developer',
-}: MountOptions = {}) =>
-  mount(GamePlay, {
-    props: { initialPlayer, sessionId, hostAddress, questionerType },
-  });
+}: MountOptions = {}) => ({ initialPlayer, sessionId, hostAddress, questionerType });
+
+const mountGamePlay = (options: MountOptions = {}) =>
+  mount(GamePlay, { props: gameplayProps(options) });
 
 // A minimal ask-question response that causes the question UI to appear
 const makeAskResponse = (overrides: Record<string, unknown> = {}) => ({
@@ -84,11 +84,9 @@ const mockFetchSequence = (...responses: Record<string, unknown>[]) => {
 };
 
 // Convenience: mount + flush the initial askQuestion call
-const mountAndFlush = async (options: MountOptions = {}, askOverrides: Record<string, unknown> = {}) => {
+const mountGamePlayAndFlush = async (options: MountOptions = {}, askOverrides: Record<string, unknown> = {}) => {
   mockFetchSequence(makeAskResponse(askOverrides));
-  const wrapper = mountGamePlay(options);
-  await flushPromises();
-  return wrapper;
+  return mountAndFlush(GamePlay, gameplayProps(options));
 };
 
 // ---------------------------------------------------------------------------
@@ -139,17 +137,17 @@ describe('GamePlay – askQuestion called on mount', () => {
 
 describe('GamePlay – progress bar rendering', () => {
   it('does not show the MBTI progress bar for developer type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'developer' });
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'developer' });
     expect(wrapper.text()).not.toContain('Personality Assessment');
   });
 
   it('shows the MBTI progress bar for mbti type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'mbti' });
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'mbti' });
     expect(wrapper.text()).toContain('Personality Assessment');
   });
 
   it('does not show the developer progress bar for mbti type', async () => {
-    const wrapper = await mountAndFlush({ questionerType: 'mbti' });
+    const wrapper = await mountGamePlayAndFlush({ questionerType: 'mbti' });
     expect(wrapper.text()).not.toContain('Questions:');
   });
 
@@ -161,7 +159,7 @@ describe('GamePlay – progress bar rendering', () => {
 
 describe('GamePlay – question display after askQuestion resolves', () => {
   it('shows the question text after fetch resolves', async () => {
-    const wrapper = await mountAndFlush(
+    const wrapper = await mountGamePlayAndFlush(
       {},
       { category: 'The category is General', question: ['What is 2+2?', '3', '4', '5', '6'] },
     );
@@ -169,7 +167,7 @@ describe('GamePlay – question display after askQuestion resolves', () => {
   });
 
   it('renders the ButtonGroup when a question is loaded', async () => {
-    const wrapper = await mountAndFlush();
+    const wrapper = await mountGamePlayAndFlush();
     expect(wrapper.findComponent({ name: 'ButtonGroup' }).exists()).toBe(true);
   });
 
@@ -181,7 +179,7 @@ describe('GamePlay – question display after askQuestion resolves', () => {
   });
 
   it('renders 4-button layout for developer quiz', async () => {
-    const wrapper = await mountAndFlush(
+    const wrapper = await mountGamePlayAndFlush(
       {},
       { category: 'The category is Senior Developer', question: ['Q?', 'a', 'b', 'c', 'e', '', ''] },
     );
@@ -190,7 +188,7 @@ describe('GamePlay – question display after askQuestion resolves', () => {
   });
 
   it('renders 4-button layout for mbti quiz', async () => {
-    const wrapper = await mountAndFlush(
+    const wrapper = await mountGamePlayAndFlush(
       { questionerType: 'mbti' },
       { category: 'The category is General', question: ['Q?', 'a', 'b', 'c', 'd'] },
     );

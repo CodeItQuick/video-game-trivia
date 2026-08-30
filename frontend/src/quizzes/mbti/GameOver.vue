@@ -37,8 +37,8 @@ const fetchMBTIType = async () => {
     const response = await fetch(`${props.hostAddress}/api/statistics?session_id=${props.sessionId}`);
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const stats = await response.json();
-    if (stats.mbtiPersonalityType) {
-      mbtiType.value = stats.mbtiPersonalityType;
+    if (stats.personalityType) {
+      mbtiType.value = stats.personalityType;
     }
   } catch (e) {
     error.value = 'Failed to load your personality type. Please try again.';

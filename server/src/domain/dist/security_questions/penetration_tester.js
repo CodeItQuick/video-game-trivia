@@ -7,9 +7,7 @@ const penetrationTesterQuestions = [
         a: 'One clearly best',
         b: 'Commercial beat open',
         c: 'No significant difference',
-        d: 'Cheapest performed best',
         e: 'Newest performed best',
-        f: 'All near perfect',
         mmr: 300,
         tags: ['Static Analysis', 'Tooling'],
         explanation: 'Tested against the same benchmark suites, commercial and open-source static analysers showed no ' +
@@ -23,9 +21,7 @@ const penetrationTesterQuestions = [
         a: 'Under a minute',
         b: 'A few minutes',
         c: 'About fifteen minutes',
-        d: 'About an hour',
         e: 'A few seconds',
-        f: 'Half a day',
         mmr: 300,
         tags: ['Static Analysis', 'Vulnerability Management'],
         explanation: 'Measured inside a large enterprise, manual inspection of a single static analysis alarm ran to roughly ' +
@@ -39,9 +35,7 @@ const penetrationTesterQuestions = [
         a: 'About nine tenths',
         b: 'About one half',
         c: 'About one quarter',
-        d: 'Nearly every time',
         e: 'About two thirds',
-        f: 'About one third',
         mmr: 300,
         tags: ['Static Analysis', 'Vulnerability Management'],
         explanation: 'Studied against real vulnerability-contributing commits, at least three quarters of the warnings landing ' +
@@ -55,9 +49,7 @@ const penetrationTesterQuestions = [
         a: 'Add custom rules',
         b: 'Add another analyser',
         c: 'Add dynamic testing',
-        d: 'Raise severity thresholds',
         e: 'Run scans nightly',
-        f: 'Buy more licences',
         mmr: 300,
         tags: ['Static Analysis', 'Tooling'],
         explanation: 'Static, dynamic and interactive testing are built on different techniques, so they fail on different ' +
@@ -71,9 +63,7 @@ const penetrationTesterQuestions = [
         a: 'They fall sharply',
         b: 'They fall slightly',
         c: 'They rise sharply',
-        d: 'They disappear',
         e: 'They stay level',
-        f: 'They rise slightly',
         mmr: 300,
         tags: ['Static Analysis', 'Tooling'],
         explanation: 'Benchmarked side by side, language models found far more of the real vulnerabilities than the rule-based ' +
@@ -87,9 +77,7 @@ const penetrationTesterQuestions = [
         a: 'More reviewers',
         b: 'Security checklists',
         c: 'Asking for security',
-        d: 'Longer review time',
         e: 'Senior reviewers only',
-        f: 'Smaller changesets',
         mmr: 300,
         tags: ['Code Review', 'Secure Coding'],
         explanation: 'In an experiment with 150 developers, simply telling reviewers to look for security raised the ' +
@@ -103,9 +91,7 @@ const penetrationTesterQuestions = [
         a: 'Experience predicted accuracy',
         b: 'Experience predicted speed',
         c: 'Experience predicted nothing',
-        d: 'Experience halved misses',
         e: 'Experience doubled findings',
-        f: 'Experience cut noise',
         mmr: 300,
         tags: ['Code Review', 'Secure Coding'],
         explanation: 'Thirty hired developers reviewed a small application seeded with seven known vulnerabilities. None found ' +
@@ -119,9 +105,7 @@ const penetrationTesterQuestions = [
         a: 'Requirements phase',
         b: 'Design phase',
         c: 'Testing phase',
-        d: 'Deployment phase',
         e: 'Maintenance phase',
-        f: 'Coding phase',
         mmr: 300,
         tags: ['Secure Coding', 'Vulnerability Management'],
         explanation: 'Surveyed practitioners reported that vulnerability detection happens overwhelmingly during testing, ' +
@@ -135,9 +119,7 @@ const penetrationTesterQuestions = [
         a: 'Controlled trials',
         b: 'Longitudinal studies',
         c: 'Practitioner perceptions only',
-        d: 'Consistent case studies',
         e: 'Vendor benchmarks',
-        f: 'Regulatory findings',
         mmr: 300,
         tags: ['Threat Modelling', 'Secure Design'],
         explanation: 'A review of 109 academic and industry sources found no direct causal evidence, such as a controlled ' +
@@ -151,9 +133,7 @@ const penetrationTesterQuestions = [
         a: 'Smallest diffs',
         b: 'Refactoring only',
         c: 'Large newcomer diffs',
-        d: 'Config changes',
         e: 'Test-only changes',
-        f: 'Documentation edits',
         mmr: 300,
         tags: ['Code Review', 'Risk Management'],
         explanation: 'Across 267,046 review requests in ten open-source projects, changes from less experienced contributors ' +

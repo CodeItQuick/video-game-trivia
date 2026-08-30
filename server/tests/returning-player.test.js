@@ -1,0 +1,145 @@
+import { describe, it, expect, beforeEach } from 'vitest';
+import { readyApp } from './support/app.js';
+
+/**
+ * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
+ * player with no memory meets the same questions on their second visit.
+ *
+ * The player is a GUID and nothing else. These tests use a fresh one per case,
+ * because the in-memory store lives for the whole process.
+ */
+let handler;
+let player;
+let nextPlayer = 0;
+
+beforeEach(async () => {
+    handler = await readyApp();
+    nextPlayer++;
+    player = `player-${nextPlayer}`;
+});
+
+/**
+ * Starts a quiz for this player and answers `count` questions. A null player is
+ * a visitor with no GUID, so the parameter is absent rather than the string
+ * "null", which the server would read as a player id like any other.
+ */
+async function sit(playerId, questionerType, count) {
+    const app = handler.fastify;
+    const identity = playerId === null ? '' : `&player_id=${playerId}`;
+    const start = await app.inject({ method: 'GET', url: `/api/?questioner_type=${questionerType}${identity}` });
+    const body = JSON.parse(start.body);
+    if (!body.gameInstanceMade) return body;
+
+    const { sessionId } = body;
+    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+
+    const asked = [];
+    for (let answeredSoFar = 0; answeredSoFar < count; answeredSoFar++) {
+        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+        asked.push(JSON.parse(question.body).question);
+        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+    }
+    return { ...body, asked };
+}
+
+describe('a player who comes back', () => {
+    it('is not asked a question they have already answered', async () => {
+        const first = await sit(player, 'security', 10);
+        const second = await sit(player, 'security', 10);
+
+        const repeated = second.asked.filter(stem => first.asked.includes(stem));
+        expect(repeated).toEqual([]);
+    });
+
+    it('is told when a tier has run out, rather than served a blank question', async () => {
+        const refused = await sitUntilExhausted(player, 'security');
+
+        expect(refused.gameInstanceMade).toBe(false);
+        expect(refused.bankExhausted).toBe(true);
+    });
+
+    it('gets more than the two sittings the ticket set out to fix', async () => {
+        const { sittings } = await sitUntilExhaustedCounting(player, 'security');
+
+        expect(sittings).toBeGreaterThan(2);
+    });
+
+    it('reports how much of the bank is left', async () => {
+        const first = await sit(player, 'security', 10);
+        expect(first.questionsRemaining).toBe(40);
+
+        const second = await sit(player, 'security', 0);
+        expect(second.questionsRemaining).toBe(30);
+    });
+
+    it("keeps one quiz's history out of another's", async () => {
+        await sit(player, 'security', 10);
+
+        const other = await sit(player, 'dsa', 0);
+
+        expect(other.questionsRemaining).toBe(40);
+    });
+
+    it("keeps one player's history out of another's", async () => {
+        await sit(player, 'security', 10);
+
+        const stranger = await sit(`${player}-stranger`, 'security', 0);
+
+        expect(stranger.questionsRemaining).toBe(40);
+    });
+});
+
+/**
+ * Sits this player until a tier runs out. A sitting drains the tier it is drawn
+ * from, and which tier that is depends on how the answers land, so the count is
+ * measured rather than assumed.
+ */
+async function sitUntilExhaustedCounting(playerId, questionerType) {
+    const CAP = 20;
+    let sittings = 0;
+
+    for (let attempt = 0; attempt < CAP; attempt++) {
+        const result = await sit(playerId, questionerType, 10);
+        if (!result.gameInstanceMade) return { result, sittings };
+        sittings++;
+    }
+    throw new Error(`${questionerType} still had a full tier after ${CAP} sittings`);
+}
+
+async function sitUntilExhausted(playerId, questionerType) {
+    const { result } = await sitUntilExhaustedCounting(playerId, questionerType);
+    return result;
+}
+
+describe('a player without a GUID', () => {
+    it('starts a quiz with the whole bank, and is remembered by nobody', async () => {
+        const app = handler.fastify;
+
+        const start = await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
+
+        const body = JSON.parse(start.body);
+        expect(body.gameInstanceMade).toBe(true);
+        expect(body.questionsRemaining).toBe(40);
+    });
+
+    it('starts fresh again on the next visit', async () => {
+        const first = await sit(null, 'security', 10);
+        const second = await sit(null, 'security', 0);
+
+        expect(first.questionsRemaining).toBe(40);
+        expect(second.questionsRemaining).toBe(40);
+    });
+});
+
+describe('a survey, which measures rather than teaches', () => {
+    it('is not filtered by what the player has answered before', async () => {
+        await sit(player, 'leadership', 4);
+
+        const second = await sit(player, 'leadership', 0);
+
+        // null, not a number: a Likert questioner draws a fixed number of items
+        // per factor, so removing any would break the draw rather than shorten it.
+        expect(second.gameInstanceMade).toBe(true);
+        expect(second.questionsRemaining).toBeNull();
+    });
+});

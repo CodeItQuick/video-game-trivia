@@ -5,9 +5,7 @@ const frontendDeveloperQuestions = [
         a: 'Script parsing',
         b: 'Request waterfall',
         c: 'CSSOM construction',
-        d: 'Layout start',
         e: 'Input handling',
-        f: 'Font loading',
         mmr: 300,
         tags: ['Browser', 'Performance', 'Rendering'],
         explanation: 'The browser builds a render tree by combining the DOM with the CSSOM, the object model it parses out of ' +
@@ -21,9 +19,7 @@ const frontendDeveloperQuestions = [
         a: 'Identical results',
         b: 'String versus zero',
         c: 'Explicit versus absent',
-        d: 'Author intent',
         e: 'DOM versus object',
-        f: 'Throw versus silence',
         mmr: 300,
         tags: ['JavaScript', 'Fundamentals'],
         explanation: 'null is a value somebody chose to put there, meaning the field is known to have no value. A missing key ' +
@@ -37,9 +33,7 @@ const frontendDeveloperQuestions = [
         a: 'Sass variables',
         b: 'Inline styles',
         c: 'Custom properties',
-        d: 'Class swapping',
         e: 'CSS modules',
-        f: 'Build-time constants',
         mmr: 300,
         tags: ['CSS', 'Modern CSS'],
         explanation: 'CSS custom properties are real values in the browser: they cascade, they inherit, and JavaScript can ' +
@@ -53,9 +47,7 @@ const frontendDeveloperQuestions = [
         a: 'Nothing needed',
         b: 'Server caching',
         c: 'Convenience over speed',
-        d: 'Automatic diffing',
         e: 'Frame batching',
-        f: 'JSX compilation',
         mmr: 300,
         tags: ['JavaScript', 'Frameworks', 'Performance'],
         explanation: 'A hand-written targeted DOM update beats the Virtual DOM every time, because the Virtual DOM does extra ' +
@@ -69,9 +61,7 @@ const frontendDeveloperQuestions = [
         a: 'Absolute positioning',
         b: 'Column grid',
         c: 'Single-axis flex',
-        d: 'CSS Grid',
         e: 'Normal flow',
-        f: 'Automatic reordering',
         mmr: 300,
         tags: ['CSS', 'Layout'],
         explanation: 'Everything asked for happens along one axis: distributing space between items, aligning them across that ' +
@@ -85,9 +75,7 @@ const frontendDeveloperQuestions = [
         a: 'Test framework',
         b: 'Browser parity',
         c: 'Conformance level',
-        d: 'Published criteria',
         e: 'Contrast modes',
-        f: 'Lint rules',
         mmr: 300,
         tags: ['Accessibility', 'WCAG'],
         explanation: 'WCAG is a published W3C standard with three conformance levels, A, AA and AAA, and AA is the middle one ' +
@@ -101,9 +89,7 @@ const frontendDeveloperQuestions = [
         a: 'Local storage',
         b: 'Session cookies',
         c: 'Session storage',
-        d: 'Memory only',
         e: 'Manual clearing',
-        f: 'Worker cache',
         mmr: 300,
         tags: ['Browser', 'Web APIs', 'Storage'],
         explanation: 'sessionStorage is scoped to the tab: it survives a reload and is discarded when that tab closes, which is ' +
@@ -117,9 +103,7 @@ const frontendDeveloperQuestions = [
         a: 'Blocking render',
         b: 'CSS pruning',
         c: 'Lazy loading',
-        d: 'Native attribute',
         e: 'CSS hiding',
-        f: 'Cache revalidation',
         mmr: 300,
         tags: ['Performance', 'Web APIs'],
         explanation: 'Thirty-seven of the images are not needed yet, so the fix is to fetch each one only as it approaches the ' +
@@ -133,9 +117,7 @@ const frontendDeveloperQuestions = [
         a: 'Flexbox alone',
         b: 'Print stylesheet',
         c: 'CSS Grid',
-        d: 'Grid plus flex',
         e: 'Nested flexbox',
-        f: 'Float layout',
         mmr: 300,
         tags: ['CSS', 'Layout'],
         explanation: 'A page skeleton is a two-dimensional problem: rows and columns have to line up with each other, and grid ' +
@@ -149,9 +131,7 @@ const frontendDeveloperQuestions = [
         a: 'Timer deprioritisation',
         b: 'Fetch precedence',
         c: 'Microtask drain',
-        d: 'Separate queues',
         e: 'Node behaviour',
-        f: 'Render reordering',
         mmr: 300,
         tags: ['JavaScript', 'Async', 'Browser'],
         explanation: 'Promise callbacks go on the microtask queue and timers go on the macrotask queue. After the current task ' +

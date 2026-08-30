@@ -232,14 +232,9 @@ unreviewable one. Say which ones are failing and let that be its own change.
 - **Forgetting `Statistics.test.ts`'s `questionerType` union.** It is a type
   annotation in a test helper, so nothing fails until someone writes a test for
   the new quiz — the three most recent quizzes are all missing from it.
-- **Stopping at the frontend for a quiz with a personality result.**
-  `server/src/app.js` builds the `/api/statistics` payload behind
-  `questionerType` checks (`isMbti`, `isWorkStyle`, `isLeadership`), so a new
-  Likert quiz needs its own two lines there. Without them the views fetch
-  `undefined` and render an empty result with no error. Found building
-  Leadership (QUIZ-025); tiered quizzes do not hit this, because their payload
-  fields are unconditional.
-- **Adding a result field to a view without adding it to
-  `statistics-types.ts`.** The views import `StatisticsData` from there, so a
-  field the server sends but the type does not declare fails the `vue-tsc` step
-  of the frontend build.
+- **Naming a result field after the quiz.** `/api/statistics` carries
+  `personalityType` and `personalityScores` for every quiz, and a new Likert
+  quiz needs no server change at all. What the label means belongs to the quiz,
+  in its own directory. QUIZ-051 removed the per-quiz pairs, and the failure
+  they caused: a quiz that forgot its line in `app.js` rendered an empty result
+  with no error.

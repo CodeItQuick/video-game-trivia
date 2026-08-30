@@ -5,9 +5,7 @@ const platformQuestions = [
         a: 'At the contract',
         b: 'Below the contract',
         c: 'Above the contract',
-        d: 'At one hundred',
         e: 'Unset entirely',
-        f: 'Per customer',
         mmr: 350,
         tags: ['SRE', 'Reliability'],
         explanation: 'The internal objective is set stricter than the contractual one so you breach your own number first ' +
@@ -21,9 +19,7 @@ const platformQuestions = [
         a: 'Nothing yet',
         b: 'Budget increase',
         c: 'Shipping pause',
-        d: 'Objective decrease',
         e: 'Total freeze',
-        f: 'More alerting',
         mmr: 350,
         tags: ['SRE', 'Delivery'],
         explanation: 'The budget exists to make the trade explicit: while it lasts you may spend it on shipping, and when ' +
@@ -37,9 +33,7 @@ const platformQuestions = [
         a: 'Tooling gaps',
         b: 'Budget limits',
         c: 'Organisational culture',
-        d: 'Vendor support',
         e: 'Hardware capacity',
-        f: 'Licence terms',
         mmr: 350,
         tags: ['DevOps Culture', 'Delivery'],
         explanation: 'Reviews of adoption put organisational culture at the front of what hinders it, alongside technical ' +
@@ -53,9 +47,7 @@ const platformQuestions = [
         a: 'A shared library',
         b: 'A single gateway',
         c: 'A service mesh',
-        d: 'A message broker',
         e: 'A config server',
-        f: 'A monorepo',
         mmr: 350,
         tags: ['Microservices', 'Network Security'],
         explanation: 'A mesh moves retries, transport security and tracing into the infrastructure layer, so the behaviour ' +
@@ -69,9 +61,7 @@ const platformQuestions = [
         a: 'It is unfair',
         b: 'It wastes time',
         c: 'It suppresses learning',
-        d: 'It breaks policy',
         e: 'It slows recovery',
-        f: 'It duplicates effort',
         mmr: 350,
         tags: ['DevOps Culture', 'Reliability'],
         explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
@@ -85,9 +75,7 @@ const platformQuestions = [
         a: 'A cron job',
         b: 'An admission webhook',
         c: 'A reconciler',
-        d: 'An autoscaler',
         e: 'A backup restore',
-        f: 'A rolling update',
         mmr: 350,
         tags: ['Infrastructure as Code', 'Kubernetes'],
         explanation: 'A reconciler continuously compares the cluster against the definition in version control and puts it ' +
@@ -101,9 +89,7 @@ const platformQuestions = [
         a: 'Fewer replicas',
         b: 'Node ports',
         c: 'Ingress routing',
-        d: 'Service mesh',
         e: 'Smaller instances',
-        f: 'Reserved pricing',
         mmr: 350,
         tags: ['Kubernetes', 'Cost'],
         explanation: 'A single ingress fronts many services and routes by host and path, so forty provisioned load ' +
@@ -117,9 +103,7 @@ const platformQuestions = [
         a: 'More logging',
         b: 'Better metrics',
         c: 'Distributed tracing',
-        d: 'Longer retention',
         e: 'More dashboards',
-        f: 'Load testing',
         mmr: 350,
         tags: ['Observability', 'Microservices'],
         explanation: 'Tracing follows one request across every service it touches and times each hop, which is the only one ' +
@@ -133,9 +117,7 @@ const platformQuestions = [
         a: 'Stricter change control',
         b: 'More frequent patching',
         c: 'Replacing not patching',
-        d: 'Configuration audits',
         e: 'Longer test cycles',
-        f: 'Identical hardware',
         mmr: 350,
         tags: ['Infrastructure as Code', 'Reliability'],
         explanation: 'Every in-place change is a chance for two machines to diverge, and a year of them guarantees it. ' +
@@ -149,9 +131,7 @@ const platformQuestions = [
         a: 'Back to queue',
         b: 'Back to sender',
         c: 'Into a sideline',
-        d: 'Into the logs',
         e: 'To queue front',
-        f: 'Deleted entirely',
         mmr: 350,
         tags: ['Messaging', 'Reliability'],
         explanation: 'Once its retries are exhausted the message moves aside to a dead-letter queue, so the rest of the ' +

@@ -12,9 +12,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Service locators',
         b: 'Eager singletons',
         c: 'Separate startup',
-        d: 'Lazy initialisation',
         e: 'Static factories',
-        f: 'Thread-local caches',
         mmr: 400,
         tags: ['Clean Code', 'Architecture', 'Design'],
         explanation: 'The book separates construction from use, and puts the construction in a startup process that runs ' +
@@ -28,9 +26,7 @@ const cleanCodeArchitectQuestions = [
         a: 'A base class',
         b: 'A static registry',
         c: 'An injecting container',
-        d: 'A service locator',
         e: 'A build script',
-        f: 'A global factory',
         mmr: 400,
         tags: ['Clean Code', 'Architecture', 'Dependencies'],
         explanation: 'The book hands the job to an authoritative mechanism outside the object, usually the startup process ' +
@@ -44,9 +40,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Zero duplication',
         b: 'Minimal classes',
         c: 'Passing tests',
-        d: 'Expressed intent',
         e: 'Small functions',
-        f: 'Clear names',
         mmr: 400,
         tags: ['Clean Code', 'Design', 'Testing'],
         explanation: 'Runs all the tests comes first, and the order is the argument: a system that cannot be verified ' +
@@ -59,9 +53,7 @@ const cleanCodeArchitectQuestions = [
         a: 'More locking',
         b: 'Fewer threads',
         c: 'Separate the concerns',
-        d: 'Immutable data',
         e: 'Thread pooling',
-        f: 'Longer timeouts',
         mmr: 400,
         tags: ['Clean Code', 'Concurrency', 'Design'],
         explanation: 'The book applies single responsibility to concurrency: concurrent code has its own reasons to ' +
@@ -75,9 +67,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Longer critical sections',
         b: 'More synchronised methods',
         c: 'Share nothing',
-        d: 'Copy the data',
         e: 'Trust the framework',
-        f: 'Backoff loops',
         mmr: 400,
         tags: ['Clean Code', 'Concurrency', 'Design'],
         explanation: 'The advice is to keep data out of shared scope entirely, because every shared variable is a place a ' +
@@ -91,9 +81,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Full rewrite',
         b: 'Design fully first',
         c: 'Clean incrementally',
-        d: 'Metrics before cleanup',
         e: 'Freeze working code',
-        f: 'Delegate the cleanup',
         mmr: 400,
         tags: ['Clean Code', 'Refactoring', 'Process'],
         explanation: 'Successive refinement: the first draft is expected to be bad, and the value is in the sequence of ' +
@@ -107,9 +95,7 @@ const cleanCodeArchitectQuestions = [
         a: 'God class',
         b: 'Feature envy',
         c: 'Cross-cutting concern',
-        d: 'Temporal coupling',
         e: 'Train wreck',
-        f: 'Leaky boundary',
         mmr: 400,
         tags: ['Clean Code', 'Architecture', 'Design'],
         explanation: 'A cross-cutting concern is one that cuts across the natural object boundaries, so it cannot be put ' +
@@ -123,9 +109,7 @@ const cleanCodeArchitectQuestions = [
         a: 'A design document',
         b: 'An interface',
         c: 'A failing test',
-        d: 'A passing test',
         e: 'A code review',
-        f: 'A benchmark',
         mmr: 400,
         tags: ['Clean Code', 'Testing', 'TDD'],
         explanation: 'The three laws put a failing test before any production code, allow only enough test to fail, and ' +
@@ -140,9 +124,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Metric thresholds',
         b: 'Shared definition',
         c: 'Care and readability',
-        d: 'Tool preference',
         e: 'Testing rules',
-        f: 'Language choice',
         mmr: 400,
         tags: ['Clean Code', 'Definitions', 'Readability'],
         explanation: 'The answers disagree about almost everything and converge on two things: the code reads as though ' +
@@ -156,9 +138,7 @@ const cleanCodeArchitectQuestions = [
         a: 'Faster delivery',
         b: 'Fewer developers',
         c: 'Lower change cost',
-        d: 'Zero defects',
         e: 'Better performance',
-        f: 'Simpler hiring',
         mmr: 400,
         tags: ['Clean Code', 'Refactoring', 'Maintainability'],
         explanation: 'The promise is that clean code is cheaper to change, which is why the book keeps returning to the ' +

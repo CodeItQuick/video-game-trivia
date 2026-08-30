@@ -1,22 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { createRequire } from 'module';
 import { playToGameOver, startSitting } from './support/sittings.js';
-
-const require = createRequire(import.meta.url);
-
-function buildApp() {
-    return buildHandler().fastify;
-}
-
-/** The whole module, when a test needs the results store as well as the app. */
-function buildHandler() {
-    Object.keys(require.cache).forEach(key => {
-        if (key.includes('app.js') || key.includes('domain/dist')) {
-            delete require.cache[key];
-        }
-    });
-    return require('../src/app.js');
-}
+import { buildApp, buildHandler } from './support/app.js';
 
 describe('API endpoints', () => {
     let app;
@@ -41,11 +25,19 @@ describe('API endpoints', () => {
             expect(body.questionerType).toBe('developer');
         });
 
-        it('returns mbti questionerType when questioner_type=mbti', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+        it('returns the asked-for questionerType', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=security' });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
-            expect(body.questionerType).toBe('mbti');
+            expect(body.questionerType).toBe('security');
+        });
+
+        // QUIZ-108. The card is gone from the lobby, and a saved URL still
+        // carries the type, so the refusal has to be here as well.
+        it('refuses to start a hidden quiz', async () => {
+            const res = await app.inject({ method: 'GET', url: '/api/?questioner_type=mbti' });
+            expect(res.statusCode).toBe(404);
+            expect(JSON.parse(res.body)).toEqual({ error: 'Quiz not available' });
         });
 
         it('creates a unique sessionId on each call', async () => {
@@ -264,7 +256,7 @@ describe('API endpoints', () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
             const body = JSON.parse(res.body);
             expect(body.questionerType).toBe('developer');
-            expect(body.mbtiPersonalityType).toBeUndefined();
+            expect(body.personalityType).toBeUndefined();
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
@@ -392,11 +384,11 @@ describe('API endpoints', () => {
             const body = JSON.parse(res.body);
 
             expect(body.questionerType).toBe('work-style');
-            expect(Object.keys(body.workStyleProfile)).toHaveLength(9);
-            expect(body.workStyleProfile.patience).toBe(50);
-            expect(body.workStyleProfile['locus-of-control']).toBe(50);
-            expect(typeof body.workStyleTopFactor).toBe('string');
-            expect(body.workStyleTopFactor.length).toBeGreaterThan(0);
+            expect(Object.keys(body.personalityScores)).toHaveLength(9);
+            expect(body.personalityScores.patience).toBe(50);
+            expect(body.personalityScores['locus-of-control']).toBe(50);
+            expect(typeof body.personalityType).toBe('string');
+            expect(body.personalityType.length).toBeGreaterThan(0);
         });
 
         it('does not award MMR for a survey', async () => {
@@ -409,8 +401,8 @@ describe('API endpoints', () => {
         it('omits the work-style profile for a developer session', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
             const body = JSON.parse(res.body);
-            expect(body.workStyleProfile).toBeUndefined();
-            expect(body.workStyleTopFactor).toBeUndefined();
+            expect(body.personalityScores).toBeUndefined();
+            expect(body.personalityType).toBeUndefined();
         });
     });
 

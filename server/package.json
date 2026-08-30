@@ -8,7 +8,9 @@
     "test": "vitest",
     "dev": "set NODE_ENV=dev && npm run build --prefix ../frontend && node src/app.js",
     "start": "npm run build --prefix ../frontend && node src/app.js",
-    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
+    "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
+    "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
+    "mutate": "stryker run --buildCommand \"\" --mutate"
   },
   "repository": {
     "type": "git",

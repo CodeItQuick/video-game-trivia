@@ -13,8 +13,8 @@ class TieredQuestioner {
     currentQuestionDifficulty = 'easy';
     categoryLabels;
     totalQuestionsNeeded = 10;
-    // Original answer positions that reach the player: a, b, c, e.
-    // Position 2 (c) is the correct answer; d and f are authored but never offered.
+    // Original answer positions that reach the player: a, b, c, e. Position 2
+    // (c) is the correct answer. Slots 3 and 5 are empty in a tiered bank.
     static DISPLAYED_ANSWER_INDEXES = [0, 1, 2, 4];
     // Every ordering of the four displayed answers, so c lands in each slot equally often.
     randIdx = [
@@ -55,7 +55,10 @@ class TieredQuestioner {
         this.extreme = this.loadQuestions(extremeRaw, 400);
     }
     loadQuestions(rawList, defaultMmr) {
-        return rawList.map(raw => new question_js_1.Question(raw.question, [raw.a, raw.b, raw.c, raw.d ?? '', raw.e, raw.f ?? ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
+        return rawList.map(raw => new question_js_1.Question(raw.question, 
+        // Slots 3 and 5 stay empty. Question holds a six-tuple because the
+        // Likert questioners fill all six; a tiered bank offers four.
+        [raw.a, raw.b, raw.c, '', raw.e, ''], raw.mmr ?? defaultMmr, raw.tags ?? [], raw.explanation ?? '', 
         // Keyed by stem, since a bank array carries no file identity here.
         // scripts/generate-citations.mjs fails the build if a ledger
         // reference stops resolving, so a miss here means "not researched",
@@ -63,17 +66,8 @@ class TieredQuestioner {
         practice_citations_js_1.citationsByStem[raw.question] ?? [], raw.setup ?? ''));
     }
     displayQuestionAndAnswers() {
-        const diff = this.currentQuestionDifficulty;
         this.currentQuestionIdxOrdering = Math.floor(Math.random() * this.randIdx.length);
-        let arr;
-        if (diff === 'easy')
-            arr = this.easy;
-        else if (diff === 'medium')
-            arr = this.medium;
-        else if (diff === 'hard')
-            arr = this.hard;
-        else
-            arr = this.extreme;
+        const arr = this.poolToDrawFrom();
         if (arr.length === 0)
             return ['', '', '', '', '', '', ''];
         const randQuestionIdx = Math.floor(Math.random() * arr.length);
@@ -90,6 +84,31 @@ class TieredQuestioner {
             '',
             ''
         ];
+    }
+    /**
+     * The tier this question comes from: the player's own, or the nearest one
+     * that still holds a question.
+     *
+     * A tier can empty inside one sitting, and QUIZ-074 lets a returning player
+     * arrive with it already empty. Without the walk, the pool answers a tuple
+     * of empty strings and the player is shown a blank question. The difficulty
+     * moves with the draw, so the category and the statistics say where the
+     * question actually came from.
+     */
+    poolToDrawFrom() {
+        const tiers = [
+            ['easy', this.easy],
+            ['medium', this.medium],
+            ['hard', this.hard],
+            ['extreme', this.extreme],
+        ];
+        const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
+        const byDistance = [...tiers].sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
+        const found = byDistance.find(([, questions]) => questions.length > 0);
+        if (!found)
+            return [];
+        this.currentQuestionDifficulty = found[0];
+        return found[1];
     }
     displayCategory() {
         return this.categoryLabels[this.currentQuestionDifficulty];

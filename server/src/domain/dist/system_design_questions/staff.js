@@ -7,9 +7,7 @@ const staffQuestions = [
         a: 'Scattered files',
         b: 'Newest files',
         c: 'Connected files',
-        d: 'Largest files',
         e: 'Untested files',
-        f: 'Oldest files',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Across seven large open-source projects, the top five architectural debts covered between 8 and 25 ' +
@@ -23,9 +21,7 @@ const staffQuestions = [
         a: 'The oldest ones',
         b: 'The largest ones',
         c: 'The accelerating ones',
-        d: 'The newest ones',
         e: 'The cheapest ones',
-        f: 'The best documented',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Modelling maintenance cost over successive releases, most architectural debts fit a linear regression, ' +
@@ -39,9 +35,7 @@ const staffQuestions = [
         a: 'Linters miss style',
         b: 'Linters run late',
         c: 'Architecture escapes analyzers',
-        d: 'Linters lack config',
         e: 'Coverage was low',
-        f: 'Rules were disabled',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Code-level debt is readily detected by static analysers and often refactored incrementally. ' +
@@ -55,9 +49,7 @@ const staffQuestions = [
         a: 'Planned roadmaps',
         b: 'Quarterly reviews',
         c: 'Delivery crises',
-        d: 'New leadership',
         e: 'Tool upgrades',
-        f: 'Audit findings',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'A multiple-case study across seven sites at five large companies found architectural debt accumulating ' +
@@ -71,9 +63,7 @@ const staffQuestions = [
         a: 'Smelly change less',
         b: 'Clean change more',
         c: 'Smelly co-change more',
-        d: 'Clean co-change more',
         e: 'Both change equally',
-        f: 'Smelly change alone',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Comparing pairs of files, the median co-change rate was higher when both files carried smells than ' +
@@ -87,9 +77,7 @@ const staffQuestions = [
         a: 'The team size',
         b: 'The language',
         c: 'The structure shape',
-        d: 'The test coverage',
         e: 'The release cadence',
-        f: 'The system age',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Two systems of similar size, one hierarchical and one core-periphery, both showed tightly coupled ' +
@@ -103,9 +91,7 @@ const staffQuestions = [
         a: 'Code review',
         b: 'Documentation',
         c: 'Bug fixing',
-        d: 'Meetings',
         e: 'Deployment',
-        f: 'Onboarding',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Across 1,252 projects, higher propagation cost and more structural anti-patterns went with more lines ' +
@@ -119,9 +105,7 @@ const staffQuestions = [
         a: 'Faster delivery',
         b: 'Lower cost',
         c: 'More debt',
-        d: 'Better testing',
         e: 'Clearer ownership',
-        f: 'Fewer incidents',
         mmr: 350,
         tags: ['Microservices', 'Architecture Decisions'],
         explanation: 'A case study of a system with over a hundred microservices serving fifteen thousand locations found ' +
@@ -135,9 +119,7 @@ const staffQuestions = [
         a: 'It falls sharply',
         b: 'It falls slightly',
         c: 'It centralises further',
-        d: 'It stays flat',
         e: 'It disperses evenly',
-        f: 'It becomes unmeasurable',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'Tracing debt from introduction to repayment, incoming dependencies rose by around 57 percent on ' +
@@ -151,9 +133,7 @@ const staffQuestions = [
         a: 'Poor initial design',
         b: 'Wrong language choice',
         c: 'Change without awareness',
-        d: 'Missing documentation',
         e: 'Weak code review',
-        f: 'Insufficient testing',
         mmr: 350,
         tags: ['Architecture Decisions', 'Maintainability'],
         explanation: 'A review of 74 studies put rapid evolution, frequent change and a lack of developer awareness at the ' +

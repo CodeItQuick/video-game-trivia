@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { StatisticsData } from '../statistics-types';
+import type { StatisticsData, MBTIScores } from '../statistics-types';
 import { getPerformanceFillClass, getPerformanceChipClass } from '../statistics-types';
 
 const props = defineProps<{
   stats: StatisticsData;
 }>();
 
-const calculatedMBTIType = computed(() => props.stats.mbtiPersonalityType ?? '');
+const calculatedMBTIType = computed(() => props.stats.personalityType ?? '');
 
 const mbtiDimensionData = computed(() => {
-  if (!props.stats.mbtiScores) return [];
-  const scores = props.stats.mbtiScores;
+  if (!props.stats.personalityScores) return [];
+  const scores = props.stats.personalityScores as unknown as MBTIScores;
 
   return [
     {

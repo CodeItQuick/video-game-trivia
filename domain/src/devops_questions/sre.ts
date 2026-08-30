@@ -5,9 +5,7 @@ const sreQuestions = [
         a: 'Two deployments',
         b: 'A shared volume',
         c: 'One pod',
-        d: 'A service mesh',
         e: 'A daemon set',
-        f: 'A host mount',
         mmr: 200,
         tags: ['Kubernetes', 'Containers'],
         explanation: 'Containers in one pod share a network namespace and can share volumes, so the sidecar reaches the app ' +
@@ -21,9 +19,7 @@ const sreQuestions = [
         a: 'Stateless services',
         b: 'Batch jobs',
         c: 'Stateful services',
-        d: 'Cron jobs',
         e: 'Init containers',
-        f: 'Sidecar containers',
         mmr: 200,
         tags: ['Kubernetes', 'Reliability'],
         explanation: 'A Deployment treats pods as interchangeable, so it gives them generated names and does not tie a pod ' +
@@ -36,9 +32,7 @@ const sreQuestions = [
         a: 'Speed only',
         b: 'Stability only',
         c: 'Both together',
-        d: 'Neither reliably',
         e: 'Cost only',
-        f: 'Morale only',
         mmr: 200,
         tags: ['CI/CD', 'Delivery'],
         explanation: 'Mature CI/CD is reported to increase deployment frequency and reduce lead time while also improving ' +
@@ -52,9 +46,7 @@ const sreQuestions = [
         a: 'NodePort',
         b: 'LoadBalancer',
         c: 'ClusterIP',
-        d: 'ExternalName',
         e: 'Ingress',
-        f: 'Headless',
         mmr: 200,
         tags: ['Kubernetes', 'Network Security'],
         explanation: 'ClusterIP gives the service an internal virtual address reachable from inside the cluster and from ' +
@@ -68,9 +60,7 @@ const sreQuestions = [
         a: 'Broken alerting',
         b: 'Stale dashboards',
         c: 'Unasked questions',
-        d: 'Wrong thresholds',
         e: 'Missing logs',
-        f: 'Slow scraping',
         mmr: 200,
         tags: ['Observability', 'Reliability'],
         explanation: 'Dashboards show the failures somebody predicted when they built them. A green board means none of ' +
@@ -84,9 +74,7 @@ const sreQuestions = [
         a: 'Nothing measurable',
         b: 'Integration effort',
         c: 'Longer defect fixes',
-        d: 'Build duration',
         e: 'Release frequency',
-        f: 'Test coverage',
         mmr: 200,
         tags: ['CI/CD', 'Technical Debt'],
         explanation: 'Toggles do reduce average merge effort, which is the reason to adopt them, and they increase the ' +
@@ -100,9 +88,7 @@ const sreQuestions = [
         a: 'Nothing',
         b: 'Release frequency',
         c: 'Breakage detection',
-        d: 'Integration conflicts',
         e: 'Code coverage',
-        f: 'Review latency',
         mmr: 200,
         tags: ['CI/CD', 'Delivery'],
         explanation: 'Build duration and build breakage can trade off against each other: the fastest way to shorten a ' +
@@ -116,9 +102,7 @@ const sreQuestions = [
         a: 'A shell script',
         b: 'A shared volume',
         c: 'Templated manifests',
-        d: 'More namespaces',
         e: 'A second cluster',
-        f: 'Manual review',
         mmr: 200,
         tags: ['Kubernetes', 'Infrastructure as Code'],
         explanation: 'Templating the manifests and supplying per-environment values turns twelve near-identical copies into ' +
@@ -132,9 +116,7 @@ const sreQuestions = [
         a: 'Rolling update',
         b: 'Canary release',
         c: 'Blue-green',
-        d: 'Recreate',
         e: 'Feature toggle',
-        f: 'Shadow traffic',
         mmr: 200,
         tags: ['Deployment', 'Reliability'],
         explanation: 'Blue-green keeps two complete environments and switches traffic between them, so reverting is one ' +
@@ -148,9 +130,7 @@ const sreQuestions = [
         a: 'Bigger nodes',
         b: 'Fixed replicas',
         c: 'Metric-driven scaling',
-        d: 'Longer timeouts',
         e: 'More namespaces',
-        f: 'Larger queues',
         mmr: 200,
         tags: ['Kubernetes', 'Scalability'],
         explanation: 'Scaling replica count against an observed metric handles a predictable daily peak without paying for ' +

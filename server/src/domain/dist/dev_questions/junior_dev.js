@@ -7,9 +7,7 @@ const juniorDevQuestions = [
         a: 'Add filters for every field in the data model to be safe',
         b: 'Skip the ticket and pick a different one until it is clarified',
         c: 'Ask the requester to name the fields before writing the logic',
-        d: 'Filter by the field that seems most useful, then confirm afterward',
         e: 'Copy the filter setup from whichever page most resembles this one',
-        f: 'Build a generic filter framework so any field can be added later',
         mmr: 50,
         tags: ["Clarify Before Building", "Requirement Drift Check"],
         explanation: 'The ticket is missing the one detail the work depends on, and no amount of care in the code ' +
@@ -23,9 +21,7 @@ const juniorDevQuestions = [
         a: 'Agree completely, since asking questions always signals inexperience',
         b: 'Say it depends entirely on how senior the person asking is',
         c: 'Disagree, because a two-minute question is cheaper than rebuilding it',
-        d: 'Agree partly, but ask when the guess could go two ways',
         e: 'Say the documentation should answer it, so asking is unnecessary',
-        f: 'Ask a peer rather than the requester, to avoid looking junior',
         mmr: 45,
         tags: ["Clarify Before Building", "Recognizing Done"],
         explanation: 'The advice inverts the cost. A question is cheap and public; a wrong guess is expensive and ' +
@@ -39,9 +35,7 @@ const juniorDevQuestions = [
         a: 'The estimated time the ticket is expected to take to complete',
         b: 'The list of files that the ticket is expected to touch',
         c: 'A checkable condition marking the ticket as done',
-        d: 'A rough description of what the feature should generally do',
         e: 'The sign-off QA gives once the ticket has shipped',
-        f: 'The priority label that triage assigned to the ticket',
         mmr: 40,
         tags: ["Clarify Before Building", "Recognizing Done"],
         explanation: 'The load-bearing word is checkable: you can hold the finished work against it and get a yes or a ' +
@@ -55,9 +49,7 @@ const juniorDevQuestions = [
         a: 'Rewrite the search feature from scratch so the bug cannot survive',
         b: 'Close the ticket as not reproducible without investigating further',
         c: 'Reproduce it yourself, or get exact steps, before changing code',
-        d: 'Read the search code looking for anything obviously wrong',
         e: 'Apply the fix that resolved the last search bug you saw',
-        f: 'Add logging across the codebase and wait for it to recur',
         mmr: 55,
         tags: ["Clarify Before Building", "Yak-Shaving Within Scope"],
         explanation: 'Without a reproduction you cannot tell a fix from a coincidence, because you have no way to ' +
@@ -71,9 +63,7 @@ const juniorDevQuestions = [
         a: 'Writing unit tests to cover the new modal component',
         b: 'Checking the accessibility attributes on the modal markup',
         c: 'Confirming what the modal needed to say before building it',
-        d: 'Asking what the user is meant to be confirming',
         e: 'Testing how the modal renders across different browsers',
-        f: 'Naming the component to match the team\'s conventions',
         mmr: 45,
         tags: ["Clarify Before Building", "Requirement Drift Check"],
         explanation: 'A confirmation with nothing to confirm is a dialog, not a safeguard: the user clicks through it ' +
@@ -87,9 +77,7 @@ const juniorDevQuestions = [
         a: 'Never, because you should ask first regardless of the cost involved',
         b: 'Whenever the requester is not immediately available to answer',
         c: 'When the likely reading is clear and being wrong is cheap',
-        d: 'When you are confident and the work is easy to redo',
         e: 'Whenever the ticket description runs longer than a few sentences',
-        f: 'Whenever you find the ambiguous interpretation more interesting to build',
         mmr: 60,
         tags: ["Clarify Before Building", "Right-Sized Technique"],
         explanation: 'Two conditions have to hold together, and the second is the one people drop: it is not enough to ' +
@@ -103,9 +91,7 @@ const juniorDevQuestions = [
         a: 'What colour scheme should the new checkout page use?',
         b: 'How many tests should the checkout page end up with?',
         c: 'What specific problem with checkout are we trying to fix?',
-        d: 'Which part of the page should I start with?',
         e: 'Which framework should the checkout page be rebuilt in?',
-        f: 'How long have I got before this needs to ship?',
         mmr: 50,
         tags: ["Clarify Before Building", "Recognizing Done"],
         explanation: 'Improve is a direction, not a target, and every other question here assumes the target is already ' +
@@ -119,9 +105,7 @@ const juniorDevQuestions = [
         a: 'Entirely yours, for failing to work out what they meant',
         b: 'Entirely the requester\'s, since you built exactly what was written',
         c: 'Both, but one clarifying question would have caught it',
-        d: 'Mostly the requester\'s, for writing an ambiguous ticket',
         e: 'Nobody\'s, since this is simply how tickets tend to go',
-        f: 'QA\'s, for not catching the mismatch before it reached you',
         mmr: 45,
         tags: ["Clarify Before Building", "Requirement Drift Check"],
         explanation: 'Both halves are real: the ticket was ambiguous and you resolved the ambiguity silently. Assigning ' +
@@ -135,9 +119,7 @@ const juniorDevQuestions = [
         a: 'Build to the mockup, since designs are usually more current',
         b: 'Build to the ticket text, since that is the official spec',
         c: 'Flag the mismatch to the requester before building either one',
-        d: 'Ask which of the two is meant to be authoritative here',
         e: 'Build both versions and let QA decide which one to keep',
-        f: 'Pick whichever of the two is faster for you to implement',
         mmr: 50,
         tags: ["Clarify Before Building", "Yak-Shaving Within Scope"],
         explanation: 'The disagreement is information: somebody changed their mind and it did not propagate, and that ' +
@@ -151,9 +133,7 @@ const juniorDevQuestions = [
         a: 'The build fails immediately, which surfaces the assumption quickly',
         b: 'The linter flags the assumption as an error before you commit',
         c: 'Nobody can correct it until the work is already done',
-        d: 'It stays invisible to everyone who could have caught it',
         e: 'Code review catches it reliably, so the risk stays small',
-        f: 'There is no real risk provided the code compiles and runs',
         mmr: 45,
         tags: ["Clarify Before Building", "Requirement Drift Check"],
         explanation: 'An unvoiced assumption is not wrong more often than a voiced one. It is simply uncorrectable, ' +
@@ -163,13 +143,11 @@ const juniorDevQuestions = [
     },
     {
         setup: 'While fixing a typo in a button label, you notice the whole component could use a pattern you just learned.',
-        question: 'What do you do?',
+        question: 'How do you proceed?',
         a: 'Refactor the whole component first, then fix the typo',
         b: 'Hold the typo fix back until the refactor is finished',
         c: 'Fix the typo, ship it, and file the refactor separately',
-        d: 'Do a small contained cleanup, leaving the big refactor alone',
         e: 'Refactor it and rename the ticket to match the larger change',
-        f: 'Ask to be reassigned onto a dedicated refactor ticket instead',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'A one-word fix and a component rewrite carry completely different risk, and bundling them means ' +
@@ -183,9 +161,7 @@ const juniorDevQuestions = [
         a: 'Refusing to start a task until the requirements are perfect',
         b: 'Copying a working solution from elsewhere in the codebase',
         c: 'Following a chain of tangents before the original task',
-        d: 'Drifting into side work that the original task did not need',
         e: 'Automating a task that only ever needs doing once',
-        f: 'Handing part of a task over to a teammate to finish',
         mmr: 40,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
         explanation: 'The defining feature is the chain: each step genuinely blocks the one before it, so every ' +
@@ -199,9 +175,7 @@ const juniorDevQuestions = [
         a: 'Nothing, because a proper implementation modernises whatever it touches',
         b: 'The value should have been hardcoded rather than configured',
         c: 'Adding one value became rewriting the whole config system',
-        d: 'The upgrade was reasonable but belonged in its own ticket',
         e: 'The config library was the wrong choice from the start',
-        f: 'The ticket should have pinned which library version to use',
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'The word properly is doing the damage: it converted a one-line change into a migration, and now ' +
@@ -215,9 +189,7 @@ const juniorDevQuestions = [
         a: 'Keep going until the whole test suite feels cleaner overall',
         b: 'Abandon the test fix, since it turned out more complex',
         c: 'Revert to the smallest fix that passes, and note the helpers',
-        d: 'Stop the rewrite and get the original test green first',
         e: 'Hand the helper rewrite to someone else to finish off',
-        f: 'Merge the partial rewrite now and tidy it up later',
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
         explanation: 'Two hours in, the thing to protect is the original goal, and the cheapest way to protect it is to ' +
@@ -231,9 +203,7 @@ const juniorDevQuestions = [
         a: 'Environment friction is never worth fixing under any circumstance',
         b: 'The task should be dropped, since the tooling is unusable',
         c: 'Time-box the detour and file the friction as its own ticket',
-        d: 'Note the pain, work around it, and raise it afterwards',
         e: 'Only senior engineers should be permitted to touch setup scripts',
-        f: 'Environment work always counts toward the original ticket estimate',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'The friction is real and worth fixing, and an afternoon of it was never the plan for today. A ' +
@@ -247,9 +217,7 @@ const juniorDevQuestions = [
         a: 'There is no difference, since any deviation from the ticket is a mistake',
         b: 'Blockers should be escalated rather than ever touched directly',
         c: 'A blocker stops the work; a detour is only something you noticed',
-        d: 'One you cannot proceed without, the other you merely spotted',
         e: 'A blocker is anything you had not planned for at the start',
-        f: 'The two are the same thing described in different language',
         mmr: 60,
         tags: ["Yak-Shaving Within Scope", "Requirement Drift Check"],
         explanation: 'The test is whether the original task can proceed without it, and it is a test you can actually ' +
@@ -263,9 +231,7 @@ const juniorDevQuestions = [
         a: 'How fast can I fix it before anyone notices the detour?',
         b: 'Should I rewrite this whole file properly while I am here?',
         c: 'Does fixing it now unblock my task, or can it wait?',
-        d: 'Is this actually in my way, or just nearby?',
         e: 'Will fixing it make my pull request look more impressive?',
-        f: 'Is there a newer library that removes this class of bug?',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'Being in the file is proximity, not relevance, and proximity is the weakest reason to change ' +
@@ -279,9 +245,7 @@ const juniorDevQuestions = [
         a: 'Icon libraries genuinely warrant an hour of evaluation before use',
         b: 'The ticket was at fault for not specifying an icon library',
         c: 'A small, low-stakes decision became a blocking research project',
-        d: 'A reversible choice got treated as though it were permanent',
         e: 'This is a normal and expected part of adding any button',
-        f: 'The task was too small to have been written as a ticket',
         mmr: 45,
         tags: ["Yak-Shaving Within Scope", "Recognizing Done"],
         explanation: 'The decision was cheap to change later and got the care a permanent decision deserves, which is ' +
@@ -295,9 +259,7 @@ const juniorDevQuestions = [
         a: 'None, because touching more code while already there saves time later',
         b: 'The habit works fine provided the file already has good tests',
         c: 'It quietly grows the scope and review size of every task',
-        d: 'Reviewers end up judging changes they never expected to see',
         e: 'The extra edits slow the build more than they slow the review',
-        f: 'Unrelated fixes tend to introduce more bugs than they remove',
         mmr: 50,
         tags: ["Yak-Shaving Within Scope", "Requirement Drift Check"],
         explanation: 'It is genuinely efficient for the person typing and pushes the cost onto review, where a diff ' +
@@ -311,9 +273,7 @@ const juniorDevQuestions = [
         a: 'Design system work should never travel alongside any bug fix',
         b: 'The fix should have waited for the design system to modernise',
         c: 'The CSS fix ships alone; the design-system work becomes a proposal',
-        d: 'The two pieces of work belonged in two separate pull requests',
         e: 'The extra work was fine so long as it stayed in one PR',
-        f: 'A two-day delay is the normal cost of doing thorough work',
         mmr: 55,
         tags: ["Yak-Shaving Within Scope", "Right-Sized Technique"],
         explanation: 'A one-line fix should reach users in minutes, and the design-system work is a change of direction ' +
@@ -327,9 +287,7 @@ const juniorDevQuestions = [
         a: 'Polishing until it feels right is the correct call before shipping',
         b: 'The ticket was underspecified and should be sent back for detail',
         c: 'The requirement was already met; the extra hour is drift',
-        d: 'Work is continuing past the point anything asked for it',
         e: 'Font and margin tweaks never count as finishing a piece of work',
-        f: 'Only a designer is qualified to decide when visual work is done',
         mmr: 50,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
         explanation: 'The requirement was satisfied an hour ago and everything since has been driven by taste with ' +
@@ -343,9 +301,7 @@ const juniorDevQuestions = [
         a: 'You have spent about as long on it as you first estimated',
         b: 'You have touched every file that relates to the feature',
         c: 'It meets the acceptance criteria and further changes fix nothing real',
-        d: 'The criteria are satisfied and nothing is visibly broken',
         e: 'Nobody has reviewed it yet, so it cannot be judged either way',
-        f: 'You have stopped feeling motivated to keep working on it',
         mmr: 40,
         tags: ["Recognizing Done", "Clarify Before Building"],
         explanation: 'Two halves, and the second is what stops the drift: the criteria are met, and further work would ' +
@@ -359,9 +315,7 @@ const juniorDevQuestions = [
         a: 'More validation is strictly better whatever it costs in time',
         b: 'The ticket was at fault for not listing every validation rule',
         c: 'Scope kept growing after the actual requirement was already met',
-        d: 'The additions were sensible but nothing had asked for them',
         e: 'Validation should never be added unless somebody requests it',
-        f: 'The delay is acceptable, because validation improves overall quality',
         mmr: 50,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
         explanation: 'The rules may all be good ideas and none of them was traded against the release date, because ' +
@@ -375,9 +329,7 @@ const juniorDevQuestions = [
         a: 'Keep working until you are personally satisfied with the result',
         b: 'Merge straight away without reading the rest of the feedback',
         c: 'Ship it, and open a follow-up for the polish',
-        d: 'Ship it, since the reviewer is judging against the ticket',
         e: 'Push back and argue the reviewer has misjudged the scope',
-        f: 'Get a second reviewer\'s opinion on whether the polish matters',
         mmr: 45,
         tags: ["Recognizing Done", "Right-Sized Technique"],
         explanation: 'Shipping and filing keeps both things true: the ticket is done, and your judgement about the ' +
@@ -391,9 +343,7 @@ const juniorDevQuestions = [
         a: 'Ignore it entirely, on the grounds it was never written down',
         b: 'Block the ticket from shipping until the edge case is resolved',
         c: 'Flag it to the requester and let them decide on scope',
-        d: 'Raise it, then ship whatever they say is in scope',
         e: 'Rewrite the feature so that the edge case cannot arise at all',
-        f: 'Leave a code comment about it and mention it to nobody',
         mmr: 55,
         tags: ["Recognizing Done", "Clarify Before Building"],
         explanation: 'You have found something the requester does not know about, and they own the scope decision, not ' +
@@ -407,9 +357,7 @@ const juniorDevQuestions = [
         a: 'A proportionally better outcome, however long you spend on it',
         b: 'Nothing whatsoever, in any circumstance, on any kind of feature',
         c: 'Usually little beyond what the requirement already captured',
-        d: 'A modest improvement that is occasionally worth having',
         e: 'A guarantee that any reviewer will approve it on first pass',
-        f: 'A feature that will not need maintaining again in future',
         mmr: 50,
         tags: ["Recognizing Done", "Right-Sized Technique"],
         explanation: 'Usually little is the honest shape: the returns fall off sharply once the requirement is met, ' +
@@ -423,9 +371,7 @@ const juniorDevQuestions = [
         a: 'Have I put in enough hours to justify closing this out?',
         b: 'Would a senior engineer be impressed by what I have built?',
         c: 'Does this meet the acceptance criteria the ticket described?',
-        d: 'Have I done what was actually asked of me here?',
         e: 'Is there anything else nearby I could usefully improve?',
-        f: 'Has enough time passed since I first picked this up?',
         mmr: 40,
         tags: ["Recognizing Done", "Clarify Before Building"],
         explanation: 'The criteria are the only answer here written down before you started, which is what makes them ' +
@@ -439,9 +385,7 @@ const juniorDevQuestions = [
         a: 'A signal the original ticket was too small to be worth doing',
         b: 'Normal and expected for any feature that is well built',
         c: 'Scope creep driven by their own standards rather than a need',
-        d: 'Work expanding to fill the time nobody has bounded',
         e: 'A signal that the requester keeps quietly changing their mind',
-        f: 'An unavoidable consequence of how complex software always is',
         mmr: 55,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
         explanation: 'No new requirement appeared, so the growth came from inside, and internally generated scope is ' +
@@ -455,9 +399,7 @@ const juniorDevQuestions = [
         a: 'Nothing should stop you, because more correct code justifies the time',
         b: 'A teammate having to come and tell you to stop working',
         c: 'Recognising that the current version already satisfies the requirement',
-        d: 'The absence of any bug or request behind the changes',
         e: 'Running out of time before your next task is due to start',
-        f: 'The linter finally throwing an error on one of the changes',
         mmr: 45,
         tags: ["Recognizing Done", "Right-Sized Technique"],
         explanation: 'The stop has to come from you and from something checkable, which is what the requirement is. ' +
@@ -471,9 +413,7 @@ const juniorDevQuestions = [
         a: 'It is the correct standard, and looser ones are simply lazy',
         b: 'It breaks down on large features but works well on small ones',
         c: 'It never resolves against an endless supply of improvements',
-        d: 'The bar it sets is one that no piece of work can reach',
         e: 'It works provided you write down each improvement you skip',
-        f: 'It works provided a senior engineer signs off on each one',
         mmr: 55,
         tags: ["Recognizing Done", "Yak-Shaving Within Scope"],
         explanation: 'The standard has no termination condition, so it does not set a high bar, it sets an unreachable ' +
@@ -487,9 +427,7 @@ const juniorDevQuestions = [
         a: 'The new library, on the basis that newer tools are better',
         b: 'A global state store of some kind, whichever library it uses',
         c: 'Plain local state in the component holding the toggle',
-        d: 'The simplest thing that holds one boolean value',
         e: 'Whatever approach the last pull request you reviewed happened to use',
-        f: 'A small state-management system written from scratch for this',
         mmr: 45,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
         explanation: 'The library exists to coordinate state across many components that cannot easily reach each ' +
@@ -503,9 +441,7 @@ const juniorDevQuestions = [
         a: 'None at all, since patterns from books are well established',
         b: 'The pattern will certainly introduce a bug into the two lines',
         c: 'Indirection that makes a simple thing harder to read',
-        d: 'A longer pull request than the problem really warranted',
         e: 'A reviewer rejects it, so the cost is an extra round trip',
-        f: 'There is no downside provided the pattern is well documented',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
         explanation: 'Patterns buy flexibility and charge for it in indirection, and at two lines there is nothing for ' +
@@ -520,9 +456,7 @@ const juniorDevQuestions = [
         a: 'Building for future flexibility is the right call on any task',
         b: 'The single field should have shipped with no validation at all',
         c: 'The solution fits a problem they do not yet have',
-        d: 'They built for the fields that might come, not the one here',
         e: 'The framework needs maintaining long before anything actually uses it',
-        f: 'There is no mismatch, since frameworks are more professional',
         mmr: 55,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
         explanation: 'The framework is a bet that more field types are coming and that these are the right seams for ' +
@@ -537,9 +471,7 @@ const juniorDevQuestions = [
         a: 'Recursion is the correct tool for any operation over an array',
         b: 'Using a plain loop would be considered poor practice here',
         c: 'Recursion here serves your learning goal, not the task\'s need',
-        d: 'The choice is being made for your benefit, not the code\'s',
         e: 'The size of the array is what decides the correct approach',
-        f: 'There is no tension, since any working solution is equivalent',
         mmr: 40,
         tags: ["Right-Sized Technique", "Clarify Before Building"],
         explanation: 'Both goals are legitimate and they are not the same goal, and the code will be maintained by ' +
@@ -553,9 +485,7 @@ const juniorDevQuestions = [
         a: 'Never, because new techniques belong outside of production work',
         b: 'Always, since every task is an opportunity to learn something',
         c: 'When the technique genuinely fits the problem, not just your interest',
-        d: 'When it would be the right choice even without the novelty',
         e: 'Whenever the sprint has enough slack to absorb the extra time',
-        f: 'Whenever the technique is likely to impress your reviewer',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
         explanation: 'The test is whether you would choose it if it were not new, which removes your enthusiasm from ' +
@@ -569,9 +499,7 @@ const juniorDevQuestions = [
         a: 'Is this the newest and best-supported tool currently available?',
         b: 'Has a senior engineer already approved this tool for use?',
         c: 'Does this problem actually need what this tool solves?',
-        d: 'Would the plain approach have worked just as well?',
         e: 'Is this more enjoyable to work with than the plain approach?',
-        f: 'How many stars does this tool have on GitHub?',
         mmr: 45,
         tags: ["Right-Sized Technique", "Clarify Before Building"],
         explanation: 'Every tool solves a specific problem, and the useful check is whether you have that problem ' +
@@ -581,13 +509,11 @@ const juniorDevQuestions = [
     },
     {
         setup: 'Your ticket needs a list of twelve items rendered, and you reach for a virtualisation library built for lists of a hundred thousand.',
-        question: "What's the issue?",
+        question: "What is the problem here?",
         a: 'Virtualisation should be the default for rendering any list',
         b: 'A list of twelve items should not be rendered dynamically at all',
         c: 'The tool solves a scale problem this task does not have',
-        d: 'The library is built for a list far larger than yours',
         e: 'There is no issue as long as the library is actively maintained',
-        f: 'The only real cost here is the extra bundle size it adds',
         mmr: 55,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
         explanation: 'Virtualisation trades complexity for the ability to render far more rows than fit on screen, and ' +
@@ -602,9 +528,7 @@ const juniorDevQuestions = [
         a: 'No flaw, since keeping skills sharp should come before other concerns',
         b: 'Advanced approaches tend to age faster than simple ones do',
         c: 'It optimises for their practice rather than the task\'s requirement',
-        d: 'The technique gets chosen before the problem is understood',
         e: 'Advanced approaches take longer to write than simple ones do',
-        f: 'Reviewers will object, so the cost is mostly wasted review time',
         mmr: 50,
         tags: ["Right-Sized Technique", "Recognizing Done"],
         explanation: 'The habit picks the solution first and then finds work for it, which means the problem never ' +
@@ -618,9 +542,7 @@ const juniorDevQuestions = [
         a: 'Should caching be added here regardless of the traffic pattern?',
         b: 'Is caching ever appropriate on a page with low traffic?',
         c: 'Does this page\'s traffic pattern justify a cache at all?',
-        d: 'Would anyone notice if the page simply loaded uncached?',
         e: 'Does the complexity matter, given that it technically works?',
-        f: 'Should an infrastructure team be making this decision instead?',
         mmr: 60,
         tags: ["Right-Sized Technique", "Yak-Shaving Within Scope"],
         explanation: 'A cache pays off when the same work is repeated often, and once per user per day is close to the ' +
@@ -634,9 +556,7 @@ const juniorDevQuestions = [
         a: 'Nothing, since adopting newer syntax is an improvement by default',
         b: 'Whether the project\'s linter supports the new syntax yet',
         c: 'Whether it improves this code, or is just new to you',
-        d: 'Whether readability actually went up in each place you changed',
         e: 'Whether the new syntax runs measurably faster at runtime',
-        f: 'Whether the old syntax should be replaced across the project',
         mmr: 45,
         tags: ["Right-Sized Technique", "Recognizing Done"],
         explanation: 'Newness is a fact about your familiarity rather than about the code, and the two feel identical ' +
@@ -646,13 +566,11 @@ const juniorDevQuestions = [
     },
     {
         setup: "You've been heads-down on a ticket for three days. The product priorities shifted on day two and you did not check back in.",
-        question: "What's the risk?",
+        question: "What is the danger here?",
         a: 'No risk, provided the original ticket is technically complete',
         b: 'The estimate slips quietly without anyone downstream being told',
         c: 'The finished work no longer matches the current need',
-        d: 'Three days of work could be aimed at the wrong target',
         e: 'Shifting priorities rarely affect work that is already underway',
-        f: 'The risk is to how the code looks, not to what it does',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
         explanation: 'Technically complete and still wanted are different properties, and only the first survives ' +
@@ -666,9 +584,7 @@ const juniorDevQuestions = [
         a: 'It matters most on tickets that were vague to begin with',
         b: 'It is unnecessary whenever the ticket was written clearly',
         c: 'It catches the priorities that shift after work begins',
-        d: 'A requirement can change while you are busy building it',
         e: 'It gives the requester a status update, which is generally polite',
-        f: 'It gives you cover if the requirement turns out to have changed',
         mmr: 45,
         tags: ["Requirement Drift Check", "Recognizing Done"],
         explanation: 'A check at the start can only catch misunderstandings, never changes, because the changes have ' +
@@ -678,13 +594,11 @@ const juniorDevQuestions = [
     },
     {
         setup: 'A dev finishes a two-week feature exactly as originally scoped, then learns the underlying business need changed in week one.',
-        question: 'What went wrong?',
+        question: 'What went wrong in those two weeks?',
         a: 'Nothing went wrong, since the ticket was completed as written',
         b: 'The feature should never have been started in the first place',
         c: 'Nobody checked whether the scope still matched the current need',
-        d: 'A week of work went by with nothing verifying the target',
         e: 'The business ought not to have changed course mid-project',
-        f: 'QA should have caught the mismatch ahead of the release',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
         explanation: 'The failure is the absence of a check, not the change itself, and the word nobody matters: this ' +
@@ -694,13 +608,11 @@ const juniorDevQuestions = [
     },
     {
         setup: 'A teammate says that once they start a ticket they do not look up until it is done, because checking in breaks focus.',
-        question: "What's the risk in that habit?",
+        question: "What is the risk in that approach?",
         a: 'No risk, because protecting focus is worth more than checking in',
         b: 'The risk applies to remote teams but not to co-located ones',
         c: 'They can spend days building toward a target that already moved',
-        d: 'Nothing corrects their course until the work is finished',
         e: 'They may miss minor updates, but rarely anything that matters',
-        f: 'Their teammates lose visibility, which mostly affects planning',
         mmr: 50,
         tags: ["Requirement Drift Check", "Yak-Shaving Within Scope"],
         explanation: 'Focus is genuinely valuable and the cost here is paid in whole days rather than in the minutes ' +
@@ -710,13 +622,11 @@ const juniorDevQuestions = [
     },
     {
         setup: 'Halfway through building a feature, you realise the original ask may have been a proxy for a different, more specific need.',
-        question: "What's the right move?",
+        question: "What is the better move?",
         a: 'Keep building exactly as specified and mention none of it',
         b: 'Quietly redesign it around what you believe they really need',
         c: 'Surface what you are seeing before you finish the build',
-        d: 'Raise the observation now rather than after you ship',
         e: 'Treat the written ticket as more reliable than your own read',
-        f: 'Escalate to a manager rather than approach the requester',
         mmr: 55,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
         explanation: 'You have information the requester does not: what the request looks like once someone tries to ' +
@@ -730,9 +640,7 @@ const juniorDevQuestions = [
         a: 'Nothing measurable, since requirements rarely move mid-task',
         b: 'Only the risk of appearing indecisive to the requester',
         c: 'Finding the mismatch after most of the work is already sunk',
-        d: 'Learning about the change later than you needed to',
         e: 'It matters most on tasks that have no written ticket at all',
-        f: 'It matters most where the requester has a poor memory',
         mmr: 50,
         tags: ["Requirement Drift Check", "Recognizing Done"],
         explanation: 'The cost is not that you find out late, it is what you have already spent by then, and that ' +
@@ -746,9 +654,7 @@ const juniorDevQuestions = [
         a: 'Should I add more to this feature while the ticket is open?',
         b: 'Has anybody started reviewing the code I have written so far?',
         c: 'Is this still the priority, and does the plan still fit?',
-        d: 'Does this still solve the problem it was meant to?',
         e: 'Should I move to a more interesting ticket instead of this?',
-        f: 'Is there a newer library I ought to be using here?',
         mmr: 45,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
         explanation: 'Two questions in one, and they fail independently: the work can still be the right priority ' +
@@ -762,9 +668,7 @@ const juniorDevQuestions = [
         a: 'Nothing, because the developer built precisely what the ticket said',
         b: 'Stop requesters from changing their minds once a ticket starts',
         c: 'Check back at natural milestones rather than catching every message',
-        d: 'Confirm the target periodically instead of relying on chat',
         e: 'Require every requirement change to go through the ticket system',
-        f: 'Read every Slack channel each morning in case something changed',
         mmr: 55,
         tags: ["Requirement Drift Check", "Yak-Shaving Within Scope"],
         explanation: 'Any fix that depends on catching every message will fail, because the volume guarantees it, so ' +
@@ -778,9 +682,7 @@ const juniorDevQuestions = [
         a: 'Assume meetings you were not in do not affect your ticket',
         b: 'Stop work until you have read the notes from every meeting',
         c: 'Ask whether that decision changes what you are currently building',
-        d: 'Check the decision against your spec before continuing',
         e: 'Wait until somebody messages you directly about the decision',
-        f: 'Treat the original spec as fixed regardless of later decisions',
         mmr: 50,
         tags: ["Requirement Drift Check", "Clarify Before Building"],
         explanation: 'One targeted question costs a minute and is aimed at the specific overlap, where reading every ' +
@@ -794,9 +696,7 @@ const juniorDevQuestions = [
         a: 'Nothing is missing, since that is a complete description of the job',
         b: 'It works well provided the tickets are written with enough care',
         c: 'It treats the ticket as the goal, not a snapshot of a need',
-        d: 'A ticket records what was wanted then, not what is wanted now',
         e: 'It works except where non-technical people wrote the ticket',
-        f: 'It treats the requester as the one person who can change scope',
         mmr: 55,
         tags: ["Requirement Drift Check", "Recognizing Done"],
         explanation: 'A ticket is a record of what somebody wanted at a moment, and it stops being accurate the ' +

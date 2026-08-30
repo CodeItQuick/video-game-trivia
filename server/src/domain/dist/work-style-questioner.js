@@ -53,10 +53,11 @@ function interleaveByFactor(bank) {
         if (factorOrder[0] === previousFactor) {
             factorOrder.push(factorOrder.shift());
         }
+        // Every factor pool holds exactly QUESTIONS_PER_FACTOR questions and the
+        // loop runs that many rounds, so each shift yields one. A guard here
+        // would be a branch no execution can take.
         for (const factor of factorOrder) {
-            const next = remaining.get(factor)?.shift();
-            if (next)
-                ordered.push(next);
+            ordered.push(remaining.get(factor).shift());
         }
     }
     return ordered;
@@ -140,8 +141,11 @@ class WorkStyleQuestioner {
     getCurrentQuestionMmr() {
         return 0;
     }
+    // Reads the Question's own tags rather than the wrapper's factor. The two
+    // hold the same value, and Statistics records the Question's, so a single
+    // reader keeps them from drifting apart. QUIZ-057.
     getCurrentQuestionTags() {
-        return this.currentQuestion ? [this.currentQuestion.factor] : [];
+        return this.currentQuestion?.question.tags() ?? [];
     }
     // Answers are never shuffled — the Likert order carries the meaning.
     getCurrentAnswerOrdering() {

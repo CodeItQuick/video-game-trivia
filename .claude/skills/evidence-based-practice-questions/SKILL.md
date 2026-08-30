@@ -179,9 +179,9 @@ Check with
   omit it. `sharpening-quiz-questions` owns when to use it.
 - **`domain/src` is the source.** `server/src/domain/dist/` changes only by
   running `npm run build` in `domain/`.
-- **Tier files hold exactly 10 questions.** `a`, `b`, `c` and `e` are displayed,
-  `c` is the only correct answer, and there is no partial credit. `d` and `f`
-  remain in the files but are never shown or scored, pending deletion.
+- **Tier files hold exactly 10 questions.** A question carries exactly four
+  answers, `a`, `b`, `c` and `e`. `c` is the only correct one, and there is no
+  partial credit.
 
 ## Process
 
