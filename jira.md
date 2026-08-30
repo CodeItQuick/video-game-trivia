@@ -1900,7 +1900,7 @@ records.
 ---
 
 ### QUIZ-083 · Author the first book-based question bank
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Decided in the 2026-08-30 grilling session.** Banks keyed to well-known books
 are the most saleable content this project can produce, because a licensing
@@ -1931,6 +1931,33 @@ what the book argues, and that is an honest outcome rather than a gap.
   is not the evidence
 - `question-friction.mjs` and `short-form-stats.mjs` pass on the bank
 - `cd domain && npm test -- --run && npm run build && npm run lint`
+
+**Shipped:** `domain/src/book_questions/clean_code.ts`, ten questions in the
+short form. Both gates report 0 of 10.
+
+**Why Clean Code first.** It is the most recognisable title a licensing
+conversation can open with, and it is the one book this repo can already argue
+with: `code_quality.md` grades claims on exactly its subjects. Seven of the ten
+explanations carry a measured counterpart, which is the differentiated half.
+
+**The collision is sharper than expected, and it is the selling point.** The
+most quoted rule in the book, that small single-responsibility functions are
+easier to understand, is graded `folklore`: it was tested directly and the
+influence on understanding was inconclusive. The Single Responsibility
+Principle is `folklore` too. The naming chapter, by contrast, is the
+best-supported thing in the book. A bank that says so is a bank nobody else can
+write.
+
+**Three explanations say the ledger does not reach the subject**, on the Law of
+Demeter, on returning null, and on file-level ordering. That is the honest
+outcome the ticket asked for, not a gap to fill later with something adjacent.
+
+**No `Questions` reference was added to any ledger.** The book is not the
+evidence, and a reference would say it was.
+
+**The bank is not reachable by a player, and that is filed as QUIZ-105.**
+`TieredQuestioner` takes four tiers, so a single-tier bank needs a decision that
+is out of scope here.
 
 ---
 
@@ -2206,6 +2233,38 @@ already written and already good.
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
 ---
+
+### QUIZ-105 · Make the Clean Code bank reachable by a player
+**Type:** Feature | **Priority:** P2
+**Discovered by:** QUIZ-083, which authored the bank and could not wire it.
+
+`domain/src/book_questions/clean_code.ts` holds ten questions that pass both
+gates and that no player can reach. `TieredQuestioner` takes four tier files,
+and a book bank has one, so wiring it needs a decision rather than a
+registration.
+
+**The decision, and it is the whole ticket.** Either author three more Clean
+Code tiers and use the existing tiered path, or add a single-tier questioner so
+that one book equals one bank. The second is the cheaper answer and the one that
+scales with the content plan, because bank drops are the release cadence and a
+book does not naturally split into four difficulty tiers. Take the first only if
+playtesting shows a flat ten-question bank feels wrong.
+
+**Do not leave it as it is.** An unreachable bank is the defect QUIZ-072 just
+cleaned up when it deleted `junior_dev_diagnostic.ts`, and this one is worse,
+because it is new.
+
+**Value alone:** the first recognisable book bank becomes something a licensing
+conversation can be shown rather than described.
+
+**Acceptance Criteria:**
+- The bank is reachable end to end, following `adding-a-quiz`
+- The tier decision is recorded in the ticket with its reason
+- `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` passes for it
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
 
 
 ### QUIZ-019 · Build DevOps & Cloud Quiz (domain + frontend)
@@ -3260,7 +3319,7 @@ database, consistent with E11.
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
-| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | No        |
+| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
@@ -3282,3 +3341,4 @@ database, consistent with E11.
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | No        |
+| QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | No        |

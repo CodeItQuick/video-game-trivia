@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-099, the name-entry 404. Every bank is now converted and no player can reach one. Then E3 tails: QUIZ-098 (frontend conversion), QUIZ-083 (book bank).
+**Next:** QUIZ-099, the name-entry 404. Every bank is now converted and no player can reach one. Then QUIZ-105, which wires the new Clean Code bank.
 
 **Then:** E11 replayability from QUIZ-074. QUIZ-099 (name entry 404s on the deployed site) outranks it: the product is unusable until that is fixed.
 
