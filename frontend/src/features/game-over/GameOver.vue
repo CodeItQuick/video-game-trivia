@@ -28,9 +28,10 @@ const requestNewInstance = () => {
 
 <template>
   <div class="p-4 text-center">
-    <h1 class="text-3xl font-bold mb-4 font-heading">Assessment complete, {{ currentPlayer }}</h1>
+    <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">Assessment complete, {{ currentPlayer }}</h1>
 
     <component
+      class="enter-step enter-step--2"
       :is="quizDefinition.gameOverComponent"
       :final-mmr="finalMmr"
       :session-id="sessionId"
@@ -39,7 +40,7 @@ const requestNewInstance = () => {
 
     <!-- One primary action. Reviewing the answers is what the sitting was for,
          so it takes the accent; the other two stay neutral. -->
-    <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto">
+    <div class="flex flex-col gap-3 mt-8 max-w-md mx-auto enter-step enter-step--3">
       <button
         type="button"
         @click="showQuestionHistory = true"
@@ -83,5 +84,39 @@ const requestNewInstance = () => {
 </template>
 
 <style scoped>
-/* All styling now uses Tailwind classes */
+/* The one place the delight budget applies: this screen is the payoff of a
+   sitting and is reached once per sitting, so a staggered entrance costs
+   nothing on repeat use.
+ 
+   A keyframe rather than a transition, because it is a staged sequence that
+   runs once on mount. The three steps are the semantic chunks: the verdict,
+   the result, then what to do next.
+ 
+   Opt-in rather than leaning on the global guard. That guard shortens the
+   duration but not the delay, which would leave each step invisible for its
+   delay and then snap. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes game-over-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .enter-step {
+    animation: game-over-enter 320ms var(--ease-out) both;
+  }
+
+  .enter-step--2 {
+    animation-delay: 80ms;
+  }
+
+  .enter-step--3 {
+    animation-delay: 160ms;
+  }
+}
 </style>
