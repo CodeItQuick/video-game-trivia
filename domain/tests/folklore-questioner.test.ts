@@ -1,0 +1,112 @@
+import { describe, it, expect } from 'vitest';
+import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '../src/folklore-questioner.js';
+
+/**
+ * QUIZ-080. Nothing in this mode is authored: every claim and grade comes from
+ * the evidence ledgers, so these tests read the real generated data rather than
+ * a fixture. A ledger that loses its folklore claims fails them, which is the
+ * point.
+ */
+const draw = (questioner: FolkloreQuestioner) => questioner.displayQuestionAndAnswers();
+
+describe('the claims behind the folklore hunt', () => {
+    it('names each claim once, however many questions cite it', () => {
+        const claims = gradedClaims();
+
+        expect(new Set(claims.map(claim => claim.claimId)).size).toBe(claims.length);
+    });
+
+    it('builds one question per folklore claim that has supported company', () => {
+        const folklore = gradedClaims().filter(claim => claim.grade === 'folklore');
+
+        expect(folkloreQuestions().length).toBeGreaterThan(0);
+        expect(folkloreQuestions().length).toBeLessThanOrEqual(folklore.length);
+    });
+
+    it('puts the unsupported claim in the answer slot the review reads as correct', () => {
+        const folkloreClaims = new Set(
+            gradedClaims().filter(claim => claim.grade === 'folklore').map(claim => claim.claim),
+        );
+
+        expect(folkloreQuestions().every(question => folkloreClaims.has(question.answer(2)))).toBe(true);
+    });
+
+    it('draws the other three claims from the same area, so the subject cannot give it away', () => {
+        const areaOf = new Map(gradedClaims().map(claim => [claim.claim, claim.area]));
+
+        for (const question of folkloreQuestions()) {
+            const areas = [0, 1, 2, 4].map(slot => areaOf.get(question.answer(slot)));
+            expect(new Set(areas).size).toBe(1);
+        }
+    });
+
+    it('carries the sources of the supported claims into the reveal', () => {
+        const question = folkloreQuestions()[0]!;
+
+        expect(question.citations().filter(citation => citation.sources.length > 0).length)
+            .toBeGreaterThan(0);
+        expect(question.explanation()).toContain('folklore');
+    });
+
+    it('names an area a ledger has no label for by its own key', () => {
+        expect(areaLabel('quantum_computing')).toBe('quantum_computing');
+    });
+});
+
+describe('FolkloreQuestioner', () => {
+    it('asks a claim question with four answers', () => {
+        const questioner = new FolkloreQuestioner();
+
+        const [stem, ...answers] = draw(questioner);
+
+        expect(stem).toContain('does the research not support');
+        expect(answers.slice(0, 4).every(answer => answer.length > 0)).toBe(true);
+        expect(questioner.getAnswerCount()).toBe(4);
+    });
+
+    it('scores the unsupported claim as the right answer, wherever it landed', () => {
+        const questioner = new FolkloreQuestioner();
+        draw(questioner);
+
+        const folkloreSlot = questioner.getCurrentAnswerOrdering().indexOf(2);
+
+        expect(questioner.answer(folkloreSlot).isCorrect).toBe(true);
+        expect(questioner.answer((folkloreSlot + 1) % 4).isCorrect).toBe(false);
+    });
+
+    it('asks each claim once, rather than repeating one inside a sitting', () => {
+        const questioner = new FolkloreQuestioner();
+
+        const stems = Array.from({ length: 10 }, () => draw(questioner)[3]);
+
+        expect(new Set(stems).size).toBe(stems.length);
+    });
+
+    it('reports the area as its category, so the statistics break down by area', () => {
+        const questioner = new FolkloreQuestioner();
+        draw(questioner);
+
+        expect(questioner.getCurrentCategory()).not.toBe('');
+        expect(questioner.displayCategory()).toContain(questioner.getCurrentCategory());
+    });
+
+    it('climbs nothing: there are no tiers to move between', () => {
+        const questioner = new FolkloreQuestioner();
+
+        expect(questioner.onAnswerResult()).toEqual({ resetCorrect: false, resetWrong: false });
+    });
+
+    it('reports no personality, because it measures knowledge', () => {
+        const questioner = new FolkloreQuestioner();
+
+        expect(questioner.getPersonalityType()).toBeNull();
+        expect(questioner.getPersonalityScores()).toBeNull();
+    });
+
+    it('answers a blank question once the claims run out, rather than throwing', () => {
+        const questioner = new FolkloreQuestioner();
+        for (let asked = 0; asked < folkloreQuestions().length; asked++) draw(questioner);
+
+        expect(draw(questioner)).toEqual(['', '', '', '', '', '', '']);
+    });
+});
