@@ -60,6 +60,9 @@ elsewhere), `dev_personality_questions` (MBTI).
 
 **Deferred pending an L1 pass:** `agile`.
 
+**Also in:** `frontend`, `dsa`, `prompting`, each admitted with a bound recorded
+below.
+
 **`dsa` was moved out of "Out permanently" on 2026-08-30 by QUIZ-071**, on the
 `frontend` precedent: an area does not need a citable bank to deserve a ledger.
 Its old grounds still hold for most of the bank, and they bound what its ledger
@@ -70,6 +73,30 @@ people *reason* about algorithms: where learners' mental models of recursion and
 complexity go wrong, which structures are read correctly, and whether
 interview-style algorithm assessment predicts job performance. Expect a thin,
 lopsided ledger and let it stay thin. See QUIZ-093.
+
+**`prompting` was added on 2026-08-30 by QUIZ-084**, and it is the first area
+admitted with **no bank at all**. A model learns from what practitioners wrote,
+practitioners write assertion in far greater volume than researchers publish
+measurement, and the model reproduces both in the same confident register. That
+makes prompting the widest folklore-to-evidence gap available, which is what
+this skill exists for.
+
+Two bounds, and they are tighter than any other area:
+
+- **The object of study moves.** A finding about GPT-3.5 in 2023 can be false
+  about a reasoning model in 2026, and the prompting ledger already carries
+  claims saying exactly that. **Every claim must name the model generation it
+  was measured on.** A claim that does not is unusable, because a reader cannot
+  tell whether it still holds.
+- **Assertion volume is highest exactly where measurement is thinnest.** A
+  scoping review of 114 prompt-engineering papers found 61 percent of the
+  prompt-design studies reporting no non-prompt baseline. Treat a confident
+  paper here the way you would treat a confident blog post, and grade
+  `unsupported` sooner than in a mature area.
+
+The `Banks:` line names `domain/src/prompting_questions/` so a later pass has a
+target. Nothing is there yet, and `validate-ledger.mjs` skips a declared bank
+file that is not on disk for this reason.
 
 **`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
 same way. Most of it is definitional: what SAST stands for, what a salt is, the

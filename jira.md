@@ -1917,7 +1917,7 @@ what the book argues, and that is an honest outcome rather than a gap.
 ---
 
 ### QUIZ-084 · Open a prompting evidence ledger at L1
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Decided in the 2026-08-30 grilling session**, which started as "how do I pivot
 this to AI" and ended somewhere better: do not pivot the product to AI, point the
@@ -1947,6 +1947,28 @@ which is useful whether or not a question is ever written from it.
 - `## Open gaps` names what a later pass should reach for
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
 - **One rung only.** No questions are authored in this ticket
+
+**Shipped:** `docs/research/practice/prompting.md` at Maturity L1, 33 claims
+from 4 queries: 6 `strong`, 22 `moderate`, 2 `contested`, 3 `folklore`. The
+skill **Scope** section names `prompting` with its two bounds. No questions
+authored.
+
+**Three folklore rows on a findings-aimed pass, which is the expected ceiling.**
+They landed only because the productivity and sensitivity queries happened to
+return the belief alongside its correction. The L2 pass has to aim at
+practitioner belief directly, and `## Open gaps` lists six candidates.
+
+**The tightest bound of any area: the object of study moves.** A finding about
+GPT-3.5 in 2023 can be false about a reasoning model in 2026, and three claims
+here say exactly that. Every claim therefore names the model generation it was
+measured on. This is also why no question should be written from an L1 grade
+in this area.
+
+**The validator needed a one-line change.** `countQuestions` did `readFileSync`
+on every file the `Banks:` line declares, so a ledger opened before its bank
+existed crashed it rather than failing cleanly. It now skips a declared file
+that is not on disk. `prompting` is the first area in that state, and the
+ledger-then-bank ticket pair means it will not be the last.
 
 ---
 
@@ -3189,7 +3211,7 @@ database, consistent with E11.
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | No        |
-| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | No        |
+| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |

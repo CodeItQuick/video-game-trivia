@@ -121,7 +121,7 @@ export function parseLedger(text) {
     };
 }
 
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -159,6 +159,12 @@ export function parseBanks(ledgerText) {
 export function countQuestions(bankFiles) {
     const counts = {};
     for (const file of bankFiles) {
+        // A ledger is opened before its bank is authored, and the pair of
+        // tickets is sequenced that way deliberately: research first, questions
+        // after L2. A declared bank file that is not on disk yet contributes no
+        // counts, so any reference to it fails as an unknown file rather than
+        // crashing the validator. `prompting` opened in exactly this state.
+        if (!existsSync(file)) continue;
         const text = readFileSync(file, 'utf8');
         counts[basename(file)] = (text.match(/^\s*question:/gm) ?? []).length;
     }
