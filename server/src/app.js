@@ -6,7 +6,7 @@ const FastifyStatic = require('@fastify/static');
 const FastifyCors = require('@fastify/cors');
 
 const { SessionStore } = require('./session-store');
-const { InMemoryResultsRepository } = require('./results-repository');
+const { createResultsRepository } = require('./results-repository');
 
 const fastify = Fastify({
     logger: true
@@ -31,7 +31,7 @@ store.startCleanupInterval();
 
 // Finished sessions outlive the in-memory session above, so QUIZ-032 can link
 // back to a result after the session expires.
-const results = new InMemoryResultsRepository();
+const results = createResultsRepository({ logger: fastify.log });
 
 /** The statistics the client reads, and the payload stored for a finished session. */
 function statisticsPayload(session) {
