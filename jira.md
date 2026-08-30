@@ -3844,61 +3844,152 @@ the real definitions and would catch a date the registry stops reading.
 
 ---
 
+### QUIZ-110 · Key a finished result to the player who sat it
+**Type:** Feature | **Priority:** P2
+
+**Discovered by:** re-reading QUIZ-086 to QUIZ-088 on 2026-08-30, which are all
+blocked on the same missing join.
+
+`server/migrations/001_results.sql` stores `player_name`, a string the player
+typed, and no player id. `recordCompletion` in `app.js` has
+`session.playerId` in hand and does not write it. Two sittings by the same
+person are therefore two unrelated rows, and "this player's results" cannot be
+asked for at all.
+
+Everything else in E11 already keys on the GUID: `answered_questions`,
+`player_tier`. The results table is the one store that does not, because it
+predates the identity QUIZ-074 introduced.
+
+**Value alone:** a player's own sittings can be listed, which nothing can do today.
+
+**Acceptance Criteria:**
+- `results` carries a nullable `player_id`, written on completion when the
+  sitting has one
+- **Nullable, and old rows stay null.** Sittings finished before this cannot be
+  attributed to anybody, and guessing by `player_name` would attribute one
+  person's result to another with the same name
+- The repository can list a player's results, newest first
+- `player_name` is unchanged. It is a display name the player typed, and it is
+  not an identity
+- Server tests cover a sitting with an id, a sitting without one, and the
+  listing
+
+---
+
 ### QUIZ-086 · Expire a completed certification after a fixed period
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027
+**Depends on:** QUIZ-027, QUIZ-110
 
-**Parked until durable persistence exists.** Filed now because it was chosen
-deliberately in the 2026-08-30 grilling session as the strongest B2B return
-mechanic, and an unrecorded decision is indistinguishable from an oversight
-later.
+**Re-read on 2026-08-30, after E11's other tickets shipped.** The original
+parking reason is gone and a different one took its place.
 
 A credential that lapses is how every compliance vendor creates a reason to
-return that does not depend on the player enjoying the product. It cannot be
-built against `server/src/session-store.js`, whose per-process `Map` loses
-everything on deploy — an expiry date is worthless if the record expires first.
+return that does not depend on the player enjoying the product. It was parked
+because `server/src/session-store.js` lost everything on deploy, and an expiry
+date is worthless if the record expires first. **That is fixed:**
+`server/migrations/001_results.sql` keeps every finished sitting in Postgres.
 
-**Acceptance Criteria (provisional, revisit when QUIZ-027 lands):**
-- Completing a quiz above a threshold records a dated certification
-- The certification reports as lapsed after a configured period
-- A lapsed certification is renewable by re-taking, and the history of both
-  attempts survives
+**The blocker now is identity, not storage.** `results` carries a
+`player_name` the player typed and no player id at all, so two sittings by the
+same person are two unrelated rows. QUIZ-110 closes that, and this ticket
+cannot start before it.
+
+**The GUID is not a credential, and the ticket must not pretend otherwise.** A
+player who clears their browser storage becomes a stranger, by design
+(QUIZ-074). A certification keyed to that GUID lapses the moment the browser
+forgets it, which is a worse failure than expiring on schedule. Either this
+ticket states that limit on the certificate itself, or it needs an account,
+which is a business-model decision nobody has taken.
+
+**Acceptance Criteria:**
+- A finished sitting scoring at or above `CERTIFICATION_PASS_MARK` records a
+  dated certification against the player id, the quiz and the score
+- The pass mark is one named constant, configurable, and stated on the
+  certificate rather than implied by it
+- A certification reports `lapsed` once `CERTIFICATION_VALID_DAYS` have passed,
+  computed on read rather than written by a job, because nothing schedules jobs
+  here
+- Re-taking records a second certification. **Neither replaces the other**: the
+  history of both attempts survives, which is what makes a lapse legible
+- The certificate says in its own words that it is tied to this browser, and
+  that clearing site data ends it
+- Server tests cover a fresh certification, a lapsed one, and a renewal that
+  leaves the first intact
+
+**Value alone:** a player who passed six months ago is told their result no
+longer stands.
 
 ---
 
 ### QUIZ-087 · Let a buyer assign a re-test to a group
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027, QUIZ-086
+**Depends on:** QUIZ-027, QUIZ-086, QUIZ-110
 
-**Parked with QUIZ-086.** The honest B2B observation from the grilling session:
-a player usually returns because someone told them to, so the retention worth
-designing is the *buyer's* reason to re-run the assessment, not the player's.
+**Re-read on 2026-08-30.** The observation still holds: a player usually
+returns because someone told them to, so the retention worth designing is the
+*buyer's* reason to re-run the assessment. What changed is that the reason it
+was parked was never really the store.
 
-**Acceptance Criteria (provisional):**
-- A buyer schedules an assessment for a named group
-- Participants receive a link tied to that assignment
-- The buyer sees who has completed it and who has not
+**There is no buyer.** The app has no accounts, no login and no tenant. The
+only authorisation that exists is `RESULTS_API_KEY`, a single shared key
+guarding `GET /api/results` (QUIZ-029), and a single key cannot tell one buyer
+from another. This ticket therefore contains an authentication project that
+nobody has scoped, and **it must not be started as if it were an assignment
+feature.**
+
+**Split before planning.** Three tickets, in this order, and only the first is
+plannable today:
+1. A named assignment with a shared secret in its link, no accounts: the buyer
+   is whoever holds the link. Enough to run one cohort.
+2. Buyer accounts and tenancy, which is the actual project.
+3. Assignment reporting per buyer, which needs 2.
+
+**Acceptance Criteria (for the first split only):**
+- An assignment names a quiz, a label and a due date, and gets an unguessable id
+- A participant link carries that id, and a sitting started from it records the
+  assignment alongside the result
+- A completion view, guarded the way `GET /api/results` already is, lists what
+  has been completed against that assignment and what has not
+- **No email is sent and no participant list is stored.** A group is a count of
+  links handed out, not a roster of people, which keeps the PII position E11
+  has held throughout
+
+**Blocked on:** QUIZ-110, for the same reason QUIZ-086 is.
 
 ---
 
 ### QUIZ-088 · Give a player a result they can use outside the site
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027
+**Depends on:** QUIZ-027, QUIZ-110
 
-**Parked with QUIZ-086.** A result a player brings to a review or a 1:1 gives
-them a reason to return that the site does not have to manufacture. It needs a
-record that outlives a deploy, so it waits.
+**Re-read on 2026-08-30.** The record that outlives a deploy now exists, and
+the ticket is smaller than it looks: the material is already collected.
 
 Distinct from QUIZ-032's shareable link, which shares one session. This is a
 standing summary of a person.
 
-**Acceptance Criteria (provisional):**
-- A player can export or link a summary of their results across sessions
-- The summary states what was measured and its limits, so it cannot be read as a
-  hiring credential
-- No employer-facing ranking view is built. That was ruled out deliberately: it
+**What is already there, and what is missing.** Every finished sitting is in
+`results` with its full statistics, and QUIZ-076's mastery map and QUIZ-082's
+belief audit are exactly the two things worth putting in front of a manager.
+The one missing piece is the join: `results` has no player id, so "this
+player's sittings" cannot be queried. QUIZ-110.
+
+**Acceptance Criteria:**
+- A player can open a summary of their own results across sittings, at a URL
+  they can keep
+- The summary carries, per quiz: sittings taken, the most recent score, the
+  tags still untouched, and the folklore claims they got wrong
+- It states what was measured and its limits in its own words, so it cannot be
+  read as a hiring credential
+- It is reachable only by the unguessable id the player holds, the way
+  QUIZ-032's link already is
+- **No employer-facing ranking view is built.** Ruled out deliberately: it
   turns a development tool into an employment-decision tool and pulls NYC LL144
   and the EU AI Act's high-risk classification into scope
+- The page says the summary is tied to this browser and ends with its storage,
+  the same warning QUIZ-086 carries
+
+**Blocked on:** QUIZ-110.
 
 ---
 
@@ -4023,6 +4114,7 @@ database, consistent with E11.
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |
+| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | No        |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
