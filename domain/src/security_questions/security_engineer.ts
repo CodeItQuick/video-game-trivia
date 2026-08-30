@@ -1,113 +1,163 @@
 const securityEngineerQuestions = [
     {
-        question: 'What is the difference between symmetric and asymmetric encryption?',
-        a: 'Symmetric encryption is slower; asymmetric encryption is used for bulk data',
-        b: 'Symmetric encryption uses certificates; asymmetric uses pre-shared keys',
-        c: 'Symmetric encryption uses a single shared key for both encryption and decryption (fast, used for bulk data); asymmetric encryption uses a public/private key pair, where the public key encrypts and the private key decrypts',
-        d: 'Symmetric encryption (e.g., AES) uses one secret key and is computationally efficient for large data; asymmetric encryption (e.g., RSA, ECC) uses mathematically linked key pairs and is typically used for key exchange and digital signatures',
-        e: 'Symmetric encryption is quantum-safe; asymmetric is not',
-        f: 'Symmetric encryption is used in TLS handshakes; asymmetric is used for session data',
+        setup: 'Your team debates where to spend limited security effort across the delivery lifecycle.',
+        question: 'Which phase do practitioners rate highest?',
+        a: 'Testing',
+        b: 'Deployment',
+        c: 'Requirements',
+        d: 'Maintenance',
+        e: 'Release',
+        f: 'Monitoring',
         mmr: 350,
-        tags: ['Cryptography', 'Encryption']
+        tags: ['Secure Coding', 'Secure Design'],
+        explanation: 'Surveyed on 40 security engineering practices, developers rated the activities that happen earliest, in ' +
+            'requirements and design, as the ones with the most security impact. The pattern is consistent: the further left ' +
+            'an activity sits, the more it was judged to be worth. That is also the part of the lifecycle where the least ' +
+            'security work is reported to actually happen, which is the tension worth noticing.'
     },
     {
-        question: 'What is threat modelling?',
-        a: 'A process of generating synthetic attack traffic to test IDS systems',
-        b: 'A compliance exercise that maps security controls to regulatory requirements',
-        c: 'A structured process of identifying and prioritising potential threats to a system, understanding attack surfaces, and determining appropriate mitigations before vulnerabilities are exploited',
-        d: 'A proactive security practice (using frameworks like STRIDE or PASTA) where teams systematically enumerate assets, entry points, threats, and countermeasures to inform secure design decisions',
-        e: 'A red team exercise where ethical hackers simulate nation-state adversaries',
-        f: 'A UML-based notation for documenting trust boundaries in architecture diagrams',
+        setup: 'A survey asks developers which security practices they use, and separately how much each one helps.',
+        question: 'How did the two answers compare?',
+        a: 'Impact exceeded use',
+        b: 'Impact matched use',
+        c: 'Impact trailed use',
+        d: 'Impact was unmeasured',
+        e: 'Use trailed awareness',
+        f: 'Impact varied randomly',
         mmr: 350,
-        tags: ['Threat Modelling', 'Secure Design']
+        tags: ['Secure Coding', 'Security Culture'],
+        explanation: 'Practices were used more than their perceived impact justified. The researchers read that as selection ' +
+            'bias: teams reach for the practices they have heard of, or the ones that fit an iterative workflow, rather than ' +
+            'the ones they believe work best. A practice being common is therefore weak evidence that it is valuable, and the ' +
+            'gap between the two numbers is where the improvement sits.'
     },
     {
-        question: 'What is the difference between SAST and DAST?',
-        a: 'SAST scans containers at runtime; DAST scans source code at build time',
-        b: 'SAST is manual code review; DAST is automated penetration testing',
-        c: 'SAST (Static Application Security Testing) analyses source code without executing it to find vulnerabilities; DAST (Dynamic Application Security Testing) tests a running application by sending malicious inputs and observing responses',
-        d: 'SAST inspects code statically at rest (e.g., during CI), finding issues like hardcoded secrets and injection sinks; DAST attacks a live application from outside, discovering runtime vulnerabilities like XSS and authentication bypasses',
-        e: 'SAST is a cloud security tool; DAST is an on-premise network scanner',
-        f: 'SAST detects infrastructure misconfigurations; DAST detects code quality issues',
+        setup: 'You can automate four repository checks and want the ones that actually track vulnerability count.',
+        question: 'Which checks matter most?',
+        a: 'Licence and badges',
+        b: 'Signed releases',
+        c: 'Maintenance and review',
+        d: 'Fuzzing and SBOM',
+        e: 'Dependency pinning',
+        f: 'Issue templates',
         mmr: 350,
-        tags: ['SAST', 'DAST', 'Secure SDLC']
+        tags: ['Vulnerability Management', 'Tooling'],
+        explanation: 'Modelling npm and PyPI packages against externally reported vulnerabilities, the practices with the ' +
+            'largest association were being actively maintained, doing code review, protecting the default branch, and ' +
+            'publishing a security policy. Note what that list is made of: signals that somebody is paying attention, rather ' +
+            'than specific technical controls. The models still explained only a small share of the variance.'
     },
     {
-        question: 'What is a supply chain attack?',
-        a: 'A physical attack on data centres by compromising delivery personnel',
-        b: 'A network intrusion that exploits weak links in logistics software',
-        c: 'A cyberattack that targets a software\'s upstream dependencies or build pipeline rather than the target directly, compromising third-party libraries, build tools, or package registries to distribute malicious code',
-        d: 'An attack that compromises a trusted vendor, open-source package, or CI/CD pipeline to inject malicious code into software that is then distributed to downstream customers (e.g., SolarWinds, XZ Utils)',
-        e: 'A DDoS attack that exploits vulnerabilities in CDN caching infrastructure',
-        f: 'An attack that targets container registries to inject malware into base images',
+        setup: 'You are sequencing a security programme and expect teams to adopt prevention before detection.',
+        question: 'What order does adoption actually take?',
+        a: 'Prevention first',
+        b: 'Simultaneous adoption',
+        c: 'Detection first',
+        d: 'Neither adopted',
+        e: 'Random order',
+        f: 'Prevention only',
         mmr: 350,
-        tags: ['Supply Chain', 'Attacks']
+        tags: ['Secure Coding', 'Security Culture'],
+        explanation: 'Tracking 121 security activities across 675,000 developers, activities for detecting and responding to ' +
+            'vulnerabilities were adopted earlier than activities for preventing them. Finding problems is easier to justify ' +
+            'and easier to measure than avoiding them, so it goes first. Planning a programme that assumes the opposite order ' +
+            'means fighting the grain of what teams will actually agree to do.'
     },
     {
-        question: 'What is certificate pinning?',
-        a: 'A technique for caching TLS certificates to reduce handshake latency',
-        b: 'A method of storing root CA certificates in the operating system trust store',
-        c: 'A security technique where a client hardcodes or validates the expected certificate or public key of a server, rejecting connections if the certificate does not match even if it is signed by a trusted CA',
-        d: 'A defence against MITM attacks where an app expects a specific certificate fingerprint or public key, ensuring that even a compromised or rogue CA cannot intercept traffic by issuing fraudulent certificates',
-        e: 'A HSTS directive that pins a domain\'s certificate for browser caching',
-        f: 'A certificate transparency log mechanism for detecting rogue certificates',
+        setup: 'An organisation scores well on every secure coding practice you can measure.',
+        question: 'What does that predict about culture?',
+        a: 'Culture equally strong',
+        b: 'Culture slightly stronger',
+        c: 'Culture may lag',
+        d: 'Culture always follows',
+        e: 'Culture leads practice',
+        f: 'Culture becomes irrelevant',
         mmr: 350,
-        tags: ['TLS', 'Cryptography']
+        tags: ['Security Culture', 'Secure Coding'],
+        explanation: 'A survey of 1,100 developers in 59 countries measured practice and culture separately and found they do ' +
+            'not reliably move together: some organisations with strong secure coding practice had weak secure coding ' +
+            'culture. Where practices exist only to satisfy a standard, a box-ticking posture follows, and anything the ' +
+            'standard does not mention gets missed. Measuring the practices tells you less than it appears to.'
     },
     {
-        question: 'What is the OWASP Top 10 and why is it significant?',
-        a: 'A list of the ten most-exploited CVEs published annually by MITRE',
-        b: 'A scoring system that ranks software vendors by their vulnerability disclosure practices',
-        c: 'A regularly updated list of the ten most critical web application security risks, published by OWASP to raise awareness and guide developers, testers, and organisations in prioritising security efforts',
-        d: 'An industry-consensus document that identifies the most prevalent and impactful web security risks (e.g., injection, broken auth, SSRF), serving as a baseline for secure development training and audits',
-        e: 'A compliance checklist required by PCI DSS for all e-commerce applications',
-        f: 'A set of OWASP test cases integrated into commercial DAST tooling',
+        setup: 'Your lead argues that many eyes make bugs shallow, so more reviewers means fewer vulnerabilities.',
+        question: 'What did Chromium data show?',
+        a: 'Fewer vulnerabilities',
+        b: 'Equal vulnerabilities',
+        c: 'More vulnerabilities',
+        d: 'Fewer after training',
+        e: 'Fewer initially only',
+        f: 'Fewer new files',
         mmr: 350,
-        tags: ['OWASP', 'Fundamentals']
+        tags: ['Code Review', 'Risk Management'],
+        explanation: 'Across 159,254 code reviews and 667 post-release vulnerabilities, files reviewed by more developers were ' +
+            'more likely to be vulnerable, even after accounting for file size. What did predict fewer vulnerabilities was ' +
+            'review by developers who had worked on prior vulnerability fixes. Linus\'s Law does not transfer from bugs to ' +
+            'vulnerabilities, because spotting one takes specific experience rather than more attention.'
     },
     {
-        question: 'What is Server-Side Request Forgery (SSRF)?',
-        a: 'A client-side attack where JavaScript forges server timestamps',
-        b: 'A protocol flaw where HTTP/2 requests can spoof server responses',
-        c: 'A vulnerability where an attacker can cause the server to make HTTP requests to internal resources or external services, potentially accessing metadata services, internal APIs, or bypassing firewalls',
-        d: 'An attack where malicious input tricks a server into fetching arbitrary URLs, allowing attackers to reach internal infrastructure (e.g., cloud metadata endpoints, internal services) that is not directly accessible from the internet',
-        e: 'A misconfiguration that allows unauthenticated access to server logs',
-        f: 'A session hijacking technique that exploits HTTP request smuggling',
+        setup: 'You add mandatory review to catch security defects, and your reviewers are capable of finding them.',
+        question: 'What limits the security benefit?',
+        a: 'Reviewer capability',
+        b: 'Tool integration',
+        c: 'Attention to security',
+        d: 'Review turnaround time',
+        e: 'Team size',
+        f: 'Change frequency',
         mmr: 350,
-        tags: ['OWASP', 'SSRF']
+        tags: ['Code Review', 'Secure Coding'],
+        explanation: 'Manual analysis of nearly 21,000 review comments across OpenStack and Qt found security defects are ' +
+            'simply not discussed much, even though reviewers are demonstrably able to raise concerns across most weakness ' +
+            'categories when they look. The constraint is attention, not skill. That is also why telling reviewers to look ' +
+            'for security is the intervention that works, and why mandating review alone changes little.'
     },
     {
-        question: 'What is a zero-day vulnerability?',
-        a: 'A vulnerability that has been patched on the day it was disclosed',
-        b: 'A bug that only affects software running for fewer than 24 hours',
-        c: 'A previously unknown security vulnerability for which no patch exists yet, giving defenders zero days to fix the issue before it can be exploited',
-        d: 'A vulnerability that is unknown to the vendor and the public, meaning no official fix is available and attackers who discover it have a window of exploitation before defences can be deployed',
-        e: 'A critical severity vulnerability that must be patched within 24 hours',
-        f: 'A vulnerability that was introduced on day zero of a software project',
+        setup: 'Two teams argue over which STRIDE variant to adopt, each citing better threat coverage.',
+        question: 'What did comparison of variants find?',
+        a: 'First variant better',
+        b: 'Second variant better',
+        c: 'Neither variant better',
+        d: 'Both underperformed',
+        e: 'Newer variant better',
+        f: 'Depends on seniority',
         mmr: 350,
-        tags: ['CVE', 'Vulnerability Management']
+        tags: ['Threat Modelling', 'Secure Design'],
+        explanation: 'Controlled replication of STRIDE variants found the choice between them had no practical effect on ' +
+            'performance, which means the selection should follow what your organisation actually needs rather than a claim ' +
+            'of method superiority. The same work found no evidence that a reviewer\'s gender, seniority or education ' +
+            'influenced how they evaluated proposed mitigations, and that extra graphical or generated material did not help.'
     },
     {
-        question: 'What is defence in depth?',
-        a: 'The practice of deploying multiple antivirus vendors simultaneously',
-        b: 'A strategy of patching all systems to the deepest supported version',
-        c: 'A security strategy that layers multiple independent controls so that if one fails, others still provide protection — no single point of failure can compromise the entire system',
-        d: 'A layered security approach where firewalls, IDS, encryption, access controls, and monitoring work in combination, so an attacker must defeat all layers rather than a single control',
-        e: 'A compliance requirement for critical infrastructure to maintain backup systems',
-        f: 'A testing methodology that explores deeper code paths for hidden vulnerabilities',
+        setup: 'You enable an AI reviewer on every pull request and expect it to catch injection flaws.',
+        question: 'What does its feedback mostly address?',
+        a: 'Injection flaws',
+        b: 'Access control',
+        c: 'Style and typos',
+        d: 'Cryptographic misuse',
+        e: 'Dependency risk',
+        f: 'Deserialisation bugs',
         mmr: 350,
-        tags: ['Principles', 'Secure Design']
+        tags: ['Code Review', 'Tooling'],
+        explanation: 'Evaluated against labelled vulnerable samples across several languages, a shipped AI code review feature ' +
+            'frequently failed to flag injection, cross-site scripting and insecure deserialisation, and directed its comments ' +
+            'at low-severity style and typographical issues instead. Purpose-built and security-tuned models do far better ' +
+            'than general-purpose review assistants, so the gap is about what the tool was aimed at, not about the technique.'
     },
     {
-        question: 'What is the difference between a vulnerability and an exploit?',
-        a: 'Vulnerabilities are theoretical; exploits are always confirmed in the wild',
-        b: 'Vulnerabilities affect software; exploits affect hardware',
-        c: 'A vulnerability is a weakness or flaw in a system that could be leveraged by an attacker; an exploit is the specific code, technique, or sequence of actions that takes advantage of that vulnerability',
-        d: 'A vulnerability is the underlying security flaw (e.g., a buffer overflow); an exploit is the working attack that weaponises it — turning the theoretical weakness into a practical intrusion',
-        e: 'A vulnerability is found by vendors; an exploit is found by researchers',
-        f: 'Vulnerabilities are scored with CVSS; exploits are scored with EPSS only',
+        setup: 'One analyser reports nothing. Your lead says the code is therefore clean and ships it.',
+        question: 'What does adding a second analyser cost?',
+        a: 'Nothing measurable',
+        b: 'Licence fees only',
+        c: 'More flagged code',
+        d: 'Slower builds only',
+        e: 'Reduced accuracy',
+        f: 'Developer trust',
         mmr: 350,
-        tags: ['CVE', 'Fundamentals']
+        tags: ['Static Analysis', 'Tooling'],
+        explanation: 'Combining static analysers cut the share of missed vulnerabilities substantially, and the price was ' +
+            'roughly fifteen percentage points more functions flagged for someone to read. That is the real trade, and it is ' +
+            'a trade rather than a free win. It also settles the premise in the scenario: one tool reporting nothing is ' +
+            'evidence about that tool\'s rules, since a single analyser misses most real vulnerabilities on its own.'
     }
 ];
 

@@ -57,6 +57,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How did the two answers compare?": [
+        {
+            "area": "security",
+            "claimId": "security-02",
+            "claim": "The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Security in agile software development: A practitioner survey",
+                    "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
+                    "authors": "Kalle Rindell et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How long does one alarm take?": [
         {
             "area": "security",
@@ -329,6 +347,50 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did Chromium data show?": [
+        {
+            "area": "security",
+            "claimId": "security-43",
+            "claim": "Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "An empirical investigation of socio-technical code review metrics and security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/f6f55eb3001c5e79842a52f22150f282/?utm_source=claude_desktop",
+                    "authors": "Andrew Meneely et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did comparison of variants find?": [
+        {
+            "area": "security",
+            "claimId": "security-47",
+            "claim": "The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "An empirical investigation into human judgments of security threats",
+                    "url": "https://consensus.app/papers/details/9bdab9d4f9775172a0f0817896d4171b/?utm_source=claude_desktop",
+                    "authors": "W. Mbaka",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did controlled review experiments show?": [
         {
             "area": "security",
@@ -568,6 +630,39 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does adding a second analyser cost?": [
+        {
+            "area": "security",
+            "claimId": "security-36",
+            "claim": "Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "An empirical study on the effectiveness of static C code analyzers for vulnerability detection",
+                    "url": "https://consensus.app/papers/details/d949a357f8f35adfb99fdd50dcdf98b0/?utm_source=claude_desktop",
+                    "authors": "Stephan Lipp et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "Comparison and Evaluation on Static Application Security Testing (SAST) Tools for Java",
+                    "url": "https://consensus.app/papers/details/ee7e48980c0853f4beaf9666d93b4fef/?utm_source=claude_desktop",
+                    "authors": "Kaixuan Li et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-52",
+            "claim": "A clean static analysis run means the code has no security vulnerabilities",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does an unusable policy actually cost?": [
         {
             "area": "security",
@@ -664,6 +759,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does its feedback mostly address?": [
+        {
+            "area": "security",
+            "claimId": "security-48",
+            "claim": "General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "GitHub's Copilot Code Review: Can AI Spot Security Flaws Before You Commit?",
+                    "url": "https://consensus.app/papers/details/0c81e1e0c31f5ba79316347ea8087252/?utm_source=claude_desktop",
+                    "authors": "A. Amro et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that number actually count?": [
         {
             "area": "software_testing",
@@ -711,6 +824,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
                     "authors": "R. Almutairi et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that predict about culture?": [
+        {
+            "area": "security",
+            "claimId": "security-09",
+            "claim": "Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Measuring Secure Coding Practice and Culture: A Finger Pointing at the Moon is not the Moon",
+                    "url": "https://consensus.app/papers/details/3d29c6c62d75501b955ef1d3bbef8849/?utm_source=claude_desktop",
+                    "authors": "Ita Ryan et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -1183,6 +1314,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What limits the security benefit?": [
+        {
+            "area": "security",
+            "claimId": "security-45",
+            "claim": "Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Security Defect Detection via Code Review: A Study of the OpenStack and Qt Communities",
+                    "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
+                    "authors": "Jiaxin Yu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What order does adoption actually take?": [
+        {
+            "area": "security",
+            "claimId": "security-08",
+            "claim": "Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Infiltrating security into development: exploring the world's largest software security study",
+                    "url": "https://consensus.app/papers/details/f7ea4b9a6f2a5a0f8a86ab7373df3aa0/?utm_source=claude_desktop",
+                    "authors": "Charles Weir et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What produced that confidence?": [
         {
             "area": "security",
@@ -1487,6 +1654,49 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
                     "authors": "Alexander Berndt et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which checks matter most?": [
+        {
+            "area": "security",
+            "claimId": "security-04",
+            "claim": "Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Do Software Security Practices Yield Fewer Vulnerabilities?",
+                    "url": "https://consensus.app/papers/details/c28244a36db75e15b1825779fc30b771/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 4,
+                    "title": "Assumptions to Evidence: Evaluating Security Practices Adoption and Their Impact on Outcomes in the npm Ecosystem",
+                    "url": "https://consensus.app/papers/details/b33db5ee56f85877b2a34378aac5df18/?utm_source=claude_desktop",
+                    "authors": "Nusrat Zahan et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which phase do practitioners rate highest?": [
+        {
+            "area": "security",
+            "claimId": "security-01",
+            "claim": "Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Security in agile software development: A practitioner survey",
+                    "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
+                    "authors": "Kalle Rindell et al.",
+                    "year": 2021
                 }
             ]
         }
