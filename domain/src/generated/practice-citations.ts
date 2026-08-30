@@ -723,6 +723,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did successful teams build first?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-42",
+            "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did the controlled comparison find?": [
         {
             "area": "software_testing",
@@ -755,6 +773,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/71d7799963cf568c9895010842cffd05/?utm_source=claude_desktop",
                     "authors": "Kai Florian Tschakert et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do case studies observe?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do critics of CAP argue?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
                 }
             ]
         }
@@ -944,6 +1005,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does accumulated debt affect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What does adding a second analyser cost?": [
         {
             "area": "security",
@@ -1073,6 +1152,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does explicit partition handling allow?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-44",
+            "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does its feedback mostly address?": [
         {
             "area": "security",
@@ -1087,6 +1192,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0c81e1e0c31f5ba79316347ea8087252/?utm_source=claude_desktop",
                     "authors": "A. Amro et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does modular maintenance shift?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -1396,6 +1519,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What dominates the literature instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
         }
     ],
     "What explains the green result?": [
@@ -1796,6 +1944,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the worst reported cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What limits that evidence?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What limits the security benefit?": [
         {
             "area": "security",
@@ -1947,6 +2131,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
                     "authors": "T. Colanzi et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What reduces the cost most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
                 }
             ]
         }

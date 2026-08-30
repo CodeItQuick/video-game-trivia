@@ -930,8 +930,33 @@ Short-Form Conversion process.
 ---
 
 ### QUIZ-064 · Bring the System Design bank up to standard
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-094
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions were Replace:
+every stem was "What is X?" with a long definition in `c`.
+
+The bank is short form throughout, with `setup`, a one-sentence stem, six 1-3 word
+options and an `explanation` on all 40. **0 flags on `short-form-stats.mjs` and 0
+on `question-friction.mjs` across the directory**, no dashes, 112 questions cited
+across three areas, `validate-quiz.mjs` PASS on `system-design`, 174 tests, build
+and lint green. `system_design` added to `ENABLED_AREAS`.
+
+**The CAP question was keying the folklore.** It marked "can guarantee at most two
+of three" correct and parked the accurate statement in `d`, which is never
+displayed. Three questions now cover it properly: when CAP actually binds
+(`architect#1`), what explicit partition handling buys (`distinguished#1`), and
+what its critics dispute (`distinguished#2`).
+
+**A regime rule is enforced in the questions themselves.** `architect#3` and
+`principal#1` compare a monolith against microservices and key opposite answers,
+because replication state decides it. Both state their regime in the setup. So do
+`principal#7` and its pair. A future question comparing the two without saying
+whether anything is replicated should be rejected.
+
+41 claims keyed, 6 folklore distractors placed. **Five keyable claims remain
+uncovered:** system_design-04, 06, 08, 24, 39, 46. The tiers are full at ten, so
+covering them means displacing a keyed question.
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 **Amended 2026-08-30 to match QUIZ-063.** Convert to the short form and key the
@@ -2472,7 +2497,7 @@ database, consistent with E11.
 | QUIZ-061 | Stop the server crashing on boot when NODE_ENV is unset | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
-| QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | No        |
+| QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
