@@ -142,7 +142,7 @@ node ../.claude/skills/verifying-tests/scripts/weakest-covered.mjs domain
 cd domain && npx stryker run --mutate src/<file>.ts --buildCommand "" --reporters clear-text
 ```
 
-**Two traps, both hit on the first run here.**
+**Three traps, all hit on a first run here.**
 
 `buildCommand` in `stryker.config.json` is `npm run build`, which is
 `node ../scripts/generate-citations.mjs --check && tsc`. Stryker copies the
@@ -153,6 +153,13 @@ works because the vitest runner transpiles TypeScript itself.
 `.stryker-tmp/` survives a failed run, and vitest then collects the sandbox copy
 as well as the real tests — every test executes twice and the coverage report
 lists both. Delete it before trusting a coverage number.
+
+`vitest.related` cannot trace `server`'s tests to their source, because they
+reach it through `createRequire` rather than an `import`. Every run exited with
+`No tests were executed. Stryker will exit prematurely.` Fixed on 2026-08-30 by
+setting `"vitest": { "related": false }` in `server/stryker.config.json`, so the
+command above now works there unchanged. A new package written in the same style
+will need the same line.
 
 ## Process
 
