@@ -2,7 +2,7 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** finish E3. Ready now: QUIZ-067 (code quality bank, ledger graded) and QUIZ-070 (agile citations). Then QUIZ-097 unblocks QUIZ-069, and QUIZ-093 unblocks QUIZ-066. QUIZ-072 (dev bank) last.
+**Next:** E3 is one ticket from done. QUIZ-072 (developer bank, 552 questions) is all that remains, and it is several sittings. QUIZ-098 (frontend conversion) rides alongside.
 
 **Then:** E11 replayability from QUIZ-074. The remaining bank tickets (QUIZ-065 to QUIZ-070) can ride alongside.
 

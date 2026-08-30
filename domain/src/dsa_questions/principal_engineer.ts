@@ -1,113 +1,168 @@
 const principalEngineerQuestions = [
     {
-        question: 'What is the P vs NP problem?',
-        a: 'Whether polynomial-time algorithms are always faster than linear-time ones',
-        b: 'Whether every comparison-based sorting algorithm can be reduced to O(n)',
-        c: 'Whether everything verifiable in polynomial time is also solvable in it',
-        d: 'Whether checking a solution quickly means finding it quickly',
-        e: 'Whether parallel algorithms can simulate non-deterministic ones in polynomial time',
-        f: 'A theorem showing polynomial algorithms beat non-polynomial ones on average',
+        setup: 'You are designing hiring for entry-level engineers and want the single most predictive signal.',
+        question: 'What predicts job performance best?',
+        a: 'Years of experience',
+        b: 'Education level',
+        c: 'General mental ability',
+        d: 'Interview rapport',
+        e: 'Referral source',
+        f: 'Portfolio depth',
         mmr: 400,
-        tags: ['Theory', 'Complexity']
+        tags: ['Interviewing', 'Assessment'],
+        explanation: 'The meta-analysis that settled this for entry-level jobs puts general mental ability at a mean ' +
+            'validity around .53, with no other predictor equalling it. Work sample tests come in marginally higher at ' +
+            '.54 when selecting on current performance, which is the argument for asking candidates to do the job rather ' +
+            'than talk about it. Two boundaries: this is jobs in general, not software specifically, and the same ' +
+            'authors record adverse impact on minority groups as a finding rather than a footnote.'
     },
     {
-        question: 'You have the recurrence T(n) = 2T(n/2) + O(n). What gets you the complexity fastest?',
-        a: 'A theorem stating divide-and-conquer recurrences are all O(n log n)',
-        b: 'Counting the recursive calls the tree makes and multiplying through',
-        c: 'The Master Theorem, comparing the split cost against the work per level',
-        d: 'A standard form that returns the answer without unrolling the tree',
-        e: 'The result for T(n) = T(n-1) + O(1) recurrences, which is O(n)',
-        f: 'A generalised tree method covering non-integer branching factors',
+        setup: 'You have the recurrence T(n) = 2T(n/2) + O(n) and want its complexity quickly.',
+        question: 'What gets you there fastest?',
+        a: 'Manual substitution',
+        b: 'Formal induction',
+        c: 'The master theorem',
+        d: 'Recursion trees',
+        e: 'Amortised analysis',
+        f: 'Direct expansion',
         mmr: 400,
-        tags: ['Complexity', 'Theory']
+        tags: ['Complexity', 'Algorithms'],
+        explanation: 'The recurrence matches the master theorem pattern directly and the answer falls out in one step, ' +
+            'n log n. A recursion tree gets the same result and is worth drawing when the recurrence does not fit the ' +
+            'pattern, which is often. Induction proves a bound you already guessed rather than finding one, so it is the ' +
+            'tool for confirming, not for arriving.'
     },
     {
-        question: 'Why is building a heap O(n) and not O(n log n)?',
-        a: 'Because heaps live in arrays and array initialisation is linear anyway',
-        b: 'Because only the leaf nodes need checking, and they are half the array',
-        c: 'Most nodes sit near the leaves, so their sift-downs are short and the sum converges',
-        d: 'Sifting down from the middle is cheap because few nodes are tall',
-        e: 'Because heapify at the root is O(1) and the root is the only node needing it',
-        f: 'Because complete binary trees can always be initialised linearly using BFS',
+        setup: 'Building a heap from an unsorted array costs linear time, not n log n.',
+        question: 'Why is that?',
+        a: 'Fewer comparisons',
+        b: 'Better locality',
+        c: 'Shallow nodes',
+        d: 'Sorted input',
+        e: 'Lazy evaluation',
+        f: 'Parallel sifting',
         mmr: 400,
-        tags: ['Data Structures', 'Heap', 'Complexity']
+        tags: ['Complexity', 'Data Structures'],
+        explanation: 'Half the nodes are leaves and sift down zero levels, a quarter sift at most one, and so on. The ' +
+            'expensive nodes are the rare ones near the root, and the sum over the whole tree converges to linear. The ' +
+            'n log n figure comes from assuming every node pays the full height, which is the intuitive reading and ' +
+            'counts the cheap majority as though it were expensive.'
     },
     {
-        question: 'You want ordered set operations at balanced-tree speed without writing rotation code.',
-        a: 'A linked list that skips over deleted nodes instead of compacting',
-        b: 'An array stepped exponentially to imitate binary search access',
-        c: 'A skip list — layered lists giving O(log n) expected, no rebalancing',
-        d: 'A randomised structure that reaches tree performance probabilistically',
-        e: 'A cache-friendly tree laid out contiguously to help CPU prefetching',
-        f: 'A doubly-linked list with a sorted side index for O(1) lookups',
+        setup: 'You want ordered set operations at balanced-tree speed without writing rotation code.',
+        question: 'What do you reach for?',
+        a: 'A hash map',
+        b: 'A sorted array',
+        c: 'A skip list',
+        d: 'A heap',
+        e: 'A trie',
+        f: 'A B-tree',
         mmr: 400,
-        tags: ['Data Structures', 'Probabilistic']
+        tags: ['Data Structures', 'Algorithms'],
+        explanation: 'A skip list reaches the same expected logarithmic bounds using randomised levels instead of ' +
+            'rebalancing, so the insert and delete paths are short enough to read and get right. The cost is that the ' +
+            'bound is expected rather than guaranteed. A hash map is faster for single lookups and cannot answer an ' +
+            'ordered range, which is the requirement doing the work here.'
     },
     {
-        question: 'An intrusion detector must match 10,000 signatures against a stream in one pass.',
-        a: 'A single-pattern search over a suffix array, repeated per signature',
-        b: 'A regex engine compiling all the signatures into one large automaton',
-        c: 'Aho-Corasick — a trie of the patterns with failure links between them',
-        d: 'One scan finding every occurrence of every pattern simultaneously',
-        e: 'A suffix tree over the stream, giving O(m) per signature lookup',
-        f: 'Approximate matching within a bounded edit distance for each signature',
+        setup: 'An intrusion detector must match ten thousand signatures against a stream in one pass.',
+        question: 'Which approach fits?',
+        a: 'A repeated search',
+        b: 'A regex each',
+        c: 'An automaton',
+        d: 'A suffix array',
+        e: 'A bloom filter',
+        f: 'A parallel scan',
         mmr: 400,
-        tags: ['Strings', 'Algorithms']
+        tags: ['Algorithms', 'Performance'],
+        explanation: 'Compiling all the signatures into a single automaton means the stream is read once and the cost ' +
+            'does not grow with the number of patterns, which is exactly the requirement. Running one search or one ' +
+            'regex per signature multiplies the work by ten thousand. A suffix array indexes a fixed text you can ' +
+            'preprocess, and a stream is the opposite situation.'
     },
     {
-        question: 'What is the difference between divide-and-conquer and dynamic programming?',
-        a: 'Divide-and-conquer iterates, whereas dynamic programming works recursively',
-        b: 'Divide-and-conquer handles sorting and dynamic programming handles graphs',
-        c: 'Divide-and-conquer subproblems are independent; DP subproblems overlap and are cached',
-        d: 'Both split the problem, but only one repeats the same work',
-        e: 'Divide-and-conquer always reaches O(n log n) while DP is O(n²) or worse',
-        f: 'Divide-and-conquer works top-down and DP is exclusively bottom-up tabulation',
+        setup: 'Your benchmark times each map method separately, then picks the fastest implementation from that.',
+        question: 'What does a realistic sequence change?',
+        a: 'Nothing at all',
+        b: 'Only the margin',
+        c: 'The winner',
+        d: 'The memory use',
+        e: 'The variance',
+        f: 'The compiler',
         mmr: 400,
-        tags: ['Algorithms', 'Patterns']
+        tags: ['Performance', 'Measurement'],
+        explanation: 'Benchmarking with sequences of random method calls rather than one method at a time reversed the ' +
+            'usual result: tree-based and insertion-ordered maps beat the hash map in 84 percent of cases. Measuring ' +
+            'methods in isolation removes the interference between operations, which is most of what a real workload ' +
+            'is. The lesson generalises past maps: a benchmark that does not resemble the use is measuring something ' +
+            'else carefully.'
     },
     {
-        question: 'Both are O(log n). So why do databases index with B-trees rather than red-black trees?',
-        a: 'Because AVL-style balancing gives B-trees constant-time disk reads',
-        b: 'Because B-trees compress the string columns that indexes usually cover',
-        c: 'High fan-out keeps the tree shallow, and each level is a seek',
-        d: 'A node fills a disk block, so fewer reads reach a key',
-        e: 'Because B-trees cache their hot pages in memory under an LRU policy',
-        f: 'Because B-trees serve ranges while hashing serves the point lookups',
+        setup: 'A colleague asks why databases index with B-trees when red-black trees are also logarithmic.',
+        question: 'What does the B-tree win?',
+        a: 'Fewer comparisons',
+        b: 'Simpler code',
+        c: 'Fewer fetches',
+        d: 'Better balance',
+        e: 'Lower memory',
+        f: 'Faster inserts',
         mmr: 400,
-        tags: ['Data Structures', 'Trees', 'Databases']
+        tags: ['Data Structures', 'Performance'],
+        explanation: 'Both are logarithmic and that is the point: the complexities agree, so the complexity cannot be ' +
+            'what decides. A B-tree node holds many keys and fills a page, so one fetch from storage brings back many ' +
+            'keys and the tree is shallow in fetches rather than in comparisons. A red-black tree holds one key per node ' +
+            'and chases a pointer per level. This is the general lesson in miniature: array-based layouts beat ' +
+            'pointer-chasing ones for the same asymptotics, because locality is what the analysis leaves out.'
     },
     {
-        question: 'Comparing a document against a corpus for reused passages. Which matching approach?',
-        a: 'Build a suffix array over the corpus in O(n log n) beforehand',
-        b: 'Traverse a trie of the corpus breadth-first to find each passage',
-        c: 'Rabin-Karp — hash each window, and compare hashes instead of text',
-        d: 'A rolling hash updated in O(1) as the window slides forward',
-        e: 'Longest common substring by dynamic programming, in O(n·m) time',
-        f: 'Split both texts at delimiters and search the pieces in parallel',
+        setup: 'You are comparing a document against a corpus to find reused passages.',
+        question: 'Which matching approach fits?',
+        a: 'Exact substring search',
+        b: 'Edit distance',
+        c: 'Rolling hashes',
+        d: 'Regular expressions',
+        e: 'Suffix automaton',
+        f: 'Token counting',
         mmr: 400,
-        tags: ['Strings', 'Algorithms']
+        tags: ['Algorithms', 'Performance'],
+        explanation: 'A rolling hash gives every window of the document a fingerprint that updates in constant time as ' +
+            'the window slides, so candidate matches fall out of a hash comparison and only those get verified. Edit ' +
+            'distance against every document in a corpus is quadratic per pair and does not scale to a corpus. Exact ' +
+            'substring search finds passages copied perfectly and misses everything lightly edited.'
     },
     {
-        question: 'What is heavy-light decomposition (HLD)?',
-        a: 'A partitioning technique separating dense from sparse subgraphs for Dijkstra',
-        b: 'A balancing method redistributing heavy subtrees to cut AVL rotation counts',
-        c: 'Chaining heavy paths to flatten a tree, giving O(log² n) path queries',
-        d: 'Always descending into the largest child, so a tree becomes an array',
-        e: 'A decomposition splitting a tree at its centroid for O(n log n) distance queries',
-        f: 'A traversal order visiting heavy nodes first to reduce cache misses in DFS',
+        setup: 'You are choosing how to teach recursion and find dozens of methods published over four decades.',
+        question: 'What does the review report?',
+        a: 'One clear winner',
+        b: 'Two rival methods',
+        c: 'Little efficacy evidence',
+        d: 'All methods work',
+        e: 'Steady improvement',
+        f: 'Consistent replication',
         mmr: 400,
-        tags: ['Trees', 'Advanced Algorithms']
+        tags: ['Learning', 'Assessment'],
+        explanation: 'A systematic review of 224 papers found that while many teaching methods have been proposed, ' +
+            'evidence for whether they work is largely missing: most articles present the method and never evaluate it. ' +
+            'Read that precisely. It does not say the methods fail, it says nobody checked, which is a different and ' +
+            'more awkward problem, because it means picking one is a judgement rather than a decision you can defend ' +
+            'from the literature.'
     },
     {
-        question: 'A vendor claims an O(n) general-purpose comparison sort. What is your response?',
-        a: 'Plausible — the bound only describes random inputs, not engineered ones',
-        b: 'Plausible, since quicksort already beats the bound in the average case',
-        c: 'Impossible: n! orderings force Ω(n log n) comparisons in the worst case',
-        d: 'A decision tree separating n! permutations cannot be shorter than log₂(n!)',
-        e: 'Impossible, since no amount of extra memory can ever produce linear sorting',
-        f: 'Impossible, because randomised sorts cannot beat the bound in expectation',
+        setup: 'A vendor claims a general-purpose comparison sort that runs in linear time.',
+        question: 'What is your response?',
+        a: 'Ask for benchmarks',
+        b: 'Ask the constant',
+        c: 'It is impossible',
+        d: 'Ask the language',
+        e: 'Try it first',
+        f: 'Ask for source',
         mmr: 400,
-        tags: ['Sorting', 'Theory', 'Complexity']
+        tags: ['Complexity', 'Algorithms'],
+        explanation: 'Any sort that only compares elements must distinguish every possible ordering, and there are n ' +
+            'factorial of them, which forces at least n log n comparisons. That is a proof, not a measurement, so no ' +
+            'benchmark can overturn it and asking for one concedes too much. Linear sorts do exist and none of them is ' +
+            'general purpose: counting and radix sorts read the keys rather than compare them, and buy their speed by ' +
+            'assuming something about the data.'
     }
 ];
 

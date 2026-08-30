@@ -1093,6 +1093,32 @@ of rewarding whoever notices the long option.
 
 **One tier file per sitting**, prompting between files.
 
+**Shipped:** all four tiers in the short form against QUIZ-093's L2 ledger.
+`short-form-stats.mjs` reports **0 of 40 flagged**, friction is inside budget on
+every question, no em or en dashes, and `validate-quiz.mjs` passes. `dsa` added
+to `ENABLED_AREAS`.
+
+**15 of 40 questions cited, and the other 25 are the designed outcome.** They
+are the mathematics: complexity of an operation, why an operation costs what it
+does, the mechanics of a named algorithm. The ticket said not to force it and it
+was not forced. Twelve vocabulary items ("What is Big O?", "What is a hash
+table?", "What is a red-black tree?") were Replaced, because a definition
+compressed to three words is exactly what the short form bans; the scenario
+questions were converted and kept.
+
+**The folklore rows landed where they should.** `junior_developer.ts#4` is
+insert-into-the-middle, where the linked list has the better complexity and
+loses on cache behaviour, and `principal_engineer.ts#7` is why databases index
+with B-trees when red-black trees are also logarithmic. Both explanations state
+outright that the complexity analysis is not wrong, only that it does not model
+locality, which QUIZ-093 required and is the failure mode that would have made
+this bank worse than the one it replaced.
+
+Unplanned but worth keeping: the interviewing claims carried four questions
+(`junior#1`, `software_engineer#9`, `senior#9`, `principal#1`). That cluster is
+the strongest evidence in the DSA ledger and is not about algorithms at all,
+which is a hint for E12 rather than for this bank.
+
 ---
 
 ### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
@@ -1180,7 +1206,7 @@ and `work-style-bank.test` are unrelated and left alone.
 ---
 
 ### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-093
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
@@ -2942,7 +2968,7 @@ database, consistent with E11.
 | QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
-| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | Yes       |

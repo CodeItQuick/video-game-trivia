@@ -1485,6 +1485,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does a realistic sequence change?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-24",
+            "claim": "Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does a WIP limit do?": [
         {
             "area": "agile",
@@ -2175,6 +2193,82 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does the B-tree win?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-27",
+            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-28",
+            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                },
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                }
+            ]
+        }
+    ],
     "What does the comparison evidence show?": [
         {
             "area": "agile",
@@ -2444,6 +2538,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
                     "authors": "Ana C. Martínez Saucedo et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the review report?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-07",
+            "claim": "Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "What Does Literature Tell Us About Recursion?",
+                    "url": "https://consensus.app/papers/details/f3e2e876b99e56e0853cdc84e6b37fa1/?utm_source=claude_desktop",
+                    "authors": "S. Mackay",
+                    "year": 2022
                 }
             ]
         }
@@ -3494,6 +3606,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/752cda1dcba25c619b0afca4752a5649/?utm_source=claude_desktop",
                     "authors": "A. Bosu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What predicts job performance best?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-29",
+            "claim": "General mental ability is the strongest single predictor of job performance for entry-level jobs, with mean validity around .53, and work sample tests are slightly higher at .54 for selection on current performance",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Validity and Utility of Alternative Predictors of Job Performance",
+                    "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
+                    "authors": "J. Hunter et al.",
+                    "year": 1984
                 }
             ]
         }
