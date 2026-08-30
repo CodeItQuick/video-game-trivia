@@ -1607,6 +1607,30 @@ test that had been passing on the narrower range for as long as it existed
 the tests around it encode its current shape. A failure during this work is more
 likely to be a test that was always unsound than a rewrite that went wrong.
 
+#### Split, 2026-08-30
+
+Done per this ticket's own instruction, on starting. **This ticket is now a
+parent and no work happens directly in it.** One ticket per tier file:
+
+- QUIZ-100 covers `junior_dev.ts`, 50 questions, 20 dashes
+- QUIZ-101 covers `mid_level_dev.ts`, 162 questions, 1 dash
+- QUIZ-102 covers `senior_dev.ts`, 171 questions, no dashes
+- QUIZ-103 covers `staff_dev.ts`, 167 questions, no dashes
+
+A table would have been the natural shape and is not usable here: the backlog
+validator reads any line starting with a ticket id in a table cell as a summary
+row, so an in-ticket table of ticket ids reports as duplicates.
+
+All four measure 0 `setup` and 0 `explanation`, so the work is writing 550 of
+each. QUIZ-100 goes first because it is the smallest and prices the rest.
+
+**`junior_dev_diagnostic.ts` is deleted** (commit `a4f8ec7`), which satisfies
+that criterion here. Three questions, imported by nothing, confirmed by grep
+across `domain/src`, `server/src` and `frontend/src`.
+
+**Correction to the counts above:** `senior_dev.ts` holds 171 questions, not
+170, so the bank is 550 rather than 552 once the dead file is removed.
+
 ---
 
 ### QUIZ-092 · Open a security evidence ledger and take it to L2
@@ -1915,6 +1939,73 @@ which is useful whether or not a question is ever written from it.
 - `## Open gaps` names what a later pass should reach for
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
 - **One rung only.** No questions are authored in this ticket
+
+---
+
+### QUIZ-100 · Bring dev_questions/junior_dev.ts up to standard
+**Type:** Content | **Priority:** P2
+**Parent:** QUIZ-072, split per its own instruction on 2026-08-30.
+
+**Measured 2026-08-30:** 50 questions, **0 with a `setup`**, **0 with an
+`explanation`**, **20 em or en dashes**, 0 length flags, 8 parallelism flags.
+The smallest of the four tier files and the right one to go first, because it
+prices the other three.
+
+Long form, not short form. This bank keeps its prose answers, so the gates are
+`answer-length-stats.mjs` and `option-parallelism.mjs`, not
+`short-form-stats.mjs`. That is the difference from QUIZ-063 through QUIZ-067
+and it is easy to get wrong from habit.
+
+**Value alone:** the entry tier of the product's original bank explains its
+answers, which is the half candidates learn from.
+
+**Acceptance Criteria:**
+- Every question in `junior_dev.ts` carries a `setup` and an `explanation`
+- `grep -c "—\|–" domain/src/dev_questions/junior_dev.ts` returns 0
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flag that is
+  not consciously accepted here, with the reason
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- **No ledger work.** Stems are the citation key, so evidence comes after
+
+---
+
+### QUIZ-101 · Bring dev_questions/mid_level_dev.ts up to standard
+**Type:** Content | **Priority:** P3
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100, for the cost estimate.
+
+**Measured 2026-08-30:** 162 questions, 0 `setup`, 0 `explanation`, 1 dash.
+Three times the junior file. Expect to split again by difficulty band if one
+sitting cannot finish it; the ticket's own guidance says that seam is the next
+one down.
+
+**Value alone:** the tier most players actually reach explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `mid_level_dev.ts`.
+
+---
+
+### QUIZ-102 · Bring dev_questions/senior_dev.ts up to standard
+**Type:** Content | **Priority:** P3
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100.
+
+**Measured 2026-08-30:** 171 questions, 0 `setup`, 0 `explanation`, 0 dashes.
+The largest of the four.
+
+**Value alone:** the senior tier explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `senior_dev.ts`.
+
+---
+
+### QUIZ-103 · Bring dev_questions/staff_dev.ts up to standard
+**Type:** Content | **Priority:** P3
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100.
+
+**Measured 2026-08-30:** 167 questions, 0 `setup`, 0 `explanation`, 0 dashes.
+
+**Value alone:** the staff tier explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `staff_dev.ts`.
 
 ---
 
@@ -3002,3 +3093,7 @@ database, consistent with E11.
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |
 | QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
+| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | No        |
+| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | No        |
+| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | No        |
