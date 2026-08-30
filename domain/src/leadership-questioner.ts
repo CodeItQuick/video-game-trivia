@@ -123,12 +123,16 @@ export class LeadershipQuestioner implements IQuestioner {
 
         this.currentQuestion = question;
 
+        // Slots 4 and 5 keep their fallback: a Likert question carries four
+        // labels, so those two really are empty. The stem and the first four
+        // are always non-empty, so a fallback there is a branch no execution
+        // can take. QUIZ-060.
         return [
-            question.message() || "",
-            question.answer(0) || "",
-            question.answer(1) || "",
-            question.answer(2) || "",
-            question.answer(3) || "",
+            question.message(),
+            question.answer(0),
+            question.answer(1),
+            question.answer(2),
+            question.answer(3),
             question.answer(4) || "",
             question.answer(5) || ""
         ];
