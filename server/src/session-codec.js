@@ -1,9 +1,9 @@
 const fs = require('node:fs');
-const { createHash } = require('node:crypto');
 const { join } = require('node:path');
 const { gzipSync, gunzipSync } = require('node:zlib');
 
 const { QuestionerFactory } = require('./domain/dist/questioner-factory');
+const { questionKey } = require('./question-key');
 
 const DIST = join(__dirname, 'domain/dist');
 
@@ -46,13 +46,6 @@ function buildClassRegistry() {
  * back a session with a hole in it.
  */
 const questionIndexes = new Map();
-
-const ANSWER_SLOTS = [0, 1, 2, 3, 4, 5];
-
-function questionKey(question) {
-    const text = [question.message(), ...ANSWER_SLOTS.map(slot => question.answer(slot))].join(' ');
-    return createHash('sha1').update(text).digest('base64').slice(0, 12);
-}
 
 function questionIndex(questionerType) {
     const cached = questionIndexes.get(questionerType);
@@ -134,4 +127,4 @@ function decodeSession(encoded) {
     return session;
 }
 
-module.exports = { encodeSession, decodeSession };
+module.exports = { encodeSession, decodeSession, questionIndex };

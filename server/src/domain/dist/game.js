@@ -140,6 +140,10 @@ class Game {
     getCurrentQuestionSetup() {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
     }
+    /** The question on the table, for a caller that needs the whole of it. */
+    getCurrentQuestion() {
+        return this.questioner.getCurrentQuestion();
+    }
     getLastQuestionDetails() {
         return {
             questionText: this.lastQuestionText,

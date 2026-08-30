@@ -66,6 +66,7 @@
 <script setup lang="ts">
 import { ref } from 'vue';
 import { playableQuizzes } from '../../quiz-registry/quiz-registry';
+import { playerId } from '../../player-identity';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -93,9 +94,18 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   error.value = null;
   loadingQuizId.value = quizId;
   try {
-    const response = await fetch(`${props.hostAddress}/api/?questioner_type=${questionerType}`);
+    // The player id is what makes a second sitting new questions rather than a
+    // rerun. QUIZ-074.
+    const response = await fetch(
+      `${props.hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}`,
+    );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const gameInstanceResponse = await response.json();
+
+    if (gameInstanceResponse?.bankExhausted) {
+      error.value = 'You have answered every question in this quiz. Try another one.';
+      return;
+    }
 
     if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
       emit('gameCreated', gameInstanceResponse.sessionId, questionerType);

@@ -2,6 +2,7 @@ import {ConsoleWrapper} from "./consoleWrapper.js";
 import {Turn} from "./turn.js";
 import {DisplayMessages} from "./displayMessages.js";
 import {Player} from "./player.js";
+import {Question} from "./question.js";
 import {Statistics} from "./statistics.js";
 import {IQuestioner} from "./questioner-interface.js";
 import {PracticeCitation} from "./generated/practice-citations.js";
@@ -203,6 +204,11 @@ export class Game {
 
     public getCurrentQuestionSetup(): string {
         return this.questioner.getCurrentQuestion()?.setup() ?? '';
+    }
+
+    /** The question on the table, for a caller that needs the whole of it. */
+    public getCurrentQuestion(): Question | undefined {
+        return this.questioner.getCurrentQuestion();
     }
 
     public getLastQuestionDetails(): {

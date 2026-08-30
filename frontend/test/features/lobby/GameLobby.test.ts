@@ -4,15 +4,11 @@ import GameLobby from '../../../src/features/lobby/GameLobby.vue';
 import { playableQuizzes } from '../../../src/quiz-registry/quiz-registry';
 import { HOST } from '../../support/api';
 import { mockFetchJson } from '../../support/fetch-stubs';
+import { mountLobby } from '../../support/lobby';
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
-
-const mountLobby = (gameInstance = false) =>
-  mount(GameLobby, {
-    props: { gameInstance, hostAddress: HOST },
-  });
 
 /**
  * Clicks the card for one quiz. The lobby renders the playable quizzes in
@@ -144,7 +140,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'developer');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=developer`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=developer&player_id=`),
     );
   });
 
@@ -160,7 +156,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'system-design');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=system-design`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=system-design&player_id=`),
     );
   });
 
@@ -176,7 +172,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'devops');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=devops`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=devops&player_id=`),
     );
   });
 
@@ -192,7 +188,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'agile');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=agile`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=agile&player_id=`),
     );
   });
 
@@ -208,7 +204,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'security');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=security`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=security&player_id=`),
     );
   });
 
@@ -224,7 +220,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'dsa');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=dsa`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=dsa&player_id=`),
     );
   });
 
@@ -240,7 +236,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'frontend');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=frontend`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=frontend&player_id=`),
     );
   });
 
@@ -256,7 +252,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'code-quality');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      `${HOST}/api/?questioner_type=code-quality`,
+      expect.stringContaining(`${HOST}/api/?questioner_type=code-quality&player_id=`),
     );
   });
 
@@ -267,7 +263,7 @@ describe('GameLobby – fetch call on button click', () => {
     await clickQuiz(wrapper, 'developer');
     await flushPromises();
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(
-      'https://custom.host/api/?questioner_type=developer',
+      expect.stringContaining('https://custom.host/api/?questioner_type=developer&player_id='),
     );
   });
 });

@@ -3346,20 +3346,26 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 > reloads from source, so session two re-asks what session one already answered.
 > `onAnswerResult` finds a player's level every session and throws it away.
 >
-> **Durable persistence is deliberately out of scope for all of these.** No Neon,
-> no SQL, for a good while. Identity is a name and a GUID in `localStorage`
-> against a long-TTL server session; a deploy drops it, which is accepted because
-> there is no usable product yet. This is a business-model choice and not a
-> delay: it rules out every path where a *service* is sold, and the B2B
-> certification mechanics that were also wanted — an expiring credential, an
-> assigned re-test, a report a player uses in a review — are parked with it.
-> They resume when QUIZ-027 does.
+> **Durable persistence was deliberately out of scope for all of these.** No
+> Neon, no SQL, for a good while. Identity was to be a name and a GUID in
+> `localStorage` against a long-TTL server session; a deploy drops it, which was
+> accepted because there is no usable product yet. This was a business-model
+> choice and not a delay: it ruled out every path where a *service* is sold, and
+> the B2B certification mechanics that were also wanted, an expiring credential,
+> an assigned re-test, a report a player uses in a review, were parked with it.
+>
+> **Reversed on 2026-08-30.** QUIZ-027 shipped on the same day this was written,
+> so the constraint was stale within hours: there is a Neon database, and
+> QUIZ-099 already keeps live sessions in it. QUIZ-074 was built against Postgres
+> on that basis. The parked certification tickets, QUIZ-086 to QUIZ-088, are no
+> longer blocked by a missing store, and each needs re-reading before it is
+> planned rather than being picked up as written.
 >
 > Replayability here is for a stranger. The author of a bank cannot be taught by
 > it.
 
 ### QUIZ-074 · Stop re-asking questions a player has already answered
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 
 The foundation ticket, sliced to deliver a visible outcome rather than an
 identity mechanism nobody can see. A player who returns should meet new
@@ -3371,15 +3377,53 @@ the first.
 
 **Value alone:** a second session is not a rerun of the first.
 
-**Acceptance Criteria:**
+**Acceptance Criteria**, as written, and two of them were overtaken:
 - A player enters a name and receives a GUID, stored in `localStorage` and sent
   with subsequent requests
-- `server/src/session-store.js` holds that player's state under a long TTL
+- ~~`server/src/session-store.js` holds that player's state under a long TTL~~
+  The history is in Postgres. The in-memory store is per process and would lose
+  a player between two consecutive requests, which is the defect QUIZ-099 fixed
 - Answered question ids are recorded and filtered out when a questioner is built
 - A player who has exhausted a bank is told so, rather than silently repeating
-- Losing the GUID, or a server restart, starts the player fresh with no error
-- No player data is written to disk and no email is collected
+- ~~Losing the GUID, or a server restart, starts the player fresh with no error~~
+  Losing the GUID still does, and that is the way out. A restart no longer does,
+  which is the point of using the database
+- No email is collected, and nothing stored identifies a person
 - Server and frontend tests cover the returning-player path and the reset
+
+**Shipped:** 2026-08-30, against Postgres rather than memory, on the decision
+recorded in the epic preamble above.
+
+- `server/migrations/003_answered_questions.sql` holds one row per question a
+  player has been asked. The row is a GUID, a quiz and a question key: no name,
+  no email, nothing that identifies a person.
+- `server/src/question-key.js` names a question by a hash of its stem and its
+  six answers. It was already in `session-codec.js` for QUIZ-107, and both
+  readers need the same thing: a name that survives a deploy adding questions,
+  which a bank index does not.
+- `server/src/answered-questions.js` is the repository, Postgres or memory, in
+  the shape the other two use. **A failed read answers an empty set rather than
+  the memory fallback's copy:** repeating questions is the behaviour before this
+  ticket, while a partial set would hide half a bank for no visible reason.
+- `server/src/player-questioner.js` builds the questioner with those questions
+  removed, and reports how many the player has never seen.
+- `frontend/src/player-identity.ts` keeps the GUID. Storage that throws or
+  refuses gets a fresh id per visit rather than an error.
+
+**A Likert survey is not filtered, deliberately.** It measures the person rather
+than teaching them, so re-asking it is the point, and its questioners draw a
+fixed number of items per factor. Removing items would break the draw rather
+than shorten it. `questionsRemaining` is null for those quizzes.
+
+**One domain change, and it is a defect this ticket made reachable.**
+`TieredQuestioner.displayQuestionAndAnswers` answered a tuple of empty strings
+when the tier it drew from was empty, and the player saw a blank question. A
+tier holds 10 and a sitting serves 10, so one sitting could already empty one;
+a returning player could arrive with it already empty. It now draws from the
+nearest stocked tier and moves the difficulty with it, so the category and the
+statistics say where the question came from.
+
+**Not verified against the deployed site.** `npm run migrate` has not run.
 
 ---
 
@@ -3737,7 +3781,7 @@ database, consistent with E11.
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
-| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
+| QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |

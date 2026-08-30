@@ -9,6 +9,9 @@ const { SessionStore } = require('./session-store');
 const { createResultsRepository } = require('./results-repository');
 const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
+const { createAnsweredQuestions } = require('./answered-questions');
+const { questionerForPlayer } = require('./player-questioner');
+const { questionKey } = require('./question-key');
 
 const fastify = Fastify({
     logger: true
@@ -39,6 +42,10 @@ const results = createResultsRepository({ logger: fastify.log });
 // serves the next request from another one, so every mutating request writes
 // the session here and a process that has never seen it reads it back.
 const snapshots = createSessionSnapshots({ logger: fastify.log });
+
+// QUIZ-074. What each player has already been asked, so a second sitting is
+// not a rerun of the first. Keyed by a GUID the browser keeps and nothing else.
+const answered = createAnsweredQuestions({ logger: fastify.log });
 
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
@@ -91,6 +98,16 @@ function generateSessionId() {
     return crypto.randomUUID();
 }
 
+/** Remembers the question on the table, so this player is not asked it again. */
+async function recordAnswered(session) {
+    if (!session.playerId || session.winner) return;
+
+    const question = session.game.getCurrentQuestion();
+    if (!question) return;
+
+    await answered.record(session.playerId, session.questionerType, questionKey(question));
+}
+
 async function requireSession(request, reply) {
     const sessionId = request.query?.session_id;
     if (!sessionId) {
@@ -127,12 +144,32 @@ fastify.get('/api/', async function (request, reply) {
         return;
     }
 
-    const session = store.create(sessionId, questionerType);
+    // A player who sends no id is a stranger every time, which is what losing
+    // the GUID has to look like: a fresh start, not an error.
+    const playerId = request.query?.player_id || null;
+    const alreadyAnswered = playerId
+        ? await answered.keysFor(playerId, questionerType)
+        : new Set();
+
+    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered);
+    if (exhausted) {
+        reply.send({
+            gameInstanceMade: false,
+            bankExhausted: true,
+            questionsRemaining: remaining,
+            questionerType
+        });
+        return;
+    }
+
+    const session = store.create(sessionId, questionerType, questioner);
+    session.playerId = playerId;
     await persist(sessionId, session);
     reply.send({
         gameInstanceMade: true,
         sessionId,
-        questionerType
+        questionerType,
+        questionsRemaining: remaining
     })
 })
 fastify.get('/api/end-turn', async function (request, reply) {
@@ -204,6 +241,10 @@ fastify.get('/api/answer-question', async function (request, reply) {
     }
 
     let questionReview = null;
+
+    // Recorded before the answer is scored, because scoring can end the sitting
+    // and the question on the table is the one that was just answered either way.
+    await recordAnswered(session);
 
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIdx);
@@ -327,6 +368,7 @@ handler.fastify = fastify;
 handler.sessionStore = store;
 handler.resultsRepository = results;
 handler.sessionSnapshots = snapshots;
+handler.answeredQuestions = answered;
 module.exports = handler;
 
 // called directly i.e. "node app"

@@ -13,8 +13,11 @@ class SessionStore {
         this.#logger = logger ?? console;
     }
 
-    create(sessionId, questionerType = 'developer') {
-        const questioner = QuestionerFactory.create(questionerType);
+    /**
+     * A new session. The caller passes a questioner when the player's history
+     * has already shaped it (QUIZ-074); otherwise the factory builds a fresh one.
+     */
+    create(sessionId, questionerType = 'developer', questioner = QuestionerFactory.create(questionerType)) {
         const session = {
             game: new Game(questioner),
             winner: false,

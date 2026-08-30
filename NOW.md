@@ -2,12 +2,12 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** E2 tech debt, nine open tickets from QUIZ-051. E1 is complete.
+**Next:** E11 from QUIZ-076, the per-tag mastery map. E1 and E2 are complete, and QUIZ-074 shipped against Postgres.
 
-**Then:** E11 replayability from QUIZ-074.
+**Then:** QUIZ-075 resume-at-tier, then QUIZ-077. QUIZ-086 to QUIZ-088 were parked on the missing store and each needs re-reading.
 
-**On the radar:** run `npm run migrate` in `server/` and check the 60 second wait on the deployed site. Set `RESULTS_API_KEY` when the HR list has a caller.
+**On the radar:** run `npm run migrate` in `server/`, then check the 60 second wait and a returning player on the deployed site. QUIZ-108 hid the MBTI quiz; its scoring is still wrong.
 
-**Not doing:** CI (QUIZ-044, skipped). E5 shipped 2026-08-30, so E11's no-durable-store assumption is stale and its parked tickets need re-reading before E11 starts.
+**Not doing:** CI (QUIZ-044, skipped). E11's no-durable-store premise was reversed on 2026-08-30; the epic preamble records it.
 
 <!-- Keep this under ten lines. This file is the sequencing; there is no separate memo. -->
