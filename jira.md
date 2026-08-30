@@ -1995,7 +1995,7 @@ explanations. On that rate `mid_level_dev` is roughly three sittings,
 ---
 
 ### QUIZ-101 · Bring dev_questions/mid_level_dev.ts up to standard
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Parent:** QUIZ-072. **Depends on:** QUIZ-100, for the cost estimate.
 
 **Measured 2026-08-30:** 162 questions, 0 `setup`, 0 `explanation`, 1 dash.
@@ -2006,6 +2006,30 @@ one down.
 **Value alone:** the tier most players actually reach explains its answers.
 
 **Acceptance Criteria:** as QUIZ-100, against `mid_level_dev.ts`.
+
+**Shipped:** all 162 questions carry a `setup` and an `explanation`, the single
+dash is gone, and **both gates report 0 of 162**. No flag accepted; all fixed.
+
+**The 47 parallelism flags were pre-existing, not introduced here.** Measured
+against the file as it stood before this work: 47 parallelism flags and one
+length flag, identical to the count after adding setups and explanations,
+because that work touched no options. Every one of the 47 was on `c`, which is
+the shape that leaks: `c` alone carried a connector (`so`, `when`, `where`),
+or was alone passive, or opened on a different part of speech from `a`, `b`
+and `e`. Rewritten to match the three wrong answers with the meaning kept.
+
+Two length flags resolved rather than accepted. `#96` (saga against two-phase
+commit) was 26% long and pre-existing; `#76` (Bridge) came out 29% **short**
+after its parallelism rewrite, which is the deviation running the safe way and
+still a deviation, so it was lengthened rather than argued about.
+
+**No test broke here**, unlike QUIZ-100. That fits: the test QUIZ-100 replaced
+was asserting the developer bank had no setups, and it is already gone.
+
+**Cost:** one sitting, six writing passes over the file plus one gate pass.
+Against QUIZ-100's 50 questions in one pass, the rate held at roughly 50
+questions per pass, so `senior_dev` (171) and `staff_dev` (167) should each be
+about four writing passes.
 
 ---
 
@@ -3119,6 +3143,6 @@ database, consistent with E11.
 | QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |
 | QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
-| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | No        |
+| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | No        |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | No        |
