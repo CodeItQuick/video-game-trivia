@@ -2,7 +2,7 @@ import { Question } from './question.js';
 
 export interface IQuestioner {
     // Question display — questioner owns its own internal difficulty/state
-    displayQuestionAndAnswers(): (string | undefined)[];
+    displayQuestionAndAnswers(): [string, string, string, string, string, string, string];
     displayCategory(): string;
 
     // Answer evaluation

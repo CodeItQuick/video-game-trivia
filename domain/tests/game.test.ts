@@ -646,3 +646,316 @@ describe('Game personality passthroughs', () => {
         expect(withSetup.setup()).to.eq('The scenario.');
     });
 });
+
+describe('Game without a player', () => {
+    // Every scoring path reads the current player first and returns when there
+    // is none. app.js can reach these: a session exists from the moment a quiz
+    // tile is clicked, and the name arrives one request later.
+
+    it('scores nothing when a correct answer arrives before a player joins', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        game.correctAnswer();
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        expect(game.currentPlayer()).to.eq(undefined);
+    });
+
+    it('scores nothing when a wrong answer arrives before a player joins', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        game.wrongAnswer();
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+    });
+
+    it('scores nothing when partial credit arrives before a player joins', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        game.partialCreditAnswer(0.5);
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+    });
+
+    it('reports no winner when there is no player to win', () => {
+        expect(new Game(new Questioner(), new ConsoleWrapper()).currentPlayerWon()).to.eq(false);
+    });
+});
+
+describe('Game partial credit', () => {
+    // The Likert quizzes score every answer through this path, so it carries
+    // the whole of a survey's MMR and statistics.
+
+    it('awards the question MMR in proportion to the credit', () => {
+        const questioner = new Questioner();
+        const game = new Game(questioner, new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const before = mmrOf(game);
+        const worth = questioner.getCurrentQuestionMmr();
+
+        game.partialCreditAnswer(0.5);
+
+        expect(mmrOf(game) - before).to.eq(Math.round(worth * 0.5));
+    });
+
+    it('rounds a share that does not divide evenly', () => {
+        const questioner = new Questioner();
+        const game = new Game(questioner, new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const before = mmrOf(game);
+        const worth = questioner.getCurrentQuestionMmr();
+
+        game.partialCreditAnswer(0.333);
+
+        expect(mmrOf(game) - before).to.eq(Math.round(worth * 0.333));
+    });
+
+    it('records the attempt as correct', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        game.partialCreditAnswer(0.5);
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(1);
+        expect(game.getStatistics().getCorrectAnswers()).to.eq(1);
+    });
+
+    it('counts toward the streak that climbs a tier', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        game.partialCreditAnswer(0.5);
+        game.askQuestion();
+        game.partialCreditAnswer(0.5);
+        game.askQuestion();
+
+        expect(game.askQuestion()[0]).to.eq('The category is Mid-Level Developer');
+    });
+
+    it('says what the player earned', () => {
+        const consoleWrapper = new ConsoleWrapper();
+        const game = new Game(new Questioner(), consoleWrapper);
+        game.add("Chet");
+        game.askQuestion();
+
+        game.partialCreditAnswer(0.5);
+
+        expect(consoleWrapper.getMessages().some(m => m.includes('Chet earned') && m.includes('50% credit'))).to.eq(true);
+    });
+});
+
+describe('Game statistics recording', () => {
+    it('records nothing when no question was asked', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+
+        game.correctAnswer();
+
+        // The questioner holds no current question, so there is nothing to
+        // record against. The player still scores.
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+        expect(mmrOf(game)).to.be.greaterThan(2000);
+    });
+
+    it('records the asked question against its tags', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const tags = game.getCurrentQuestionTags();
+
+        game.correctAnswer();
+
+        const recorded = game.getStatistics().getTagPerformance().map(entry => entry.tag);
+        expect(recorded).to.deep.eq([...tags].sort((a, b) => recorded.indexOf(a) - recorded.indexOf(b)));
+        expect(recorded.length).to.be.greaterThan(0);
+    });
+
+    it('records the difficulty the question was drawn from', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        game.wrongAnswer();
+
+        expect(Object.keys(game.getStatistics().getDifficultyBreakdown())).to.deep.eq(['easy']);
+    });
+});
+
+describe('Game passthroughs to the questioner', () => {
+    it('reports no tags before a question is asked', () => {
+        expect(new Game(new Questioner(), new ConsoleWrapper()).getCurrentQuestionTags()).to.deep.eq([]);
+    });
+
+    it('reports an empty setup before a question is asked', () => {
+        expect(new Game(new Questioner(), new ConsoleWrapper()).getCurrentQuestionSetup()).to.eq('');
+    });
+
+    it('reports the setup of the asked question', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        expect(game.getCurrentQuestionSetup()).to.eq(game.getLastQuestionDetails().setup);
+    });
+
+    it('has no personality result for a tiered quiz', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+
+        expect(game.getPersonalityType()).to.eq('');
+        expect(game.getPersonalityScores()).to.eq(null);
+    });
+
+    it('hands the turn to the next player', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.add("Dan");
+
+        game.rotatePlayer();
+
+        expect(game.currentPlayer()?.name).to.eq("Dan");
+    });
+});
+
+describe('Game before a question is asked', () => {
+    it('reports empty question details', () => {
+        const details = new Game(new Questioner(), new ConsoleWrapper()).getLastQuestionDetails();
+
+        expect(details.questionText).to.eq('');
+        expect(details.answers).to.deep.eq([]);
+        expect(details.correctAnswerIndex).to.eq(-1);
+        expect(details.explanation).to.eq('');
+        expect(details.citations).to.deep.eq([]);
+        expect(details.setup).to.eq('');
+    });
+
+    it('records no attempt for a wrong answer', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+
+        game.wrongAnswer();
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+    });
+
+    it('records no attempt for partial credit', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+
+        game.partialCreditAnswer(0.5);
+
+        expect(game.getStatistics().getTotalAttempts()).to.eq(0);
+    });
+});
+
+describe('Game MMR change recording', () => {
+    // The statistics carry the change, not the total, so a sign error here
+    // reports a gain for every penalty.
+
+    it('records a correct answer as a gain', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const before = mmrOf(game);
+
+        game.correctAnswer();
+
+        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
+        expect(game.getStatistics().getTotalMmrGained()).to.be.greaterThan(0);
+    });
+
+    it('records a wrong answer as a loss', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const before = mmrOf(game);
+
+        game.wrongAnswer();
+
+        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
+        expect(game.getStatistics().getTotalMmrGained()).to.be.lessThan(0);
+    });
+
+    it('records partial credit as a gain', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+        const before = mmrOf(game);
+
+        game.partialCreditAnswer(0.5);
+
+        expect(game.getStatistics().getTotalMmrGained()).to.eq(mmrOf(game) - before);
+    });
+
+    it('counts a wrong answer as incorrect', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        game.wrongAnswer();
+
+        expect(game.getStatistics().getIncorrectAnswers()).to.eq(1);
+        expect(game.getStatistics().getCorrectAnswers()).to.eq(0);
+        expect(game.getStatistics().getAccuracyRate()).to.eq(0);
+    });
+
+    it('counts a correct answer as correct', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        game.askQuestion();
+
+        game.correctAnswer();
+
+        expect(game.getStatistics().getCorrectAnswers()).to.eq(1);
+        expect(game.getStatistics().getIncorrectAnswers()).to.eq(0);
+        expect(game.getStatistics().getAccuracyRate()).to.eq(100);
+    });
+});
+
+describe('Game streak resets', () => {
+    // The questioner decides when a streak has done its work, and the Game
+    // clears the counter. Without the reset the next answer climbs again.
+
+    it('needs two more correct answers to climb a second tier', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        answerCorrectly(game, 2);
+
+        game.askQuestion();
+        game.correctAnswer();
+
+        // Three correct in a row: the counter reset at two, so this is one.
+        expect(game.askQuestion()[0]).to.eq('The category is Mid-Level Developer');
+    });
+
+    it('climbs again on the fourth correct answer', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        answerCorrectly(game, 4);
+
+        expect(game.askQuestion()[0]).to.eq('The category is Senior Developer');
+    });
+
+    it('needs three more wrong answers to fall a second tier', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        answerCorrectly(game, CLIMB_TO_STAFF);
+        answerWrongly(game, 4);
+
+        expect(game.askQuestion()[0]).to.eq('The category is Senior Developer');
+    });
+
+    it('clears the wrong streak when a correct answer lands', () => {
+        const game = new Game(new Questioner(), new ConsoleWrapper());
+        game.add("Chet");
+        answerCorrectly(game, 2);
+        answerWrongly(game, 2);
+        answerCorrectly(game, 1);
+        answerWrongly(game, 2);
+
+        // Four wrong answers in total, but never three in a row.
+        expect(game.askQuestion()[0]).to.eq('The category is Mid-Level Developer');
+    });
+});
