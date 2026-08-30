@@ -1357,7 +1357,7 @@ in `frontend.md`'s `## Open gaps`. QUIZ-098 files the real fix.
 ---
 
 ### QUIZ-098 · Convert the Frontend bank to key its ledger
-**Type:** Content | **Priority:** P3
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-069, which wired the ledger and got one citation out of
 forty questions.
 
@@ -1390,6 +1390,24 @@ checking platform recall, on the subset where evidence exists.
 - Both sharpening gates report no unaccepted flags
 - `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** `principal_frontend.ts` replaced in full. Ten new questions key ten
+claims, and the area went from **1 reference to 16**. All three folklore rows
+are placed: `-21` on `#3`, `-28` on `#6`, `-29` on `#9`. Both short-form gates
+report 0 of 40. Lower tiers untouched.
+
+**The top tier was the right one and the only one.** Every question in it was
+API recall: `IntersectionObserver`, `will-change`, hydration, `ResizeObserver`,
+container queries, `requestIdleCallback`, the `postMessage` transfer list. Those
+are correct questions and the wrong questions for a principal tier, where
+judgement about evidence belongs. The three lower tiers keep the box model, the
+cascade and the microtask queue, which is what the ticket asked for: replacing
+them to raise a coverage number would make the bank worse.
+
+**Thirteen keyable claims stay uncovered.** A tier holds ten questions, so a
+fourteenth claim costs one of these ten. That is the designed outcome.
+
+**One good question was displaced and is filed as QUIZ-104**, not fixed here.
 
 ---
 
@@ -2157,6 +2175,38 @@ count.
 - All existing tests still pass; new unit tests cover the questioner and definition
 
 ---
+
+### QUIZ-104 · Rehome the CSP question into the security bank
+**Type:** Content | **Priority:** P3
+**Discovered by:** QUIZ-098, which replaced the question that held it.
+
+`principal_frontend.ts#3` asked what limits the blast radius of a reflected XSS
+once the code fix is already shipping, and keyed the Content-Security-Policy
+header. It was the strongest question in that file: it tests defence in depth
+rather than API recall, and the wrong answers were all real practice.
+
+It was displaced because it is security rather than frontend practice.
+`docs/research/practice/security.md` sits at L2 and owns that subject. The
+question should exist there rather than nowhere, which is where it is now.
+
+**This is not a revert.** The frontend tier was converted for the right reason
+and the question does not belong in it. The defect is that a good question left
+the product as a side effect of a correct change.
+
+**Value alone:** the security bank gains a defence-in-depth question that was
+already written and already good.
+
+**Acceptance Criteria:**
+- The question exists in a `security_questions` tier, in that bank's form
+- It keys a `strong` or `moderate` claim in `security.md`, or the ledger records
+  in `## Open gaps` why no claim reaches it
+- **Never delete an index** in the target file: a replacement goes at the same
+  position, and the displaced claim reference is cleared
+- Both gates for that bank report no unaccepted flag
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
 
 ### QUIZ-019 · Build DevOps & Cloud Quiz (domain + frontend)
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -3225,9 +3275,10 @@ database, consistent with E11.
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
-| QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | No        |
+| QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | Yes       |
 | QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
 | QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
 | QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
+| QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | No        |
