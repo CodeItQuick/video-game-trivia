@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile
+// Areas included: software_testing, security, system_design, agile, devops
 
 export type EvidenceGrade =
     | 'strong'
@@ -1058,6 +1058,68 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do toggles cost?": [
+        {
+            "area": "devops",
+            "claimId": "devops-17",
+            "claim": "Adopting feature toggles reduces average merge effort but increases the average total time needed to fix defects",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "How the adoption of feature toggles affects branch merges and defects in open-source projects?",
+                    "url": "https://consensus.app/papers/details/98842ce0b07d50d0994f9b9a602030e0/?utm_source=claude_desktop",
+                    "authors": "Eduardo Smil Prutchi et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 7,
+                    "title": "How the adoption of feature toggles correlates with branch merges and defects in open‐source projects?",
+                    "url": "https://consensus.app/papers/details/353450cd63665fbb9ed500eafce95539/?utm_source=claude_desktop",
+                    "authors": "Eduardo Smil Prutchi et al.",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-18",
+            "claim": "Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent",
+            "grade": "moderate",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Feature Toggles: Practitioner Practices and a Case Study",
+                    "url": "https://consensus.app/papers/details/b3f2d5f0090c5a12bb3de14281d80f78/?utm_source=claude_desktop",
+                    "authors": "Md Tajmilur Rahman et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 34,
+                    "title": "On the Removal of Feature Toggles",
+                    "url": "https://consensus.app/papers/details/d85f8ed9a0e35aae9f0742db9a59a1ca/?utm_source=claude_desktop",
+                    "authors": "J. Hoyos et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Feature Toggle Dynamics in Large-Scale Systems: Prevalence, Growth, Lifespan, and Benchmarking",
+                    "url": "https://consensus.app/papers/details/455d1b78018e5ffaa5c9dfba31864689/?utm_source=claude_desktop",
+                    "authors": "Xhevahire Tërnava",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Feature toggles as code: Heuristics and metrics for structuring feature toggles",
+                    "url": "https://consensus.app/papers/details/d38d5ae612e75616bf71d6155b751326/?utm_source=claude_desktop",
+                    "authors": "Rezvan Mahdavi-Hezaveh et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What do you need to know first?": [
         {
             "area": "software_testing",
@@ -1436,6 +1498,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does shortening it trade against?": [
+        {
+            "area": "devops",
+            "claimId": "devops-22",
+            "claim": "Reducing continuous-integration build duration and reducing build breakage can trade off against each other",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Studying the Interplay Between the Durations and Breakages of Continuous Integration Builds",
+                    "url": "https://consensus.app/papers/details/50cc2dc0ba10571fbadd04bdb6434e9b/?utm_source=claude_desktop",
+                    "authors": "T. A. Ghaleb et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 46,
+                    "title": "Uncovering the Benefits and Challenges of Continuous Integration Practices",
+                    "url": "https://consensus.app/papers/details/d8b765ef358f59708eee6a3a606ee9d9/?utm_source=claude_desktop",
+                    "authors": "Omar Elazhary et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does that budget miss?": [
         {
             "area": "system_design",
@@ -1712,6 +1799,59 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does the evidence report?": [
+        {
+            "area": "devops",
+            "claimId": "devops-02",
+            "claim": "Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Redefining Speed and Stability: A Meta Analysis of CI/CD Performance through DORA Metrics",
+                    "url": "https://consensus.app/papers/details/85b4f1c5b7a252599872cdfc13f78f24/?utm_source=claude_desktop",
+                    "authors": "Sugianto Universitas Jayabaya",
+                    "year": 2025
+                },
+                {
+                    "n": 18,
+                    "title": "Continuous Deployment at Facebook and OANDA",
+                    "url": "https://consensus.app/papers/details/f0fa2281285553bc801876a3b271eb81/?utm_source=claude_desktop",
+                    "authors": "T. Savor et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Continuous deployment of mobile software at facebook (showcase)",
+                    "url": "https://consensus.app/papers/details/42e1ade6041c5063889e72ddf94efcd5/?utm_source=claude_desktop",
+                    "authors": "Chuck Rossi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 20,
+                    "title": "On the importance of CI/CD practices for database applications",
+                    "url": "https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 21,
+                    "title": "Measuring the Benefits of CI/CD Practices for Database Application Development",
+                    "url": "https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 22,
+                    "title": "DevOps Capabilities, Practices, and Challenges: Insights from a Case Study",
+                    "url": "https://consensus.app/papers/details/d908285b5a2e53929c4c3ce19c57598d/?utm_source=claude_desktop",
+                    "authors": "Mali Senapathi et al.",
+                    "year": 2018
+                }
+            ]
         }
     ],
     "What does the evidence say about alternatives?": [
