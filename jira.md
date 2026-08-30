@@ -250,7 +250,9 @@ place at the end instead of split across two.
 - `autoAdvance` and `showTags` stay in `QuizDefinition` only if something still
   reads them. A field with the same value in all twelve definitions and one
   branch that always goes the same way is dead; delete both if so
-- The tag-badge block in `GamePlay.vue` goes with `showTags`
+- The tag-badge block in `GamePlay.vue` goes with `showTags`. **The `tags` on the
+  questions themselves stay.** Only the badges during play are going; statistics
+  already break down by tag, and E11's mastery map (QUIZ-076) is built on them
 - Tests asserting the removed banner or button are deleted, not adapted
 - `cd frontend && npm test -- --run && npx vue-tsc --noEmit`
 
