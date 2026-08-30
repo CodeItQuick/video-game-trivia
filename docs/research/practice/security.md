@@ -34,7 +34,7 @@ never be keyed.
 | security-11 | Code reviewers do raise security concerns across the great majority of coding weakness categories, so review is a viable security control and not only a quality one | moderate | — | [9][47] | — |
 | security-12 | A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation | moderate | — | [9][47] | — |
 | security-13 | Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review | moderate | — | [10][48] | — |
-| security-14 | Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models | moderate | — | [10] | — |
+| security-14 | Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models | moderate | — | [10] | `penetration_tester.ts#8:key` |
 | security-15 | Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes | moderate | — | [10] | `security_analyst.ts#10:key` |
 | security-16 | Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it | moderate | — | [5] | — |
 | security-17 | Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates | moderate | — | [13] | — |
@@ -55,26 +55,26 @@ never be keyed.
 | security-32 | Unusable password policies impose measurable productivity costs and drive users into insecure workarounds | strong | — | [27][44][45] | `security_analyst.ts#8:key` |
 | security-33 | Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn | moderate | — | [28] | — |
 | security-34 | Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code | strong | — | [30][31][32] | `security_analyst.ts#5:key` |
-| security-35 | Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50% | moderate | — | [32] | — |
+| security-35 | Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50% | moderate | — | [32] | `penetration_tester.ts#1:key` |
 | security-36 | Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review | moderate | — | [30][31] | — |
-| security-37 | False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost | moderate | — | [33][37] | — |
-| security-38 | Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains | moderate | — | [36] | — |
-| security-39 | Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone | moderate | — | [34] | — |
-| security-40 | Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings | moderate | — | [35][46] | — |
-| security-41 | No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness | strong | — | [48] | — |
-| security-42 | Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement | moderate | — | [49] | — |
+| security-37 | False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost | moderate | — | [33][37] | `penetration_tester.ts#2:key` |
+| security-38 | Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains | moderate | — | [36] | `penetration_tester.ts#3:key` |
+| security-39 | Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone | moderate | — | [34] | `penetration_tester.ts#4:key` |
+| security-40 | Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings | moderate | — | [35][46] | `penetration_tester.ts#5:key` |
+| security-41 | No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness | strong | — | [48] | `penetration_tester.ts#9:key` |
+| security-42 | Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement | moderate | — | [49] | `penetration_tester.ts#6:key` |
 | security-43 | Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so | moderate | — | [50] | — |
-| security-44 | No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review | moderate | — | [51] | — |
+| security-44 | No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review | moderate | — | [51] | `penetration_tester.ts#7:key` |
 | security-45 | Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it | moderate | — | [47] | — |
-| security-46 | Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed | moderate | — | [52] | — |
+| security-46 | Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed | moderate | — | [52] | `penetration_tester.ts#10:key` |
 | security-47 | The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority | moderate | — | [53] | — |
 | security-48 | General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead | moderate | — | [54] | — |
 | security-49 | Requiring users to change their passwords periodically improves account security | folklore | — |  | `security_analyst.ts#1:distractor` |
 | security-50 | Passing a security compliance audit means the system is secure | folklore | — |  | `security_analyst.ts#4:distractor` |
 | security-51 | Security awareness training changes what employees actually do, not only what they know | folklore | — |  | `security_analyst.ts#3:distractor` |
 | security-52 | A clean static analysis run means the code has no security vulnerabilities | folklore | — |  | `security_analyst.ts#5:distractor` |
-| security-53 | Putting more reviewers on a change catches more security defects | folklore | — |  | — |
-| security-54 | Threat modelling has been shown to reduce vulnerabilities in shipped software | folklore | — |  | — |
+| security-53 | Putting more reviewers on a change catches more security defects | folklore | — |  | `penetration_tester.ts#6:distractor` |
+| security-54 | Threat modelling has been shown to reduce vulnerabilities in shipped software | folklore | — |  | `penetration_tester.ts#9:distractor` |
 | security-55 | Character-class complexity rules produce stronger passwords than length requirements do | folklore | — |  | `security_analyst.ts#2:distractor` |
 
 ## Research log

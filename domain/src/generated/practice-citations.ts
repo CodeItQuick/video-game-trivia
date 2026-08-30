@@ -84,6 +84,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How long does one alarm take?": [
+        {
+            "area": "security",
+            "claimId": "security-37",
+            "claim": "False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Reducing False Positives in Static Bug Detection with LLMs: An Empirical Study in Industry",
+                    "url": "https://consensus.app/papers/details/55adca2d59fc54fa81e92099ec30fcea/?utm_source=claude_desktop",
+                    "authors": "Xueying Du et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 37,
+                    "title": "Mitigating False Positive Static Analysis Warnings: Progress, Challenges, and Opportunities",
+                    "url": "https://consensus.app/papers/details/1255de1af4575f33a42c1789e476740a/?utm_source=claude_desktop",
+                    "authors": "Zhaoqiang Guo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How many JUnit test classes carry at least one smell?": [
         {
             "area": "software_testing",
@@ -163,6 +188,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How often does the warning describe it?": [
+        {
+            "area": "security",
+            "claimId": "security-38",
+            "claim": "Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "An Empirical Study of Static Analysis Tools for Secure Code Review",
+                    "url": "https://consensus.app/papers/details/3d2ace70aa3d507eb2c93d78e4904842/?utm_source=claude_desktop",
+                    "authors": "Wachiraphan Charoenwet et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How should you pick the ten?": [
         {
             "area": "software_testing",
@@ -229,6 +272,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What actually raises detection eightfold?": [
+        {
+            "area": "security",
+            "claimId": "security-42",
+            "claim": "Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Less is More: Supporting Developers in Vulnerability Detection during Code Review",
+                    "url": "https://consensus.app/papers/details/2cc85dc537625b55892839147a065072/?utm_source=claude_desktop",
+                    "authors": "Larissa Braz et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-53",
+            "claim": "Putting more reviewers on a change catches more security defects",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What change strengthens passwords most?": [
         {
             "area": "security",
@@ -283,6 +352,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f54731c50c345430bd1ca2be92a85f14/?utm_source=claude_desktop",
                     "authors": "Jianyi Zhou et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did controlled review experiments show?": [
+        {
+            "area": "security",
+            "claimId": "security-44",
+            "claim": "No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "An Empirical Study on the Effectiveness of Security Code Review",
+                    "url": "https://consensus.app/papers/details/402474bfff965e1c8e1af2eebaf31c39/?utm_source=claude_desktop",
+                    "authors": "A. Edmundson et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What did head-to-head evaluation find?": [
+        {
+            "area": "security",
+            "claimId": "security-35",
+            "claim": "Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50%",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "On the capability of static code analysis to detect security vulnerabilities",
+                    "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
+                    "authors": "K. Goseva-Popstojanova et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -709,6 +814,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does the evidence base contain?": [
+        {
+            "area": "security",
+            "claimId": "security-41",
+            "claim": "No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Multivocal Literature Review on the Effectiveness of Security Threat Modeling",
+                    "url": "https://consensus.app/papers/details/2ac266a09c515457ade3405a67d8a294/?utm_source=claude_desktop",
+                    "authors": "Anh-Duy Tran et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "security",
+            "claimId": "security-54",
+            "claim": "Threat modelling has been shown to reduce vulnerabilities in shipped software",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does verifying it require?": [
         {
             "area": "software_testing",
@@ -820,6 +951,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
                     "authors": "Gordon Fraser et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What happens to false positives?": [
+        {
+            "area": "security",
+            "claimId": "security-40",
+            "claim": "Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Comparison of Static Application Security Testing Tools and Large Language Models for Repo-level Vulnerability Detection",
+                    "url": "https://consensus.app/papers/details/fe8b4a17a0965054aa335e67866cab8b/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Large Language Models Versus Static Code Analysis Tools: A Systematic Benchmark for Vulnerability Detection",
+                    "url": "https://consensus.app/papers/details/898b91f3d86f577b964417ea163f6ed7/?utm_source=claude_desktop",
+                    "authors": "Damian Gnieciak et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -1072,6 +1228,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What raises detection most?": [
+        {
+            "area": "security",
+            "claimId": "security-39",
+            "claim": "Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "On Combining Static, Dynamic and Interactive Analysis Security Testing Tools to Improve OWASP Top Ten Security Vulnerability Detection in Web Applications",
+                    "url": "https://consensus.app/papers/details/3468d12429bb5289aa91c09bd2210d6c/?utm_source=claude_desktop",
+                    "authors": "Francesc Mateo Tudela et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What removes the coupling?": [
         {
             "area": "software_testing",
@@ -1222,6 +1396,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does detection actually concentrate?": [
+        {
+            "area": "security",
+            "claimId": "security-14",
+            "claim": "Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "An Empirical Study of Security Smells in Python Applications: Identification, Impact, and Mitigation Practices",
+                    "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
+                    "authors": "R. Almutairi et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where should you look first?": [
         {
             "area": "software_testing",
@@ -1288,6 +1480,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which changes carry most risk?": [
+        {
+            "area": "security",
+            "claimId": "security-46",
+            "claim": "Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Identifying the characteristics of vulnerable code changes: an empirical study",
+                    "url": "https://consensus.app/papers/details/024a7f2592fd58ff9afd1b41aba2260d/?utm_source=claude_desktop",
+                    "authors": "A. Bosu et al.",
+                    "year": 2014
+                }
+            ]
         }
     ],
     "Which characteristic correlates most strongly?": [
