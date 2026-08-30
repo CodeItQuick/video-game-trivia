@@ -685,7 +685,13 @@ end, so its diff can be reviewed.
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped, reopened, and closed again 2026-08-30.** The bank shipped long ago and
+was reopened because seven questions carried a single tag against its own two-tag
+criterion. QUIZ-064 replaced all 40 questions and every one now carries two tags,
+so the criterion is met and `validate-quiz.mjs` reports `PASS system-design`.
+Verified against the code, not against the commit that closed QUIZ-064.
 
 Questions covering: distributed systems, CAP theorem, database selection, caching strategies, API design, scalability patterns, load balancing, microservices vs monolith trade-offs.
 
@@ -1272,8 +1278,17 @@ likely to be a test that was always unsound than a rewrite that went wrong.
 ---
 
 ### QUIZ-092 · Open a security evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Blocks:** QUIZ-063
+
+**Shipped 2026-08-30**, two passes, commits `b4fc4c3` and `48e54c6`.
+`docs/research/practice/security.md` is at L2 with 55 claims: 9 strong, 38
+moderate, 1 contested, 7 folklore. `evidence-based-practice-questions` Scope
+lists `security` with all four tiers.
+
+**Marked done late.** QUIZ-063 was closed on the strength of it and this ticket
+was left open, which is the drift `maintaining-the-backlog` exists to catch:
+the work was verified against the ledger file, not against this row.
 
 **Decided 2026-08-30**, resolving the security half of QUIZ-071. Security is the
 one of those three areas where the evidence apparatus earns its place: password
@@ -2534,7 +2549,7 @@ database, consistent with E11.
 | QUIZ-007 | Add server-side session TTL / cleanup | E2 Tech Debt | P2 | Yes       |
 | QUIZ-008 | Clean up dead code in `game-runner.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-009 | Extract questioner factory from `game.ts` | E2 Tech Debt | P3 | Yes       |
-| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | No        |
+| QUIZ-010 | Author System Design question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-011 | Author DevOps & Cloud question bank | E3 Question Banks | P1 | Yes       |
 | QUIZ-012 | Author Agile & Team Practices question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-013 | Author Security Awareness question bank | E3 Question Banks | P2 | Yes       |
@@ -2616,7 +2631,7 @@ database, consistent with E11.
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
-| QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
+| QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
