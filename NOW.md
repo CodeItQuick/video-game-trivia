@@ -2,9 +2,9 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** finish E3. Ready now: QUIZ-067 (code quality bank, ledger graded) and QUIZ-070 (agile citations). Then QUIZ-097 unblocks QUIZ-069, and QUIZ-093 unblocks QUIZ-066. QUIZ-072 (dev bank) last.
+**Next:** QUIZ-099, the name-entry 404. Every bank is now converted and no player can reach one. E3 is complete; QUIZ-106 is the next content defect.
 
-**Then:** E11 replayability from QUIZ-074. The remaining bank tickets (QUIZ-065 to QUIZ-070) can ride alongside.
+**Then:** E11 replayability from QUIZ-074. QUIZ-099 (name entry 404s on the deployed site) outranks it: the product is unusable until that is fixed.
 
 **On the radar:** QUIZ-027 (Neon) when a service is worth selling; until then E11 assumes no durable store. QUIZ-051 before the next Likert quiz.
 

@@ -10,6 +10,7 @@ import { DSAQuestioner } from '../src/dsa-questioner.js';
 
 import { FrontendQuestioner } from '../src/frontend-questioner.js';
 import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
+import { CleanCodeBookQuestioner } from '../src/clean-code-book-questioner.js';
 import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
 import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
 import { LeadershipQuestioner } from '../src/leadership-questioner.js';
@@ -108,6 +109,16 @@ describe('QuestionerFactory', () => {
 
     it('code-quality questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('code-quality');
+        expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates a CleanCodeBookQuestioner for clean-code-book type', () => {
+        const q = QuestionerFactory.create('clean-code-book');
+        expect(q).toBeInstanceOf(CleanCodeBookQuestioner);
+    });
+
+    it('clean-code-book questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('clean-code-book');
         expect(q.totalQuestionsNeeded).toBe(10);
     });
 

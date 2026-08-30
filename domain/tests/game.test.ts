@@ -625,12 +625,24 @@ describe('Game personality passthroughs', () => {
         expect(new Game(new MBTIQuestioner(), new ConsoleWrapper()).getTotalQuestionsNeeded()).to.eq(24);
     });
 
-    it('reports an empty setup for a bank that keeps the scenario in the stem', () => {
-        const game = new Game(new Questioner(), new ConsoleWrapper());
-        game.add("Chet");
-        game.askQuestion();
+    // Was asserted against the developer bank, which had no setups until
+    // QUIZ-100 added them. That made the test a record of one bank's shape
+    // rather than of the fallback, so it failed the moment the bank was
+    // brought up to standard. The contract is the default on Question.
+    it('reports an empty setup for a question that carries none', () => {
+        const answers: [string, string, string, string, string, string] =
+            ['a', 'b', 'c', 'd', 'e', 'f'];
+        const noSetup = new Question('Stem carrying its own scenario.', answers, 100, ['Tag']);
 
-        expect(game.getCurrentQuestionSetup()).to.eq('');
-        expect(game.getCurrentQuestionTags().length).to.be.greaterThan(0);
+        expect(noSetup.setup()).to.eq('');
+        expect(noSetup.tags().length).to.be.greaterThan(0);
+    });
+
+    it('reports the setup for a question that carries one', () => {
+        const answers: [string, string, string, string, string, string] =
+            ['a', 'b', 'c', 'd', 'e', 'f'];
+        const withSetup = new Question('What now?', answers, 100, ['Tag'], '', [], 'The scenario.');
+
+        expect(withSetup.setup()).to.eq('The scenario.');
     });
 });

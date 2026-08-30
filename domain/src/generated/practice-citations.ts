@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, dsa
 
 export type EvidenceGrade =
     | 'strong'
@@ -54,6 +54,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5e50db105dda5d06884bb5632264ee61/?utm_source=claude_desktop",
                     "authors": "Irwin Kwan et al.",
                     "year": 2011
+                }
+            ]
+        }
+    ],
+    "How common is that disagreement?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-04",
+            "claim": "WCAG conformance is hard to apply consistently even for trained evaluators: 65% of success criteria fail to reach 80% inter-rater agreement, and 86% are judged not correctly addressed by automatic tools",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "The use of WCAG and automatic tools by computer science students: a case study evaluating MOOC accessibility",
+                    "url": "https://consensus.app/papers/details/f0cce08484115e45b70dc248cf1cbc47/?utm_source=claude_desktop",
+                    "authors": "Francisco Iniesto et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -146,6 +164,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How do naming flaws relate to warnings?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-24",
+            "claim": "Identifier naming flaws are statistically associated with static-analysis-detected code quality issues at both class and method granularity",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Relating Identifier Naming Flaws and Code Quality: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/d97e9c5c7179566cba1e8b89a1d68a50/?utm_source=claude_desktop",
+                    "authors": "Simon Butler et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
     "How do their change patterns differ?": [
         {
             "area": "system_design",
@@ -178,6 +214,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
                     "authors": "John Klein et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "How is that possible?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-08",
+            "claim": "Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Measuring the Quality of Experience of Web users",
+                    "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/?utm_source=claude_desktop",
+                    "authors": "E. Bocchi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 42,
+                    "title": "Perceived Performance of Top Retail Webpages In the Wild: Insights from Large-scale Crowdsourcing of Above-the-Fold QoE",
+                    "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
+                    "authors": "Qingzhu Gao et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -312,6 +373,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How much does being watched cost?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-14",
+            "claim": "Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Does stress impact technical interview performance?",
+                    "url": "https://consensus.app/papers/details/e5d99377a82c56179aecb37892c5fb58/?utm_source=claude_desktop",
+                    "authors": "Mahnaz Behroozi et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How much faster are full words read?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-23",
+            "claim": "Full-word identifier names are comprehended faster and more accurately than single letters or abbreviations, with the gap largest on tasks requiring semantic understanding",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 29,
+                    "title": "Descriptive Compound Identifier Names Improve Source Code Comprehension",
+                    "url": "https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop",
+                    "authors": "Andrea Schankin et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 30,
+                    "title": "Effective identifier names for comprehension and memory",
+                    "url": "https://consensus.app/papers/details/858e3e0adeac57c2a339aeb562f5a3fe/?utm_source=claude_desktop",
+                    "authors": "Dawn J Lawrie et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 43,
+                    "title": "An eye tracking study assessing source code readability rules for program comprehension",
+                    "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
+                    "authors": "Kang-il Park et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "How much throughput does that cost?": [
         {
             "area": "system_design",
@@ -387,6 +505,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What actually carries the benefit?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-07",
+            "claim": "The benefits attributed to TDD come from fine-grained, uniform development cycles rather than from the test-first ordering itself",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What actually predicted performance?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-16",
+            "claim": "Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "A theory on individual characteristics of successful coding challenge solvers",
+                    "url": "https://consensus.app/papers/details/85708489ef075c5aa489d16b7637d577/?utm_source=claude_desktop",
+                    "authors": "Marvin Wyrich et al.",
+                    "year": 2019
+                }
+            ]
         }
     ],
     "What actually predicted the quality gains?": [
@@ -479,6 +633,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0b998031fef7528c816de75168fdbf49/?utm_source=claude_desktop",
                     "authors": "M. Kuhrmann et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What can an alternative library save?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-21",
+            "claim": "Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Empirical Study of Usage and Performance of Java Collections",
+                    "url": "https://consensus.app/papers/details/9ba440d6d90e57e2945604ed57d59a89/?utm_source=claude_desktop",
+                    "authors": "D. Costa et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -603,6 +775,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did causal work measure?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-19",
+            "claim": "Code smells in web applications do contribute causally to issues, bugs and time-to-release, but the contribution is between 10% and 20%: real and statistically detectable rather than dominant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Causal inference of server- and client-side code smells in web apps evolution",
+                    "url": "https://consensus.app/papers/details/cf3e7a4d4038578c82f328509eea1cb6/?utm_source=claude_desktop",
+                    "authors": "Américo Rio et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did Chromium data show?": [
         {
             "area": "security",
@@ -679,6 +869,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5721a25571e4500b80e91afe6304b9d0/?utm_source=claude_desktop",
                     "authors": "K. Goseva-Popstojanova et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did industrial case studies find?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-22",
+            "claim": "In real industrial development projects pair programming did not consistently deliver the quality or productivity benefits reported in the experimental literature",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "A multiple case study on the impact of pair programming on product quality",
+                    "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
+                    "authors": "H. Hulkko et al.",
+                    "year": 2005
+                }
+            ]
+        }
+    ],
+    "What did interviews with practitioners find?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-35",
+            "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Developers talking about code quality",
+                    "url": "https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "\"I know it when I see it\" Perceptions of Code Quality: ITiCSE '17 Working Group Report",
+                    "url": "https://consensus.app/papers/details/769776da036e5a9ea72bd27c861c8ae7/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 53,
+                    "title": "How have views on Software Quality differed over time? Research and practice viewpoints",
+                    "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
+                    "authors": "Ifeanyi G. Ndukwe et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -906,6 +1146,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do developers report it carries?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-19",
+            "claim": "Developers perceive refactoring as carrying substantial cost and risk, and its measured benefit is multi-dimensional, reduced inter-module dependencies and complexity alongside increased size",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "An Empirical Study of Refactoring Challenges and Benefits at Microsoft",
+                    "url": "https://consensus.app/papers/details/f130b13f890c5ce7a51f195a1e1887d2/?utm_source=claude_desktop",
+                    "authors": "Miryung Kim et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What do industrial systems show?": [
         {
             "area": "system_design",
@@ -963,6 +1221,75 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do measurements usually favour?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-27",
+            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-25",
+            "claim": "A linked list is the right structure when insertion and deletion are frequent",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 32,
+                    "title": "Making Pointer-Based Data Structures Cache Conscious",
+                    "url": "https://consensus.app/papers/details/d57d3b9f4b12551fbb7bab5f15b07fed/?utm_source=claude_desktop",
+                    "authors": "Trishul M. Chilimbi et al.",
+                    "year": 2000
+                }
+            ]
         }
     ],
     "What do practitioners report instead?": [
@@ -1054,6 +1381,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
                     "authors": "M. Fazzini et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do the measurements show?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-15",
+            "claim": "Refactoring does not uniformly improve quality: individual refactoring scenarios have opposite effects on different internal and external quality attributes",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Empirical Evaluation of the Impact of Object-Oriented Code Refactoring on Quality Attributes: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/1f5dfb2166375415b9fb8263dac30d80/?utm_source=claude_desktop",
+                    "authors": "Jehad Al Dallal et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 20,
+                    "title": "Empirical investigation of refactoring effect on software quality",
+                    "url": "https://consensus.app/papers/details/49f0facf46f35d9cb66030cde48c4617/?utm_source=claude_desktop",
+                    "authors": "M. Alshayeb",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What do those predict about code smells?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-05",
+            "claim": "Code review process smells (LGTM reviews, review buddies, sleeping reviews, large changesets) show little to no correlation with the level of code smells in the reviewed code",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Do code reviews lead to fewer code smells?",
+                    "url": "https://consensus.app/papers/details/1272c90389605ac9b43b467236179a97/?utm_source=claude_desktop",
+                    "authors": "Erdem Tuna et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Towards a taxonomy of code review smells",
+                    "url": "https://consensus.app/papers/details/0e04af9fc639529eab9f917849ad5cfb/?utm_source=claude_desktop",
+                    "authors": "Emre Dogan et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1151,6 +1528,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does a per-smell count miss?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-12",
+            "claim": "Interactions between co-located and coupled code smells degrade maintainability beyond the effect of the individual smells",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Exploring the impact of inter-smell relations on software maintainability: An empirical study",
+                    "url": "https://consensus.app/papers/details/f02b16619a32570b858a351e75199cff/?utm_source=claude_desktop",
+                    "authors": "A. Yamashita et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What does a realistic sequence change?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-24",
+            "claim": "Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                }
+            ]
         }
     ],
     "What does a WIP limit do?": [
@@ -1369,6 +1782,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does flattening measurably improve?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-32",
+            "claim": "Minimising nesting reduces the time spent reading code and raises the reader's confidence in their understanding",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "An eye tracking study assessing source code readability rules for program comprehension",
+                    "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
+                    "authors": "Kang-il Park et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 44,
+                    "title": "An Empirical Study Assessing Source Code Readability in Comprehension",
+                    "url": "https://consensus.app/papers/details/daf3cb306ec3520eaf1b1a7fb3b93f1c/?utm_source=claude_desktop",
+                    "authors": "John Johnson et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What does holding them not guarantee?": [
         {
             "area": "agile",
@@ -1548,6 +1986,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does sustained refactoring do?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-16",
+            "claim": "A sustained refactoring period significantly improves maintainability even though single refactorings make little difference and sometimes decrease it",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Empirical study on refactoring large-scale industrial systems and its effects on maintainability",
+                    "url": "https://consensus.app/papers/details/92a404a7008a516b94d124498e86c0ab/?utm_source=claude_desktop",
+                    "authors": "Gábor Szoke et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that assumption miss?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-14",
+            "claim": "The effect of delay is moderated rather than uniform: familiarity with the site, site breadth, task type and device all change how much a given delay costs",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "On Latency of E-Commerce Platforms",
+                    "url": "https://consensus.app/papers/details/d33d9550af3d562ba2bbe4ceb8e2834a/?utm_source=claude_desktop",
+                    "authors": "Marcus Basalla et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 23,
+                    "title": "Web Site Delays: How Tolerant are Users?",
+                    "url": "https://consensus.app/papers/details/ee7d76e7deae537ba3425bcd983e26cb/?utm_source=claude_desktop",
+                    "authors": "D. Galletta et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 24,
+                    "title": "When the Wait Isn't So Bad: The Interacting Effects of Website Delay, Familiarity, and Breadth",
+                    "url": "https://consensus.app/papers/details/e0074f584683575588096b4a652361a2/?utm_source=claude_desktop",
+                    "authors": "D. Galletta et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
     "What does that budget miss?": [
         {
             "area": "system_design",
@@ -1710,6 +2198,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that rating fail to predict?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-30",
+            "claim": "Self-rated experience does not correlate with actual performance on comprehension tasks, although confidence in a specific answer does track its correctness",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Reliability of self-rated experience and confidence as predictors for student performance in software engineering",
+                    "url": "https://consensus.app/papers/details/7ee6fbc57b3f5921916c99a1ee46d96f/?utm_source=claude_desktop",
+                    "authors": "Marian Daun et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does that suite look like six months on?": [
         {
             "area": "software_testing",
@@ -1780,6 +2286,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does the B-tree win?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-27",
+            "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 31,
+                    "title": "Lists revisited: Cache-conscious STL lists",
+                    "url": "https://consensus.app/papers/details/a66e986a9bea501e99f2b072fc83394c/?utm_source=claude_desktop",
+                    "authors": "Leonor Frias et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-28",
+            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                },
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                }
+            ]
         }
     ],
     "What does the comparison evidence show?": [
@@ -1948,6 +2530,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence require?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-28",
+            "claim": "There is no universal quality model: the design-measure-to-fault-proneness relationship holds in broad shape across systems but must be calibrated locally",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "Replicated Case Studies for Investigating Quality Factors in Object-Oriented Designs",
+                    "url": "https://consensus.app/papers/details/cfe782ff77315986af5f80bb817e78dc/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
     "What does the evidence say about alternatives?": [
         {
             "area": "agile",
@@ -2005,6 +2605,61 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the lab score prove?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-09",
+            "claim": "Quality-of-experience metrics designed for desktop do not transfer to mobile: metrics focusing on fast initiation or fast completion of page load fail to estimate actual experience, and measuring only the above-the-fold area is insufficient",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "WebMythBusters: An In-depth Study of Mobile Web Experience",
+                    "url": "https://consensus.app/papers/details/4df0385fed2c5bf981a6bc77e17fe289/?utm_source=claude_desktop",
+                    "authors": "Seonghoon Park et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-29",
+            "claim": "A high lab performance score means users experience the page as fast",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Measuring the Quality of Experience of Web users",
+                    "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/?utm_source=claude_desktop",
+                    "authors": "E. Bocchi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 13,
+                    "title": "WebMythBusters: An In-depth Study of Mobile Web Experience",
+                    "url": "https://consensus.app/papers/details/4df0385fed2c5bf981a6bc77e17fe289/?utm_source=claude_desktop",
+                    "authors": "Seonghoon Park et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 14,
+                    "title": "Beyond First Impressions: Estimating Quality of Experience for Interactive Web Applications",
+                    "url": "https://consensus.app/papers/details/d1d8d5e60bb75dc89f7265aacd05fea0/?utm_source=claude_desktop",
+                    "authors": "Hamed Z. Jahromi et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 42,
+                    "title": "Perceived Performance of Top Retail Webpages In the Wild: Insights from Large-scale Crowdsourcing of Above-the-Fold QoE",
+                    "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
+                    "authors": "Qingzhu Gao et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does the literature offer?": [
         {
             "area": "system_design",
@@ -2033,6 +2688,93 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
                     "authors": "Ana C. Martínez Saucedo et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the overlay reliably fix?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-22",
+            "claim": "Overlays do reliably fix a narrow class of failures, principally missing alt text and unlabelled form fields",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Evaluating AI-Powered Website Accessibility Overlays",
+                    "url": "https://consensus.app/papers/details/25fff7ed78cb5829a3049d9c8852e3a0/?utm_source=claude_desktop",
+                    "authors": "Parker Hartman et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 34,
+                    "title": "Overlay Tools as a Support for Accessible Websites - Possibilities and Limitations",
+                    "url": "https://consensus.app/papers/details/df82607173415fbe9093bbd25e5c2c2c/?utm_source=claude_desktop",
+                    "authors": "Niklas Egger et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 35,
+                    "title": "Future Imperfect? Evaluating Whether AI-Powered Web Accessibility Overlays are Worth the Hype",
+                    "url": "https://consensus.app/papers/details/73ff998180175a0b9d6d7349ecd11b2c/?utm_source=claude_desktop",
+                    "authors": "Parker Hartman et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-21",
+            "claim": "Installing an accessibility overlay widget makes a site conformant and removes the legal exposure of an inaccessible site",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Evaluating AI-Powered Website Accessibility Overlays",
+                    "url": "https://consensus.app/papers/details/25fff7ed78cb5829a3049d9c8852e3a0/?utm_source=claude_desktop",
+                    "authors": "Parker Hartman et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 33,
+                    "title": "The Promise and Pitfalls of Web Accessibility Overlays for Blind and Low Vision Users",
+                    "url": "https://consensus.app/papers/details/5ab53188049a59aabe634681fab211d3/?utm_source=claude_desktop",
+                    "authors": "Tlamelo Makati et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 34,
+                    "title": "Overlay Tools as a Support for Accessible Websites - Possibilities and Limitations",
+                    "url": "https://consensus.app/papers/details/df82607173415fbe9093bbd25e5c2c2c/?utm_source=claude_desktop",
+                    "authors": "Niklas Egger et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 35,
+                    "title": "Future Imperfect? Evaluating Whether AI-Powered Web Accessibility Overlays are Worth the Hype",
+                    "url": "https://consensus.app/papers/details/73ff998180175a0b9d6d7349ecd11b2c/?utm_source=claude_desktop",
+                    "authors": "Parker Hartman et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the review report?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-07",
+            "claim": "Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "What Does Literature Tell Us About Recursion?",
+                    "url": "https://consensus.app/papers/details/f3e2e876b99e56e0853cdc84e6b37fa1/?utm_source=claude_desktop",
+                    "authors": "S. Mackay",
+                    "year": 2022
                 }
             ]
         }
@@ -2113,6 +2855,74 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What effect on external quality?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-06",
+            "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 9,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 10,
+                    "title": "Considering rigor and relevance when evaluating test driven development: A systematic review",
+                    "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
+                    "authors": "Hussan Munir et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What else does low review coverage predict?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-03",
+            "claim": "Components with low review coverage or low review participation are more prone to design anti-patterns, not only to post-release defects",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Do code review practices impact design quality? A case study of the Qt, VTK, and ITK projects",
+                    "url": "https://consensus.app/papers/details/50e4c7390df25709a5770a6b29a43a96/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Morales et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What explained the difference best?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-09",
+            "claim": "The task being developed determines external quality in TDD experiments more than the development approach does",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What explains the green result?": [
         {
             "area": "software_testing",
@@ -2141,6 +2951,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
                     "authors": "Negar Hashemi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What finds the rest?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-23",
+            "claim": "Automated evaluation covers under 40% of accessibility problem types on websites and under 20% on mobile apps, and a significant share of real problems are found only by testing with disabled users",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "A Systematic Mapping of Accessibility Problems Encountered on Websites and Mobile Apps: A Comparison Between Automated Tests, Manual Inspections and User Evaluations",
+                    "url": "https://consensus.app/papers/details/043d243f5be259b099458e8b7e4354c2/?utm_source=claude_desktop",
+                    "authors": "D. A. Mateus et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -2284,6 +3112,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to inheritance measures?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-27",
+            "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "A Validation of Object-Oriented Design Metrics as Quality Indicators",
+                    "url": "https://consensus.app/papers/details/361ab63e9f255f1c86421ea6335a7cbd/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 36,
+                    "title": "A comprehensive empirical validation of design measures for object-oriented systems",
+                    "url": "https://consensus.app/papers/details/8cfdd722eb765898901e883de23b0e7d/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 37,
+                    "title": "A Validation of Object-oriented Metrics",
+                    "url": "https://consensus.app/papers/details/59514cc14cde5ac09af803e779098516/?utm_source=claude_desktop",
+                    "authors": "K. Emam et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 38,
+                    "title": "A Systematic Review of the Empirical Validation of Object-Oriented Metrics towards Fault-proneness Prediction",
+                    "url": "https://consensus.app/papers/details/4d0b98cc08335a5fb70b42079c660c46/?utm_source=claude_desktop",
+                    "authors": "Bassey Isong et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 61,
+                    "title": "Empirical evidence on the link between object-oriented measures and external quality attributes: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop",
+                    "authors": "Ronald Jabangwe et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What happens to refactored classes?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-18",
+            "claim": "Refactored classes are significantly less fault-prone during and after the refactoring period, and less change-prone afterwards, than comparable non-refactored classes",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "The effect of refactoring on change and fault-proneness in commercial C# software",
+                    "url": "https://consensus.app/papers/details/739e869c53ac573b84841cd770842999/?utm_source=claude_desktop",
+                    "authors": "Matt Gatrell et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What happens to the cost?": [
         {
             "area": "system_design",
@@ -2305,6 +3197,106 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
                     "authors": "Saulo Ferreira et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happens to total effort?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-20",
+            "claim": "Pair programming has a small positive overall effect on quality, a medium positive effect on duration, and a medium negative effect on effort",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "The effectiveness of pair programming: A meta-analysis",
+                    "url": "https://consensus.app/papers/details/1b2f19124125581a961cd1977bf0bf58/?utm_source=claude_desktop",
+                    "authors": "J. Hannay et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What has controlled experiment actually shown?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-36",
+            "claim": "Applying object-oriented quality design guidelines improves the maintainability of designs",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "A Controlled Experiment for Evaluating Quality Guidelines on the Maintainability of Object-Oriented Designs",
+                    "url": "https://consensus.app/papers/details/fb07591e80b75d7eab2d8923db1bbe97/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 2001
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-37",
+            "claim": "The SOLID principles specifically improve maintainability and scalability",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Effect of SOLID Design Principles on Quality of Software: An Empirical Assessment",
+                    "url": "https://consensus.app/papers/details/ebe25a215d2f52bab6d6e343998b5b84/?utm_source=claude_desktop",
+                    "authors": "Syed Harmeet Singh et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-38",
+            "claim": "Using GoF design patterns improves software quality",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study on Maintainability Index of Software Design Patterns",
+                    "url": "https://consensus.app/papers/details/e92e48e470f95dd4a977392b02dabcff/?utm_source=claude_desktop",
+                    "authors": "Mahmoud O. Elish",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is measurably different about it?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-10",
+            "claim": "Classes containing code smells are more change-prone and more fault-prone than smell-free classes",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "On the diffuseness and the impact on maintainability of code smells: a large scale empirical investigation",
+                    "url": "https://consensus.app/papers/details/b97c49bb00f15324a32d61b65fb195e6/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 14,
+                    "title": "An Exploratory Study of the Impact of Code Smells on Software Change-proneness",
+                    "url": "https://consensus.app/papers/details/a11f93389c3e5db498861f5206be1676/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2009
                 }
             ]
         }
@@ -2475,6 +3467,45 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the right next step?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-02",
+            "claim": "Different automated accessibility tools return materially different results for the same page, and a combination of tools reaches higher coverage than any one of them",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Towards Automated Web Accessibility Evaluation: A Comparative Study",
+                    "url": "https://consensus.app/papers/details/50bea2267aff554191f2c2b6f82bc738/?utm_source=claude_desktop",
+                    "authors": "Siddikjon Gaibullojonovich Abduganiev",
+                    "year": 2017
+                },
+                {
+                    "n": 6,
+                    "title": "Comparison of Online Accessibility Evaluation Tools: An Analysis of Tool Effectiveness",
+                    "url": "https://consensus.app/papers/details/7550ee6b08af5d54baeddae3d1105ef6/?utm_source=claude_desktop",
+                    "authors": "Rita Ismailova et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 7,
+                    "title": "Comparing ten WCAG tools for accessibility evaluation of websites",
+                    "url": "https://consensus.app/papers/details/392f43752f8d5ddea8bcff53359be815/?utm_source=claude_desktop",
+                    "authors": "Shashank Kumar et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 10,
+                    "title": "The use of WCAG and automatic tools by computer science students: a case study evaluating MOOC accessibility",
+                    "url": "https://consensus.app/papers/details/f0cce08484115e45b70dc248cf1cbc47/?utm_source=claude_desktop",
+                    "authors": "Francisco Iniesto et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2740,6 +3771,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most likely differs?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-23",
+            "claim": "Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What most likely explains it?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-17",
+            "claim": "Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "The Tech-Talk Balance: What Technical Interviewers Expect from Technical Candidates",
+                    "url": "https://consensus.app/papers/details/7372e4e4dad15d798434e48981393710/?utm_source=claude_desktop",
+                    "authors": "Denae Ford et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What most predicts transformation success?": [
         {
             "area": "agile",
@@ -2790,6 +3857,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f7ea4b9a6f2a5a0f8a86ab7373df3aa0/?utm_source=claude_desktop",
                     "authors": "Charles Weir et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What outcome do developers actually report?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-04",
+            "claim": "Defect-finding is the stated motivation for code review, but the outcomes developers actually realise are dominated by knowledge transfer, team awareness and generation of alternative solutions",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 57,
+                    "title": "Process Aspects and Social Dynamics of Contemporary Code Review: Insights from Open Source Development and Industrial Practice at Microsoft",
+                    "url": "https://consensus.app/papers/details/752cda1dcba25c619b0afca4752a5649/?utm_source=claude_desktop",
+                    "authors": "A. Bosu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What predicts job performance best?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-29",
+            "claim": "General mental ability is the strongest single predictor of job performance for entry-level jobs, with mean validity around .53, and work sample tests are slightly higher at .54 for selection on current performance",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Validity and Utility of Alternative Predictors of Job Performance",
+                    "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
+                    "authors": "J. Hunter et al.",
+                    "year": 1984
                 }
             ]
         }
@@ -2972,6 +4082,168 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What rose alongside the speed?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-29",
+            "claim": "AI-assisted code generation reduces development time while raising defect density and cyclomatic complexity relative to manual implementation",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Vibe Coding and its Quality Implication: An Empirical Study of AI-Native Development Practices on Software Reliability",
+                    "url": "https://consensus.app/papers/details/cdd6e65038555f2cb99f0ed56191ebb8/?utm_source=claude_desktop",
+                    "authors": "Somasundaraprabhu Suryanarayanan",
+                    "year": 2026
+                },
+                {
+                    "n": 41,
+                    "title": "Is GitHub Copilot a Substitute for Human Pair-programming? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3902cb4af62d57c2b4293606f7628304/?utm_source=claude_desktop",
+                    "authors": "Saki Imai",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What separates their external quality?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-08",
+            "claim": "Test-first and iterative test-last produce indistinguishable external quality once cycle granularity is held constant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 12,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What settles it?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-20",
+            "claim": "The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "dsa",
+            "claimId": "dsa-28",
+            "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Data structures for non-dominated sets: implementations and empirical assessment of two decades of advances",
+                    "url": "https://consensus.app/papers/details/bc945a290ede5609bb5f82d318a74e4f/?utm_source=claude_desktop",
+                    "authors": "J. Fieldsend",
+                    "year": 2020
+                },
+                {
+                    "n": 26,
+                    "title": "Performance Anomalies in Concurrent Data Structure Microbenchmarks",
+                    "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
+                    "authors": "Rosina F. Kharal et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 27,
+                    "title": "JBrainy: Micro-benchmarking Java Collections with Interference",
+                    "url": "https://consensus.app/papers/details/62837d71a9495431b950dfdf98f2b658/?utm_source=claude_desktop",
+                    "authors": "N. Couderc et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 29,
+                    "title": "RIP Linked List",
+                    "url": "https://consensus.app/papers/details/21e4352ec4ab5540886a0618af2a6dc3/?utm_source=claude_desktop",
+                    "authors": "B. Sonntag et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 30,
+                    "title": "Graph and Hashing Algorithms for Modern Architectures: Design and Performance",
+                    "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
+                    "authors": "John R. Black et al.",
+                    "year": 1998
+                }
+            ]
+        }
+    ],
+    "What share can automation actually check?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-01",
+            "claim": "Automated accessibility tools cover at most about half of the WCAG success criteria, with completeness between 14% and 38% and correctness between 66% and 71%, so relying on them alone leaves most criteria unexamined",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Towards Automated Web Accessibility Evaluation: A Comparative Study",
+                    "url": "https://consensus.app/papers/details/50bea2267aff554191f2c2b6f82bc738/?utm_source=claude_desktop",
+                    "authors": "Siddikjon Gaibullojonovich Abduganiev",
+                    "year": 2017
+                },
+                {
+                    "n": 2,
+                    "title": "Benchmarking web accessibility evaluation tools: measuring the harm of sole reliance on automated tests",
+                    "url": "https://consensus.app/papers/details/8ebad74318df5081a74b1b8090972199/?utm_source=claude_desktop",
+                    "authors": "Markel Vigo et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 5,
+                    "title": "Coverage of web accessibility guidelines provided by automated checking tools",
+                    "url": "https://consensus.app/papers/details/af5f0795db985afa9aa3d50df321c922/?utm_source=claude_desktop",
+                    "authors": "Thomas Fischer et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you compare instead?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-14",
+            "claim": "Code smell counts are strongly confounded by system size and are unsuitable for comparing maintainability across systems of differing size; expert judgement was the more accurate system-level assessment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Code smells as system-level indicators of maintainability: An empirical study",
+                    "url": "https://consensus.app/papers/details/58ad0b8b4b1f5d51add1f85feac20ce7/?utm_source=claude_desktop",
+                    "authors": "A. Yamashita et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What should you reach for?": [
         {
             "area": "software_testing",
@@ -3037,6 +4309,118 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What transfers to your site?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-11",
+            "claim": "Longer page load time is associated with lower conversion and higher abandonment, but the effect size varies enough between sites, metrics and acquisition channels that it has to be measured per site",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "The Impact of Web Pages' Load Time on the Conversion Rate of an E-Commerce Platform",
+                    "url": "https://consensus.app/papers/details/df8e637d8ecc5ebead7191cb50f01da7/?utm_source=claude_desktop",
+                    "authors": "Wiktor Stadnik et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 16,
+                    "title": "EFFECTS OF LOADING SPEED ON THE SITE TRAFFIC CONVERSION",
+                    "url": "https://consensus.app/papers/details/c5ec158f572359ffa39301f07a9e955a/?utm_source=claude_desktop",
+                    "authors": "M. Yakovliev et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 17,
+                    "title": "On Latency of E-Commerce Platforms",
+                    "url": "https://consensus.app/papers/details/d33d9550af3d562ba2bbe4ceb8e2834a/?utm_source=claude_desktop",
+                    "authors": "Marcus Basalla et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Measuring the Effect of User-Perceived Load Metrics on Conversion Rate in the Context of TransferWise",
+                    "url": "https://consensus.app/papers/details/23d81f1690ef57aeb04a85fb6b401e07/?utm_source=claude_desktop",
+                    "authors": "Oliver Viljamaa et al.",
+                    "year": null
+                },
+                {
+                    "n": 40,
+                    "title": "Need for Speed: The Impact of In-Process Delays on Customer Behavior in Online Retail",
+                    "url": "https://consensus.app/papers/details/05bb8ce52f185cd58e2f8e933fe956ac/?utm_source=claude_desktop",
+                    "authors": "Santiago Gallino et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "frontend",
+            "claimId": "frontend-28",
+            "claim": "The widely quoted per-100-milliseconds conversion figures transfer between sites",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "On Latency of E-Commerce Platforms",
+                    "url": "https://consensus.app/papers/details/d33d9550af3d562ba2bbe4ceb8e2834a/?utm_source=claude_desktop",
+                    "authors": "Marcus Basalla et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Need for Speed: The Impact of In-Process Delays on Customer Behavior in Online Retail",
+                    "url": "https://consensus.app/papers/details/05bb8ce52f185cd58e2f8e933fe956ac/?utm_source=claude_desktop",
+                    "authors": "Santiago Gallino et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 41,
+                    "title": "Seven rules of thumb for web site experimenters",
+                    "url": "https://consensus.app/papers/details/7a9217ae30875239aa48c3f1e0759e96/?utm_source=claude_desktop",
+                    "authors": "Ron Kohavi et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What varies most between the two?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-01",
+            "claim": "Low-quality code carries substantially more defects, takes markedly longer to change, and has far less predictable issue-resolution times than high-quality code",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Code Red: The Business Impact of Code Quality - A Quantitative Study of 39 Proprietary Production Codebases",
+                    "url": "https://consensus.app/papers/details/5c782fd4c19a59cea50dd50bc502d224/?utm_source=claude_desktop",
+                    "authors": "Adam Tornhill et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What was the average prediction error?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-41",
+            "claim": "Structural code measures alone cannot predict code understandability to a useful accuracy",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "An empirical study on software understandability and its dependence on code characteristics",
+                    "url": "https://consensus.app/papers/details/46c14e17ca0f5699bbe874453cbbc7da/?utm_source=claude_desktop",
+                    "authors": "L. Lavazza et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What weakens that evidence base?": [
         {
             "area": "security",
@@ -3093,6 +4477,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "When are most smells introduced?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-13",
+            "claim": "Most code smells are introduced when the affected file is first committed, contradicting the common belief that smells accumulate gradually through evolutionary maintenance",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "When and Why Your Code Starts to Smell Bad (and Whether the Smells Go Away)",
+                    "url": "https://consensus.app/papers/details/ce1ec644d1d954b19ad6fe105483c2b7/?utm_source=claude_desktop",
+                    "authors": "Michele Tufano et al.",
+                    "year": 2017
+                }
+            ]
         }
     ],
     "When are test smells usually introduced?": [
@@ -3260,6 +4662,99 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the decline flatten?": [
+        {
+            "area": "frontend",
+            "claimId": "frontend-25",
+            "claim": "The cost of delay is non-linear and flattens: performance and behavioural intentions stop declining much beyond about four seconds, attitudes beyond about eight",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Towards Automated Web Accessibility Evaluation: A Comparative Study",
+                    "url": "https://consensus.app/papers/details/50bea2267aff554191f2c2b6f82bc738/?utm_source=claude_desktop",
+                    "authors": "Siddikjon Gaibullojonovich Abduganiev",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Where does the difficulty concentrate?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-05",
+            "claim": "Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Student misconceptions of dynamic programming: a replication study",
+                    "url": "https://consensus.app/papers/details/b180ef67dfc35385bdc8e9fd797176c7/?utm_source=claude_desktop",
+                    "authors": "Michael Shindler et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where does the effect run larger?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-06",
+            "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 9,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 10,
+                    "title": "Considering rigor and relevance when evaluating test driven development: A systematic review",
+                    "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
+                    "authors": "Hussan Munir et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where does the quality benefit concentrate?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-21",
+            "claim": "The quality benefit of pair programming concentrates on complex tasks and less experienced developers; on simple tasks it buys speed at the cost of quality",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "The effectiveness of pair programming: A meta-analysis",
+                    "url": "https://consensus.app/papers/details/1b2f19124125581a961cd1977bf0bf58/?utm_source=claude_desktop",
+                    "authors": "J. Hannay et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 26,
+                    "title": "Evaluating Pair Programming with Respect to System Complexity and Programmer Expertise",
+                    "url": "https://consensus.app/papers/details/f292d9fe596a5724a9ff2a18a3c71e9f/?utm_source=claude_desktop",
+                    "authors": "E. Arisholm et al.",
+                    "year": 2007
                 }
             ]
         }
@@ -3461,6 +4956,47 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which direction did the evidence show?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-42",
+            "claim": "Increases in perceived code quality are followed by increases in self-reported developer productivity, and not the reverse",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What improves developer productivity at google? code quality",
+                    "url": "https://consensus.app/papers/details/6ed1ffbc13c6533da75849d9dbbcb822/?utm_source=claude_desktop",
+                    "authors": "Lan Cheng et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-34",
+            "claim": "Static quality metrics capture the quality improvement developers believe they have made",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "Improving Code: The (Mis) Perception of Quality Metrics",
+                    "url": "https://consensus.app/papers/details/eb48ccc57e5e5d9ba7dae4d292d27eaf/?utm_source=claude_desktop",
+                    "authors": "Jevgenija Pantiuchina et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 54,
+                    "title": "Improving Source Code Readability: Theory and Practice",
+                    "url": "https://consensus.app/papers/details/2cd491879e4a55d298b5f3fcd231c8ca/?utm_source=claude_desktop",
+                    "authors": "Sarah Fakhoury et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which effectiveness factor is missing?": [
         {
             "area": "agile",
@@ -3515,6 +5051,100 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which kind induces faults most often?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-17",
+            "claim": "Refactorings are not uniformly safe: hierarchy-involving refactorings such as pull-up method induce faults frequently, while other kinds rarely do",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "When Does a Refactoring Induce Bugs? An Empirical Study",
+                    "url": "https://consensus.app/papers/details/aefa98066d475eacaec73d5524ec042f/?utm_source=claude_desktop",
+                    "authors": "G. Bavota et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which measures predict fault-proneness best?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-27",
+            "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "A Validation of Object-Oriented Design Metrics as Quality Indicators",
+                    "url": "https://consensus.app/papers/details/361ab63e9f255f1c86421ea6335a7cbd/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 36,
+                    "title": "A comprehensive empirical validation of design measures for object-oriented systems",
+                    "url": "https://consensus.app/papers/details/8cfdd722eb765898901e883de23b0e7d/?utm_source=claude_desktop",
+                    "authors": "L. Briand et al.",
+                    "year": 1998
+                },
+                {
+                    "n": 37,
+                    "title": "A Validation of Object-oriented Metrics",
+                    "url": "https://consensus.app/papers/details/59514cc14cde5ac09af803e779098516/?utm_source=claude_desktop",
+                    "authors": "K. Emam et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 38,
+                    "title": "A Systematic Review of the Empirical Validation of Object-Oriented Metrics towards Fault-proneness Prediction",
+                    "url": "https://consensus.app/papers/details/4d0b98cc08335a5fb70b42079c660c46/?utm_source=claude_desktop",
+                    "authors": "Bassey Isong et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 61,
+                    "title": "Empirical evidence on the link between object-oriented measures and external quality attributes: a systematic literature review",
+                    "url": "https://consensus.app/papers/details/e75b8091248956f8847f0481fc04554d/?utm_source=claude_desktop",
+                    "authors": "Ronald Jabangwe et al.",
+                    "year": 2014
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-40",
+            "claim": "Cognitive Complexity measures code understandability better than traditional size and control-flow metrics",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "On the accuracy of code complexity metrics: A neuroscience-based guideline for improvement",
+                    "url": "https://consensus.app/papers/details/084bbd86690e5e63a8391b7551ced036/?utm_source=claude_desktop",
+                    "authors": "Gao Hao et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 66,
+                    "title": "An empirical evaluation of the \"Cognitive Complexity\" measure as a predictor of code understandability",
+                    "url": "https://consensus.app/papers/details/70aafd5de61e5e9fbca964b896d9f591/?utm_source=claude_desktop",
+                    "authors": "L. Lavazza et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 67,
+                    "title": "An empirical study on software understandability and its dependence on code characteristics",
+                    "url": "https://consensus.app/papers/details/46c14e17ca0f5699bbe874453cbbc7da/?utm_source=claude_desktop",
+                    "authors": "L. Lavazza et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which ones deserve priority?": [
         {
             "area": "system_design",
@@ -3529,6 +5159,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which part is most often wrong?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-04",
+            "claim": "Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "The case of base cases: why are they so difficult to recognize? student difficulties with recursion",
+                    "url": "https://consensus.app/papers/details/f3cf958fce4f599496a0fce7c99b2c33/?utm_source=claude_desktop",
+                    "authors": "B. Haberman et al.",
+                    "year": 2002
                 }
             ]
         }
@@ -3613,6 +5261,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which review property most predicts that?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-02",
+            "claim": "Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "An empirical study of the impact of modern code review practices on software quality",
+                    "url": "https://consensus.app/papers/details/9dea1065648b551c9fc55580884f63e2/?utm_source=claude_desktop",
+                    "authors": "Shane McIntosh et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 3,
+                    "title": "The impact of code review coverage and code review participation on software quality: a case study of the qt, VTK, and ITK projects",
+                    "url": "https://consensus.app/papers/details/9df353c159125748a2059e3dd7a7388c/?utm_source=claude_desktop",
+                    "authors": "Shane McIntosh et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Which risk does that not address?": [
         {
             "area": "agile",
@@ -3657,6 +5330,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Which shape do novices find hardest?": [
+        {
+            "area": "dsa",
+            "claimId": "dsa-09",
+            "claim": "Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Mental Models of Recursion: A Secondary Analysis of Novice Learners' Steps and Errors in Java Exercises",
+                    "url": "https://consensus.app/papers/details/f4e880f54d445a179b7d994a8da1f08d/?utm_source=claude_desktop",
+                    "authors": "Natalie Kiesler",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which source ranked lowest for practitioners?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-35",
+            "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Developers talking about code quality",
+                    "url": "https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "\"I know it when I see it\" Perceptions of Code Quality: ITiCSE '17 Working Group Report",
+                    "url": "https://consensus.app/papers/details/769776da036e5a9ea72bd27c861c8ae7/?utm_source=claude_desktop",
+                    "authors": "J. Börstler et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 53,
+                    "title": "How have views on Software Quality differed over time? Research and practice viewpoints",
+                    "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
+                    "authors": "Ifeanyi G. Ndukwe et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which strategy corrected the most defects?": [
         {
             "area": "software_testing",
@@ -3675,6 +5398,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which type links most strongly to faults?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-11",
+            "claim": "The impact of code smells is not uniform: smells characterised by long or complex code are the most diffused and the most strongly linked to faults, while other smell types show weak or opposite effects on different quality attributes",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "On the diffuseness and the impact on maintainability of code smells: a large scale empirical investigation",
+                    "url": "https://consensus.app/papers/details/b97c49bb00f15324a32d61b65fb195e6/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 15,
+                    "title": "A Systematic Literature Review on Empirical Analysis of the Relationship Between Code Smells and Software Quality Attributes",
+                    "url": "https://consensus.app/papers/details/f57cfaf80ab6549082e7dfd72c8d4767/?utm_source=claude_desktop",
+                    "authors": "Amandeep Kaur",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which uses resources more efficiently?": [
         {
             "area": "system_design",
@@ -3689,6 +5437,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Who does the choice measurably affect?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-25",
+            "claim": "Identifier casing style affects accuracy and effort for beginners but has little effect on experienced developers",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "The impact of identifier style on effort and comprehension",
+                    "url": "https://consensus.app/papers/details/bc1de475661950889dce2516487e97a5/?utm_source=claude_desktop",
+                    "authors": "D. Binkley et al.",
+                    "year": 2013
                 }
             ]
         }

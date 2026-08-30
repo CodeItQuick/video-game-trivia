@@ -84,10 +84,11 @@ Check with
   the first tier commit.** This is the one that fails silently and the reason for
   the baseline above. It is documented in `docs/research/practice/README.md:42`
   and in no skill, which is why three runs nearly missed it.
-- **Ledgers are LF; `jira.md` is CRLF.** A scripted edit that splits on `\r\n`
-  matches nothing in a ledger, rewrites the file unchanged, and reports success.
-  Detect the ending rather than assuming either. `maintaining-the-backlog` warns
-  about the CRLF direction; this is the opposite one.
+- **Detect the line ending, never assume it.** A scripted edit using the wrong
+  ending matches nothing, rewrites the file unchanged, and reports success.
+  Ledgers are LF. `jira.md` was CRLF and is LF as of 2026-08-30, and Git
+  converts on checkout, so **both** assumptions have now caused a silent failure.
+  Read an ending off the file before matching on one.
 - **One rung per run, so L1 and L2 are separate invocations.** A ticket targeting
   L2 is two passes, and its bank ticket is blocked across both.
 - **No folklore claims exist at L1.** L1 enumerates findings; the beliefs those

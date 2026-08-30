@@ -291,6 +291,78 @@ and unreachable code that looks reachable is what the next reader trips on.
 
 ---
 
+### QUIZ-099 · Entering a name slowly 404s, because the session is gone
+**Type:** Bug | **Priority:** P1
+**Discovered by:** reported from the deployed site on 2026-08-30. Taking about
+30 seconds over the name field makes the next request fail.
+
+**Symptom.** Pick a quiz, spend ~30s typing a name, submit, and the request
+fails with `404 {"error":"Session not found"}`. Fast typing usually works.
+
+**The window is structural.** The session is created when the quiz tile is
+clicked, not when the name is submitted:
+
+- `frontend/src/features/lobby/GameLobby.vue:95` calls `GET /api/`
+- `server/src/app.js:49` generates the id and calls `store.create(...)`
+- `frontend/src/features/player-setup/PlayerSetup.vue:36` then calls
+  `GET /api/create-new-game?...&session_id=...`
+- `server/src/app.js:42` returns the 404 when `store.get(sessionId)` is
+  undefined
+
+So the entire name-typing period sits between the only two requests that have
+to agree about a session, and nothing else touches the server in between.
+
+**Cause: the store is per-process memory on a serverless host.**
+`server/src/session-store.js` holds sessions in a private `Map`. On Vercel each
+request is served by a function instance that is frozen and recycled when idle,
+and concurrent requests can land on different instances, so a `Map` written by
+one request is not guaranteed to exist for the next. This was already recorded
+on 2026-08-29 while scoping QUIZ-027: the in-memory `SessionStore` does not
+survive in production.
+
+**It is not the TTL.** `SESSION_TTL_MS` defaults to 28,800,000, eight hours, and
+`cleanup()` only removes entries older than that. Thirty seconds is nowhere near
+it. **30s is not a threshold** — it is roughly how long an idle instance
+survives. The same failure can happen in two seconds if the second request is
+routed to a different instance, and never happens locally, because `npm start`
+is one long-lived node process that keeps the `Map`.
+
+**This is not the deploy-drops-sessions trade already accepted.** E11 accepts
+losing sessions across a deploy. This loses them *between two consecutive
+requests by the same player*, which makes the product unusable rather than
+forgetful. Worth separating, because the accepted trade is why nobody looked.
+
+**Options, in ascending cost. Not decided here:**
+
+1. **Create the session at name submit instead of at quiz click.** Narrows the
+   window and does not close it: every later request still needs the same
+   instance, so gameplay stays exposed. Cheap and wrong on its own.
+2. **Run the server as a durable process** (Fly, Render, a container) instead of
+   serverless. The `Map` then behaves as written and nothing in the code
+   changes. **The smallest change that actually fixes it**, and it does not
+   require QUIZ-027 or any database, which is why it is worth pricing first
+   given that persistence is deliberately parked.
+3. **Make the server stateless**, carrying game state in the client. Large, and
+   it hands the player the answer key unless the state is signed.
+4. **An external store** (Vercel KV, Redis, Neon). This is QUIZ-027, deliberately
+   parked until a service is worth selling.
+
+**Value alone:** a player who types their name at a normal speed can start a
+quiz. Nothing else in the product matters until this holds.
+
+**Acceptance Criteria:**
+- Starting a quiz, waiting 60 seconds on the name field, then submitting,
+  succeeds against the deployed site
+- The chosen option is recorded here with its reasoning, since options 2 and 4
+  are different bets about what this product is
+- A regression test covers the gap. Note that no unit test can catch this:
+  the failure is that two requests hit different processes, so it needs an
+  e2e test against a real deployment, or a test that starts two server
+  instances and sends the second request to the other one
+- `docs/research/practice/` untouched; this is not a bank change
+
+---
+
 ## E2 — Tech Debt
 
 ### QUIZ-005 · Remove hardcoded `questionerType` string comparisons from `GamePlay.vue` template
@@ -1021,6 +1093,32 @@ of rewarding whoever notices the long option.
 
 **One tier file per sitting**, prompting between files.
 
+**Shipped:** all four tiers in the short form against QUIZ-093's L2 ledger.
+`short-form-stats.mjs` reports **0 of 40 flagged**, friction is inside budget on
+every question, no em or en dashes, and `validate-quiz.mjs` passes. `dsa` added
+to `ENABLED_AREAS`.
+
+**15 of 40 questions cited, and the other 25 are the designed outcome.** They
+are the mathematics: complexity of an operation, why an operation costs what it
+does, the mechanics of a named algorithm. The ticket said not to force it and it
+was not forced. Twelve vocabulary items ("What is Big O?", "What is a hash
+table?", "What is a red-black tree?") were Replaced, because a definition
+compressed to three words is exactly what the short form bans; the scenario
+questions were converted and kept.
+
+**The folklore rows landed where they should.** `junior_developer.ts#4` is
+insert-into-the-middle, where the linked list has the better complexity and
+loses on cache behaviour, and `principal_engineer.ts#7` is why databases index
+with B-trees when red-black trees are also logarithmic. Both explanations state
+outright that the complexity analysis is not wrong, only that it does not model
+locality, which QUIZ-093 required and is the failure mode that would have made
+this bank worse than the one it replaced.
+
+Unplanned but worth keeping: the interviewing claims carried four questions
+(`junior#1`, `software_engineer#9`, `senior#9`, `principal#1`). That cluster is
+the strongest evidence in the DSA ledger and is not about algorithms at all,
+which is a hint for E12 rather than for this bank.
+
 ---
 
 ### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
@@ -1090,10 +1188,25 @@ evidence links survive the rewrite instead of blocking it.
   reference
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
+**Shipped:** all four tiers converted to short form against the L2 ledger from
+QUIZ-096. Every question was a Replace: the bank was 40 definitional "What is
+X?" items and carried no `setup` or `explanation` at all. 36 of 40 now key or
+carry a claim; `code_quality` was added to `ENABLED_AREAS`, without which the
+citations resolve and reach no player. `Banks:` widened to include
+`code_reviewer.ts`, matching what `software_testing` did with `junior_tester`.
+Four folklore rows land as distractors: SOLID and patterns on
+`clean_coder.ts#8`, metrics-capture-perceived-improvement on
+`software_craftsperson.ts#10`, Cognitive Complexity on `code_reviewer.ts#10`.
+`principal_engineer.ts#7` to `#10` are deliberately uncited, on legacy-code
+practice, which two research passes confirm no claim reaches. Gates: friction
+clean on all 40, 3 shape flags accepted because in each the deviating option is
+a, e or f, so nothing marks `c`. Pre-existing lint errors in `mbti-questioner`
+and `work-style-bank.test` are unrelated and left alone.
+
 ---
 
 ### QUIZ-066 · Bring the Data Structures & Algorithms bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-093
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
@@ -1132,7 +1245,7 @@ vocabulary test, and explains each answer.
 ---
 
 ### QUIZ-067 · Bring the Code Quality & Clean Code bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 The cleanest of the six on length — 0 flags — but 12 parallelism flags, and no
@@ -1202,7 +1315,7 @@ correct one through grammatical shape.
 ---
 
 ### QUIZ-069 · Enable evidence citations for Frontend Specialisation
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 The cheapest evidence win in the backlog, and the only one that can start today.
@@ -1226,10 +1339,80 @@ have one, which today only the software testing quiz offers.
   `practice-citations.ts` is regenerated and committed with the ledger
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
 
+**Shipped:** `frontend` added to `ENABLED_AREAS`, the ledger wired, everything
+green. The result is one citation, not the five to seven the ledger predicted:
+`senior_frontend.ts#3` keys `frontend-08`, and no other stem in the forty is
+reached by a graded claim.
+
+**The ticket's premise was wrong twice over.** It called this "the cheapest
+evidence win and the only one that can start today". QUIZ-097 found the first
+error, that the ledger was ungraded. This found the second: the bank's stems
+being stable is what makes it cheap to wire and is exactly why there is nothing
+to wire. Those forty questions were written before the ledger existed and test
+what the platform specifies. The four candidates the L1 pass nominated were read
+individually and rejected; a claim sitting adjacent to a question does not key
+it, and recording adjacency would make the Evidence panel decorative. Reasoning
+in `frontend.md`'s `## Open gaps`. QUIZ-098 files the real fix.
+
+---
+
+### QUIZ-098 · Convert the Frontend bank to key its ledger
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** QUIZ-069, which wired the ledger and got one citation out of
+forty questions.
+
+`frontend.md` reached L2 with 26 keyable claims and the bank keys one of them.
+The bank is not defective: it passes both sharpening gates, carries a `setup`
+and an `explanation` throughout, and its questions are good. They test what the
+platform specifies, which is a different thing from what the evidence corrects,
+and no amount of wiring closes that gap.
+
+The fix is the treatment `code_quality` got in QUIZ-067: choose claims per tier
+first, then replace questions at the same indices. Unlike code quality this is
+**not** a whole-bank rewrite. Most of these forty questions should survive
+untouched, because the box model and the microtask queue are worth testing and
+no ledger will ever reach them. `frontend.md`'s `## Open gaps` names which.
+
+Aim at the three folklore rows, which is where a frontend candidate most
+plausibly holds a wrong belief: accessibility overlays make a site conformant
+(`-21`), the per-100ms conversion figures transfer between sites (`-28`), and a
+high lab score means users experience the page as fast (`-29`, already keyed
+once).
+
+**Value alone:** the frontend quiz starts correcting beliefs rather than only
+checking platform recall, on the subset where evidence exists.
+
+**Acceptance Criteria:**
+- At least one tier converted, each new question keying a `strong` or
+  `moderate` claim
+- Questions that test specification behaviour are left alone and the ledger
+  says why
+- Both sharpening gates report no unaccepted flags
+- `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** `principal_frontend.ts` replaced in full. Ten new questions key ten
+claims, and the area went from **1 reference to 16**. All three folklore rows
+are placed: `-21` on `#3`, `-28` on `#6`, `-29` on `#9`. Both short-form gates
+report 0 of 40. Lower tiers untouched.
+
+**The top tier was the right one and the only one.** Every question in it was
+API recall: `IntersectionObserver`, `will-change`, hydration, `ResizeObserver`,
+container queries, `requestIdleCallback`, the `postMessage` transfer list. Those
+are correct questions and the wrong questions for a principal tier, where
+judgement about evidence belongs. The three lower tiers keep the box model, the
+cascade and the microtask queue, which is what the ticket asked for: replacing
+them to raise a coverage number would make the bank worse.
+
+**Thirteen keyable claims stay uncovered.** A tier holds ten questions, so a
+fourteenth claim costs one of these ten. That is the designed outcome.
+
+**One good question was displaced and is filed as QUIZ-104**, not fixed here.
+
 ---
 
 ### QUIZ-070 · Enable evidence citations for Agile & Team Practices
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-065
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
@@ -1247,6 +1430,24 @@ ledger in the repo stops being research nobody can see.
 - `agile` is added to `ENABLED_AREAS` and the generated file is regenerated and
   committed alongside
 - `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** by QUIZ-065, not separately. Verified against the code on
+2026-08-30 rather than promoted from the table: `agile.md` carries 27
+references spread over all four banks, `agile` is in `ENABLED_AREAS`,
+`validate-ledger.mjs` and `validate-quiz.mjs` both pass, and the generator
+reports 23 of 40 questions cited (team_member 8, enterprise_coach 8,
+scrum_master 4, agile_coach 3).
+
+**The remaining 17 stay uncited deliberately**, and this was checked question by
+question rather than assumed. They split two ways. Most are definitional and no
+claim reaches them: lead time against cycle time, what the Manifesto values, the
+Definition of Done, the shape of a burndown. The rest sit on things this ledger
+names as gaps in its own `## Open gaps` and therefore cannot be keyed at all:
+`team_member.ts#10` and `enterprise_coach.ts#8` both rest on velocity inflating
+under a target, which fourteen queries across four passes established nothing
+about, and `agile_coach.ts#8` rests on a trust pyramid that is practitioner
+assertion. 34 keyable claims remain uncovered; covering one means displacing a
+question, which is QUIZ-065's territory and not this ticket's.
 
 ---
 
@@ -1370,7 +1571,7 @@ reached: SPA and bundle-size claims, design systems, mobile-first as a practice.
 ---
 
 ### QUIZ-072 · Bring the developer bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** the bank alignment sweep — `docs/notes/2026-08-29-bank-alignment.md`
 
 **Rewritten 2026-08-30.** This was a spike asking whether to sharpen, curate or
@@ -1423,6 +1624,38 @@ test that had been passing on the narrower range for as long as it existed
 (`199ea8c`). Expect more of that here: this bank is the oldest in the repo and
 the tests around it encode its current shape. A failure during this work is more
 likely to be a test that was always unsound than a rewrite that went wrong.
+
+#### Split, 2026-08-30
+
+Done per this ticket's own instruction, on starting. **This ticket is now a
+parent and no work happens directly in it.** One ticket per tier file:
+
+- QUIZ-100 covers `junior_dev.ts`, 50 questions, 20 dashes
+- QUIZ-101 covers `mid_level_dev.ts`, 162 questions, 1 dash
+- QUIZ-102 covers `senior_dev.ts`, 171 questions, no dashes
+- QUIZ-103 covers `staff_dev.ts`, 167 questions, no dashes
+
+A table would have been the natural shape and is not usable here: the backlog
+validator reads any line starting with a ticket id in a table cell as a summary
+row, so an in-ticket table of ticket ids reports as duplicates.
+
+All four measure 0 `setup` and 0 `explanation`, so the work is writing 550 of
+each. QUIZ-100 goes first because it is the smallest and prices the rest.
+
+**`junior_dev_diagnostic.ts` is deleted** (commit `a4f8ec7`), which satisfies
+that criterion here. Three questions, imported by nothing, confirmed by grep
+across `domain/src`, `server/src` and `frontend/src`.
+
+**Correction to the counts above:** `senior_dev.ts` holds 170 questions, not
+171: the earlier count included the type annotation line, which also names
+`question`. The bank is 549 once the dead file is removed.
+
+#### Complete, 2026-08-30
+
+All four slices are done: QUIZ-100 through QUIZ-103, 549 questions, every one
+carrying a `setup` and an `explanation`, and **both sharpening gates at zero on
+all four files**. `junior_dev_diagnostic.ts` deleted. This ticket is closed as
+the parent; the work and its findings are recorded on the slices.
 
 ---
 
@@ -1503,7 +1736,7 @@ practice, useful whether or not a question is ever written from it.
 ---
 
 ### QUIZ-093 · Open a DSA evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Blocks:** QUIZ-066
 
 **Decided 2026-08-30** by QUIZ-071. The mechanism for populating a ledger is
@@ -1543,6 +1776,37 @@ claim.
 - Sources came back from a tool call, and the queries are logged
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/dsa.md`
 - **No questions are authored here.** That is QUIZ-066
+
+**Shipped:** `docs/research/practice/dsa.md` at L2 in two passes, 32 claims: 5
+`strong`, 22 `moderate`, 1 `contested`, 3 `folklore`, 1 `unsupported`. The
+Scope move was already made by QUIZ-071, so this ticket only had to honour the
+bounds it set.
+
+**The boundary is written before the gaps, deliberately.** No claim states a
+mathematical fact. What keeps `-20` and `-25` through `-28` legitimate is that
+they are claims about what happens when the mathematics meets a machine: cache
+behaviour, constant factors, and measured rankings that disagree with
+asymptotic ones. The ledger says twice that none of this disputes the
+asymptotics.
+
+**Three folklore rows**, both L2 queries aimed at belief, reusing the shape from
+QUIZ-096: a linked list suits frequent insertion (`-25`), the better hashing
+theory wins in practice (`-26`), and **big O identifies which implementation
+runs faster on real input (`-28`)**. `-28` is the row this area exists for and
+the one most easily misread, so QUIZ-066 must make the distinction explicit in
+any `explanation` that keys it, or the question will teach that complexity
+analysis is wrong, which is a worse error than the folklore it corrects.
+
+`-32`, whether competitive programming predicts job performance, is graded
+`unsupported` rather than `folklore`: one query is a thin search, and the
+honest statement is that this ledger has not settled it. Everything found
+predicts contest ranking or employability categories, which are proxies chosen
+because they are recordable.
+
+Unexpected finding worth carrying: the interviewing cluster (`-14`, `-17`,
+`-18`, `-19`, `-29`) is the richest evidence in this area and has nothing to do
+with algorithms. It speaks directly to what this product is, and E12 may want it
+more than QUIZ-066 does.
 
 ---
 
@@ -1636,7 +1900,7 @@ records.
 ---
 
 ### QUIZ-083 · Author the first book-based question bank
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Decided in the 2026-08-30 grilling session.** Banks keyed to well-known books
 are the most saleable content this project can produce, because a licensing
@@ -1668,10 +1932,37 @@ what the book argues, and that is an honest outcome rather than a gap.
 - `question-friction.mjs` and `short-form-stats.mjs` pass on the bank
 - `cd domain && npm test -- --run && npm run build && npm run lint`
 
+**Shipped:** `domain/src/book_questions/clean_code.ts`, ten questions in the
+short form. Both gates report 0 of 10.
+
+**Why Clean Code first.** It is the most recognisable title a licensing
+conversation can open with, and it is the one book this repo can already argue
+with: `code_quality.md` grades claims on exactly its subjects. Seven of the ten
+explanations carry a measured counterpart, which is the differentiated half.
+
+**The collision is sharper than expected, and it is the selling point.** The
+most quoted rule in the book, that small single-responsibility functions are
+easier to understand, is graded `folklore`: it was tested directly and the
+influence on understanding was inconclusive. The Single Responsibility
+Principle is `folklore` too. The naming chapter, by contrast, is the
+best-supported thing in the book. A bank that says so is a bank nobody else can
+write.
+
+**Three explanations say the ledger does not reach the subject**, on the Law of
+Demeter, on returning null, and on file-level ordering. That is the honest
+outcome the ticket asked for, not a gap to fill later with something adjacent.
+
+**No `Questions` reference was added to any ledger.** The book is not the
+evidence, and a reference would say it was.
+
+**The bank is not reachable by a player, and that is filed as QUIZ-105.**
+`TieredQuestioner` takes four tiers, so a single-tier bank needs a decision that
+is out of scope here.
+
 ---
 
 ### QUIZ-084 · Open a prompting evidence ledger at L1
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Decided in the 2026-08-30 grilling session**, which started as "how do I pivot
 this to AI" and ended somewhere better: do not pivot the product to AI, point the
@@ -1702,6 +1993,199 @@ which is useful whether or not a question is ever written from it.
 - `node .claude/skills/evidence-based-practice-questions/scripts/validate-ledger.mjs docs/research/practice/prompting.md`
 - **One rung only.** No questions are authored in this ticket
 
+**Shipped:** `docs/research/practice/prompting.md` at Maturity L1, 33 claims
+from 4 queries: 6 `strong`, 22 `moderate`, 2 `contested`, 3 `folklore`. The
+skill **Scope** section names `prompting` with its two bounds. No questions
+authored.
+
+**Three folklore rows on a findings-aimed pass, which is the expected ceiling.**
+They landed only because the productivity and sensitivity queries happened to
+return the belief alongside its correction. The L2 pass has to aim at
+practitioner belief directly, and `## Open gaps` lists six candidates.
+
+**The tightest bound of any area: the object of study moves.** A finding about
+GPT-3.5 in 2023 can be false about a reasoning model in 2026, and three claims
+here say exactly that. Every claim therefore names the model generation it was
+measured on. This is also why no question should be written from an L1 grade
+in this area.
+
+**The validator needed a one-line change.** `countQuestions` did `readFileSync`
+on every file the `Banks:` line declares, so a ledger opened before its bank
+existed crashed it rather than failing cleanly. It now skips a declared file
+that is not on disk. `prompting` is the first area in that state, and the
+ledger-then-bank ticket pair means it will not be the last.
+
+---
+
+### QUIZ-100 · Bring dev_questions/junior_dev.ts up to standard
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Parent:** QUIZ-072, split per its own instruction on 2026-08-30.
+
+**Measured 2026-08-30:** 50 questions, **0 with a `setup`**, **0 with an
+`explanation`**, **20 em or en dashes**, 0 length flags, 8 parallelism flags.
+The smallest of the four tier files and the right one to go first, because it
+prices the other three.
+
+Long form, not short form. This bank keeps its prose answers, so the gates are
+`answer-length-stats.mjs` and `option-parallelism.mjs`, not
+`short-form-stats.mjs`. That is the difference from QUIZ-063 through QUIZ-067
+and it is easy to get wrong from habit.
+
+**Value alone:** the entry tier of the product's original bank explains its
+answers, which is the half candidates learn from.
+
+**Acceptance Criteria:**
+- Every question in `junior_dev.ts` carries a `setup` and an `explanation`
+- `grep -c "—\|–" domain/src/dev_questions/junior_dev.ts` returns 0
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no flag that is
+  not consciously accepted here, with the reason
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+- **No ledger work.** Stems are the citation key, so evidence comes after
+
+**Shipped:** all 50 questions carry a `setup` and an `explanation`, 20 dashes
+removed, and **both gates report 0 of 50**, down from 8 parallelism flags. No
+flag was accepted; every one was fixed.
+
+**All 9 parallelism flags were on `c`**, which is the shape that actually leaks:
+`c` was the only option carrying a subordinate clause (`which`, `when`, `if`,
+`since`, `because`, `so`), or the only passive one, or the only one opening on a
+noun where `a`, `b` and `e` opened on a pronoun. A candidate could pick it
+without reading it. The rewrites keep the meaning and match the shape of the
+other three. Nine on 50 against eight on the original 50 is not a regression from
+the rewrite: the original count came from the same measure and the rewrite
+briefly added one before all nine were cleared.
+
+**One test failed and the test was wrong**, exactly as QUIZ-072 warned.
+`game.test.ts` asserted `getCurrentQuestionSetup()` returns `''` for the
+developer bank, which was true only because that bank had no setups. It recorded
+one bank's shape rather than the fallback contract, so adding setups broke it.
+Replaced with two tests against `Question` itself: the default is empty, and a
+supplied setup comes back. Those survive QUIZ-101 through QUIZ-103 converting
+the other three tiers, which the old test would not have.
+
+**Cost, for pricing the rest:** one sitting for 50 questions, most of it writing
+explanations. On that rate `mid_level_dev` is roughly three sittings,
+`senior_dev` and `staff_dev` three to four each.
+
+---
+
+### QUIZ-101 · Bring dev_questions/mid_level_dev.ts up to standard
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100, for the cost estimate.
+
+**Measured 2026-08-30:** 162 questions, 0 `setup`, 0 `explanation`, 1 dash.
+Three times the junior file. Expect to split again by difficulty band if one
+sitting cannot finish it; the ticket's own guidance says that seam is the next
+one down.
+
+**Value alone:** the tier most players actually reach explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `mid_level_dev.ts`.
+
+**Shipped:** all 162 questions carry a `setup` and an `explanation`, the single
+dash is gone, and **both gates report 0 of 162**. No flag accepted; all fixed.
+
+**The 47 parallelism flags were pre-existing, not introduced here.** Measured
+against the file as it stood before this work: 47 parallelism flags and one
+length flag, identical to the count after adding setups and explanations,
+because that work touched no options. Every one of the 47 was on `c`, which is
+the shape that leaks: `c` alone carried a connector (`so`, `when`, `where`),
+or was alone passive, or opened on a different part of speech from `a`, `b`
+and `e`. Rewritten to match the three wrong answers with the meaning kept.
+
+Two length flags resolved rather than accepted. `#96` (saga against two-phase
+commit) was 26% long and pre-existing; `#76` (Bridge) came out 29% **short**
+after its parallelism rewrite, which is the deviation running the safe way and
+still a deviation, so it was lengthened rather than argued about.
+
+**No test broke here**, unlike QUIZ-100. That fits: the test QUIZ-100 replaced
+was asserting the developer bank had no setups, and it is already gone.
+
+**Cost:** one sitting, six writing passes over the file plus one gate pass.
+Against QUIZ-100's 50 questions in one pass, the rate held at roughly 50
+questions per pass, so `senior_dev` (171) and `staff_dev` (167) should each be
+about four writing passes.
+
+---
+
+### QUIZ-102 · Bring dev_questions/senior_dev.ts up to standard
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100.
+
+**Measured 2026-08-30:** 171 questions, 0 `setup`, 0 `explanation`, 0 dashes.
+The largest of the four.
+
+**Value alone:** the senior tier explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `senior_dev.ts`.
+
+**Shipped:** all 170 questions carry a `setup` and an `explanation`, and **both
+gates report 0 of 170**, from a baseline of 52 length flags and 5 parallelism
+flags. The file count is 170, not the 171 the split ticket estimated: the
+earlier number counted the type annotation line, which also names `question`.
+
+**This file was different from the other three, and the gate said so.** It
+opened with *"Over 30% of questions flagged: length is likely a systematic tell
+in this file, not noise"*, and it was right. The pattern was uniform: `c`
+carried a real answer while `a`, `b` and `e` were three-word placeholders
+("To reduce costs", "To minimize complexity", "Reduced storage needs") padded
+out with jokes in the displayed `e` slot ("To sell magazines online", "To add
+wheels to server racks", "To randomly fire employees"). A candidate could pick
+`c` by discarding the unserious options without reading any of them.
+
+So the fix was **strengthening distractors, not trimming `c`**. Every weak `b`
+became a plausible wrong answer, and the displayed jokes were replaced with the
+neighbouring pattern that is genuinely easy to confuse: canary against
+blue-green, cache-aside against write-through, competing consumers against
+publish-subscribe. Where `c` itself was the outlier, 6 long and 12 short, it was
+rewritten to match. `f` was left alone throughout, since it is never displayed.
+
+**One question was dropped during assembly and caught by diffing the question
+list against `HEAD` before committing.** Chaos engineering went missing between
+two write passes. Verified twice over: the question set is identical to the
+original, and so is the order, which matters because indices are how a ledger
+would reference these. Worth keeping as the check to run on any multi-pass
+rewrite of a large file.
+
+**Cost:** eight writing passes plus two gate passes, against four writing passes
+for `mid_level_dev`'s 162. The extra came from repairing distractors, which the
+other files did not need.
+
+---
+
+### QUIZ-103 · Bring dev_questions/staff_dev.ts up to standard
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
+**Parent:** QUIZ-072. **Depends on:** QUIZ-100.
+
+**Measured 2026-08-30:** 167 questions, 0 `setup`, 0 `explanation`, 0 dashes.
+
+**Value alone:** the staff tier explains its answers.
+
+**Acceptance Criteria:** as QUIZ-100, against `staff_dev.ts`.
+
+**Shipped:** all 167 questions carry a `setup` and an `explanation`, and **both
+gates report 0 of 167**, from a baseline of 16 length flags and 12 parallelism
+flags. Question set and order verified identical to `HEAD`.
+
+**Same defect as `senior_dev`:** `c` carried a real answer while `b` was a
+two-or-three word placeholder ("Never address debt", "No standards ever",
+"Just trust internal") and the displayed `e` was often a joke. Every weak `b`
+became a plausible wrong answer, usually the reasonable-but-insufficient one
+that makes the question worth asking.
+
+**The gate then moved the flag, exactly as `sharpening-quiz-questions` warns.**
+Strengthening `b` raised the a/b/e average, so 46 questions where `c` had looked
+fine now read short: length flags went 16 → 46 before coming down to 0. Fixing
+distractors and fixing `c` are one loop, not two steps, and re-running after
+each pass rather than batching is what kept it visible. Ended at 54 rewrites of
+`c` plus 7 follow-ups.
+
+**Both files needed the same second pass and the two earlier ones did not.**
+`junior_dev` and `mid_level_dev` were written with real distractors throughout;
+`senior_dev` and `staff_dev` were generated to a template with filler in `b`,
+`e` and `f`. Worth knowing before anyone estimates a bank from its question
+count.
+
 ---
 
 ## E4 — New Quizzes
@@ -1718,6 +2202,151 @@ which is useful whether or not a question is ever written from it.
 - All existing tests still pass; new unit tests cover the questioner and definition
 
 ---
+
+### QUIZ-104 · Rehome the CSP question into the security bank
+**Type:** Content | **Priority:** P3 | **Status:** ⏭️ Skipped
+**Discovered by:** QUIZ-098, which replaced the question that held it.
+
+`principal_frontend.ts#3` asked what limits the blast radius of a reflected XSS
+once the code fix is already shipping, and keyed the Content-Security-Policy
+header. It was the strongest question in that file: it tests defence in depth
+rather than API recall, and the wrong answers were all real practice.
+
+It was displaced because it is security rather than frontend practice.
+`docs/research/practice/security.md` sits at L2 and owns that subject. The
+question should exist there rather than nowhere, which is where it is now.
+
+**This is not a revert.** The frontend tier was converted for the right reason
+and the question does not belong in it. The defect is that a good question left
+the product as a side effect of a correct change.
+
+**Value alone:** the security bank gains a defence-in-depth question that was
+already written and already good.
+
+**Acceptance Criteria:**
+- The question exists in a `security_questions` tier, in that bank's form
+- It keys a `strong` or `moderate` claim in `security.md`, or the ledger records
+  in `## Open gaps` why no claim reaches it
+- **Never delete an index** in the target file: a replacement goes at the same
+  position, and the displaced claim reference is cleared
+- Both gates for that bank report no unaccepted flag
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Skipped 2026-08-30, after checking the bank rather than assuming it had room.**
+All forty indices in `security_questions` key a claim: 10 of 10 in each of
+`security_analyst`, `penetration_tester`, `security_engineer` and `ciso`. So
+rehoming costs a measured question and buys one that measures nothing, because
+no claim in `security.md` reaches Content-Security-Policy, browser-enforced
+mitigation, or defence in depth. The ticket asked for the question to key a
+claim or for the ledger to say why not, and the honest answer turned out to be
+that the trade is not worth making.
+
+**The question is not lost.** It is recorded verbatim in `security.md`'s
+`## Open gaps`, with both reasons.
+
+**Revisit when either condition is met:** a later research pass grades
+browser-enforced mitigation, so the question can key a claim, or an L3 pass
+retires a claim and frees an index. Either one turns this from a net loss into
+a straight swap.
+
+---
+
+### QUIZ-105 · Make the Clean Code bank reachable by a player
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** QUIZ-083, which authored the bank and could not wire it.
+
+`domain/src/book_questions/clean_code.ts` holds ten questions that pass both
+gates and that no player can reach. `TieredQuestioner` takes four tier files,
+and a book bank has one, so wiring it needs a decision rather than a
+registration.
+
+**The decision, and it is the whole ticket.** Either author three more Clean
+Code tiers and use the existing tiered path, or add a single-tier questioner so
+that one book equals one bank. The second is the cheaper answer and the one that
+scales with the content plan, because bank drops are the release cadence and a
+book does not naturally split into four difficulty tiers. Take the first only if
+playtesting shows a flat ten-question bank feels wrong.
+
+**Do not leave it as it is.** An unreachable bank is the defect QUIZ-072 just
+cleaned up when it deleted `junior_dev_diagnostic.ts`, and this one is worse,
+because it is new.
+
+**Value alone:** the first recognisable book bank becomes something a licensing
+conversation can be shown rather than described.
+
+**Acceptance Criteria:**
+- The bank is reachable end to end, following `adding-a-quiz`
+- The tier decision is recorded in the ticket with its reason
+- `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs` passes for it
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+**Shipped:** the quiz plays end to end as `clean-code-book`. `validate-quiz.mjs`
+reports **13 of 13 registered quizzes complete**, and e2e passes 20 of 20,
+including the case that the new quiz reaches its own Game Over screen rather
+than the developer fallback.
+
+**The tier decision went the other way, and the reason is worth keeping.** This
+ticket recommended a single-tier questioner. Two things found after filing
+overrule it. `validate-quiz.mjs` enforces four tier files of ten for any
+non-Likert quiz, and more importantly a one-tier bank cannot adapt: the
+questioner moves a player up after two correct and down after three wrong, and
+with one tier there is nowhere to move. So the bank became
+`clean_code_questions/{reader,practitioner,reviewer,architect}.ts`, thirty new
+questions on top of the ten from QUIZ-083, both gates 0 of 40.
+
+**The bank moved out of `book_questions/`.** One directory per book collides
+with the `<topic>_questions` convention that the questioner, the validator and
+the citation generator all read. QUIZ-083 named the old path in its own
+`Shipped:` note; the file is now `clean_code_questions/practitioner.ts`.
+
+**Nine stems were byte-identical**, all of them `What does Clean Code
+prescribe?`. That stalled the e2e wait for the next question, and it would have
+thrown in the citation generator had this area ever been cited. Every stem in
+the bank is now distinct. The same defect exists in `dev_questions` and is
+filed as QUIZ-106.
+
+---
+
+### QUIZ-106 · Duplicate stems in dev_questions stall a quiz at random
+**Type:** Bugfix | **Priority:** P2
+**Discovered by:** QUIZ-105, whose e2e run failed on `developer` before the new
+quiz existed.
+
+`dev_questions` holds several byte-identical stems across its four tiers, for
+example `What is the purpose of the gatekeeper pattern?` and `What do you do?`.
+They predate the QUIZ-100 to QUIZ-103 rewrites: the same duplicates are present
+at commit `b7778d1`.
+
+**What it costs.** When the questioner happens to serve two identical stems in a
+row, the heading does not change between questions. The e2e helper waits for
+that change and times out, so `developer reaches its own Game Over screen` fails
+at random. It passed on the very next run with no code change, which is what
+makes this expensive: an intermittent failure in the one test that proves a quiz
+is wired correctly trains everyone to rerun it.
+
+A player sees the milder version: two questions in a row that look like the same
+question.
+
+**It is also a latent build break.** `scripts/generate-citations.mjs` throws when
+two questions share a byte-identical stem. `dev_questions` is not a cited area
+today, so nothing fails. The day it becomes one, the build stops.
+
+**Value alone:** the e2e suite stops failing at random, which is what makes it
+worth trusting.
+
+**Acceptance Criteria:**
+- `grep -h "        question:" domain/src/dev_questions/*.ts | sort | uniq -d`
+  returns nothing
+- Only the stem changes. **Never delete or reorder an index**, and leave the
+  options and the `explanation` alone
+- `answer-length-stats.mjs` and `option-parallelism.mjs` report no new flag
+- `npm run e2e` passes, run twice, since the failure is intermittent
+- `cd domain && npm test -- --run && npm run build && npm run lint` passes
+
+---
+
+
+
 
 ### QUIZ-019 · Build DevOps & Cloud Quiz (domain + frontend)
 **Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
@@ -2754,13 +3383,13 @@ database, consistent with E11.
 | QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
-| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
-| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | Yes       |
+| QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | Yes       |
-| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | No        |
-| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
+| QUIZ-069 | Enable evidence citations for Frontend Specialisation | E3 Question Banks | P2 | Yes       |
+| QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | Yes       |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
-| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
@@ -2771,8 +3400,8 @@ database, consistent with E11.
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
-| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | No        |
-| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | No        |
+| QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
+| QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
@@ -2781,8 +3410,17 @@ database, consistent with E11.
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
 | QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
-| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
+| QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | Yes       |
 | QUIZ-096 | Grade the code quality ledger at L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-097 | Grade the frontend ledger at L2 | E3 Question Banks | P2 | Yes       |
+| QUIZ-098 | Convert the Frontend bank to key its ledger | E3 Question Banks | P3 | Yes       |
+| QUIZ-099 | Entering a name slowly 404s, because the session is gone | E1 Bug Fixes | P1 | No        |
+| QUIZ-100 | Bring dev_questions/junior_dev.ts up to standard | E3 Question Banks | P2 | Yes       |
+| QUIZ-101 | Bring dev_questions/mid_level_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
+| QUIZ-102 | Bring dev_questions/senior_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
+| QUIZ-103 | Bring dev_questions/staff_dev.ts up to standard | E3 Question Banks | P3 | Yes       |
+| QUIZ-104 | Rehome the CSP question into the security bank | E3 Question Banks | P3 | Skipped   |
+| QUIZ-105 | Make the Clean Code bank reachable by a player | E3 Question Banks | P2 | Yes       |
+| QUIZ-106 | Duplicate stems in dev_questions stall a quiz at random | E1 Bug Fixes | P2 | No        |
