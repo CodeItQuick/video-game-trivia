@@ -1403,6 +1403,37 @@ separate from what conference talks assert.
 
 ---
 
+### QUIZ-095 · Enable agile citations, which are recorded but unreachable
+**Type:** Bug | **Priority:** P1
+**Discovered by:** `validate-citation-wiring.mjs`, written while extracting
+`keying-a-bank-to-its-ledger` on 2026-08-30.
+
+`docs/research/practice/agile.md` carries **13 keyed question references** and
+`agile` is not in `ENABLED_AREAS` in `scripts/generate-citations.mjs`. Measured:
+**0 of 10 `agile_coach.ts` stems appear in the generated citations file.**
+
+Nothing is failing, which is the problem. `generate-citations.mjs` validates only
+the areas it is told about, so an unlisted area is not under-cited, it is unread.
+The ledger validates, the build is green, and the player sees no sources.
+
+Somebody did the research and wrote the references. The work exists and does not
+reach anyone.
+
+**Value alone:** the agile quiz starts showing the evidence its ledger already
+records.
+
+**Acceptance Criteria:**
+- `agile` added to `ENABLED_AREAS`
+- `npm run generate:citations` resolves every reference in `agile.md`, or any that
+  fails to resolve is corrected in the ledger rather than deleted from it
+- `node .claude/skills/keying-a-bank-to-its-ledger/scripts/validate-citation-wiring.mjs`
+  passes
+- `cd domain && npm test -- --run && npm run build && npm run lint`
+- **Form is out of scope.** The agile bank is still prose and unconverted; that is
+  QUIZ-065. This ticket only makes the existing references reachable
+
+---
+
 ### QUIZ-083 · Author the first book-based question bank
 **Type:** Feature | **Priority:** P2
 
@@ -2528,3 +2559,4 @@ database, consistent with E11.
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | No        |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | No        |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
+| QUIZ-095 | Enable agile citations, which are recorded but unreachable | E3 Question Banks | P1 | No        |

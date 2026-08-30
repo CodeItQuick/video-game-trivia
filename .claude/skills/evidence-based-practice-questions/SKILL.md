@@ -36,6 +36,14 @@ Not for: question *form*, meaning guessability, answer length, tone. That is
 
 Order of operations is wiring → evidence → substance → form.
 
+**`keying-a-bank-to-its-ledger` spans that whole order** and is the skill to
+reach for when an area needs to go from nothing to a converted bank. This one
+still owns the ledger and still stops before `domain/src/`; that one owns the
+handoff, including the step neither of these covers, which is adding the area to
+`ENABLED_AREAS` in `scripts/generate-citations.mjs`. Skipping it leaves a ledger
+full of references that resolve to nothing at runtime, which is the state
+`agile.md` is in today with 13 keyed references and no citations displayed.
+
 | `adding-a-quiz` | This skill | `research-backed-questions` | `sharpening-quiz-questions` |
 |---|---|---|---|
 | Is the quiz wired end to end? | Is this worth testing, per the evidence? | Does this item measure its construct? | Can the answer be guessed from form? |

@@ -285,6 +285,21 @@ that six points on one scale beat six paraphrases of one idea.
 
 Not for: single one-off questions (just write them carefully), or files that already pass the length-stats check with a good format mix.
 
+## The seam with `keying-a-bank-to-its-ledger`
+
+| This skill | `keying-a-bank-to-its-ledger` |
+|---|---|
+| Can the answer be guessed from form? | Is the evidence reaching the player? |
+| One bank's `RawQuestion` text | The whole cycle: ledger, grading, four tiers |
+| Never opens the ledger | Owns `ENABLED_AREAS` and the `Questions` column |
+| `short-form-stats.mjs` and four more | `validate-citation-wiring.mjs` |
+
+Short-Form Conversion below is step 5 of that skill. Two things it does not tell
+you and that skill does: converting a bank straight after an L1 research pass
+gives you no `folklore` claims to draw distractors from, and the gate loop moves
+flags rather than clearing them — trimming an option to the word cap regularly
+turns `c` into a shape outlier, so re-run after every fix instead of batching.
+
 ## The seam with `adding-a-quiz`
 
 | This skill | `adding-a-quiz` |
