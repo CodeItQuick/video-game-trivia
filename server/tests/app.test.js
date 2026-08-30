@@ -1,22 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { createRequire } from 'module';
 import { playToGameOver, startSitting } from './support/sittings.js';
-
-const require = createRequire(import.meta.url);
-
-function buildApp() {
-    return buildHandler().fastify;
-}
-
-/** The whole module, when a test needs the results store as well as the app. */
-function buildHandler() {
-    Object.keys(require.cache).forEach(key => {
-        if (key.includes('app.js') || key.includes('domain/dist')) {
-            delete require.cache[key];
-        }
-    });
-    return require('../src/app.js');
-}
+import { buildApp, buildHandler } from './support/app.js';
 
 describe('API endpoints', () => {
     let app;

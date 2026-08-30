@@ -1,28 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { createRequire } from 'module';
+import { readyApp } from './support/app.js';
 
-const require = createRequire(import.meta.url);
-
-/**
- * QUIZ-099. A fresh module registry stands for a second serverless instance:
- * app.js and the domain load again, so the new app has an empty SessionStore,
- * while session-snapshots.js stays cached and keeps the one shared store the
- * two instances agree about, the way one database does in production.
- */
-function buildOtherInstance() {
-    Object.keys(require.cache).forEach(key => {
-        if (key.includes('app.js') || key.includes('domain/dist')) {
-            delete require.cache[key];
-        }
-    });
-    return require('../src/app.js');
-}
-
-async function readyApp() {
-    const handler = buildOtherInstance();
-    await handler.fastify.ready();
-    return handler;
-}
+// QUIZ-099. Each readyApp() stands for a second serverless instance: app.js and
+// the domain load again, so the new app has an empty SessionStore, while
+// session-snapshots.js stays cached and keeps the one shared store the two
+// instances agree about, the way one database does in production.
 
 describe('a session served by a second instance', () => {
     it('accepts the name submitted against an instance that never made the session', async () => {
