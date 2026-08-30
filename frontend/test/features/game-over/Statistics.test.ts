@@ -397,6 +397,31 @@ describe('Statistics – cohort rank', () => {
 });
 
 // ---------------------------------------------------------------------------
+// Belief audit – QUIZ-082
+// ---------------------------------------------------------------------------
+
+describe('Statistics – belief audit', () => {
+  it('shows the audit when the server sends one', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+      beliefAudit: [{
+        question: 'A question',
+        folklore: 'A belief nothing supports',
+        measuredInstead: 'What was measured',
+        sources: [],
+      }],
+    }));
+
+    expect(wrapper.find('#belief-audit').text()).toContain('A belief nothing supports');
+  });
+
+  it('shows no audit at all for a bank that cites no research', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ beliefAudit: null }));
+
+    expect(wrapper.find('#belief-audit').exists()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // Developer quiz – performance CSS classes
 // ---------------------------------------------------------------------------
 

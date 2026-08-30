@@ -3743,7 +3743,7 @@ mode gets used.
 ---
 
 ### QUIZ-082 · Show a belief audit at the end of a run
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-080
 
 The mechanic that makes the problem this project is aimed at legible to a player:
@@ -3760,6 +3760,27 @@ widely-held belief rather than the measured one.
 - A run with no folklore-graded wrong answers says so rather than showing an
   empty panel
 - Works from the same generated grade data as QUIZ-080, with no new pipeline
+
+**Shipped:** 2026-08-30, off the reviews a sitting already stores. A review
+carries its question's citations, and a citation carries the grade the ledger
+gave it, so the audit needed **no new pipeline and no new record**.
+
+- A wrong answer is audited when its question carries a folklore-graded claim.
+  The panel names that claim, what was measured instead, and links the sources
+  behind the measured one.
+- **A right answer is never audited**, and neither is a wrong answer on a
+  question with no folklore claim: being wrong about a contested claim is not
+  the same as believing folklore.
+- An empty audit says the run was clean. A blank panel would read as a missing
+  feature rather than as a good result.
+- `beliefAudit` is **null** for a bank that cites no research, where an empty
+  list would claim the player believes no folklore rather than that nothing was
+  checked.
+
+**The audit is per question, not per option.** The ledger cites a question, so
+what is asserted is "this question's wrong answers encode this folklore claim",
+not "the option you picked was that claim". Tightening that needs the ledger's
+`Questions` column to name the option, which is a ledger change, not a code one.
 
 ---
 
@@ -3981,7 +4002,7 @@ database, consistent with E11.
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | Yes       |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
-| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
+| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | Yes       |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |

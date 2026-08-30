@@ -16,6 +16,7 @@ const { questionerForPlayer, bankQuestions, bankTags, MAX_DRAFTED_TAGS } = requi
 const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
+const { beliefAudit } = require('./domain/dist/belief-audit');
 
 const fastify = Fastify({
     logger: true
@@ -429,6 +430,28 @@ async function cohortFor(session) {
     return cohortRank(session.game.getStatistics().getCorrectAnswers(), counts, COHORT_MIN_PLAYS);
 }
 
+/**
+ * The wrong answers that were the widely held belief rather than the measured
+ * one. QUIZ-082.
+ *
+ * Read off the reviews this sitting already stores, so it costs no new
+ * pipeline and no new record: a review carries the citations of its question,
+ * and a citation carries the grade the ledger gave it.
+ *
+ * Null for a sitting whose bank cites nothing, where an empty audit would
+ * claim the player believes no folklore rather than that nothing was checked.
+ */
+function beliefAuditFor(session) {
+    const reviewed = session.reviews.filter(review => review?.citations?.length);
+    if (reviewed.length === 0) return null;
+
+    return beliefAudit(reviewed.map(review => ({
+        question: review.questionText,
+        correct: review.userAnswerIndex === review.correctAnswerIndex,
+        citations: review.citations
+    })));
+}
+
 fastify.get('/api/statistics', async function (request, reply) {
     const session = await requireSession(request, reply);
     if (!session) return;
@@ -436,7 +459,8 @@ fastify.get('/api/statistics', async function (request, reply) {
     reply.send({
         ...statisticsPayload(session),
         tagMastery: await tagMasteryFor(session),
-        cohort: await cohortFor(session)
+        cohort: await cohortFor(session),
+        beliefAudit: beliefAuditFor(session)
     });
 });
 

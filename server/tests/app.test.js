@@ -428,11 +428,12 @@ describe('API endpoints', () => {
 
             const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
 
-            // QUIZ-076 and QUIZ-077. Neither the mastery map nor the cohort
-            // rank is stored: one reads the player's whole history and the
-            // other reads every other player's, while a stored result is a
-            // record of one sitting.
-            const { tagMastery, cohort, ...reported } = JSON.parse(live.body);
+            // QUIZ-076, QUIZ-077 and QUIZ-082. None of the three is stored:
+            // the map reads the player's whole history, the rank reads every
+            // other player's, and the audit is derived from the reviews the
+            // result already carries. A stored result is a record of one
+            // sitting.
+            const { tagMastery, cohort, beliefAudit, ...reported } = JSON.parse(live.body);
             expect(JSON.parse(res.body).statistics).toEqual(reported);
         });
 
