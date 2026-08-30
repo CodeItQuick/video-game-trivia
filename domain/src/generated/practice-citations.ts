@@ -2568,6 +2568,84 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most commonly blocks adoption?": [
+        {
+            "area": "devops",
+            "claimId": "devops-10",
+            "claim": "Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Challenges Affecting the Successful Adoption of DevOps Practices: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/0a91db543e4c5acaa247b250202e77e9/?utm_source=claude_desktop",
+                    "authors": "Akalanka Nayanajith et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "Management challenges for DevOps adoption within UK SMEs",
+                    "url": "https://consensus.app/papers/details/e77558f54ae25c569a9b6f522e5e7af9/?utm_source=claude_desktop",
+                    "authors": "Stephen D. Jones et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-11",
+            "claim": "DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-12",
+            "claim": "Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature",
+            "grade": "strong",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Capabilities and Practices in DevOps: A Multivocal Literature Review",
+                    "url": "https://consensus.app/papers/details/de065ff059c35238981ac36e4d81276f/?utm_source=claude_desktop",
+                    "authors": "Ricardo Amaro et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What most predicts transformation success?": [
         {
             "area": "agile",
@@ -3593,6 +3671,47 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Why is naming the person costly?": [
+        {
+            "area": "devops",
+            "claimId": "devops-19",
+            "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Psychological Safety and Learning Behavior in Work Teams",
+                    "url": "https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop",
+                    "authors": "A. Edmondson",
+                    "year": 1999
+                },
+                {
+                    "n": 41,
+                    "title": "Psychological Safety: A Meta‐Analytic Review and Extension",
+                    "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
+                    "authors": "J. Nightingale et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-16",
+            "claim": "Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues",
+            "grade": "moderate",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "The role of psychological safety in promoting software quality in agile teams",
+                    "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
+                    "authors": "Adam Alami et al.",
+                    "year": 2024
                 }
             ]
         }
