@@ -4046,6 +4046,35 @@ player's sittings" cannot be queried. QUIZ-110.
 
 ## E12 — Bank Licensing
 
+### QUIZ-114 · Close out the frontend interface audit
+**Type:** Tech Debt | **Priority:** P3 | **Status:** Open
+**Discovered by:** a `better-interface` review of the primary flow on 2026-08-30
+
+The review found 15 items. Every HIGH and MEDIUM is fixed and covered by
+`e2e/accessibility.spec.ts` and `e2e/contrast.spec.ts`. Three LOW items are
+left, all in the primary flow:
+
+- `GameLobby.vue` `.topics-count` uses `margin-left`, the only physical
+  property left in the flow's CSS. `margin-inline-start` mirrors under RTL.
+- No `text-wrap: balance` on the headings, or `pretty` on the lobby subtitle.
+  The longer quiz names already break lopsidedly in the cards.
+- No font smoothing on the root, so the serif headings render heavy on macOS.
+
+Four checks could not be run and are not findings:
+
+- Screen-reader announcement on NVDA, JAWS or VoiceOver. The audit read
+  computed names out of the accessibility tree, which does not say how a name
+  is spoken.
+- Forced-colors mode against the `outline: none` in `GameLobby.vue`.
+- The RTL mirror. There is no `dir` support to test.
+- iOS input zoom on hardware. Tailwind v4 preflight sets `font: inherit` on
+  inputs, so they should inherit 16px, but that was not confirmed on a device.
+
+Two findings from the same review already have their own tickets: QUIZ-112 for
+the modal themes and QUIZ-113 for the missing Tailwind-utility guard.
+
+---
+
 ### QUIZ-112 · Give the two result modals one theme
 **Type:** Defect | **Priority:** P3 | **Status:** Open
 **Discovered by:** a `sleak` frontend audit on 2026-08-30
@@ -4211,6 +4240,7 @@ database, consistent with E11.
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
+| QUIZ-114 | Close out the frontend interface audit | Frontend | P3 | No        |
 | QUIZ-112 | Give the two result modals one theme | Frontend | P3 | No        |
 | QUIZ-113 | Add a guard against Tailwind utilities that no longer exist | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
