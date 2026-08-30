@@ -1024,7 +1024,40 @@ of rewarding whoever notices the long option.
 ---
 
 ### QUIZ-065 · Bring the Agile & Team Practices bank up to standard
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped 2026-08-30**, four commits, one per tier. All 40 questions are short
+form with `setup` and `explanation`, **0 flags on `short-form-stats.mjs` and 0 on
+`question-friction.mjs`** across the directory, no dashes, `validate-quiz.mjs`
+PASS, 135 questions cited repo-wide.
+
+**This bank was Reword-heavy, not Replace-heavy**, unlike security and system
+design where all 80 questions were Replace. Its stems were already scenarios, so
+the work was splitting them into `setup` plus a one-sentence question and
+shrinking the prose options. Worth knowing before the remaining banks: the
+starting state varies more than the two converted areas suggested.
+
+**Four keys were wrong and the ledger had already said so.** `scrum_master#6`
+asserted a method-to-context fit contradicted by agile-07; `enterprise_coach#4`
+claimed feature teams outperform, which agile-40 pushes back on;
+`enterprise_coach#9` rested on agile-09, graded `unsupported` and barred from
+every role. A fourth was found during conversion: `enterprise_coach#3` stated
+Conway's Law as certain, while agile-45 says mirroring does not necessarily apply
+to software and agile-46 says open-source largely does not obey it. All four now
+key a supported claim, and the ledger's L4 notes record the fixes in place.
+
+23 of 40 questions key a claim. The 17 that do not are the ones the ledger's own
+analysis says should not: four belong to the devops ledger when it reaches L4,
+several are definitional, and the rest sit on named gaps where fourteen queries
+established nothing. Their explanations say so rather than implying evidence.
+
+**Zero folklore distractors**, because `agile.md` holds exactly one folklore
+claim and it concerns SAFe productivity, an enterprise-tier topic. Same shortfall
+as the previous two areas, recorded rather than manufactured.
+
+The ledger's `Banks:` line now includes `team_member.ts`, on the reason
+`software_testing` lists `junior_tester.ts`: every candidate starts at the entry
+tier and most never leave it.
 
 > **QUIZ-095 enabled agile citations before this ran**, which QUIZ-070 warned
 > against. Nine `key` references now resolve against the current stems, and
@@ -2665,7 +2698,7 @@ database, consistent with E11.
 | QUIZ-062 | Fix the Lambda entry point, which calls the wrong export | E1 Bug Fixes | P2 | Yes       |
 | QUIZ-063 | Bring the Security Awareness bank up to standard | E3 Question Banks | P1 | Yes       |
 | QUIZ-064 | Bring the System Design bank up to standard | E3 Question Banks | P1 | Yes       |
-| QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | No        |
+| QUIZ-065 | Bring the Agile & Team Practices bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-066 | Bring the Data Structures & Algorithms bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-067 | Bring the Code Quality & Clean Code bank up to standard | E3 Question Banks | P2 | No        |
 | QUIZ-068 | Bring the DevOps & Cloud bank up to standard | E3 Question Banks | P2 | No        |

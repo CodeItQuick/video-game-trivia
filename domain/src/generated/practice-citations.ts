@@ -40,98 +40,20 @@ export type PracticeCitation = {
  * keeps this honest when a stem is reworded.
  */
 export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
-    "A leader asks why ten teams should lose two days to plan together. Your justification?": [
+    "How certain is the mirroring?": [
         {
             "area": "agile",
-            "claimId": "agile-54",
-            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
-            "grade": "strong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 79,
-                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
-                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
-                    "authors": "Abheeshta Putta et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 80,
-                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
-                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
-                    "authors": "Abheeshta Putta et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 82,
-                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
-                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
-                    "authors": "Tomas Gustavsson et al.",
-                    "year": 2019
-                },
-                {
-                    "n": 83,
-                    "title": "SAFe Adoptions in Finland: A Survey Research",
-                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
-                    "authors": "M. Laanti et al.",
-                    "year": 2019
-                }
-            ]
-        }
-    ],
-    "A transformation improved ceremonies but delivery got slower over two years. Likeliest cause?": [
-        {
-            "area": "agile",
-            "claimId": "agile-02",
-            "claim": "Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant",
+            "claimId": "agile-45",
+            "claim": "The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment",
             "grade": "moderate",
             "role": "key",
             "sources": [
                 {
-                    "n": 3,
-                    "title": "Perceived impact of agile principles: Insights from a survey-based study on agile software development project success",
-                    "url": "https://consensus.app/papers/details/b8995210a398585896726d2cc151f1f0/?utm_source=claude_desktop",
-                    "authors": "Yulianus Palopak et al.",
-                    "year": 2024
-                }
-            ]
-        }
-    ],
-    "Forty teams keep colliding on releases and nobody owns the dependencies. What does SAFe offer?": [
-        {
-            "area": "agile",
-            "claimId": "agile-54",
-            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
-            "grade": "strong",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 79,
-                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
-                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
-                    "authors": "Abheeshta Putta et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 80,
-                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
-                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
-                    "authors": "Abheeshta Putta et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 82,
-                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
-                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
-                    "authors": "Tomas Gustavsson et al.",
-                    "year": 2019
-                },
-                {
-                    "n": 83,
-                    "title": "SAFe Adoptions in Finland: A Survey Research",
-                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
-                    "authors": "M. Laanti et al.",
-                    "year": 2019
+                    "n": 49,
+                    "title": "Conway's Law Revisited: The Evidence for a Task-Based Perspective",
+                    "url": "https://consensus.app/papers/details/5e50db105dda5d06884bb5632264ee61/?utm_source=claude_desktop",
+                    "authors": "Irwin Kwan et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -465,31 +387,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "grade": "folklore",
             "role": "distractor",
             "sources": []
-        }
-    ],
-    "Standups happen, boards exist, and managers use both to track individuals. What is this?": [
-        {
-            "area": "agile",
-            "claimId": "agile-58",
-            "claim": "Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices",
-            "grade": "moderate",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 83,
-                    "title": "SAFe Adoptions in Finland: A Survey Research",
-                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
-                    "authors": "M. Laanti et al.",
-                    "year": 2019
-                },
-                {
-                    "n": 86,
-                    "title": "Scaling Agile across the Global Organization: An Early Stage Industrial SAFe Self-Assessment",
-                    "url": "https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop",
-                    "authors": "M. Razzak et al.",
-                    "year": 2018
-                }
-            ]
         }
     ],
     "What actually predicted the quality gains?": [
@@ -1263,6 +1160,31 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does adoption usually look like?": [
+        {
+            "area": "agile",
+            "claimId": "agile-58",
+            "claim": "Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 86,
+                    "title": "Scaling Agile across the Global Organization: An Early Stage Industrial SAFe Self-Assessment",
+                    "url": "https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop",
+                    "authors": "M. Razzak et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does an unusable policy actually cost?": [
         {
             "area": "security",
@@ -1435,6 +1357,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does restructuring require to work?": [
+        {
+            "area": "agile",
+            "claimId": "agile-40",
+            "claim": "In a large-scale transformation, team interchangeability can be limited and specialisation may be required; without a common framework and sufficient training and coaching, the implementation lacks common direction",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Large-scale agile transformation at Ericsson: a case study",
+                    "url": "https://consensus.app/papers/details/3f3fe545a09855f79c5361c27b0c222b/?utm_source=claude_desktop",
+                    "authors": "M. Paasivaara et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does SAFe most reliably deliver?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -1691,6 +1670,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does the comparison evidence show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-43",
+            "claim": "Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Comparing Methods for Large-Scale Agile Software Development: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/b8499e5b9939500c9e6312159b24d89d/?utm_source=claude_desktop",
+                    "authors": "Henry Edison et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What does the evidence base contain?": [
         {
             "area": "security",
@@ -1731,6 +1728,45 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
                     "authors": "Marko Pozenel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the joint session buy?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -2388,6 +2424,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
                     "authors": "Alf Magnus Stålesen et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What most predicts transformation success?": [
+        {
+            "area": "agile",
+            "claimId": "agile-37",
+            "claim": "The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Challenges and success factors for large-scale agile transformations: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/09caf9809b345639a8d4ff80e269746e/?utm_source=claude_desktop",
+                    "authors": "Kim-Karol Dikert et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -3207,6 +3261,24 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f094bb1a0f7b509d9199471050120c0c/?utm_source=claude_desktop",
                     "authors": "Kalle Rindell et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which practice was most likely skipped?": [
+        {
+            "area": "agile",
+            "claimId": "agile-02",
+            "claim": "Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Perceived impact of agile principles: Insights from a survey-based study on agile software development project success",
+                    "url": "https://consensus.app/papers/details/b8995210a398585896726d2cc151f1f0/?utm_source=claude_desktop",
+                    "authors": "Yulianus Palopak et al.",
+                    "year": 2024
                 }
             ]
         }
