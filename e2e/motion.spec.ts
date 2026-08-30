@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz } from './support/candidate';
+import { startQuiz, playToGameOver } from './support/candidate';
 
 /**
  * The two pieces of motion that carry a job: a crossfade that says the question
@@ -64,4 +64,30 @@ test('the answer options scale on press, and not under reduced motion', async ({
         [...document.styleSheets].flatMap(s => { try { return [...s.cssRules]; } catch { return []; } })
             .some(r => r.cssText.includes('motion-safe') && r.cssText.includes('scale')));
     console.log('MOTION_SAFE_GATED ' + reduced);
+});
+
+test('the results screen enters in three staged chunks', async ({ page }) => {
+    await startQuiz(page, quiz.label);
+    await playToGameOver(page, quiz);
+
+    const steps = await page.evaluate(() =>
+        [...document.querySelectorAll('.enter-step')].map(el => {
+            const s = getComputedStyle(el);
+            return { name: s.animationName, duration: s.animationDuration, delay: s.animationDelay };
+        }));
+    console.log('STEPS ' + JSON.stringify(steps));
+
+    expect(steps).toHaveLength(3);
+    expect(steps.map(s => s.delay)).toEqual(['0s', '0.08s', '0.16s']);
+    steps.forEach(s => expect(s.animationName ?? s.duration).toBeTruthy());
+
+    // Opt-in, so reduced motion gets no animation rather than a delayed snap.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload();
+    await startQuiz(page, quiz.label);
+    await playToGameOver(page, quiz);
+    const reduced = await page.evaluate(() =>
+        getComputedStyle(document.querySelector('.enter-step')!).animationName);
+    console.log('REDUCED_ANIMATION ' + reduced);
+    expect(reduced).toBe('none');
 });
