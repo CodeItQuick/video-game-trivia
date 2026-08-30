@@ -29,6 +29,19 @@ Coverage graded that file green for as long as it existed.
 | `work-style-questioner.ts` after | 78.79% mutation — 16 survivors, from four tests |
 | Mutation cost | 6 to 11 seconds for one file |
 
+**Re-measured 2026-08-30**, after QUIZ-056 wired `npm run coverage` and
+`npm run mutate`. The 2026-08-29 row above is what the sweep started from, and
+the numbers below are what the same commands report now.
+
+| | |
+|---|---|
+| `domain` headline statements | 91.07% |
+| `domain` logic-only statements | 93.8% across 23 files |
+| `domain/src/statistics.ts` | 100% statements, 90% branches |
+| `leadership-questioner.ts` mutation score | 97.84%, 4 survivors, 0 uncovered |
+| `work-style-questioner.ts` mutation score | 81.54%, 12 survivors |
+| The three files still under 80% statements | `game-runner.ts`, `displayMessages.ts`, `game.ts` |
+
 The second questioner is the sharper illustration: its tests were rewritten the
 same day, it covers 96% of statements, and a third of its mutants still lived.
 Four tests moved it eleven points — not by chasing mutants, but by asserting
