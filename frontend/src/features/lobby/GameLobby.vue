@@ -31,8 +31,6 @@
         :key="quiz.id"
         class="quiz-card"
       >
-        <div class="quiz-card__accent-bar"></div>
-
         <div class="quiz-card__body">
           <!-- Left: emoji + label -->
           <div class="quiz-card__left">
@@ -262,36 +260,9 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   gap: 20px;
 }
 
-/* ── Error banner ── */
+/* The banner is a grid child, so it spans both columns. */
 .error-banner {
   grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 16px;
-  background-color: var(--color-error-bg);
-  border: 1px solid var(--color-error-border);
-  border-radius: 8px;
-  color: var(--color-error-text);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-}
-
-.error-dismiss {
-  margin-left: 16px;
-  padding: 4px 12px;
-  background-color: var(--color-error-action);
-  color: white;
-  border: none;
-  border-radius: 6px;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  cursor: pointer;
-  transition: background-color 150ms ease;
-}
-
-.error-dismiss:hover {
-  background-color: var(--color-error-action-hover);
 }
 
 /* ── Card ── */
@@ -311,22 +282,9 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
 }
 
-.quiz-card:hover .quiz-card__accent-bar {
-  background-color: var(--color-rose);
-}
-
-.quiz-card__accent-bar {
-  height: 4px;
-  width: 100%;
-  background-color: var(--color-sage);
-  transition: background-color 200ms ease;
-  flex-shrink: 0;
-}
-
 .quiz-card__body {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  flex-direction: column;
   padding: 24px;
   flex: 1;
   gap: 12px;
@@ -334,13 +292,13 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 
 .quiz-card__left {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  gap: 12px;
   min-width: 0;
 }
 
 .quiz-card__emoji {
-  font-size: 2.5rem;
+  font-size: 1.75rem;
   line-height: 1;
 }
 
@@ -355,17 +313,8 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 
 .quiz-card__chips {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: 6px;
-  flex-shrink: 0;
-  align-items: flex-end;
-}
-
-.chip--new {
-  background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
-  font-weight: 600;
 }
 
 .chip {
@@ -378,6 +327,15 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
+}
+
+/* Declared after .chip on purpose. Both selectors carry one class, so the
+   later rule wins; above it the New badge rendered as a plain chip. */
+.chip--new {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+  font-weight: 600;
 }
 
 /* ── Topic picker ── */
@@ -443,6 +401,9 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 }
 
 /* ── CTA button ── */
+/* Twelve quizzes are peers, so none of them holds the accent at rest: twelve
+   full-strength bars marked nothing. The accent lands on the one card the
+   player is pointing at, which is the only moment a primary action exists. */
 .quiz-card__cta {
   display: flex;
   align-items: center;
@@ -451,18 +412,23 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   width: 100%;
   padding: 12px;
   min-height: 44px;
-  background-color: var(--color-sage);
-  color: white;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
   border: none;
+  border-top: 1px solid var(--color-border);
   font-family: var(--font-body);
   font-size: 0.95rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 200ms ease;
+  transition: background-color 200ms ease, color 200ms ease;
 }
 
-.quiz-card__cta:hover:not(:disabled) {
-  background-color: var(--color-sage-hover);
+.quiz-card__cta:hover:not(:disabled),
+.quiz-card:hover .quiz-card__cta:not(:disabled),
+.quiz-card__cta:focus-visible {
+  background-color: var(--color-sage);
+  color: white;
+  outline: none;
 }
 
 .quiz-card__cta:disabled {
@@ -496,14 +462,5 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
     padding: 0 16px;
   }
 
-  .quiz-card__body {
-    flex-direction: column;
-  }
-
-  .quiz-card__chips {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: flex-start;
-  }
 }
 </style>
