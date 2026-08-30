@@ -596,6 +596,39 @@ per-quiz line removes the thing that can be forgotten.
 
 ---
 
+### QUIZ-090 · Give `sharpening-quiz-questions` a Scope and a Stop section
+**Type:** Tech Debt | **Priority:** P2
+
+**Discovered by:** the 2026-08-29 sequencing memo, which listed it under Open.
+Refiled 2026-08-30 when that memo was deleted, because the item had no ticket and
+would have gone with it.
+
+`sharpening-quiz-questions` rewrites question banks in place, and it is the only
+skill of the four that mutates `domain/src/` without saying where it stops.
+`evidence-based-practice-questions` has both a **Scope** section naming the areas
+it may touch and a **Stop** step whose default outcome is "a committed ledger and
+nothing else, do not open a file in `domain/src/`". `adding-a-quiz` and
+`maintaining-the-backlog` both declare scope. This one declares neither, so a run
+has no stated boundary and no stated finish.
+
+That matters because its own **Process** step 5 says "repeat for the next
+dimension set or move to the next file". Without a Stop, an invocation aimed at
+one file can walk a whole directory, and the diff stops being reviewable.
+
+**Value alone:** an invocation of the skill has a stated boundary and a stated
+end, so its diff can be reviewed.
+
+**Acceptance Criteria:**
+- A **Scope** section naming what the skill may edit, and what it may not
+- A **Stop** step naming the default outcome of one invocation, in the shape
+  `evidence-based-practice-questions` uses
+- The one-file-at-a-time rule already implied by "prompting between files" in
+  Short-Form Conversion is stated once, where a reader will find it
+- The existing gate commands are unchanged; this is documentation of the
+  boundary, not a new check
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
@@ -2106,3 +2139,4 @@ database, consistent with E11.
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
+| QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | No        |
