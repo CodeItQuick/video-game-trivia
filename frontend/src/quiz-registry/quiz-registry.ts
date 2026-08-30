@@ -12,6 +12,7 @@ import { cleanCodeBookQuizDefinition } from '../quizzes/clean-code-book/clean-co
 import { softwareTestingQuizDefinition } from '../quizzes/software-testing/software-testing-quiz.definition';
 import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
 import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
+import { folkloreQuizDefinition } from '../quizzes/folklore/folklore-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -44,6 +45,7 @@ export const quizRegistry: QuizDefinition[] = [
   softwareTestingQuizDefinition,
   workStyleQuizDefinition,
   leadershipQuizDefinition,
+  folkloreQuizDefinition,
 ];
 
 /**

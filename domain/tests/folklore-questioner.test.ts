@@ -74,12 +74,30 @@ describe('FolkloreQuestioner', () => {
         expect(questioner.answer((folkloreSlot + 1) % 4).isCorrect).toBe(false);
     });
 
-    it('asks each claim once, rather than repeating one inside a sitting', () => {
+    it('hunts a different folklore claim each time, rather than repeating one', () => {
         const questioner = new FolkloreQuestioner();
 
-        const stems = Array.from({ length: 10 }, () => draw(questioner)[3]);
+        // The claim in slot 2 is the unsupported one. The three beside it are
+        // decoys and may well be reused by another area-mate.
+        const hunted = Array.from({ length: 10 }, () => {
+            draw(questioner);
+            return questioner.getCurrentQuestion()!.answer(2);
+        });
 
-        expect(new Set(stems).size).toBe(stems.length);
+        expect(new Set(hunted).size).toBe(hunted.length);
+    });
+
+    it('does not ask about the same area twice running while another area is left', () => {
+        const questioner = new FolkloreQuestioner();
+
+        const areas = Array.from({ length: 10 }, () => {
+            draw(questioner);
+            return questioner.getCurrentCategory();
+        });
+
+        // The stems differ only by area, and a repeated stem reads as the same
+        // question asked twice.
+        expect(areas.some((area, index) => index > 0 && area === areas[index - 1])).toBe(false);
     });
 
     it('reports the area as its category, so the statistics break down by area', () => {

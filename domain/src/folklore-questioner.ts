@@ -96,6 +96,29 @@ export function folkloreQuestions(): Question[] {
     return questions;
 }
 
+/**
+ * The questions of each area in turn, so two questions running never name the
+ * same area. Their stems differ only by area, and a repeated stem reads as the
+ * same question asked twice.
+ */
+export function interleaveByArea(questions: Question[]): Question[] {
+    const byArea = new Map<string, Question[]>();
+    for (const question of questions) {
+        const area = question.tags()[0] ?? '';
+        byArea.set(area, [...(byArea.get(area) ?? []), question]);
+    }
+
+    const queues = shuffled([...byArea.values()].map(area => shuffled(area)));
+    const ordered: Question[] = [];
+    while (queues.some(queue => queue.length > 0)) {
+        for (const queue of queues) {
+            const next = queue.shift();
+            if (next) ordered.push(next);
+        }
+    }
+    return ordered;
+}
+
 /** Every ordering of four answers, so the folklore claim lands in each slot equally often. */
 function orderingsOf(slots: number[]): number[][] {
     if (slots.length <= 1) return [slots];
@@ -106,7 +129,7 @@ function orderingsOf(slots: number[]): number[][] {
 }
 
 export class FolkloreQuestioner implements IQuestioner {
-    private questions: Question[] = shuffled(folkloreQuestions());
+    private questions: Question[] = interleaveByArea(folkloreQuestions());
     private currentQuestion?: Question;
     private currentOrdering: number[] = [0, 1, 2, 4];
     private readonly orderings = orderingsOf([0, 1, 2, 4]);

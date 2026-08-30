@@ -4,6 +4,7 @@ exports.FolkloreQuestioner = void 0;
 exports.areaLabel = areaLabel;
 exports.gradedClaims = gradedClaims;
 exports.folkloreQuestions = folkloreQuestions;
+exports.interleaveByArea = interleaveByArea;
 const question_js_1 = require("./question.js");
 const practice_citations_js_1 = require("./generated/practice-citations.js");
 /**
@@ -86,6 +87,28 @@ function folkloreQuestions() {
     }
     return questions;
 }
+/**
+ * The questions of each area in turn, so two questions running never name the
+ * same area. Their stems differ only by area, and a repeated stem reads as the
+ * same question asked twice.
+ */
+function interleaveByArea(questions) {
+    const byArea = new Map();
+    for (const question of questions) {
+        const area = question.tags()[0] ?? '';
+        byArea.set(area, [...(byArea.get(area) ?? []), question]);
+    }
+    const queues = shuffled([...byArea.values()].map(area => shuffled(area)));
+    const ordered = [];
+    while (queues.some(queue => queue.length > 0)) {
+        for (const queue of queues) {
+            const next = queue.shift();
+            if (next)
+                ordered.push(next);
+        }
+    }
+    return ordered;
+}
 /** Every ordering of four answers, so the folklore claim lands in each slot equally often. */
 function orderingsOf(slots) {
     if (slots.length <= 1)
@@ -96,7 +119,7 @@ function orderingsOf(slots) {
     ]).map(rest => [slot, ...rest]));
 }
 class FolkloreQuestioner {
-    questions = shuffled(folkloreQuestions());
+    questions = interleaveByArea(folkloreQuestions());
     currentQuestion;
     currentOrdering = [0, 1, 2, 4];
     orderings = orderingsOf([0, 1, 2, 4]);

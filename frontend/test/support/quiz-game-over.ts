@@ -5,6 +5,7 @@ import CodeQualityGameOver from '../../src/quizzes/code-quality/GameOver.vue';
 import DeveloperGameOver from '../../src/quizzes/developer/GameOver.vue';
 import DevopsGameOver from '../../src/quizzes/devops/GameOver.vue';
 import DsaGameOver from '../../src/quizzes/dsa/GameOver.vue';
+import FolkloreGameOver from '../../src/quizzes/folklore/GameOver.vue';
 import FrontendGameOver from '../../src/quizzes/frontend-specialisation/GameOver.vue';
 import SecurityGameOver from '../../src/quizzes/security/GameOver.vue';
 import SoftwareTestingGameOver from '../../src/quizzes/software-testing/GameOver.vue';
@@ -100,6 +101,18 @@ export const rankedGameOvers: RankedGameOver[] = [
       { below: 3500, rank: 'Senior Engineer' },
       { below: 4000, rank: 'Staff Engineer' },
       { below: Infinity, rank: '\u{1F3C6} Principal Legend' },
+    ],
+  },
+  {
+    id: 'folklore',
+    component: FolkloreGameOver,
+    intro: 'You completed the Folklore Hunt by judging 10 sets of claims!',
+    bands: [
+      { below: 2000, rank: 'Repeats What It Heard' },
+      { below: 2500, rank: 'Checks Sometimes' },
+      { below: 3000, rank: 'Asks For The Study' },
+      { below: 3500, rank: 'Reads The Study' },
+      { below: Infinity, rank: '\u{1F3C6} Knows What Was Measured' },
     ],
   },
   {

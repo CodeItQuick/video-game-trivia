@@ -3676,7 +3676,7 @@ database yet, where the store falls back to memory.
 ---
 
 ### QUIZ-080 · Expose ledger claim grades and add the folklore hunt mode
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 The first of three modes that no competitor can copy, because each needs a graded
 ledger to exist. Sliced together with the data it needs, so the enabler is not a
@@ -3695,6 +3695,34 @@ research does not support.
 - The reveal names the grade and shows the sources for the supported claims
 - Only areas with a ledger offer the mode; the rest do not show it
 - `cd domain && npm test -- --run && npm run build && npm run lint`
+
+**Shipped:** 2026-08-30, as a registered quiz called Folklore Hunt.
+
+**The first criterion was already met.** `practice-citations.ts` has carried
+`grade` on every citation since it was generated; what was missing was a claims
+view, not a pipeline change. `gradedClaims()` inverts the stem-keyed map into
+one entry per claim, so **no generator change was needed and the `--check`
+gate is untouched.**
+
+- Four claims about **one area**, three graded strong or moderate and one
+  graded folklore. Four claims from four areas would be told apart by their
+  subject rather than by their evidence.
+- The reveal is the existing explanation and citation panel: it names the
+  folklore claim's grade and carries the supported claims' sources.
+- **Areas with no ledger contribute nothing**, and neither do the two with a
+  ledger but no folklore claims yet: agile and devops. 26 questions exist
+  today, from 6 areas, and a sitting serves 10.
+- `interleaveByArea` keeps two questions of the same area apart. Their stems
+  differ only by area, so a repeat reads as the same question asked twice —
+  and the e2e smoke test, which waits for the heading to change, hung on
+  exactly that before it was fixed.
+- The panel is the shared tiered one **without the difficulty section**: the
+  mode has no tiers, and its categories are areas.
+
+**It does not use QUIZ-074's history, QUIZ-076's map or QUIZ-079's requeue.**
+Those work on `TieredQuestioner`, and this questioner has no tiers. A player
+therefore can meet the same claim across two sittings. Worth a ticket if the
+mode gets used.
 
 ---
 
@@ -3951,7 +3979,7 @@ database, consistent with E11.
 | QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | Yes       |
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | Yes       |
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
-| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
+| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | Yes       |
 | QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
 | QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
