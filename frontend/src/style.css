@@ -22,6 +22,7 @@
   --color-error-text: #b91c1c;
   --color-error-action: #dc2626;
   --color-error-action-hover: #b91c1c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --font-heading: 'Libre Baskerville', Georgia, serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
 }
@@ -76,6 +77,15 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* The guard above is deliberately blunt. These two are opacity only, which is
+   not what reduced motion protects against, so they stay — gentler, not gone. */
+@media (prefers-reduced-motion: reduce) {
+  .question-enter-active,
+  .question-leave-active {
+    transition-duration: 120ms !important;
   }
 }
 
