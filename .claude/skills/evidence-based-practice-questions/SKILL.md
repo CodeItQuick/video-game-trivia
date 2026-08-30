@@ -44,13 +44,37 @@ Order of operations is wiring → evidence → substance → form.
 
 ## Scope
 
-**In, in priority order:** `devops`, `software_testing`, `code_quality`.
+**In, in priority order:** `devops`, `software_testing`, `code_quality`,
+`security`.
 
-**Out permanently:** `dsa` (mathematics, no practice literature),
-`general_questions` (trivia), `work_style` (owned elsewhere),
-`dev_personality_questions` (MBTI).
+**Out permanently:** `general_questions` (trivia), `work_style` (owned
+elsewhere), `dev_personality_questions` (MBTI).
 
-**Deferred pending an L1 pass:** `agile`, `security`, `system_design`.
+**Deferred pending an L1 pass:** `agile`, `system_design`.
+
+**`dsa` was moved out of "Out permanently" on 2026-08-30 by QUIZ-071**, on the
+`frontend` precedent: an area does not need a citable bank to deserve a ledger.
+Its old grounds still hold for most of the bank, and they bound what its ledger
+may claim. There is no study finding that a hash lookup is amortised constant
+time, and recording settled mathematics as a graded empirical finding would
+destroy the distinction this whole apparatus runs on. What has literature is how
+people *reason* about algorithms: where learners' mental models of recursion and
+complexity go wrong, which structures are read correctly, and whether
+interview-style algorithm assessment predicts job performance. Expect a thin,
+lopsided ledger and let it stay thin. See QUIZ-093.
+
+**`security` was moved in on 2026-08-30 by QUIZ-092**, and its bank splits the
+same way. Most of it is definitional: what SAST stands for, what a salt is, the
+difference between authentication and authorisation. None of that is an empirical
+claim and none of it may enter the ledger. What does have literature, and
+strongly, is **what practitioners believe works**: password expiration, awareness
+training, static analysis effectiveness, and whether compliance implies security.
+Those are the claims a candidate can hold confidently and wrongly, which is the
+condition this skill exists for.
+
+**`security` lists all four of its tiers**, for the same reason `software_testing`
+lists `junior_tester.ts`: every candidate starts at the entry tier and most never
+leave it.
 
 **`frontend` was moved in deliberately, on 2026-08-28, and the reason bounds
 what its ledger may claim.** It sat under **Out permanently** on the grounds
