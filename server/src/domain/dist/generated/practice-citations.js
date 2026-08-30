@@ -19,6 +19,7 @@ exports.citationsByStem = {
             "claimId": "agile-45",
             "claim": "The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment",
             "grade": "moderate",
+            "boundary": "The task-level reframing is proposed rather than tested at scale; [47] is the closest measurement and it does find an organisation-architecture association in agile teams",
             "role": "key",
             "sources": [
                 {
@@ -37,6 +38,7 @@ exports.citationsByStem = {
             "claimId": "frontend-04",
             "claim": "WCAG conformance is hard to apply consistently even for trained evaluators: 65% of success criteria fail to reach 80% inter-rater agreement, and 86% are judged not correctly addressed by automatic tools",
             "grade": "moderate",
+            "boundary": "One study, computer science students as evaluators, MOOC content",
             "role": "key",
             "sources": [
                 {
@@ -55,6 +57,7 @@ exports.citationsByStem = {
             "claimId": "security-19",
             "claim": "Security awareness training produces a much weaker effect on actual behaviour than on knowledge, and the behavioural effect is not statistically distinguishable from zero in meta-analysis",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -71,6 +74,7 @@ exports.citationsByStem = {
             "claimId": "security-51",
             "claim": "Security awareness training changes what employees actually do, not only what they know",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -81,6 +85,7 @@ exports.citationsByStem = {
             "claimId": "security-31",
             "claim": "Password reuse, especially partial reuse, is more prevalent than earlier self-report studies suggested, and password manager use shows no measured effect on reuse or strength",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -99,6 +104,7 @@ exports.citationsByStem = {
             "claimId": "security-02",
             "claim": "The perceived security impact of security engineering practices is lower than their rate of use would imply, indicating a selection bias in which practices developers know about",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -117,6 +123,7 @@ exports.citationsByStem = {
             "claimId": "system_design-41",
             "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -133,6 +140,7 @@ exports.citationsByStem = {
             "claimId": "system_design-50",
             "claim": "Splitting a monolith along business capabilities is what successful teams do",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -143,6 +151,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-24",
             "claim": "Identifier naming flaws are statistically associated with static-analysis-detected code quality issues at both class and method granularity",
             "grade": "moderate",
+            "boundary": "Association only, and both sides are tool-measured",
             "role": "key",
             "sources": [
                 {
@@ -161,6 +170,7 @@ exports.citationsByStem = {
             "claimId": "system_design-34",
             "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -179,6 +189,7 @@ exports.citationsByStem = {
             "claimId": "system_design-19",
             "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -197,6 +208,7 @@ exports.citationsByStem = {
             "claimId": "frontend-08",
             "claim": "Simple completion metrics such as onLoad are knowingly inaccurate proxies for perceived experience, while metrics better correlated with it are computationally expensive and largely confined to the lab",
             "grade": "strong",
+            "boundary": "Two independent lines of evidence, one analytic and one a large crowdsourced perception study in which onLoad and time-to-first-byte matched majority human perception less than 60% of the time",
             "role": "key",
             "sources": [
                 {
@@ -222,6 +234,7 @@ exports.citationsByStem = {
             "claimId": "security-37",
             "claim": "False positives dominate static analysis output in industrial settings and impose a measurable per-alarm manual inspection cost",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -247,6 +260,7 @@ exports.citationsByStem = {
             "claimId": "security-33",
             "claim": "Password expiry remained in use in roughly half of surveyed companies three years after the national guidance recommending it was withdrawn",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -263,6 +277,7 @@ exports.citationsByStem = {
             "claimId": "security-49",
             "claim": "Requiring users to change their passwords periodically improves account security",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -273,6 +288,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-21",
             "claim": "Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code",
             "grade": "strong",
+            "boundary": "A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells",
             "role": "key",
             "sources": [
                 {
@@ -312,6 +328,7 @@ exports.citationsByStem = {
             "claimId": "security-34",
             "claim": "Static application security testing tools perform well on synthetic benchmarks but miss the large majority of vulnerabilities in real-world code",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -342,6 +359,7 @@ exports.citationsByStem = {
             "claimId": "security-52",
             "claim": "A clean static analysis run means the code has no security vulnerabilities",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -352,6 +370,7 @@ exports.citationsByStem = {
             "claimId": "dsa-14",
             "claim": "Being watched by an interviewer more than halves technical interview performance: a randomised controlled trial comparing public and private whiteboard settings found performance reduced by more than half, with significantly higher stress and cognitive load",
             "grade": "moderate",
+            "boundary": "Randomised controlled trial, but 48 computer science students rather than practising engineers, on interview-style tasks. The direction is hard to dismiss; the magnitude should not be quoted as though it were measured on professionals",
             "role": "key",
             "sources": [
                 {
@@ -370,6 +389,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-23",
             "claim": "Full-word identifier names are comprehended faster and more accurately than single letters or abbreviations, with the gap largest on tasks requiring semantic understanding",
             "grade": "strong",
+            "boundary": "Replicated across four controlled experiments including 72 professional developers",
             "role": "key",
             "sources": [
                 {
@@ -409,6 +429,7 @@ exports.citationsByStem = {
             "claimId": "system_design-14",
             "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -434,6 +455,7 @@ exports.citationsByStem = {
             "claimId": "security-38",
             "claim": "Most static analysis warnings that land in a vulnerable function are unrelated to the vulnerability that function actually contains",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -452,6 +474,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-20",
             "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
             "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
             "role": "key",
             "sources": [
                 {
@@ -468,6 +491,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-65",
             "claim": "Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         },
@@ -476,6 +500,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-66",
             "claim": "A test that has failed intermittently is untrustworthy and should be deleted or permanently quarantined",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -486,6 +511,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-07",
             "claim": "The benefits attributed to TDD come from fine-grained, uniform development cycles rather than from the test-first ordering itself",
             "grade": "moderate",
+            "boundary": "One dissection study and one experiment family, same research group",
             "role": "key",
             "sources": [
                 {
@@ -504,6 +530,7 @@ exports.citationsByStem = {
             "claimId": "dsa-16",
             "claim": "Coding-challenge performance is predicted by exam grades and programming experience, and conscientious as well as sad software engineers performed worse",
             "grade": "moderate",
+            "boundary": "Exploratory study, 32 students, explicitly offered as a theory for later testing rather than as a result",
             "role": "key",
             "sources": [
                 {
@@ -522,6 +549,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-51",
             "claim": "The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not",
             "grade": "strong",
+            "boundary": "Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested",
             "role": "key",
             "sources": [
                 {
@@ -554,6 +582,7 @@ exports.citationsByStem = {
             "claimId": "security-42",
             "claim": "Simply asking a reviewer to focus on security during code review increases the probability of vulnerability detection roughly eightfold, and adding a security checklist on top produces no further significant improvement",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -570,6 +599,7 @@ exports.citationsByStem = {
             "claimId": "security-53",
             "claim": "Putting more reviewers on a change catches more security defects",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -580,6 +610,7 @@ exports.citationsByStem = {
             "claimId": "system_design-27",
             "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -598,6 +629,7 @@ exports.citationsByStem = {
             "claimId": "agile-07",
             "claim": "No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method",
             "grade": "moderate",
+            "boundary": "Corroborated at the scaling level by [89], where choosing among SAFe, LeSS, Scrum of Scrums and custom approaches produced differences too small to matter for team effectiveness",
             "role": "key",
             "sources": [
                 {
@@ -616,6 +648,7 @@ exports.citationsByStem = {
             "claimId": "dsa-21",
             "claim": "Alternative collection implementations can cut memory consumption by 60% to 88% against the standard library while matching or beating its execution time, with some operations 1.5x to 50x faster, for minimal code change",
             "grade": "moderate",
+            "boundary": "One study mining 10,986 projects and benchmarking six libraries; Java specific and library versions date",
             "role": "key",
             "sources": [
                 {
@@ -634,6 +667,7 @@ exports.citationsByStem = {
             "claimId": "system_design-36",
             "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -652,6 +686,7 @@ exports.citationsByStem = {
             "claimId": "security-28",
             "claim": "Password policies emphasising length produce passwords that are both stronger and more usable than policies emphasising character-class complexity",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -682,6 +717,7 @@ exports.citationsByStem = {
             "claimId": "security-55",
             "claim": "Character-class complexity rules produce stronger passwords than length requirements do",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -692,6 +728,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-29",
             "claim": "Parallelising test execution and prioritising tests are orthogonal optimisations that combine, with cost-aware prioritisation outperforming other techniques under parallel execution",
             "grade": "moderate",
+            "boundary": "Cost-aware ordering needs per-test cost data that most projects do not collect",
             "role": "key",
             "sources": [
                 {
@@ -710,6 +747,7 @@ exports.citationsByStem = {
             "claimId": "system_design-30",
             "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -726,6 +764,7 @@ exports.citationsByStem = {
             "claimId": "system_design-51",
             "claim": "Loose coupling means a microservice system avoids architectural technical debt",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -736,6 +775,7 @@ exports.citationsByStem = {
             "claimId": "system_design-22",
             "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -754,6 +794,7 @@ exports.citationsByStem = {
             "claimId": "frontend-19",
             "claim": "Code smells in web applications do contribute causally to issues, bugs and time-to-release, but the contribution is between 10% and 20%: real and statistically detectable rather than dominant",
             "grade": "moderate",
+            "boundary": "One causal-inference study; the causal claim is stronger than the usual correlational work here, and rests on a single design",
             "role": "key",
             "sources": [
                 {
@@ -772,6 +813,7 @@ exports.citationsByStem = {
             "claimId": "security-43",
             "claim": "Linus's Law does not hold for vulnerabilities: files reviewed by more developers are counter-intuitively more likely to be vulnerable, while files reviewed by developers with prior vulnerability-fixing experience are less so",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -788,6 +830,7 @@ exports.citationsByStem = {
             "claimId": "security-53",
             "claim": "Putting more reviewers on a change catches more security defects",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -798,6 +841,7 @@ exports.citationsByStem = {
             "claimId": "security-47",
             "claim": "The choice between STRIDE variants has no practical impact on threat elicitation performance, so selection should follow organisational need rather than claimed method superiority",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -816,6 +860,7 @@ exports.citationsByStem = {
             "claimId": "security-44",
             "claim": "No individual reviewer finds every vulnerability in a review, and more development experience does not predict greater accuracy at security review",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -834,6 +879,7 @@ exports.citationsByStem = {
             "claimId": "security-35",
             "claim": "Different static analysis tools do not differ significantly from one another in their ability to detect security vulnerabilities, and per-category recall is often at or below 50%",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -852,6 +898,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-22",
             "claim": "In real industrial development projects pair programming did not consistently deliver the quality or productivity benefits reported in the experimental literature",
             "grade": "moderate",
+            "boundary": "Multiple case study, small n, one organisation",
             "role": "key",
             "sources": [
                 {
@@ -870,6 +917,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-35",
             "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
             "grade": "strong",
+            "boundary": "Interview studies across Europe and the US plus a 50-practitioner follow-up; formal education ranked lowest as a source of quality knowledge in every group",
             "role": "key",
             "sources": [
                 {
@@ -902,6 +950,7 @@ exports.citationsByStem = {
             "claimId": "security-25",
             "claim": "Periodic password expiration is ineffective against its own stated goal, because an attacker holding an old password can efficiently derive the replacement",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -932,6 +981,7 @@ exports.citationsByStem = {
             "claimId": "security-49",
             "claim": "Requiring users to change their passwords periodically improves account security",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -942,6 +992,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-45",
             "claim": "Developers substantially over-estimate how much they test: they believe they spend half their time testing and spend about a quarter, half do not run tests in the IDE at all, and TDD is not widely practised",
             "grade": "strong",
+            "boundary": "Java and C# in four IDEs, measuring IDE activity — testing that happens in CI or outside the IDE is invisible to it",
             "role": "key",
             "sources": [
                 {
@@ -960,6 +1011,7 @@ exports.citationsByStem = {
             "claimId": "security-20",
             "claim": "Substantial residual risk persists after awareness training, with post-training phishing susceptibility commonly above 10% and knowledge gaps above 30%",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -978,6 +1030,7 @@ exports.citationsByStem = {
             "claimId": "system_design-42",
             "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -996,6 +1049,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-04",
             "claim": "Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports",
             "grade": "moderate",
+            "boundary": "One controlled experiment measured per session; says nothing about regression protection over a release",
             "role": "key",
             "sources": [
                 {
@@ -1014,6 +1068,7 @@ exports.citationsByStem = {
             "claimId": "security-22",
             "claim": "Adding instructor-led classroom training to an existing multi-method training package does not significantly further reduce phishing susceptibility",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1032,6 +1087,7 @@ exports.citationsByStem = {
             "claimId": "agile-52",
             "claim": "Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban",
             "grade": "strong",
+            "boundary": "A prevalence claim measured by surveying practitioners who already use agile; it says nothing about fit or outcome",
             "role": "key",
             "sources": [
                 {
@@ -1050,6 +1106,7 @@ exports.citationsByStem = {
             "claimId": "agile-17",
             "claim": "Expert-based estimation — planning poker, analogy and expert judgement — remains the most frequently used approach in agile, with story points the dominant size metric",
             "grade": "strong",
+            "boundary": "A claim about prevalence, not effectiveness. It describes what teams do; agile-20 to agile-23 record that prevalence and accuracy are different questions",
             "role": "key",
             "sources": [
                 {
@@ -1082,6 +1139,7 @@ exports.citationsByStem = {
             "claimId": "system_design-29",
             "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1107,6 +1165,7 @@ exports.citationsByStem = {
             "claimId": "system_design-45",
             "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1125,6 +1184,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-19",
             "claim": "Developers perceive refactoring as carrying substantial cost and risk, and its measured benefit is multi-dimensional, reduced inter-module dependencies and complexity alongside increased size",
             "grade": "moderate",
+            "boundary": "Microsoft only",
             "role": "key",
             "sources": [
                 {
@@ -1143,6 +1203,7 @@ exports.citationsByStem = {
             "claimId": "system_design-40",
             "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1159,6 +1220,7 @@ exports.citationsByStem = {
             "claimId": "system_design-49",
             "claim": "Microservices let each team choose its own language and database, and teams do",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -1169,6 +1231,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-42",
             "claim": "Real project test suites do not follow the proportions the test pyramid prescribes, and the practitioner literature calls for models better correlated with what industrial projects actually build",
             "grade": "moderate",
+            "boundary": "Five agile projects and one Node.js benchmark; describes what suites look like, never whether the shape works",
             "role": "key",
             "sources": [
                 {
@@ -1192,6 +1255,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-44",
             "claim": "A suite should be mostly unit tests because that is the shape the test pyramid prescribes",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -1202,6 +1266,7 @@ exports.citationsByStem = {
             "claimId": "dsa-27",
             "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
             "grade": "moderate",
+            "boundary": "Measured on 1998 hardware and again in cache-conscious STL work reporting 5x to 10x faster traversals; the direction is stable across decades, the multiplier is not a constant to quote",
             "role": "key",
             "sources": [
                 {
@@ -1232,6 +1297,7 @@ exports.citationsByStem = {
             "claimId": "dsa-25",
             "claim": "A linked list is the right structure when insertion and deletion are frequent",
             "grade": "folklore",
+            "boundary": "The asymptotic advantage is real and the measured outcome usually is not: array-based lists run much faster than linked lists for sequential access, often by a factor of ten, and array-based alternatives generally win on both memory and execution speed. The reason is spatial locality, which the complexity analysis does not model. Cache-conscious list variants recover much of the gap, which shows the loss was layout, not linking",
             "role": "distractor",
             "sources": [
                 {
@@ -1271,6 +1337,7 @@ exports.citationsByStem = {
             "claimId": "system_design-07",
             "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1303,6 +1370,7 @@ exports.citationsByStem = {
             "claimId": "system_design-20",
             "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1321,6 +1389,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-53",
             "claim": "Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size",
             "grade": "strong",
+            "boundary": "A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime",
             "role": "key",
             "sources": [
                 {
@@ -1346,6 +1415,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-36",
             "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
             "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
             "role": "key",
             "sources": [
                 {
@@ -1364,6 +1434,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-15",
             "claim": "Refactoring does not uniformly improve quality: individual refactoring scenarios have opposite effects on different internal and external quality attributes",
             "grade": "strong",
+            "boundary": "Systematic review plus independent empirical work",
             "role": "key",
             "sources": [
                 {
@@ -1389,6 +1460,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-05",
             "claim": "Code review process smells (LGTM reviews, review buddies, sleeping reviews, large changesets) show little to no correlation with the level of code smells in the reviewed code",
             "grade": "moderate",
+            "boundary": "Recent and thinly cited; measures code smells specifically, not defects",
             "role": "key",
             "sources": [
                 {
@@ -1414,6 +1486,7 @@ exports.citationsByStem = {
             "claimId": "devops-17",
             "claim": "Adopting feature toggles reduces average merge effort but increases the average total time needed to fix defects",
             "grade": "moderate",
+            "boundary": "Measured across 949 open-source projects in 6 languages [32]. The benefit and the cost are both real and land on different metrics — this is the finding devops-07 said did not exist",
             "role": "key",
             "sources": [
                 {
@@ -1437,6 +1510,7 @@ exports.citationsByStem = {
             "claimId": "devops-18",
             "claim": "Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent",
             "grade": "moderate",
+            "boundary": "Consistent across Chrome [33], Python projects where 75% are removed within 49 weeks but not all [34], and Kubernetes/GitLab where removal lags additions by 35% and 13% [35]. Toggle usage patterns also measurably raise code complexity [36]",
             "role": "distractor",
             "sources": [
                 {
@@ -1476,6 +1550,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-46",
             "claim": "A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests",
             "grade": "moderate",
+            "boundary": "61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests",
             "role": "key",
             "sources": [
                 {
@@ -1499,6 +1574,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-65",
             "claim": "Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -1509,6 +1585,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-12",
             "claim": "Interactions between co-located and coupled code smells degrade maintainability beyond the effect of the individual smells",
             "grade": "moderate",
+            "boundary": "Single study, industrial setting",
             "role": "key",
             "sources": [
                 {
@@ -1527,6 +1604,7 @@ exports.citationsByStem = {
             "claimId": "dsa-24",
             "claim": "Benchmarking collections with realistic sequences of calls rather than single methods reverses common results: TreeMap and LinkedHashMap outperformed HashMap in 84% of sequence-based benchmarks",
             "grade": "moderate",
+            "boundary": "One tool, Java collections; directly contradicts single-method benchmarking, which is why it is worth recording rather than folding into `-20`",
             "role": "key",
             "sources": [
                 {
@@ -1545,6 +1623,7 @@ exports.citationsByStem = {
             "claimId": "agile-33",
             "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
             "grade": "strong",
+            "boundary": "These are the four benefits with the strongest aggregation confidence, not the only ones claimed. agile-35 records that negative results are largely absent, so the confidence attaching to any Kanban benefit is inflated by publication practice",
             "role": "key",
             "sources": [
                 {
@@ -1563,6 +1642,7 @@ exports.citationsByStem = {
             "claimId": "system_design-32",
             "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1581,6 +1661,7 @@ exports.citationsByStem = {
             "claimId": "security-36",
             "claim": "Combining multiple static analysers reduces the false negative rate at the cost of flagging substantially more code for review",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1604,6 +1685,7 @@ exports.citationsByStem = {
             "claimId": "security-52",
             "claim": "A clean static analysis run means the code has no security vulnerabilities",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -1614,6 +1696,7 @@ exports.citationsByStem = {
             "claimId": "agile-58",
             "claim": "Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset of the framework's practices",
             "grade": "moderate",
+            "boundary": "Finnish and Irish samples. Whether partial adoption is a transitional state or a stable end state is not established",
             "role": "key",
             "sources": [
                 {
@@ -1639,6 +1722,7 @@ exports.citationsByStem = {
             "claimId": "security-32",
             "claim": "Unusable password policies impose measurable productivity costs and drive users into insecure workarounds",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1671,6 +1755,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-21",
             "claim": "Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code",
             "grade": "strong",
+            "boundary": "A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells",
             "role": "key",
             "sources": [
                 {
@@ -1710,6 +1795,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-37",
             "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
             "grade": "moderate",
+            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
             "role": "key",
             "sources": [
                 {
@@ -1735,6 +1821,7 @@ exports.citationsByStem = {
             "claimId": "system_design-44",
             "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1751,6 +1838,7 @@ exports.citationsByStem = {
             "claimId": "system_design-47",
             "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -1761,6 +1849,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-32",
             "claim": "Minimising nesting reduces the time spent reading code and raises the reader's confidence in their understanding",
             "grade": "moderate",
+            "boundary": "Replicated once, online then by eye tracking; the accuracy gain in finding bugs was not significant",
             "role": "key",
             "sources": [
                 {
@@ -1786,6 +1875,7 @@ exports.citationsByStem = {
             "claimId": "agile-25",
             "claim": "Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve",
             "grade": "strong",
+            "boundary": "Established across student and industry samples. [74] is the dissenting case, finding teams satisfied and able to implement improvements, though still reaching only single-loop learning",
             "role": "key",
             "sources": [
                 {
@@ -1804,6 +1894,7 @@ exports.citationsByStem = {
             "claimId": "security-48",
             "claim": "General-purpose AI code review assistants frequently miss critical vulnerability classes such as injection and cross-site scripting, and direct their feedback at style and typographical issues instead",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1822,6 +1913,7 @@ exports.citationsByStem = {
             "claimId": "system_design-33",
             "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -1840,6 +1932,7 @@ exports.citationsByStem = {
             "claimId": "agile-40",
             "claim": "In a large-scale transformation, team interchangeability can be limited and specialisation may be required; without a common framework and sufficient training and coaching, the implementation lacks common direction",
             "grade": "moderate",
+            "boundary": "The \"cooking recipe\" failure mode is independently corroborated by [85]",
             "role": "key",
             "sources": [
                 {
@@ -1858,6 +1951,7 @@ exports.citationsByStem = {
             "claimId": "agile-54",
             "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
             "grade": "strong",
+            "boundary": "These are perceived benefits reported by adopters. [89] measured team effectiveness directly across scaling approaches and found the choice negligible, so the perception may track the act of transforming rather than the framework itself",
             "role": "key",
             "sources": [
                 {
@@ -1897,6 +1991,7 @@ exports.citationsByStem = {
             "claimId": "agile-13",
             "claim": "Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events",
             "grade": "moderate",
+            "boundary": "Perceived success self-reported by 182 team members, with no outcome measure. [89] suggests the framework wrapper matters less than the team-level factors this claim lists",
             "role": "key",
             "sources": [
                 {
@@ -1915,6 +2010,7 @@ exports.citationsByStem = {
             "claimId": "devops-14",
             "claim": "In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance",
             "grade": "moderate",
+            "boundary": "Two halves with different standing. The psychological-safety-to-performance link is strong and general — see devops-19. The autonomy antecedent is contested against [13]",
             "role": "key",
             "sources": [
                 {
@@ -1940,6 +2036,7 @@ exports.citationsByStem = {
             "claimId": "devops-22",
             "claim": "Reducing continuous-integration build duration and reducing build breakage can trade off against each other",
             "grade": "moderate",
+            "boundary": "Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the \"speed and stability rise together\" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46]",
             "role": "key",
             "sources": [
                 {
@@ -1965,6 +2062,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-16",
             "claim": "A sustained refactoring period significantly improves maintainability even though single refactorings make little difference and sometimes decrease it",
             "grade": "moderate",
+            "boundary": "One industrial programme; the aggregate effect is what was measured, not any single change",
             "role": "key",
             "sources": [
                 {
@@ -1983,6 +2081,7 @@ exports.citationsByStem = {
             "claimId": "frontend-14",
             "claim": "The effect of delay is moderated rather than uniform: familiarity with the site, site breadth, task type and device all change how much a given delay costs",
             "grade": "strong",
+            "boundary": "Replicated across controlled experiments and one real e-commerce platform; mobile users and fast navigators are the more sensitive groups",
             "role": "key",
             "sources": [
                 {
@@ -2015,6 +2114,7 @@ exports.citationsByStem = {
             "claimId": "system_design-13",
             "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2047,6 +2147,7 @@ exports.citationsByStem = {
             "claimId": "agile-49",
             "claim": "Team autonomy and agile communication contribute to psychological empowerment, which produces innovative team behaviour, which in turn affects project performance",
             "grade": "moderate",
+            "boundary": "Autonomy as a factor is independently corroborated by [15] and [17]",
             "role": "key",
             "sources": [
                 {
@@ -2065,6 +2166,7 @@ exports.citationsByStem = {
             "claimId": "security-12",
             "claim": "A substantial share of security concerns raised in code review are merely acknowledged or left unfixed over disagreement about the solution, so identification in review does not imply remediation",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2090,6 +2192,7 @@ exports.citationsByStem = {
             "claimId": "system_design-31",
             "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2108,6 +2211,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-40",
             "claim": "Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection",
             "grade": "moderate",
+            "boundary": "13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered",
             "role": "key",
             "sources": [
                 {
@@ -2131,6 +2235,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-41",
             "claim": "Reaching a coverage threshold of around 80% is a meaningful quality gate",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -2141,6 +2246,7 @@ exports.citationsByStem = {
             "claimId": "security-15",
             "claim": "Developers' perceived frequency of a vulnerability class is not associated with its perceived impact, so prioritising by how often something is seen can miss high-impact classes",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2159,6 +2265,7 @@ exports.citationsByStem = {
             "claimId": "security-09",
             "claim": "Security practice and security culture do not reliably correlate: organisations with strong secure-coding practice can still have weak secure-coding culture",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2177,6 +2284,7 @@ exports.citationsByStem = {
             "claimId": "dsa-30",
             "claim": "Self-rated experience does not correlate with actual performance on comprehension tasks, although confidence in a specific answer does track its correctness",
             "grade": "moderate",
+            "boundary": "Aggregated across several student experiments, on model comprehension rather than algorithm tasks; it matters here because self-rated experience is what most tier placement rests on",
             "role": "key",
             "sources": [
                 {
@@ -2195,6 +2303,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-34",
             "claim": "Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes",
             "grade": "moderate",
+            "boundary": "Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape",
             "role": "key",
             "sources": [
                 {
@@ -2213,6 +2322,7 @@ exports.citationsByStem = {
             "claimId": "security-10",
             "claim": "Compliance with an industry security standard is not equivalent to being secure, and adherence alone does not prevent exploitable flaws",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2257,6 +2367,7 @@ exports.citationsByStem = {
             "claimId": "security-50",
             "claim": "Passing a security compliance audit means the system is secure",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -2267,6 +2378,7 @@ exports.citationsByStem = {
             "claimId": "dsa-27",
             "claim": "Array-based lists outperform linked lists for sequential access by roughly an order of magnitude, because of spatial locality rather than operation count",
             "grade": "moderate",
+            "boundary": "Measured on 1998 hardware and again in cache-conscious STL work reporting 5x to 10x faster traversals; the direction is stable across decades, the multiplier is not a constant to quote",
             "role": "key",
             "sources": [
                 {
@@ -2297,6 +2409,7 @@ exports.citationsByStem = {
             "claimId": "dsa-28",
             "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
             "grade": "folklore",
+            "boundary": "This is the practical inference, not the mathematics, and it is the inference the measurements contradict. Structures with the lowest big O are not always the best performing, rankings invert across architectures, and the benchmark harness alone can move reported results by 10x to 100x. **Nothing here disputes the asymptotics.** The claim being graded is that they answer the question a developer is actually asking",
             "role": "distractor",
             "sources": [
                 {
@@ -2343,6 +2456,7 @@ exports.citationsByStem = {
             "claimId": "agile-43",
             "claim": "Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles",
             "grade": "strong",
+            "boundary": "Partly superseded. [89] is the cross-method empirical comparison this claim says was missing, and it finds the differences between methods negligible",
             "role": "key",
             "sources": [
                 {
@@ -2361,6 +2475,7 @@ exports.citationsByStem = {
             "claimId": "security-41",
             "claim": "No direct causal evidence exists that threat modelling improves the security of a shipped application, across a review of 109 white and grey literature sources; the absence of evidence is not itself evidence of ineffectiveness",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2377,6 +2492,7 @@ exports.citationsByStem = {
             "claimId": "security-54",
             "claim": "Threat modelling has been shown to reduce vulnerabilities in shipped software",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -2387,6 +2503,7 @@ exports.citationsByStem = {
             "claimId": "devops-06",
             "claim": "Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows",
             "grade": "moderate",
+            "boundary": "The corroborating evidence is about branch isolation rather than mainline specifically — see devops-20. What is supported is that long-lived isolation is costly; that mainline is the best answer to it is argued from literature [6], not measured",
             "role": "key",
             "sources": [
                 {
@@ -2424,6 +2541,7 @@ exports.citationsByStem = {
             "claimId": "devops-20",
             "claim": "Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts",
             "grade": "strong",
+            "boundary": "Roughly 1 in 5 merges conflict, and conflicted code is twice as likely to carry a bug — 26x when manual resolution is needed [37]; 10–20% conflict rate across 2,731 projects [38]; practitioners name isolation duration and communication as the leading factors [39]",
             "role": "distractor",
             "sources": [
                 {
@@ -2456,6 +2574,7 @@ exports.citationsByStem = {
             "claimId": "devops-02",
             "claim": "Mature CI/CD implementation increases deployment frequency, reduces lead time, and improves system stability through a lower change failure rate",
             "grade": "moderate",
+            "boundary": "The direction is corroborated by industrial measurement [20], [21], [22] and by continuous-deployment studies at scale [18], [19]; the specific four-metric DORA formulation still rests on a 0-citation source [2]",
             "role": "key",
             "sources": [
                 {
@@ -2509,6 +2628,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-28",
             "claim": "There is no universal quality model: the design-measure-to-fault-proneness relationship holds in broad shape across systems but must be calibrated locally",
             "grade": "moderate",
+            "boundary": "Replicated case studies, one research group",
             "role": "key",
             "sources": [
                 {
@@ -2527,6 +2647,7 @@ exports.citationsByStem = {
             "claimId": "agile-22",
             "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
             "grade": "moderate",
+            "boundary": "Student teams on a three-week project. The efficiency difference is the more robust half; the accuracy equivalence rests on a small sample",
             "role": "key",
             "sources": [
                 {
@@ -2545,6 +2666,7 @@ exports.citationsByStem = {
             "claimId": "agile-54",
             "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
             "grade": "strong",
+            "boundary": "These are perceived benefits reported by adopters. [89] measured team effectiveness directly across scaling approaches and found the choice negligible, so the perception may track the act of transforming rather than the framework itself",
             "role": "key",
             "sources": [
                 {
@@ -2584,6 +2706,7 @@ exports.citationsByStem = {
             "claimId": "frontend-09",
             "claim": "Quality-of-experience metrics designed for desktop do not transfer to mobile: metrics focusing on fast initiation or fast completion of page load fail to estimate actual experience, and measuring only the above-the-fold area is insufficient",
             "grade": "moderate",
+            "boundary": "Single study",
             "role": "key",
             "sources": [
                 {
@@ -2600,6 +2723,7 @@ exports.citationsByStem = {
             "claimId": "frontend-29",
             "claim": "A high lab performance score means users experience the page as fast",
             "grade": "folklore",
+            "boundary": "Navigation metrics such as onLoad and time-to-first-byte match majority human perception less than 60% of the time, desktop quality-of-experience metrics fail on mobile, and a session is a series of waits rather than one load. This is the belief `-08`, `-09` and `-10` correct, stated as practitioners hold it",
             "role": "distractor",
             "sources": [
                 {
@@ -2639,6 +2763,7 @@ exports.citationsByStem = {
             "claimId": "system_design-12",
             "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2671,6 +2796,7 @@ exports.citationsByStem = {
             "claimId": "frontend-22",
             "claim": "Overlays do reliably fix a narrow class of failures, principally missing alt text and unlabelled form fields",
             "grade": "moderate",
+            "boundary": "The same evaluations that reject the conformance claim in `-21` record this; the boundary is what makes `-21` a measured finding rather than a slogan",
             "role": "key",
             "sources": [
                 {
@@ -2701,6 +2827,7 @@ exports.citationsByStem = {
             "claimId": "frontend-21",
             "claim": "Installing an accessibility overlay widget makes a site conformant and removes the legal exposure of an inaccessible site",
             "grade": "folklore",
+            "boundary": "Four evaluations agree. Automated checks report improvement while manual keyboard and screen-reader testing finds severe violations remaining, including on pages the overlay itself reports as 100% compliant. Blind and low-vision users report overlays conflicting with their assistive technology and making navigation harder",
             "role": "distractor",
             "sources": [
                 {
@@ -2740,6 +2867,7 @@ exports.citationsByStem = {
             "claimId": "dsa-07",
             "claim": "Despite four decades of literature on teaching recursion, evidence for the effectiveness of most published teaching methods is absent; a review of 224 papers found many present a method with no efficacy evidence",
             "grade": "strong",
+            "boundary": "A review of 224 papers finding absence of efficacy evidence. Read it precisely: it says the methods are untested, not that they fail",
             "role": "key",
             "sources": [
                 {
@@ -2758,6 +2886,7 @@ exports.citationsByStem = {
             "claimId": "agile-33",
             "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
             "grade": "strong",
+            "boundary": "These are the four benefits with the strongest aggregation confidence, not the only ones claimed. agile-35 records that negative results are largely absent, so the confidence attaching to any Kanban benefit is inflated by publication practice",
             "role": "key",
             "sources": [
                 {
@@ -2776,6 +2905,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-37",
             "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
             "grade": "moderate",
+            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
             "role": "key",
             "sources": [
                 {
@@ -2799,6 +2929,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-44",
             "claim": "A suite should be mostly unit tests because that is the shape the test pyramid prescribes",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -2809,6 +2940,7 @@ exports.citationsByStem = {
             "claimId": "system_design-37",
             "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -2834,6 +2966,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-06",
             "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
             "grade": "strong",
+            "boundary": "Meta-analysis plus two independent systematic reviews; the effect is small, not absent and not large",
             "role": "key",
             "sources": [
                 {
@@ -2866,6 +2999,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-03",
             "claim": "Components with low review coverage or low review participation are more prone to design anti-patterns, not only to post-release defects",
             "grade": "moderate",
+            "boundary": "Single case study over the same three projects as [2][3]",
             "role": "key",
             "sources": [
                 {
@@ -2884,6 +3018,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-09",
             "claim": "The task being developed determines external quality in TDD experiments more than the development approach does",
             "grade": "moderate",
+            "boundary": "Experiment family with student and professional subjects",
             "role": "key",
             "sources": [
                 {
@@ -2902,6 +3037,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-15",
             "claim": "The dominant causes of flakiness differ by language: order dependency dominates in Python while concurrency and async wait dominate in Java and JavaScript",
             "grade": "strong",
+            "boundary": "Language is a proxy for what is built in it — Python's order dependency travels with its test frameworks and its workloads",
             "role": "key",
             "sources": [
                 {
@@ -2934,6 +3070,7 @@ exports.citationsByStem = {
             "claimId": "frontend-23",
             "claim": "Automated evaluation covers under 40% of accessibility problem types on websites and under 20% on mobile apps, and a significant share of real problems are found only by testing with disabled users",
             "grade": "strong",
+            "boundary": "Meta-analysis over 38 studies; expert inspection sits between automation and user testing",
             "role": "key",
             "sources": [
                 {
@@ -2952,6 +3089,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-64",
             "claim": "Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low",
             "grade": "strong",
+            "boundary": "Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost",
             "role": "key",
             "sources": [
                 {
@@ -2977,6 +3115,7 @@ exports.citationsByStem = {
             "claimId": "agile-60",
             "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
             "grade": "strong",
+            "boundary": "The comparison is against averaging the same group's first-round estimates. Against individual experts it does not hold (agile-61), and the advantage narrows as estimator expertise rises [21]",
             "role": "key",
             "sources": [
                 {
@@ -3023,6 +3162,7 @@ exports.citationsByStem = {
             "claimId": "system_design-03",
             "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3041,6 +3181,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-50",
             "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
             "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
             "role": "key",
             "sources": [
                 {
@@ -3066,6 +3207,7 @@ exports.citationsByStem = {
             "claimId": "security-40",
             "claim": "Large language models achieve markedly higher vulnerability detection recall than static analysers while producing markedly more false positives and mislocating findings",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3091,6 +3233,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-27",
             "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
             "grade": "strong",
+            "boundary": "Confirmed by vote-counting across 99 primary studies; inheritance measures may be context-dependent rather than useless",
             "role": "key",
             "sources": [
                 {
@@ -3137,6 +3280,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-18",
             "claim": "Refactored classes are significantly less fault-prone during and after the refactoring period, and less change-prone afterwards, than comparable non-refactored classes",
             "grade": "moderate",
+            "boundary": "One commercial C# system; selection effect not ruled out, since developers choose what to refactor",
             "role": "key",
             "sources": [
                 {
@@ -3155,6 +3299,7 @@ exports.citationsByStem = {
             "claimId": "system_design-16",
             "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3180,6 +3325,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-20",
             "claim": "Pair programming has a small positive overall effect on quality, a medium positive effect on duration, and a medium negative effect on effort",
             "grade": "strong",
+            "boundary": "Meta-analysis; mostly short experimental tasks",
             "role": "key",
             "sources": [
                 {
@@ -3198,6 +3344,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-36",
             "claim": "Applying object-oriented quality design guidelines improves the maintainability of designs",
             "grade": "moderate",
+            "boundary": "Two controlled experiments, replicating each other, on Coad and Yourdon guidelines. The authors state the result likely generalises only to programmers with little object-oriented experience",
             "role": "key",
             "sources": [
                 {
@@ -3214,6 +3361,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-37",
             "claim": "The SOLID principles specifically improve maintainability and scalability",
             "grade": "folklore",
+            "boundary": "The literature advancing SOLID is expository, or prototype-scale metric exercises with no controlled comparison and no defect or effort outcome. [58] supports design guidelines in general, not these five",
             "role": "distractor",
             "sources": [
                 {
@@ -3230,6 +3378,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-38",
             "claim": "Using GoF design patterns improves software quality",
             "grade": "folklore",
+            "boundary": "A systematic review of 611 candidate papers found firm support for none of the claims made for patterns in general, with qualitative indication they do not help novices learn design. Later maintainability-index studies are small and measure a metric, not an outcome",
             "role": "distractor",
             "sources": [
                 {
@@ -3255,6 +3404,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-10",
             "claim": "Classes containing code smells are more change-prone and more fault-prone than smell-free classes",
             "grade": "strong",
+            "boundary": "Two large independent studies; smell detection is tool-dependent",
             "role": "key",
             "sources": [
                 {
@@ -3280,6 +3430,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-26",
             "claim": "History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models",
             "grade": "moderate",
+            "boundary": "Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics",
             "role": "key",
             "sources": [
                 {
@@ -3312,6 +3463,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-14",
             "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
             "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
             "role": "key",
             "sources": [
                 {
@@ -3372,6 +3524,7 @@ exports.citationsByStem = {
             "claimId": "system_design-10",
             "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3390,6 +3543,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-14",
             "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
             "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
             "role": "key",
             "sources": [
                 {
@@ -3450,6 +3604,7 @@ exports.citationsByStem = {
             "claimId": "frontend-02",
             "claim": "Different automated accessibility tools return materially different results for the same page, and a combination of tools reaches higher coverage than any one of them",
             "grade": "strong",
+            "boundary": "Four independent comparisons; no single tool was best on every axis in any of them",
             "role": "key",
             "sources": [
                 {
@@ -3489,6 +3644,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-13",
             "claim": "Studies using real bugs in large systems have found statistically significant coverage-to-bug-detection correlations, contradicting the mutation-based studies — whether coverage predicts effectiveness is disputed rather than settled",
             "grade": "strong",
+            "boundary": "Documents a disagreement rather than resolving it; both sides are Java-dominated and use generated suites",
             "role": "key",
             "sources": [
                 {
@@ -3535,6 +3691,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-17",
             "claim": "Flaky tests erode developer trust in the test suite, and developers who encounter them more often become more likely to ignore genuine test failures",
             "grade": "strong",
+            "boundary": "Trust is self-reported in surveys and interviews; no study measures real defects actually missed as a result",
             "role": "key",
             "sources": [
                 {
@@ -3567,6 +3724,7 @@ exports.citationsByStem = {
             "claimId": "system_design-15",
             "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3585,6 +3743,7 @@ exports.citationsByStem = {
             "claimId": "system_design-38",
             "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3603,6 +3762,7 @@ exports.citationsByStem = {
             "claimId": "security-45",
             "claim": "Security defects are not prevalently discussed in code review, so security coverage is thin even where reviewers are capable of it",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3621,6 +3781,7 @@ exports.citationsByStem = {
             "claimId": "security-23",
             "claim": "Simulation-based phishing training reduces susceptibility most when it is adaptive, behaviour-aware and reinforced over time rather than delivered once",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3637,6 +3798,7 @@ exports.citationsByStem = {
             "claimId": "security-51",
             "claim": "Security awareness training changes what employees actually do, not only what they know",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -3647,6 +3809,7 @@ exports.citationsByStem = {
             "claimId": "agile-59",
             "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
             "grade": "moderate",
+            "boundary": "The one study demonstrating the effect [73] also required a dedicated facilitator; without that scaffolding, follow-through on formulated actions is inconsistent [78]",
             "role": "key",
             "sources": [
                 {
@@ -3672,6 +3835,7 @@ exports.citationsByStem = {
             "claimId": "devops-10",
             "claim": "Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3702,6 +3866,7 @@ exports.citationsByStem = {
             "claimId": "devops-11",
             "claim": "DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature",
             "grade": "strong",
+            "boundary": "",
             "role": "distractor",
             "sources": [
                 {
@@ -3718,6 +3883,7 @@ exports.citationsByStem = {
             "claimId": "devops-12",
             "claim": "Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature",
             "grade": "strong",
+            "boundary": "Converges from three directions: as the top capability [12], as the top critical challenge when absent [25], and as the first CSF grouping [11]",
             "role": "distractor",
             "sources": [
                 {
@@ -3750,6 +3916,7 @@ exports.citationsByStem = {
             "claimId": "dsa-23",
             "claim": "Microbenchmark design itself changes reported concurrent data structure performance by 10x to 100x, and can invert which of two implementations looks better",
             "grade": "moderate",
+            "boundary": "Single study across three microbenchmarks; the size of the effect is the alarming part and rests on one design",
             "role": "key",
             "sources": [
                 {
@@ -3768,6 +3935,7 @@ exports.citationsByStem = {
             "claimId": "dsa-17",
             "claim": "Candidates and interviewers disagree about what a technical interview assesses, and the criteria interviewers actually apply vary significantly across companies",
             "grade": "moderate",
+            "boundary": "70 evaluations across 9 companies, mock interviews",
             "role": "key",
             "sources": [
                 {
@@ -3786,6 +3954,7 @@ exports.citationsByStem = {
             "claimId": "agile-37",
             "claim": "The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment",
             "grade": "strong",
+            "boundary": "Derived overwhelmingly from experience reports (agile-38). [89] bounds the practical stakes: since framework choice contributes negligibly to team effectiveness, these factors concern the transition rather than the steady state",
             "role": "key",
             "sources": [
                 {
@@ -3804,6 +3973,7 @@ exports.citationsByStem = {
             "claimId": "system_design-35",
             "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3822,6 +3992,7 @@ exports.citationsByStem = {
             "claimId": "security-08",
             "claim": "Activities for detecting and responding to vulnerabilities are adopted earlier than activities for preventing them",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3840,6 +4011,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-04",
             "claim": "Defect-finding is the stated motivation for code review, but the outcomes developers actually realise are dominated by knowledge transfer, team awareness and generation of alternative solutions",
             "grade": "strong",
+            "boundary": "Replicated across Microsoft and open source, by survey and by observation",
             "role": "key",
             "sources": [
                 {
@@ -3865,6 +4037,7 @@ exports.citationsByStem = {
             "claimId": "dsa-29",
             "claim": "General mental ability is the strongest single predictor of job performance for entry-level jobs, with mean validity around .53, and work sample tests are slightly higher at .54 for selection on current performance",
             "grade": "strong",
+            "boundary": "Large meta-analysis, and the most cited work in this ledger by an order of magnitude. It is about jobs generally rather than software specifically, and the authors record adverse impact on minority groups as a finding, not a footnote",
             "role": "key",
             "sources": [
                 {
@@ -3883,6 +4056,7 @@ exports.citationsByStem = {
             "claimId": "security-27",
             "claim": "Repeated security advice is internalised by users as important even when the evidence supporting it is scant",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3901,6 +4075,7 @@ exports.citationsByStem = {
             "claimId": "security-39",
             "claim": "Combining static, dynamic and interactive analysis detects more vulnerability classes than any one technique alone",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3919,6 +4094,7 @@ exports.citationsByStem = {
             "claimId": "agile-28",
             "claim": "Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection",
             "grade": "strong",
+            "boundary": "Includes a randomised controlled experiment [75] and an automated-feedback case study [76], not only qualitative reports",
             "role": "key",
             "sources": [
                 {
@@ -3944,6 +4120,7 @@ exports.citationsByStem = {
             "claimId": "system_design-05",
             "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -3983,6 +4160,7 @@ exports.citationsByStem = {
             "claimId": "system_design-18",
             "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4001,6 +4179,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-14",
             "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
             "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
             "role": "key",
             "sources": [
                 {
@@ -4061,6 +4240,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-29",
             "claim": "AI-assisted code generation reduces development time while raising defect density and cyclomatic complexity relative to manual implementation",
             "grade": "moderate",
+            "boundary": "Weakest sourcing in this ledger: one 0-citation 2026 paper and one 21-participant study using lines added and deleted as a proxy. Do not grade higher without corroboration",
             "role": "key",
             "sources": [
                 {
@@ -4086,6 +4266,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-08",
             "claim": "Test-first and iterative test-last produce indistinguishable external quality once cycle granularity is held constant",
             "grade": "moderate",
+            "boundary": "Same evidence base as -07",
             "role": "key",
             "sources": [
                 {
@@ -4111,6 +4292,7 @@ exports.citationsByStem = {
             "claimId": "dsa-20",
             "claim": "The data structure with the lowest asymptotic complexity is not always the fastest in practice, and performance profiles vary drastically and non-linearly with the computational architecture",
             "grade": "moderate",
+            "boundary": "One study, and its domain is non-dominated set structures rather than general-purpose collections. The pattern it reports is corroborated by [30] and [26]",
             "role": "key",
             "sources": [
                 {
@@ -4127,6 +4309,7 @@ exports.citationsByStem = {
             "claimId": "dsa-28",
             "claim": "Asymptotic complexity identifies which of two implementations will run faster on real input",
             "grade": "folklore",
+            "boundary": "This is the practical inference, not the mathematics, and it is the inference the measurements contradict. Structures with the lowest big O are not always the best performing, rankings invert across architectures, and the benchmark harness alone can move reported results by 10x to 100x. **Nothing here disputes the asymptotics.** The claim being graded is that they answer the question a developer is actually asking",
             "role": "distractor",
             "sources": [
                 {
@@ -4173,6 +4356,7 @@ exports.citationsByStem = {
             "claimId": "frontend-01",
             "claim": "Automated accessibility tools cover at most about half of the WCAG success criteria, with completeness between 14% and 38% and correctness between 66% and 71%, so relying on them alone leaves most criteria unexamined",
             "grade": "strong",
+            "boundary": "The exact percentages are tool-specific and move as tools improve; the shape, that automation covers a minority, is what replicates",
             "role": "key",
             "sources": [
                 {
@@ -4205,6 +4389,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-14",
             "claim": "Code smell counts are strongly confounded by system size and are unsuitable for comparing maintainability across systems of differing size; expert judgement was the more accurate system-level assessment",
             "grade": "moderate",
+            "boundary": "Four systems, one study",
             "role": "key",
             "sources": [
                 {
@@ -4223,6 +4408,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-37",
             "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
             "grade": "moderate",
+            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
             "role": "key",
             "sources": [
                 {
@@ -4248,6 +4434,7 @@ exports.citationsByStem = {
             "claimId": "system_design-17",
             "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4278,6 +4465,7 @@ exports.citationsByStem = {
             "claimId": "system_design-47",
             "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -4288,6 +4476,7 @@ exports.citationsByStem = {
             "claimId": "frontend-11",
             "claim": "Longer page load time is associated with lower conversion and higher abandonment, but the effect size varies enough between sites, metrics and acquisition channels that it has to be measured per site",
             "grade": "strong",
+            "boundary": "Four independent commercial settings plus a controlled online-retail study; direction is not in doubt, magnitude always is",
             "role": "key",
             "sources": [
                 {
@@ -4332,6 +4521,7 @@ exports.citationsByStem = {
             "claimId": "frontend-28",
             "claim": "The widely quoted per-100-milliseconds conversion figures transfer between sites",
             "grade": "folklore",
+            "boundary": "The best-known figures come from single companies in single years, and the controlled work reports effects varying by site, device, familiarity, acquisition channel and journey stage. The direction replicates everywhere; the coefficient replicates nowhere. `-11` is the supported form of this",
             "role": "distractor",
             "sources": [
                 {
@@ -4364,6 +4554,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-01",
             "claim": "Low-quality code carries substantially more defects, takes markedly longer to change, and has far less predictable issue-resolution times than high-quality code",
             "grade": "moderate",
+            "boundary": "One study of 39 proprietary codebases, with quality assessed by the authors' own tool; the direction is consistent with the metric literature but the effect sizes are not replicated",
             "role": "key",
             "sources": [
                 {
@@ -4382,6 +4573,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-41",
             "claim": "Structural code measures alone cannot predict code understandability to a useful accuracy",
             "grade": "moderate",
+            "boundary": "One study with students on real maintenance tasks; average prediction error around 30 percent. Argues process measures are needed, which is untested here",
             "role": "key",
             "sources": [
                 {
@@ -4400,6 +4592,7 @@ exports.citationsByStem = {
             "claimId": "security-21",
             "claim": "Most primary studies report training as effective regardless of topic or delivery method, but the literature is dominated by small samples and non-experimental pretest-posttest designs",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4418,6 +4611,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-08",
             "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
             "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
             "role": "key",
             "sources": [
                 {
@@ -4448,6 +4642,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-41",
             "claim": "Reaching a coverage threshold of around 80% is a meaningful quality gate",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -4458,6 +4653,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-13",
             "claim": "Most code smells are introduced when the affected file is first committed, contradicting the common belief that smells accumulate gradually through evolutionary maintenance",
             "grade": "moderate",
+            "boundary": "One large mining study; introduction at creation is measured against commit history, not intent",
             "role": "key",
             "sources": [
                 {
@@ -4476,6 +4672,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-23",
             "claim": "Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring",
             "grade": "strong",
+            "boundary": "Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test",
             "role": "key",
             "sources": [
                 {
@@ -4501,6 +4698,7 @@ exports.citationsByStem = {
             "claimId": "system_design-43",
             "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4524,6 +4722,7 @@ exports.citationsByStem = {
             "claimId": "system_design-47",
             "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -4534,6 +4733,7 @@ exports.citationsByStem = {
             "claimId": "security-14",
             "claim": "Vulnerability detection effort concentrates in the testing phase rather than being distributed across the lifecycle, despite the lifecycle-wide guidance in secure-SDLC models",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4552,6 +4752,7 @@ exports.citationsByStem = {
             "claimId": "security-24",
             "claim": "Delivery methods are close to equivalent for raising knowledge, but differ for changing behaviour and for shifting attitudes",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4570,6 +4771,7 @@ exports.citationsByStem = {
             "claimId": "security-13",
             "claim": "Threat modelling is among the least adopted security practices in reported industry surveys, far behind penetration testing and code review",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4595,6 +4797,7 @@ exports.citationsByStem = {
             "claimId": "security-06",
             "claim": "Repository characteristics moderate practice effectiveness: mature, actively maintained, larger and widely used projects gain more from the same practices than small or inactive ones",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4613,6 +4816,7 @@ exports.citationsByStem = {
             "claimId": "system_design-25",
             "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4645,6 +4849,7 @@ exports.citationsByStem = {
             "claimId": "frontend-25",
             "claim": "The cost of delay is non-linear and flattens: performance and behavioural intentions stop declining much beyond about four seconds, attitudes beyond about eight",
             "grade": "moderate",
+            "boundary": "One experiment, 196 students, seven delay levels; explained variance was low except on the familiar site",
             "role": "key",
             "sources": [
                 {
@@ -4663,6 +4868,7 @@ exports.citationsByStem = {
             "claimId": "dsa-05",
             "claim": "Difficulty with dynamic programming concentrates in three places, technique selection, recurrence building and inefficient implementation, and this replicated across larger samples at public, private and liberal arts institutions",
             "grade": "moderate",
+            "boundary": "A replication at larger scale across institution types, which is why this is not graded lower; still interview-based and qualitative",
             "role": "key",
             "sources": [
                 {
@@ -4681,6 +4887,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-06",
             "claim": "Test-driven development has a small positive effect on external quality and little to no effect on productivity, with both the quality gain and the productivity cost larger in industrial than in academic settings",
             "grade": "strong",
+            "boundary": "Meta-analysis plus two independent systematic reviews; the effect is small, not absent and not large",
             "role": "key",
             "sources": [
                 {
@@ -4713,6 +4920,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-21",
             "claim": "The quality benefit of pair programming concentrates on complex tasks and less experienced developers; on simple tasks it buys speed at the cost of quality",
             "grade": "strong",
+            "boundary": "Meta-analysis plus the large controlled experiment underlying the moderator",
             "role": "key",
             "sources": [
                 {
@@ -4738,6 +4946,7 @@ exports.citationsByStem = {
             "claimId": "system_design-23",
             "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4756,6 +4965,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-14",
             "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
             "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
             "role": "key",
             "sources": [
                 {
@@ -4814,6 +5024,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-65",
             "claim": "Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -4824,6 +5035,7 @@ exports.citationsByStem = {
             "claimId": "security-46",
             "claim": "Changes authored by less experienced contributors are substantially more likely to be vulnerable, and vulnerability likelihood rises with the number of lines changed",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4842,6 +5054,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-19",
             "claim": "Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated",
             "grade": "moderate",
+            "boundary": "One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom",
             "role": "key",
             "sources": [
                 {
@@ -4860,6 +5073,7 @@ exports.citationsByStem = {
             "claimId": "security-04",
             "claim": "Of the automatically measurable repository practices, Maintained, Code Review, Branch Protection and Security Policy have the largest association with vulnerability count",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4885,6 +5099,7 @@ exports.citationsByStem = {
             "claimId": "system_design-21",
             "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4917,6 +5132,7 @@ exports.citationsByStem = {
             "claimId": "system_design-11",
             "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -4935,6 +5151,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-42",
             "claim": "Increases in perceived code quality are followed by increases in self-reported developer productivity, and not the reverse",
             "grade": "moderate",
+            "boundary": "Lagged panel analysis at Google, self-reported on both sides; the strongest directional evidence available and still one company",
             "role": "key",
             "sources": [
                 {
@@ -4951,6 +5168,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-34",
             "claim": "Static quality metrics capture the quality improvement developers believe they have made",
             "grade": "folklore",
+            "boundary": "Two independent studies mined commits where the developer stated the intended improvement; more often than not, cohesion, coupling, readability and complexity metrics did not register it. Some metrics do move on perfective changes, so the failure is per-attribute rather than total",
             "role": "distractor",
             "sources": [
                 {
@@ -4976,6 +5194,7 @@ exports.citationsByStem = {
             "claimId": "agile-12",
             "claim": "Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support",
             "grade": "moderate",
+            "boundary": "One very large validated study (~5,000 developers, 2,000 teams); autonomy and management support are independently corroborated by [17] and [41]",
             "role": "key",
             "sources": [
                 {
@@ -4994,6 +5213,7 @@ exports.citationsByStem = {
             "claimId": "agile-14",
             "claim": "Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor",
             "grade": "moderate",
+            "boundary": "Turnover as a negative is independently corroborated by [17]",
             "role": "key",
             "sources": [
                 {
@@ -5012,6 +5232,7 @@ exports.citationsByStem = {
             "claimId": "security-16",
             "claim": "Training is positively correlated with security practice use, while perceived ease of use and perceived effectiveness are not consistently correlated with it",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5030,6 +5251,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-17",
             "claim": "Refactorings are not uniformly safe: hierarchy-involving refactorings such as pull-up method induce faults frequently, while other kinds rarely do",
             "grade": "moderate",
+            "boundary": "Single mining study, detector-dependent",
             "role": "key",
             "sources": [
                 {
@@ -5048,6 +5270,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-27",
             "claim": "Coupling and size metrics are the strongest structural predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size is controlled",
             "grade": "strong",
+            "boundary": "Confirmed by vote-counting across 99 primary studies; inheritance measures may be context-dependent rather than useless",
             "role": "key",
             "sources": [
                 {
@@ -5092,6 +5315,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-40",
             "claim": "Cognitive Complexity measures code understandability better than traditional size and control-flow metrics",
             "grade": "folklore",
+            "boundary": "Introduced in 2018 for exactly this purpose and tested twice by the same group: models using it perform extremely close to models without it. [56] separately found the SonarSource measure deviates considerably from measured programmer cognitive load",
             "role": "distractor",
             "sources": [
                 {
@@ -5124,6 +5348,7 @@ exports.citationsByStem = {
             "claimId": "system_design-26",
             "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5142,6 +5367,7 @@ exports.citationsByStem = {
             "claimId": "dsa-04",
             "claim": "Recognising the base case is a specific persistent difficulty: students write redundant base cases, ignore boundary and degenerate values, avoid out-of-range values, and sometimes define no base case at all",
             "grade": "moderate",
+            "boundary": "Single study from 2002; the difficulty is widely reported since, but this is the source that isolates it",
             "role": "key",
             "sources": [
                 {
@@ -5160,6 +5386,7 @@ exports.citationsByStem = {
             "claimId": "system_design-01",
             "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5176,6 +5403,7 @@ exports.citationsByStem = {
             "claimId": "system_design-48",
             "claim": "Migrating a system to microservices makes it faster",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -5186,6 +5414,7 @@ exports.citationsByStem = {
             "claimId": "security-01",
             "claim": "Security activities performed early in the development lifecycle, in requirements and design, are the ones practitioners rate as most impactful",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5204,6 +5433,7 @@ exports.citationsByStem = {
             "claimId": "agile-02",
             "claim": "Adopting agile principles relates significantly to project success, with regular delivery, technical excellence, team proactivity and customer collaboration showing the highest impact, while process simplicity is not significant",
             "grade": "moderate",
+            "boundary": "Perceptions self-reported by 298 practitioners. [88] finds published records report stronger effects than unpublished ones, so perception measures of this kind sit at the optimistic end",
             "role": "key",
             "sources": [
                 {
@@ -5222,6 +5452,7 @@ exports.citationsByStem = {
             "claimId": "security-17",
             "claim": "Developers who are internally motivated toward security produce better security outcomes than those responding to external mandates",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5240,6 +5471,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-02",
             "claim": "Code review coverage, reviewer participation and reviewer expertise are each significantly associated with post-release defect density",
             "grade": "strong",
+            "boundary": "Observational, so association not causation; open-source projects (Qt, VTK, ITK)",
             "role": "key",
             "sources": [
                 {
@@ -5265,6 +5497,7 @@ exports.citationsByStem = {
             "claimId": "agile-08",
             "claim": "Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability",
             "grade": "moderate",
+            "boundary": "Sixteen US organisations, 2007. The customer-availability half is corroborated by later work on client collaboration [99]; the non-functional-requirements half is not",
             "role": "key",
             "sources": [
                 {
@@ -5283,6 +5516,7 @@ exports.citationsByStem = {
             "claimId": "system_design-02",
             "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5299,6 +5533,7 @@ exports.citationsByStem = {
             "claimId": "system_design-52",
             "claim": "Horizontal scaling is the cost-effective way to add capacity",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -5309,6 +5544,7 @@ exports.citationsByStem = {
             "claimId": "dsa-09",
             "claim": "Tasks with more than one recursive call are markedly harder for novices, and the passive flow of control and the end of the recursion chain are counterintuitive to them",
             "grade": "moderate",
+            "boundary": "Eleven first-year students, think-aloud protocol",
             "role": "key",
             "sources": [
                 {
@@ -5327,6 +5563,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-35",
             "claim": "There is no commonly accepted definition of code quality among students, educators and professional developers; readability is the property all three groups name most often",
             "grade": "strong",
+            "boundary": "Interview studies across Europe and the US plus a 50-practitioner follow-up; formal education ranked lowest as a source of quality knowledge in every group",
             "role": "key",
             "sources": [
                 {
@@ -5359,6 +5596,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-32",
             "claim": "Integration strategy affects defect detection — top-down integration corrected the most defects — while results favoured neither the presence nor the absence of spot unit testing",
             "grade": "moderate",
+            "boundary": "Artificial software systems from 1993; no modern replication exists",
             "role": "key",
             "sources": [
                 {
@@ -5377,6 +5615,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-11",
             "claim": "The impact of code smells is not uniform: smells characterised by long or complex code are the most diffused and the most strongly linked to faults, while other smell types show weak or opposite effects on different quality attributes",
             "grade": "strong",
+            "boundary": "Holds across a large study and a systematic review",
             "role": "key",
             "sources": [
                 {
@@ -5402,6 +5641,7 @@ exports.citationsByStem = {
             "claimId": "system_design-09",
             "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
             "grade": "moderate",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5420,6 +5660,7 @@ exports.citationsByStem = {
             "claimId": "code_quality-25",
             "claim": "Identifier casing style affects accuracy and effort for beginners but has little effect on experienced developers",
             "grade": "moderate",
+            "boundary": "Single large controlled experiment",
             "role": "key",
             "sources": [
                 {
@@ -5438,6 +5679,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-67",
             "claim": "Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis",
             "grade": "moderate",
+            "boundary": "One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains",
             "role": "key",
             "sources": [
                 {
@@ -5456,6 +5698,7 @@ exports.citationsByStem = {
             "claimId": "system_design-28",
             "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
             "grade": "strong",
+            "boundary": "",
             "role": "key",
             "sources": [
                 {
@@ -5486,6 +5729,7 @@ exports.citationsByStem = {
             "claimId": "system_design-51",
             "claim": "Loose coupling means a microservice system avoids architectural technical debt",
             "grade": "folklore",
+            "boundary": "",
             "role": "distractor",
             "sources": []
         }
@@ -5496,6 +5740,7 @@ exports.citationsByStem = {
             "claimId": "software_testing-38",
             "claim": "End-to-end regression test selection does not transfer to microservice systems, because the per-test execution traces those techniques depend on are confined to a single process",
             "grade": "moderate",
+            "boundary": "One study of one technique family; it bounds trace-based selection, not selection for microservices in general",
             "role": "key",
             "sources": [
                 {
@@ -5514,6 +5759,7 @@ exports.citationsByStem = {
             "claimId": "devops-19",
             "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
             "grade": "strong",
+            "boundary": "The foundational study [40] plus a meta-analysis over 136 samples and ~22,000 individuals [41]. General to work teams, not software-specific — the software-specific extensions are devops-14 and devops-16",
             "role": "key",
             "sources": [
                 {
@@ -5537,6 +5783,7 @@ exports.citationsByStem = {
             "claimId": "devops-16",
             "claim": "Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues",
             "grade": "moderate",
+            "boundary": "One large mixed-methods study, 20 interviews plus N=423 survey [16]",
             "role": "distractor",
             "sources": [
                 {

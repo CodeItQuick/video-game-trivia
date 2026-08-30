@@ -12,7 +12,9 @@ import { escapeForRegExp, startQuiz, playToGameOver } from './support/candidate'
 
 
 const tiered = playableQuizzes.find(q => q.id === 'dsa')!;
-const likert = playableQuizzes.find(q => q.id === 'leadership')!;
+// Every Likert survey is hidden while its scoring is wrong, so this journey
+// has nothing to play. It comes back with the first playable one.
+const likert = playableQuizzes.find(q => q.answerStyle === 'likert');
 
 test('a tiered quiz reports a final score and shows its statistics', async ({ page }) => {
     await startQuiz(page, tiered.label, 'Tiered Candidate');
@@ -33,9 +35,11 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
 });
 
 test('a Likert survey produces a personality result', async ({ page }) => {
-    await startQuiz(page, likert.label, 'Likert Candidate');
+    test.skip(likert === undefined, 'no Likert survey is playable');
 
-    await playToGameOver(page, likert);
+    await startQuiz(page, likert!.label, 'Likert Candidate');
+
+    await playToGameOver(page, likert!);
 
     await expect(page.getByText('Game Over!')).toBeVisible();
 

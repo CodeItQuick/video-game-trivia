@@ -8,6 +8,8 @@ export const devopsQuizDefinition: QuizDefinition = {
   emoji: '☁️',
   buttonColor: 'bg-orange-600 hover:bg-orange-700 focus:bg-orange-700',
   totalQuestions: 10,
+  // The day this bank first shipped. QUIZ-085.
+  releasedOn: '2026-04-04',
   questionerType: 'devops',
   answerStyle: 'multiple-choice',
   answerCount: 4,

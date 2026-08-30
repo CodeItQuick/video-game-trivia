@@ -27,14 +27,21 @@ export type CategoryLabels = {
     extreme: string;
 };
 
+export type Difficulty = 'easy' | 'medium' | 'hard' | 'extreme';
+
 export class TieredQuestioner implements IQuestioner {
     private easy: Question[] = [];
     private medium: Question[] = [];
     private hard: Question[] = [];
     private extreme: Question[] = [];
     private currentQuestionIdxOrdering = 0;
+    // QUIZ-079. Questions this player got wrong before, drawn ahead of the
+    // random pick when the tier holding them comes up. An array rather than a
+    // Set because a session snapshot travels as JSON, where a Set encodes as
+    // nothing at all and an array of questions travels as their keys.
+    private prioritised: Question[] = [];
     private currentQuestion?: Question;
-    private currentQuestionDifficulty: 'easy' | 'medium' | 'hard' | 'extreme' = 'easy';
+    private currentQuestionDifficulty: Difficulty = 'easy';
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
@@ -113,9 +120,12 @@ export class TieredQuestioner implements IQuestioner {
         const arr = this.poolToDrawFrom();
         if (arr.length === 0) return ['', '', '', '', '', '', ''];
 
-        const randQuestionIdx = Math.floor(Math.random() * arr.length);
-        this.currentQuestion = arr[randQuestionIdx];
-        arr.splice(randQuestionIdx, 1);
+        // A requeued question is asked before the tier's unseen ones, so it is
+        // a second attempt at something explained rather than a lottery.
+        const requeuedIdx = arr.findIndex(question => this.prioritised.includes(question));
+        const questionIdx = requeuedIdx >= 0 ? requeuedIdx : Math.floor(Math.random() * arr.length);
+        this.currentQuestion = arr[questionIdx];
+        arr.splice(questionIdx, 1);
 
         const idxs = this.randIdx[this.currentQuestionIdxOrdering];
         const q = this.currentQuestion!;
@@ -141,7 +151,7 @@ export class TieredQuestioner implements IQuestioner {
      * question actually came from.
      */
     private poolToDrawFrom(): Question[] {
-        const tiers: ['easy' | 'medium' | 'hard' | 'extreme', Question[]][] = [
+        const tiers: [Difficulty, Question[]][] = [
             ['easy', this.easy],
             ['medium', this.medium],
             ['hard', this.hard],
@@ -159,6 +169,28 @@ export class TieredQuestioner implements IQuestioner {
 
         this.currentQuestionDifficulty = found[0];
         return found[1];
+    }
+
+    /**
+     * Starts this sitting at the tier a returning player reached. QUIZ-075.
+     *
+     * `onAnswerResult` already climbs and drops; only the memory was missing,
+     * so this stores its result rather than re-tuning it. A new player is
+     * never told a tier and starts at easy.
+     */
+    public resumeAt(tier: Difficulty): void {
+        this.currentQuestionDifficulty = tier;
+    }
+
+    /**
+     * The questions to ask before the unseen ones. QUIZ-079.
+     *
+     * They stay in the tier they came from, so the category and the statistics
+     * still say where a question belongs, and a player who has not climbed to
+     * that tier does not meet it early.
+     */
+    public prioritise(questions: Question[]): void {
+        this.prioritised = [...questions];
     }
 
     public displayCategory(): string {

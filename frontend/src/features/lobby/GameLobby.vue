@@ -27,7 +27,7 @@
 
       <!-- Quiz Cards -->
       <div
-        v-for="quiz in playableQuizzes"
+        v-for="quiz in orderedQuizzes"
         :key="quiz.id"
         class="quiz-card"
       >
@@ -42,15 +42,50 @@
 
           <!-- Right: info chips -->
           <div class="quiz-card__chips">
+            <!-- QUIZ-085. A drop is only a reason to return if it is visible. -->
+            <span v-if="isNew(quiz)" :id="`new-badge-${quiz.id}`" class="chip chip--new">New</span>
             <span class="chip">{{ quiz.totalQuestions }} Questions</span>
             <span class="chip">~{{ estimatedTime(quiz) }} min</span>
             <span class="chip">{{ answerStyleLabel(quiz) }}</span>
           </div>
         </div>
 
+        <!-- QUIZ-078. Optional: picking nothing behaves exactly as before. -->
+        <div v-if="quiz.answerStyle === 'multiple-choice'" class="quiz-card__topics">
+          <button
+            type="button"
+            class="topics-toggle"
+            :id="`topics-toggle-${quiz.id}`"
+            @click="toggleTopics(quiz)"
+          >
+            {{ openPicker === quiz.id ? 'Hide topics' : 'Choose topics (optional)' }}
+            <span v-if="picked[quiz.id]?.length" class="topics-count">
+              {{ picked[quiz.id]!.length }} picked
+            </span>
+          </button>
+
+          <div v-if="openPicker === quiz.id" :id="`topics-${quiz.id}`" class="topics-list">
+            <p v-if="!topics[quiz.id]" class="topics-hint">Loading topics…</p>
+            <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
+            <button
+              v-for="topic in topics[quiz.id] ?? []"
+              :key="topic.tag"
+              type="button"
+              :id="`topic-${quiz.id}-${topic.tag}`"
+              class="topic-chip"
+              :class="{ 'topic-chip--picked': picked[quiz.id]?.includes(topic.tag) }"
+              :disabled="!picked[quiz.id]?.includes(topic.tag) && (picked[quiz.id]?.length ?? 0) >= maxTags"
+              @click="togglePick(quiz.id, topic.tag)"
+            >
+              {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}</span>
+            </button>
+          </div>
+        </div>
+
         <button
           type="button"
           class="quiz-card__cta"
+          :id="`start-${quiz.id}`"
           :disabled="loadingQuizId === quiz.id"
           @click="requestNewInstance(quiz.questionerType, quiz.id)"
         >
@@ -64,9 +99,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { playableQuizzes } from '../../quiz-registry/quiz-registry';
-import { playerId } from '../../player-identity';
+import { computed, onMounted, ref } from 'vue';
+import { isNewlyReleased, playableQuizzes } from '../../quiz-registry/quiz-registry';
+import { lastVisit, playerId, recordVisit } from '../../player-identity';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -80,6 +115,50 @@ const emit = defineEmits<{
 
 const error = ref<string | null>(null);
 const loadingQuizId = ref<string | null>(null);
+
+// QUIZ-085. Read before this visit is recorded, so a bank released since the
+// last one is still new on the screen the player is looking at.
+const visitedBefore = lastVisit();
+onMounted(() => recordVisit());
+
+const isNew = (quiz: QuizDefinition): boolean => isNewlyReleased(quiz, new Date(), visitedBefore);
+
+/** New banks first, and the rest in the order the registry lists them. */
+const orderedQuizzes = computed(() =>
+  [...playableQuizzes].sort((first, second) => Number(isNew(second)) - Number(isNew(first))),
+);
+
+// QUIZ-078. The picks live here and nowhere else: a drafted sitting stores
+// nothing, so closing the tab forgets them.
+interface Topic { tag: string; questions: number }
+const topics = ref<Record<string, Topic[]>>({});
+const picked = ref<Record<string, string[]>>({});
+const openPicker = ref<string | null>(null);
+const maxTags = ref(3);
+
+const toggleTopics = async (quiz: QuizDefinition) => {
+  openPicker.value = openPicker.value === quiz.id ? null : quiz.id;
+  if (openPicker.value !== quiz.id || topics.value[quiz.id]) return;
+
+  try {
+    const response = await fetch(`${props.hostAddress}/api/tags?questioner_type=${quiz.questionerType}`);
+    if (!response.ok) throw new Error(`Server error: ${response.status}`);
+    const body = await response.json();
+    topics.value = { ...topics.value, [quiz.id]: body.tags ?? [] };
+    maxTags.value = body.maxTags ?? maxTags.value;
+  } catch {
+    error.value = 'Failed to load the topics for this quiz.';
+    openPicker.value = null;
+  }
+};
+
+const togglePick = (quizId: string, tag: string) => {
+  const current = picked.value[quizId] ?? [];
+  const next = current.includes(tag)
+    ? current.filter(picked => picked !== tag)
+    : [...current, tag].slice(0, maxTags.value);
+  picked.value = { ...picked.value, [quizId]: next };
+};
 
 const estimatedTime = (quiz: QuizDefinition): number =>
   quiz.estimatedMinutes
@@ -96,14 +175,23 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   try {
     // The player id is what makes a second sitting new questions rather than a
     // rerun. QUIZ-074.
+    const drafted = picked.value[quizId] ?? [];
+    const tags = drafted.length ? `&tags=${drafted.map(encodeURIComponent).join(',')}` : '';
     const response = await fetch(
-      `${props.hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}`,
+      `${props.hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`,
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const gameInstanceResponse = await response.json();
 
     if (gameInstanceResponse?.bankExhausted) {
       error.value = 'You have answered every question in this quiz. Try another one.';
+      return;
+    }
+
+    // QUIZ-078. The picks are the problem, not the bank, so the message asks
+    // for a different pick rather than a different quiz.
+    if (gameInstanceResponse?.tooFewQuestions) {
+      error.value = 'Those topics do not hold enough questions for a full sitting. Pick another one.';
       return;
     }
 
@@ -268,6 +356,13 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   align-items: flex-end;
 }
 
+.chip--new {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+  font-weight: 600;
+}
+
 .chip {
   display: inline-block;
   padding: 2px 8px;
@@ -278,6 +373,68 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
+}
+
+/* ── Topic picker ── */
+.quiz-card__topics {
+  padding: 0 24px 16px;
+}
+
+.topics-toggle {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.topics-count {
+  margin-left: 6px;
+  color: var(--color-sage);
+}
+
+.topics-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.topics-hint {
+  width: 100%;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+
+.topic-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.topic-chip--picked {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+}
+
+.topic-chip:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.topic-chip__count {
+  opacity: 0.7;
 }
 
 /* ── CTA button ── */

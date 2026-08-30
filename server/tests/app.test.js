@@ -428,7 +428,21 @@ describe('API endpoints', () => {
 
             const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
 
-            expect(JSON.parse(res.body).statistics).toEqual(JSON.parse(live.body));
+            // QUIZ-076, QUIZ-077 and QUIZ-082. None of the three is stored:
+            // the map reads the player's whole history, the rank reads every
+            // other player's, and the audit is derived from the reviews the
+            // result already carries. A stored result is a record of one
+            // sitting.
+            const { tagMastery, cohort, beliefAudit, ...reported } = JSON.parse(live.body);
+            expect(JSON.parse(res.body).statistics).toEqual(reported);
+        });
+
+        it('leaves the mastery map out of the stored result', async () => {
+            const finishedSessionId = await playToGameOver(app, 'developer');
+
+            const res = await app.inject({ method: 'GET', url: `/api/results/${finishedSessionId}` });
+
+            expect(JSON.parse(res.body).statistics.tagMastery).toBeUndefined();
         });
 
         it('returns 404 for an unknown session id', async () => {

@@ -14,6 +14,8 @@ const clean_code_book_questioner_js_1 = require("./clean-code-book-questioner.js
 const software_testing_questioner_js_1 = require("./software-testing-questioner.js");
 const work_style_questioner_js_1 = require("./work-style-questioner.js");
 const leadership_questioner_js_1 = require("./leadership-questioner.js");
+const folklore_questioner_js_1 = require("./folklore-questioner.js");
+const grade_the_claim_questioner_js_1 = require("./grade-the-claim-questioner.js");
 class QuestionerFactory {
     static create(questionerType) {
         if (questionerType === 'mbti')
@@ -40,6 +42,10 @@ class QuestionerFactory {
             return new work_style_questioner_js_1.WorkStyleQuestioner();
         if (questionerType === 'leadership')
             return new leadership_questioner_js_1.LeadershipQuestioner();
+        if (questionerType === 'folklore')
+            return new folklore_questioner_js_1.FolkloreQuestioner();
+        if (questionerType === 'grade-the-claim')
+            return new grade_the_claim_questioner_js_1.GradeTheClaimQuestioner();
         return new questioner_js_1.Questioner();
     }
 }

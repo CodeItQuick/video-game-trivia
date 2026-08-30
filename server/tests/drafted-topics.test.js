@@ -1,0 +1,108 @@
+import { createRequire } from 'module';
+import { describe, it, expect, beforeEach } from 'vitest';
+import { readyApp } from './support/app.js';
+
+/**
+ * QUIZ-078. A player picks up to three topics and is asked only about those.
+ *
+ * Needs no identity and stores nothing: the picks live in the request that
+ * starts the sitting.
+ */
+const require = createRequire(import.meta.url);
+const { MAX_DRAFTED_TAGS } = require('../src/player-questioner.js');
+
+const QUIZ = 'security';
+let app;
+
+beforeEach(async () => {
+    app = (await readyApp()).fastify;
+});
+
+const start = async (query) =>
+    JSON.parse((await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}${query}` })).body);
+
+/** The tags of the questions a sitting actually asked. */
+async function tagsAsked(sessionId, count) {
+    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+
+    const tags = [];
+    for (let answered = 0; answered < count; answered++) {
+        const question = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+        tags.push(JSON.parse(question.body).tags);
+        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+    }
+    return tags;
+}
+
+describe('the topics a player drafts', () => {
+    it('are the only topics they are asked about', async () => {
+        const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const picked = tags[0].tag;
+
+        const sitting = await start(`&tags=${encodeURIComponent(picked)}`);
+        const asked = await tagsAsked(sitting.sessionId, 3);
+
+        expect(asked.every(questionTags => questionTags.includes(picked))).toBe(true);
+    });
+
+    it('are reported back, so a screen can show what is being asked', async () => {
+        const sitting = await start('&tags=access%20control,cryptography');
+
+        expect(sitting.draftedTags).toEqual(['access control', 'cryptography']);
+    });
+
+    it('stop at three, because a fourth comes from a URL and not from the picker', async () => {
+        const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+        const four = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
+
+        const sitting = await start(`&tags=${four.map(encodeURIComponent).join(',')}`);
+
+        expect(sitting.draftedTags).toHaveLength(MAX_DRAFTED_TAGS);
+    });
+
+    it('behave exactly as today when nothing is picked', async () => {
+        const sitting = await start('');
+
+        expect(sitting.gameInstanceMade).toBe(true);
+        expect(sitting.draftedTags).toEqual([]);
+    });
+
+    it('say so before starting when they cannot fill a sitting', async () => {
+        const sitting = await start('&tags=a-topic-no-question-carries');
+
+        expect(sitting.gameInstanceMade).toBe(false);
+        expect(sitting.tooFewQuestions).toBe(true);
+        // Not an exhausted bank: the player picks again rather than gives up.
+        expect(sitting.bankExhausted).toBe(false);
+    });
+});
+
+describe('the topics a quiz offers', () => {
+    it('names each tag of the bank with how many questions hold it', async () => {
+        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+
+        const { tags, maxTags } = JSON.parse(res.body);
+        expect(tags.length).toBeGreaterThan(0);
+        expect(tags[0].questions).toBeGreaterThan(0);
+        expect(maxTags).toBe(MAX_DRAFTED_TAGS);
+    });
+
+    it('lists the most common topic first', async () => {
+        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+
+        const counts = JSON.parse(res.body).tags.map(tag => tag.questions);
+        expect([...counts].sort((first, next) => next - first)).toEqual(counts);
+    });
+
+    it('offers none for a survey, which has no bank to draft from', async () => {
+        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=leadership' });
+
+        expect(JSON.parse(res.body).tags).toEqual([]);
+    });
+
+    it('refuses a hidden quiz, the way starting one does', async () => {
+        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
+
+        expect(res.statusCode).toBe(404);
+    });
+});

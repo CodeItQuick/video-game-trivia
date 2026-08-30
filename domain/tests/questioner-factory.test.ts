@@ -14,6 +14,8 @@ import { CleanCodeBookQuestioner } from '../src/clean-code-book-questioner.js';
 import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
 import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
 import { LeadershipQuestioner } from '../src/leadership-questioner.js';
+import { FolkloreQuestioner } from '../src/folklore-questioner.js';
+import { GradeTheClaimQuestioner } from '../src/grade-the-claim-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -149,5 +151,25 @@ describe('QuestionerFactory', () => {
     it('leadership questioner has totalQuestionsNeeded of 24', () => {
         const q = QuestionerFactory.create('leadership');
         expect(q.totalQuestionsNeeded).toBe(24);
+    });
+
+    it('creates a FolkloreQuestioner for folklore type', () => {
+        const q = QuestionerFactory.create('folklore');
+        expect(q).toBeInstanceOf(FolkloreQuestioner);
+    });
+
+    it('folklore questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('folklore');
+        expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates a GradeTheClaimQuestioner for grade-the-claim type', () => {
+        const q = QuestionerFactory.create('grade-the-claim');
+        expect(q).toBeInstanceOf(GradeTheClaimQuestioner);
+    });
+
+    it('grade-the-claim questioner has totalQuestionsNeeded of 10', () => {
+        const q = QuestionerFactory.create('grade-the-claim');
+        expect(q.totalQuestionsNeeded).toBe(10);
     });
 });

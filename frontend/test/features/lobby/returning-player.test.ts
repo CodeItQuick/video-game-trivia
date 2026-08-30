@@ -9,8 +9,10 @@ import { mountLobby } from '../../support/lobby';
  * id this browser keeps, and shows what the server says when a bank has nothing
  * new left in it.
  */
+// By id rather than by position: QUIZ-078 put a topic picker on each card, so
+// the first button on the page is no longer a start button.
 const startFirstQuiz = async (wrapper: ReturnType<typeof mountLobby>) => {
-  await wrapper.findAll('button')[0]?.trigger('click');
+  await wrapper.find('.quiz-card__cta').trigger('click');
   await flushPromises();
 };
 

@@ -1,0 +1,113 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { flushPromises } from '@vue/test-utils';
+import { mountLobby } from '../../support/lobby';
+import { mockFetchJson } from '../../support/fetch-stubs';
+
+/**
+ * QUIZ-078. A player picks up to three topics on the card and is asked only
+ * about those. Picking nothing behaves exactly as it did before.
+ *
+ * The picker and the start button call different endpoints, so these specs
+ * answer by URL rather than with one payload for every call.
+ */
+const TOPICS = [
+  { tag: 'caching', questions: 8 },
+  { tag: 'sharding', questions: 6 },
+  { tag: 'queues', questions: 5 },
+  { tag: 'indexes', questions: 4 },
+];
+
+const mockByUrl = (start: Record<string, unknown>) => {
+  const fetchMock = vi.fn((url: string) =>
+    Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(url.includes('/api/tags') ? { tags: TOPICS, maxTags: 3 } : start),
+    }),
+  );
+  vi.stubGlobal('fetch', fetchMock);
+  return fetchMock;
+};
+
+const openTopics = async (wrapper: ReturnType<typeof mountLobby>, quizId = 'dsa') => {
+  await wrapper.find(`#topics-toggle-${quizId}`).trigger('click');
+  await flushPromises();
+};
+
+beforeEach(() => {
+  localStorage.clear();
+  mockByUrl({ gameInstanceMade: true, sessionId: 'session-1' });
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  localStorage.clear();
+});
+
+describe('drafting the topics of a sitting', () => {
+  it('lists the quiz topics once the picker is opened', async () => {
+    const wrapper = mountLobby();
+
+    await openTopics(wrapper);
+
+    expect(wrapper.find('#topic-dsa-caching').text()).toContain('caching');
+  });
+
+  it('asks for nothing until the picker is opened', () => {
+    mountLobby();
+
+    expect(vi.mocked(fetch)).not.toHaveBeenCalled();
+  });
+
+  it('sends the picked topics when the sitting starts', async () => {
+    const wrapper = mountLobby();
+    await openTopics(wrapper);
+
+    await wrapper.find('#topic-dsa-caching').trigger('click');
+    await wrapper.find('#start-dsa').trigger('click');
+    await flushPromises();
+
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('tags=caching'));
+  });
+
+  it('sends no topics at all when none are picked', async () => {
+    const wrapper = mountLobby();
+
+    await wrapper.find('#start-dsa').trigger('click');
+    await flushPromises();
+
+    expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
+  });
+
+  it('refuses a fourth topic rather than dropping one of the three', async () => {
+    const wrapper = mountLobby();
+    await openTopics(wrapper);
+
+    for (const tag of ['caching', 'sharding', 'queues']) {
+      await wrapper.find(`#topic-dsa-${tag}`).trigger('click');
+    }
+
+    expect(wrapper.find('#topic-dsa-indexes').attributes('disabled')).toBeDefined();
+  });
+
+  it('lets a picked topic be unpicked', async () => {
+    const wrapper = mountLobby();
+    await openTopics(wrapper);
+
+    await wrapper.find('#topic-dsa-caching').trigger('click');
+    await wrapper.find('#topic-dsa-caching').trigger('click');
+    await wrapper.find('#start-dsa').trigger('click');
+    await flushPromises();
+
+    expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
+  });
+
+  it('asks the player to pick again when the topics cannot fill a sitting', async () => {
+    mockByUrl({ gameInstanceMade: false, tooFewQuestions: true, bankExhausted: false });
+    const wrapper = mountLobby();
+
+    await wrapper.find('#start-dsa').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('Pick another one');
+  });
+});

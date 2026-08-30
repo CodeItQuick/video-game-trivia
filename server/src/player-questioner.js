@@ -21,21 +21,98 @@ const { questionKey } = require('./question-key');
  * `work-style-questioner.ts:interleaveByFactor` relies on. Removing items would
  * break the draw rather than shorten it.
  */
-function questionerForPlayer(questionerType, answeredKeys) {
+function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set(), tags = []) {
     const questioner = QuestionerFactory.create(questionerType);
     if (!(questioner instanceof TieredQuestioner)) {
         return { questioner, remaining: null, exhausted: false };
     }
 
-    let remaining = 0;
-    for (const [field, value] of Object.entries(questioner)) {
-        if (!Array.isArray(value) || value.length === 0) continue;
-        if (!value.every(item => item instanceof Question)) continue;
+    const requeued = [...wrongKeys].slice(0, REQUEUE_LIMIT);
+    const requeuedKeys = new Set(requeued);
+    const requeuedQuestions = [];
 
-        questioner[field] = value.filter(question => !answeredKeys.has(questionKey(question)));
-        remaining += questioner[field].length;
+    let remaining = 0;
+    for (const [field, value] of bankFields(questioner)) {
+        questioner[field] = value.filter(question => {
+            // QUIZ-078. A drafted topic narrows the bank before anything else
+            // does, because a player asked for these questions and not others.
+            if (tags.length && !question.tags().some(tag => tags.includes(tag))) return false;
+
+            const key = questionKey(question);
+            // A requeued question is not filtered as "already seen": that
+            // exclusion is QUIZ-074's, and this is the one case it must not
+            // apply to.
+            if (requeuedKeys.has(key)) {
+                requeuedQuestions.push(question);
+                return true;
+            }
+            return !answeredKeys.has(key);
+        });
+        // Counted as what the player has never met, so a requeued question
+        // does not read as bank left to explore.
+        remaining += questioner[field].filter(question => !answeredKeys.has(questionKey(question))).length;
     }
+
+    questioner.prioritise(requeuedQuestions);
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }
 
-module.exports = { questionerForPlayer };
+/**
+ * How many of a player's wrong answers one sitting may bring back. QUIZ-079.
+ *
+ * A sitting serves 10, so at most three of them are questions the player has
+ * already met and seven are unseen. The queue therefore cannot crowd out the
+ * bank, which is what would turn a quiz into a drill of the same four
+ * questions until they are memorised.
+ */
+const REQUEUE_LIMIT = 3;
+
+/** How many topics a player may draft. QUIZ-078. */
+const MAX_DRAFTED_TAGS = 3;
+
+/**
+ * The tier arrays a questioner holds, by field name. A tiered questioner keeps
+ * one per difficulty and names them itself, so the fields are found by what
+ * they hold rather than by a list this file would have to keep in step.
+ */
+function* bankFields(questioner) {
+    for (const [field, value] of Object.entries(questioner)) {
+        if (!Array.isArray(value) || value.length === 0) continue;
+        if (!value.every(item => item instanceof Question)) continue;
+        yield [field, value];
+    }
+}
+
+/**
+ * The tags a quiz's bank carries, each with how many questions hold it, most
+ * common first. QUIZ-078: a player drafts from this list, so it names what can
+ * actually be asked rather than what a question happens to be tagged with once.
+ */
+function bankTags(questionerType) {
+    const bank = bankQuestions(questionerType);
+    if (!bank) return null;
+
+    const counts = new Map();
+    for (const question of bank) {
+        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+    }
+
+    return [...counts.entries()]
+        .map(([tag, questions]) => ({ tag, questions }))
+        .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
+}
+
+/**
+ * Every question of an unfiltered bank, or null when the quiz has no tiers.
+ * QUIZ-076 needs the whole bank rather than what is left of it: a tag the
+ * player has covered is missing from a filtered questioner, and a map built
+ * from one would lose exactly the tags it is meant to report.
+ */
+function bankQuestions(questionerType) {
+    const questioner = QuestionerFactory.create(questionerType);
+    if (!(questioner instanceof TieredQuestioner)) return null;
+
+    return [...bankFields(questioner)].flatMap(([, questions]) => questions);
+}
+
+module.exports = { questionerForPlayer, bankQuestions, bankTags, REQUEUE_LIMIT, MAX_DRAFTED_TAGS };

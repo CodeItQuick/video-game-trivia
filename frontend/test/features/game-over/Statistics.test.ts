@@ -13,7 +13,7 @@ interface MountOptions {
   show?: boolean;
   sessionId?: string;
   hostAddress?: string;
-  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'dsa' | 'frontend' | 'code-quality' | 'clean-code-book' | 'software-testing' | 'work-style' | 'leadership';
+  questionerType?: 'developer' | 'mbti' | 'system-design' | 'devops' | 'agile' | 'security' | 'dsa' | 'frontend' | 'code-quality' | 'clean-code-book' | 'software-testing' | 'work-style' | 'leadership' | 'folklore' | 'grade-the-claim';
 }
 
 const statisticsProps = ({
@@ -352,6 +352,72 @@ describe('Statistics – developer all topics section', () => {
       tagPerformance: [{ tag: 'algorithms', correct: 4, total: 5, percentage: 80 }],
     }));
     expect(wrapper.find('#chip-name-algorithms').text()).toBe('algorithms');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Mastery map – QUIZ-076
+// ---------------------------------------------------------------------------
+
+describe('Statistics – mastery map', () => {
+  it('shows the map beside the quiz panel when the server sends one', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+      tagMastery: [{ tag: 'algorithms', questions: 4, covered: 0, correct: 0, untouched: true }],
+    }));
+
+    expect(wrapper.find('#tag-mastery-map').exists()).toBe(true);
+    expect(wrapper.find('#mastery-chip-algorithms').text()).toContain('not asked yet');
+  });
+
+  it('shows no map for a survey, which has no bank to cover', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ tagMastery: null }));
+
+    expect(wrapper.find('#tag-mastery-map').exists()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Cohort rank – QUIZ-077
+// ---------------------------------------------------------------------------
+
+describe('Statistics – cohort rank', () => {
+  it('shows the comparison when the server sends one', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+      cohort: { plays: 40, percentile: 65, threshold: 20 },
+    }));
+
+    expect(wrapper.find('#cohort-percentile').text()).toContain('65%');
+  });
+
+  it('shows nothing at all for a sitting the server has not finished', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ cohort: null }));
+
+    expect(wrapper.find('#cohort-rank').exists()).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Belief audit – QUIZ-082
+// ---------------------------------------------------------------------------
+
+describe('Statistics – belief audit', () => {
+  it('shows the audit when the server sends one', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({
+      beliefAudit: [{
+        question: 'A question',
+        folklore: 'A belief nothing supports',
+        measuredInstead: 'What was measured',
+        sources: [],
+      }],
+    }));
+
+    expect(wrapper.find('#belief-audit').text()).toContain('A belief nothing supports');
+  });
+
+  it('shows no audit at all for a bank that cites no research', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ beliefAudit: null }));
+
+    expect(wrapper.find('#belief-audit').exists()).toBe(false);
   });
 });
 

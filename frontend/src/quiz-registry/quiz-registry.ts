@@ -12,6 +12,8 @@ import { cleanCodeBookQuizDefinition } from '../quizzes/clean-code-book/clean-co
 import { softwareTestingQuizDefinition } from '../quizzes/software-testing/software-testing-quiz.definition';
 import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.definition';
 import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
+import { folkloreQuizDefinition } from '../quizzes/folklore/folklore-quiz.definition';
+import { gradeTheClaimQuizDefinition } from '../quizzes/grade-the-claim/grade-the-claim-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -19,6 +21,8 @@ export interface QuizDefinition {
   emoji: string;
   buttonColor: string;
   totalQuestions: number;
+  /** The day this bank first shipped, as YYYY-MM-DD. QUIZ-085. */
+  releasedOn: string;
   questionerType: string;
   answerStyle: 'multiple-choice' | 'likert';
   answerCount: number;
@@ -42,18 +46,50 @@ export const quizRegistry: QuizDefinition[] = [
   softwareTestingQuizDefinition,
   workStyleQuizDefinition,
   leadershipQuizDefinition,
+  folkloreQuizDefinition,
+  gradeTheClaimQuizDefinition,
 ];
 
 /**
  * Quizzes a player must not be able to start. QUIZ-108: the MBTI quiz awards
  * MMR for agreeing with its statements and names a correct answer on a survey
- * that has none. Empty this list to put it back.
+ * that has none. The other two Likert surveys score the same way, so every
+ * personality assessment is out of reach until that scoring is fixed. Empty
+ * this list to put them back.
  *
  * The registry above keeps every quiz, hidden ones included, because four views
  * look a definition up in it by questionerType and a miss falls through to the
  * developer views. Only the lobby reads the filtered list.
  */
-export const HIDDEN_QUIZ_IDS: readonly string[] = ['mbti'];
+export const HIDDEN_QUIZ_IDS: readonly string[] = ['mbti', 'work-style', 'leadership'];
+
+/**
+ * How long a bank counts as new. QUIZ-085: shipping a bank is the one return
+ * mechanic that costs no extra work, and it only works if a returning player
+ * can see that something is new.
+ */
+export const RECENTLY_RELEASED_DAYS = 30;
+
+/**
+ * True when this bank shipped inside the window, and after the player's last
+ * visit when there was one.
+ *
+ * A first visit marks only what is genuinely recent. Marking everything a
+ * stranger has never seen would mark the whole lobby, which says nothing.
+ */
+export function isNewlyReleased(
+  quiz: QuizDefinition,
+  now: Date = new Date(),
+  lastVisit: Date | null = null,
+): boolean {
+  const released = new Date(`${quiz.releasedOn}T00:00:00Z`);
+  if (Number.isNaN(released.getTime())) return false;
+
+  const days = (now.getTime() - released.getTime()) / 86_400_000;
+  if (days < 0 || days > RECENTLY_RELEASED_DAYS) return false;
+
+  return lastVisit === null || released > lastVisit;
+}
 
 /** The quizzes the lobby offers. */
 export const playableQuizzes: QuizDefinition[] =

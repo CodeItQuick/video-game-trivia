@@ -8,6 +8,8 @@ export const cleanCodeBookQuizDefinition: QuizDefinition = {
   emoji: '📘',
   buttonColor: 'bg-amber-700 hover:bg-amber-800 focus:bg-amber-800',
   totalQuestions: 10,
+  // The day this bank first shipped. QUIZ-085.
+  releasedOn: '2026-08-30',
   questionerType: 'clean-code-book',
   answerStyle: 'multiple-choice',
   answerCount: 4,

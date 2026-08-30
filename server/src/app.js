@@ -10,8 +10,13 @@ const { createResultsRepository } = require('./results-repository');
 const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
-const { questionerForPlayer } = require('./player-questioner');
+const { createPlayerTier } = require('./player-tier');
+const { createScoreHistogram } = require('./score-histogram');
+const { questionerForPlayer, bankQuestions, bankTags, MAX_DRAFTED_TAGS } = require('./player-questioner');
 const { questionKey } = require('./question-key');
+const { masteryMap } = require('./domain/dist/mastery-map');
+const { cohortRank } = require('./domain/dist/cohort-rank');
+const { beliefAudit } = require('./domain/dist/belief-audit');
 
 const fastify = Fastify({
     logger: true
@@ -46,6 +51,18 @@ const snapshots = createSessionSnapshots({ logger: fastify.log });
 // QUIZ-074. What each player has already been asked, so a second sitting is
 // not a rerun of the first. Keyed by a GUID the browser keeps and nothing else.
 const answered = createAnsweredQuestions({ logger: fastify.log });
+
+// QUIZ-075. The tier each player reached, so a returning player starts there
+// rather than at easy. Keyed the same way, and holding nothing else.
+const tiers = createPlayerTier({ logger: fastify.log });
+
+// QUIZ-077. How many finished sittings scored what, per quiz, so a score can
+// say whether it is normal. Counts only: no player, no session, no time.
+const histogram = createScoreHistogram({ logger: fastify.log });
+
+// How many recorded plays a quiz needs before a percentile means anything.
+// Below it the screen shows the raw score and says so.
+const COHORT_MIN_PLAYS = Number(process.env.COHORT_MIN_PLAYS) || 20;
 
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
@@ -85,6 +102,9 @@ function statisticsPayload(session) {
 async function recordCompletion(sessionId, session) {
     if (!session.winner || session.recorded) return;
     session.recorded = true;
+    // The score is the count of right answers, which is what the histogram
+    // ranks and what the screen already shows the player.
+    await histogram.record(session.questionerType, session.game.getStatistics().getCorrectAnswers());
     await results.save({
         sessionId,
         questionerType: session.questionerType,
@@ -96,6 +116,39 @@ async function recordCompletion(sessionId, session) {
 
 function generateSessionId() {
     return crypto.randomUUID();
+}
+
+/**
+ * Remembers the tier this sitting has reached. QUIZ-075.
+ *
+ * Written after every answer rather than at the end, because a sitting a
+ * player abandons is still a sitting they learned from, and because nothing
+ * marks the end of one for a player who simply closes the tab.
+ */
+const TIERS = new Set(['easy', 'medium', 'hard', 'extreme']);
+
+async function recordTier(session) {
+    if (!session.playerId) return;
+
+    // A survey answers its current dimension here, which is not a tier and
+    // nothing reads: only a tiered questioner can resume.
+    const tier = session.game.getCurrentCategory();
+    if (!TIERS.has(tier)) return;
+
+    await tiers.record(session.playerId, session.questionerType, tier);
+}
+
+/**
+ * Remembers how the question on the table went. QUIZ-079: a wrong answer comes
+ * back in a later sitting, and answering it right takes it out of the queue.
+ */
+async function recordOutcome(session, correct) {
+    if (!session.playerId) return;
+
+    const question = session.game.getCurrentQuestion();
+    if (!question) return;
+
+    await answered.markAnswer(session.playerId, session.questionerType, questionKey(question), correct);
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -151,11 +204,36 @@ fastify.get('/api/', async function (request, reply) {
         ? await answered.keysFor(playerId, questionerType)
         : new Set();
 
-    const { questioner, remaining, exhausted } = questionerForPlayer(questionerType, alreadyAnswered);
+    // QUIZ-079. The questions this player got wrong come back, ahead of the
+    // unseen ones in their tier and capped so they cannot fill a sitting.
+    const gotWrong = playerId
+        ? await answered.wrongKeysFor(playerId, questionerType)
+        : new Set();
+
+    // QUIZ-078. Up to three topics, and anything past the third is dropped
+    // rather than refused: extra tags come from a URL, not from the picker.
+    const drafted = String(request.query?.tags ?? '')
+        .split(',')
+        .map(tag => tag.trim())
+        .filter(Boolean)
+        .slice(0, MAX_DRAFTED_TAGS);
+
+    const { questioner, remaining, exhausted } =
+        questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+
+    // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
+    // both start where they always did.
+    const reachedTier = playerId ? await tiers.tierFor(playerId, questionerType) : null;
+    if (reachedTier && typeof questioner.resumeAt === 'function') questioner.resumeAt(reachedTier);
+
     if (exhausted) {
         reply.send({
             gameInstanceMade: false,
-            bankExhausted: true,
+            // A drafted selection that cannot fill a sitting is not an
+            // exhausted bank: the player picks again rather than gives up.
+            bankExhausted: drafted.length === 0,
+            tooFewQuestions: drafted.length > 0,
+            draftedTags: drafted,
             questionsRemaining: remaining,
             questionerType
         });
@@ -169,8 +247,20 @@ fastify.get('/api/', async function (request, reply) {
         gameInstanceMade: true,
         sessionId,
         questionerType,
-        questionsRemaining: remaining
+        questionsRemaining: remaining,
+        draftedTags: drafted
     })
+})
+
+/** The topics a player can draft from, with how many questions each holds. */
+fastify.get('/api/tags', async function (request, reply) {
+    const questionerType = request.query?.questioner_type || 'developer';
+    if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
+        reply.code(404).send({ error: 'Quiz not available' });
+        return;
+    }
+
+    reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);
@@ -248,6 +338,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
 
     if (!session.winner) {
         const result = session.game.answerQuestion(answerIdx);
+        await recordOutcome(session, result.isCorrect);
 
         if (result.isCorrect) {
             session.correctAnswer = true;
@@ -282,6 +373,7 @@ fastify.get('/api/answer-question', async function (request, reply) {
     }
 
     await recordCompletion(request.query.session_id, session);
+    await recordTier(session);
 
     const currentPlayer = session.game.currentPlayer()
     await persist(request.query.session_id, session);
@@ -299,11 +391,77 @@ fastify.get('/api/answer-question', async function (request, reply) {
     })
 });
 
+/**
+ * The per-tag mastery map for this player and this quiz. QUIZ-076.
+ *
+ * It is built here rather than in `statisticsPayload`, because it reads the
+ * answered-question history and the stored result of a finished session must
+ * stay a record of that sitting alone.
+ *
+ * A player who sends no id has no history, so every tag reads as a gap. That
+ * is what losing the GUID looks like everywhere else as well.
+ */
+async function tagMasteryFor(session) {
+    const bank = bankQuestions(session.questionerType);
+    if (!bank) return null;
+
+    const alreadyAnswered = session.playerId
+        ? await answered.keysFor(session.playerId, session.questionerType)
+        : new Set();
+
+    return masteryMap(
+        bank.map(question => ({
+            tags: question.tags(),
+            covered: alreadyAnswered.has(questionKey(question))
+        })),
+        session.game.getStatistics().getTagPerformance()
+    );
+}
+
+/**
+ * Where this sitting's score sits among the plays the bank has recorded.
+ * QUIZ-077. Null until the sitting is finished, because an unfinished score is
+ * not comparable with finished ones.
+ */
+async function cohortFor(session) {
+    if (!session.winner) return null;
+
+    const counts = await histogram.countsFor(session.questionerType);
+    return cohortRank(session.game.getStatistics().getCorrectAnswers(), counts, COHORT_MIN_PLAYS);
+}
+
+/**
+ * The wrong answers that were the widely held belief rather than the measured
+ * one. QUIZ-082.
+ *
+ * Read off the reviews this sitting already stores, so it costs no new
+ * pipeline and no new record: a review carries the citations of its question,
+ * and a citation carries the grade the ledger gave it.
+ *
+ * Null for a sitting whose bank cites nothing, where an empty audit would
+ * claim the player believes no folklore rather than that nothing was checked.
+ */
+function beliefAuditFor(session) {
+    const reviewed = session.reviews.filter(review => review?.citations?.length);
+    if (reviewed.length === 0) return null;
+
+    return beliefAudit(reviewed.map(review => ({
+        question: review.questionText,
+        correct: review.userAnswerIndex === review.correctAnswerIndex,
+        citations: review.citations
+    })));
+}
+
 fastify.get('/api/statistics', async function (request, reply) {
     const session = await requireSession(request, reply);
     if (!session) return;
 
-    reply.send(statisticsPayload(session));
+    reply.send({
+        ...statisticsPayload(session),
+        tagMastery: await tagMasteryFor(session),
+        cohort: await cohortFor(session),
+        beliefAudit: beliefAuditFor(session)
+    });
 });
 
 // QUIZ-029. The list behind the HR dashboard. A single result is protected by

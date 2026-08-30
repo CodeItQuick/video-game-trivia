@@ -5,6 +5,50 @@ export interface TagPerformance {
   percentage: number;
 }
 
+/**
+ * One tag of the current quiz's bank. QUIZ-076: `covered` counts every sitting
+ * this player has had, while `correct` counts the current one, because
+ * correctness is not stored between sittings.
+ */
+export interface TagMastery {
+  tag: string;
+  questions: number;
+  covered: number;
+  correct: number;
+  untouched: boolean;
+}
+
+/**
+ * Where this score sits among the plays the bank has recorded. QUIZ-077:
+ * `percentile` is null until `plays` reaches `threshold`, and the screen shows
+ * the raw score and says the comparison is not available yet.
+ */
+export interface CohortRank {
+  plays: number;
+  percentile: number | null;
+  threshold: number;
+}
+
+/** A source behind a graded claim, as the ledger records it. */
+export interface ClaimSource {
+  n: number;
+  title: string;
+  url: string;
+  authors: string;
+  year: number | null;
+}
+
+/**
+ * One wrong answer whose question carries a folklore-graded claim. QUIZ-082:
+ * `measuredInstead` is empty when the ledger cites no key claim beside it.
+ */
+export interface BeliefEntry {
+  question: string;
+  folklore: string;
+  measuredInstead: string;
+  sources: ClaimSource[];
+}
+
 export interface DifficultyStats {
   correct: number;
   total: number;
@@ -32,6 +76,16 @@ export interface StatisticsData {
   accuracyRate: number;
   totalMmrGained: number;
   tagPerformance: TagPerformance[];
+  // The whole bank by tag, gaps included. Null for a survey, which has no bank
+  // to cover. QUIZ-076.
+  tagMastery?: TagMastery[] | null;
+  // Null until the sitting is finished, because an unfinished score is not
+  // comparable with finished ones. QUIZ-077.
+  cohort?: CohortRank | null;
+  // Null for a bank that cites no research, where an empty audit would claim
+  // the player believes no folklore rather than that nothing was checked.
+  // QUIZ-082.
+  beliefAudit?: BeliefEntry[] | null;
   strongestTopics: TagPerformance[];
   weakestTopics: TagPerformance[];
   difficultyBreakdown: {

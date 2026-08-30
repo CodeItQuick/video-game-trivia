@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { TieredQuestioner, RawQuestion } from '../src/tiered-questioner.js';
+import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
 import {
     climb,
@@ -269,5 +270,87 @@ describe('TieredQuestioner', () => {
         expect(scored).toEqual(
             wrongGuesses.map(guess => ({ guess, isCorrect: false, partialCredit: 0 })),
         );
+    });
+});
+
+
+// QUIZ-075. The climb and the fall were already finished; only the memory of
+// where a player got to was missing.
+describe('TieredQuestioner resuming a returning player', () => {
+    const TIERS = ['easy', 'medium', 'hard', 'extreme'] as const;
+
+    for (const tier of TIERS) {
+        it(`starts a sitting at ${tier} when the player reached it`, () => {
+            const questioner = makeQuestioner();
+
+            questioner.resumeAt(tier);
+            questioner.displayQuestionAndAnswers();
+
+            expect(questioner.getCurrentCategory()).toBe(tier);
+        });
+
+        it(`names the ${tier} label after resuming there`, () => {
+            const questioner = makeQuestioner();
+
+            questioner.resumeAt(tier);
+            questioner.displayQuestionAndAnswers();
+
+            expect(questioner.displayCategory()).toBe(labels[tier]);
+        });
+    }
+
+    it('starts a player who reached nothing at easy', () => {
+        const questioner = makeQuestioner();
+
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.getCurrentCategory()).toBe('easy');
+    });
+
+    it('climbs from the tier it resumed at, rather than from easy', () => {
+        const questioner = makeQuestioner();
+
+        questioner.resumeAt('hard');
+        questioner.onAnswerResult(2, 0);
+
+        expect(questioner.getCurrentCategory()).toBe('extreme');
+    });
+});
+
+
+// QUIZ-079. A wrong answer comes back ahead of the tier's unseen questions.
+describe('TieredQuestioner asking a requeued question first', () => {
+    // The tiers are private, and a question can only be prioritised as itself,
+    // so the bank is read through the questioner rather than rebuilt here.
+    const tier = (questioner: TieredQuestioner, name: 'easy' | 'hard') =>
+        (questioner as unknown as Record<string, Question[]>)[name]!;
+
+    it('draws a requeued question before the unseen ones in its tier', () => {
+        const questioner = questionerWithNamedTiers();
+        const requeued = tier(questioner, 'easy')[7]!;
+
+        questioner.prioritise([requeued]);
+
+        expect(questioner.displayQuestionAndAnswers()[0]).toBe(requeued.message());
+    });
+
+    it('draws each requeued question once, then goes back to the bank', () => {
+        const questioner = questionerWithNamedTiers();
+        const requeued = [tier(questioner, 'easy')[3]!, tier(questioner, 'easy')[9]!];
+
+        questioner.prioritise(requeued);
+        const drawn = drawStems(questioner, 3);
+
+        expect(drawn.slice(0, 2).sort()).toEqual(requeued.map(question => question.message()).sort());
+        expect(requeued.map(question => question.message())).not.toContain(drawn[2]);
+    });
+
+    it('leaves a requeued question in another tier alone until the player is there', () => {
+        const questioner = questionerWithNamedTiers();
+        const requeued = tier(questioner, 'hard')[0]!;
+
+        questioner.prioritise([requeued]);
+
+        expect(questioner.displayQuestionAndAnswers()[0]).not.toBe(requeued.message());
     });
 });

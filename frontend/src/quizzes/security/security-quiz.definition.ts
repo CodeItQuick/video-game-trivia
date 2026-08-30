@@ -8,6 +8,8 @@ export const securityQuizDefinition: QuizDefinition = {
   emoji: '🔒',
   buttonColor: 'bg-red-600 hover:bg-red-700 focus:bg-red-700',
   totalQuestions: 10,
+  // The day this bank first shipped. QUIZ-085.
+  releasedOn: '2026-04-05',
   questionerType: 'security',
   answerStyle: 'multiple-choice',
   answerCount: 4,

@@ -517,6 +517,15 @@ definitions, and asserts that a hidden quiz has no card.
 **The two defects are still open.** This ticket hid the quiz; it did not fix the
 scoring, and no MBTI test changed.
 
+**All three Likert quizzes are hidden now, on the reading above being wrong.**
+Asked on 2026-08-30 to hide the personality panels, the answer named every
+Personality Assessment card, so `HIDDEN_QUIZ_IDS` holds `work-style` and
+`leadership` as well. **The server still starts both of them**: adding them to
+`HIDDEN_QUESTIONER_TYPES` failed five server tests that play a work-style
+survey through `/api/`, and closing that side needs those tests rewritten. A
+saved URL with `questioner_type=work-style` therefore still works. The Likert
+e2e journey has nothing playable and skips itself.
+
 ---
 
 
@@ -3428,7 +3437,7 @@ statistics say where the question came from.
 ---
 
 ### QUIZ-075 · Resume a player at the tier they reached
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 `TieredQuestioner.onAnswerResult` already climbs on two consecutive correct and
@@ -3445,10 +3454,40 @@ missing, so every session re-derives a level the app already knew.
   re-tune it
 - Domain tests cover restoring each of the four tiers
 
+**Shipped:** 2026-08-30.
+
+- `TieredQuestioner.resumeAt` is the whole domain change. `onAnswerResult` is
+  untouched, as the ticket asked: this stores its result rather than re-tuning
+  it.
+- `server/migrations/004_player_tier.sql` holds one row per player and quiz,
+  overwritten as the tier moves. It carries a GUID, a quiz and a tier, the same
+  as `answered_questions`, and identifies nobody.
+- `server/src/player-tier.js` is the repository, in the shape
+  `answered-questions.js` already uses. **A failed read answers null**, which
+  starts the player at easy: that is the behaviour before this ticket, while a
+  stale tier would put a player somewhere they never reached.
+- The tier is written after **every** answer, not at the end. A sitting a
+  player abandons is still one they learned from, and nothing marks the end of
+  one for a player who closes the tab.
+- `Game.getCurrentCategory` delegates to the questioner, so `app.js` reads the
+  tier without reaching through the game into a private field.
+
+**A survey stores nothing.** `getCurrentCategory` answers a dimension name
+there, which is not a tier and which only a tiered questioner could resume, so
+`app.js` writes a row only for the four tier names.
+
+**The tests read the store through `require`, not `import`.** The app reaches
+its stores through `require`, and a test file is a module, so an import builds
+a second in-memory store and reads an empty one. `tests/support/app.js` already
+had the same problem and the same fix.
+
+**`npm run migrate` has not run.** The new table does not exist on the deployed
+database yet, where the store falls back to memory.
+
 ---
 
 ### QUIZ-076 · Show a per-tag mastery map with the gaps visible
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 Named in the grilling session as one of the two most valuable mechanics. An
@@ -3465,10 +3504,33 @@ measurement.
 - The existing tag statistics are reused
 - A player with no history sees the full map as unattempted, not an empty state
 
+**Shipped:** 2026-08-30.
+
+- `domain/src/mastery-map.ts` counts the bank by tag and sorts the least
+  covered tags first, so the gaps are what a player reads first.
+- `server/src/player-questioner.js` exports `bankQuestions`, the **unfiltered**
+  bank. QUIZ-074 removes answered questions from the questioner it hands out,
+  and a map built from that one would lose exactly the tags it must report.
+- `/api/statistics` merges the map into the payload rather than
+  `statisticsPayload` building it. The map reads the player's whole history,
+  and a stored result is a record of one sitting, so the two must not share a
+  shape.
+- `frontend/src/components/TagMasteryMap.vue` renders once beside the per-quiz
+  panel. The nine tiered panels are nine copies of one template, and a tenth
+  section in each of them is nine places to forget.
+
+**`covered` and `correct` disagree, deliberately.** Coverage counts every
+sitting, because the answered-question history holds it. Correctness counts the
+current sitting, because nothing stores it. A returning player therefore reads
+coverage with this run's accuracy beside it, not a lifetime score.
+
+**A survey has no map.** `tagMastery` is null for a Likert quiz, the same way
+`questionsRemaining` is, and for the same reason: there is no bank to cover.
+
 ---
 
 ### QUIZ-077 · Rank a score against an anonymous cohort histogram
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 
 The other mechanic named most valuable. It needs a **counter, not an identity** —
 an append-only histogram of scores per bank, with no accounts, no user rows and
@@ -3491,10 +3553,39 @@ credibility hit that cannot be taken back.
 - The threshold is named in the ticket's implementation note and configurable
 - Server tests cover both sides of the threshold
 
+**Shipped:** 2026-08-30, against Postgres rather than a flat file. The database
+the epic preamble records made the table the smaller change: a flat file needs
+its own concurrency story on a serverless host, and the store beside it already
+had one.
+
+- **The threshold is 20 recorded plays**, from `COHORT_MIN_PLAYS`. Below it the
+  screen shows the raw score, says how many plays are still needed, and says
+  that nothing there is estimated.
+- `server/migrations/005_score_histogram.sql` is a counter and not an identity:
+  a quiz, a score and a count, with no player id, no session id and no time, so
+  a row cannot be traced back to anybody.
+- The score is the count of right answers, which is the number the player is
+  already shown.
+- `domain/src/cohort-rank.ts` ranks a score against the counts. **A tie counts
+  as beaten by nobody**, so a score everybody else also got reads as 0 rather
+  than as an achievement.
+- A failed read answers an empty histogram rather than the memory fallback's
+  copy. No plays means no comparison, which is what every quiz looks like
+  before it is played; a partial histogram would rank a player against a number
+  nobody measured.
+- The rank is null until the sitting is finished, because an unfinished score
+  is not comparable with finished ones.
+
+**Nothing is seeded, and the code cannot seed it.** The only writer is the
+completion path, which counts one finished sitting.
+
+**`npm run migrate` has not run.** The table does not exist on the deployed
+database yet, where the store falls back to memory.
+
 ---
 
 ### QUIZ-078 · Let a player draft the topics they are asked about
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 Needs no identity and no stored state, so it can land at any point in this epic.
 Choosing narrows a 40-question bank into something a player can deliberately
@@ -3508,10 +3599,34 @@ practise.
 - Picking nothing behaves exactly as today
 - A selection with too few questions to fill a session says so before starting
 
+**Shipped:** 2026-08-30, and it stores nothing. The picks travel in the request
+that starts the sitting, so closing the tab forgets them, which is what the
+ticket meant by needing no identity.
+
+- `GET /api/tags?questioner_type=` names the bank's tags with how many
+  questions hold each, most common first, so a player drafts from what can
+  actually be asked.
+- `GET /api/?tags=a,b,c` narrows the bank before QUIZ-074's exclusion and
+  QUIZ-079's requeue, because a player asked for these questions and not
+  others.
+- **A fourth tag is dropped rather than refused.** The picker cannot offer one,
+  so a fourth comes from a URL, and cutting the list is the smaller surprise.
+- A selection that cannot fill a sitting answers `tooFewQuestions`, and **not**
+  `bankExhausted`: the picks are the problem, not the bank, so the message asks
+  for another pick rather than another quiz.
+- The picker is on the card, because the session is built when the card is
+  clicked and the player setup screen comes after that.
+- A survey offers no topics. Its questioner has no tiers to draw from and its
+  draw is fixed per factor.
+
+**Two lobby specs stopped clicking by position.** The card now holds a second
+button, so `clickQuiz` goes through `#start-<id>`. QUIZ-108 had already moved
+these tests once for the same kind of reason.
+
 ---
 
 ### QUIZ-079 · Requeue the questions a player got wrong
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-074
 
 The scheduling half of "remember, then schedule". Wrong answers return in later
@@ -3529,10 +3644,39 @@ a requeued question is a second attempt at something explained, not a repeat.
 - Interaction with QUIZ-074's exclusion is explicit: a requeued question is not
   filtered as "already seen"
 
+**Shipped:** 2026-08-30.
+
+- **The mix is three of ten.** `REQUEUE_LIMIT` in
+  `server/src/player-questioner.js` re-includes at most three wrong answers, so
+  seven of a sitting's ten questions are unseen. Without a cap a player who
+  missed twenty would drill the same bank until they memorised it.
+- `006_answered_questions_correct.sql` adds one column to the table QUIZ-074
+  already writes, rather than a second table. **Null for every row written
+  before it**, and a null is not a wrong answer.
+- `TieredQuestioner.prioritise` draws a requeued question ahead of the tier's
+  unseen ones. It stays in **its own tier**, so the category and the statistics
+  still say where it belongs, and a player who has not climbed to that tier
+  does not meet it early.
+- The requeued keys are exempt from QUIZ-074's filter, which is the one case
+  where that exclusion must not apply.
+- `questionsRemaining` still counts what the player has never met, so a
+  requeued question does not read as bank left to explore.
+- The outcome is recorded after scoring, where the answer is known. The row
+  itself is still written before, because scoring can end the sitting.
+
+**One claim is tested at the store rather than through a sitting.** "A requeued
+question answered correctly leaves the queue" needs a right answer on demand,
+and the answer ordering is shuffled per draw, so a test cannot aim at it. The
+wiring test beside it asserts that a real sitting records the outcome it
+actually got, right or wrong.
+
+**`npm run migrate` has not run.** The column does not exist on the deployed
+database yet, where the store falls back to memory.
+
 ---
 
 ### QUIZ-080 · Expose ledger claim grades and add the folklore hunt mode
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 The first of three modes that no competitor can copy, because each needs a graded
 ledger to exist. Sliced together with the data it needs, so the enabler is not a
@@ -3552,10 +3696,38 @@ research does not support.
 - Only areas with a ledger offer the mode; the rest do not show it
 - `cd domain && npm test -- --run && npm run build && npm run lint`
 
+**Shipped:** 2026-08-30, as a registered quiz called Folklore Hunt.
+
+**The first criterion was already met.** `practice-citations.ts` has carried
+`grade` on every citation since it was generated; what was missing was a claims
+view, not a pipeline change. `gradedClaims()` inverts the stem-keyed map into
+one entry per claim, so **no generator change was needed and the `--check`
+gate is untouched.**
+
+- Four claims about **one area**, three graded strong or moderate and one
+  graded folklore. Four claims from four areas would be told apart by their
+  subject rather than by their evidence.
+- The reveal is the existing explanation and citation panel: it names the
+  folklore claim's grade and carries the supported claims' sources.
+- **Areas with no ledger contribute nothing**, and neither do the two with a
+  ledger but no folklore claims yet: agile and devops. 26 questions exist
+  today, from 6 areas, and a sitting serves 10.
+- `interleaveByArea` keeps two questions of the same area apart. Their stems
+  differ only by area, so a repeat reads as the same question asked twice —
+  and the e2e smoke test, which waits for the heading to change, hung on
+  exactly that before it was fixed.
+- The panel is the shared tiered one **without the difficulty section**: the
+  mode has no tiers, and its categories are areas.
+
+**It does not use QUIZ-074's history, QUIZ-076's map or QUIZ-079's requeue.**
+Those work on `TieredQuestioner`, and this questioner has no tiers. A player
+therefore can meet the same claim across two sittings. Worth a ticket if the
+mode gets used.
+
 ---
 
 ### QUIZ-081 · Add the grade-the-claim mode
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-080
 
 **Value alone:** a mode showing one claim and asking whether the evidence is
@@ -3568,10 +3740,27 @@ research does not support.
 - Scoring treats an adjacent grade differently from an opposite one, or the
   ticket records why it does not
 
+**Shipped:** 2026-08-30, as a registered quiz called Grade The Claim.
+
+- **The generator now carries each claim's boundary.** QUIZ-080 needed no
+  pipeline change; this one did, because a grade without its boundary reads as
+  a verdict on the practice rather than on what one study measured. The
+  `--check` gate still passes.
+- The claim is the question's `setup` and the stem stays one sentence, which is
+  the shape the bank format already uses.
+- **A neighbour on the ladder earns half credit**, anything further earns none.
+  `GRADE_LADDER` runs strong, moderate, contested, folklore. Calling a moderate
+  finding strong misreads how far it generalises; calling folklore strong is a
+  different mistake.
+- `unsupported` and `retired` are never offered, per the rubric: both would ask
+  the player to guess a bookkeeping state rather than read evidence.
+- Questions are interleaved by area for QUIZ-080's reason. The stems differ
+  only by area, and the e2e smoke test waits for the heading to change.
+
 ---
 
 ### QUIZ-082 · Show a belief audit at the end of a run
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-080
 
 The mechanic that makes the problem this project is aimed at legible to a player:
@@ -3589,10 +3778,31 @@ widely-held belief rather than the measured one.
   empty panel
 - Works from the same generated grade data as QUIZ-080, with no new pipeline
 
+**Shipped:** 2026-08-30, off the reviews a sitting already stores. A review
+carries its question's citations, and a citation carries the grade the ledger
+gave it, so the audit needed **no new pipeline and no new record**.
+
+- A wrong answer is audited when its question carries a folklore-graded claim.
+  The panel names that claim, what was measured instead, and links the sources
+  behind the measured one.
+- **A right answer is never audited**, and neither is a wrong answer on a
+  question with no folklore claim: being wrong about a contested claim is not
+  the same as believing folklore.
+- An empty audit says the run was clean. A blank panel would read as a missing
+  feature rather than as a good result.
+- `beliefAudit` is **null** for a bank that cites no research, where an empty
+  list would claim the player believes no folklore rather than that nothing was
+  checked.
+
+**The audit is per question, not per option.** The ledger cites a question, so
+what is asserted is "this question's wrong answers encode this folklore claim",
+not "the option you picked was that claim". Tightening that needs the ledger's
+`Questions` column to name the option, which is a ledger change, not a code one.
+
 ---
 
 ### QUIZ-085 · Surface newly released banks so a drop is a reason to return
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 Shipping a bank is the one return mechanic that costs no extra work, because
 authoring is happening anyway. It only functions as one if a returning player can
@@ -3612,63 +3822,174 @@ learning loop, and it is the product's content cadence.
   new
 - `GameLobby.test.ts` covers a new bank and an old one
 
+**Shipped:** 2026-08-30.
+
+- **`RECENTLY_RELEASED_DAYS` is 30**, in `quiz-registry.ts` beside
+  `isNewlyReleased`, which is the only place a release date is compared.
+- Each definition carries `releasedOn`. The dates are **the day each definition
+  file was first committed**, read out of git rather than invented, so the
+  badge tells the truth about the two banks that shipped this month.
+- A returning player sees a badge only on banks released **since their last
+  visit**, which `player-identity.ts` keeps beside the GUID. A first visitor
+  sees whatever is genuinely recent: marking everything a stranger has not seen
+  would mark the whole lobby and say nothing.
+- The lobby records the visit on mount, after reading the previous one, so the
+  screen the player is looking at still shows the badge.
+- New banks sort to the front. `Array.prototype.sort` is stable, so everything
+  else keeps the registry's order.
+- The `adding-a-quiz` checklist carries the new required field.
+
+**The tests freeze the clock rather than edit the dates**, so they run against
+the real definitions and would catch a date the registry stops reading.
+
+---
+
+### QUIZ-110 · Key a finished result to the player who sat it
+**Type:** Feature | **Priority:** P2
+
+**Discovered by:** re-reading QUIZ-086 to QUIZ-088 on 2026-08-30, which are all
+blocked on the same missing join.
+
+`server/migrations/001_results.sql` stores `player_name`, a string the player
+typed, and no player id. `recordCompletion` in `app.js` has
+`session.playerId` in hand and does not write it. Two sittings by the same
+person are therefore two unrelated rows, and "this player's results" cannot be
+asked for at all.
+
+Everything else in E11 already keys on the GUID: `answered_questions`,
+`player_tier`. The results table is the one store that does not, because it
+predates the identity QUIZ-074 introduced.
+
+**Value alone:** a player's own sittings can be listed, which nothing can do today.
+
+**Acceptance Criteria:**
+- `results` carries a nullable `player_id`, written on completion when the
+  sitting has one
+- **Nullable, and old rows stay null.** Sittings finished before this cannot be
+  attributed to anybody, and guessing by `player_name` would attribute one
+  person's result to another with the same name
+- The repository can list a player's results, newest first
+- `player_name` is unchanged. It is a display name the player typed, and it is
+  not an identity
+- Server tests cover a sitting with an id, a sitting without one, and the
+  listing
+
 ---
 
 ### QUIZ-086 · Expire a completed certification after a fixed period
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027
+**Depends on:** QUIZ-027, QUIZ-110
 
-**Parked until durable persistence exists.** Filed now because it was chosen
-deliberately in the 2026-08-30 grilling session as the strongest B2B return
-mechanic, and an unrecorded decision is indistinguishable from an oversight
-later.
+**Re-read on 2026-08-30, after E11's other tickets shipped.** The original
+parking reason is gone and a different one took its place.
 
 A credential that lapses is how every compliance vendor creates a reason to
-return that does not depend on the player enjoying the product. It cannot be
-built against `server/src/session-store.js`, whose per-process `Map` loses
-everything on deploy — an expiry date is worthless if the record expires first.
+return that does not depend on the player enjoying the product. It was parked
+because `server/src/session-store.js` lost everything on deploy, and an expiry
+date is worthless if the record expires first. **That is fixed:**
+`server/migrations/001_results.sql` keeps every finished sitting in Postgres.
 
-**Acceptance Criteria (provisional, revisit when QUIZ-027 lands):**
-- Completing a quiz above a threshold records a dated certification
-- The certification reports as lapsed after a configured period
-- A lapsed certification is renewable by re-taking, and the history of both
-  attempts survives
+**The blocker now is identity, not storage.** `results` carries a
+`player_name` the player typed and no player id at all, so two sittings by the
+same person are two unrelated rows. QUIZ-110 closes that, and this ticket
+cannot start before it.
+
+**The GUID is not a credential, and the ticket must not pretend otherwise.** A
+player who clears their browser storage becomes a stranger, by design
+(QUIZ-074). A certification keyed to that GUID lapses the moment the browser
+forgets it, which is a worse failure than expiring on schedule. Either this
+ticket states that limit on the certificate itself, or it needs an account,
+which is a business-model decision nobody has taken.
+
+**Acceptance Criteria:**
+- A finished sitting scoring at or above `CERTIFICATION_PASS_MARK` records a
+  dated certification against the player id, the quiz and the score
+- The pass mark is one named constant, configurable, and stated on the
+  certificate rather than implied by it
+- A certification reports `lapsed` once `CERTIFICATION_VALID_DAYS` have passed,
+  computed on read rather than written by a job, because nothing schedules jobs
+  here
+- Re-taking records a second certification. **Neither replaces the other**: the
+  history of both attempts survives, which is what makes a lapse legible
+- The certificate says in its own words that it is tied to this browser, and
+  that clearing site data ends it
+- Server tests cover a fresh certification, a lapsed one, and a renewal that
+  leaves the first intact
+
+**Value alone:** a player who passed six months ago is told their result no
+longer stands.
 
 ---
 
 ### QUIZ-087 · Let a buyer assign a re-test to a group
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027, QUIZ-086
+**Depends on:** QUIZ-027, QUIZ-086, QUIZ-110
 
-**Parked with QUIZ-086.** The honest B2B observation from the grilling session:
-a player usually returns because someone told them to, so the retention worth
-designing is the *buyer's* reason to re-run the assessment, not the player's.
+**Re-read on 2026-08-30.** The observation still holds: a player usually
+returns because someone told them to, so the retention worth designing is the
+*buyer's* reason to re-run the assessment. What changed is that the reason it
+was parked was never really the store.
 
-**Acceptance Criteria (provisional):**
-- A buyer schedules an assessment for a named group
-- Participants receive a link tied to that assignment
-- The buyer sees who has completed it and who has not
+**There is no buyer.** The app has no accounts, no login and no tenant. The
+only authorisation that exists is `RESULTS_API_KEY`, a single shared key
+guarding `GET /api/results` (QUIZ-029), and a single key cannot tell one buyer
+from another. This ticket therefore contains an authentication project that
+nobody has scoped, and **it must not be started as if it were an assignment
+feature.**
+
+**Split before planning.** Three tickets, in this order, and only the first is
+plannable today:
+1. A named assignment with a shared secret in its link, no accounts: the buyer
+   is whoever holds the link. Enough to run one cohort.
+2. Buyer accounts and tenancy, which is the actual project.
+3. Assignment reporting per buyer, which needs 2.
+
+**Acceptance Criteria (for the first split only):**
+- An assignment names a quiz, a label and a due date, and gets an unguessable id
+- A participant link carries that id, and a sitting started from it records the
+  assignment alongside the result
+- A completion view, guarded the way `GET /api/results` already is, lists what
+  has been completed against that assignment and what has not
+- **No email is sent and no participant list is stored.** A group is a count of
+  links handed out, not a roster of people, which keeps the PII position E11
+  has held throughout
+
+**Blocked on:** QUIZ-110, for the same reason QUIZ-086 is.
 
 ---
 
 ### QUIZ-088 · Give a player a result they can use outside the site
 **Type:** Feature | **Priority:** P3
-**Depends on:** QUIZ-027
+**Depends on:** QUIZ-027, QUIZ-110
 
-**Parked with QUIZ-086.** A result a player brings to a review or a 1:1 gives
-them a reason to return that the site does not have to manufacture. It needs a
-record that outlives a deploy, so it waits.
+**Re-read on 2026-08-30.** The record that outlives a deploy now exists, and
+the ticket is smaller than it looks: the material is already collected.
 
 Distinct from QUIZ-032's shareable link, which shares one session. This is a
 standing summary of a person.
 
-**Acceptance Criteria (provisional):**
-- A player can export or link a summary of their results across sessions
-- The summary states what was measured and its limits, so it cannot be read as a
-  hiring credential
-- No employer-facing ranking view is built. That was ruled out deliberately: it
+**What is already there, and what is missing.** Every finished sitting is in
+`results` with its full statistics, and QUIZ-076's mastery map and QUIZ-082's
+belief audit are exactly the two things worth putting in front of a manager.
+The one missing piece is the join: `results` has no player id, so "this
+player's sittings" cannot be queried. QUIZ-110.
+
+**Acceptance Criteria:**
+- A player can open a summary of their own results across sittings, at a URL
+  they can keep
+- The summary carries, per quiz: sittings taken, the most recent score, the
+  tags still untouched, and the folklore claims they got wrong
+- It states what was measured and its limits in its own words, so it cannot be
+  read as a hiring credential
+- It is reachable only by the unguessable id the player holds, the way
+  QUIZ-032's link already is
+- **No employer-facing ranking view is built.** Ruled out deliberately: it
   turns a development tool into an employment-decision tool and pulls NYC LL144
   and the EU AI Act's high-risk classification into scope
+- The page says the summary is tied to this browser and ends with its storage,
+  the same warning QUIZ-086 carries
+
+**Blocked on:** QUIZ-110.
 
 ---
 
@@ -3782,17 +4103,18 @@ database, consistent with E11.
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | Yes       |
 | QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
-| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
-| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
-| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
-| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
-| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |
-| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
-| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | No        |
-| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | No        |
+| QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | Yes       |
+| QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
+| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | Yes       |
+| QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | Yes       |
+| QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | Yes       |
+| QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | Yes       |
+| QUIZ-081 | Add the grade-the-claim mode | E11 Replayability | P3 | Yes       |
+| QUIZ-082 | Show a belief audit at the end of a run | E11 Replayability | P2 | Yes       |
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
-| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | No        |
+| QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |
+| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | No        |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |

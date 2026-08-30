@@ -2,6 +2,9 @@
 import { ref, watch, computed } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
+import TagMasteryMap from '../../components/TagMasteryMap.vue';
+import CohortRank from '../../components/CohortRank.vue';
+import BeliefAudit from '../../components/BeliefAudit.vue';
 
 const props = defineProps<{
   show: boolean;
@@ -76,6 +79,20 @@ watch(() => props.show, (newValue) => {
 
       <div v-else-if="stats" class="flex flex-col gap-8">
         <component :is="quizDefinition.statisticsComponent" :stats="stats" />
+        <!-- QUIZ-076. One map for every quiz with a bank, rather than a tenth
+             section in each of the nine tiered panels. -->
+        <TagMasteryMap v-if="stats.tagMastery" :mastery="stats.tagMastery" />
+        <!-- QUIZ-077. Absent until the sitting is finished and the bank has
+             enough recorded plays to say anything. -->
+        <CohortRank
+          v-if="stats.cohort"
+          :rank="stats.cohort"
+          :correct-answers="stats.correctAnswers"
+          :total-attempts="stats.totalAttempts"
+        />
+        <!-- QUIZ-082. Absent for a bank that cites no research; an empty list
+             is a clean run and says so. -->
+        <BeliefAudit v-if="stats.beliefAudit" :entries="stats.beliefAudit" />
       </div>
     </div>
   </div>
