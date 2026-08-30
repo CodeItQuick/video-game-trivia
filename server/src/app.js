@@ -11,9 +11,11 @@ const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
+const { createScoreHistogram } = require('./score-histogram');
 const { questionerForPlayer, bankQuestions } = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
+const { cohortRank } = require('./domain/dist/cohort-rank');
 
 const fastify = Fastify({
     logger: true
@@ -53,6 +55,14 @@ const answered = createAnsweredQuestions({ logger: fastify.log });
 // rather than at easy. Keyed the same way, and holding nothing else.
 const tiers = createPlayerTier({ logger: fastify.log });
 
+// QUIZ-077. How many finished sittings scored what, per quiz, so a score can
+// say whether it is normal. Counts only: no player, no session, no time.
+const histogram = createScoreHistogram({ logger: fastify.log });
+
+// How many recorded plays a quiz needs before a percentile means anything.
+// Below it the screen shows the raw score and says so.
+const COHORT_MIN_PLAYS = Number(process.env.COHORT_MIN_PLAYS) || 20;
+
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
     await snapshots.save(sessionId, encodeSession(session));
@@ -91,6 +101,9 @@ function statisticsPayload(session) {
 async function recordCompletion(sessionId, session) {
     if (!session.winner || session.recorded) return;
     session.recorded = true;
+    // The score is the count of right answers, which is what the histogram
+    // ranks and what the screen already shows the player.
+    await histogram.record(session.questionerType, session.game.getStatistics().getCorrectAnswers());
     await results.save({
         sessionId,
         questionerType: session.questionerType,
@@ -359,11 +372,27 @@ async function tagMasteryFor(session) {
     );
 }
 
+/**
+ * Where this sitting's score sits among the plays the bank has recorded.
+ * QUIZ-077. Null until the sitting is finished, because an unfinished score is
+ * not comparable with finished ones.
+ */
+async function cohortFor(session) {
+    if (!session.winner) return null;
+
+    const counts = await histogram.countsFor(session.questionerType);
+    return cohortRank(session.game.getStatistics().getCorrectAnswers(), counts, COHORT_MIN_PLAYS);
+}
+
 fastify.get('/api/statistics', async function (request, reply) {
     const session = await requireSession(request, reply);
     if (!session) return;
 
-    reply.send({ ...statisticsPayload(session), tagMastery: await tagMasteryFor(session) });
+    reply.send({
+        ...statisticsPayload(session),
+        tagMastery: await tagMasteryFor(session),
+        cohort: await cohortFor(session)
+    });
 });
 
 // QUIZ-029. The list behind the HR dashboard. A single result is protected by

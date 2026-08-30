@@ -234,13 +234,16 @@ describe('a player who reached a tier', () => {
             .toContain(await tierStore.tierFor(player, 'security'));
     });
 
+    // The tier a real sitting reaches depends on how the answers land, and an
+    // answer here is a fixed index against a shuffled ordering. The tier is
+    // therefore set rather than played, so this asserts the resume and not the
+    // climb, which tiered-questioner.test.ts already covers.
     it('starts the next sitting there rather than back at easy', async () => {
-        await sit(player, 'security', 10);
-        const reached = await tierStore.tierFor(player, 'security');
+        await tierStore.record(player, 'security', 'hard');
 
-        const second = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'security', 1);
 
-        expect(second.categories[0]).toBe(labelFor('security', reached));
+        expect(sitting.categories[0]).toBe(labelFor('security', 'hard'));
     });
 
     it("keeps one quiz's tier out of another's", async () => {

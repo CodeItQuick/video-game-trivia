@@ -3530,7 +3530,7 @@ coverage with this run's accuracy beside it, not a lifetime score.
 ---
 
 ### QUIZ-077 · Rank a score against an anonymous cohort histogram
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 
 The other mechanic named most valuable. It needs a **counter, not an identity** —
 an append-only histogram of scores per bank, with no accounts, no user rows and
@@ -3552,6 +3552,35 @@ credibility hit that cannot be taken back.
 - Above it, a percentile is shown against real recorded plays
 - The threshold is named in the ticket's implementation note and configurable
 - Server tests cover both sides of the threshold
+
+**Shipped:** 2026-08-30, against Postgres rather than a flat file. The database
+the epic preamble records made the table the smaller change: a flat file needs
+its own concurrency story on a serverless host, and the store beside it already
+had one.
+
+- **The threshold is 20 recorded plays**, from `COHORT_MIN_PLAYS`. Below it the
+  screen shows the raw score, says how many plays are still needed, and says
+  that nothing there is estimated.
+- `server/migrations/005_score_histogram.sql` is a counter and not an identity:
+  a quiz, a score and a count, with no player id, no session id and no time, so
+  a row cannot be traced back to anybody.
+- The score is the count of right answers, which is the number the player is
+  already shown.
+- `domain/src/cohort-rank.ts` ranks a score against the counts. **A tie counts
+  as beaten by nobody**, so a score everybody else also got reads as 0 rather
+  than as an achievement.
+- A failed read answers an empty histogram rather than the memory fallback's
+  copy. No plays means no comparison, which is what every quiz looks like
+  before it is played; a partial histogram would rank a player against a number
+  nobody measured.
+- The rank is null until the sitting is finished, because an unfinished score
+  is not comparable with finished ones.
+
+**Nothing is seeded, and the code cannot seed it.** The only writer is the
+completion path, which counts one finished sitting.
+
+**`npm run migrate` has not run.** The table does not exist on the deployed
+database yet, where the store falls back to memory.
 
 ---
 
@@ -3846,7 +3875,7 @@ database, consistent with E11.
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | Yes       |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | Yes       |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | Yes       |
-| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | No        |
+| QUIZ-077 | Rank a score against an anonymous cohort histogram | E11 Replayability | P0 | Yes       |
 | QUIZ-078 | Let a player draft the topics they are asked about | E11 Replayability | P2 | No        |
 | QUIZ-079 | Requeue the questions a player got wrong | E11 Replayability | P1 | No        |
 | QUIZ-080 | Expose ledger claim grades and add the folklore hunt mode | E11 Replayability | P2 | No        |
