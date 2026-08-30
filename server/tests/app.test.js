@@ -248,7 +248,7 @@ describe('API endpoints', () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
             const body = JSON.parse(res.body);
             expect(body.questionerType).toBe('developer');
-            expect(body.mbtiPersonalityType).toBeUndefined();
+            expect(body.personalityType).toBeUndefined();
         });
 
         it('returns 400 with an error message when session_id is missing', async () => {
@@ -376,11 +376,11 @@ describe('API endpoints', () => {
             const body = JSON.parse(res.body);
 
             expect(body.questionerType).toBe('work-style');
-            expect(Object.keys(body.workStyleProfile)).toHaveLength(9);
-            expect(body.workStyleProfile.patience).toBe(50);
-            expect(body.workStyleProfile['locus-of-control']).toBe(50);
-            expect(typeof body.workStyleTopFactor).toBe('string');
-            expect(body.workStyleTopFactor.length).toBeGreaterThan(0);
+            expect(Object.keys(body.personalityScores)).toHaveLength(9);
+            expect(body.personalityScores.patience).toBe(50);
+            expect(body.personalityScores['locus-of-control']).toBe(50);
+            expect(typeof body.personalityType).toBe('string');
+            expect(body.personalityType.length).toBeGreaterThan(0);
         });
 
         it('does not award MMR for a survey', async () => {
@@ -393,8 +393,8 @@ describe('API endpoints', () => {
         it('omits the work-style profile for a developer session', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/statistics?session_id=${sessionId}` });
             const body = JSON.parse(res.body);
-            expect(body.workStyleProfile).toBeUndefined();
-            expect(body.workStyleTopFactor).toBeUndefined();
+            expect(body.personalityScores).toBeUndefined();
+            expect(body.personalityType).toBeUndefined();
         });
     });
 

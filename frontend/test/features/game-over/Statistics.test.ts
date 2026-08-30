@@ -54,8 +54,8 @@ const makeMBTIStats = (overrides: Record<string, unknown> = {}) => ({
   strongestTopics: [{ tag: 'Energy', correct: 6, total: 6, percentage: 100 }],
   weakestTopics: [{ tag: 'Lifestyle', correct: 3, total: 6, percentage: 50 }],
   difficultyBreakdown: {},
-  mbtiPersonalityType: 'INTJ',
-  mbtiScores: { EI: 3, NS: -2, TF: 5, JP: -1 },
+  personalityType: 'INTJ',
+  personalityScores: { EI: 3, NS: -2, TF: 5, JP: -1 },
   questionerType: 'mbti',
   ...overrides,
 });
@@ -405,22 +405,22 @@ describe('Statistics – mbti personality type section', () => {
   });
 
   it('displays the MBTI type code returned by the backend', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiPersonalityType: 'INTJ' }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
     expect(wrapper.find('#mbti-type-large').text()).toBe('INTJ');
   });
 
   it('displays the MBTI type name for a known type', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiPersonalityType: 'INTJ' }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
     expect(wrapper.text()).toContain('The Architect');
   });
 
   it('displays the MBTI type description for a known type', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiPersonalityType: 'INTJ' }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: 'INTJ' }));
     expect(wrapper.text()).toContain('optimize');
   });
 
-  it('does not show the personality type section when mbtiPersonalityType is missing', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiPersonalityType: '' }));
+  it('does not show the personality type section when personalityType is missing', async () => {
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityType: '' }));
     expect(wrapper.text()).not.toContain('Your Developer Personality Type');
   });
 
@@ -446,42 +446,42 @@ describe('Statistics – mbti dimension breakdown', () => {
   });
 
   it('labels positive EI score as Extraverted', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 3, NS: 0, TF: 0, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 3, NS: 0, TF: 0, JP: 0 } }));
     expect(wrapper.text()).toContain('Extraverted');
   });
 
   it('labels negative EI score as Introverted', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: -3, NS: 0, TF: 0, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: -3, NS: 0, TF: 0, JP: 0 } }));
     expect(wrapper.text()).toContain('Introverted');
   });
 
   it('labels positive NS score as Intuitive', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: 2, TF: 0, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 2, TF: 0, JP: 0 } }));
     expect(wrapper.text()).toContain('Intuitive');
   });
 
   it('labels negative NS score as Sensing', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: -2, TF: 0, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: -2, TF: 0, JP: 0 } }));
     expect(wrapper.text()).toContain('Sensing');
   });
 
   it('labels positive TF score as Thinking', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: 0, TF: 5, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 5, JP: 0 } }));
     expect(wrapper.text()).toContain('Thinking');
   });
 
   it('labels negative TF score as Feeling', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: 0, TF: -5, JP: 0 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: -5, JP: 0 } }));
     expect(wrapper.text()).toContain('Feeling');
   });
 
   it('labels positive JP score as Judging', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: 0, TF: 0, JP: 1 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: 1 } }));
     expect(wrapper.text()).toContain('Judging');
   });
 
   it('labels negative JP score as Perceiving', async () => {
-    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ mbtiScores: { EI: 0, NS: 0, TF: 0, JP: -1 } }));
+    const wrapper = await mountStatsAndFlush({ questionerType: 'mbti' }, makeMBTIStats({ personalityScores: { EI: 0, NS: 0, TF: 0, JP: -1 } }));
     expect(wrapper.text()).toContain('Perceiving');
   });
 
@@ -494,10 +494,10 @@ describe('Statistics – mbti dimension breakdown', () => {
     expect(text).toContain('J/P');
   });
 
-  it('does not show the dimensions section when mbtiScores is missing', async () => {
+  it('does not show the dimensions section when personalityScores is missing', async () => {
     const wrapper = await mountStatsAndFlush(
       { questionerType: 'mbti' },
-      makeMBTIStats({ mbtiScores: undefined }),
+      makeMBTIStats({ personalityScores: undefined }),
     );
     expect(wrapper.text()).not.toContain('Your Personality Dimensions');
   });

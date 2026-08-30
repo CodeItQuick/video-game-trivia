@@ -8,7 +8,7 @@ const props = defineProps<{
   stats: StatisticsData;
 }>();
 
-const factors = computed(() => toFactorScores(props.stats.workStyleProfile));
+const factors = computed(() => toFactorScores(props.stats.personalityScores));
 
 const rankedFactors = computed(() => [...factors.value].sort((a, b) => b.score - a.score));
 const strongestFactors = computed(() => rankedFactors.value.slice(0, 3));

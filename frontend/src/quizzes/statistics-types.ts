@@ -42,14 +42,11 @@ export interface StatisticsData {
   };
   categoryBreakdown?: CategoryPerformance[];
   questionerType?: string;
-  mbtiPersonalityType?: string;
-  mbtiScores?: MBTIScores;
-  // Nine work-style factor slugs mapped to a normalised 0-100 score.
-  workStyleProfile?: Record<string, number>;
-  workStyleTopFactor?: string;
-  // Four-letter leadership style code, one letter per bipolar dimension.
-  leadershipStyle?: string;
-  leadershipScores?: LeadershipScores;
+  // The result of a personality quiz, in the two shapes every one of them uses:
+  // a label, and the scores behind it. What the label means belongs to the
+  // quiz, in its own directory. QUIZ-051.
+  personalityType?: string;
+  personalityScores?: Record<string, number>;
 }
 
 export interface LeadershipScores {

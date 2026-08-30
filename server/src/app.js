@@ -48,9 +48,6 @@ async function persist(sessionId, session) {
 /** The statistics the client reads, and the payload stored for a finished session. */
 function statisticsPayload(session) {
     const stats = session.game.getStatistics();
-    const isMbti = session.questionerType === 'mbti';
-    const isWorkStyle = session.questionerType === 'work-style';
-    const isLeadership = session.questionerType === 'leadership';
 
     return {
         totalAttempts: stats.getTotalAttempts(),
@@ -64,12 +61,11 @@ function statisticsPayload(session) {
         difficultyBreakdown: stats.getDifficultyBreakdown(),
         categoryBreakdown: stats.getCategoryBreakdown(),
         questionerType: session.questionerType,
-        mbtiPersonalityType: isMbti ? session.game.getMBTIPersonalityType() : undefined,
-        mbtiScores: isMbti ? session.game.getMBTIScores() : undefined,
-        workStyleProfile: isWorkStyle ? session.game.getPersonalityScores() : undefined,
-        workStyleTopFactor: isWorkStyle ? session.game.getPersonalityType() : undefined,
-        leadershipStyle: isLeadership ? session.game.getPersonalityType() : undefined,
-        leadershipScores: isLeadership ? session.game.getPersonalityScores() : undefined,
+        // QUIZ-051. Two fields for every quiz, rather than a pair per quiz that
+        // a new Likert quiz can forget to add. A tiered questioner answers ''
+        // and null, so the call is safe to make unconditionally.
+        personalityType: session.game.getPersonalityType() || undefined,
+        personalityScores: session.game.getPersonalityScores() || undefined,
         attempts: stats.getAttempts()
     };
 }
@@ -247,7 +243,8 @@ fastify.get('/api/answer-question', async function (request, reply) {
         currentPlayerMMR: currentPlayer?.mmr,
         correctAnswer: session.correctAnswer,
         questionReview,
-        mbtiPersonalityType: session.questionerType === 'mbti' ? session.game.getMBTIPersonalityType() : undefined
+        personalityType: session.game.getPersonalityType() || undefined,
+        personalityScores: session.game.getPersonalityScores() || undefined
     })
 });
 

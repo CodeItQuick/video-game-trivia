@@ -9,9 +9,9 @@ import { makeStats } from '../../support/quiz-statistics';
 // one payload.
 const SCORES: LeadershipScores = { DF: 12, AU: 8, TP: -4, SC: 0 };
 
-const mountLeadership = (leadershipStyle?: string, leadershipScores?: LeadershipScores) =>
+const mountLeadership = (personalityType?: string, personalityScores?: LeadershipScores) =>
   mount(LeadershipStatistics, {
-    props: { stats: makeStats({ leadershipStyle, leadershipScores }) },
+    props: { stats: makeStats({ personalityType, personalityScores }) },
   });
 
 const mountProfiled = () => mountLeadership('DATS', SCORES);

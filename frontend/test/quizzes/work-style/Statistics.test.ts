@@ -17,8 +17,8 @@ const PROFILE: Record<string, number> = {
   'perseverance': 44,
 };
 
-const mountWorkStyle = (workStyleProfile?: Record<string, number>) =>
-  mount(WorkStyleStatistics, { props: { stats: makeStats({ workStyleProfile }) } });
+const mountWorkStyle = (personalityScores?: Record<string, number>) =>
+  mount(WorkStyleStatistics, { props: { stats: makeStats({ personalityScores }) } });
 
 const listAt = (index: number) =>
   mountWorkStyle(PROFILE)

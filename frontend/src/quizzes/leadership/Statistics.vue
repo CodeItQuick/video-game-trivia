@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { StatisticsData } from '../statistics-types';
+import type { StatisticsData, LeadershipScores } from '../statistics-types';
 import {
   leadershipDimensions,
   letterLabel,
@@ -13,8 +13,8 @@ const props = defineProps<{
   stats: StatisticsData;
 }>();
 
-const style = computed(() => props.stats.leadershipStyle ?? '');
-const scores = computed(() => props.stats.leadershipScores ?? null);
+const style = computed(() => props.stats.personalityType ?? '');
+const scores = computed(() => (props.stats.personalityScores as LeadershipScores | undefined) ?? null);
 const readableName = computed(() => styleName(style.value));
 
 /** Each dimension with the pole it leaned to and how far, strongest first. */
