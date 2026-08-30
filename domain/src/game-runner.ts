@@ -49,7 +49,6 @@ export class GameRunner {
         for (const player of playerNames) {
             game.add(player);
         }
-        return true;
     }
 
     private static evaluateAnswer(game: Game, answerIdx: number): boolean {
@@ -80,20 +79,5 @@ export class GameRunner {
             winner = GameRunner.evaluateAnswer(game, answerIdx);
         }
         return winner;
-    }
-
-    public static async askQuestion(game: Game) {
-        const [category, question] = game.askQuestion();
-        return [{ category, question }, undefined];
-    }
-
-    public static async answerQuestion(game: Game, runner: any) {
-        const answerIdx = await runner.promptAnswer(0, 4, "answer");
-        if (!answerIdx) {
-            return false;
-        }
-        const winner = GameRunner.evaluateAnswer(game, answerIdx);
-        const currentPlayer = game.currentPlayer();
-        return [winner, currentPlayer];
     }
 }

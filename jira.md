@@ -913,6 +913,57 @@ needed the fallback for its type. Mutation on the file rises from 93.17% to
 
 ---
 
+### QUIZ-111 · Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts`
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a `verifying-tests` pass over `domain` on 2026-08-30
+
+`game-runner.ts` sits at 51.78% statements and `displayMessages.ts` at 57.14%,
+and both gaps are code with no reader rather than behaviour with no test.
+
+In `displayMessages.ts`, three methods are unreferenced anywhere outside the
+file: `displayPlayerLocation`, `displayBeginTurn` and `displayRollPlayerMessage`.
+Location and roll are the original board game's vocabulary, which the quiz does
+not have. `game.ts` calls only `displayPlayerNumber`, `displayPenaltyMessage`
+and `displayRewardPlayer`.
+
+In `game-runner.ts`, `GameRunner.askQuestion` and `GameRunner.answerQuestion`
+(lines 85 to 98) are called by nothing. `index.ts` uses `main` and
+`createNewGame`, and the tests use `takeTurnsIn`. `createNewGame` also returns a
+`true` that no caller reads, which is why a mutation run flips it to `false`
+unnoticed.
+
+The prompter and `prompt` itself are a separate case and stay. They are live
+CLI code that only `index.ts` reaches, and `server/src/session-codec.js` skips
+`game-runner.js` deliberately. Testing them means stubbing `node:readline`, and
+that is a decision, not a cleanup.
+
+This is the dead-code bucket of `verifying-tests`, same as [QUIZ-057] and
+[QUIZ-060]. A test here would freeze code that should not exist. QUIZ-008 closed
+a different piece of this file and does not cover these.
+
+**Value alone:** two files stop implying behaviour the quiz does not have, and
+the uncovered mutants for the two unread methods leave every future run of
+`game-runner.ts`.
+
+**Acceptance Criteria:**
+- `displayPlayerLocation`, `displayBeginTurn` and `displayRollPlayerMessage` are gone
+- `GameRunner.askQuestion` and `GameRunner.answerQuestion` are gone
+- `createNewGame` returns nothing, or a caller reads what it returns
+- The prompter, `prompt` and `takeTurnsIn` are untouched
+- 279 domain tests still pass; no test is added
+- `displayMessages.ts` reaches 100% statements
+
+**Shipped:** 2026-08-30. The three board-game methods leave `displayMessages.ts`,
+which reaches 100% statements and drops off the weakest-covered list.
+`GameRunner.askQuestion` and `answerQuestion` are gone, and `createNewGame`
+returns nothing. The prompter, `prompt` and `takeTurnsIn` are untouched. 279
+domain tests and 132 server tests pass against the rebuilt
+`server/src/domain/dist`. Mutation on `game-runner.ts` moves from 37.08% total
+and 84.62% covered to **42.86%** and **86.84%**, with uncovered mutants down
+from 50 to 39. Domain logic-only statements rise from 95.9% to **97.7%**.
+
+---
+
 ### QUIZ-051 · Make the personality payload generic instead of per-quiz
 **Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-025 | **Blocks:** nothing; do it before the next Likert quiz
@@ -4139,3 +4190,4 @@ database, consistent with E11.
 | QUIZ-107 | Shrink the session snapshot, which carries every unasked question | E2 Tech Debt | P2 | Yes       |
 | QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-109 | The work-style e2e run times out about two runs in five | E1 Bug Fixes | P2 | No        |
+| QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts` | E2 Tech Debt | P3 | Yes       |
