@@ -75,6 +75,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How do mature teams actually split?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-50",
+            "claim": "Splitting a monolith along business capabilities is what successful teams do",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How far apart was throughput?": [
         {
             "area": "system_design",
@@ -416,6 +442,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What debt do practitioners report most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-51",
+            "claim": "Loose coupling means a microservice system avoids architectural technical debt",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did Chromium data show?": [
         {
             "area": "security",
@@ -699,6 +751,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do production systems do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What do the accumulated studies find?": [
         {
             "area": "software_testing",
@@ -922,6 +992,38 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that budget miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does that count overstate?": [
         {
             "area": "security",
@@ -1114,6 +1216,38 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does the literature offer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does verifying it require?": [
         {
             "area": "software_testing",
@@ -1272,6 +1406,31 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to the cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What is missing?": [
         {
             "area": "software_testing",
@@ -1360,6 +1519,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the likely bottleneck?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1724,6 +1901,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What still trades against consistency?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-47",
+            "claim": "A distributed system must give up one of consistency, availability or partition tolerance",
+            "grade": "folklore",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What weakens that evidence base?": [
         {
             "area": "security",
@@ -2080,6 +2297,24 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which consumes more CPU and energy?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which factor tracked actual use?": [
         {
             "area": "security",
@@ -2200,6 +2435,24 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/e4be36b130035b67a206d7e9f3a7d02c/?utm_source=claude_desktop",
                     "authors": "Jeffery A. Solheim et al.",
                     "year": 1993
+                }
+            ]
+        }
+    ],
+    "Which uses resources more efficiently?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
                 }
             ]
         }

@@ -2,114 +2,164 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const principalQuestions = [
     {
-        question: 'What is the difference between optimistic and pessimistic locking?',
-        a: 'Optimistic locking is always faster because it never blocks reads',
-        b: 'Pessimistic locking prevents all concurrent writes regardless of conflict likelihood',
-        c: 'Optimistic locking assumes no conflict and validates at commit; pessimistic locking acquires a lock upfront to prevent concurrent access',
-        d: 'Optimistic locking checks for conflicts at write time; pessimistic locking locks the record before reading it',
-        e: 'Pessimistic locking is only used in NoSQL databases',
-        f: 'Optimistic locking uses two-phase commit; pessimistic locking uses timestamps',
+        setup: 'Both versions are replicated and scaled out across several instances each.',
+        question: 'Which uses resources more efficiently?',
+        a: 'The monolith',
+        b: 'Both equally',
+        c: 'The microservices',
+        d: 'Neither scales',
+        e: 'Depends on cache',
+        f: 'Depends on region',
         mmr: 300,
-        tags: ['Database Selection', 'Distributed Systems']
+        tags: ['Microservices', 'Scalability'],
+        explanation: 'Once the workload is replicated, the microservice version used memory more efficiently, exploited CPU ' +
+            'better, and reached its optimal performance with fewer replicas than the monolith needed. This is the opposite ' +
+            'of the unreplicated result, where the monolith wins outright. Replication state decides the answer, so any ' +
+            'comparison that does not state it is not answerable from the evidence.'
     },
     {
-        question: 'What problem does consistent hashing solve in distributed systems?',
-        a: 'It ensures all nodes hold identical copies of the data',
-        b: 'It prevents hash collisions in distributed hash tables',
-        c: 'It minimises key remapping when nodes are added or removed from a distributed cache or database cluster',
-        d: 'It ensures only the keys affected by topology changes need to be moved when cluster membership changes',
-        e: 'It guarantees that every node receives the same number of keys at all times',
-        f: 'It provides strong consistency guarantees for distributed key-value stores',
+        setup: 'You replicate every microservice and response times still plateau under load.',
+        question: 'What is the likely bottleneck?',
+        a: 'The database',
+        b: 'The network',
+        c: 'The API gateway',
+        d: 'The load balancer',
+        e: 'The service mesh',
+        f: 'The message queue',
         mmr: 300,
-        tags: ['Distributed Systems', 'Scalability']
+        tags: ['Microservices', 'API Design'],
+        explanation: 'A replicated microservice deployment hits a ceiling when the routing tier is left as a single ' +
+            'instance, and its response times fall behind even a replicated monolith at that point. Replicating the gateway ' +
+            'lifts the ceiling. It is an easy component to overlook precisely because it holds no business logic, which is ' +
+            'also why nobody thinks to scale it.'
     },
     {
-        question: 'What is the main trade-off between SQL and NoSQL databases?',
-        a: 'SQL databases cannot scale horizontally under any circumstances',
-        b: 'NoSQL databases are always faster than SQL databases for all workloads',
-        c: 'SQL databases provide strong consistency and rich querying at the cost of rigid schema and harder horizontal scaling; NoSQL trades some of that for flexibility and scale',
-        d: 'SQL gives ACID guarantees and relational queries; NoSQL gives flexible schemas and easier horizontal partitioning at the cost of weaker consistency models',
-        e: 'NoSQL databases do not support any form of transactions',
-        f: 'SQL databases are only suitable for OLTP, not analytical workloads',
+        setup: 'Your network is healthy with no partitions. A colleague says consistency costs nothing now.',
+        question: 'What still trades against consistency?',
+        a: 'Nothing at all',
+        b: 'Storage cost',
+        c: 'Request latency',
+        d: 'Partition tolerance',
+        e: 'Schema flexibility',
+        f: 'Backup frequency',
         mmr: 300,
-        tags: ['Database Selection']
+        tags: ['Consistency', 'Distributed Systems'],
+        explanation: 'Strong consistency requires replicas to coordinate, and coordination takes time whether or not anything ' +
+            'is broken. This is the trade-off PACELC adds to CAP: else, when the system is running normally, the choice is ' +
+            'between latency and consistency. Reading CAP as the whole story leads designers to assume normal operation is ' +
+            'unconstrained, which is the misapplication its own authors have written about.'
     },
     {
-        question: 'What is the difference between write-through and write-behind (write-back) caching?',
-        a: 'Write-through is faster because it writes only to cache, not to the database',
-        b: 'Write-behind is safer because it immediately persists data to the database',
-        c: 'Write-through writes to the cache and the database synchronously; write-behind writes to the cache immediately and flushes to the database asynchronously',
-        d: 'Write-through ensures data is always persisted on write; write-behind batches database writes for higher throughput at the risk of data loss on cache failure',
-        e: 'Write-behind is only suitable for read-heavy workloads',
-        f: 'Write-through and write-behind produce identical consistency guarantees',
+        setup: 'You are choosing one consistency level for your whole application before writing any code.',
+        question: 'What do production systems do?',
+        a: 'Global levels',
+        b: 'Vendor default levels',
+        c: 'Per-operation levels',
+        d: 'Strongest levels',
+        e: 'Weakest levels',
+        f: 'Per-region levels',
         mmr: 300,
-        tags: ['Caching', 'Database Selection']
+        tags: ['Consistency', 'Database Selection'],
+        explanation: 'Real applications select consistency per operation, because the requirement genuinely differs between ' +
+            'writing a payment and rendering a feed. Databases expose this deliberately, and the documented case studies use ' +
+            'several levels inside one deployment. Picking a single system-wide level means paying the strongest ' +
+            'requirement\'s cost on every operation, or accepting the weakest guarantee on the operations that needed more.'
     },
     {
-        question: 'What is the circuit breaker pattern and when do you use it?',
-        a: 'A pattern to prevent too many concurrent threads from accessing a shared resource',
-        b: 'A retry strategy that exponentially increases wait time between retries',
-        c: 'A pattern that detects repeated failures to a downstream service and stops calling it temporarily, allowing it to recover',
-        d: 'A resilience pattern that opens to prevent cascading failures when a downstream dependency is unhealthy',
-        e: 'A deployment pattern for rolling back failed releases automatically',
-        f: 'A pattern for routing traffic away from overloaded database shards',
+        setup: 'Strong consistency costs you a fifth of throughput in one region. You go multi-region.',
+        question: 'What happens to the cost?',
+        a: 'Stays about equal',
+        b: 'Falls slightly',
+        c: 'Rises severalfold',
+        d: 'Falls sharply',
+        e: 'Rises slightly',
+        f: 'Becomes unmeasurable',
         mmr: 300,
-        tags: ['Microservices', 'Distributed Systems']
+        tags: ['Consistency', 'Distributed Systems'],
+        explanation: 'The same cluster split across regions showed read and write latency rising by several hundred percent ' +
+            'under strong consistency, against roughly a fifth of throughput when the replicas sat together. Coordination ' +
+            'has to cross the physical distance between replicas, and no configuration removes that. Where the replicas are ' +
+            'placed moves the cost far more than which consistency level is selected.'
     },
     {
-        question: 'What does eventual consistency mean in a distributed system?',
-        a: 'The system guarantees that all writes are immediately visible to all nodes',
-        b: 'The system will eventually fail if consistency is not maintained',
-        c: 'Given no new updates, all replicas will eventually converge to the same value, but reads may temporarily return stale data',
-        d: 'Reads may see different values across nodes temporarily, but the system converges if writes stop',
-        e: 'Eventual consistency and strong consistency are equivalent with enough replication',
-        f: 'Eventual consistency only applies to key-value stores, not document databases',
+        setup: 'Your microservices are loosely coupled, so a teammate says architectural debt is not a concern.',
+        question: 'What debt do practitioners report most?',
+        a: 'Duplicated logic',
+        b: 'Missing tests',
+        c: 'Shared databases',
+        d: 'Verbose logging',
+        e: 'Stale documentation',
+        f: 'Manual deployment',
         mmr: 300,
-        tags: ['Distributed Systems', 'Database Selection']
+        tags: ['Microservices', 'Data Management'],
+        explanation: 'Interviews across seven large companies put shared databases and poor API design at the top of the ' +
+            'architectural debts found in microservice systems. Both create coupling between the teams the architecture was ' +
+            'meant to decouple: a schema change breaks services, and a badly shaped API forces every consumer to move ' +
+            'together. Loose coupling is a property of the design, not a property the deployment inherits automatically.'
     },
     {
-        question: 'What are the primary trade-offs between microservices and a monolith?',
-        a: 'Microservices are always faster than monoliths because of independent deployability',
-        b: 'Monoliths cannot be scaled horizontally under any circumstances',
-        c: 'Microservices enable independent deployability and scaling per service but introduce distributed systems complexity; monoliths are simpler operationally but harder to scale and change at large team sizes',
-        d: 'Microservices reduce coupling and allow teams to deploy independently, but add network overhead, operational complexity, and require careful data ownership boundaries',
-        e: 'A monolith is always the right starting point for any new system',
-        f: 'Microservices eliminate the need for a shared database by design',
+        setup: 'You run the microservice version and the monolith side by side, neither replicated.',
+        question: 'Which consumes more CPU and energy?',
+        a: 'The monolith',
+        b: 'Both equally',
+        c: 'The microservices',
+        d: 'Neither measurably',
+        e: 'Depends on language',
+        f: 'Depends on hardware',
         mmr: 300,
-        tags: ['Microservices', 'Distributed Systems']
+        tags: ['Microservices', 'Scalability'],
+        explanation: 'Unreplicated, the microservice version consumed more CPU and more energy than the monolith, because the ' +
+            'same work now crosses process and network boundaries. Scaled up, that reverses and the microservice version ' +
+            'becomes the more efficient of the two. The direction of this answer flips with replication, exactly as the ' +
+            'performance comparison does, which is why the deployment shape has to be part of the question.'
     },
     {
-        question: 'What is the role of an API gateway in a microservices architecture?',
-        a: 'It replaces all service-to-service communication with a centralised bus',
-        b: 'It provides a persistent database connection pool shared across services',
-        c: 'It acts as a single entry point for external clients, handling routing, authentication, rate limiting, and protocol translation',
-        d: 'It aggregates requests from clients and routes them to the correct downstream services, offloading cross-cutting concerns like auth and throttling',
-        e: 'An API gateway is only needed when using GraphQL as the client protocol',
-        f: 'It provides synchronous communication between all internal microservices',
+        setup: 'Standard advice says split services along business capabilities, so your team plans that.',
+        question: 'How do mature teams actually split?',
+        a: 'By business capability',
+        b: 'By team ownership',
+        c: 'By resource consumption',
+        d: 'By data volume',
+        e: 'By release cadence',
+        f: 'By language choice',
         mmr: 300,
-        tags: ['API Design', 'Microservices']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Interviews with teams running microservices commercially for at least two years found them deviating ' +
+            'from the standard advice on purpose, cutting services by resource consumption and intended deployment ' +
+            'infrastructure instead. Business capability is where the boundary discussion starts and not always where it ' +
+            'lands. The same teams credited early shared infrastructure, rather than any decomposition rule, for their success.'
     },
     {
-        question: 'What is the publish-subscribe (pub/sub) pattern and how does it differ from direct messaging?',
-        a: 'Pub/sub requires the publisher to know each subscriber\'s address',
-        b: 'Pub/sub is a synchronous communication pattern; direct messaging is asynchronous',
-        c: 'In pub/sub, publishers emit events to a topic without knowing who receives them; subscribers receive only events from topics they are subscribed to, decoupling producers from consumers',
-        d: 'Pub/sub decouples producers from consumers through a broker; direct messaging couples sender and receiver together',
-        e: 'Pub/sub guarantees exactly-once delivery; direct messaging does not',
-        f: 'Pub/sub is only used for real-time streaming and cannot handle batch workloads',
+        setup: 'You budget a microservice migration as a refactoring project with a fixed technical scope.',
+        question: 'What does that budget miss?',
+        a: 'Testing effort',
+        b: 'Licence costs',
+        c: 'Organisational change',
+        d: 'Hardware capacity',
+        e: 'Documentation work',
+        f: 'Training days',
         mmr: 300,
-        tags: ['Messaging', 'Microservices']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Studies of real migrations describe a long-running change to how the organisation works, not a bounded ' +
+            'refactoring. A large share of the effort goes into supporting infrastructure and into changing the paradigm the ' +
+            'team develops under, and the architectural work itself is iterative across both business and technical ' +
+            'understanding. Budgeting only the code change budgets the smaller half.'
     },
     {
-        question: 'What is the saga pattern and what problem does it address?',
-        a: 'A pattern for coordinating read queries across multiple database shards',
-        b: 'A retry pattern that chains failed operations until one succeeds',
-        c: 'A way to manage long-running distributed transactions as a sequence of local transactions with compensating actions on failure, avoiding the need for two-phase commit',
-        d: 'A distributed transaction pattern where each service executes a local transaction and publishes an event; compensating transactions undo work if a later step fails',
-        e: 'The saga pattern requires a centralised coordinator to function correctly',
-        f: 'Sagas guarantee ACID properties across distributed services',
+        setup: 'You look for a standard benchmark to judge whether your decomposition was any good.',
+        question: 'What does the literature offer?',
+        a: 'Three main standards',
+        b: 'One dominant standard',
+        c: 'No agreed standard',
+        d: 'A vendor standard',
+        e: 'An ISO standard',
+        f: 'Two competing standards',
         mmr: 300,
-        tags: ['Microservices', 'Distributed Systems', 'Database Selection']
+        tags: ['Microservices', 'Architecture Decisions'],
+        explanation: 'Systematic reviews of decomposition research report that standardised metrics, datasets and baselines ' +
+            'have not been established, and that tool support is thin. There is no accepted way to say one decomposition is ' +
+            'better than another. That is worth knowing before quoting any tool\'s quality score, and it means the ' +
+            'justification for a particular split has to be made on your own terms rather than borrowed.'
     }
 ];
 exports.default = principalQuestions;
