@@ -19,9 +19,7 @@ export interface QuizDefinition {
   buttonColor: string;
   totalQuestions: number;
   questionerType: string;
-  showTags: boolean;
   answerStyle: 'multiple-choice' | 'likert';
-  autoAdvance: boolean;
   answerCount: number;
   /** Overrides the derived estimate shown on the lobby card, in minutes. */
   estimatedMinutes?: number;

@@ -200,7 +200,31 @@ broken entry point is worse than no entry point. Decide that first.
 ---
 
 ### QUIZ-073 · Auto-advance every quiz and drop the per-question review
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+
+**Shipped 2026-08-30.** All twelve quizzes auto-advance and none shows tag badges
+during play. `GamePlay.vue` went from 275 lines to 138.
+
+Both flags are **gone from `QuizDefinition`**, not just flipped: with one value
+across all twelve definitions and a branch that always went the same way, they
+stopped earning their place. The `turn` ref and its watcher went with them, since
+`turn === 'answered'` became unreachable.
+
+**Three refs were removed that the criteria did not list.** `currentPlayer`,
+`currentPlayerCoins` and `currentPlayerMMR` were rendered only by the deleted
+feedback banner, leaving nine assignments and zero reads. Write-only state that
+looks live is the same defect this ticket was closing, so they went too. The
+`gameOver` emit reads the response directly and was unaffected.
+
+18 tests deleted rather than adapted: 2 tag tests, the 15-test feedback-panel
+block, and the Next Question button test. The `endTurn` block was **kept and
+rewritten** — end-turn and the re-ask still happen, only the trigger moved from a
+click to answering, so deleting those would have lost coverage of surviving
+behaviour.
+
+650 frontend tests pass, `vue-tsc` clean. The question `tags` are untouched.
+
+**QUIZ-053 was not bundled.** It ships next, immediately, as its own diff.
 
 **Rewritten 2026-08-30.** This was filed as a bug claiming the review is never
 shown when `autoAdvance` is true. **That was wrong, and the correction is the
@@ -2550,7 +2574,7 @@ database, consistent with E11.
 | QUIZ-070 | Enable evidence citations for Agile & Team Practices | E3 Question Banks | P2 | No        |
 | QUIZ-071 | Decide whether DSA, Security and System Design get evidence ledgers | E3 Question Banks | P3 | Yes       |
 | QUIZ-072 | Bring the developer bank up to standard | E3 Question Banks | P2 | No        |
-| QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | No        |
+| QUIZ-073 | Auto-advance every quiz and drop the per-question review | E1 Bug Fixes | P0 | Yes       |
 | QUIZ-074 | Stop re-asking questions a player has already answered | E11 Replayability | P0 | No        |
 | QUIZ-075 | Resume a player at the tier they reached | E11 Replayability | P1 | No        |
 | QUIZ-076 | Show a per-tag mastery map with the gaps visible | E11 Replayability | P0 | No        |
