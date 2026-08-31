@@ -286,11 +286,15 @@ fastify.get('/api/track', async function (request, reply) {
 
     const playerId = request.query?.player_id;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, distributions] = await Promise.all([
+    const [reached, distributions, accuracy] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
-        tiers.distributionsFor(built)
+        tiers.distributionsFor(built),
+        // QUIZ-128. The tier says where a player stalled, not how convincingly.
+        // answered_questions has held the outcome per question since migration
+        // 006, so this needed no change to the results table.
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -303,11 +307,11 @@ fastify.get('/api/track', async function (request, reply) {
         // player who has not sat one that exists.
         rating: branch.questionerType === null
             ? null
-            : branchRating(reached[branch.questionerType]),
+            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
         cohort: branch.questionerType === null
             ? null
             : cohortRank(
-                branchRating(reached[branch.questionerType]).level,
+                branchRating(reached[branch.questionerType], null).level,
                 levelHistogram(distributions[branch.questionerType] ?? {}),
                 COHORT_MIN_PLAYS
             )

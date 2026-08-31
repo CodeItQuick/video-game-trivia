@@ -9,12 +9,23 @@ import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
 import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
+import { trackFromLocation } from '../track-link';
 
 const props = defineProps<{ hostAddress: string }>()
 
 // Page navigation state. QUIZ-118 adds the third value: there is no router, so a
 // screen is a value here and a v-if below.
 const currentPage = ref<'developer-quiz' | 'user-profile' | 'role-track'>('developer-quiz');
+
+/**
+ * QUIZ-129. Every screen in this app is the same URL, so a track could not be
+ * bookmarked or sent to anyone. A query param read once at boot is the smaller
+ * half of the answer than a router, and it is all a share link needs.
+ *
+ * An id nothing recognises lands on the lobby rather than on an empty track.
+ */
+const requestedTrack = trackFromLocation(window.location.search);
+if (requestedTrack) currentPage.value = 'role-track';
 
 const gameInstance = ref(false);
 const playersAdded = ref(false);
@@ -155,6 +166,7 @@ const handleBackToGame = () => {
         <div v-else-if="currentPage === 'role-track'">
           <RoleTrack
             :host-address="props.hostAddress"
+            :track-id="requestedTrack ?? undefined"
             @back="handleBackToGame"
             @game-created="(id, type) => { currentPage = 'developer-quiz'; onGameCreated(id, type, true); }"
           />

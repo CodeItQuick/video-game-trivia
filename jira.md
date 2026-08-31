@@ -4492,7 +4492,7 @@ null. A tie still counts as beaten by nobody, so a rung everyone holds reads as
 ---
 
 ### QUIZ-124 · Author the Databases and SQL bank
-**Type:** Content | **Priority:** P2 | **Status:** Open
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-118 drew it as a dimmed node with no bank behind it
 
 Backend Developer has no database branch, and it is the largest single gap: indexes,
@@ -4509,10 +4509,22 @@ dimmed node on QUIZ-118's track lights up.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . databases` passes
 - `server/src/domain/dist` is rebuilt, and the branch in `role-track.ts` is no longer unbuilt
 
+**Shipped:** 2026-08-30. Forty questions across four tiers in
+`domain/src/databases_questions/`, every one carrying at least two tags, with
+`databases-questioner.ts` naming the tiers Application Developer, Backend Engineer, Database Engineer and Principal Data Engineer.
+Registered in `questioner-factory.ts` and named by its tests, with
+`frontend/src/quizzes/databases/` holding the definition and the two views copied
+from the `dsa` pair. `validate-quiz.mjs` reports `PASS databases`, and 19 of 19
+registered quizzes complete.
+
+The `databases` branch of the Backend Developer track no longer renders as
+unbuilt. The domain half shipped in its own commit ahead of the registry entry,
+so no lobby button ever stood in front of a missing questioner.
+
 ---
 
 ### QUIZ-125 · Author the APIs and HTTP bank
-**Type:** Content | **Priority:** P2 | **Status:** Open
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** QUIZ-118 drew it as a dimmed node with no bank behind it
 
 Status codes, idempotency, caching headers, pagination, versioning, REST against RPC.
@@ -4528,10 +4540,22 @@ dimmed node on QUIZ-118's track lights up.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . api-design` passes
 - `server/src/domain/dist` is rebuilt, and the branch in `role-track.ts` is no longer unbuilt
 
+**Shipped:** 2026-08-30. Forty questions across four tiers in
+`domain/src/api_design_questions/`, every one carrying at least two tags, with
+`api-design-questioner.ts` naming the tiers API Consumer, API Developer, API Designer and Principal API Architect.
+Registered in `questioner-factory.ts` and named by its tests, with
+`frontend/src/quizzes/api-design/` holding the definition and the two views copied
+from the `dsa` pair. `validate-quiz.mjs` reports `PASS api-design`, and 19 of 19
+registered quizzes complete.
+
+The `api-design` branch of the Backend Developer track no longer renders as
+unbuilt. The domain half shipped in its own commit ahead of the registry entry,
+so no lobby button ever stood in front of a missing questioner.
+
 ---
 
 ### QUIZ-126 · Author the Concurrency bank
-**Type:** Content | **Priority:** P3 | **Status:** Open
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-118 drew it as a dimmed node with no bank behind it
 
 Races, locks, deadlock, atomicity, the difference between parallel and concurrent,
@@ -4549,10 +4573,22 @@ dimmed node on QUIZ-118's track lights up.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . concurrency` passes
 - `server/src/domain/dist` is rebuilt, and the branch in `role-track.ts` is no longer unbuilt
 
+**Shipped:** 2026-08-30. Forty questions across four tiers in
+`domain/src/concurrency_questions/`, every one carrying at least two tags, with
+`concurrency-questioner.ts` naming the tiers Application Developer, Concurrent Developer, Systems Engineer and Principal Systems Engineer.
+Registered in `questioner-factory.ts` and named by its tests, with
+`frontend/src/quizzes/concurrency/` holding the definition and the two views copied
+from the `dsa` pair. `validate-quiz.mjs` reports `PASS concurrency`, and 19 of 19
+registered quizzes complete.
+
+The `concurrency` branch of the Backend Developer track no longer renders as
+unbuilt. The domain half shipped in its own commit ahead of the registry entry,
+so no lobby button ever stood in front of a missing questioner.
+
 ---
 
 ### QUIZ-127 · Author the Observability bank
-**Type:** Content | **Priority:** P3 | **Status:** Open
+**Type:** Content | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** QUIZ-118 drew it as a dimmed node with no bank behind it
 
 Structured logs, metric types, traces and spans, cardinality, and alerting on
@@ -4569,10 +4605,22 @@ dimmed node on QUIZ-118's track lights up.
 - `node .claude/skills/adding-a-quiz/scripts/validate-quiz.mjs . observability` passes
 - `server/src/domain/dist` is rebuilt, and the branch in `role-track.ts` is no longer unbuilt
 
+**Shipped:** 2026-08-30. Forty questions across four tiers in
+`domain/src/observability_questions/`, every one carrying at least two tags, with
+`observability-questioner.ts` naming the tiers On-Call Developer, Service Owner, Site Reliability Engineer and Principal SRE.
+Registered in `questioner-factory.ts` and named by its tests, with
+`frontend/src/quizzes/observability/` holding the definition and the two views copied
+from the `dsa` pair. `validate-quiz.mjs` reports `PASS observability`, and 19 of 19
+registered quizzes complete.
+
+The `observability` branch of the Backend Developer track no longer renders as
+unbuilt. The domain half shipped in its own commit ahead of the registry entry,
+so no lobby button ever stood in front of a missing questioner.
+
 ---
 
 ### QUIZ-128 · Sharpen the branch rating with accuracy, not the tier alone
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-110, QUIZ-119
 
@@ -4590,10 +4638,30 @@ so no query joins a finished result to the player who sat it. QUIZ-110 fixes tha
 - A player with no recorded results still gets the tier-only rating, unchanged
 - Domain tests cover the same tier at high accuracy and at low accuracy
 
+**Shipped:** 2026-08-30, and not blocked on QUIZ-110 after all.
+
+The ticket assumed the accuracy had to come from `results`, which carries no
+`player_id`. It does not: `answered_questions` has held `correct` per
+`(player_id, questioner_type, question_key)` since migration 006, which is
+cross-sitting per-player correctness already. `accuracyFor` reads it for every
+branch in one query, and `branchRating` takes the record and reports a
+percentage. Two players parked at `hard`, one at 90% and one at 40%, now read
+differently on the track. QUIZ-110 is still worth doing for QUIZ-086 to
+QUIZ-088; it is not a prerequisite for this.
+
+**One departure.** The criterion asked for accuracy at the reached tier.
+`answered_questions` records the outcome per question and not the tier it was
+drawn from, so a per-tier figure is not available without storing it. This is
+accuracy over the whole bank, and the type says so. A per-tier figure needs a
+tier column on that table, which is its own ticket.
+
+A player with nothing graded reads null rather than zero, so the tier-only
+rating stands unchanged. 324 domain, 216 server and 761 frontend tests pass.
+
 ---
 
 ### QUIZ-129 · Make a track linkable
-**Type:** Feature | **Priority:** P4 | **Status:** Open
+**Type:** Feature | **Priority:** P4 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-118
 
@@ -4611,6 +4679,18 @@ exists so that choice is made deliberately rather than by whoever needs a link f
 - Opening the site with `?track=backend-developer` lands on the track
 - An unknown track id lands on the lobby rather than on an empty page
 - The choice between a query param and vue-router is recorded in the ticket before the work starts
+
+**Shipped:** 2026-08-30. `frontend/src/track-link.ts` reads `?track=` once at
+boot and `GamePage.vue` opens the track when it names one. The query param won
+over vue-router: it is enough for a share link, and nothing yet needs the back
+button or a second linkable screen. That choice is recorded here rather than
+left to whoever needs a link next.
+
+An id that is not in `LINKABLE_TRACK_IDS` reads as no track, so a stale or
+mistyped link lands on the lobby rather than on an empty page, and a malformed
+query string is caught rather than thrown. Two e2e cases cover both.
+
+761 frontend tests pass and the frontend build is clean.
 
 ---
 
@@ -4743,9 +4823,9 @@ exists so that choice is made deliberately rather than by whoever needs a link f
 | QUIZ-121 | Give each quiz a sentence saying what it measures | E13 Role Tracks | P2 | Yes       |
 | QUIZ-122 | Roll the branches up into one Backend Developer rating | E13 Role Tracks | P2 | Yes       |
 | QUIZ-123 | Put a cohort percentile beside each branch rating | E13 Role Tracks | P3 | Yes       |
-| QUIZ-124 | Author the Databases and SQL bank | E13 Role Tracks | P2 | No        |
-| QUIZ-125 | Author the APIs and HTTP bank | E13 Role Tracks | P2 | No        |
-| QUIZ-126 | Author the Concurrency bank | E13 Role Tracks | P3 | No        |
-| QUIZ-127 | Author the Observability bank | E13 Role Tracks | P3 | No        |
-| QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone | E13 Role Tracks | P3 | No        |
-| QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | No        |
+| QUIZ-124 | Author the Databases and SQL bank | E13 Role Tracks | P2 | Yes       |
+| QUIZ-125 | Author the APIs and HTTP bank | E13 Role Tracks | P2 | Yes       |
+| QUIZ-126 | Author the Concurrency bank | E13 Role Tracks | P3 | Yes       |
+| QUIZ-127 | Author the Observability bank | E13 Role Tracks | P3 | Yes       |
+| QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone | E13 Role Tracks | P3 | Yes       |
+| QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | Yes       |

@@ -10,7 +10,8 @@ import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
  * where each branch sits, from the edges, so a track with a new branch needs no
  * change here.
  */
-const rating = (level: number, label: string, tier: string | null) => ({ level, label, tier });
+const rating = (level: number, label: string, tier: string | null, accuracy: number | null = null) =>
+  ({ level, label, tier, accuracy });
 const UNPLAYED = rating(0, 'Not started', null);
 
 const branch = (
@@ -36,7 +37,7 @@ const TRACK = {
   rating: { score: 25, attempted: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard'),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82),
       { plays: 40, percentile: 82, threshold: 20 }),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
     branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED,
@@ -224,6 +225,20 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('#branch-system-design').text()).not.toContain('Ahead of');
+  });
+
+  it('shows the accuracy beside the rung, so two players at one tier differ', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 82% correct');
+  });
+
+  it('shows no accuracy on a branch the player has answered nothing on', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('% correct');
   });
 
   it('reports a track it could not load, and offers the reader a retry', async () => {

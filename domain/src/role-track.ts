@@ -35,8 +35,8 @@ const branch = (
 ): Branch => ({ id, label, questionerType, dependsOn });
 
 /**
- * The first role. Nine branches have a bank today; the four with a null type are
- * QUIZ-124 to QUIZ-127 and render as unbuilt until those land.
+ * The first role. Every branch has a bank as of QUIZ-124 to QUIZ-127; a branch
+ * added ahead of its bank carries a null type and renders as unbuilt.
  */
 export const backendDeveloperTrack: RoleTrack = {
     id: 'backend-developer',
@@ -47,14 +47,14 @@ export const backendDeveloperTrack: RoleTrack = {
         branch('dsa', 'Data Structures & Algorithms', 'dsa', ['fundamentals']),
         branch('clean-code', 'Clean Code', 'clean-code-book', ['fundamentals']),
         branch('software-testing', 'Testing', 'software-testing', ['fundamentals']),
-        branch('databases', 'Databases & SQL', null, ['fundamentals']),
-        branch('api-design', 'APIs & HTTP', null, ['fundamentals']),
+        branch('databases', 'Databases & SQL', 'databases', ['fundamentals']),
+        branch('api-design', 'APIs & HTTP', 'api-design', ['fundamentals']),
         branch('code-quality', 'Code Quality', 'code-quality', ['clean-code']),
-        branch('concurrency', 'Concurrency', null, ['dsa']),
+        branch('concurrency', 'Concurrency', 'concurrency', ['dsa']),
         branch('security', 'Security', 'security', ['api-design']),
         branch('devops', 'DevOps & Deployment', 'devops', ['api-design']),
         branch('system-design', 'System Design', 'system-design', ['databases', 'api-design']),
-        branch('observability', 'Observability', null, ['devops']),
+        branch('observability', 'Observability', 'observability', ['devops']),
     ],
 };
 

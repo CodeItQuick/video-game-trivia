@@ -18,6 +18,15 @@ export type BranchRating = {
     level: Level;
     label: string;
     tier: Difficulty | null;
+    /**
+     * Percentage correct across every graded question of this quiz, or null
+     * when the player has answered none. QUIZ-128.
+     *
+     * It is accuracy over the whole bank rather than at the reached tier:
+     * `answered_questions` records the outcome per question and not the tier it
+     * was drawn from, so a per-tier figure is not available without storing it.
+     */
+    accuracy: number | null;
 };
 
 /**
@@ -32,7 +41,20 @@ const RUNGS: Record<Difficulty, { level: Level; label: string }> = {
 };
 
 /** Level 0 is the absence of a sitting, and says so rather than reading as a score of nothing. */
-export const UNPLAYED: BranchRating = { level: 0, label: 'Not started', tier: null };
+export const UNPLAYED: BranchRating = { level: 0, label: 'Not started', tier: null, accuracy: null };
+
+/** What the store knows about how a player has answered one quiz. */
+export type AnswerRecord = { answered: number; correct: number };
+
+/**
+ * The percentage this record represents, or null when there is nothing to
+ * divide by. A player with no graded answers has no accuracy, which is not the
+ * same as an accuracy of zero.
+ */
+export function accuracyOf(record: AnswerRecord | null | undefined): number | null {
+    if (!record || record.answered <= 0) return null;
+    return Math.round((record.correct / record.answered) * 100);
+}
 
 export const TOP_LEVEL: Level = 4;
 
@@ -41,13 +63,21 @@ export const TOP_LEVEL: Level = 4;
  * answers null when it cannot read, and a wrong guess would put a player
  * somewhere they never reached.
  */
-export function branchRating(tier: Difficulty | string | null | undefined): BranchRating {
+export function branchRating(
+    tier: Difficulty | string | null | undefined,
+    record: AnswerRecord | null = null,
+): BranchRating {
     if (!tier) return UNPLAYED;
 
     const rung = RUNGS[tier as Difficulty];
     if (!rung) return UNPLAYED;
 
-    return { level: rung.level, label: rung.label, tier: tier as Difficulty };
+    return {
+        level: rung.level,
+        label: rung.label,
+        tier: tier as Difficulty,
+        accuracy: accuracyOf(record),
+    };
 }
 
 /**

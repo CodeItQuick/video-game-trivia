@@ -44,3 +44,15 @@ test('a branch is startable from the track and returns to it, rated', async ({ p
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
     await expect(page.locator('#branch-dsa')).not.toContainText('Not started');
 });
+
+test('a track link opens the track directly', async ({ page }) => {
+    await page.goto('/?track=backend-developer');
+
+    await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
+});
+
+test('a link naming a track that does not exist lands on the lobby', async ({ page }) => {
+    await page.goto('/?track=astronaut');
+
+    await expect(page.getByRole('heading', { name: 'Select your assessment' })).toBeVisible();
+});

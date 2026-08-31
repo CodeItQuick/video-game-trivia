@@ -82,7 +82,26 @@ describe('GET /api/track ratings', () => {
     it('rates a branch the player has never sat as not started', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        expect(find(branches, 'dsa').rating).toEqual({ level: 0, label: 'Not started', tier: null });
+        expect(find(branches, 'dsa').rating)
+            .toEqual({ level: 0, label: 'Not started', tier: null, accuracy: null });
+    });
+
+    it('reports the accuracy a player has shown on the branch', async () => {
+        await sit('accurate-player', 'dsa');
+
+        const branches = await branchesFor('?player_id=accurate-player');
+
+        // One question answered, so accuracy is 0 or 100 depending on the guess,
+        // and either way it is a number rather than null.
+        expect(find(branches, 'dsa').rating.accuracy).toBeTypeOf('number');
+    });
+
+    it('leaves accuracy null on a branch the player has answered nothing on', async () => {
+        await sit('narrow-player', 'dsa');
+
+        const branches = await branchesFor('?player_id=narrow-player');
+
+        expect(find(branches, 'security').rating.accuracy).toBeNull();
     });
 
     it('rates a branch from the tier the sitting reached', async () => {
@@ -102,11 +121,15 @@ describe('GET /api/track ratings', () => {
         expect(find(branches, 'security').rating.level).toBe(0);
     });
 
-    it('rates no branch that has no bank, because there is nothing to have reached', async () => {
+    it('rates every branch that has a bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        expect(find(branches, 'databases').rating).toBeNull();
-        expect(find(branches, 'databases').built).toBe(false);
+        // A branch with no bank rates null; that path is exercised in
+        // domain/tests/branch-rating.test.ts, since this track has no such
+        // branch left.
+        for (const branch of branches) {
+            expect(branch.rating, branch.id).not.toBeNull();
+        }
     });
 
     it('rolls the branches up into one score for the role', async () => {
@@ -114,8 +137,8 @@ describe('GET /api/track ratings', () => {
             method: 'GET', url: '/api/track?player_id=stranger'
         })).body);
 
-        // Nine branches carry a bank; the four without one are not rateable.
-        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 9 });
+        // All thirteen branches carry a bank as of QUIZ-127.
+        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 13 });
     });
 
     it('raises the role score when a branch is climbed', async () => {
@@ -166,10 +189,12 @@ describe('GET /api/track ratings', () => {
         expect(find(branches, 'agile').cohort.percentile).toBe(0);
     });
 
-    it('puts no cohort on a branch with no bank', async () => {
+    it('puts a cohort on every branch that has a bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        expect(find(branches, 'databases').cohort).toBeNull();
+        for (const branch of branches) {
+            expect(branch.cohort, branch.id).not.toBeNull();
+        }
     });
 
     it('rates every built branch as not started when no player is named', async () => {

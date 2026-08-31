@@ -53,9 +53,9 @@ describe('backendDeveloperTrack', () => {
         expect(trackProblems(backendDeveloperTrack)).toEqual([]);
     });
 
-    it('holds thirteen branches, nine of them built', () => {
+    it('holds thirteen branches, all of them built as of QUIZ-127', () => {
         expect(backendDeveloperTrack.branches).toHaveLength(13);
-        expect(backendDeveloperTrack.branches.filter(isBuilt)).toHaveLength(9);
+        expect(backendDeveloperTrack.branches.filter(isBuilt)).toHaveLength(13);
     });
 
     it('gives every branch a distinct id', () => {

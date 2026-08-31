@@ -38,12 +38,20 @@ describe('GET /api/track', () => {
         }
     });
 
-    it('marks a branch with a bank as built and one without as not', async () => {
+    it('marks a branch as built exactly when it names a questioner', async () => {
         const { branches } = JSON.parse((await track()).body);
-        const find = (id) => branches.find(branch => branch.id === id);
 
-        expect(find('fundamentals')).toMatchObject({ questionerType: 'developer', built: true });
-        expect(find('databases')).toMatchObject({ questionerType: null, built: false });
+        for (const branch of branches) {
+            expect(branch.built, branch.id).toBe(branch.questionerType !== null);
+        }
+    });
+
+    it('has a bank behind every branch as of QUIZ-127', async () => {
+        const { branches } = JSON.parse((await track()).body);
+
+        // The unbuilt case is still real for a branch added ahead of its bank,
+        // and is covered in domain/tests/role-track.test.ts rather than here.
+        expect(branches.filter(branch => !branch.built)).toEqual([]);
     });
 
     it('names only branches of this track in dependsOn', async () => {
