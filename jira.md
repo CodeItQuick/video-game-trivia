@@ -5288,6 +5288,39 @@ quietly dropping every write.
 
 ---
 
+### QUIZ-143 · Serve the frontend as static output instead of through Fastify
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** `exports is not defined` on a Vercel preview on 2026-08-31
+
+Vercel builds this project with `framework: "fastify"` and
+`rootDirectory: "server"`, and `vercel inspect` shows the whole deployment as a
+single function — `λ index (1.4MB)` — with no static output at all. Every `.js`
+under the root is treated as server source, including the browser bundle in
+`server/public/assets/`, so Vercel transpiled it to CommonJS and served that to
+the browser. The page died on `exports` before Vue ever mounted.
+
+The bundle it served opens with `Object.defineProperty(exports, "__esModule", …)`,
+is pretty-printed where ours is one minified line, and references a `.map` file
+that our build does not emit. It is unambiguously re-processed output.
+
+**The shape of the fix.** The frontend is static and should ship as static
+files: an output directory Vercel serves directly, with only `/api/*` routed to
+the function. `@fastify/static` then exists for local development, where it is
+the only thing serving the built bundle, and production never runs a browser
+file through a Node transpiler.
+
+**Value alone:** the deployed site stops depending on Vercel not touching files
+it has no reason to touch.
+
+**Acceptance Criteria:**
+- `vercel inspect` on a deployment lists static outputs beside the function
+- The asset the browser fetches is byte-identical to what `vite build` produced
+- `/api/` still reaches Fastify, and the deep-link fallback still serves `index.html`
+- Local `npm run start:server` is unchanged, since it serves `public/` itself
+- Whatever ships is verified on a preview deployment before production
+
+---
+
 ### QUIZ-139 · Decide whether anything about a user is stored locally
 **Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-135
@@ -5497,3 +5530,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
+| QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | No        |
