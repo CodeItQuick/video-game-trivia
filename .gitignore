@@ -37,10 +37,18 @@ reports/
 
 # Database credentials from `vercel env pull`
 .env
+# Auth0 tenant settings, QUIZ-134. .env.example is the checked-in template.
+.env.local
 .vercel
 
-# The sleak skill only. It stays an absolute symlink into .agents, which is
-# machine local, and skills-lock.json holds its source and hash. Every other
-# vendored skill is checked in as a real directory beside the repo's own.
+# Skills installed as absolute symlinks into .agents, which is machine local.
+# skills-lock.json holds each one's source and hash, which is what makes them
+# reproducible; the link itself points at a path no other clone has. Every
+# other vendored skill is checked in as a real directory beside the repo's own.
 .agents/
 .claude/skills/sleak
+.claude/skills/auth0
+
+# Auth0 CLI session. It lands here rather than in %APPDATA% when the shell has
+# no XDG_CONFIG_HOME, and it holds an access token for the tenant.
+.config/

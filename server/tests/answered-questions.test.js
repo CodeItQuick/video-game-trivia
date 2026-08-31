@@ -171,3 +171,61 @@ describe('PostgresAnsweredQuestions with the database down', () => {
         expect(logged.some(message => message.startsWith('[answered]'))).toBe(true);
     });
 });
+
+// ---------------------------------------------------------------------------
+// Forgetting a player — QUIZ-140
+// ---------------------------------------------------------------------------
+
+describe('forgetting a player', () => {
+    it('removes the questions they were asked', async () => {
+        const store = new InMemoryAnsweredQuestions();
+        await store.record('alice', 'security', 'key-1');
+
+        await store.forget('alice');
+
+        expect((await store.keysFor('alice', 'security')).size).toBe(0);
+    });
+
+    it('removes the answers they got wrong', async () => {
+        const store = new InMemoryAnsweredQuestions();
+        await store.record('alice', 'security', 'key-1');
+        await store.markAnswer('alice', 'security', 'key-1', false);
+
+        await store.forget('alice');
+
+        expect((await store.wrongKeysFor('alice', 'security')).size).toBe(0);
+    });
+
+    it('removes the graded count that accuracy is built on', async () => {
+        const store = new InMemoryAnsweredQuestions();
+        await store.record('alice', 'security', 'key-1');
+        await store.markAnswer('alice', 'security', 'key-1', true);
+
+        await store.forget('alice');
+
+        expect((await store.accuracyFor('alice', ['security'])).security).toEqual({
+            answered: 0,
+            correct: 0,
+        });
+    });
+
+    it('leaves another player alone', async () => {
+        const store = new InMemoryAnsweredQuestions();
+        await store.record('alice', 'security', 'key-1');
+        await store.record('bob', 'security', 'key-2');
+
+        await store.forget('alice');
+
+        expect([...(await store.keysFor('bob', 'security'))]).toEqual(['key-2']);
+    });
+
+    it('leaves a player whose id starts with the same characters alone', async () => {
+        const store = new InMemoryAnsweredQuestions();
+        await store.record('alice', 'security', 'key-1');
+        await store.record('alice-2', 'security', 'key-2');
+
+        await store.forget('alice');
+
+        expect([...(await store.keysFor('alice-2', 'security'))]).toEqual(['key-2']);
+    });
+});

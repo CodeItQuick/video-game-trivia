@@ -1,7 +1,23 @@
 <script setup lang="ts">
+import { watch } from 'vue';
 import GamePage from './pages/GamePage.vue'
+import { useAuthSession } from './auth-session';
+import { claimHistory } from './claim-history';
 
 const hostAddress = import.meta.env.DEV ? 'http://localhost:3000' : '';
+
+// QUIZ-136. The moment a player logs in, the server knows them by their account
+// rather than by this browser's GUID. The history the GUID holds is handed over
+// here, or the sitting they just finished stops being theirs.
+const session = useAuthSession();
+
+watch(
+  session.isAuthenticated,
+  async loggedIn => {
+    if (loggedIn) await claimHistory(hostAddress, await session.token());
+  },
+  { immediate: true },
+);
 </script>
 
 <template>

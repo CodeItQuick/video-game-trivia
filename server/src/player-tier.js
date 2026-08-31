@@ -45,6 +45,23 @@ class InMemoryPlayerTier {
             if (key.startsWith(`${playerId} `)) this.#tiers.delete(key);
         }
     }
+
+    /**
+     * Moves a browser's tiers onto an account. QUIZ-136.
+     *
+     * A tier the account already holds wins: it was reached while logged in, on
+     * a history the account already owns, so the anonymous one is the older
+     * claim and is dropped rather than allowed to lower the account.
+     */
+    async reassign(fromPlayerId, toPlayerId) {
+        for (const [key, tier] of [...this.#tiers]) {
+            if (!key.startsWith(`${fromPlayerId} `)) continue;
+            const questionerType = key.slice(fromPlayerId.length + 1);
+            const destination = `${toPlayerId} ${questionerType}`;
+            if (!this.#tiers.has(destination)) this.#tiers.set(destination, tier);
+            this.#tiers.delete(key);
+        }
+    }
 }
 
 /**
@@ -154,6 +171,26 @@ class PostgresPlayerTier {
             await this.#sql`DELETE FROM player_tier WHERE player_id = ${playerId}`;
         } catch (error) {
             this.#logger.error(`[tier] forget failed: ${error.message}`);
+        }
+    }
+
+    /** Moves a browser's tiers onto an account. QUIZ-136. */
+    async reassign(fromPlayerId, toPlayerId) {
+        await this.#fallback.reassign(fromPlayerId, toPlayerId);
+        try {
+            // The primary key is (player_id, questioner_type), so a row the
+            // account already has blocks the move. It keeps its own and the
+            // anonymous row is deleted below.
+            await this.#sql`
+                UPDATE player_tier SET player_id = ${toPlayerId}
+                WHERE player_id = ${fromPlayerId}
+                  AND questioner_type NOT IN (
+                      SELECT questioner_type FROM player_tier WHERE player_id = ${toPlayerId}
+                  )
+            `;
+            await this.#sql`DELETE FROM player_tier WHERE player_id = ${fromPlayerId}`;
+        } catch (error) {
+            this.#logger.error(`[tier] reassign failed: ${error.message}`);
         }
     }
 }

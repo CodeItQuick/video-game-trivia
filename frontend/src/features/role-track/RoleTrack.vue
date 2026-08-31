@@ -19,6 +19,24 @@
       </div>
     </header>
 
+    <!-- QUIZ-132. Thirteen branches is thirteen sittings, which nobody plays
+         through on a first visit. One sitting crosses the whole role, so it is
+         the primary action and every branch below it is the long way round. -->
+    <div v-if="!loading && track" class="track-test">
+      <button
+        type="button"
+        id="start-role-test"
+        class="track-test__start"
+        :disabled="starting === ROLE_TEST"
+        @click="startRoleTest"
+      >
+        {{ starting === ROLE_TEST ? 'Starting…' : 'Take the 10-question test' }}
+      </button>
+      <p class="track-test__note">
+        Ten questions drawn from across the role. No account needed.
+      </p>
+    </div>
+
     <p v-if="loading" class="track-status">Loading the track…</p>
 
     <div v-else-if="!track" class="error-banner" role="alert">
@@ -86,6 +104,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
+import { useAuthSession } from '../../auth-session';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -137,6 +156,8 @@ interface Track {
   branches: TrackBranch[];
 }
 
+const session = useAuthSession();
+
 const track = ref<Track | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
@@ -147,9 +168,13 @@ const load = async () => {
   try {
     const id = props.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
-    // what makes the ratings this player's rather than nobody's.
+    // what makes the ratings this player's rather than nobody's. QUIZ-135: a
+    // verified token overrides it, so an account's ratings follow it to a
+    // second device.
+    const token = await session.token();
     const response = await fetch(
       `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     track.value = await response.json();
@@ -177,11 +202,20 @@ const startLabel = (branch: TrackBranch): string =>
 
 const start = async (branch: TrackBranch) => {
   if (!branch.questionerType) return;
+  await startType(branch.id, branch.questionerType);
+};
+
+/** The questioner behind the whole-role sitting. QUIZ-132. */
+const ROLE_TEST = 'backend-developer';
+
+const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST);
+
+const startType = async (startingId: string, questionerType: string) => {
   error.value = null;
-  starting.value = branch.id;
+  starting.value = startingId;
   try {
-    const started = await startQuiz(props.hostAddress, branch.questionerType);
-    if (started.sessionId) emit('gameCreated', started.sessionId, branch.questionerType);
+    const started = await startQuiz(props.hostAddress, questionerType, [], await session.token());
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
     else error.value = started.error;
   } finally {
     starting.value = null;
@@ -309,6 +343,43 @@ const levels = computed<TrackBranch[][]>(() => {
 .track-status {
   text-align: center;
   font-family: var(--font-body);
+  color: var(--color-text-secondary);
+}
+
+/* QUIZ-132. One action above the graph, so the role test reads as the way in
+   and the thirteen branches read as the detail behind it. */
+.track-test {
+  max-width: 896px;
+  margin: 0 auto 32px;
+  text-align: center;
+}
+
+.track-test__start {
+  padding: 16px 32px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: #fff;
+  background: var(--color-sage);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease-out);
+}
+
+.track-test__start:hover:not(:disabled) {
+  background: var(--color-sage-hover);
+}
+
+.track-test__start:disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.track-test__note {
+  margin-top: 8px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
   color: var(--color-text-secondary);
 }
 

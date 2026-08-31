@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { mount, flushPromises } from '@vue/test-utils';
 import PlayerSetup from '../../../src/features/player-setup/PlayerSetup.vue';
 import { HOST, SESSION } from '../../support/api';
@@ -39,6 +39,16 @@ const mountSetup = ({
 const mockGameCreated = () => mockFetchJson({ newGameCreated: true });
 
 const mockGameNotCreated = () => mockFetchJson({ newGameCreated: false });
+
+// QUIZ-131 made this component write the name it was given, so a spec that
+// does not clear storage leaves the next one with a name already known.
+beforeEach(() => {
+  localStorage.clear();
+});
+
+afterEach(() => {
+  localStorage.clear();
+});
 
 const submitForm = async (wrapper: ReturnType<typeof mountSetup>, playerName = 'Alice') => {
   await wrapper.findComponent({ name: 'SimpleForm' }).vm.$emit('submit', { playerName });
@@ -228,5 +238,60 @@ describe('PlayerSetup – playersAdded NOT emitted when backend fails', () => {
     const wrapper = mountSetup();
     await submitForm(wrapper);
     expect(wrapper.emitted('playersAdded')).toBeFalsy();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// A name that is already known — QUIZ-131
+// ---------------------------------------------------------------------------
+
+describe('PlayerSetup – a stored name is not asked for again', () => {
+  it('renders no form when a name is stored', async () => {
+    mockGameCreated();
+    localStorage.setItem('quiz.playerName', 'Alice');
+
+    const wrapper = mountSetup();
+    await flushPromises();
+
+    expect(wrapper.findComponent({ name: 'SimpleForm' }).exists()).toBe(false);
+  });
+
+  it('starts the sitting on the stored name', async () => {
+    mockGameCreated();
+    localStorage.setItem('quiz.playerName', 'Alice');
+
+    const wrapper = mountSetup();
+    await flushPromises();
+
+    const [playerName] = wrapper.emitted('playersAdded')![0] as [string];
+    expect(playerName).toBe('Alice');
+  });
+
+  it('remembers the name a first-time player types', async () => {
+    mockGameCreated();
+
+    const wrapper = mountSetup();
+    await submitForm(wrapper, 'Bob');
+
+    expect(localStorage.getItem('quiz.playerName')).toBe('Bob');
+  });
+
+  it('does not remember a name the server refused', async () => {
+    mockGameNotCreated();
+
+    const wrapper = mountSetup();
+    await submitForm(wrapper, 'Bob');
+
+    expect(localStorage.getItem('quiz.playerName')).toBeNull();
+  });
+
+  it('falls back to the form when the stored name cannot start a sitting', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('network down')));
+    localStorage.setItem('quiz.playerName', 'Alice');
+
+    const wrapper = mountSetup();
+    await flushPromises();
+
+    expect(wrapper.findComponent({ name: 'SimpleForm' }).exists()).toBe(true);
   });
 });

@@ -258,3 +258,52 @@ describe('RoleTrack', () => {
     expect(wrapper.emitted('back')).toHaveLength(1);
   });
 });
+
+// ---------------------------------------------------------------------------
+// The whole-role test — QUIZ-132
+// ---------------------------------------------------------------------------
+
+describe('RoleTrack – the 10-question role test', () => {
+  it('offers the test above the branch graph', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-role-test').text()).toBe('Take the 10-question test');
+  });
+
+  it('says an account is not needed to sit it', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.text()).toContain('No account needed');
+  });
+
+  it('starts the backend-developer sitting when it is clicked', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-9' }),
+      }));
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#start-role-test').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'backend-developer']]);
+  });
+
+  it('does not offer the test while the track is still loading', () => {
+    mockFetchJson(TRACK);
+    const wrapper = mount(RoleTrack, { props: { hostAddress: HOST } });
+
+    expect(wrapper.find('#start-role-test').exists()).toBe(false);
+  });
+
+  it('does not offer the test when the track failed to load', async () => {
+    mockFetchRejected();
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-role-test').exists()).toBe(false);
+  });
+});

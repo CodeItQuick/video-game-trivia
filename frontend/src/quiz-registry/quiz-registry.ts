@@ -18,6 +18,7 @@ import { databasesQuizDefinition } from '../quizzes/databases/databases-quiz.def
 import { apiDesignQuizDefinition } from '../quizzes/api-design/api-design-quiz.definition';
 import { concurrencyQuizDefinition } from '../quizzes/concurrency/concurrency-quiz.definition';
 import { observabilityQuizDefinition } from '../quizzes/observability/observability-quiz.definition';
+import { backendDeveloperQuizDefinition } from '../quizzes/backend-developer/backend-developer-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
@@ -62,6 +63,7 @@ export const quizRegistry: QuizDefinition[] = [
   apiDesignQuizDefinition,
   concurrencyQuizDefinition,
   observabilityQuizDefinition,
+  backendDeveloperQuizDefinition,
 ];
 
 /**
@@ -75,7 +77,15 @@ export const quizRegistry: QuizDefinition[] = [
  * look a definition up in it by questionerType and a miss falls through to the
  * developer views. Only the lobby reads the filtered list.
  */
-export const HIDDEN_QUIZ_IDS: readonly string[] = ['mbti', 'work-style', 'leadership'];
+export const HIDDEN_QUIZ_IDS: readonly string[] = [
+  'mbti',
+  'work-style',
+  'leadership',
+  // QUIZ-132. The role test is not a topic. It is reached from the Backend
+  // Developer track, where it says something the lobby cannot: how the thirteen
+  // branches add up.
+  'backend-developer',
+];
 
 /**
  * How long a bank counts as new. QUIZ-085: shipping a bank is the one return

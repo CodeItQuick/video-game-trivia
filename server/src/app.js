@@ -12,8 +12,16 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createScoreHistogram } = require('./score-histogram');
-const { questionerForPlayer, bankQuestions, bankTags, MAX_DRAFTED_TAGS } = require('./player-questioner');
+const {
+    questionerForPlayer,
+    roleTrackForPlayer,
+    isRoleTrackType,
+    bankQuestions,
+    bankTags,
+    MAX_DRAFTED_TAGS,
+} = require('./player-questioner');
 const { questionKey } = require('./question-key');
+const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
@@ -62,6 +70,10 @@ const tiers = createPlayerTier({ logger: fastify.log });
 // QUIZ-077. How many finished sittings scored what, per quiz, so a score can
 // say whether it is normal. Counts only: no player, no session, no time.
 const histogram = createScoreHistogram({ logger: fastify.log });
+
+// QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
+// caller typed, and an account would be addressable by anyone who guessed it.
+const tokens = createTokenVerifier();
 
 // How many recorded plays a quiz needs before a percentile means anything.
 // Below it the screen shows the raw score and says so.
@@ -112,6 +124,9 @@ async function recordCompletion(sessionId, session) {
         sessionId,
         questionerType: session.questionerType,
         playerName: session.game.currentPlayer()?.name ?? null,
+        // QUIZ-110. The id was already in hand and was not written, so two
+        // sittings by the same person were two unrelated rows.
+        playerId: session.playerId ?? null,
         completedAt: new Date().toISOString(),
         statistics: statisticsPayload(session)
     });
@@ -130,6 +145,21 @@ function generateSessionId() {
  */
 const TIERS = new Set(['easy', 'medium', 'hard', 'extreme']);
 
+/**
+ * The quiz the question on the table belongs to. QUIZ-133.
+ *
+ * A sitting normally draws from one bank and `session.questionerType` names it.
+ * The role-track sitting draws from thirteen, so filing its answers under
+ * `backend-developer` would credit none of the branches the player just played,
+ * and a second sitting would repeat the same ten questions.
+ *
+ * Every recorder routes through here, so a new sitting that crosses banks is
+ * recorded correctly everywhere rather than in whichever place was patched.
+ */
+function sourceTypeFor(session) {
+    return session.game.getCurrentQuestionerType() ?? session.questionerType;
+}
+
 async function recordTier(session) {
     if (!session.playerId) return;
 
@@ -138,7 +168,7 @@ async function recordTier(session) {
     const tier = session.game.getCurrentCategory();
     if (!TIERS.has(tier)) return;
 
-    await tiers.record(session.playerId, session.questionerType, tier);
+    await tiers.record(session.playerId, sourceTypeFor(session), tier);
 }
 
 /**
@@ -151,7 +181,7 @@ async function recordOutcome(session, correct) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.markAnswer(session.playerId, session.questionerType, questionKey(question), correct);
+    await answered.markAnswer(session.playerId, sourceTypeFor(session), questionKey(question), correct);
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -161,7 +191,7 @@ async function recordAnswered(session) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.record(session.playerId, session.questionerType, questionKey(question));
+    await answered.record(session.playerId, sourceTypeFor(session), questionKey(question));
 }
 
 async function requireSession(request, reply) {
@@ -201,8 +231,14 @@ fastify.get('/api/', async function (request, reply) {
     }
 
     // A player who sends no id is a stranger every time, which is what losing
-    // the GUID has to look like: a fresh start, not an error.
-    const playerId = request.query?.player_id || null;
+    // the GUID has to look like: a fresh start, not an error. QUIZ-135: a
+    // verified token overrides the query param, and a bad one is refused.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const playerId = identity.playerId;
     const alreadyAnswered = playerId
         ? await answered.keysFor(playerId, questionerType)
         : new Set();
@@ -221,8 +257,12 @@ fastify.get('/api/', async function (request, reply) {
         .filter(Boolean)
         .slice(0, MAX_DRAFTED_TAGS);
 
-    const { questioner, remaining, exhausted } =
-        questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+    // QUIZ-133. A role sitting crosses thirteen banks, so what the player has
+    // seen is thirteen sets and not one. The keys read above are for the
+    // sitting's own type, which nothing is ever recorded against.
+    const { questioner, remaining, exhausted } = isRoleTrackType(questionerType)
+        ? await roleTrackForPlayer(questionerType, playerId, answered)
+        : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
@@ -255,6 +295,83 @@ fastify.get('/api/', async function (request, reply) {
     })
 })
 
+/**
+ * Moves a browser's history onto the account that just logged in. QUIZ-136.
+ *
+ * A visitor sits the role test, likes the score, and registers. Under QUIZ-135
+ * they become a new player id at that moment, so without this the sitting they
+ * just finished belongs to the GUID and the account starts empty. That is the
+ * worst possible moment to lose it.
+ *
+ * The account is the verified token and nothing else. The GUID is taken from
+ * the request, because only that browser knows it.
+ *
+ * There is no record of which GUIDs have been claimed, and none is needed: the
+ * rows move, so a second claim of the same GUID finds nothing left to move.
+ * A player who keeps playing logged out on the same browser and claims again
+ * later moves the new rows, which is what they would want.
+ */
+fastify.post('/api/claim', async function (request, reply) {
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+
+    // Only a logged-in caller can claim, and only onto themselves. Without the
+    // token this would be an endpoint for moving any history onto any id.
+    if (!tokens.configured || !bearerToken(request)) {
+        reply.code(401).send({ error: 'An account is required to claim a history' });
+        return;
+    }
+
+    const account = identity.playerId;
+    const browser = request.body?.playerId ?? request.query?.player_id ?? null;
+    if (!browser || browser === account) {
+        reply.send({ claimed: false });
+        return;
+    }
+
+    await Promise.all([
+        answered.reassign(browser, account),
+        tiers.reassign(browser, account),
+        results.reassign(browser, account),
+    ]);
+
+    reply.send({ claimed: true });
+});
+
+/**
+ * Deletes an account and everything keyed to it. QUIZ-138.
+ *
+ * An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
+ * name is kept "until the user is wiped", which nothing could do before this.
+ *
+ * The local rows go first. If the Auth0 delete fails the player has still lost
+ * their history, which is what they asked for; the other order would leave the
+ * rows behind with no way to log in and ask again.
+ */
+fastify.delete('/api/me', async function (request, reply) {
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused || !tokens.configured || !bearerToken(request) || !identity.playerId) {
+        reply.code(401).send({ error: 'An account is required' });
+        return;
+    }
+
+    const account = identity.playerId;
+    await Promise.all([
+        answered.forget(account),
+        tiers.forget(account),
+        results.forgetPlayer(account),
+    ]);
+
+    // False when no management application is configured. The player is told,
+    // rather than being left to believe an email can be reused when it cannot.
+    const auth0Deleted = await deleteAuth0User(account);
+
+    reply.send({ deleted: true, auth0Deleted });
+});
+
 /** The topics a player can draft from, with how many questions each holds. */
 fastify.get('/api/tags', async function (request, reply) {
     const questionerType = request.query?.questioner_type || 'developer';
@@ -284,7 +401,14 @@ fastify.get('/api/track', async function (request, reply) {
         return;
     }
 
-    const playerId = request.query?.player_id;
+    // QUIZ-135. The same rule as /api/: a verified token names the player, a
+    // bad one is refused, and no token keeps the GUID.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
     const [reached, distributions, accuracy] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),

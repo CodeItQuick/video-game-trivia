@@ -112,6 +112,7 @@ const handleBackToGame = () => {
       <Navbar
         :items="navItems"
         :active-item="activeNavItem"
+        :host-address="props.hostAddress"
         @item-click="handleNavClick"
       />
     </div>

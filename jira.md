@@ -32,6 +32,7 @@
 | E11 | Replayability | Give a returning player a reason to come back, without a durable store |
 | E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 | E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached |
+| E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away |
 
 ---
 
@@ -3956,7 +3957,7 @@ the real definitions and would catch a date the registry stops reading.
 ---
 
 ### QUIZ-110 · Key a finished result to the player who sat it
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Discovered by:** re-reading QUIZ-086 to QUIZ-088 on 2026-08-30, which are all
 blocked on the same missing join.
@@ -3984,6 +3985,22 @@ predates the identity QUIZ-074 introduced.
   not an identity
 - Server tests cover a sitting with an id, a sitting without one, and the
   listing
+
+**Shipped:** 2026-08-31, because QUIZ-136 is blocked on it and could not be
+finished without it. `server/migrations/007_results_player_id.sql` adds a
+nullable `player_id` and an index on `(player_id, completed_at DESC)`.
+`recordCompletion` writes `session.playerId`, which it already had in hand, and
+`findAll` takes a `playerId` filter.
+
+**Old rows stay null and are not guessed at.** A listing for a player leaves
+them out; a listing with no player named still returns them. `player_name` is
+untouched: two people called Alice are still two people, and the name was never
+an identity.
+
+`ON CONFLICT` now updates `player_id` as well, so a session re-saved after the
+player logged in is attributed rather than left null.
+
+251 server tests pass, 8 of them new.
 
 ---
 
@@ -4755,6 +4772,618 @@ query string is caught rather than thrown. Two e2e cases cover both.
 
 ---
 
+## E14 — Accounts
+
+A player is a GUID in `frontend/src/player-identity.ts` and nothing else. It
+lives in `localStorage` under `quiz.playerId`, and every durable row —
+`answered_questions`, `player_tier` — is keyed to it. Clearing site data makes
+the browser a stranger, and a second device is a different person. E13 shipped a
+Backend Developer rating built on that history, so the rating is now worth more
+than the identity that carries it.
+
+**This is not the assessment service the vision statement rules out.** The
+banks stay the product. An account exists so a track rating survives a cleared
+browser, and so a visitor who sits the role test has somewhere to keep it. The
+anonymous path is not a degraded one: a player who declines an account keeps the
+GUID and loses nothing they have today.
+
+**Auth0 owns the credentials, decided 2026-08-31.** Registration, login,
+password reset and the password itself sit in the tenant. `player_id` is
+`text NOT NULL` in migrations 003 and 004, so the Auth0 subject claim
+(`auth0|abc123`) drops into that column with no migration and no `users` table.
+Email and password in Postgres was the alternative and was rejected: it owes a
+hash, a reset flow and an email sender, and it buys nothing this epic needs.
+QUIZ-139 is where a local `users` table is decided, if one is ever owed.
+
+---
+
+### QUIZ-131 · Ask for a name once, and keep it
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+`frontend/src/features/player-setup/PlayerSetup.vue` renders before every
+sitting, on every quiz and on the lobby. A returning player types the same name
+into it a dozen times. The name is already thrown away after the sitting: it
+reaches `/api/create-new-game?playerOne=` and is never read back.
+
+The name belongs beside the GUID in `player-identity.ts`, under
+`quiz.playerName`, with the same try/catch that `playerId()` uses. A private
+window that refuses to remember asks again, which is the behaviour today.
+
+**Value alone:** one screen fewer on every sitting after the first.
+
+**Acceptance Criteria:**
+- `player-identity.ts` reads and writes `quiz.playerName`, and answers null when storage throws
+- `PlayerSetup` renders only when no name is stored, and the sitting starts straight away when one is
+- A control on the Game Over screen clears the stored name, so a shared browser can change hands
+- Frontend tests cover a first visit, a second visit, and storage that throws
+
+**Shipped:** 2026-08-31. `playerName`, `rememberPlayerName` and
+`forgetPlayerName` sit beside `playerId` in `frontend/src/player-identity.ts`,
+under `quiz.playerName` and behind the same try/catch. `PlayerSetup.vue` starts
+the sitting on a stored name from `onMounted` and renders no form; a request
+that fails there falls back to the form, because the name is not what failed.
+`GameOver.vue` carries a "Not <name>?" control that forgets the name and
+restarts.
+
+**One thing the ticket did not predict.** The existing `PlayerSetup` spec
+cleared no storage, because nothing in the component wrote any. Twelve of its
+tests failed the moment one of them stored a name for the next. The file now
+clears storage around every test. The tests were wrong, not the behaviour.
+
+780 frontend tests pass and the frontend build is clean.
+
+---
+
+### QUIZ-132 · Sit one 10-question test drawn from every Backend Developer bank
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** the E14 brainstorming on 2026-08-31
+
+The Backend Developer track holds thirteen branches and thirteen separate
+sittings. A visitor who wants to know where they stand as a backend developer
+must play all thirteen, which nobody does on a first visit.
+
+One sitting draws ten questions across the built branches of
+`backendDeveloperTrack` in `domain/src/role-track.ts` and reports one score for
+the role. `totalQuestionsNeeded` is already 10 on `TieredQuestioner`, so the
+sitting length needs no new concept.
+
+**Value alone:** a visitor gets a whole-role score on a first visit, with no
+account and no thirteen-quiz commitment.
+
+**Acceptance Criteria:**
+- A questioner in `domain/src/` samples across the built branches of the track and serves ten questions
+- It is registered in `domain/src/questioner-factory.ts` as `backend-developer`, so `trackProblems` still passes
+- `frontend/src/quizzes/backend-developer/` carries a definition, `GameOver.vue` and `Statistics.vue`, with a registry entry
+- A primary action above the branch graph on `RoleTrack.vue` starts it, and finishing returns to the track
+- `server/src/domain/dist` is rebuilt
+
+**Shipped:** 2026-08-31. `domain/src/role-track-questioner.ts` holds
+`RoleTrackQuestioner`, which composes one questioner per built branch of
+`backendDeveloperTrack` and rotates through a shuffled order, so ten of the
+thirteen branches are covered and a second sitting covers a different ten. The
+factory dispatches it as `backend-developer`.
+
+**Composition rather than a merged bank.** Pooling the thirteen banks by tier
+was the shorter change and was rejected twice over: a random draw can spend four
+of its ten questions on databases, and a merged question no longer knows which
+bank it came from, which is exactly what QUIZ-133 needs.
+
+**The tier is held by the sitting, not the branch.** Each branch questioner is
+asked at most once, so its own climb never runs and every question would come
+back at `easy`. The sampler pushes its tier into the branch with `resumeAt`
+before the draw and reads the branch's tier back after it scores, so the
+climbing rules stay in `TieredQuestioner`.
+
+`frontend/src/quizzes/backend-developer/` carries the definition and the two
+views, and the id is in `HIDDEN_QUIZ_IDS`: the role test is not a topic, and the
+lobby must not offer it as a twentieth tile. `RoleTrack.vue` starts it from one
+action above the branch graph.
+
+**Not filtered yet.** `questionerForPlayer` only filters a `TieredQuestioner`,
+and this is not one, so a second sitting can repeat a question. That is
+QUIZ-133, which is where the source type and the filtering both land.
+
+346 domain tests (22 new), 785 frontend tests and 216 server tests pass. The
+domain was compiled with `npx tsc`, because `npm run build` still fails on
+QUIZ-130's stale citation check, and that ticket says not to regenerate blind.
+
+---
+
+### QUIZ-133 · Credit each sampler answer to the bank it came from
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-132
+
+`recordAnswered` and `recordOutcome` in `server/src/app.js` take
+`session.questionerType`, which is one value for the whole sitting. Under
+QUIZ-132 that value is `backend-developer`, so ten answers drawn from ten
+different banks are all filed against a fourteenth type that no branch reads.
+
+Two things break as a result. The track page shows no movement after the test,
+and a second sitting re-asks the same ten questions, because `keysFor` looks
+under the wrong type.
+
+**Value alone:** the role test warms every branch on the track, and sitting it
+twice serves ten questions the player has not seen.
+
+**Acceptance Criteria:**
+- The questioner reports the source questioner type of the question on the table
+- `recordAnswered` and `recordOutcome` file the answer under that type, and under `session.questionerType` for every other quiz
+- After a sampler sitting, `/api/track` shows a tier or an accuracy on the branches it drew from
+- A second sampler sitting serves no question the first one asked
+
+**Shipped:** 2026-08-31. `Game.getCurrentQuestionerType` reports the branch the
+question on the table came from, or null when the sitting draws from one bank.
+`sourceTypeFor` in `server/src/app.js` is the single place that answers "which
+quiz is this answer against", and `recordAnswered`, `recordOutcome` and
+`recordTier` all route through it. Patching only the two the ticket named would
+have left `recordTier` filing against `backend-developer`.
+
+`roleTrackForPlayer` in `server/src/player-questioner.js` filters each branch by
+calling `questionerForPlayer` once per branch and rebuilding the sampler from
+the results, so the requeue rule, the drafted-tag rule and the counting are not
+written a second time. A branch that runs dry is not the test running dry: the
+rotation moves to the next branch, and only the whole role having under ten
+questions left refuses a sitting.
+
+**The role test no longer resumes at a tier.** `recordTier` now writes the tier
+against the branch, so nothing is stored against `backend-developer` and a
+returning player starts the role test at `easy`. It climbs after two correct
+answers, so a strong player reaches `extreme` inside the ten. Storing a
+role-level tier as well would be a second answer to "what tier is this player",
+and QUIZ-119 already has one per branch.
+
+227 server tests (11 new), 346 domain and 785 frontend tests pass.
+
+---
+
+### QUIZ-134 · Log in and out with Auth0
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+There is no way to be anybody. This ticket adds the tenant and the frontend
+half only: a Single Page Application client, `@auth0/auth0-vue` in
+`frontend/src/main.ts`, and a log in control in `Navbar.vue` that shows the
+account name once a session exists.
+
+Nothing on the server trusts the token yet, so no sitting behaves differently.
+That is deliberate: the tenant, the callback URLs and the client id are
+configuration that fails in its own way, and it fails here rather than inside
+QUIZ-135.
+
+**Value alone:** a visitor can create an account and return to it, and the
+tenant configuration is proven before anything depends on it.
+
+**Acceptance Criteria:**
+- The domain, client id and callback URLs are read from the environment beside the host address config
+- The navbar shows a log in control when logged out, and the account name and a log out control when logged in
+- A logged-out visitor plays exactly as they do today
+- A missing or wrong Auth0 configuration leaves the site playable rather than blank
+
+**Shipped:** 2026-08-31. `@auth0/auth0-vue` 2.9, with `frontend/src/auth.ts`
+holding the configuration and `frontend/src/auth-session.ts` holding the one
+thing the rest of the app asks: who is logged in. `Navbar.vue` shows the account
+name and a log out control, or a log in control, or nothing.
+
+**Nothing is configured yet, and that is a supported state.**
+`frontend/.env.example` documents `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`
+and `VITE_AUTH0_AUDIENCE`; `.env.local` is git-ignored. With all three blank the
+SDK is never even downloaded, the log in control is not rendered, and the site
+plays exactly as it did. **A tenant has not been created.** That is an account
+action outside this repo, and until someone does it, QUIZ-134 is code that works
+and configuration that is absent.
+
+**One race worth recording.** The SDK is imported dynamically, so the first
+sketch had `useAuthSession` reading a hook that was still resolving, and a
+component mounted early would have been permanently logged out. `main.ts` now
+awaits `installAuth0` before `mount`, and `auth.ts` holds the resolved hook, so
+no setup can run mid-import.
+
+805 frontend tests (20 new) pass and the frontend build is clean. The SDK lands
+in its own 199 kB chunk, which is not fetched at all without a tenant.
+
+**Tenant configured 2026-08-31**, on `dev-hkd43ojwjcerte0c.us.auth0.com`: a SPA
+application, an API whose identifier is `https://dev-drills.vercel.app/api`, and
+login working end to end on both ports. Three things cost hours and are worth
+writing down.
+
+- **A `subject_type: client` grant does not authorize a browser login.** Auth0
+  splits client grants two ways, and the dashboard's *Machine To Machine
+  Applications* toggle creates the `client` kind, which covers client-credentials
+  only. `/authorize` for a user answers `Client ... is not authorized to access
+  resource server ...` until a `subject_type: user` grant exists, and no dashboard
+  control creates one. It has to be posted to `client-grants` through the
+  Management API. The misleading part is that a client-credentials token request
+  for the same audience succeeds the whole time.
+- **Creating an API auto-creates a `Dev Drills API (Test Application)` M2M app.**
+  That is what the Machine To Machine tab lists, so authorizing "the app" there
+  authorizes the wrong client and looks like it worked.
+- **`allow_offline_access` is off by default** and `auth.ts` sets
+  `useRefreshTokens: true`, so it had to be switched on or silent renewal would
+  have failed after the first token expired.
+
+The values live in `frontend/.env.local` and `server/.env.local`, both
+git-ignored. Vercel still has none of them; the deployed site is unconfigured.
+
+---
+
+### QUIZ-135 · Take the player id from the verified token
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
+**Depends on:** QUIZ-134
+**Discovered by:** reading `/api/` while scoping E14 on 2026-08-31
+
+`/api/` and `/api/track` read `?player_id=` straight from the query string, so
+any caller can name any id and read or extend that player's history. Nothing
+identifying is stored against a GUID today, which is why this has been
+tolerable. An account changes that, and the hole must close in the same ticket
+that opens the account, not after it.
+
+The server verifies the Auth0 access token against the tenant JWKS and uses the
+`sub` claim as the player id. A request with no token keeps the query param
+exactly as it works now, because the anonymous path stays whole.
+
+**Value alone:** a logged-in player's tier, accuracy and track ratings follow
+them to a second browser, and a history stops being addressable by anyone who
+guesses a GUID.
+
+**Acceptance Criteria:**
+- A valid token makes `sub` the player id, and the query param is ignored
+- An invalid or expired token is refused rather than falling back to the query param
+- A request with no token behaves exactly as it does today
+- The frontend sends the token on `/api/` and `/api/track` when a session exists
+- Server tests cover a valid token, an expired token, a forged signature and no token
+
+**Shipped:** 2026-08-31. `server/src/auth.js` holds `resolvePlayer`, and both
+`/api/` and `/api/track` call it. A verified token makes `sub` the player id and
+the query param is ignored; a token that does not verify answers 401; no token
+keeps the GUID exactly as before. Verification is `jose` against the tenant
+JWKS, with issuer and audience both checked.
+
+**A bad token is refused rather than downgraded.** Falling back to the query
+param would make a forged token strictly better than sending none, which is the
+opposite of what the check is for.
+
+**A server with no tenant ignores a token rather than refusing it.** The caller
+has done nothing wrong; the deployment is unconfigured, and refusing would break
+every request the moment someone logged in against a half-configured stack.
+
+**The anonymous call is still a one-argument fetch.** The first version passed
+`undefined` as the second argument when there was no token, which broke twelve
+lobby and track tests that assert on the call. The fix was in the production
+code, not the tests: `fetch(url, ...(token ? [init] : []))` leaves an anonymous
+request byte-identical to what it was.
+
+Server config is `AUTH0_DOMAIN` and `AUTH0_AUDIENCE`. Both must be set: a domain
+alone mints opaque tokens that cannot be verified, so `configured` is false
+without the audience.
+
+251 server tests (24 new) and 807 frontend tests (2 new) pass.
+
+---
+
+### QUIZ-136 · Claim an anonymous history into the account
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-110, QUIZ-135
+
+A visitor sits the role test, likes the score, and registers. Under QUIZ-135
+they become a new player id at that moment, so the sitting they just finished
+belongs to the GUID and the account starts empty. That is the worst possible
+moment to lose it.
+
+A first login sends the browser's GUID once, and the rows keyed to it are
+rebound to the `sub`. `results` cannot be rebound until QUIZ-110 gives it a
+`player_id` column.
+
+**Value alone:** the test a visitor sat before registering is still theirs
+after they register.
+
+**Acceptance Criteria:**
+- `answered_questions` and `player_tier` rows for the GUID are rebound to the `sub` on a first login
+- A GUID already claimed is ignored rather than moved a second time
+- A primary key collision in `answered_questions` keeps the row that already belongs to the account
+- The claim runs once, so a second login does not repeat it
+- `results` rows are rebound as well, which is why this waits on QUIZ-110
+
+**Shipped:** 2026-08-31, after QUIZ-110 was done for it. `reassign(from, to)`
+sits beside `forget` on all three stores, and `POST /api/claim` calls the three
+together. `frontend/src/claim-history.ts` sends the GUID once per account per
+browser, from a watcher in `App.vue` that fires when the session becomes
+authenticated.
+
+**No table of claimed GUIDs.** The rows move, so a second claim of the same GUID
+finds nothing left to move. That makes the endpoint idempotent without storing
+anything, and a player who keeps playing logged out on the same browser can
+claim the new rows later, which is what they would want.
+
+**The account's own answer always wins a collision.** The SQL moves only rows
+the account does not already hold and deletes the rest. The first in-memory
+version merged the two sets instead, which let an anonymous wrong answer land on
+a question the account had answered correctly, putting it back in the requeue. A
+test caught it, and the in-memory store now mirrors the SQL rule.
+
+**Only a verified token can claim, and only onto itself.** The account is the
+`sub` and is never read from the request body. Without that, the endpoint would
+move any history onto any id for anyone who asked.
+
+277 server tests (13 new) and 816 frontend tests (9 new) pass.
+
+---
+
+### QUIZ-137 · Offer the account at the end of the role test, and take no for an answer
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-132, QUIZ-134
+
+The account has to be asked for somewhere, and the end of the role test is the
+only moment the visitor has something to lose. Asking before the test trades a
+score nobody has yet for a registration form.
+
+The score comes first and the prompt second. Declining is one click and is not
+asked again in that sitting.
+
+**Value alone:** the conversion moment exists, and the anonymous path stays a
+whole path rather than a nagged one.
+
+**Acceptance Criteria:**
+- The sampler Game Over screen shows the score, then the log in prompt
+- Declining dismisses the prompt for that sitting and stores the result under the GUID as today
+- A player who is already logged in never sees the prompt
+- Frontend tests cover accepting, declining, and an already logged-in player
+
+**Shipped:** 2026-08-31. The prompt lives in
+`frontend/src/quizzes/backend-developer/GameOver.vue`, under the score, and not
+behind a `questionerType` check in the shared shell. QUIZ-005 took those checks
+out of `GamePlay.vue` and they are not going back: a quiz-specific screen is
+where quiz-specific content belongs.
+
+It renders only when a tenant is configured, the player is logged out, and they
+have not already declined in this sitting. "Not now" is one click and dismisses
+it for the sitting; the result is stored under the GUID exactly as before.
+
+The copy says what the account is for rather than that it exists: an account
+carries the rating to any browser, and without one it stays on this device. The
+decline is quiet but not hidden, because the anonymous path is a whole path.
+
+825 frontend tests (9 new) pass and the frontend build is clean.
+
+---
+
+### QUIZ-138 · Wipe an account and everything keyed to it
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-135
+
+An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
+name is kept "until the user is wiped", which is not a thing the code can do
+yet. `answered-questions.js` already carries `forget(playerId)` from the GUID
+era; nothing calls it.
+
+**Value alone:** the account is reversible, and the stored name has a defined
+end.
+
+**Acceptance Criteria:**
+- `DELETE /api/me` calls `answeredQuestions.forget`, and deletes the `player_tier` and `results` rows for that `sub`
+- The Auth0 user is deleted through the Management API, so the email can register again
+- The frontend clears `quiz.playerId` and `quiz.playerName`, and the browser is a stranger afterwards
+- A request with no valid token deletes nothing
+
+**Shipped:** 2026-08-31. `DELETE /api/me` calls `answered.forget`,
+`tiers.forget` and the new `results.forgetPlayer` together, then deletes the
+Auth0 user. `frontend/src/delete-account.ts` clears `quiz.playerId`,
+`quiz.playerName` and `quiz.claimedBy`, and the navbar carries the control
+behind a confirm.
+
+**The local rows go first, and the Auth0 delete second.** If the Auth0 call
+fails the player has still lost their history, which is what they asked for. The
+other order would leave the rows behind with no account left to ask again with.
+
+**A sitting that belongs to nobody is not deleted.** `results` rows with a null
+`player_id` predate QUIZ-110 or were sat anonymously. They are not this
+player's to delete and cannot be attributed to them either.
+
+**The Auth0 half is written and cannot run yet.** `deleteAuth0User` needs a
+machine-to-machine application with `delete:users`, which is separate
+configuration from the tenant that verifies tokens. With none set it answers
+false without making a request, and the response carries `auth0Deleted: false`
+rather than implying the email can be reused. `frontend/.env.example` records
+what is needed.
+
+**A browser dialog rather than a modal.** One destructive action on one screen,
+and a modal would be more code than the thing it guards.
+
+285 server tests (8 new) and 833 frontend tests (8 new) pass.
+
+---
+
+### QUIZ-140 · A NUL byte stands in for a space in `answered-questions.js`
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** grep reporting the file as binary while writing QUIZ-136's
+reassign on 2026-08-31
+
+`server/src/answered-questions.js` is the only file in the repo with a NUL byte
+in it, and it has two: the separator in the map key, in `#setIn` and again in
+`forget`.
+
+**This is not a defect, and the first version of this ticket said it was.** The
+byte is used consistently on both sides, so the keys are written and read with
+the same separator and `forget` works. A test written against the unfixed file
+passes. The claim that `forget` deleted nothing was made after reading one of
+the two lines and not the other, and it was wrong.
+
+What is actually wrong is smaller. `grep` and `git diff` treat the file as
+binary, so it does not appear in a content search and its changes render as
+`Bin 8340 -> 8340 bytes`. That is how this was found: a search for `reassign`
+reported a binary match instead of a line. `player-tier.js` uses a space for the
+same key and is unaffected.
+
+**Value alone:** the file can be searched and diffed like every other file.
+
+**Acceptance Criteria:**
+- Both separators are a space, and the file holds no NUL byte
+- Behaviour is unchanged, which is the point: the separator was never read by
+  anything outside the file
+- `forget` gains the tests it never had, since nothing calls it until QUIZ-138
+
+**Shipped:** 2026-08-31. Two bytes changed from `0x00` to `0x20`. The file is
+text to `grep` and `git diff` again. Five tests now cover `forget`, which had
+none: it removes the questions, the wrong answers and the graded count, leaves
+another player alone, and leaves a player whose id is a prefix of another alone.
+All five pass against the file before this change as well, which is the evidence
+that the behaviour did not move.
+
+---
+
+### QUIZ-141 · A rejected session reads as "failed to load the track"
+**Type:** Bug Fix | **Priority:** P2
+**Discovered by:** a wrong `AUTH0_AUDIENCE` on the server on 2026-08-31, which
+took a token-verification trace to find
+
+`RoleTrack.vue` catches every non-OK response from `/api/track` and shows
+"Failed to load the track." A 401 is not that. It means the sitting is
+authenticated with a token the server will not accept, and the player can fix it
+by logging in again, which the message never suggests.
+
+The same catch-all sits in `start-quiz.ts`, where a 401 reads as "Failed to
+start game. Please try again." Retrying cannot work: every retry sends the same
+rejected token, so the player loops.
+
+This cost an hour of debugging with full server access. A player has none.
+
+**Value alone:** a player whose session has gone stale is told to log in again
+instead of being told the server is broken.
+
+**Acceptance Criteria:**
+- A 401 from `/api/track` and from `/api/` says the session is no longer valid and offers logging in again
+- Every other failure keeps the message it has now
+- A logged-out player never sees the new message, because they have no session to renew
+- Frontend tests cover a 401 and a 500 on both paths
+
+---
+
+### QUIZ-142 · An unapplied migration loses data silently
+**Type:** Tech Debt | **Priority:** P1
+**Discovered by:** QUIZ-110's column being absent from Neon on 2026-08-31, found
+only by querying `information_schema` while checking something else
+
+QUIZ-110 shipped the code that writes `results.player_id` and the migration that
+adds the column in the same commit. Nothing applies migrations, so the column
+did not exist while the code inserted it. Every finished sitting then failed its
+`INSERT`, was caught by the fallback in `results-repository.js`, logged
+`[results] save fell back to memory`, and was lost when the process ended.
+
+The app looked healthy throughout. A player finished a quiz and read their
+result back, because the in-memory copy answered.
+
+**The fallback is right for one thing and wrong for another.** A suspended Neon
+project is transient: falling back keeps the sitting alive and costs only
+durability, which is what QUIZ-027 designed it for. A missing column is
+permanent, and falling back means every write is lost until someone notices.
+The code cannot currently tell the two apart.
+
+**Value alone:** a schema that is behind the code announces itself instead of
+quietly dropping every write.
+
+**Acceptance Criteria:**
+- The server checks the columns it depends on at boot and says loudly, once, when one is missing
+- A transient failure still falls back to memory exactly as it does now
+- The check names the migration to run, not just the column
+- The decision between "warn" and "refuse to boot" is recorded in this ticket
+- `npm run migrate` in the deploy path is considered, and either adopted or rejected with a reason
+
+---
+
+### QUIZ-143 · Serve the frontend as static output instead of through Fastify
+**Type:** Tech Debt | **Priority:** P2
+**Discovered by:** `exports is not defined` on a Vercel preview on 2026-08-31
+
+Vercel builds this project with `framework: "fastify"` and
+`rootDirectory: "server"`, and `vercel inspect` shows the whole deployment as a
+single function — `λ index (1.4MB)` — with no static output at all. Every `.js`
+under the root is treated as server source, including the browser bundle in
+`server/public/assets/`, so Vercel transpiled it to CommonJS and served that to
+the browser. The page died on `exports` before Vue ever mounted.
+
+The bundle it served opens with `Object.defineProperty(exports, "__esModule", …)`,
+is pretty-printed where ours is one minified line, and references a `.map` file
+that our build does not emit. It is unambiguously re-processed output.
+
+**The shape of the fix.** The frontend is static and should ship as static
+files: an output directory Vercel serves directly, with only `/api/*` routed to
+the function. `@fastify/static` then exists for local development, where it is
+the only thing serving the built bundle, and production never runs a browser
+file through a Node transpiler.
+
+**Value alone:** the deployed site stops depending on Vercel not touching files
+it has no reason to touch.
+
+**Acceptance Criteria:**
+- `vercel inspect` on a deployment lists static outputs beside the function
+- The asset the browser fetches is byte-identical to what `vite build` produced
+- `/api/` still reaches Fastify, and the deep-link fallback still serves `index.html`
+- Local `npm run start:server` is unchanged, since it serves `public/` itself
+- Whatever ships is verified on a preview deployment before production
+
+---
+
+### QUIZ-139 · Decide whether anything about a user is stored locally
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
+**Depends on:** QUIZ-135
+
+The `sub` alone carries every ticket in this epic, so no `users` table is
+proposed and none is built. Three later tickets may want one: a display name
+that is not the Auth0 profile name, a `created_at` for the expiring
+certification in QUIZ-086, and the buyer accounts QUIZ-087 records as unscoped.
+
+The output is a decision written into this ticket, not a table. It exists so the
+table is added deliberately when something needs it, rather than by whoever
+reaches QUIZ-087 first and adds one in passing.
+
+**Value alone:** the question is answered before three tickets each answer it
+differently.
+
+**Acceptance Criteria:**
+- The ticket records whether a `users` table is owed, and what would be in it
+- If the answer is yes, the migration is a separate ticket with its own id
+- If the answer is no, the ticket says what would change the answer
+
+**Decided 2026-08-31: no `users` table. It is not owed.**
+
+The whole epic shipped without one. `player_id` is `text` in migrations 003,
+004 and 007, the Auth0 `sub` goes straight into it, and every join that matters
+is already keyed on it. Adding a table now would buy nothing and would create a
+second place a player exists.
+
+The three candidates were each checked rather than assumed:
+
+- **A display name.** QUIZ-131 keeps it in `localStorage` and never sends it to
+  be stored. It is what the Game Over screen calls the player, not an identity,
+  and moving it server-side would make a per-device convenience into a record.
+  Auth0 already holds a profile name for anyone who wants one that follows them.
+- **A `created_at` for QUIZ-086.** An expiring certification expires per track,
+  not per person: two tracks certified three months apart expire three months
+  apart. The column belongs on whatever table QUIZ-086 introduces for a
+  certification, keyed by `(player_id, track_id)`. A `users.created_at` would be
+  the wrong date.
+- **Buyer accounts for QUIZ-087.** A buyer is an organisation that assigns
+  re-tests to people. That is not a bigger version of a player; it is a
+  different entity with members, and it needs its own design. Adding a `users`
+  table now would invite QUIZ-087 to grow a `role` column instead of getting
+  that design.
+
+**What would change the answer.** Any of these, and only these:
+
+- A query that has to list or count players without asking Auth0 — an admin
+  screen, a cohort by signup month, a report. Auth0 is not a database this app
+  can join against.
+- An attribute Auth0 cannot hold and more than one device must see.
+- A second identity provider, which would make `sub` provider-shaped and need a
+  stable local id in front of it.
+
+None of the three is close today. The table is a migration and an hour whenever
+one arrives; guessing at it now would be a schema nobody can delete.
+
+**Shipped:** 2026-08-31. The output of a spike is the decision, and it is the
+paragraphs above. No code changed and no migration was written, which is the
+result: E14 closes with three tables keyed on `player_id` and no fourth.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -4844,7 +5473,7 @@ query string is caught rather than thrown. Two e2e cases cover both.
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |
-| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | No        |
+| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | Yes       |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
@@ -4889,3 +5518,16 @@ query string is caught rather than thrown. Two e2e cases cover both.
 | QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone | E13 Role Tracks | P3 | Yes       |
 | QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | Yes       |
 | QUIZ-130 | `npm run build` in `domain` fails on stale citations | E2 Tech Debt | P2 | No        |
+| QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | Yes       |
+| QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | Yes       |
+| QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | Yes       |
+| QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | Yes       |
+| QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | Yes       |
+| QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | Yes       |
+| QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | Yes       |
+| QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | Yes       |
+| QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
+| QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
+| QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
+| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
+| QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | No        |

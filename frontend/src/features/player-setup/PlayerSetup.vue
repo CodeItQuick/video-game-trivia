@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import SimpleForm from '../../components/SimpleForm.vue';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
-import { ref } from 'vue';
+import { playerName, rememberPlayerName } from '../../player-identity';
+import { onMounted, ref } from 'vue';
 
 const props = defineProps<{
   gameInstance: boolean;
@@ -29,21 +30,40 @@ const playerFields = [
   }
 ];
 
-const handleSubmit = async (formData: Record<string, string | number>) => {
+// QUIZ-131. A name that is already known does not get asked for again, so the
+// stored name is what this screen renders for: nothing.
+const knownName = ref<string | null>(playerName());
+
+const startWith = async (name: string) => {
   error.value = null;
   try {
-    const playerName = formData.playerName as string;
-    const response = await fetch(`${props.hostAddress}/api/create-new-game?playerOne=${playerName}&session_id=${props.sessionId}`);
+    const response = await fetch(`${props.hostAddress}/api/create-new-game?playerOne=${name}&session_id=${props.sessionId}`);
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const playersAddedResponse = await response.json();
 
     if (playersAddedResponse?.newGameCreated) {
-      emit('playersAdded', playerName);
+      rememberPlayerName(name);
+      emit('playersAdded', name);
     }
   } catch (e) {
     error.value = 'Failed to start game. Please try again.';
   }
 };
+
+const handleSubmit = (formData: Record<string, string | number>) =>
+  startWith(formData.playerName as string);
+
+/**
+ * A returning player never sees this screen. The sitting starts on their stored
+ * name instead, and a failure here falls back to the form: the name is not the
+ * reason the request failed, so asking for it again would be a lie.
+ */
+onMounted(async () => {
+  if (!props.gameInstance || !knownName.value) return;
+
+  await startWith(knownName.value);
+  if (error.value) knownName.value = null;
+});
 </script>
 
 <template>
@@ -59,7 +79,7 @@ const handleSubmit = async (formData: Record<string, string | number>) => {
       </button>
     </div>
     <SimpleForm
-      v-if="gameInstance"
+      v-if="gameInstance && !knownName"
       :title="`Enter Your Name - ${quizTitle}`"
       :fields="playerFields"
       :submit-button-text="`Begin ${quizTitle}`"

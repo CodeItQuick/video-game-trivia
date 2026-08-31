@@ -10,18 +10,27 @@ export type StartedQuiz = { sessionId: string | null; error: string | null };
 const refused = (error: string): StartedQuiz => ({ sessionId: null, error });
 
 /** QUIZ-074. The player id is what makes a second sitting new questions rather than a rerun. */
+/**
+ * QUIZ-135. The token is passed in rather than read here, because the Auth0
+ * composable only works inside a component's setup and this is not one. A
+ * caller with no session passes nothing and the request is anonymous.
+ */
 export async function startQuiz(
   hostAddress: string,
   questionerType: string,
   draftedTags: string[] = [],
+  token: string | null = null,
 ): Promise<StartedQuiz> {
   const tags = draftedTags.length
     ? `&tags=${draftedTags.map(encodeURIComponent).join(',')}`
     : '';
 
   try {
+    // Spread rather than a second argument, so an anonymous request is the
+    // one-argument call it has always been.
     const response = await fetch(
       `${hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     const started = await response.json();

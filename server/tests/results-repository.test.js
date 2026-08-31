@@ -186,3 +186,77 @@ describe('PostgresResultsRepository.findAll with the database down', () => {
         expect(found.map(record => record.sessionId)).toEqual(['session-2']);
     });
 });
+
+// ---------------------------------------------------------------------------
+// Keying a result to the player who sat it — QUIZ-110
+// ---------------------------------------------------------------------------
+
+const BY_ALICE = {
+    sessionId: 'session-alice-1',
+    questionerType: 'security',
+    playerName: 'Alice',
+    playerId: 'guid-alice',
+    completedAt: '2026-08-29T12:00:00.000Z',
+    statistics: {}
+};
+
+const ALSO_BY_ALICE = { ...BY_ALICE, sessionId: 'session-alice-2', completedAt: '2026-08-31T12:00:00.000Z' };
+const BY_BOB = { ...BY_ALICE, sessionId: 'session-bob-1', playerName: 'Bob', playerId: 'guid-bob' };
+
+/** A sitting finished before this ticket, or by a visitor with no id. */
+const ANONYMOUS = { ...BY_ALICE, sessionId: 'session-anon', playerId: undefined, playerName: 'Alice' };
+
+async function fourSittings() {
+    const repository = new InMemoryResultsRepository();
+    for (const sitting of [BY_ALICE, ALSO_BY_ALICE, BY_BOB, ANONYMOUS]) await repository.save(sitting);
+    return repository;
+}
+
+describe('a finished result keyed to the player who sat it', () => {
+    it('keeps the player id it was saved with', async () => {
+        const repository = new InMemoryResultsRepository();
+        await repository.save(BY_ALICE);
+
+        expect((await repository.findById('session-alice-1')).playerId).toBe('guid-alice');
+    });
+
+    it('lists only that player, newest first', async () => {
+        const repository = await fourSittings();
+
+        const found = await repository.findAll({ playerId: 'guid-alice', ...ALL });
+
+        expect(found.map(record => record.sessionId)).toEqual(['session-alice-2', 'session-alice-1']);
+    });
+
+    it('does not list another player who typed the same name', async () => {
+        const repository = await fourSittings();
+
+        const found = await repository.findAll({ playerId: 'guid-bob', ...ALL });
+
+        expect(found.map(record => record.playerName)).toEqual(['Bob']);
+    });
+
+    it('leaves a sitting with no id out of a player listing', async () => {
+        const repository = await fourSittings();
+
+        const found = await repository.findAll({ playerId: 'guid-alice', ...ALL });
+
+        expect(found.map(record => record.sessionId)).not.toContain('session-anon');
+    });
+
+    it('still lists a sitting with no id when nobody is named', async () => {
+        const repository = await fourSittings();
+
+        const found = await repository.findAll(ALL);
+
+        expect(found).toHaveLength(4);
+    });
+
+    it('does not change player_name, which is still what the player typed', async () => {
+        const repository = await fourSittings();
+
+        const found = await repository.findAll({ playerName: 'Alice', ...ALL });
+
+        expect(found).toHaveLength(3);
+    });
+});

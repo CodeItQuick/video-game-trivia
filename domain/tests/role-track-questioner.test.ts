@@ -1,0 +1,256 @@
+import { describe, it, expect } from 'vitest';
+import { RoleTrackQuestioner } from '../src/role-track-questioner.js';
+import type { SampledBranch } from '../src/role-track-questioner.js';
+import { QuestionerFactory } from '../src/questioner-factory.js';
+import { TieredQuestioner } from '../src/tiered-questioner.js';
+import type { Difficulty } from '../src/tiered-questioner.js';
+import { IQuestioner } from '../src/questioner-interface.js';
+
+/**
+ * A branch that records what was asked of it, so a test can say which branch
+ * answered without reaching into a real bank. QUIZ-132.
+ */
+class SpyQuestioner implements IQuestioner {
+    readonly totalQuestionsNeeded = 10;
+    public resumedAt: Difficulty[] = [];
+    public climbedTo: Difficulty = 'easy';
+    public displayed = 0;
+
+    constructor(private readonly name: string) {}
+
+    resumeAt(tier: Difficulty): void {
+        this.resumedAt.push(tier);
+    }
+
+    displayQuestionAndAnswers(): [string, string, string, string, string, string, string] {
+        this.displayed += 1;
+        return [`${this.name} question`, 'a', 'b', 'c', 'e', '', ''];
+    }
+
+    displayCategory(): string {
+        return `${this.name} category`;
+    }
+
+    getCurrentCategory(): string {
+        return this.climbedTo;
+    }
+
+    answer(guess: number): { isCorrect: boolean; partialCredit: number } {
+        return { isCorrect: guess === 1, partialCredit: guess === 1 ? 1 : 0 };
+    }
+
+    onAnswerResult(): { resetCorrect: boolean; resetWrong: boolean } {
+        return { resetCorrect: true, resetWrong: false };
+    }
+
+    getCurrentQuestion() {
+        return undefined;
+    }
+
+    getCurrentQuestionMmr(): number {
+        return 250;
+    }
+
+    getCurrentQuestionTags(): string[] {
+        return [this.name];
+    }
+
+    getCurrentAnswerOrdering(): number[] {
+        return [0, 1, 2, 4];
+    }
+
+    getAnswerCount(): number {
+        return 4;
+    }
+
+    getPersonalityType(): null {
+        return null;
+    }
+
+    getPersonalityScores(): null {
+        return null;
+    }
+}
+
+const spyBranch = (questionerType: string): SampledBranch => ({
+    questionerType,
+    questioner: new SpyQuestioner(questionerType),
+});
+
+/** No shuffle, so a test can name the order it expects. */
+const inOrder = (branches: SampledBranch[]) => branches;
+
+const sampler = (types: string[]) =>
+    new RoleTrackQuestioner(types.map(spyBranch), inOrder);
+
+describe('RoleTrackQuestioner — rotating across branches', () => {
+    it('asks the first branch first', () => {
+        const questioner = sampler(['databases', 'security']);
+
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.currentQuestionerType()).toBe('databases');
+    });
+
+    it('moves to the next branch for the next question', () => {
+        const questioner = sampler(['databases', 'security']);
+
+        questioner.displayQuestionAndAnswers();
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.currentQuestionerType()).toBe('security');
+    });
+
+    it('covers ten different branches when the role has thirteen', () => {
+        const types = Array.from({ length: 13 }, (unused, index) => `branch-${index}`);
+        const questioner = sampler(types);
+
+        const asked = Array.from({ length: 10 }, () => {
+            questioner.displayQuestionAndAnswers();
+            return questioner.currentQuestionerType();
+        });
+
+        expect(new Set(asked).size).toBe(10);
+    });
+
+    it('wraps back to the first branch when the role has fewer than ten', () => {
+        const questioner = sampler(['databases', 'security']);
+
+        questioner.displayQuestionAndAnswers();
+        questioner.displayQuestionAndAnswers();
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.currentQuestionerType()).toBe('databases');
+    });
+
+    it('names no branch before the first question is drawn', () => {
+        expect(sampler(['databases']).currentQuestionerType()).toBeNull();
+    });
+
+    it('answers a blank question when the role has no built branch', () => {
+        const questioner = sampler([]);
+
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
+    });
+});
+
+describe('RoleTrackQuestioner — one tier across the whole sitting', () => {
+    it('starts every branch at easy', () => {
+        const questioner = sampler(['databases']);
+
+        questioner.displayQuestionAndAnswers();
+
+        const branch = questioner.branches()[0]!.questioner as unknown as SpyQuestioner;
+        expect(branch.resumedAt).toEqual(['easy']);
+    });
+
+    it('carries the tier the last branch climbed to into the next branch', () => {
+        const questioner = sampler(['databases', 'security']);
+        questioner.displayQuestionAndAnswers();
+        const first = questioner.branches()[0]!.questioner as unknown as SpyQuestioner;
+        first.climbedTo = 'hard';
+
+        questioner.onAnswerResult(2, 0);
+        questioner.displayQuestionAndAnswers();
+
+        const second = questioner.branches()[1]!.questioner as unknown as SpyQuestioner;
+        expect(second.resumedAt).toEqual(['hard']);
+    });
+
+    it('reports the tier of the sitting, not of the branch', () => {
+        const questioner = sampler(['databases']);
+        questioner.displayQuestionAndAnswers();
+        (questioner.branches()[0]!.questioner as unknown as SpyQuestioner).climbedTo = 'extreme';
+
+        questioner.onAnswerResult(2, 0);
+
+        expect(questioner.getCurrentCategory()).toBe('extreme');
+    });
+
+    it('starts where a returning player left off', () => {
+        const questioner = sampler(['databases']);
+
+        questioner.resumeAt('medium');
+        questioner.displayQuestionAndAnswers();
+
+        const branch = questioner.branches()[0]!.questioner as unknown as SpyQuestioner;
+        expect(branch.resumedAt).toEqual(['medium']);
+    });
+
+    it('does not climb when no question has been drawn', () => {
+        expect(sampler(['databases']).onAnswerResult(2, 0)).toEqual({
+            resetCorrect: false,
+            resetWrong: false,
+        });
+    });
+});
+
+describe('RoleTrackQuestioner — delegating the question on the table', () => {
+    it('scores the answer against the branch that asked it', () => {
+        const questioner = sampler(['databases']);
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.answer(1).isCorrect).toBe(true);
+    });
+
+    it('scores nothing correct before a question is drawn', () => {
+        expect(sampler(['databases']).answer(1)).toEqual({ isCorrect: false, partialCredit: 0 });
+    });
+
+    it('takes the category from the branch that asked', () => {
+        const questioner = sampler(['databases']);
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.displayCategory()).toBe('databases category');
+    });
+
+    it('takes the tags from the branch that asked', () => {
+        const questioner = sampler(['databases', 'security']);
+        questioner.displayQuestionAndAnswers();
+        questioner.displayQuestionAndAnswers();
+
+        expect(questioner.getCurrentQuestionTags()).toEqual(['security']);
+    });
+
+    it('is not a personality quiz', () => {
+        expect(sampler(['databases']).getPersonalityType()).toBeNull();
+    });
+});
+
+describe('the backend-developer sitting the factory builds', () => {
+    it('is a role track questioner', () => {
+        expect(QuestionerFactory.create('backend-developer')).toBeInstanceOf(RoleTrackQuestioner);
+    });
+
+    it('asks ten questions', () => {
+        expect(QuestionerFactory.create('backend-developer').totalQuestionsNeeded).toBe(10);
+    });
+
+    it('draws from every branch of the track that has a bank', () => {
+        const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
+
+        expect(questioner.branches()).toHaveLength(13);
+    });
+
+    it('builds each branch from a real bank', () => {
+        const questioner = QuestionerFactory.create('backend-developer') as RoleTrackQuestioner;
+
+        expect(questioner.branches().every(branch => branch.questioner instanceof TieredQuestioner)).toBe(true);
+    });
+
+    it('serves a question with a stem from one of its banks', () => {
+        const questioner = QuestionerFactory.create('backend-developer');
+
+        const [stem] = questioner.displayQuestionAndAnswers();
+
+        expect(stem.length).toBeGreaterThan(0);
+    });
+
+    it('serves ten questions without running dry', () => {
+        const questioner = QuestionerFactory.create('backend-developer');
+
+        const stems = Array.from({ length: 10 }, () => questioner.displayQuestionAndAnswers()[0]);
+
+        expect(stems.filter(stem => stem.length > 0)).toHaveLength(10);
+    });
+});

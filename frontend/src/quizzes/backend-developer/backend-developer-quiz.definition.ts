@@ -1,0 +1,25 @@
+import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
+import backendDeveloperGameOver from './GameOver.vue';
+import backendDeveloperStatistics from './Statistics.vue';
+
+/**
+ * The role test. QUIZ-132.
+ *
+ * It is in the registry so the Game Over and Statistics screens resolve, and in
+ * `HIDDEN_QUIZ_IDS` so the lobby does not offer it as a twentieth topic. It is
+ * reached from the Backend Developer track, which is the screen it belongs to.
+ */
+export const backendDeveloperQuizDefinition: QuizDefinition = {
+  id: 'backend-developer',
+  label: 'Backend Developer Test',
+  description: 'Measures where you stand across the whole backend role, not one corner of it.',
+  emoji: '🧭',
+  buttonColor: 'bg-sage hover:bg-sage-hover focus:bg-sage-hover',
+  totalQuestions: 10,
+  releasedOn: '2026-08-31',
+  questionerType: 'backend-developer',
+  answerStyle: 'multiple-choice',
+  answerCount: 4,
+  gameOverComponent: backendDeveloperGameOver,
+  statisticsComponent: backendDeveloperStatistics,
+};
