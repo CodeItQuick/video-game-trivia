@@ -1102,6 +1102,43 @@ across a deploy is the trade E11 already accepts.
 
 ---
 
+### QUIZ-130 · `npm run build` in `domain` fails on stale generated citations
+**Type:** Tech Debt | **Priority:** P2 | **Status:** Open
+**Discovered by:** building the domain half of QUIZ-124 on 2026-08-30
+
+`domain/package.json` defines `build` as
+`node ../scripts/generate-citations.mjs --check && tsc`, and the check half fails
+on `main` with `practice-citations.ts is stale. Run: npm run generate:citations`.
+It lists counts for `code_quality`, `frontend` and `dsa`, so
+`domain/src/generated/practice-citations.ts` no longer matches the ledgers under
+`docs/research/practice/`.
+
+This was confirmed to predate the E13 work: stashing every change and running
+`node ./scripts/generate-citations.mjs --check` on a clean tree fails the same
+way. Nothing in the working tree touched a bank or a ledger.
+
+The cost is that the documented build command does not work. `domain/CLAUDE.md`
+says to run test, build and lint after any change, and the middle one exits 2
+before `tsc` runs. Every E13 commit built with `npx tsc` directly instead, which
+produces the same `server/src/domain/dist` output and skips the guard the check
+exists to provide. A guard that everyone routes around has stopped guarding.
+
+The fix is one of two things, and which one is the decision: regenerate the file
+if the ledgers are the truth, or work out why it drifted if the generator is
+wrong. Regenerating blind would silently rewrite cited questions.
+
+**Value alone:** `npm run build` works in `domain`, so the citation check runs
+again instead of being bypassed, and the next person following `domain/CLAUDE.md`
+is not stopped by it.
+
+**Acceptance Criteria:**
+- `cd domain && npm run build` exits 0 on a clean tree
+- The reason for the drift is recorded, not just the regenerated output
+- No question text changes without that change being deliberate and reviewed
+- `node ./scripts/generate-citations.mjs --check` passes in the same run
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
@@ -4829,3 +4866,4 @@ query string is caught rather than thrown. Two e2e cases cover both.
 | QUIZ-127 | Author the Observability bank | E13 Role Tracks | P3 | Yes       |
 | QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone | E13 Role Tracks | P3 | Yes       |
 | QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | Yes       |
+| QUIZ-130 | `npm run build` in `domain` fails on stale citations | E2 Tech Debt | P2 | No        |
