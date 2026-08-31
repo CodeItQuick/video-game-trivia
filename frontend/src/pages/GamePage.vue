@@ -7,12 +7,14 @@ import PlayerSetup from '../features/player-setup/PlayerSetup.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
+import RoleTrack from '../features/role-track/RoleTrack.vue';
 import { quizRegistry } from '../quiz-registry/quiz-registry';
 
 const props = defineProps<{ hostAddress: string }>()
 
-// Page navigation state
-const currentPage = ref<'developer-quiz' | 'user-profile'>('developer-quiz');
+// Page navigation state. QUIZ-118 adds the third value: there is no router, so a
+// screen is a value here and a v-if below.
+const currentPage = ref<'developer-quiz' | 'user-profile' | 'role-track'>('developer-quiz');
 
 const gameInstance = ref(false);
 const playersAdded = ref(false);
@@ -104,6 +106,7 @@ const handleBackToGame = () => {
             :game-instance="gameInstance"
             :host-address="props.hostAddress"
             @game-created="onGameCreated"
+            @open-track="currentPage = 'role-track'"
           />
 
           <!-- Player Setup Screen -->
@@ -135,6 +138,14 @@ const handleBackToGame = () => {
             :host-address="props.hostAddress"
             :questioner-type="questionerType"
             @restart="onRestart"
+          />
+        </div>
+
+        <!-- Role Track Section -->
+        <div v-else-if="currentPage === 'role-track'">
+          <RoleTrack
+            :host-address="props.hostAddress"
+            @back="handleBackToGame"
           />
         </div>
 

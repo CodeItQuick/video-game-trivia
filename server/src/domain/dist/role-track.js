@@ -1,0 +1,64 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.roleTracks = exports.backendDeveloperTrack = void 0;
+exports.trackById = trackById;
+exports.isBuilt = isBuilt;
+exports.trackProblems = trackProblems;
+const questioner_factory_js_1 = require("./questioner-factory.js");
+const branch = (id, label, questionerType, dependsOn = []) => ({ id, label, questionerType, dependsOn });
+/**
+ * The first role. Nine branches have a bank today; the four with a null type are
+ * QUIZ-124 to QUIZ-127 and render as unbuilt until those land.
+ */
+exports.backendDeveloperTrack = {
+    id: 'backend-developer',
+    label: 'Backend Developer',
+    branches: [
+        branch('fundamentals', 'Fundamentals', 'developer'),
+        branch('agile', 'Agile & Process', 'agile'),
+        branch('dsa', 'Data Structures & Algorithms', 'dsa', ['fundamentals']),
+        branch('clean-code', 'Clean Code', 'clean-code-book', ['fundamentals']),
+        branch('software-testing', 'Testing', 'software-testing', ['fundamentals']),
+        branch('databases', 'Databases & SQL', null, ['fundamentals']),
+        branch('api-design', 'APIs & HTTP', null, ['fundamentals']),
+        branch('code-quality', 'Code Quality', 'code-quality', ['clean-code']),
+        branch('concurrency', 'Concurrency', null, ['dsa']),
+        branch('security', 'Security', 'security', ['api-design']),
+        branch('devops', 'DevOps & Deployment', 'devops', ['api-design']),
+        branch('system-design', 'System Design', 'system-design', ['databases', 'api-design']),
+        branch('observability', 'Observability', null, ['devops']),
+    ],
+};
+exports.roleTracks = [exports.backendDeveloperTrack];
+/** The track with this id, or undefined. Callers answer 404 on undefined. */
+function trackById(id) {
+    return exports.roleTracks.find(track => track.id === id);
+}
+/** True once a branch has a bank a player can sit. */
+function isBuilt(branch) {
+    return branch.questionerType !== null;
+}
+/**
+ * Every reason this track cannot be drawn, as sentences. Empty means it is
+ * sound. A branch naming a questionerType the factory does not dispatch is the
+ * failure worth catching: the factory falls back to the developer bank, so the
+ * node would play the wrong quiz and look like it worked.
+ */
+function trackProblems(track) {
+    const problems = [];
+    const ids = new Set(track.branches.map(branch => branch.id));
+    for (const branch of track.branches) {
+        if (branch.questionerType !== null && !questioner_factory_js_1.REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
+            problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
+        }
+        for (const required of branch.dependsOn) {
+            if (!ids.has(required)) {
+                problems.push(`${branch.id} depends on ${required}, which is not a branch of this track`);
+            }
+        }
+        if (branch.dependsOn.includes(branch.id)) {
+            problems.push(`${branch.id} depends on itself`);
+        }
+    }
+    return problems;
+}

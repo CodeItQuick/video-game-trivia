@@ -4246,7 +4246,7 @@ database, consistent with E11.
 > QUIZ-128 waits on QUIZ-110.
 
 ### QUIZ-118 · Draw the Backend Developer track as a page a visitor can read
-**Type:** Feature | **Priority:** P1 | **Status:** Open
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 
 Backend Developer is thirteen branches. Nine have a bank today — `developer`,
@@ -4277,6 +4277,18 @@ judged and shown to somebody before a single number is computed.
 - The four branches with no bank render dimmed, labelled as unbuilt, and are not clickable
 - `GameLobby.vue` has an entry point to the track, and the lobby is still the landing page
 - Domain, frontend and server tests pass, and `server/src/domain/dist` is rebuilt
+
+**Shipped:** 2026-08-30. `domain/src/role-track.ts` holds the thirteen branches
+and `trackProblems` is the guard: it reports a branch naming a questioner type
+nothing dispatches, a dependency outside the track, and a self-dependency.
+`questioner-factory.ts` became a map of constructors so
+`REGISTERED_QUESTIONER_TYPES` can name what it answers to; the fallback to the
+developer bank is unchanged and its 31 tests still pass. `GET /api/track` serves
+the graph, and `frontend/src/features/role-track/RoleTrack.vue` draws it as rows
+whose depth is computed from the edges, so a new branch needs no layout change.
+The lobby links to it under the same `!gameInstance` guard as the grid. 292
+domain, 197 server and 737 frontend tests pass, and `npm run build` in
+`frontend` is clean.
 
 ---
 
@@ -4648,7 +4660,7 @@ exists so that choice is made deliberately rather than by whoever needs a link f
 | QUIZ-108 | Hide the MBTI quiz behind a flag until its scoring is fixed | E1 Bug Fixes | P1 | Yes       |
 | QUIZ-109 | The work-style e2e run times out about two runs in five | E1 Bug Fixes | P2 | No        |
 | QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts` | E2 Tech Debt | P3 | Yes       |
-| QUIZ-118 | Draw the Backend Developer track as a readable page | E13 Role Tracks | P1 | No        |
+| QUIZ-118 | Draw the Backend Developer track as a readable page | E13 Role Tracks | P1 | Yes       |
 | QUIZ-119 | Put the tier a player reached on every branch node | E13 Role Tracks | P1 | No        |
 | QUIZ-120 | Start a quiz from a track node and come back to it | E13 Role Tracks | P1 | No        |
 | QUIZ-121 | Give each quiz a sentence saying what it measures | E13 Role Tracks | P2 | No        |

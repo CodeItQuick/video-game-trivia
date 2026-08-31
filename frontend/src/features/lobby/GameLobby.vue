@@ -5,6 +5,17 @@
       <h1 class="lobby-title">Select your assessment</h1>
       <div class="lobby-title-bar" aria-hidden="true"></div>
       <p class="lobby-subtitle">Choose the quiz that matches your role.</p>
+      <!-- QUIZ-118. The flat list says nothing about how the quizzes relate.
+           Guarded like the grid below it: a sitting in progress offers no way out. -->
+      <button
+        v-if="!gameInstance"
+        type="button"
+        id="open-track"
+        class="lobby-track-link"
+        @click="emit('openTrack')"
+      >
+        Or follow the Backend Developer track →
+      </button>
     </header>
 
     <!-- Quiz Grid -->
@@ -109,6 +120,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string];
+  openTrack: [];
 }>();
 
 const error = ref<string | null>(null);
@@ -248,6 +260,24 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   font-size: 1rem;
   color: var(--color-text-secondary);
   margin: 0;
+}
+
+.lobby-track-link {
+  margin-top: 12px;
+  padding: 8px;
+  min-height: 44px;
+  background: none;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-sage);
+  cursor: pointer;
+}
+
+.lobby-track-link:hover,
+.lobby-track-link:focus-visible {
+  text-decoration: underline;
 }
 
 /* ── Grid ── */

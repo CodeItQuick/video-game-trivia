@@ -17,6 +17,7 @@ const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
+const { trackById } = require('./domain/dist/role-track');
 
 const fastify = Fastify({
     logger: true
@@ -261,6 +262,33 @@ fastify.get('/api/tags', async function (request, reply) {
     }
 
     reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
+})
+
+/**
+ * A role and its branches. QUIZ-118.
+ *
+ * The graph lives in the domain rather than in the component that draws it, so
+ * a branch naming a questioner type nothing dispatches fails a domain test
+ * instead of quietly playing the developer bank.
+ */
+fastify.get('/api/track', async function (request, reply) {
+    const track = trackById(request.query?.track || 'backend-developer');
+    if (!track) {
+        reply.code(404).send({ error: 'Track not available' });
+        return;
+    }
+
+    reply.send({
+        id: track.id,
+        label: track.label,
+        branches: track.branches.map(branch => ({
+            id: branch.id,
+            label: branch.label,
+            questionerType: branch.questionerType,
+            dependsOn: branch.dependsOn,
+            built: branch.questionerType !== null
+        }))
+    });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);
