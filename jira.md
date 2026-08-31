@@ -5103,6 +5103,43 @@ end.
 
 ---
 
+### QUIZ-140 · `forget` deletes nothing, because a NUL byte stands where a space should
+**Type:** Bug Fix | **Priority:** P1
+**Discovered by:** reading `answered-questions.js` while writing QUIZ-136's
+reassign on 2026-08-31
+
+`InMemoryAnsweredQuestions.forget` reads:
+
+```js
+if (key.startsWith(`${playerId} `)) map.delete(key);
+```
+
+The keys are built as `` `${playerId} ${questionerType}` ``, with a space. The
+literal in `forget` holds a NUL byte at that position instead, so no key ever
+matches and the method deletes nothing and reports no error.
+
+`server/src/answered-questions.js` is the only file in the repo with a NUL byte
+in it. The byte has been there since 9aa019c, the QUIZ-074 commit that created
+the file, so `forget` has never worked. Nothing has called it until now, which
+is why nobody noticed.
+
+**This blocks QUIZ-138.** Deleting an account calls `forget`, and a wipe that
+silently keeps every row is worse than no wipe at all: it is a promise the code
+does not keep.
+
+**Value alone:** the one method whose whole job is deleting a player's history
+starts doing it.
+
+**Acceptance Criteria:**
+- The separator in `forget` is a space, and `server/src/answered-questions.js`
+  holds no NUL byte
+- A test proves `forget` removes a player's answered questions, their wrong
+  answers and their graded count
+- A test proves it leaves another player's rows alone
+- The same separator bug is checked for, and absent, in `player-tier.js`
+
+---
+
 ### QUIZ-139 · Decide whether anything about a user is stored locally
 **Type:** Spike | **Priority:** P3
 **Depends on:** QUIZ-135
@@ -5269,3 +5306,4 @@ differently.
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |
+| QUIZ-140 | `forget` deletes nothing, because of a NUL byte separator | E1 Bug Fixes | P1 | No        |
