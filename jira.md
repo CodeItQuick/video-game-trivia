@@ -5229,6 +5229,33 @@ that the behaviour did not move.
 
 ---
 
+### QUIZ-141 · A rejected session reads as "failed to load the track"
+**Type:** Bug Fix | **Priority:** P2
+**Discovered by:** a wrong `AUTH0_AUDIENCE` on the server on 2026-08-31, which
+took a token-verification trace to find
+
+`RoleTrack.vue` catches every non-OK response from `/api/track` and shows
+"Failed to load the track." A 401 is not that. It means the sitting is
+authenticated with a token the server will not accept, and the player can fix it
+by logging in again, which the message never suggests.
+
+The same catch-all sits in `start-quiz.ts`, where a 401 reads as "Failed to
+start game. Please try again." Retrying cannot work: every retry sends the same
+rejected token, so the player loops.
+
+This cost an hour of debugging with full server access. A player has none.
+
+**Value alone:** a player whose session has gone stale is told to log in again
+instead of being told the server is broken.
+
+**Acceptance Criteria:**
+- A 401 from `/api/track` and from `/api/` says the session is no longer valid and offers logging in again
+- Every other failure keeps the message it has now
+- A logged-out player never sees the new message, because they have no session to renew
+- Frontend tests cover a 401 and a 500 on both paths
+
+---
+
 ### QUIZ-139 · Decide whether anything about a user is stored locally
 **Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-135
@@ -5436,3 +5463,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | Yes       |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
+| QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
