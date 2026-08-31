@@ -4980,6 +4980,29 @@ no setup can run mid-import.
 805 frontend tests (20 new) pass and the frontend build is clean. The SDK lands
 in its own 199 kB chunk, which is not fetched at all without a tenant.
 
+**Tenant configured 2026-08-31**, on `dev-hkd43ojwjcerte0c.us.auth0.com`: a SPA
+application, an API whose identifier is `https://dev-drills.vercel.app/api`, and
+login working end to end on both ports. Three things cost hours and are worth
+writing down.
+
+- **A `subject_type: client` grant does not authorize a browser login.** Auth0
+  splits client grants two ways, and the dashboard's *Machine To Machine
+  Applications* toggle creates the `client` kind, which covers client-credentials
+  only. `/authorize` for a user answers `Client ... is not authorized to access
+  resource server ...` until a `subject_type: user` grant exists, and no dashboard
+  control creates one. It has to be posted to `client-grants` through the
+  Management API. The misleading part is that a client-credentials token request
+  for the same audience succeeds the whole time.
+- **Creating an API auto-creates a `Dev Drills API (Test Application)` M2M app.**
+  That is what the Machine To Machine tab lists, so authorizing "the app" there
+  authorizes the wrong client and looks like it worked.
+- **`allow_offline_access` is off by default** and `auth.ts` sets
+  `useRefreshTokens: true`, so it had to be switched on or silent renewal would
+  have failed after the first token expired.
+
+The values live in `frontend/.env.local` and `server/.env.local`, both
+git-ignored. Vercel still has none of them; the deployed site is unconfigured.
+
 ---
 
 ### QUIZ-135 · Take the player id from the verified token
