@@ -3047,8 +3047,71 @@ After a quiz ends, the candidate should be able to copy a link to share their re
 
 ---
 
+### QUIZ-144 · Stop asking for a name at all
+**Type:** Feature | **Priority:** P2
+**Supersedes:** QUIZ-131
+
+Every visitor is asked for a name before their first question, and the name does
+nothing. `frontend/src/player-identity.ts` assigns a GUID on first visit, and
+every durable store is keyed to it: `answered_questions`, `player_tier`, and
+`results.player_id` since QUIZ-110. The name reaches exactly two places — the
+Game Over heading, and a `results.player_name` column nothing reads back.
+
+So the prompt buys nothing and costs a whole screen between the lobby and the
+first question. Removing it also means the app holds nothing about a person: a
+browser is a GUID, and clearing site data is still the way out.
+
+**QUIZ-131 shipped the day before this was filed** and made the prompt ask once
+and remember the answer. This deletes the prompt and the remembering. The
+smaller change was the wrong one: it optimised a screen that should not exist.
+
+**Value alone:** a visitor goes from the lobby to the first question with nothing
+in between, and the app stops keeping a name it never used.
+
+**Scope:**
+- Delete `frontend/src/features/player-setup/PlayerSetup.vue` and its step in
+  `GamePage.vue`, along with the `playersAdded` flag and the `currentPlayer` ref
+  that defaults to the string `'Jeff'`
+- `GameOver.vue` loses the name from its heading and loses QUIZ-131's
+  "Not <name>?" control
+- `GamePlay.vue` declares an `initialPlayer` prop it never renders; it goes too
+- `player-identity.ts` loses `playerName`, `rememberPlayerName` and
+  `forgetPlayerName`. `playerId` is untouched — it is the whole identity now
+- `delete-account.ts` drops its `forgetPlayerName()` call
+- `server/src/app.js`: `recordCompletion` writes `playerName: null`, and the
+  `playerOne` query param goes with its `|| "Evan"` default
+- `e2e/support/candidate.ts` stops filling "Your Name". Every spec routes
+  through that one helper, so the two callers in `journeys.spec.ts` that pass a
+  name just drop the argument
+- Delete `PlayerSetup.test.ts` and `GameOverName.test.ts`; trim the name cases
+  from `player-identity.test.ts`
+
+**One decision to make rather than assume.** Starting a sitting takes two calls
+today: `/api/` creates the session, then `/api/create-new-game?playerOne=` adds
+the player. With no name to collect, the second call carries no information.
+Folding it into `/api/` removes an endpoint, a round trip, and the entire
+failure mode QUIZ-099 was filed for — a session expiring between the two calls
+while the player typed. That is the recommendation, not the ruling: make the
+choice deliberately and record it here rather than leaving a nameless
+`create-new-game` behind.
+
+**`results.player_name` stays.** The column keeps its 101 rows of history and
+stops being written, so new rows are null. No migration, and QUIZ-029's
+`/api/results?playerName=` filter still works on the old data. Dropping it would
+destroy names on finished sittings to tidy a schema.
+
+**Acceptance Criteria:**
+- Clicking a quiz on the lobby goes straight to the first question
+- The Game Over screen reads "Assessment complete." and names nobody, logged in or not
+- `results.player_name` is null on new rows and unchanged on existing ones
+- No player name is written or read anywhere in `frontend/src` or `server/src`
+- Whether `/api/create-new-game` survives is decided, and the reason recorded here
+- The e2e suite passes with no name typed anywhere
+
+---
+
 ### QUIZ-033 · Allow candidate to enter their name and email before the quiz
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
 
 `PlayerSetup.vue` currently only collects a name. For HR use, a candidate email is needed to tie results to a real person across sessions.
 
@@ -3056,6 +3119,16 @@ After a quiz ends, the candidate should be able to copy a link to share their re
 - Player setup form collects `name` and `email` (email optional, validated if provided)
 - Both are stored in the session record and returned in the results payload
 - Email is displayed on the results page and in the HR dashboard list
+
+**Skipped 2026-08-31.** QUIZ-144 deletes `PlayerSetup.vue` and the name prompt
+with it, so this asks for the opposite of what the backlog now wants. It also
+predates two things that answered its actual purpose: E14 gives a player a real
+identity through Auth0, and QUIZ-110 keys a finished result to it, so tying
+results to a person across sessions no longer needs an email typed into a form.
+
+**Reopen it** if a licensing buyer needs a candidate identified by an address
+they supply rather than by an account they hold — which is E7's problem, not the
+candidate flow's.
 
 ---
 
@@ -3263,9 +3336,16 @@ The client-side timer (QUIZ-031) can be bypassed by pausing execution or submitt
 `UserProfile.vue` currently displays entirely mocked hardcoded values. It needs to load real historical data for a player by email or persistent player ID.
 
 **Acceptance Criteria:**
-- If a player email is stored in `localStorage` (set after QUIZ-033), the profile page fetches that player's historical sessions from a new `GET /api/player/:email/history` endpoint
+- ~~If a player email is stored in `localStorage` (set after QUIZ-033), the profile page fetches that player's historical sessions from a new `GET /api/player/:email/history` endpoint~~
+- The profile page fetches this player's finished sittings by their `player_id`, which is the browser GUID or the Auth0 subject
 - Displays: total quizzes taken, average accuracy per quiz type, MMR trend over time (line chart), best and worst topics across all sessions
 - The mock data refs are removed
+
+**Amended 2026-08-31.** The first criterion named an email that will never be
+collected: QUIZ-033 is skipped and QUIZ-144 removes the prompt entirely. It was
+also written before the identity existed. `results.player_id` has carried the
+player since QUIZ-110 and `findAll` already filters on it, so the history this
+page needs is a query away and needs no new endpoint keyed by an address.
 
 ---
 
@@ -5449,7 +5529,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-030 | Add quiz selection description / preview | E6 Candidate UX | P1 | No        |
 | QUIZ-031 | Show a per-question timer | E6 Candidate UX | P1 | No        |
 | QUIZ-032 | Add shareable results link on Game Over screen | E6 Candidate UX | P0 | No        |
-| QUIZ-033 | Collect candidate name and email before quiz | E6 Candidate UX | P1 | No        |
+| QUIZ-033 | Collect candidate name and email before quiz | E6 Candidate UX | P1 | Skipped   |
 | QUIZ-034 | Prevent back-navigation and refresh mid-quiz | E6 Candidate UX | P2 | No        |
 | QUIZ-035 | Implement simple API key authentication for HR endpoints | E7 HR Dashboard | P0 | No        |
 | QUIZ-036 | Build HR results dashboard page | E7 HR Dashboard | P1 | No        |
@@ -5560,3 +5640,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
+| QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | No        |
