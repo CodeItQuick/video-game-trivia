@@ -4782,7 +4782,7 @@ QUIZ-139 is where a local `users` table is decided, if one is ever owed.
 ---
 
 ### QUIZ-131 · Ask for a name once, and keep it
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 
 `frontend/src/features/player-setup/PlayerSetup.vue` renders before every
 sitting, on every quiz and on the lobby. A returning player types the same name
@@ -4800,6 +4800,21 @@ window that refuses to remember asks again, which is the behaviour today.
 - `PlayerSetup` renders only when no name is stored, and the sitting starts straight away when one is
 - A control on the Game Over screen clears the stored name, so a shared browser can change hands
 - Frontend tests cover a first visit, a second visit, and storage that throws
+
+**Shipped:** 2026-08-31. `playerName`, `rememberPlayerName` and
+`forgetPlayerName` sit beside `playerId` in `frontend/src/player-identity.ts`,
+under `quiz.playerName` and behind the same try/catch. `PlayerSetup.vue` starts
+the sitting on a stored name from `onMounted` and renders no form; a request
+that fails there falls back to the form, because the name is not what failed.
+`GameOver.vue` carries a "Not <name>?" control that forgets the name and
+restarts.
+
+**One thing the ticket did not predict.** The existing `PlayerSetup` spec
+cleared no storage, because nothing in the component wrote any. Twelve of its
+tests failed the moment one of them stored a name for the next. The file now
+clears storage around every test. The tests were wrong, not the behaviour.
+
+780 frontend tests pass and the frontend build is clean.
 
 ---
 
@@ -5128,7 +5143,7 @@ differently.
 | QUIZ-128 | Sharpen the branch rating with accuracy, not the tier alone | E13 Role Tracks | P3 | Yes       |
 | QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | Yes       |
 | QUIZ-130 | `npm run build` in `domain` fails on stale citations | E2 Tech Debt | P2 | No        |
-| QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | No        |
+| QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | Yes       |
 | QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | No        |
 | QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | No        |
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | No        |
