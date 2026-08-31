@@ -2,11 +2,11 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** merge `sleak/frontend-audit` into `main`. E14, QUIZ-110 and the deploy fixes are verified on the preview and none of it is on production, which still serves a build from before any of this.
+**Next:** QUIZ-142, the unapplied migration that lost every result silently. It is P1 because the failure mode is data loss that looks like a healthy app, and the same fallback will hide the next schema drift too.
 
-**Then:** QUIZ-086, the expiring certification, unblocked by QUIZ-110.
+**Then:** QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110 whenever those two are done.
 
-**On the radar:** QUIZ-141 and QUIZ-142 both came out of this session's debugging and are the two worth doing next. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. Each new preview branch needs its alias added to the Auth0 callback lists.
+**On the radar:** E14 shipped to production on 2026-08-31 via PR #18 and login works there. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. Every new preview branch needs its alias added to the Auth0 callback lists.
 
 **Not doing:** CI (QUIZ-044, skipped). A `users` table (QUIZ-139, decided against, with the conditions that would reopen it).
 
