@@ -74,7 +74,6 @@ describe('GET /api/track ratings', () => {
         const start = JSON.parse((await app.inject({
             method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`
         })).body);
-        await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${start.sessionId}&playerOne=Evan` });
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
         await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=1` });
     };

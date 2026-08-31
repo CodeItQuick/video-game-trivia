@@ -14,19 +14,10 @@ vi.mock('../../src/features/lobby/GameLobby.vue', () => ({
   },
 }));
 
-vi.mock('../../src/features/player-setup/PlayerSetup.vue', () => ({
-  default: {
-    name: 'PlayerSetup',
-    props: ['gameInstance', 'sessionId', 'hostAddress', 'questionerType'],
-    emits: ['playersAdded'],
-    template: '<div data-testid="player-setup" />',
-  },
-}));
-
 vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
   default: {
     name: 'GamePlay',
-    props: ['initialPlayer', 'sessionId', 'hostAddress', 'questionerType'],
+    props: ['sessionId', 'hostAddress', 'questionerType'],
     emits: ['gameOver'],
     template: '<div data-testid="game-play" />',
   },
@@ -35,7 +26,7 @@ vi.mock('../../src/features/gameplay/GamePlay.vue', () => ({
 vi.mock('../../src/features/game-over/GameOver.vue', () => ({
   default: {
     name: 'GameOver',
-    props: ['currentPlayer', 'finalMmr', 'sessionId', 'hostAddress', 'questionerType'],
+    props: ['finalMmr', 'sessionId', 'hostAddress', 'questionerType'],
     emits: ['restart'],
     template: '<div data-testid="game-over" />',
   },
@@ -72,11 +63,6 @@ describe('Main - initial state', () => {
     expect(wrapper.findComponent({ name: 'GameLobby' }).exists()).toBe(true);
   });
 
-  it('does not show PlayerSetup on first render', () => {
-    const wrapper = mountMain();
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).exists()).toBe(false);
-  });
-
   it('does not show GamePlay on first render', () => {
     const wrapper = mountMain();
     expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(false);
@@ -89,89 +75,50 @@ describe('Main - initial state', () => {
 });
 
 // ---------------------------------------------------------------------------
-// GameLobby emits gameCreated  =>  PlayerSetup
+// GameLobby emits gameCreated  =>  GamePlay. QUIZ-144 removed the name screen
+// that used to sit between them.
 // ---------------------------------------------------------------------------
 
-describe('Main - game created transitions to PlayerSetup', () => {
-  it('hides GameLobby and shows PlayerSetup after gameCreated fires', async () => {
+describe('Main - game created goes straight to GamePlay', () => {
+  it('hides GameLobby and shows GamePlay after gameCreated fires', async () => {
     const wrapper = mountMain();
     await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GameLobby' }).exists()).toBe(false);
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).exists()).toBe(true);
-  });
-
-  it('passes the sessionId from gameCreated down to PlayerSetup', async () => {
-    const wrapper = mountMain();
-    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
-    await flushPromises();
-
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).props('sessionId')).toBe('session-42');
-  });
-
-  it('passes questionerType developer down to PlayerSetup', async () => {
-    const wrapper = mountMain();
-    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
-    await flushPromises();
-
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).props('questionerType')).toBe('developer');
-  });
-
-  it('passes questionerType mbti down to PlayerSetup', async () => {
-    const wrapper = mountMain();
-    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-99', 'mbti');
-    await flushPromises();
-
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).props('questionerType')).toBe('mbti');
-  });
-});
-
-// ---------------------------------------------------------------------------
-// PlayerSetup emits playersAdded  =>  GamePlay
-// ---------------------------------------------------------------------------
-
-describe('Main - players added transitions to GamePlay', () => {
-  const advanceToPlayerSetup = async (wrapper: ReturnType<typeof mountMain>) => {
-    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
-    await flushPromises();
-  };
-
-  it('hides PlayerSetup and shows GamePlay after playersAdded fires', async () => {
-    const wrapper = mountMain();
-    await advanceToPlayerSetup(wrapper);
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
-    await flushPromises();
-
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).exists()).toBe(false);
     expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(true);
   });
 
-  it('passes the player name to GamePlay as initialPlayer', async () => {
+  it('asks for nothing in between, because nothing is collected', async () => {
     const wrapper = mountMain();
-    await advanceToPlayerSetup(wrapper);
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
+    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'GamePlay' }).props('initialPlayer')).toBe('Alice');
+    expect(wrapper.find('form').exists()).toBe(false);
   });
 
-  it('passes the sessionId through to GamePlay', async () => {
+  it('passes the sessionId from gameCreated down to GamePlay', async () => {
     const wrapper = mountMain();
-    await advanceToPlayerSetup(wrapper);
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
+    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-42');
   });
 
-  it('passes the questionerType through to GamePlay', async () => {
+  it('passes questionerType developer down to GamePlay', async () => {
     const wrapper = mountMain();
-    await advanceToPlayerSetup(wrapper);
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
+    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('developer');
+  });
+
+  it('passes questionerType mbti down to GamePlay', async () => {
+    const wrapper = mountMain();
+    await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-99', 'mbti');
+    await flushPromises();
+
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('mbti');
   });
 });
 
@@ -183,33 +130,22 @@ describe('Main - game over transitions to GameOver', () => {
   const advanceToGamePlay = async (wrapper: ReturnType<typeof mountMain>) => {
     await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
-    await flushPromises();
   };
 
   it('hides GamePlay and shows GameOver after gameOver fires', async () => {
     const wrapper = mountMain();
     await advanceToGamePlay(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GamePlay' }).exists()).toBe(false);
     expect(wrapper.findComponent({ name: 'GameOver' }).exists()).toBe(true);
   });
 
-  it('passes the winner name to GameOver as currentPlayer', async () => {
-    const wrapper = mountMain();
-    await advanceToGamePlay(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
-    await flushPromises();
-
-    expect(wrapper.findComponent({ name: 'GameOver' }).props('currentPlayer')).toBe('Alice');
-  });
-
   it('passes the final MMR to GameOver as finalMmr', async () => {
     const wrapper = mountMain();
     await advanceToGamePlay(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GameOver' }).props('finalMmr')).toBe(3500);
@@ -218,7 +154,7 @@ describe('Main - game over transitions to GameOver', () => {
   it('passes the sessionId through to GameOver', async () => {
     const wrapper = mountMain();
     await advanceToGamePlay(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GameOver' }).props('sessionId')).toBe('session-42');
@@ -227,7 +163,7 @@ describe('Main - game over transitions to GameOver', () => {
   it('passes the questionerType through to GameOver', async () => {
     const wrapper = mountMain();
     await advanceToGamePlay(wrapper);
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
     await flushPromises();
 
     expect(wrapper.findComponent({ name: 'GameOver' }).props('questionerType')).toBe('developer');
@@ -242,9 +178,7 @@ describe('Main - restart returns to GameLobby', () => {
   const advanceToGameOver = async (wrapper: ReturnType<typeof mountMain>) => {
     await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-42', 'developer');
     await flushPromises();
-    await wrapper.findComponent({ name: 'PlayerSetup' }).vm.$emit('playersAdded', 'Alice');
-    await flushPromises();
-    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 'Alice', 3500);
+    await wrapper.findComponent({ name: 'GamePlay' }).vm.$emit('gameOver', 3500);
     await flushPromises();
   };
 
@@ -284,8 +218,8 @@ describe('Main - restart returns to GameLobby', () => {
     await wrapper.findComponent({ name: 'GameLobby' }).vm.$emit('gameCreated', 'session-2', 'mbti');
     await flushPromises();
 
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).props('sessionId')).toBe('session-2');
-    expect(wrapper.findComponent({ name: 'PlayerSetup' }).props('questionerType')).toBe('mbti');
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props('sessionId')).toBe('session-2');
+    expect(wrapper.findComponent({ name: 'GamePlay' }).props('questionerType')).toBe('mbti');
   });
 });
 

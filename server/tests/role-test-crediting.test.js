@@ -32,7 +32,6 @@ async function sitRoleTest(playerId, count = 10) {
     if (!body.gameInstanceMade) return body;
 
     const { sessionId } = body;
-    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
     const asked = [];
     for (let answeredSoFar = 0; answeredSoFar < count; answeredSoFar++) {
@@ -155,7 +154,6 @@ describe('a single-bank sitting is unchanged', () => {
             url: `/api/?questioner_type=security&player_id=${player}`,
         });
         const { sessionId } = JSON.parse(start.body);
-        await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
         await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
         await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
 
@@ -179,7 +177,6 @@ describe('a finished sitting', () => {
             url: `/api/?questioner_type=security&player_id=${player}`,
         });
         const { sessionId } = JSON.parse(start.body);
-        await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
         for (let asked = 0; asked < 30; asked++) {
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             const res = await app.inject({

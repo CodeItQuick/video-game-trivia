@@ -7,7 +7,7 @@ import { readyApp } from './support/app.js';
 // instances agree about, the way one database does in production.
 
 describe('a session served by a second instance', () => {
-    it('accepts the name submitted against an instance that never made the session', async () => {
+    it('asks a question against an instance that never made the session', async () => {
         const first = await readyApp();
         const start = await first.fastify.inject({ method: 'GET', url: '/api/' });
         const { sessionId } = JSON.parse(start.body);
@@ -15,20 +15,22 @@ describe('a session served by a second instance', () => {
         const second = await readyApp();
         expect(second.sessionStore.get(sessionId)).toBeUndefined();
 
-        const named = await second.fastify.inject({
+        // QUIZ-144 removed the second call that used to carry the player's
+        // name, so the first request a new instance sees is this one. The
+        // snapshot still has to carry the session, and the player added with it.
+        const asked = await second.fastify.inject({
             method: 'GET',
-            url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan`
+            url: `/api/ask-question?session_id=${sessionId}`
         });
 
-        expect(named.statusCode).toBe(200);
-        expect(JSON.parse(named.body)).toEqual({ newGameCreated: true });
+        expect(asked.statusCode).toBe(200);
+        expect(JSON.parse(asked.body).question).toBeTruthy();
     });
 
     it('carries the score into a third instance mid-quiz', async () => {
         const first = await readyApp();
         const start = await first.fastify.inject({ method: 'GET', url: '/api/' });
         const { sessionId } = JSON.parse(start.body);
-        await first.fastify.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
         const second = await readyApp();
         await second.fastify.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });

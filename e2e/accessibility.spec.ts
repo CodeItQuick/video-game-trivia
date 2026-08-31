@@ -15,6 +15,10 @@ test.describe('reduced motion', () => {
         // not reach the context here, and matchMedia stayed false.
         await page.emulateMedia({ reducedMotion: 'reduce' });
         await page.goto('/');
+        // The app mounts behind installAuth0, which dynamically imports the
+        // Auth0 SDK when a tenant is configured, so the lobby is not in the DOM
+        // when `load` fires. Without this the probe reads a null element.
+        await expect(page.locator('.quiz-card__cta').first()).toBeVisible();
         const probe = await page.evaluate(() => ({
             mediaMatches: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
             cardCta: getComputedStyle(document.querySelector('.quiz-card__cta')!).transitionDuration,

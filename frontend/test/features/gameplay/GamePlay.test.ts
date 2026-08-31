@@ -22,18 +22,16 @@ vi.mock('../../../src/components/ButtonGroup.vue', () => ({
 const PLAYER = 'Alice';
 
 interface MountOptions {
-  initialPlayer?: string;
   sessionId?: string;
   hostAddress?: string;
   questionerType?: 'developer' | 'mbti';
 }
 
 const gameplayProps = ({
-  initialPlayer = PLAYER,
   sessionId = SESSION,
   hostAddress = HOST,
   questionerType = 'developer',
-}: MountOptions = {}) => ({ initialPlayer, sessionId, hostAddress, questionerType });
+}: MountOptions = {}) => ({ sessionId, hostAddress, questionerType });
 
 const mountGamePlay = (options: MountOptions = {}) =>
   mount(GamePlay, { props: gameplayProps(options) });
@@ -375,15 +373,14 @@ describe('GamePlay – gameOver event', () => {
     expect(wrapper.emitted('gameOver')).toBeTruthy();
   });
 
-  it('emits gameOver with the player name from the backend', async () => {
-    const wrapper = await mountAndAnswerWithGameOver({ currentPlayer: 'Alice' });
-    const [winner] = wrapper.emitted('gameOver')![0] as [string, number];
-    expect(winner).toBe('Alice');
+  it('emits gameOver carrying the MMR alone, since there is no name', async () => {
+    const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
+    expect(wrapper.emitted('gameOver')![0]).toEqual([3500]);
   });
 
   it('emits gameOver with the final MMR from the backend', async () => {
     const wrapper = await mountAndAnswerWithGameOver({ currentPlayerMMR: 3500 });
-    const [, finalMMR] = wrapper.emitted('gameOver')![0] as [string, number];
+    const [finalMMR] = wrapper.emitted('gameOver')![0] as [number];
     expect(finalMMR).toBe(3500);
   });
 

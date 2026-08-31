@@ -75,6 +75,15 @@ const histogram = createScoreHistogram({ logger: fastify.log });
 // caller typed, and an account would be addressable by anyone who guessed it.
 const tokens = createTokenVerifier();
 
+/**
+ * What the domain calls the one player in a sitting. QUIZ-144.
+ *
+ * `Game.add` needs a name and nothing reads this one: the Game Over screen
+ * names nobody, and `results.player_name` is written null. It exists so the
+ * domain keeps its shape without a name being asked for.
+ */
+const UNNAMED_PLAYER = 'player';
+
 // How many recorded plays a quiz needs before a percentile means anything.
 // Below it the screen shows the raw score and says so.
 const COHORT_MIN_PLAYS = Number(process.env.COHORT_MIN_PLAYS) || 20;
@@ -123,7 +132,9 @@ async function recordCompletion(sessionId, session) {
     await results.save({
         sessionId,
         questionerType: session.questionerType,
-        playerName: session.game.currentPlayer()?.name ?? null,
+        // QUIZ-144. Nothing collects a name any more, so nothing is stored.
+        // The column and its existing rows stay: they are history.
+        playerName: null,
         // QUIZ-110. The id was already in hand and was not written, so two
         // sittings by the same person were two unrelated rows.
         playerId: session.playerId ?? null,
@@ -285,6 +296,11 @@ fastify.get('/api/', async function (request, reply) {
 
     const session = store.create(sessionId, questionerType, questioner);
     session.playerId = playerId;
+    // QUIZ-144. The sitting used to be started in two calls, the second one
+    // carrying the name the player typed. With no name to carry it carried
+    // nothing, so it is gone and the player is added here. That also closes
+    // QUIZ-099's race: the session can no longer expire between the two.
+    session.game.add(UNNAMED_PLAYER);
     await persist(sessionId, session);
     reply.send({
         gameInstanceMade: true,
@@ -472,15 +488,6 @@ fastify.get('/api/end-turn', async function (request, reply) {
         currentPlayerCoins: currentPlayer?.correctAnswers || 0,
         currentPlayerMMR: currentPlayer?.mmr || 2000
     })
-})
-fastify.get('/api/create-new-game', async function (request, reply) {
-    const playerOne = request.query?.playerOne || "Evan";
-    const session = await requireSession(request, reply);
-    if (!session) return;
-
-    session.game.add(playerOne);
-    await persist(request.query.session_id, session);
-    reply.send({newGameCreated: true})
 })
 fastify.get('/api/ask-question', async function (request, reply) {
     const session = await requireSession(request, reply);

@@ -2,11 +2,11 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** redeploy and check login on the deployed site. The five Auth0 variables were set on Production and Preview on 2026-08-31, and `VITE_` values are read at build time, so only a build after that point carries them.
+**Next:** QUIZ-142, the unapplied migration that lost every result silently. It is P1 because the failure mode is data loss that looks like a healthy app, and the same fallback will hide the next schema drift too.
 
-**Then:** QUIZ-086, the expiring certification, unblocked by QUIZ-110.
+**Then:** QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110 whenever those two are done.
 
-**On the radar:** preview deployments get a per-deployment URL that is not in the Auth0 callback list, so login there fails until it is added or accepted as production-only. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. QUIZ-142 is the reason results were silently lost; QUIZ-141 is why a 401 reads as a broken server.
+**On the radar:** E14 shipped to production on 2026-08-31 via PR #18 and login works there. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. Every new preview branch needs its alias added to the Auth0 callback lists.
 
 **Not doing:** CI (QUIZ-044, skipped). A `users` table (QUIZ-139, decided against, with the conditions that would reopen it).
 
