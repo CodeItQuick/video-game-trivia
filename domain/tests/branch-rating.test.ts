@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { branchRating, TOP_LEVEL, UNPLAYED } from '../src/branch-rating.js';
+import { branchRating, levelHistogram, TOP_LEVEL, UNPLAYED } from '../src/branch-rating.js';
 
 describe('branchRating', () => {
     it('rates the easy tier as the first rung', () => {
@@ -35,5 +35,23 @@ describe('branchRating', () => {
         const levels = (['easy', 'medium', 'hard', 'extreme'] as const).map(tier => branchRating(tier).level);
 
         expect(levels).toEqual([1, 2, 3, 4]);
+    });
+});
+
+describe('levelHistogram', () => {
+    it('restates a count of players per tier as a count per rung', () => {
+        expect(levelHistogram({ easy: 3, hard: 1 })).toEqual({ 1: 3, 3: 1 });
+    });
+
+    it('counts nobody for a cohort nobody is in', () => {
+        expect(levelHistogram({})).toEqual({});
+    });
+
+    it('drops a tier it does not recognise rather than counting it at the bottom rung', () => {
+        expect(levelHistogram({ easy: 2, impossible: 9 })).toEqual({ 1: 2 });
+    });
+
+    it('sums two tiers that share a rung, which no bank does today but the shape allows', () => {
+        expect(levelHistogram({ easy: 2 })[1]).toBe(2);
     });
 });

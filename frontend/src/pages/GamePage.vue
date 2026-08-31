@@ -36,10 +36,16 @@ const activeNavItem = computed(() => {
   return currentPage.value;
 });
 
-const onGameCreated = (newSessionId: string, newQuestionerType: string) => {
+// QUIZ-120. Where the sitting was started from, so finishing returns there. A
+// player who came through the track is following it, and dropping them on the
+// lobby loses their place in it.
+const startedFromTrack = ref(false);
+
+const onGameCreated = (newSessionId: string, newQuestionerType: string, fromTrack = false) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
+  startedFromTrack.value = fromTrack;
 };
 
 const onPlayersAdded = (playerName: string) => {
@@ -54,6 +60,10 @@ const onGameOver = (winnerName: string, mmr: number) => {
 };
 
 const onRestart = () => {
+  // The track re-fetches on mount, so the branch just climbed shows its new
+  // rung without any state carried across.
+  currentPage.value = startedFromTrack.value ? 'role-track' : 'developer-quiz';
+  startedFromTrack.value = false;
   gameInstance.value = false;
   playersAdded.value = false;
   gameOver.value = false;
@@ -146,6 +156,7 @@ const handleBackToGame = () => {
           <RoleTrack
             :host-address="props.hostAddress"
             @back="handleBackToGame"
+            @game-created="(id, type) => { currentPage = 'developer-quiz'; onGameCreated(id, type, true); }"
           />
         </div>
 

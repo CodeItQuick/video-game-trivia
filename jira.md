@@ -4342,7 +4342,7 @@ clean.
 ---
 
 ### QUIZ-120 · Start a quiz from a track node and come back to the track
-**Type:** Feature | **Priority:** P1 | **Status:** Open
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-119
 
@@ -4364,10 +4364,27 @@ thing they play.
 - The lobby route into the same quiz is unchanged
 - An e2e test walks lobby to track to node to finish and back to the track
 
+**Shipped:** 2026-08-30. A built node carries its own start button, which reads
+"Start this branch" or "Climb this branch" depending on whether the player has
+sat it. `GamePage.vue` remembers where the sitting was started from, so
+`onRestart` returns to the track rather than to the lobby, and the track
+re-fetches on mount, which is what shows the new rung with no state carried
+across.
+
+The start call moved to `frontend/src/start-quiz.ts` rather than being copied.
+The lobby and the track now share one set of messages for the three refusals —
+`bankExhausted`, `tooFewQuestions`, and a request that did not land. A refusal
+on the track leaves the track on screen with a banner above it, rather than
+replacing it with an error page.
+
+`e2e/role-track.spec.ts` walks lobby to track to node, plays DSA to the results
+screen, and asserts the return lands on the track with that branch no longer
+reading "Not started". 209 server and 751 frontend tests pass.
+
 ---
 
 ### QUIZ-121 · Give each quiz a sentence saying what it measures
-**Type:** Content | **Priority:** P2 | **Status:** Open
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-118
 
@@ -4389,10 +4406,23 @@ scope.
 - `RoleTrack.vue` shows it on every built node
 - QUIZ-030 is cross-referenced from this ticket and from its own
 
+**Shipped:** 2026-08-30. `description` is on `QuizDefinition` and filled for all
+fifteen entries, the three hidden ones included. Every sentence starts with
+"Measures" or "Maps" and names what the score is for rather than restating the
+topic; the three Likert surveys say outright that there is no right answer, so a
+survey cannot be read as a test. `RoleTrack.vue` shows it on every built node,
+looked up by `questionerType`.
+
+`frontend/test/quiz-registry/description.test.ts` holds the rules: present,
+one sentence, distinct across quizzes, and the survey caveat. QUIZ-030 asked for
+this same field to render a lobby preview card and now has rendering work only.
+
+751 frontend tests pass and the frontend build is clean.
+
 ---
 
 ### QUIZ-122 · Roll the branches up into one Backend Developer rating
-**Type:** Feature | **Priority:** P2 | **Status:** Open
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-119
 
@@ -4411,10 +4441,24 @@ employer asks for.
 - Coverage is shown beside it, in the form "7 of 13 branches attempted"
 - A test asserts the score does not rise when an unplayed branch is added to the track
 
+**Shipped:** 2026-08-30. `domain/src/track-rating.ts` rolls the branch rungs up
+into one score out of 100, and `GET /api/track` returns it beside the branches.
+The header shows it with the coverage on the same line, so it cannot be read as
+mastery of branches nobody sat.
+
+Two decisions worth recording. A branch with no bank is left out of the
+denominator entirely, because a player cannot be marked down for a quiz that
+does not exist yet — the roll-up over the Backend Developer track is therefore
+out of nine, not thirteen. An unplayed branch that does have a bank counts as a
+zero, so the score falls when the role grows a branch nobody has sat, which a
+test pins.
+
+312 domain and 213 server tests pass.
+
 ---
 
 ### QUIZ-123 · Put a cohort percentile beside each branch rating
-**Type:** Feature | **Priority:** P3 | **Status:** Open
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-119
 
@@ -4429,6 +4473,21 @@ this does not wait on QUIZ-110.
 - A branch with at least `COHORT_MIN_PLAYS` plays shows a percentile, and one below the threshold shows nothing rather than a null
 - `cohortRank` is reused and not reimplemented
 - The percentile comes from the same histogram `Statistics.vue` already reads
+
+**Shipped:** 2026-08-30. `cohortRank` is reused unchanged. What it ranks is new:
+`player_tier` already holds one row per player per quiz, so grouping it by tier
+is the cohort, and `distributionsFor` reads every branch's distribution in one
+query. No player leaves the store with it, the same way `score_histogram` is
+deliberately anonymous, so this did not wait on QUIZ-110.
+
+`levelHistogram` in `branch-rating.ts` restates a count of players per tier as a
+count per rung, and drops a tier it does not recognise rather than counting it
+at the bottom, which would pad the cohort with plays that beat nobody. Below
+`COHORT_MIN_PLAYS`, twenty by default, the node shows nothing rather than a
+null. A tie still counts as beaten by nobody, so a rung everyone holds reads as
+0 — a server test pins that.
+
+312 domain, 213 server and 753 frontend tests pass.
 
 ---
 
@@ -4680,10 +4739,10 @@ exists so that choice is made deliberately rather than by whoever needs a link f
 | QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-118 | Draw the Backend Developer track as a readable page | E13 Role Tracks | P1 | Yes       |
 | QUIZ-119 | Put the tier a player reached on every branch node | E13 Role Tracks | P1 | Yes       |
-| QUIZ-120 | Start a quiz from a track node and come back to it | E13 Role Tracks | P1 | No        |
-| QUIZ-121 | Give each quiz a sentence saying what it measures | E13 Role Tracks | P2 | No        |
-| QUIZ-122 | Roll the branches up into one Backend Developer rating | E13 Role Tracks | P2 | No        |
-| QUIZ-123 | Put a cohort percentile beside each branch rating | E13 Role Tracks | P3 | No        |
+| QUIZ-120 | Start a quiz from a track node and come back to it | E13 Role Tracks | P1 | Yes       |
+| QUIZ-121 | Give each quiz a sentence saying what it measures | E13 Role Tracks | P2 | Yes       |
+| QUIZ-122 | Roll the branches up into one Backend Developer rating | E13 Role Tracks | P2 | Yes       |
+| QUIZ-123 | Put a cohort percentile beside each branch rating | E13 Role Tracks | P3 | Yes       |
 | QUIZ-124 | Author the Databases and SQL bank | E13 Role Tracks | P2 | No        |
 | QUIZ-125 | Author the APIs and HTTP bank | E13 Role Tracks | P2 | No        |
 | QUIZ-126 | Author the Concurrency bank | E13 Role Tracks | P3 | No        |

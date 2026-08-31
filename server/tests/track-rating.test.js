@@ -7,7 +7,7 @@ import { readyApp } from './support/app.js';
  * reads it back, in one query rather than one per branch.
  */
 const require = createRequire(import.meta.url);
-const { InMemoryPlayerTier, PostgresPlayerTier } = require('../src/player-tier');
+const { InMemoryPlayerTier, PostgresPlayerTier, createPlayerTier } = require('../src/player-tier');
 
 const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
@@ -107,6 +107,69 @@ describe('GET /api/track ratings', () => {
 
         expect(find(branches, 'databases').rating).toBeNull();
         expect(find(branches, 'databases').built).toBe(false);
+    });
+
+    it('rolls the branches up into one score for the role', async () => {
+        const body = JSON.parse((await app.inject({
+            method: 'GET', url: '/api/track?player_id=stranger'
+        })).body);
+
+        // Nine branches carry a bank; the four without one are not rateable.
+        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 9 });
+    });
+
+    it('raises the role score when a branch is climbed', async () => {
+        await sit('climber', 'dsa');
+
+        const body = JSON.parse((await app.inject({
+            method: 'GET', url: '/api/track?player_id=climber'
+        })).body);
+
+        expect(body.rating.score).toBeGreaterThan(0);
+        expect(body.rating.attempted).toBe(1);
+    });
+
+    it('withholds a percentile until the cohort is big enough to mean anything', async () => {
+        await sit('lonely', 'dsa');
+
+        const branches = await branchesFor('?player_id=lonely');
+
+        expect(find(branches, 'dsa').cohort.percentile).toBeNull();
+        expect(find(branches, 'dsa').cohort.plays).toBeGreaterThan(0);
+    });
+
+    it('ranks a branch against the tiers other players reached, once there are enough', async () => {
+        // The app holds the shared in-memory store when DATABASE_URL is unset,
+        // so seeding it here is seeding the cohort the route reads.
+        const cohort = createPlayerTier({ logger: { error: () => {} } });
+        for (let player = 0; player < 25; player++) {
+            await cohort.record(`crowd-${player}`, 'security', 'easy');
+        }
+        await cohort.record('the-best', 'security', 'extreme');
+
+        const branches = await branchesFor('?player_id=the-best');
+
+        expect(find(branches, 'security').cohort.plays).toBeGreaterThanOrEqual(26);
+        // Staff beats every one of the twenty-five at Junior, and ties nobody.
+        expect(find(branches, 'security').cohort.percentile).toBeGreaterThanOrEqual(95);
+    });
+
+    it('counts a tie as beaten by nobody, so a common rung is not an achievement', async () => {
+        const cohort = createPlayerTier({ logger: { error: () => {} } });
+        for (let player = 0; player < 25; player++) {
+            await cohort.record(`herd-${player}`, 'agile', 'easy');
+        }
+        await cohort.record('one-of-the-herd', 'agile', 'easy');
+
+        const branches = await branchesFor('?player_id=one-of-the-herd');
+
+        expect(find(branches, 'agile').cohort.percentile).toBe(0);
+    });
+
+    it('puts no cohort on a branch with no bank', async () => {
+        const branches = await branchesFor('?player_id=stranger');
+
+        expect(find(branches, 'databases').cohort).toBeNull();
     });
 
     it('rates every built branch as not started when no player is named', async () => {

@@ -5,6 +5,7 @@ import LeadershipStatistics from './Statistics.vue';
 export const leadershipQuizDefinition: QuizDefinition = {
   id: 'leadership',
   label: 'Leadership & Communication Style',
+  description: 'Maps how you lead across four dimensions. There is no score and no right answer.',
   emoji: '🧭',
   buttonColor: 'bg-amber-600 hover:bg-amber-700 focus:bg-amber-700',
   totalQuestions: 24,

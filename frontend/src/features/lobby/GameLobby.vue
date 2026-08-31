@@ -110,7 +110,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { isNewlyReleased, playableQuizzes } from '../../quiz-registry/quiz-registry';
-import { lastVisit, playerId, recordVisit } from '../../player-identity';
+import { lastVisit, recordVisit } from '../../player-identity';
+import { startQuiz } from '../../start-quiz';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -188,33 +189,9 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   error.value = null;
   loadingQuizId.value = quizId;
   try {
-    // The player id is what makes a second sitting new questions rather than a
-    // rerun. QUIZ-074.
-    const drafted = picked.value[quizId] ?? [];
-    const tags = drafted.length ? `&tags=${drafted.map(encodeURIComponent).join(',')}` : '';
-    const response = await fetch(
-      `${props.hostAddress}/api/?questioner_type=${questionerType}&player_id=${playerId()}${tags}`,
-    );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
-    const gameInstanceResponse = await response.json();
-
-    if (gameInstanceResponse?.bankExhausted) {
-      error.value = 'You have answered every question in this quiz. Try another one.';
-      return;
-    }
-
-    // QUIZ-078. The picks are the problem, not the bank, so the message asks
-    // for a different pick rather than a different quiz.
-    if (gameInstanceResponse?.tooFewQuestions) {
-      error.value = 'Those topics do not hold enough questions for a full sitting. Pick another one.';
-      return;
-    }
-
-    if (gameInstanceResponse?.gameInstanceMade && gameInstanceResponse?.sessionId) {
-      emit('gameCreated', gameInstanceResponse.sessionId, questionerType);
-    }
-  } catch {
-    error.value = 'Failed to start game. Please try again.';
+    const started = await startQuiz(props.hostAddress, questionerType, picked.value[quizId] ?? []);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
+    else error.value = started.error;
   } finally {
     loadingQuizId.value = null;
   }

@@ -3,6 +3,7 @@ import { mount, flushPromises } from '@vue/test-utils';
 import RoleTrack from '../../../src/features/role-track/RoleTrack.vue';
 import { HOST } from '../../support/api';
 import { mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
+import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
 
 /**
  * QUIZ-118. The page draws the role graph the server sends. It computes only
@@ -18,6 +19,7 @@ const branch = (
   questionerType: string | null,
   dependsOn: string[] = [],
   reached = UNPLAYED,
+  cohort: { plays: number; percentile: number | null; threshold: number } | null = null,
 ) => ({
   id,
   label,
@@ -25,16 +27,20 @@ const branch = (
   dependsOn,
   built: questionerType !== null,
   rating: questionerType === null ? null : reached,
+  cohort: questionerType === null ? null : cohort,
 });
 
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
+  rating: { score: 25, attempted: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard')),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard'),
+      { plays: 40, percentile: 82, threshold: 20 }),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
-    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases']),
+    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED,
+      { plays: 4, percentile: null, threshold: 20 }),
   ],
 };
 
@@ -137,6 +143,87 @@ describe('RoleTrack', () => {
     const text = wrapper.find('#branch-databases').text();
     expect(text).toContain('No bank yet');
     expect(text).not.toContain('Not started');
+  });
+
+  it('starts the branch quiz and hands the sitting up', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-7' }),
+      }));
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#start-branch-dsa').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa']]);
+  });
+
+  it('offers no way to start a branch with no bank', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-databases').exists()).toBe(false);
+  });
+
+  it('invites a player back to climb a branch they have already sat', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-dsa').text()).toBe('Climb this branch');
+    expect(wrapper.find('#start-branch-fundamentals').text()).toBe('Start this branch');
+  });
+
+  it('keeps the track on screen when a sitting will not start', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ bankExhausted: true }) }));
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#start-branch-dsa').trigger('click');
+    await flushPromises();
+
+    expect(wrapper.text()).toContain('You have answered every question in this quiz.');
+    expect(wrapper.emitted('gameCreated')).toBeUndefined();
+    expect(wrapper.findAll('.branch')).toHaveLength(TRACK.branches.length);
+  });
+
+  it('says what a built branch measures, from the registry', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    const dsa = quizRegistry.find(quiz => quiz.questionerType === 'dsa')!;
+    expect(wrapper.find('#branch-dsa').text()).toContain(dsa.description);
+  });
+
+  it('says nothing about what an unbuilt branch measures', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-databases .branch__measures').exists()).toBe(false);
+  });
+
+  it('shows one score for the role, with the coverage beside it', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('.track-score').text()).toContain('25');
+    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
+  });
+
+  it('ranks a branch against the players who sat it', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).toContain('Ahead of 82% of players');
+  });
+
+  it('says nothing about a cohort too small to rank against', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-system-design').text()).not.toContain('Ahead of');
   });
 
   it('reports a track it could not load, and offers the reader a retry', async () => {

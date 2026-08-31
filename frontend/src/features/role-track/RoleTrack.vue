@@ -7,16 +7,33 @@
       <p class="track-subtitle">
         Every branch of the role, in the order they build on each other.
       </p>
+
+      <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
+           over two branches of nine is not mastery of the role. -->
+      <div v-if="track?.rating" class="track-score">
+        <span class="track-score__number">{{ track.rating.score }}</span>
+        <span class="track-score__of">/ 100</span>
+        <span class="track-score__coverage">
+          {{ track.rating.attempted }} of {{ track.rating.rateable }} branches attempted
+        </span>
+      </div>
     </header>
 
     <p v-if="loading" class="track-status">Loading the track…</p>
 
-    <div v-else-if="error" class="error-banner" role="alert">
+    <div v-else-if="!track" class="error-banner" role="alert">
       <span>{{ error }}</span>
       <button type="button" class="error-dismiss" @click="load">Try again</button>
     </div>
 
     <div v-else class="track-body">
+      <!-- A sitting that would not start. The track itself loaded, so the
+           banner sits above it rather than replacing it. -->
+      <div v-if="error" class="error-banner" role="alert">
+        <span>{{ error }}</span>
+        <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
+      </div>
+
       <div v-for="(row, depth) in levels" :key="depth" class="track-level">
         <div class="track-spine" aria-hidden="true"></div>
         <ul class="track-row">
@@ -28,6 +45,8 @@
             :id="`branch-${branch.id}`"
           >
             <h2 class="branch__label">{{ branch.label }}</h2>
+            <!-- QUIZ-121. Without it the node is a picture and a number. -->
+            <p v-if="measures(branch)" class="branch__measures">{{ measures(branch) }}</p>
             <p v-if="branch.dependsOn.length" class="branch__after">
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
@@ -37,6 +56,25 @@
               class="chip"
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
             >{{ branch.rating.label }}</span>
+            <!-- QUIZ-123. A rung means nothing without a reference, and no
+                 reference at all beats one built on four plays. -->
+            <span
+              v-if="branch.cohort?.percentile !== null && branch.cohort !== null"
+              class="chip chip--cohort"
+            >Ahead of {{ branch.cohort.percentile }}% of players</span>
+
+            <!-- QUIZ-120. Without this the track is a page a player reads and
+                 then leaves, and the tier it shows changes somewhere else. -->
+            <button
+              v-if="branch.built"
+              type="button"
+              class="branch__start"
+              :id="`start-branch-${branch.id}`"
+              :disabled="starting === branch.id"
+              @click="start(branch)"
+            >
+              {{ starting === branch.id ? 'Starting…' : startLabel(branch) }}
+            </button>
           </li>
         </ul>
       </div>
@@ -47,18 +85,29 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
+import { startQuiz } from '../../start-quiz';
+import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
   hostAddress: string;
   trackId?: string;
 }>();
 
-const emit = defineEmits<{ back: [] }>();
+const emit = defineEmits<{
+  back: [];
+  gameCreated: [sessionId: string, questionerType: string];
+}>();
 
 interface BranchRating {
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
   tier: string | null;
+}
+
+interface Cohort {
+  plays: number;
+  percentile: number | null;
+  threshold: number;
 }
 
 interface TrackBranch {
@@ -69,11 +118,20 @@ interface TrackBranch {
   built: boolean;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
+  /** Null on an unbuilt branch, and percentile null below the play threshold. */
+  cohort: Cohort | null;
+}
+
+interface TrackScore {
+  score: number;
+  attempted: number;
+  rateable: number;
 }
 
 interface Track {
   id: string;
   label: string;
+  rating: TrackScore;
   branches: TrackBranch[];
 }
 
@@ -104,6 +162,29 @@ onMounted(load);
 
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
+
+/** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
+const measures = (branch: TrackBranch): string =>
+  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType)?.description ?? '';
+
+const starting = ref<string | null>(null);
+
+/** A branch already sat invites the player back to climb, not to begin again. */
+const startLabel = (branch: TrackBranch): string =>
+  (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
+
+const start = async (branch: TrackBranch) => {
+  if (!branch.questionerType) return;
+  error.value = null;
+  starting.value = branch.id;
+  try {
+    const started = await startQuiz(props.hostAddress, branch.questionerType);
+    if (started.sessionId) emit('gameCreated', started.sessionId, branch.questionerType);
+    else error.value = started.error;
+  } finally {
+    starting.value = null;
+  }
+};
 
 /**
  * How many branches stand between this one and the start of the track. A branch
@@ -193,6 +274,36 @@ const levels = computed<TrackBranch[][]>(() => {
   margin: 0;
 }
 
+.track-score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.track-score__number {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-sage);
+  line-height: 1;
+}
+
+.track-score__of {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.track-score__coverage {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  margin-left: 8px;
+}
+
 .track-status {
   text-align: center;
   font-family: var(--font-body);
@@ -264,6 +375,14 @@ const levels = computed<TrackBranch[][]>(() => {
   line-height: 1.3;
 }
 
+.branch__measures {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--color-text-primary);
+  margin: 0;
+  line-height: 1.4;
+}
+
 .branch__after {
   font-family: var(--font-body);
   font-size: 0.72rem;
@@ -296,6 +415,41 @@ const levels = computed<TrackBranch[][]>(() => {
 /* A branch the player has never sat says so, rather than reading as a zero. */
 .chip--unplayed {
   border-style: dashed;
+}
+
+.chip--cohort {
+  white-space: normal;
+}
+
+/* The accent lands on the node the player is pointing at, the way the lobby
+   card's CTA does. Thirteen full-strength buttons would mark nothing. */
+.branch__start {
+  margin-top: 4px;
+  padding: 8px;
+  min-height: 44px;
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.branch__start:hover:not(:disabled),
+.branch:hover .branch__start:not(:disabled),
+.branch__start:focus-visible {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+  outline: none;
+}
+
+.branch__start:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
 }
 
 @media (max-width: 640px) {

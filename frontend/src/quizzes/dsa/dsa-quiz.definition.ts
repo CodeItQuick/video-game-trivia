@@ -5,6 +5,7 @@ import DSAStatistics from './Statistics.vue';
 export const dsaQuizDefinition: QuizDefinition = {
   id: 'dsa',
   label: 'Data Structures & Algorithms Quiz',
+  description: 'Measures whether you can pick the right structure and say what it costs.',
   emoji: '🧮',
   buttonColor: 'bg-indigo-600 hover:bg-indigo-700 focus:bg-indigo-700',
   totalQuestions: 10,

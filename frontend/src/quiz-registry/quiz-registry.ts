@@ -18,6 +18,12 @@ import { gradeTheClaimQuizDefinition } from '../quizzes/grade-the-claim/grade-th
 export interface QuizDefinition {
   id: string;
   label: string;
+  /**
+   * One sentence naming what the score measures, not what the topic is.
+   * QUIZ-121. A track node was a picture and a number without it. QUIZ-030
+   * renders the same field on the lobby preview card.
+   */
+  description: string;
   emoji: string;
   buttonColor: string;
   totalQuestions: number;

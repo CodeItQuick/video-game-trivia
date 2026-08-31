@@ -29,6 +29,17 @@ class InMemoryPlayerTier {
         return tiers;
     }
 
+    async distributionsFor(questionerTypes) {
+        const counts = Object.fromEntries(questionerTypes.map(type => [type, {}]));
+        for (const [key, tier] of this.#tiers) {
+            for (const questionerType of questionerTypes) {
+                if (!key.endsWith(` ${questionerType}`)) continue;
+                counts[questionerType][tier] = (counts[questionerType][tier] ?? 0) + 1;
+            }
+        }
+        return counts;
+    }
+
     async forget(playerId) {
         for (const key of [...this.#tiers.keys()]) {
             if (key.startsWith(`${playerId} `)) this.#tiers.delete(key);
@@ -102,6 +113,38 @@ class PostgresPlayerTier {
         } catch (error) {
             this.#logger.error(`[tier] batch read answered nothing: ${error.message}`);
             return missing;
+        }
+    }
+
+    /**
+     * How many players hold each tier, per quiz. QUIZ-123.
+     *
+     * The cohort a branch rating is ranked against. `player_tier` holds one row
+     * per player per quiz, so grouping it is already the distribution and needs
+     * no second store. The counts leave here with no player attached, the same
+     * way `score_histogram` is deliberately anonymous.
+     *
+     * A read that fails answers empty counts, which reads as a cohort too small
+     * to rank against rather than as a rank built on nothing.
+     */
+    async distributionsFor(questionerTypes) {
+        const empty = Object.fromEntries(questionerTypes.map(type => [type, {}]));
+        if (questionerTypes.length === 0) return {};
+
+        try {
+            const rows = await this.#sql`
+                SELECT questioner_type, tier, count(*)::int AS players FROM player_tier
+                WHERE questioner_type = ANY(${questionerTypes})
+                GROUP BY questioner_type, tier
+            `;
+            const counts = { ...empty };
+            for (const row of rows) {
+                counts[row.questioner_type] = { ...counts[row.questioner_type], [row.tier]: row.players };
+            }
+            return counts;
+        } catch (error) {
+            this.#logger.error(`[tier] distribution read answered nothing: ${error.message}`);
+            return empty;
         }
     }
 

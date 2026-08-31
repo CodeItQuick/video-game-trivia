@@ -5,6 +5,7 @@ import MbtiStatistics from './Statistics.vue';
 export const mbtiQuizDefinition: QuizDefinition = {
   id: 'mbti',
   label: 'MBTI Personality Quiz',
+  description: 'Maps your preferences across the four MBTI dimensions. There is no score and no right answer.',
   emoji: '🧠',
   buttonColor: 'bg-purple-600 hover:bg-purple-700 focus:bg-purple-700',
   totalQuestions: 24,

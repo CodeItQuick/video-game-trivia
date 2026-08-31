@@ -5,6 +5,7 @@ import GradeTheClaimStatistics from './Statistics.vue';
 export const gradeTheClaimQuizDefinition: QuizDefinition = {
   id: 'grade-the-claim',
   label: 'Grade The Claim',
+  description: 'Measures how well you grade the strength of the evidence behind a practice you are told to follow.',
   emoji: '⚖️',
   buttonColor: 'bg-emerald-600 hover:bg-emerald-700 focus:bg-emerald-700',
   totalQuestions: 10,
