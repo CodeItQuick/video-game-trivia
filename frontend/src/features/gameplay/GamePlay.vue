@@ -151,7 +151,7 @@ askQuestion();
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
                 id: String(i + 1),
-                label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
+                label: String(currentQuestion[i + 1]),
                 variant: 'primary' as const,
                 disabled: answering
               }))"
