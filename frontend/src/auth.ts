@@ -1,0 +1,83 @@
+import type { App } from 'vue';
+
+/**
+ * Auth0 holds the account. QUIZ-134.
+ *
+ * The tenant is configuration, not code: a checkout with no `.env` must still
+ * run the site, because the anonymous path is the whole product for anyone who
+ * never logs in. Every function here is safe to call with nothing configured,
+ * and answers "there is no account" rather than throwing.
+ */
+const domain = (import.meta.env.VITE_AUTH0_DOMAIN ?? '').trim();
+const clientId = (import.meta.env.VITE_AUTH0_CLIENT_ID ?? '').trim();
+
+/**
+ * The API the access token is minted for. Without it Auth0 issues an opaque
+ * token that a server cannot verify, so QUIZ-135 needs this set to trust
+ * anything.
+ */
+const audience = (import.meta.env.VITE_AUTH0_AUDIENCE ?? '').trim();
+
+/** True when a tenant is configured. False leaves the site anonymous-only. */
+export const auth0Configured = (): boolean => Boolean(domain && clientId);
+
+export const auth0Audience = (): string => audience;
+
+/** The shape `auth-session.ts` uses. Narrower than the SDK's, on purpose. */
+export type Auth0Vue = {
+  isAuthenticated: { value: boolean };
+  user: { value: { name?: string; email?: string; sub?: string } | undefined };
+  loginWithRedirect: () => void;
+  logout: (options: { logoutParams: { returnTo: string } }) => void;
+  getAccessTokenSilently: () => Promise<string>;
+};
+
+/**
+ * The SDK's composable, once the plugin is installed. Null until then, and null
+ * forever when no tenant is configured.
+ *
+ * It is set by `installAuth0`, which `main.ts` awaits before mounting, so no
+ * component's setup can run while this is still resolving.
+ */
+let useAuth0Hook: (() => Auth0Vue) | null = null;
+
+export const auth0Hook = (): (() => Auth0Vue) | null => useAuth0Hook;
+
+/**
+ * Registers the Auth0 plugin, or does nothing.
+ *
+ * The SDK is imported dynamically so a deployment with no tenant never
+ * downloads it, and a broken tenant cannot stop the app from mounting: a
+ * failure here leaves the site anonymous rather than blank.
+ */
+export async function installAuth0(app: App): Promise<boolean> {
+  if (!auth0Configured()) return false;
+
+  try {
+    const { createAuth0, useAuth0 } = await import('@auth0/auth0-vue');
+    app.use(
+      createAuth0({
+        domain,
+        clientId,
+        authorizationParams: {
+          redirect_uri: window.location.origin,
+          ...(audience ? { audience } : {}),
+        },
+        // The sitting outlives the tab it started in, and a player who comes
+        // back to a bookmark must not be logged out by a page reload.
+        useRefreshTokens: true,
+        cacheLocation: 'localstorage',
+      }),
+    );
+    useAuth0Hook = useAuth0 as unknown as () => Auth0Vue;
+    return true;
+  } catch {
+    useAuth0Hook = null;
+    return false;
+  }
+}
+
+/** Test seam: stands a session in for the SDK, or clears it with null. */
+export function setAuth0Hook(hook: (() => Auth0Vue) | null): void {
+  useAuth0Hook = hook;
+}

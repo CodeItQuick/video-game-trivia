@@ -4921,7 +4921,7 @@ and QUIZ-119 already has one per branch.
 ---
 
 ### QUIZ-134 · Log in and out with Auth0
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 
 There is no way to be anybody. This ticket adds the tenant and the frontend
 half only: a Single Page Application client, `@auth0/auth0-vue` in
@@ -4941,6 +4941,28 @@ tenant configuration is proven before anything depends on it.
 - The navbar shows a log in control when logged out, and the account name and a log out control when logged in
 - A logged-out visitor plays exactly as they do today
 - A missing or wrong Auth0 configuration leaves the site playable rather than blank
+
+**Shipped:** 2026-08-31. `@auth0/auth0-vue` 2.9, with `frontend/src/auth.ts`
+holding the configuration and `frontend/src/auth-session.ts` holding the one
+thing the rest of the app asks: who is logged in. `Navbar.vue` shows the account
+name and a log out control, or a log in control, or nothing.
+
+**Nothing is configured yet, and that is a supported state.**
+`frontend/.env.example` documents `VITE_AUTH0_DOMAIN`, `VITE_AUTH0_CLIENT_ID`
+and `VITE_AUTH0_AUDIENCE`; `.env.local` is git-ignored. With all three blank the
+SDK is never even downloaded, the log in control is not rendered, and the site
+plays exactly as it did. **A tenant has not been created.** That is an account
+action outside this repo, and until someone does it, QUIZ-134 is code that works
+and configuration that is absent.
+
+**One race worth recording.** The SDK is imported dynamically, so the first
+sketch had `useAuthSession` reading a hook that was still resolving, and a
+component mounted early would have been permanently logged out. `main.ts` now
+awaits `installAuth0` before `mount`, and `auth.ts` holds the resolved hook, so
+no setup can run mid-import.
+
+805 frontend tests (20 new) pass and the frontend build is clean. The SDK lands
+in its own 199 kB chunk, which is not fetched at all without a tenant.
 
 ---
 
@@ -5199,7 +5221,7 @@ differently.
 | QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | Yes       |
 | QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | Yes       |
 | QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | Yes       |
-| QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | No        |
+| QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | Yes       |
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | No        |
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | No        |
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |

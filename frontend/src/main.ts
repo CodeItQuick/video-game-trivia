@@ -1,5 +1,11 @@
 import { createApp } from 'vue'
 import './style.css'
 import App from './App.vue'
+import { installAuth0 } from './auth'
 
-createApp(App).mount('#app')
+const app = createApp(App)
+
+// QUIZ-134. The plugin is installed before the mount, so no component's setup
+// can run while the SDK is still loading. A checkout with no tenant, or a
+// tenant that will not load, mounts anonymous rather than blank.
+installAuth0(app).finally(() => app.mount('#app'))

@@ -37,6 +37,8 @@ reports/
 
 # Database credentials from `vercel env pull`
 .env
+# Auth0 tenant settings, QUIZ-134. .env.example is the checked-in template.
+.env.local
 .vercel
 
 # The sleak skill only. It stays an absolute symlink into .agents, which is

@@ -1,4 +1,6 @@
 ﻿<script setup lang="ts">
+import { useAuthSession } from '../auth-session';
+
 interface NavItem {
   id: string;
   label: string;
@@ -26,6 +28,11 @@ const emit = defineEmits<{
 const handleClick = (item: NavItem) => {
   emit('itemClick', item.id);
 };
+
+// QUIZ-134. The account control sits here because it is the one thing on every
+// screen. It renders nothing when no tenant is configured, so the anonymous
+// site is unchanged rather than showing a button that cannot work.
+const session = useAuthSession();
 </script>
 
 <template>
@@ -54,6 +61,34 @@ const handleClick = (item: NavItem) => {
         />
         <span v-else>{{ item.label }}</span>
       </button>
+
+      <template v-if="session.available">
+        <span
+          v-if="session.isAuthenticated.value"
+          class="mx-1.5 sm:mx-6 text-gray-800 dark:text-gray-200"
+          data-testid="account-name"
+        >{{ session.name.value }}</span>
+
+        <button
+          v-if="session.isAuthenticated.value"
+          type="button"
+          id="log-out"
+          class="transition-colors duration-300 transform mx-1.5 sm:mx-6 border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage"
+          @click="session.logOut()"
+        >
+          Log out
+        </button>
+
+        <button
+          v-else
+          type="button"
+          id="log-in"
+          class="transition-colors duration-300 transform mx-1.5 sm:mx-6 border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200 hover:border-sage"
+          @click="session.logIn()"
+        >
+          Log in
+        </button>
+      </template>
     </div>
   </nav>
 </template>
