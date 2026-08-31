@@ -21,7 +21,7 @@ const {
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
-const { createTokenVerifier, resolvePlayer } = require('./auth');
+const { createTokenVerifier, resolvePlayer, bearerToken } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
@@ -294,6 +294,52 @@ fastify.get('/api/', async function (request, reply) {
         draftedTags: drafted
     })
 })
+
+/**
+ * Moves a browser's history onto the account that just logged in. QUIZ-136.
+ *
+ * A visitor sits the role test, likes the score, and registers. Under QUIZ-135
+ * they become a new player id at that moment, so without this the sitting they
+ * just finished belongs to the GUID and the account starts empty. That is the
+ * worst possible moment to lose it.
+ *
+ * The account is the verified token and nothing else. The GUID is taken from
+ * the request, because only that browser knows it.
+ *
+ * There is no record of which GUIDs have been claimed, and none is needed: the
+ * rows move, so a second claim of the same GUID finds nothing left to move.
+ * A player who keeps playing logged out on the same browser and claims again
+ * later moves the new rows, which is what they would want.
+ */
+fastify.post('/api/claim', async function (request, reply) {
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+
+    // Only a logged-in caller can claim, and only onto themselves. Without the
+    // token this would be an endpoint for moving any history onto any id.
+    if (!tokens.configured || !bearerToken(request)) {
+        reply.code(401).send({ error: 'An account is required to claim a history' });
+        return;
+    }
+
+    const account = identity.playerId;
+    const browser = request.body?.playerId ?? request.query?.player_id ?? null;
+    if (!browser || browser === account) {
+        reply.send({ claimed: false });
+        return;
+    }
+
+    await Promise.all([
+        answered.reassign(browser, account),
+        tiers.reassign(browser, account),
+        results.reassign(browser, account),
+    ]);
+
+    reply.send({ claimed: true });
+});
 
 /** The topics a player can draft from, with how many questions each holds. */
 fastify.get('/api/tags', async function (request, reply) {

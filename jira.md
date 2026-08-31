@@ -5037,7 +5037,7 @@ without the audience.
 ---
 
 ### QUIZ-136 · Claim an anonymous history into the account
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-110, QUIZ-135
 
 A visitor sits the role test, likes the score, and registers. Under QUIZ-135
@@ -5058,6 +5058,29 @@ after they register.
 - A primary key collision in `answered_questions` keeps the row that already belongs to the account
 - The claim runs once, so a second login does not repeat it
 - `results` rows are rebound as well, which is why this waits on QUIZ-110
+
+**Shipped:** 2026-08-31, after QUIZ-110 was done for it. `reassign(from, to)`
+sits beside `forget` on all three stores, and `POST /api/claim` calls the three
+together. `frontend/src/claim-history.ts` sends the GUID once per account per
+browser, from a watcher in `App.vue` that fires when the session becomes
+authenticated.
+
+**No table of claimed GUIDs.** The rows move, so a second claim of the same GUID
+finds nothing left to move. That makes the endpoint idempotent without storing
+anything, and a player who keeps playing logged out on the same browser can
+claim the new rows later, which is what they would want.
+
+**The account's own answer always wins a collision.** The SQL moves only rows
+the account does not already hold and deletes the rest. The first in-memory
+version merged the two sets instead, which let an anonymous wrong answer land on
+a question the account had answered correctly, putting it back in the requeue. A
+test caught it, and the in-memory store now mirrors the SQL rule.
+
+**Only a verified token can claim, and only onto itself.** The account is the
+`sub` and is never read from the request body. Without that, the endpoint would
+move any history onto any id for anyone who asked.
+
+277 server tests (13 new) and 816 frontend tests (9 new) pass.
 
 ---
 
@@ -5303,7 +5326,7 @@ differently.
 | QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | Yes       |
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | Yes       |
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | Yes       |
-| QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | No        |
+| QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | Yes       |
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |

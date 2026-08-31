@@ -57,6 +57,43 @@ class InMemoryAnsweredQuestions {
         }
     }
 
+    /**
+     * Moves a browser's answered questions onto an account. QUIZ-136.
+     *
+     * A question the account has already answered stays as the account
+     * answered it: that outcome was recorded against the identity that keeps
+     * it, and the anonymous copy has less claim to be right.
+     */
+    async reassign(fromPlayerId, toPlayerId) {
+        for (const questionerType of this.#typesFor(fromPlayerId)) {
+            // Read before anything moves: it is what the account had answered
+            // for itself, and it is what the SQL version's NOT EXISTS checks.
+            const alreadyGraded = new Set(this.#setIn(this.#graded, toPlayerId, questionerType));
+
+            for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
+                const source = map.get(`${fromPlayerId} ${questionerType}`);
+                map.delete(`${fromPlayerId} ${questionerType}`);
+                if (!source) continue;
+
+                const destination = this.#setIn(map, toPlayerId, questionerType);
+                for (const questionKey of source) {
+                    if (!alreadyGraded.has(questionKey)) destination.add(questionKey);
+                }
+            }
+        }
+    }
+
+    /** The quizzes this player has any record against. */
+    #typesFor(playerId) {
+        const types = new Set();
+        for (const map of [this.#byPlayer, this.#wrong, this.#graded]) {
+            for (const key of map.keys()) {
+                if (key.startsWith(`${playerId} `)) types.add(key.slice(playerId.length + 1));
+            }
+        }
+        return types;
+    }
+
     #keysFor(playerId, questionerType) {
         return this.#setIn(this.#byPlayer, playerId, questionerType);
     }
@@ -197,6 +234,29 @@ class PostgresAnsweredQuestions {
             await this.#sql`DELETE FROM answered_questions WHERE player_id = ${playerId}`;
         } catch (error) {
             this.#logger.error(`[answered] forget failed: ${error.message}`);
+        }
+    }
+
+    /** Moves a browser's answered questions onto an account. QUIZ-136. */
+    async reassign(fromPlayerId, toPlayerId) {
+        await this.#fallback.reassign(fromPlayerId, toPlayerId);
+        try {
+            // The primary key is (player_id, questioner_type, question_key), so
+            // a question the account already answered blocks the move. The
+            // account keeps its own row and the anonymous one is deleted below.
+            await this.#sql`
+                UPDATE answered_questions SET player_id = ${toPlayerId}
+                WHERE player_id = ${fromPlayerId}
+                  AND NOT EXISTS (
+                      SELECT 1 FROM answered_questions mine
+                      WHERE mine.player_id = ${toPlayerId}
+                        AND mine.questioner_type = answered_questions.questioner_type
+                        AND mine.question_key = answered_questions.question_key
+                  )
+            `;
+            await this.#sql`DELETE FROM answered_questions WHERE player_id = ${fromPlayerId}`;
+        } catch (error) {
+            this.#logger.error(`[answered] reassign failed: ${error.message}`);
         }
     }
 }
