@@ -1,5 +1,6 @@
 ﻿<script setup lang="ts">
 import { useAuthSession } from '../auth-session';
+import { deleteAccount } from '../delete-account';
 
 interface NavItem {
   id: string;
@@ -11,11 +12,14 @@ interface Props {
   items: NavItem[];
   activeItem?: string;
   isDark?: boolean;
+  /** Where the API lives, so the account can be deleted. QUIZ-138. */
+  hostAddress?: string;
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   activeItem: '',
-  isDark: false
+  isDark: false,
+  hostAddress: ''
 });
 
 const emit = defineEmits<{
@@ -33,6 +37,19 @@ const handleClick = (item: NavItem) => {
 // screen. It renders nothing when no tenant is configured, so the anonymous
 // site is unchanged rather than showing a button that cannot work.
 const session = useAuthSession();
+
+/**
+ * QUIZ-138. Deleting is irreversible and cannot be undone by logging back in,
+ * so it asks first. A browser dialog rather than a modal: this is one
+ * destructive action on one screen, and a modal would be more code than the
+ * thing it guards.
+ */
+const removeAccount = async () => {
+  if (!window.confirm('Delete your account and every result kept against it? This cannot be undone.')) return;
+
+  const deleted = await deleteAccount(props.hostAddress, await session.token());
+  if (deleted) session.logOut();
+};
 </script>
 
 <template>
@@ -68,6 +85,16 @@ const session = useAuthSession();
           class="mx-1.5 sm:mx-6 text-gray-800 dark:text-gray-200"
           data-testid="account-name"
         >{{ session.name.value }}</span>
+
+        <button
+          v-if="session.isAuthenticated.value"
+          type="button"
+          id="delete-account"
+          class="transition-colors duration-300 transform mx-1.5 sm:mx-6 text-sm underline border-b-2 border-transparent hover:text-gray-800 dark:hover:text-gray-200"
+          @click="removeAccount"
+        >
+          Delete account
+        </button>
 
         <button
           v-if="session.isAuthenticated.value"

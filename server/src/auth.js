@@ -103,4 +103,54 @@ async function resolvePlayer(request, verifier) {
     return { playerId: subject, refused: false };
 }
 
-module.exports = { createTokenVerifier, resolvePlayer, bearerToken, auth0Config };
+/**
+ * Deletes the Auth0 user behind a subject. QUIZ-138.
+ *
+ * Needs a machine-to-machine application with `delete:users`, which is separate
+ * configuration from the tenant the tokens are verified against. Without it,
+ * this answers false rather than throwing: the local rows are still deleted,
+ * and the caller reports honestly that the Auth0 user was not.
+ *
+ * The token is fetched per call rather than cached. Deleting an account is rare
+ * enough that one extra round trip costs nothing, and a cached management token
+ * is a credential sitting in memory for no reason.
+ */
+async function deleteAuth0User(subject, { env = process.env, fetchImpl = fetch } = {}) {
+    const domain = (env.AUTH0_DOMAIN ?? '').trim();
+    const clientId = (env.AUTH0_M2M_CLIENT_ID ?? '').trim();
+    const clientSecret = (env.AUTH0_M2M_CLIENT_SECRET ?? '').trim();
+    if (!domain || !clientId || !clientSecret || !subject) return false;
+
+    try {
+        const tokenResponse = await fetchImpl(`https://${domain}/oauth/token`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                grant_type: 'client_credentials',
+                client_id: clientId,
+                client_secret: clientSecret,
+                audience: `https://${domain}/api/v2/`,
+            }),
+        });
+        if (!tokenResponse.ok) return false;
+
+        const { access_token: managementToken } = await tokenResponse.json();
+        if (!managementToken) return false;
+
+        const deleted = await fetchImpl(
+            `https://${domain}/api/v2/users/${encodeURIComponent(subject)}`,
+            { method: 'DELETE', headers: { Authorization: `Bearer ${managementToken}` } },
+        );
+        return deleted.ok;
+    } catch {
+        return false;
+    }
+}
+
+module.exports = {
+    createTokenVerifier,
+    resolvePlayer,
+    bearerToken,
+    auth0Config,
+    deleteAuth0User,
+};

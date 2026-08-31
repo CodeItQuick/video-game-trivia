@@ -180,3 +180,137 @@ describe('the claim endpoint', () => {
         expect(response.statusCode).toBe(401);
     });
 });
+
+// ---------------------------------------------------------------------------
+// Wiping an account — QUIZ-138
+// ---------------------------------------------------------------------------
+
+describe('wiping an account', () => {
+    it('refuses a caller with no token, so nobody can delete anyone', async () => {
+        const response = await handler.fastify.inject({ method: 'DELETE', url: '/api/me' });
+
+        expect(response.statusCode).toBe(401);
+    });
+
+    it('refuses a token that does not verify', async () => {
+        process.env.AUTH0_DOMAIN = 'tenant.example.com';
+        process.env.AUTH0_AUDIENCE = 'https://quiz.example.com/api';
+        const { fastify } = await readyApp();
+
+        const response = await fastify.inject({
+            method: 'DELETE',
+            url: '/api/me',
+            headers: { authorization: 'Bearer not-a-jwt' },
+        });
+
+        delete process.env.AUTH0_DOMAIN;
+        delete process.env.AUTH0_AUDIENCE;
+        expect(response.statusCode).toBe(401);
+    });
+
+    it('removes the account questions, tiers and results', async () => {
+        const answered = answeredStore();
+        const tiers = tierStore();
+        const { InMemoryResultsRepository } = require('../src/results-repository');
+        const results = new InMemoryResultsRepository();
+
+        await answered.record(account, 'security', 'key-1');
+        await tiers.record(account, 'security', 'hard');
+        await results.save({
+            sessionId: 's-1',
+            questionerType: 'security',
+            playerName: 'Alice',
+            playerId: account,
+            completedAt: '2026-08-31T10:00:00.000Z',
+            statistics: {},
+        });
+
+        await Promise.all([
+            answered.forget(account),
+            tiers.forget(account),
+            results.forgetPlayer(account),
+        ]);
+
+        expect((await answered.keysFor(account, 'security')).size).toBe(0);
+        expect(await tiers.tierFor(account, 'security')).toBeNull();
+        expect(await results.findAll({ playerId: account, limit: 10, offset: 0 })).toEqual([]);
+    });
+
+    it('leaves a sitting that belongs to nobody alone', async () => {
+        const { InMemoryResultsRepository } = require('../src/results-repository');
+        const results = new InMemoryResultsRepository();
+        await results.save({
+            sessionId: 's-anon',
+            questionerType: 'security',
+            playerName: 'Alice',
+            playerId: null,
+            completedAt: '2026-08-31T10:00:00.000Z',
+            statistics: {},
+        });
+
+        await results.forgetPlayer(account);
+
+        expect(await results.findById('s-anon')).not.toBeNull();
+    });
+});
+
+describe('deleting the Auth0 user', () => {
+    const { deleteAuth0User } = require('../src/auth');
+
+    it('does nothing without a management application configured', async () => {
+        const called = [];
+        const deleted = await deleteAuth0User('auth0|abc', {
+            env: { AUTH0_DOMAIN: 'tenant.example.com' },
+            fetchImpl: (...args) => { called.push(args); },
+        });
+
+        expect(deleted).toBe(false);
+        expect(called).toEqual([]);
+    });
+
+    it('deletes the user when it is configured', async () => {
+        const calls = [];
+        const deleted = await deleteAuth0User('auth0|abc', {
+            env: {
+                AUTH0_DOMAIN: 'tenant.example.com',
+                AUTH0_M2M_CLIENT_ID: 'id',
+                AUTH0_M2M_CLIENT_SECRET: 'secret',
+            },
+            fetchImpl: async url => {
+                calls.push(url);
+                return url.endsWith('/oauth/token')
+                    ? { ok: true, json: async () => ({ access_token: 'mgmt' }) }
+                    : { ok: true };
+            },
+        });
+
+        expect(deleted).toBe(true);
+        expect(calls[1]).toBe('https://tenant.example.com/api/v2/users/auth0%7Cabc');
+    });
+
+    it('reports false when the management token is refused', async () => {
+        const deleted = await deleteAuth0User('auth0|abc', {
+            env: {
+                AUTH0_DOMAIN: 'tenant.example.com',
+                AUTH0_M2M_CLIENT_ID: 'id',
+                AUTH0_M2M_CLIENT_SECRET: 'secret',
+            },
+            fetchImpl: async () => ({ ok: false }),
+        });
+
+        expect(deleted).toBe(false);
+    });
+
+    it('reports false when Auth0 cannot be reached', async () => {
+        const deleted = await deleteAuth0User('auth0|abc', {
+            env: {
+                AUTH0_DOMAIN: 'tenant.example.com',
+                AUTH0_M2M_CLIENT_ID: 'id',
+                AUTH0_M2M_CLIENT_SECRET: 'secret',
+            },
+            fetchImpl: async () => { throw new Error('network down'); },
+        });
+
+        expect(deleted).toBe(false);
+    });
+});

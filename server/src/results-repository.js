@@ -44,6 +44,18 @@ class InMemoryResultsRepository {
             this.#records.set(sessionId, { ...record, playerId: toPlayerId });
         }
     }
+
+    /**
+     * Deletes a player's finished sittings. QUIZ-138.
+     *
+     * A sitting with no player id is left alone. It belongs to nobody, so it is
+     * not this player's to delete, and it cannot be attributed to them either.
+     */
+    async forgetPlayer(playerId) {
+        for (const [sessionId, record] of [...this.#records]) {
+            if (record.playerId === playerId) this.#records.delete(sessionId);
+        }
+    }
 }
 
 /** True when a record satisfies every filter the caller supplied. */
@@ -121,6 +133,16 @@ class PostgresResultsRepository {
             `;
         } catch (error) {
             this.#logger.error(`[results] reassign failed: ${error.message}`);
+        }
+    }
+
+    /** Deletes a player's finished sittings. QUIZ-138. */
+    async forgetPlayer(playerId) {
+        await this.#fallback.forgetPlayer(playerId);
+        try {
+            await this.#sql`DELETE FROM results WHERE player_id = ${playerId}`;
+        } catch (error) {
+            this.#logger.error(`[results] forget failed: ${error.message}`);
         }
     }
 

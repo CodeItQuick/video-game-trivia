@@ -21,7 +21,7 @@ const {
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
-const { createTokenVerifier, resolvePlayer, bearerToken } = require('./auth');
+const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
@@ -339,6 +339,37 @@ fastify.post('/api/claim', async function (request, reply) {
     ]);
 
     reply.send({ claimed: true });
+});
+
+/**
+ * Deletes an account and everything keyed to it. QUIZ-138.
+ *
+ * An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
+ * name is kept "until the user is wiped", which nothing could do before this.
+ *
+ * The local rows go first. If the Auth0 delete fails the player has still lost
+ * their history, which is what they asked for; the other order would leave the
+ * rows behind with no way to log in and ask again.
+ */
+fastify.delete('/api/me', async function (request, reply) {
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused || !tokens.configured || !bearerToken(request) || !identity.playerId) {
+        reply.code(401).send({ error: 'An account is required' });
+        return;
+    }
+
+    const account = identity.playerId;
+    await Promise.all([
+        answered.forget(account),
+        tiers.forget(account),
+        results.forgetPlayer(account),
+    ]);
+
+    // False when no management application is configured. The player is told,
+    // rather than being left to believe an email can be reused when it cannot.
+    const auth0Deleted = await deleteAuth0User(account);
+
+    reply.send({ deleted: true, auth0Deleted });
 });
 
 /** The topics a player can draft from, with how many questions each holds. */

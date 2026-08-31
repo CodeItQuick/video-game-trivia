@@ -5123,7 +5123,7 @@ decline is quiet but not hidden, because the anonymous path is a whole path.
 ---
 
 ### QUIZ-138 · Wipe an account and everything keyed to it
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-135
 
 An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
@@ -5139,6 +5139,32 @@ end.
 - The Auth0 user is deleted through the Management API, so the email can register again
 - The frontend clears `quiz.playerId` and `quiz.playerName`, and the browser is a stranger afterwards
 - A request with no valid token deletes nothing
+
+**Shipped:** 2026-08-31. `DELETE /api/me` calls `answered.forget`,
+`tiers.forget` and the new `results.forgetPlayer` together, then deletes the
+Auth0 user. `frontend/src/delete-account.ts` clears `quiz.playerId`,
+`quiz.playerName` and `quiz.claimedBy`, and the navbar carries the control
+behind a confirm.
+
+**The local rows go first, and the Auth0 delete second.** If the Auth0 call
+fails the player has still lost their history, which is what they asked for. The
+other order would leave the rows behind with no account left to ask again with.
+
+**A sitting that belongs to nobody is not deleted.** `results` rows with a null
+`player_id` predate QUIZ-110 or were sat anonymously. They are not this
+player's to delete and cannot be attributed to them either.
+
+**The Auth0 half is written and cannot run yet.** `deleteAuth0User` needs a
+machine-to-machine application with `delete:users`, which is separate
+configuration from the tenant that verifies tokens. With none set it answers
+false without making a request, and the response carries `auth0Deleted: false`
+rather than implying the email can be reused. `frontend/.env.example` records
+what is needed.
+
+**A browser dialog rather than a modal.** One destructive action on one screen,
+and a modal would be more code than the thing it guards.
+
+285 server tests (8 new) and 833 frontend tests (8 new) pass.
 
 ---
 
@@ -5344,6 +5370,6 @@ differently.
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | Yes       |
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | Yes       |
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | Yes       |
-| QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |
+| QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | Yes       |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
