@@ -4075,6 +4075,34 @@ the modal themes and QUIZ-113 for the missing Tailwind-utility guard.
 
 ---
 
+### QUIZ-117 · Chase the intermittent failure in the full e2e run
+**Type:** Defect | **Priority:** P3 | **Status:** Open
+**Discovered by:** two full e2e runs on 2026-08-30
+
+The suite fails one test per full run, roughly, and passes it on a targeted
+re-run. Seen twice: once unidentified, once as `grade-the-claim reaches its own
+results screen`.
+
+The failure is `Timeout 15000ms exceeded while waiting on the predicate`, from
+`waitForNextQuestion` in `e2e/support/candidate.ts`. The page snapshot taken at
+failure shows the results screen already rendered, heading "Assessment
+complete, E2E Candidate". So the predicate was still waiting for a state the
+page had reached.
+
+Two candidates, neither confirmed:
+
+- `getByText('Assessment complete')` may match more than one node on some
+  quizzes, in which case `isVisible()` raises a strict-mode violation, the
+  predicate throws rather than returns false, and `toPass` retries until the
+  timeout. That would explain a per-quiz difference.
+- The suite got slower. A full run went from about 50 seconds to 2 minutes
+  after the question crossfade and the results stagger landed, which adds about
+  240ms per question. The 15 second predicate has less headroom than it did.
+
+Do not raise the timeout as the fix. That hides whichever of the two it is.
+
+---
+
 ### QUIZ-115 · Ease the result modals open
 **Type:** Feature | **Priority:** P3 | **Status:** Open
 **Discovered by:** a `find-animation-opportunities` sweep on 2026-08-30
@@ -4284,6 +4312,7 @@ database, consistent with E11.
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |
 | QUIZ-114 | Close out the frontend interface audit | Frontend | P3 | No        |
+| QUIZ-117 | Chase the intermittent failure in the full e2e run | Frontend | P3 | No        |
 | QUIZ-115 | Ease the result modals open | Frontend | P3 | No        |
 | QUIZ-116 | Ease the lobby topic picker open | Frontend | P4 | No        |
 | QUIZ-112 | Give the two result modals one theme | Frontend | P3 | No        |
