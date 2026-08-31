@@ -17,6 +17,9 @@ const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
+const { trackById } = require('./domain/dist/role-track');
+const { branchRating, levelHistogram } = require('./domain/dist/branch-rating');
+const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
     logger: true
@@ -261,6 +264,67 @@ fastify.get('/api/tags', async function (request, reply) {
     }
 
     reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
+})
+
+/**
+ * A role, its branches, and how far this player got on each. QUIZ-118, QUIZ-119.
+ *
+ * The graph lives in the domain rather than in the component that draws it, so
+ * a branch naming a questioner type nothing dispatches fails a domain test
+ * instead of quietly playing the developer bank.
+ *
+ * The rating is read, not computed: the quiz is already adaptive, and
+ * `player_tier` already holds where each sitting landed. One batch read covers
+ * every branch.
+ */
+fastify.get('/api/track', async function (request, reply) {
+    const track = trackById(request.query?.track || 'backend-developer');
+    if (!track) {
+        reply.code(404).send({ error: 'Track not available' });
+        return;
+    }
+
+    const playerId = request.query?.player_id;
+    const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
+    const [reached, distributions, accuracy] = await Promise.all([
+        playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
+        // QUIZ-123. player_tier already holds one row per player per quiz, so
+        // grouping it is the cohort. No player leaves the store with it.
+        tiers.distributionsFor(built),
+        // QUIZ-128. The tier says where a player stalled, not how convincingly.
+        // answered_questions has held the outcome per question since migration
+        // 006, so this needed no change to the results table.
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
+    ]);
+
+    const branches = track.branches.map(branch => ({
+        id: branch.id,
+        label: branch.label,
+        questionerType: branch.questionerType,
+        dependsOn: branch.dependsOn,
+        built: branch.questionerType !== null,
+        // An unbuilt branch has nothing to rate, which is not the same as a
+        // player who has not sat one that exists.
+        rating: branch.questionerType === null
+            ? null
+            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
+        cohort: branch.questionerType === null
+            ? null
+            : cohortRank(
+                branchRating(reached[branch.questionerType], null).level,
+                levelHistogram(distributions[branch.questionerType] ?? {}),
+                COHORT_MIN_PLAYS
+            )
+    }));
+
+    // QUIZ-122. The coverage travels with the score, so it cannot be read as
+    // mastery of branches nobody sat.
+    reply.send({
+        id: track.id,
+        label: track.label,
+        rating: trackRating(branches.map(branch => branch.rating)),
+        branches
+    });
 })
 fastify.get('/api/end-turn', async function (request, reply) {
     const session = await requireSession(request, reply);

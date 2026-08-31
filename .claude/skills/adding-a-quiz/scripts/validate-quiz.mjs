@@ -142,7 +142,12 @@ function checkQuiz(symbol) {
     const legacy = { developer: 'questioner.ts', mbti: 'mbti-questioner.ts' }[questionerType];
     const isDefaultBranch = questionerType === 'developer';
 
-    if (!new RegExp("questionerType === '" + questionerType + "'").test(factory)) {
+    // The factory was an if-chain and is a map of constructors as of QUIZ-118,
+    // so accept either shape. Matching only the old one reported every quiz
+    // unregistered against a factory that dispatches all of them.
+    const dispatched = new RegExp("questionerType === '" + questionerType + "'").test(factory)
+        || factory.includes("'" + questionerType + "': () =>");
+    if (!dispatched) {
         const message = `questioner-factory.ts has no branch for '${questionerType}'`;
         if (isDefaultBranch) notes.push(message + ' (served by the fallthrough default)');
         else failures.push(message);

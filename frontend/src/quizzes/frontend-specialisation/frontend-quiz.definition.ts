@@ -5,6 +5,7 @@ import FrontendStatistics from './Statistics.vue';
 export const frontendQuizDefinition: QuizDefinition = {
   id: 'frontend',
   label: 'Frontend Specialisation Quiz',
+  description: 'Measures browser, layout and rendering knowledge beyond the framework of the week.',
   emoji: '🎨',
   buttonColor: 'bg-amber-500 hover:bg-amber-600 focus:bg-amber-600',
   totalQuestions: 10,

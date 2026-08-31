@@ -5,6 +5,7 @@ import SecurityStatistics from './Statistics.vue';
 export const securityQuizDefinition: QuizDefinition = {
   id: 'security',
   label: 'Security Awareness Quiz',
+  description: 'Measures whether you can spot the vulnerability before it is a headline.',
   emoji: '🔒',
   buttonColor: 'bg-red-600 hover:bg-red-700 focus:bg-red-700',
   totalQuestions: 10,

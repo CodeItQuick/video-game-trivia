@@ -14,26 +14,52 @@ import { WorkStyleQuestioner } from './work-style-questioner.js';
 import { LeadershipQuestioner } from './leadership-questioner.js';
 import { FolkloreQuestioner } from './folklore-questioner.js';
 import { GradeTheClaimQuestioner } from './grade-the-claim-questioner.js';
+import { DatabasesQuestioner } from './databases-questioner.js';
+import { ApiDesignQuestioner } from './api-design-questioner.js';
+import { ConcurrencyQuestioner } from './concurrency-questioner.js';
+import { ObservabilityQuestioner } from './observability-questioner.js';
 
 export type QuestionerType = string;
 
+// Constructors rather than instances, so a bank is only loaded when a sitting
+// asks for it. An unlisted type still falls through to the developer bank, and
+// QUIZ-118 needs the list itself to catch a role branch that names a type
+// nothing here dispatches.
+const QUESTIONERS: Record<string, () => IQuestioner> = {
+    'developer': () => new Questioner(),
+    'mbti': () => new MBTIQuestioner(),
+    'system-design': () => new SystemDesignQuestioner(),
+    'devops': () => new DevOpsQuestioner(),
+    'agile': () => new AgileQuestioner(),
+    'security': () => new SecurityQuestioner(),
+    'dsa': () => new DSAQuestioner(),
+    'frontend': () => new FrontendQuestioner(),
+    'code-quality': () => new CodeQualityQuestioner(),
+    'clean-code-book': () => new CleanCodeBookQuestioner(),
+    'software-testing': () => new SoftwareTestingQuestioner(),
+    'work-style': () => new WorkStyleQuestioner(),
+    'leadership': () => new LeadershipQuestioner(),
+    'folklore': () => new FolkloreQuestioner(),
+    'grade-the-claim': () => new GradeTheClaimQuestioner(),
+    'databases': () => new DatabasesQuestioner(),
+    'api-design': () => new ApiDesignQuestioner(),
+    'concurrency': () => new ConcurrencyQuestioner(),
+    'observability': () => new ObservabilityQuestioner(),
+};
+
+/**
+ * Every type the factory answers with something other than the fallback.
+ *
+ * `create` cannot report a miss, because the fallback is a real quiz: a typo
+ * plays developer questions and looks like it worked. Anything that needs to
+ * know whether a type exists asks this instead.
+ */
+export const REGISTERED_QUESTIONER_TYPES: readonly string[] = Object.keys(QUESTIONERS);
+
 export class QuestionerFactory {
     static create(questionerType: QuestionerType): IQuestioner {
-        if (questionerType === 'mbti') return new MBTIQuestioner();
-        if (questionerType === 'system-design') return new SystemDesignQuestioner();
-        if (questionerType === 'devops') return new DevOpsQuestioner();
-        if (questionerType === 'agile') return new AgileQuestioner();
-        if (questionerType === 'security') return new SecurityQuestioner();
-        if (questionerType === 'dsa') return new DSAQuestioner();
-        if (questionerType === 'frontend') return new FrontendQuestioner();
-        if (questionerType === 'code-quality') return new CodeQualityQuestioner();
-        if (questionerType === 'clean-code-book') return new CleanCodeBookQuestioner();
-        if (questionerType === 'software-testing') return new SoftwareTestingQuestioner();
-        if (questionerType === 'work-style') return new WorkStyleQuestioner();
-        if (questionerType === 'leadership') return new LeadershipQuestioner();
-        if (questionerType === 'folklore') return new FolkloreQuestioner();
-        if (questionerType === 'grade-the-claim') return new GradeTheClaimQuestioner();
+        const make = QUESTIONERS[questionerType];
+        if (make) return make();
         return new Questioner();
     }
 }
-

@@ -14,10 +14,20 @@ import { workStyleQuizDefinition } from '../quizzes/work-style/work-style-quiz.d
 import { leadershipQuizDefinition } from '../quizzes/leadership/leadership-quiz.definition';
 import { folkloreQuizDefinition } from '../quizzes/folklore/folklore-quiz.definition';
 import { gradeTheClaimQuizDefinition } from '../quizzes/grade-the-claim/grade-the-claim-quiz.definition';
+import { databasesQuizDefinition } from '../quizzes/databases/databases-quiz.definition';
+import { apiDesignQuizDefinition } from '../quizzes/api-design/api-design-quiz.definition';
+import { concurrencyQuizDefinition } from '../quizzes/concurrency/concurrency-quiz.definition';
+import { observabilityQuizDefinition } from '../quizzes/observability/observability-quiz.definition';
 
 export interface QuizDefinition {
   id: string;
   label: string;
+  /**
+   * One sentence naming what the score measures, not what the topic is.
+   * QUIZ-121. A track node was a picture and a number without it. QUIZ-030
+   * renders the same field on the lobby preview card.
+   */
+  description: string;
   emoji: string;
   buttonColor: string;
   totalQuestions: number;
@@ -48,6 +58,10 @@ export const quizRegistry: QuizDefinition[] = [
   leadershipQuizDefinition,
   folkloreQuizDefinition,
   gradeTheClaimQuizDefinition,
+  databasesQuizDefinition,
+  apiDesignQuizDefinition,
+  concurrencyQuizDefinition,
+  observabilityQuizDefinition,
 ];
 
 /**

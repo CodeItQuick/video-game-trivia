@@ -1,0 +1,98 @@
+import { REGISTERED_QUESTIONER_TYPES } from './questioner-factory.js';
+
+/**
+ * A role is a graph of branches, and a branch is a quiz. QUIZ-118.
+ *
+ * Tags looked like the finer primitive and are not usable as one. They are free
+ * strings authored per bank with no shared vocabulary, so 'Fundamentals' on the
+ * DSA bank and on the frontend bank are unrelated, and `mastery-map.ts` keeps no
+ * correctness for them between sittings. A branch keyed to a questionerType
+ * reuses the player_tier store with no migration.
+ */
+export type Branch = {
+    id: string;
+    label: string;
+    /** The quiz behind this branch, or null while no bank exists for it. */
+    questionerType: string | null;
+    /**
+     * Branches worth sitting before this one. Drawn as a line and not enforced:
+     * a player who wants to start at System Design may.
+     */
+    dependsOn: string[];
+};
+
+export type RoleTrack = {
+    id: string;
+    label: string;
+    branches: Branch[];
+};
+
+const branch = (
+    id: string,
+    label: string,
+    questionerType: string | null,
+    dependsOn: string[] = [],
+): Branch => ({ id, label, questionerType, dependsOn });
+
+/**
+ * The first role. Every branch has a bank as of QUIZ-124 to QUIZ-127; a branch
+ * added ahead of its bank carries a null type and renders as unbuilt.
+ */
+export const backendDeveloperTrack: RoleTrack = {
+    id: 'backend-developer',
+    label: 'Backend Developer',
+    branches: [
+        branch('fundamentals', 'Fundamentals', 'developer'),
+        branch('agile', 'Agile & Process', 'agile'),
+        branch('dsa', 'Data Structures & Algorithms', 'dsa', ['fundamentals']),
+        branch('clean-code', 'Clean Code', 'clean-code-book', ['fundamentals']),
+        branch('software-testing', 'Testing', 'software-testing', ['fundamentals']),
+        branch('databases', 'Databases & SQL', 'databases', ['fundamentals']),
+        branch('api-design', 'APIs & HTTP', 'api-design', ['fundamentals']),
+        branch('code-quality', 'Code Quality', 'code-quality', ['clean-code']),
+        branch('concurrency', 'Concurrency', 'concurrency', ['dsa']),
+        branch('security', 'Security', 'security', ['api-design']),
+        branch('devops', 'DevOps & Deployment', 'devops', ['api-design']),
+        branch('system-design', 'System Design', 'system-design', ['databases', 'api-design']),
+        branch('observability', 'Observability', 'observability', ['devops']),
+    ],
+};
+
+export const roleTracks: readonly RoleTrack[] = [backendDeveloperTrack];
+
+/** The track with this id, or undefined. Callers answer 404 on undefined. */
+export function trackById(id: string): RoleTrack | undefined {
+    return roleTracks.find(track => track.id === id);
+}
+
+/** True once a branch has a bank a player can sit. */
+export function isBuilt(branch: Branch): boolean {
+    return branch.questionerType !== null;
+}
+
+/**
+ * Every reason this track cannot be drawn, as sentences. Empty means it is
+ * sound. A branch naming a questionerType the factory does not dispatch is the
+ * failure worth catching: the factory falls back to the developer bank, so the
+ * node would play the wrong quiz and look like it worked.
+ */
+export function trackProblems(track: RoleTrack): string[] {
+    const problems: string[] = [];
+    const ids = new Set(track.branches.map(branch => branch.id));
+
+    for (const branch of track.branches) {
+        if (branch.questionerType !== null && !REGISTERED_QUESTIONER_TYPES.includes(branch.questionerType)) {
+            problems.push(`${branch.id} names questioner type ${branch.questionerType}, which no questioner answers to`);
+        }
+        for (const required of branch.dependsOn) {
+            if (!ids.has(required)) {
+                problems.push(`${branch.id} depends on ${required}, which is not a branch of this track`);
+            }
+        }
+        if (branch.dependsOn.includes(branch.id)) {
+            problems.push(`${branch.id} depends on itself`);
+        }
+    }
+
+    return problems;
+}

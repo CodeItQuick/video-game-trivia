@@ -5,6 +5,7 @@ import WorkStyleStatistics from './Statistics.vue';
 export const workStyleQuizDefinition: QuizDefinition = {
   id: 'work-style',
   label: 'Work Style & Character Traits',
+  description: 'Maps how you work across nine factors. There is no score and no right answer.',
   emoji: '🧭',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
   totalQuestions: 99,

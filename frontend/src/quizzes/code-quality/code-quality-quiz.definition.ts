@@ -5,6 +5,7 @@ import CodeQualityStatistics from './Statistics.vue';
 export const codeQualityQuizDefinition: QuizDefinition = {
   id: 'code-quality',
   label: 'Code Quality & Clean Code Quiz',
+  description: 'Measures whether you can name the specific flaw in a piece of code, not just dislike it.',
   emoji: '🧹',
   buttonColor: 'bg-teal-600 hover:bg-teal-700 focus:bg-teal-700',
   totalQuestions: 10,
