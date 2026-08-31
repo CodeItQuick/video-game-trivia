@@ -32,6 +32,11 @@
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
             <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+            <span
+              v-else-if="branch.rating"
+              class="chip"
+              :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
+            >{{ branch.rating.label }}</span>
           </li>
         </ul>
       </div>
@@ -41,6 +46,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
+import { playerId } from '../../player-identity';
 
 const props = defineProps<{
   hostAddress: string;
@@ -49,12 +55,20 @@ const props = defineProps<{
 
 const emit = defineEmits<{ back: [] }>();
 
+interface BranchRating {
+  level: 0 | 1 | 2 | 3 | 4;
+  label: string;
+  tier: string | null;
+}
+
 interface TrackBranch {
   id: string;
   label: string;
   questionerType: string | null;
   dependsOn: string[];
   built: boolean;
+  /** Null on a branch with no bank: there is nothing to have reached. */
+  rating: BranchRating | null;
 }
 
 interface Track {
@@ -72,7 +86,11 @@ const load = async () => {
   error.value = null;
   try {
     const id = props.trackId ?? 'backend-developer';
-    const response = await fetch(`${props.hostAddress}/api/track?track=${encodeURIComponent(id)}`);
+    // The same localStorage GUID the lobby sends when it starts a sitting. It is
+    // what makes the ratings this player's rather than nobody's.
+    const response = await fetch(
+      `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
+    );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     track.value = await response.json();
   } catch {
@@ -264,6 +282,20 @@ const levels = computed<TrackBranch[][]>(() => {
   font-size: 0.72rem;
   color: var(--color-text-secondary);
   white-space: nowrap;
+}
+
+/* A reached rung is the one thing on the node worth the accent. Declared after
+   .chip: both carry one class, so the later rule wins. */
+.chip--rated {
+  background-color: var(--color-sage);
+  border-color: var(--color-sage);
+  color: white;
+  font-weight: 600;
+}
+
+/* A branch the player has never sat says so, rather than reading as a zero. */
+.chip--unplayed {
+  border-style: dashed;
 }
 
 @media (max-width: 640px) {

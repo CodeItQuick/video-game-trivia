@@ -21,6 +21,14 @@ class InMemoryPlayerTier {
         return this.#tiers.get(`${playerId} ${questionerType}`) ?? null;
     }
 
+    async tiersFor(playerId, questionerTypes) {
+        const tiers = {};
+        for (const questionerType of questionerTypes) {
+            tiers[questionerType] = this.#tiers.get(`${playerId} ${questionerType}`) ?? null;
+        }
+        return tiers;
+    }
+
     async forget(playerId) {
         for (const key of [...this.#tiers.keys()]) {
             if (key.startsWith(`${playerId} `)) this.#tiers.delete(key);
@@ -67,6 +75,33 @@ class PostgresPlayerTier {
         } catch (error) {
             this.#logger.error(`[tier] read fell back to memory: ${error.message}`);
             return this.#fallback.tierFor(playerId, questionerType);
+        }
+    }
+
+    /**
+     * Every tier this player holds across a set of quizzes, in one query.
+     * QUIZ-119: a role track asks about thirteen branches at once, and thirteen
+     * round trips to read thirteen strings is the wrong shape.
+     *
+     * A read that fails answers null for every quiz, for the reason `tierFor`
+     * gives: null starts the player where they started before, and a stale tier
+     * would rate them somewhere they never reached.
+     */
+    async tiersFor(playerId, questionerTypes) {
+        const missing = Object.fromEntries(questionerTypes.map(type => [type, null]));
+        if (questionerTypes.length === 0) return {};
+
+        try {
+            const rows = await this.#sql`
+                SELECT questioner_type, tier FROM player_tier
+                WHERE player_id = ${playerId} AND questioner_type = ANY(${questionerTypes})
+            `;
+            const tiers = { ...missing };
+            for (const row of rows) tiers[row.questioner_type] = row.tier;
+            return tiers;
+        } catch (error) {
+            this.#logger.error(`[tier] batch read answered nothing: ${error.message}`);
+            return missing;
         }
     }
 

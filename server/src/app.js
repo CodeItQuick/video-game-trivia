@@ -18,6 +18,7 @@ const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById } = require('./domain/dist/role-track');
+const { branchRating } = require('./domain/dist/branch-rating');
 
 const fastify = Fastify({
     logger: true
@@ -265,11 +266,15 @@ fastify.get('/api/tags', async function (request, reply) {
 })
 
 /**
- * A role and its branches. QUIZ-118.
+ * A role, its branches, and how far this player got on each. QUIZ-118, QUIZ-119.
  *
  * The graph lives in the domain rather than in the component that draws it, so
  * a branch naming a questioner type nothing dispatches fails a domain test
  * instead of quietly playing the developer bank.
+ *
+ * The rating is read, not computed: the quiz is already adaptive, and
+ * `player_tier` already holds where each sitting landed. One batch read covers
+ * every branch.
  */
 fastify.get('/api/track', async function (request, reply) {
     const track = trackById(request.query?.track || 'backend-developer');
@@ -277,6 +282,10 @@ fastify.get('/api/track', async function (request, reply) {
         reply.code(404).send({ error: 'Track not available' });
         return;
     }
+
+    const playerId = request.query?.player_id;
+    const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
+    const reached = playerId ? await tiers.tiersFor(playerId, built) : {};
 
     reply.send({
         id: track.id,
@@ -286,7 +295,12 @@ fastify.get('/api/track', async function (request, reply) {
             label: branch.label,
             questionerType: branch.questionerType,
             dependsOn: branch.dependsOn,
-            built: branch.questionerType !== null
+            built: branch.questionerType !== null,
+            // An unbuilt branch has nothing to rate, which is not the same as a
+            // player who has not sat one that exists.
+            rating: branch.questionerType === null
+                ? null
+                : branchRating(reached[branch.questionerType])
         }))
     });
 })

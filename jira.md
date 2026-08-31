@@ -4293,7 +4293,7 @@ domain, 197 server and 737 frontend tests pass, and `npm run build` in
 ---
 
 ### QUIZ-119 · Put the tier a player reached on every branch node
-**Type:** Feature | **Priority:** P1 | **Status:** Open
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** a comparison against roadmap.sh and Pluralsight Role IQ on 2026-08-30
 **Depends on:** QUIZ-118
 
@@ -4320,6 +4320,24 @@ where they stalled on each of nine branches, which is the whole reason to come b
 - `GET /api/track` returns `label`, `questionerType`, `built` and the rating per branch, covered in `server/tests`
 - An unknown track id is a 404
 - Every node on `RoleTrack.vue` shows its rating, and an unplayed branch says so rather than showing a zero
+
+**Shipped:** 2026-08-30. `domain/src/branch-rating.ts` maps a stored tier to a
+rung, `player-tier.js` gained `tiersFor` on both stores, and `GET /api/track`
+takes `player_id` and answers a rating per built branch. An unbuilt branch rates
+null, which is not the same as a player who has not sat a branch that exists.
+The Postgres batch read answers null for every quiz when it cannot read, the
+same refusal to serve a stale tier that `tierFor` already made.
+
+**Departed from one criterion.** The ticket said to reuse `CategoryLabels` for
+the displayed label. Those are prose read aloud during a question — "The
+category is Data Structures & Algorithms (Junior Developer)" — so reusing them
+would mean parsing a parenthetical out of a sentence. The rungs are named
+Junior, Mid-Level, Senior and Staff instead, which is what
+`quizzes/developer/Statistics.vue` already calls the four tiers, so a player who
+reads both screens sees one ladder.
+
+300 domain, 207 server and 740 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -4661,7 +4679,7 @@ exists so that choice is made deliberately rather than by whoever needs a link f
 | QUIZ-109 | The work-style e2e run times out about two runs in five | E1 Bug Fixes | P2 | No        |
 | QUIZ-111 | Delete the dead CLI leftovers in `game-runner.ts` and `displayMessages.ts` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-118 | Draw the Backend Developer track as a readable page | E13 Role Tracks | P1 | Yes       |
-| QUIZ-119 | Put the tier a player reached on every branch node | E13 Role Tracks | P1 | No        |
+| QUIZ-119 | Put the tier a player reached on every branch node | E13 Role Tracks | P1 | Yes       |
 | QUIZ-120 | Start a quiz from a track node and come back to it | E13 Role Tracks | P1 | No        |
 | QUIZ-121 | Give each quiz a sentence saying what it measures | E13 Role Tracks | P2 | No        |
 | QUIZ-122 | Roll the branches up into one Backend Developer rating | E13 Role Tracks | P2 | No        |

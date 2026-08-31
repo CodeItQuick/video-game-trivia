@@ -9,19 +9,30 @@ import { mockFetchJson, mockFetchRejected } from '../../support/fetch-stubs';
  * where each branch sits, from the edges, so a track with a new branch needs no
  * change here.
  */
+const rating = (level: number, label: string, tier: string | null) => ({ level, label, tier });
+const UNPLAYED = rating(0, 'Not started', null);
+
 const branch = (
   id: string,
   label: string,
   questionerType: string | null,
   dependsOn: string[] = [],
-) => ({ id, label, questionerType, dependsOn, built: questionerType !== null });
+  reached = UNPLAYED,
+) => ({
+  id,
+  label,
+  questionerType,
+  dependsOn,
+  built: questionerType !== null,
+  rating: questionerType === null ? null : reached,
+});
 
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals']),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard')),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
     branch('system-design', 'System Design', 'system-design', ['dsa', 'databases']),
   ],
@@ -40,7 +51,9 @@ describe('RoleTrack', () => {
     mockFetchJson(TRACK);
     await mountTrack();
 
-    expect(fetch).toHaveBeenCalledWith(`${HOST}/api/track?track=backend-developer`);
+    expect(fetch).toHaveBeenCalledWith(
+      expect.stringContaining(`${HOST}/api/track?track=backend-developer&player_id=`),
+    );
   });
 
   it('names the role in its heading', async () => {
@@ -99,6 +112,31 @@ describe('RoleTrack', () => {
       ['branch-dsa', 'branch-databases'],
       ['branch-system-design'],
     ]);
+  });
+
+  it('shows the rung a player reached on a branch they have sat', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).toContain('Senior');
+    expect(wrapper.find('#branch-dsa .chip').classes()).toContain('chip--rated');
+  });
+
+  it('says a branch is not started rather than scoring it zero', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
+    expect(wrapper.find('#branch-fundamentals .chip').classes()).toContain('chip--unplayed');
+  });
+
+  it('puts no rating on a branch with no bank', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    const text = wrapper.find('#branch-databases').text();
+    expect(text).toContain('No bank yet');
+    expect(text).not.toContain('Not started');
   });
 
   it('reports a track it could not load, and offers the reader a retry', async () => {
