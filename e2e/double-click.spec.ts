@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz } from './support/candidate';
+import { startQuiz, firstOption } from './support/candidate';
 
 /**
  * QUIZ-053: a candidate double-clicking an answer must not answer twice.
@@ -34,7 +34,7 @@ test.describe('a double-click answers one question', () => {
 
             await startQuiz(page, quiz.label);
 
-            const option = page.getByRole('button', { name: /^\(a\)/ });
+            const option = firstOption(page);
             await expect(option).toBeVisible();
             const firstQuestion = await page.getByRole('heading', { level: 3 }).textContent();
 
@@ -71,7 +71,7 @@ test('the answer buttons are disabled while an answer is in flight', async ({ pa
         await route.continue();
     });
 
-    const option = page.getByRole('button', { name: /^\(a\)/ });
+    const option = firstOption(page);
     await expect(option).toBeVisible();
     await option.click({ noWaitAfter: true });
 

@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz, playToGameOver } from './support/candidate';
+import { startQuiz, playToGameOver, firstOption } from './support/candidate';
 
 /**
  * The two pieces of motion that carry a job: a crossfade that says the question
@@ -13,7 +13,7 @@ test('the question block crossfades on change, and the leaving one is not clicka
     await startQuiz(page, quiz.label);
     const first = await page.getByRole('heading', { level: 3 }).textContent();
 
-    await page.getByRole('button', { name: /^\(a\)/ }).click();
+    await firstOption(page).click();
 
     // Catch the leaving block mid-transition.
     const leaving = await page.evaluate(() => {
@@ -51,7 +51,7 @@ test('the enter and leave durations stay inside the budget', async ({ page }) =>
 
 test('the answer options scale on press, and not under reduced motion', async ({ page }) => {
     await startQuiz(page, quiz.label);
-    const option = page.getByRole('button', { name: /^\(a\)/ }).first();
+    const option = firstOption(page);
     const rule = await option.evaluate(el => {
         const props = getComputedStyle(el).transitionProperty;
         return { props, scale: getComputedStyle(el).scale };
