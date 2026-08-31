@@ -4874,7 +4874,7 @@ QUIZ-130's stale citation check, and that ticket says not to regenerate blind.
 ---
 
 ### QUIZ-133 · Credit each sampler answer to the bank it came from
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-132
 
 `recordAnswered` and `recordOutcome` in `server/src/app.js` take
@@ -4894,6 +4894,29 @@ twice serves ten questions the player has not seen.
 - `recordAnswered` and `recordOutcome` file the answer under that type, and under `session.questionerType` for every other quiz
 - After a sampler sitting, `/api/track` shows a tier or an accuracy on the branches it drew from
 - A second sampler sitting serves no question the first one asked
+
+**Shipped:** 2026-08-31. `Game.getCurrentQuestionerType` reports the branch the
+question on the table came from, or null when the sitting draws from one bank.
+`sourceTypeFor` in `server/src/app.js` is the single place that answers "which
+quiz is this answer against", and `recordAnswered`, `recordOutcome` and
+`recordTier` all route through it. Patching only the two the ticket named would
+have left `recordTier` filing against `backend-developer`.
+
+`roleTrackForPlayer` in `server/src/player-questioner.js` filters each branch by
+calling `questionerForPlayer` once per branch and rebuilding the sampler from
+the results, so the requeue rule, the drafted-tag rule and the counting are not
+written a second time. A branch that runs dry is not the test running dry: the
+rotation moves to the next branch, and only the whole role having under ten
+questions left refuses a sitting.
+
+**The role test no longer resumes at a tier.** `recordTier` now writes the tier
+against the branch, so nothing is stored against `backend-developer` and a
+returning player starts the role test at `easy`. It climbs after two correct
+answers, so a strong player reaches `extreme` inside the ten. Storing a
+role-level tier as well would be a second answer to "what tier is this player",
+and QUIZ-119 already has one per branch.
+
+227 server tests (11 new), 346 domain and 785 frontend tests pass.
 
 ---
 
@@ -5175,7 +5198,7 @@ differently.
 | QUIZ-130 | `npm run build` in `domain` fails on stale citations | E2 Tech Debt | P2 | No        |
 | QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | Yes       |
 | QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | Yes       |
-| QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | No        |
+| QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | Yes       |
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | No        |
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | No        |
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | No        |

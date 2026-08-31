@@ -1,5 +1,6 @@
 const { QuestionerFactory } = require('./domain/dist/questioner-factory');
 const { TieredQuestioner } = require('./domain/dist/tiered-questioner');
+const { RoleTrackQuestioner } = require('./domain/dist/role-track-questioner');
 const { Question } = require('./domain/dist/question');
 const { questionKey } = require('./question-key');
 
@@ -55,6 +56,43 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
 
     questioner.prioritise(requeuedQuestions);
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
+}
+
+/**
+ * The role-track sitting, with each branch filtered by what this player has
+ * already answered *on that branch*. QUIZ-133.
+ *
+ * `questionerForPlayer` filters one bank against one set of keys, and the role
+ * sitting crosses thirteen. Rather than teach it about thirteen, this calls it
+ * once per branch and rebuilds the sampler out of the filtered questioners, so
+ * the requeue, the drafted-tag rule and the counting all stay in one place.
+ *
+ * The store is passed in rather than imported, because this file knows nothing
+ * about Postgres and must not start.
+ */
+async function roleTrackForPlayer(questionerType, playerId, answeredStore) {
+    const branches = QuestionerFactory.create(questionerType).branches();
+
+    let remaining = 0;
+    const filtered = [];
+    for (const branch of branches) {
+        const answeredKeys = playerId ? await answeredStore.keysFor(playerId, branch.questionerType) : new Set();
+        const wrongKeys = playerId ? await answeredStore.wrongKeysFor(playerId, branch.questionerType) : new Set();
+
+        const perBranch = questionerForPlayer(branch.questionerType, answeredKeys, wrongKeys);
+        remaining += perBranch.remaining ?? 0;
+        filtered.push({ questionerType: branch.questionerType, questioner: perBranch.questioner });
+    }
+
+    const questioner = new RoleTrackQuestioner(filtered);
+    // A branch that runs dry is not the test running dry: the rotation moves on
+    // to the next branch. Only the whole role having too little left is.
+    return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
+}
+
+/** True when this sitting draws from more than one bank. */
+function isRoleTrackType(questionerType) {
+    return QuestionerFactory.create(questionerType) instanceof RoleTrackQuestioner;
 }
 
 /**
@@ -115,4 +153,12 @@ function bankQuestions(questionerType) {
     return [...bankFields(questioner)].flatMap(([, questions]) => questions);
 }
 
-module.exports = { questionerForPlayer, bankQuestions, bankTags, REQUEUE_LIMIT, MAX_DRAFTED_TAGS };
+module.exports = {
+    questionerForPlayer,
+    roleTrackForPlayer,
+    isRoleTrackType,
+    bankQuestions,
+    bankTags,
+    REQUEUE_LIMIT,
+    MAX_DRAFTED_TAGS,
+};

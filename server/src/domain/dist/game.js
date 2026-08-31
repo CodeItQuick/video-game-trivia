@@ -161,6 +161,20 @@ class Game {
     getTotalQuestionsNeeded() {
         return this.totalQuestionsNeeded;
     }
+    /**
+     * The bank the question on the table came from, or null when the sitting
+     * draws from one bank and the session already names it. QUIZ-133.
+     *
+     * Only the role-track sitting answers this, and it must: ten of its
+     * questions come from ten different banks, and filing all ten under
+     * `backend-developer` credits none of the branches the player just played.
+     */
+    getCurrentQuestionerType() {
+        const questioner = this.questioner;
+        return typeof questioner.currentQuestionerType === 'function'
+            ? questioner.currentQuestionerType()
+            : null;
+    }
     getPersonalityType() {
         return this.questioner.getPersonalityType() ?? '';
     }

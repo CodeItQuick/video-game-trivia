@@ -12,7 +12,14 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createScoreHistogram } = require('./score-histogram');
-const { questionerForPlayer, bankQuestions, bankTags, MAX_DRAFTED_TAGS } = require('./player-questioner');
+const {
+    questionerForPlayer,
+    roleTrackForPlayer,
+    isRoleTrackType,
+    bankQuestions,
+    bankTags,
+    MAX_DRAFTED_TAGS,
+} = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
@@ -130,6 +137,21 @@ function generateSessionId() {
  */
 const TIERS = new Set(['easy', 'medium', 'hard', 'extreme']);
 
+/**
+ * The quiz the question on the table belongs to. QUIZ-133.
+ *
+ * A sitting normally draws from one bank and `session.questionerType` names it.
+ * The role-track sitting draws from thirteen, so filing its answers under
+ * `backend-developer` would credit none of the branches the player just played,
+ * and a second sitting would repeat the same ten questions.
+ *
+ * Every recorder routes through here, so a new sitting that crosses banks is
+ * recorded correctly everywhere rather than in whichever place was patched.
+ */
+function sourceTypeFor(session) {
+    return session.game.getCurrentQuestionerType() ?? session.questionerType;
+}
+
 async function recordTier(session) {
     if (!session.playerId) return;
 
@@ -138,7 +160,7 @@ async function recordTier(session) {
     const tier = session.game.getCurrentCategory();
     if (!TIERS.has(tier)) return;
 
-    await tiers.record(session.playerId, session.questionerType, tier);
+    await tiers.record(session.playerId, sourceTypeFor(session), tier);
 }
 
 /**
@@ -151,7 +173,7 @@ async function recordOutcome(session, correct) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.markAnswer(session.playerId, session.questionerType, questionKey(question), correct);
+    await answered.markAnswer(session.playerId, sourceTypeFor(session), questionKey(question), correct);
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -161,7 +183,7 @@ async function recordAnswered(session) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.record(session.playerId, session.questionerType, questionKey(question));
+    await answered.record(session.playerId, sourceTypeFor(session), questionKey(question));
 }
 
 async function requireSession(request, reply) {
@@ -221,8 +243,12 @@ fastify.get('/api/', async function (request, reply) {
         .filter(Boolean)
         .slice(0, MAX_DRAFTED_TAGS);
 
-    const { questioner, remaining, exhausted } =
-        questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+    // QUIZ-133. A role sitting crosses thirteen banks, so what the player has
+    // seen is thirteen sets and not one. The keys read above are for the
+    // sitting's own type, which nothing is ever recorded against.
+    const { questioner, remaining, exhausted } = isRoleTrackType(questionerType)
+        ? await roleTrackForPlayer(questionerType, playerId, answered)
+        : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
