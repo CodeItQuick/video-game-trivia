@@ -5103,40 +5103,41 @@ end.
 
 ---
 
-### QUIZ-140 · `forget` deletes nothing, because a NUL byte stands where a space should
-**Type:** Bug Fix | **Priority:** P1
-**Discovered by:** reading `answered-questions.js` while writing QUIZ-136's
+### QUIZ-140 · A NUL byte stands in for a space in `answered-questions.js`
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** grep reporting the file as binary while writing QUIZ-136's
 reassign on 2026-08-31
 
-`InMemoryAnsweredQuestions.forget` reads:
-
-```js
-if (key.startsWith(`${playerId} `)) map.delete(key);
-```
-
-The keys are built as `` `${playerId} ${questionerType}` ``, with a space. The
-literal in `forget` holds a NUL byte at that position instead, so no key ever
-matches and the method deletes nothing and reports no error.
-
 `server/src/answered-questions.js` is the only file in the repo with a NUL byte
-in it. The byte has been there since 9aa019c, the QUIZ-074 commit that created
-the file, so `forget` has never worked. Nothing has called it until now, which
-is why nobody noticed.
+in it, and it has two: the separator in the map key, in `#setIn` and again in
+`forget`.
 
-**This blocks QUIZ-138.** Deleting an account calls `forget`, and a wipe that
-silently keeps every row is worse than no wipe at all: it is a promise the code
-does not keep.
+**This is not a defect, and the first version of this ticket said it was.** The
+byte is used consistently on both sides, so the keys are written and read with
+the same separator and `forget` works. A test written against the unfixed file
+passes. The claim that `forget` deleted nothing was made after reading one of
+the two lines and not the other, and it was wrong.
 
-**Value alone:** the one method whose whole job is deleting a player's history
-starts doing it.
+What is actually wrong is smaller. `grep` and `git diff` treat the file as
+binary, so it does not appear in a content search and its changes render as
+`Bin 8340 -> 8340 bytes`. That is how this was found: a search for `reassign`
+reported a binary match instead of a line. `player-tier.js` uses a space for the
+same key and is unaffected.
+
+**Value alone:** the file can be searched and diffed like every other file.
 
 **Acceptance Criteria:**
-- The separator in `forget` is a space, and `server/src/answered-questions.js`
-  holds no NUL byte
-- A test proves `forget` removes a player's answered questions, their wrong
-  answers and their graded count
-- A test proves it leaves another player's rows alone
-- The same separator bug is checked for, and absent, in `player-tier.js`
+- Both separators are a space, and the file holds no NUL byte
+- Behaviour is unchanged, which is the point: the separator was never read by
+  anything outside the file
+- `forget` gains the tests it never had, since nothing calls it until QUIZ-138
+
+**Shipped:** 2026-08-31. Two bytes changed from `0x00` to `0x20`. The file is
+text to `grep` and `git diff` again. Five tests now cover `forget`, which had
+none: it removes the questions, the wrong answers and the graded count, leaves
+another player alone, and leaves a player whose id is a prefix of another alone.
+All five pass against the file before this change as well, which is the evidence
+that the behaviour did not move.
 
 ---
 
@@ -5306,4 +5307,4 @@ differently.
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |
-| QUIZ-140 | `forget` deletes nothing, because of a NUL byte separator | E1 Bug Fixes | P1 | No        |
+| QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |

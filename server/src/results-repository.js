@@ -31,6 +31,19 @@ class InMemoryResultsRepository {
             .sort((older, newer) => newer.completedAt.localeCompare(older.completedAt))
             .slice(filter.offset, filter.offset + filter.limit);
     }
+
+    /**
+     * Moves a browser's finished sittings onto an account. QUIZ-136.
+     *
+     * No collision is possible: the key is the session id, and a sitting
+     * belongs to one player.
+     */
+    async reassign(fromPlayerId, toPlayerId) {
+        for (const [sessionId, record] of this.#records) {
+            if (record.playerId !== fromPlayerId) continue;
+            this.#records.set(sessionId, { ...record, playerId: toPlayerId });
+        }
+    }
 }
 
 /** True when a record satisfies every filter the caller supplied. */
@@ -96,6 +109,18 @@ class PostgresResultsRepository {
         } catch (error) {
             this.#logger.error(`[results] read fell back to memory: ${error.message}`);
             return this.#fallback.findById(sessionId);
+        }
+    }
+
+    /** Moves a browser's finished sittings onto an account. QUIZ-136. */
+    async reassign(fromPlayerId, toPlayerId) {
+        await this.#fallback.reassign(fromPlayerId, toPlayerId);
+        try {
+            await this.#sql`
+                UPDATE results SET player_id = ${toPlayerId} WHERE player_id = ${fromPlayerId}
+            `;
+        } catch (error) {
+            this.#logger.error(`[results] reassign failed: ${error.message}`);
         }
     }
 
