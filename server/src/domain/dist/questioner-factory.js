@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QuestionerFactory = void 0;
+exports.QuestionerFactory = exports.REGISTERED_QUESTIONER_TYPES = void 0;
 const questioner_js_1 = require("./questioner.js");
 const mbti_questioner_js_1 = require("./mbti-questioner.js");
 const system_design_questioner_js_1 = require("./system-design-questioner.js");
@@ -16,36 +16,40 @@ const work_style_questioner_js_1 = require("./work-style-questioner.js");
 const leadership_questioner_js_1 = require("./leadership-questioner.js");
 const folklore_questioner_js_1 = require("./folklore-questioner.js");
 const grade_the_claim_questioner_js_1 = require("./grade-the-claim-questioner.js");
+// Constructors rather than instances, so a bank is only loaded when a sitting
+// asks for it. An unlisted type still falls through to the developer bank, and
+// QUIZ-118 needs the list itself to catch a role branch that names a type
+// nothing here dispatches.
+const QUESTIONERS = {
+    'developer': () => new questioner_js_1.Questioner(),
+    'mbti': () => new mbti_questioner_js_1.MBTIQuestioner(),
+    'system-design': () => new system_design_questioner_js_1.SystemDesignQuestioner(),
+    'devops': () => new devops_questioner_js_1.DevOpsQuestioner(),
+    'agile': () => new agile_questioner_js_1.AgileQuestioner(),
+    'security': () => new security_questioner_js_1.SecurityQuestioner(),
+    'dsa': () => new dsa_questioner_js_1.DSAQuestioner(),
+    'frontend': () => new frontend_questioner_js_1.FrontendQuestioner(),
+    'code-quality': () => new code_quality_questioner_js_1.CodeQualityQuestioner(),
+    'clean-code-book': () => new clean_code_book_questioner_js_1.CleanCodeBookQuestioner(),
+    'software-testing': () => new software_testing_questioner_js_1.SoftwareTestingQuestioner(),
+    'work-style': () => new work_style_questioner_js_1.WorkStyleQuestioner(),
+    'leadership': () => new leadership_questioner_js_1.LeadershipQuestioner(),
+    'folklore': () => new folklore_questioner_js_1.FolkloreQuestioner(),
+    'grade-the-claim': () => new grade_the_claim_questioner_js_1.GradeTheClaimQuestioner(),
+};
+/**
+ * Every type the factory answers with something other than the fallback.
+ *
+ * `create` cannot report a miss, because the fallback is a real quiz: a typo
+ * plays developer questions and looks like it worked. Anything that needs to
+ * know whether a type exists asks this instead.
+ */
+exports.REGISTERED_QUESTIONER_TYPES = Object.keys(QUESTIONERS);
 class QuestionerFactory {
     static create(questionerType) {
-        if (questionerType === 'mbti')
-            return new mbti_questioner_js_1.MBTIQuestioner();
-        if (questionerType === 'system-design')
-            return new system_design_questioner_js_1.SystemDesignQuestioner();
-        if (questionerType === 'devops')
-            return new devops_questioner_js_1.DevOpsQuestioner();
-        if (questionerType === 'agile')
-            return new agile_questioner_js_1.AgileQuestioner();
-        if (questionerType === 'security')
-            return new security_questioner_js_1.SecurityQuestioner();
-        if (questionerType === 'dsa')
-            return new dsa_questioner_js_1.DSAQuestioner();
-        if (questionerType === 'frontend')
-            return new frontend_questioner_js_1.FrontendQuestioner();
-        if (questionerType === 'code-quality')
-            return new code_quality_questioner_js_1.CodeQualityQuestioner();
-        if (questionerType === 'clean-code-book')
-            return new clean_code_book_questioner_js_1.CleanCodeBookQuestioner();
-        if (questionerType === 'software-testing')
-            return new software_testing_questioner_js_1.SoftwareTestingQuestioner();
-        if (questionerType === 'work-style')
-            return new work_style_questioner_js_1.WorkStyleQuestioner();
-        if (questionerType === 'leadership')
-            return new leadership_questioner_js_1.LeadershipQuestioner();
-        if (questionerType === 'folklore')
-            return new folklore_questioner_js_1.FolkloreQuestioner();
-        if (questionerType === 'grade-the-claim')
-            return new grade_the_claim_questioner_js_1.GradeTheClaimQuestioner();
+        const make = QUESTIONERS[questionerType];
+        if (make)
+            return make();
         return new questioner_js_1.Questioner();
     }
 }
