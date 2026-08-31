@@ -5207,7 +5207,7 @@ that the behaviour did not move.
 ---
 
 ### QUIZ-139 · Decide whether anything about a user is stored locally
-**Type:** Spike | **Priority:** P3
+**Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-135
 
 The `sub` alone carries every ticket in this epic, so no `users` table is
@@ -5226,6 +5226,46 @@ differently.
 - The ticket records whether a `users` table is owed, and what would be in it
 - If the answer is yes, the migration is a separate ticket with its own id
 - If the answer is no, the ticket says what would change the answer
+
+**Decided 2026-08-31: no `users` table. It is not owed.**
+
+The whole epic shipped without one. `player_id` is `text` in migrations 003,
+004 and 007, the Auth0 `sub` goes straight into it, and every join that matters
+is already keyed on it. Adding a table now would buy nothing and would create a
+second place a player exists.
+
+The three candidates were each checked rather than assumed:
+
+- **A display name.** QUIZ-131 keeps it in `localStorage` and never sends it to
+  be stored. It is what the Game Over screen calls the player, not an identity,
+  and moving it server-side would make a per-device convenience into a record.
+  Auth0 already holds a profile name for anyone who wants one that follows them.
+- **A `created_at` for QUIZ-086.** An expiring certification expires per track,
+  not per person: two tracks certified three months apart expire three months
+  apart. The column belongs on whatever table QUIZ-086 introduces for a
+  certification, keyed by `(player_id, track_id)`. A `users.created_at` would be
+  the wrong date.
+- **Buyer accounts for QUIZ-087.** A buyer is an organisation that assigns
+  re-tests to people. That is not a bigger version of a player; it is a
+  different entity with members, and it needs its own design. Adding a `users`
+  table now would invite QUIZ-087 to grow a `role` column instead of getting
+  that design.
+
+**What would change the answer.** Any of these, and only these:
+
+- A query that has to list or count players without asking Auth0 — an admin
+  screen, a cohort by signup month, a report. Auth0 is not a database this app
+  can join against.
+- An attribute Auth0 cannot hold and more than one device must see.
+- A second identity provider, which would make `sub` provider-shaped and need a
+  stable local id in front of it.
+
+None of the three is close today. The table is a migration and an hour whenever
+one arrives; guessing at it now would be a schema nobody can delete.
+
+**Shipped:** 2026-08-31. The output of a spike is the decision, and it is the
+paragraphs above. No code changed and no migration was written, which is the
+result: E14 closes with three tables keyed on `player_id` and no fourth.
 
 ---
 
@@ -5371,5 +5411,5 @@ differently.
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | Yes       |
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | Yes       |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | Yes       |
-| QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |
+| QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |

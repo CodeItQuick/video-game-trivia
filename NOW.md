@@ -2,12 +2,12 @@
 
 **Goal:** finish `jira.md`, extracting a process skill whenever a task repeats a third time.
 
-**Next:** QUIZ-110, key a finished result to the player who sat it. QUIZ-086 to QUIZ-088 are all blocked on it.
+**Next:** create the Auth0 tenant. E14 shipped whole on 2026-08-31 and none of it can run until a Single Page Application client exists; `frontend/.env.example` says what to fill in.
 
-**Then:** QUIZ-086, the expiring certification. QUIZ-087 needs buyer accounts, which nobody has scoped; its ticket splits that out.
+**Then:** QUIZ-086, the expiring certification, now unblocked by QUIZ-110. QUIZ-087 needs buyer accounts, which QUIZ-139 says are their own design and not a `users` table.
 
-**On the radar:** E13 Role Tracks shipped whole on 2026-08-30, so a second role is worth drawing once the first has plays behind it. Check the 60 second wait and a returning player on the deployed site. The lobby hides all three Likert quizzes, and `/api/` still starts two of them; QUIZ-108 records why.
+**On the radar:** the role test (QUIZ-132) has no evidence behind it yet — the branch banks carry the citations and the sampler shows none. Check the 60 second wait and a returning player on the deployed site. QUIZ-130 still fails `npm run build` in `domain`, so every commit here used `npx tsc`.
 
-**Not doing:** CI (QUIZ-044, skipped). E11's no-durable-store premise was reversed on 2026-08-30; the epic preamble records it.
+**Not doing:** CI (QUIZ-044, skipped). A `users` table (QUIZ-139, decided against with the conditions that would reopen it).
 
 <!-- Keep this under ten lines. This file is the sequencing; there is no separate memo. -->
