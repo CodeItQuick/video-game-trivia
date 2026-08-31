@@ -1,4 +1,14 @@
-const { createRemoteJWKSet, jwtVerify } = require('jose');
+/**
+ * `jose` is ESM-only from version 6, and this file is CommonJS. `require` of an
+ * ESM module works on Node 22.12 and later and throws `ERR_REQUIRE_ESM` before
+ * that, which took down the whole serverless function on deploy while every
+ * local test passed on Node 24.
+ *
+ * A dynamic import is legal in CommonJS on every version, and the promise is
+ * kept so the module is loaded once rather than per request.
+ */
+let josePromise = null;
+const jose = () => (josePromise ??= import('jose'));
 
 /**
  * Who a request belongs to. QUIZ-135.
@@ -54,6 +64,7 @@ function createTokenVerifier({ env = process.env, verify = null } = {}) {
                 if (verify) return (await verify(token)).payload?.sub ?? null;
                 if (!config) return null;
 
+                const { createRemoteJWKSet, jwtVerify } = await jose();
                 if (!keys) {
                     keys = createRemoteJWKSet(new URL(`https://${config.domain}/.well-known/jwks.json`));
                 }
