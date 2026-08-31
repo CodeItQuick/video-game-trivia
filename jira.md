@@ -4819,7 +4819,7 @@ clears storage around every test. The tests were wrong, not the behaviour.
 ---
 
 ### QUIZ-132 · Sit one 10-question test drawn from every Backend Developer bank
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** the E14 brainstorming on 2026-08-31
 
 The Backend Developer track holds thirteen branches and thirteen separate
@@ -4840,6 +4840,36 @@ account and no thirteen-quiz commitment.
 - `frontend/src/quizzes/backend-developer/` carries a definition, `GameOver.vue` and `Statistics.vue`, with a registry entry
 - A primary action above the branch graph on `RoleTrack.vue` starts it, and finishing returns to the track
 - `server/src/domain/dist` is rebuilt
+
+**Shipped:** 2026-08-31. `domain/src/role-track-questioner.ts` holds
+`RoleTrackQuestioner`, which composes one questioner per built branch of
+`backendDeveloperTrack` and rotates through a shuffled order, so ten of the
+thirteen branches are covered and a second sitting covers a different ten. The
+factory dispatches it as `backend-developer`.
+
+**Composition rather than a merged bank.** Pooling the thirteen banks by tier
+was the shorter change and was rejected twice over: a random draw can spend four
+of its ten questions on databases, and a merged question no longer knows which
+bank it came from, which is exactly what QUIZ-133 needs.
+
+**The tier is held by the sitting, not the branch.** Each branch questioner is
+asked at most once, so its own climb never runs and every question would come
+back at `easy`. The sampler pushes its tier into the branch with `resumeAt`
+before the draw and reads the branch's tier back after it scores, so the
+climbing rules stay in `TieredQuestioner`.
+
+`frontend/src/quizzes/backend-developer/` carries the definition and the two
+views, and the id is in `HIDDEN_QUIZ_IDS`: the role test is not a topic, and the
+lobby must not offer it as a twentieth tile. `RoleTrack.vue` starts it from one
+action above the branch graph.
+
+**Not filtered yet.** `questionerForPlayer` only filters a `TieredQuestioner`,
+and this is not one, so a second sitting can repeat a question. That is
+QUIZ-133, which is where the source type and the filtering both land.
+
+346 domain tests (22 new), 785 frontend tests and 216 server tests pass. The
+domain was compiled with `npx tsc`, because `npm run build` still fails on
+QUIZ-130's stale citation check, and that ticket says not to regenerate blind.
 
 ---
 
@@ -5144,7 +5174,7 @@ differently.
 | QUIZ-129 | Make a track linkable | E13 Role Tracks | P4 | Yes       |
 | QUIZ-130 | `npm run build` in `domain` fails on stale citations | E2 Tech Debt | P2 | No        |
 | QUIZ-131 | Ask for a name once, and keep it | E14 Accounts | P1 | Yes       |
-| QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | No        |
+| QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | Yes       |
 | QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | No        |
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | No        |
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | No        |

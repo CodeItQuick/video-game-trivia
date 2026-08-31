@@ -20,6 +20,12 @@ const databases_questioner_js_1 = require("./databases-questioner.js");
 const api_design_questioner_js_1 = require("./api-design-questioner.js");
 const concurrency_questioner_js_1 = require("./concurrency-questioner.js");
 const observability_questioner_js_1 = require("./observability-questioner.js");
+// QUIZ-132. This and `role-track.js` import each other: the track names the
+// types the factory dispatches, and the factory builds a sitting out of the
+// track's branches. Both uses sit inside function bodies, so neither runs while
+// the modules are still loading.
+const role_track_questioner_js_1 = require("./role-track-questioner.js");
+const role_track_js_1 = require("./role-track.js");
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
 // QUIZ-118 needs the list itself to catch a role branch that names a type
@@ -44,6 +50,15 @@ const QUESTIONERS = {
     'api-design': () => new api_design_questioner_js_1.ApiDesignQuestioner(),
     'concurrency': () => new concurrency_questioner_js_1.ConcurrencyQuestioner(),
     'observability': () => new observability_questioner_js_1.ObservabilityQuestioner(),
+    // QUIZ-132. Ten questions across the whole role, built from the branches
+    // that have a bank. A branch added without one is skipped rather than
+    // dispatched to the developer fallback.
+    'backend-developer': () => new role_track_questioner_js_1.RoleTrackQuestioner(role_track_js_1.backendDeveloperTrack.branches
+        .filter(role_track_js_1.isBuilt)
+        .map(branch => ({
+        questionerType: branch.questionerType,
+        questioner: QuestionerFactory.create(branch.questionerType),
+    }))),
 };
 /**
  * Every type the factory answers with something other than the fallback.
