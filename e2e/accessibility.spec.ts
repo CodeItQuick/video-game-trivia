@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
-import { startQuiz, playToGameOver } from './support/candidate';
+import { startQuiz, playToGameOver, firstOption } from './support/candidate';
 const quiz = playableQuizzes[0]!;
 
 /**
@@ -39,13 +39,13 @@ test('a failed end-turn does not raise a banner the player cannot act on', async
     await page.route('**/api/end-turn**', route => route.abort());
 
     await startQuiz(page, quiz.label);
-    await page.locator('button:has-text("(a)")').first().click();
+    await firstOption(page).click();
     await page.waitForTimeout(600);
 
     // The answer landed and the next question loaded, so there is nothing for
     // the player to retry. Previously this painted "Failed to advance turn".
     await expect(page.getByText('Failed to advance turn')).toHaveCount(0);
-    await expect(page.locator('button:has-text("(a)")').first()).toBeVisible();
+    await expect(firstOption(page)).toBeVisible();
 });
 
 test.describe('the result modals are real dialogs', () => {
@@ -113,7 +113,7 @@ test('the answer options carry a 3:1 boundary', async ({ page }) => {
     await startQuiz(page, quiz.label);
     // Target an answer option by its label. 'button:has(span)' matched the nav
     // button, whose sage border reads 4.35 and passed for the wrong reason.
-    const option = page.getByRole('button', { name: /^\(a\)/ }).first();
+    const option = firstOption(page);
     await expect(option).toBeVisible();
     const c = await option.evaluate(b => ({
         border: getComputedStyle(b).borderColor,

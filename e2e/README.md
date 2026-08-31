@@ -54,8 +54,10 @@ two `.vue` components, which only resolve inside Vite.
 - Select by role or visible text, never by CSS class. A Tailwind change must not
   break a test.
 - No `data-testid` unless there is no accessible selector. There are none today:
-  the lobby CTA carries the quiz label in an `sr-only` span, and answers render
-  as `(a) …` buttons.
+  the lobby CTA carries the quiz label in an `sr-only` span, and the answers sit
+  in a `role="group"` named "Answer options", which `firstOption` in
+  `support/candidate.ts` selects by. Reach for the group rather than the text:
+  an option's name is its answer, so it changes with every question.
 - Do not branch on what is on screen. `isVisible()` does not wait, so probing
   races the re-render. Every quiz auto-advances since QUIZ-073, so there is one
   path: click, then wait for the question text to change.

@@ -31,7 +31,18 @@ export async function startQuiz(page: Page, label: string, playerName = DEFAULT_
     await page.getByRole('button', { name: new RegExp(`Begin ${escapeForRegExp(label)}`) }).click();
 }
 
-const firstOption = (page: Page) => page.getByRole('button', { name: /^\(a\)/ });
+/**
+ * The answer options, by the group that names them.
+ *
+ * Not by their text: the options render their answer alone, so there is no
+ * stable name to match on and "the first one" is only expressible by position
+ * within the set. Selecting by the `(a)` prefix broke the day that prefix was
+ * dropped; the group survives a relabelling.
+ */
+export const answerOptions = (page: Page) =>
+    page.getByRole('group', { name: 'Answer options' }).getByRole('button');
+
+export const firstOption = (page: Page) => answerOptions(page).first();
 const gameOverBanner = (page: Page) => page.getByText('Assessment complete');
 const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
 

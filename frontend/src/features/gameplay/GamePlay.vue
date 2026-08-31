@@ -147,11 +147,13 @@ askQuestion();
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
         <p v-if="currentSetup" class="max-w-2xl mx-auto mb-2 text-base leading-relaxed text-center text-text-secondary">{{ currentSetup }}</p>
         <h3 class="max-w-2xl mx-auto mb-8 text-2xl font-semibold text-center font-heading leading-snug">{{ currentQuestion[0] }}</h3>
-        <div class="flex justify-center">
+        <!-- A named group: the options carry only their answer text now, so
+             this is what identifies the set, to a screen reader and to a test. -->
+        <div class="flex justify-center" role="group" aria-label="Answer options">
           <ButtonGroup
               :buttons="Array.from({ length: quizDefinition.answerCount }, (_, i) => ({
                 id: String(i + 1),
-                label: `(${String.fromCharCode(97 + i)}) ${currentQuestion[i + 1]}`,
+                label: String(currentQuestion[i + 1]),
                 variant: 'primary' as const,
                 disabled: answering
               }))"
