@@ -164,3 +164,41 @@ describe('a single-bank sitting is unchanged', () => {
         expect(keys.size).toBe(1);
     });
 });
+
+// ---------------------------------------------------------------------------
+// A finished result knows who sat it — QUIZ-110
+// ---------------------------------------------------------------------------
+
+describe('a finished sitting', () => {
+    it('records the player who sat it', async () => {
+        const { playToGameOver } = await import('./support/sittings.js');
+        const app = handler.fastify;
+
+        const start = await app.inject({
+            method: 'GET',
+            url: `/api/?questioner_type=security&player_id=${player}`,
+        });
+        const { sessionId } = JSON.parse(start.body);
+        await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
+        for (let asked = 0; asked < 30; asked++) {
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            const res = await app.inject({
+                method: 'GET',
+                url: `/api/answer-question?session_id=${sessionId}&answer_idx=1`,
+            });
+            if (JSON.parse(res.body).gameOver) break;
+        }
+
+        const stored = await handler.resultsRepository.findById(sessionId);
+        expect(stored.playerId).toBe(player);
+    });
+
+    it('records no player when the visitor sent no id', async () => {
+        const { playToGameOver } = await import('./support/sittings.js');
+        const app = handler.fastify;
+        const sessionId = await playToGameOver(app, 'security');
+
+        const stored = await handler.resultsRepository.findById(sessionId);
+        expect(stored.playerId).toBeNull();
+    });
+});

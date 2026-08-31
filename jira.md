@@ -3957,7 +3957,7 @@ the real definitions and would catch a date the registry stops reading.
 ---
 
 ### QUIZ-110 · Key a finished result to the player who sat it
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 
 **Discovered by:** re-reading QUIZ-086 to QUIZ-088 on 2026-08-30, which are all
 blocked on the same missing join.
@@ -3985,6 +3985,22 @@ predates the identity QUIZ-074 introduced.
   not an identity
 - Server tests cover a sitting with an id, a sitting without one, and the
   listing
+
+**Shipped:** 2026-08-31, because QUIZ-136 is blocked on it and could not be
+finished without it. `server/migrations/007_results_player_id.sql` adds a
+nullable `player_id` and an index on `(player_id, completed_at DESC)`.
+`recordCompletion` writes `session.playerId`, which it already had in hand, and
+`findAll` takes a `playerId` filter.
+
+**Old rows stay null and are not guessed at.** A listing for a player leaves
+them out; a listing with no player named still returns them. `player_name` is
+untouched: two people called Alice are still two people, and the name was never
+an identity.
+
+`ON CONFLICT` now updates `player_id` as well, so a session re-saved after the
+player logged in is attributed rather than left null.
+
+251 server tests pass, 8 of them new.
 
 ---
 
@@ -5199,7 +5215,7 @@ differently.
 | QUIZ-083 | Author the first book-based question bank | E3 Question Banks | P2 | Yes       |
 | QUIZ-084 | Open a prompting evidence ledger at L1 | E3 Question Banks | P2 | Yes       |
 | QUIZ-085 | Surface newly released banks so a drop is a reason to return | E11 Replayability | P2 | Yes       |
-| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | No        |
+| QUIZ-110 | Key a finished result to the player who sat it | E11 Replayability | P2 | Yes       |
 | QUIZ-086 | Expire a completed certification after a fixed period | E11 Replayability | P3 | No        |
 | QUIZ-087 | Let a buyer assign a re-test to a group | E11 Replayability | P3 | No        |
 | QUIZ-088 | Give a player a result they can use outside the site | E11 Replayability | P3 | No        |

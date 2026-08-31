@@ -4,10 +4,15 @@ const { neon } = require('@neondatabase/serverless');
  * The store for a finished session, behind one interface so the durable
  * implementation can replace the in-memory one without touching app.js.
  *
- * A record is: { sessionId, questionerType, playerName, completedAt, statistics }.
+ * A record is:
+ * { sessionId, questionerType, playerName, playerId, completedAt, statistics }.
  *
- * findAll takes { questionerType, playerName, from, to, limit, offset }, each
- * optional except the paging pair, and returns newest first.
+ * `playerId` is the GUID or Auth0 subject that sat it, and is null on a sitting
+ * finished before QUIZ-110 or by a visitor with no id. `playerName` is separate
+ * and unchanged: it is a display name the player typed, not an identity.
+ *
+ * findAll takes { questionerType, playerName, playerId, from, to, limit,
+ * offset }, each optional except the paging pair, and returns newest first.
  */
 class InMemoryResultsRepository {
     #records = new Map();
@@ -29,9 +34,10 @@ class InMemoryResultsRepository {
 }
 
 /** True when a record satisfies every filter the caller supplied. */
-function matches(record, { questionerType, playerName, from, to }) {
+function matches(record, { questionerType, playerName, playerId, from, to }) {
     return (!questionerType || record.questionerType === questionerType)
         && (!playerName || record.playerName === playerName)
+        && (!playerId || record.playerId === playerId)
         && (!from || record.completedAt >= from)
         && (!to || record.completedAt <= to);
 }
@@ -42,6 +48,8 @@ function toRecord(row) {
         sessionId: row.session_id,
         questionerType: row.questioner_type,
         playerName: row.player_name,
+        // Null on every row written before QUIZ-110, and on a visitor with no id.
+        playerId: row.player_id ?? null,
         completedAt: row.completed_at.toISOString(),
         statistics: row.statistics
     };
@@ -68,11 +76,13 @@ class PostgresResultsRepository {
         await this.#fallback.save(record);
         try {
             await this.#sql`
-                INSERT INTO results (session_id, questioner_type, player_name, completed_at, statistics)
+                INSERT INTO results (session_id, questioner_type, player_name, player_id, completed_at, statistics)
                 VALUES (${record.sessionId}, ${record.questionerType}, ${record.playerName},
-                        ${record.completedAt}, ${JSON.stringify(record.statistics)})
+                        ${record.playerId ?? null}, ${record.completedAt}, ${JSON.stringify(record.statistics)})
                 ON CONFLICT (session_id) DO UPDATE
-                    SET completed_at = EXCLUDED.completed_at, statistics = EXCLUDED.statistics
+                    SET completed_at = EXCLUDED.completed_at,
+                        statistics = EXCLUDED.statistics,
+                        player_id = EXCLUDED.player_id
             `;
         } catch (error) {
             this.#logger.error(`[results] save fell back to memory: ${error.message}`);
@@ -108,7 +118,7 @@ class PostgresResultsRepository {
  * Builds the WHERE for the filters the caller supplied, as placeholders rather
  * than literals. The tagged template cannot express an optional condition.
  */
-function whereClause({ questionerType, playerName, from, to }) {
+function whereClause({ questionerType, playerName, playerId, from, to }) {
     const conditions = [];
     const values = [];
     const add = (sql, value) => {
@@ -118,6 +128,7 @@ function whereClause({ questionerType, playerName, from, to }) {
 
     if (questionerType) add('questioner_type =', questionerType);
     if (playerName) add('player_name =', playerName);
+    if (playerId) add('player_id =', playerId);
     if (from) add('completed_at >=', from);
     if (to) add('completed_at <=', to);
 

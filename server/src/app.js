@@ -124,6 +124,9 @@ async function recordCompletion(sessionId, session) {
         sessionId,
         questionerType: session.questionerType,
         playerName: session.game.currentPlayer()?.name ?? null,
+        // QUIZ-110. The id was already in hand and was not written, so two
+        // sittings by the same person were two unrelated rows.
+        playerId: session.playerId ?? null,
         completedAt: new Date().toISOString(),
         statistics: statisticsPayload(session)
     });
