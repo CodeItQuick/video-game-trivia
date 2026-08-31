@@ -2,6 +2,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.TOP_LEVEL = exports.UNPLAYED = void 0;
 exports.branchRating = branchRating;
+exports.levelHistogram = levelHistogram;
 /**
  * The four rungs, named as the statistics screen already names them, so a
  * player who reads both sees one ladder rather than two.
@@ -27,4 +28,22 @@ function branchRating(tier) {
     if (!rung)
         return exports.UNPLAYED;
     return { level: rung.level, label: rung.label, tier: tier };
+}
+/**
+ * A count of players per tier, restated as a count per rung, so `cohortRank`
+ * can rank a level in it. QUIZ-123.
+ *
+ * A tier nothing recognises is dropped rather than counted at level 0: it would
+ * otherwise pad the cohort with plays that beat nobody and flatter every
+ * percentile above it.
+ */
+function levelHistogram(distribution) {
+    const histogram = {};
+    for (const [tier, players] of Object.entries(distribution)) {
+        const rung = RUNGS[tier];
+        if (!rung)
+            continue;
+        histogram[rung.level] = (histogram[rung.level] ?? 0) + players;
+    }
+    return histogram;
 }
