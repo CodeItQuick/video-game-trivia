@@ -5289,7 +5289,7 @@ quietly dropping every write.
 ---
 
 ### QUIZ-143 · Serve the frontend as static output instead of through Fastify
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** `exports is not defined` on a Vercel preview on 2026-08-31
 
 Vercel builds this project with `framework: "fastify"` and
@@ -5318,6 +5318,35 @@ it has no reason to touch.
 - `/api/` still reaches Fastify, and the deep-link fallback still serves `index.html`
 - Local `npm run start:server` is unchanged, since it serves `public/` itself
 - Whatever ships is verified on a preview deployment before production
+
+**Shipped:** 2026-08-31, as `server/vercel.json`. `src/app.js` is the only
+function and `public/**` is `@vercel/static`. `/api/*` routes to the function,
+`/assets/*` and `/vite.svg` to the static files, and everything else falls back
+to the static `index.html`.
+
+**The narrow config and the clean one turned out to be the same fix.** The
+ticket was filed expecting a smaller alternative to exist. It does not:
+`app.js` serves statics from a runtime `join(__dirname, '../public')`, which
+`@vercel/node` cannot trace, so the function never contains `public/` and the
+catch-all has to point at the static `index.html` regardless. `@fastify/static`
+now exists for local development only, which is what the ticket asked for.
+
+**One criterion was not met as written.** `vercel inspect` still lists only
+`λ src/app.js` under Builds, with no static outputs section, so that was the
+wrong thing to assert on. What did change is the function's name — it was
+`λ index` before, meaning the whole project — and what settles it is the bytes:
+the served asset no longer contains `Object.defineProperty(exports, …)`, and the
+page reaches Auth0 instead of dying on `exports is not defined`.
+
+Verified on the preview at the branch alias: `/api/?questioner_type=security`
+answers Fastify JSON with a session id, a deep link serves `index.html`, and
+login completes end to end.
+
+**Preview URLs need their own Auth0 entry.** Per-deployment hostnames change on
+every push, so the stable branch alias
+`devdrills-git-sleak-frontend-audit-...vercel.app` is what belongs in the
+callback, logout and web-origin lists. A `https://*.vercel.app` wildcard would
+authorise every Vercel app on the internet and must not be used.
 
 ---
 
@@ -5530,4 +5559,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
-| QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | No        |
+| QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
