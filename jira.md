@@ -5256,6 +5256,38 @@ instead of being told the server is broken.
 
 ---
 
+### QUIZ-142 · An unapplied migration loses data silently
+**Type:** Tech Debt | **Priority:** P1
+**Discovered by:** QUIZ-110's column being absent from Neon on 2026-08-31, found
+only by querying `information_schema` while checking something else
+
+QUIZ-110 shipped the code that writes `results.player_id` and the migration that
+adds the column in the same commit. Nothing applies migrations, so the column
+did not exist while the code inserted it. Every finished sitting then failed its
+`INSERT`, was caught by the fallback in `results-repository.js`, logged
+`[results] save fell back to memory`, and was lost when the process ended.
+
+The app looked healthy throughout. A player finished a quiz and read their
+result back, because the in-memory copy answered.
+
+**The fallback is right for one thing and wrong for another.** A suspended Neon
+project is transient: falling back keeps the sitting alive and costs only
+durability, which is what QUIZ-027 designed it for. A missing column is
+permanent, and falling back means every write is lost until someone notices.
+The code cannot currently tell the two apart.
+
+**Value alone:** a schema that is behind the code announces itself instead of
+quietly dropping every write.
+
+**Acceptance Criteria:**
+- The server checks the columns it depends on at boot and says loudly, once, when one is missing
+- A transient failure still falls back to memory exactly as it does now
+- The check names the migration to run, not just the column
+- The decision between "warn" and "refuse to boot" is recorded in this ticket
+- `npm run migrate` in the deploy path is considered, and either adopted or rejected with a reason
+
+---
+
 ### QUIZ-139 · Decide whether anything about a user is stored locally
 **Type:** Spike | **Priority:** P3 | **Status:** ✅ Done
 **Depends on:** QUIZ-135
@@ -5464,3 +5496,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
+| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
