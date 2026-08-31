@@ -23,7 +23,6 @@ const start = async (query) =>
 
 /** The tags of the questions a sitting actually asked. */
 async function tagsAsked(sessionId, count) {
-    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
     const tags = [];
     for (let answered = 0; answered < count; answered++) {

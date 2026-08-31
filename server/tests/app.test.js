@@ -47,36 +47,15 @@ describe('API endpoints', () => {
         });
     });
 
-    describe('GET /api/create-new-game', () => {
-        it('returns 200 and confirms game was created', async () => {
-            const res = await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
-            expect(res.statusCode).toBe(200);
-            expect(JSON.parse(res.body).newGameCreated).toBe(true);
-        });
-
-        it('returns 400 with an error message when session_id is missing', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/create-new-game?playerOne=Evan' });
-            expect(res.statusCode).toBe(400);
-            expect(JSON.parse(res.body).error).toBe('session_id is required');
-        });
-
-        it('returns 404 with an error message when session_id is unknown', async () => {
-            const res = await app.inject({ method: 'GET', url: '/api/create-new-game?session_id=unknown&playerOne=Evan' });
-            expect(res.statusCode).toBe(404);
-            expect(JSON.parse(res.body).error).toBe('Session not found');
-        });
-    });
-
     describe('GET /api/ask-question', () => {
         beforeEach(async () => {
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
         });
 
         it('returns a non-empty question and category with the correct player name', async () => {
             const res = await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
-            expect(body.currentPlayer).toBe('Evan');
+            expect(body.currentPlayer).toBe('player');
             expect(typeof body.category).toBe('string');
             expect(body.category.length).toBeGreaterThan(0);
             expect(Array.isArray(body.question)).toBe(true);
@@ -102,7 +81,6 @@ describe('API endpoints', () => {
 
     describe('GET /api/answer-question', () => {
         beforeEach(async () => {
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
         });
 
@@ -111,7 +89,7 @@ describe('API endpoints', () => {
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
             expect(body.totalQuestionsAnswered).toBe(1);
-            expect(body.currentPlayer).toBe('Evan');
+            expect(body.currentPlayer).toBe('player');
             expect(body.gameOver).toBe(false);
         });
 
@@ -153,7 +131,6 @@ describe('API endpoints', () => {
             // question.
             const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=software-testing' });
             const explainedSessionId = JSON.parse(startRes.body).sessionId;
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${explainedSessionId}&playerOne=Evan` });
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${explainedSessionId}` });
 
             const res = await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${explainedSessionId}&answer_idx=1` });
@@ -197,7 +174,6 @@ describe('API endpoints', () => {
 
     describe('GET /api/end-turn', () => {
         beforeEach(async () => {
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
         });
@@ -206,7 +182,7 @@ describe('API endpoints', () => {
             const res = await app.inject({ method: 'GET', url: `/api/end-turn?session_id=${sessionId}` });
             expect(res.statusCode).toBe(200);
             const body = JSON.parse(res.body);
-            expect(body.currentPlayer).toBe('Evan');
+            expect(body.currentPlayer).toBe('player');
             expect(body.totalQuestionsAnswered).toBe(1);
             expect(typeof body.currentPlayerMMR).toBe('number');
             expect(body.currentPlayerMMR).toBeGreaterThan(0);
@@ -227,7 +203,6 @@ describe('API endpoints', () => {
 
     describe('GET /api/statistics', () => {
         beforeEach(async () => {
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
             await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
             await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
         });
@@ -274,7 +249,6 @@ describe('API endpoints', () => {
 
     describe('GET /api/question-history', () => {
         beforeEach(async () => {
-            await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
         });
 
         it('returns no reviews before any question is answered', async () => {
@@ -338,12 +312,6 @@ describe('API endpoints', () => {
         async function startSurvey() {
             const startRes = await app.inject({ method: 'GET', url: '/api/?questioner_type=work-style' });
             const surveySessionId = JSON.parse(startRes.body).sessionId;
-            // Without a player, Game.askQuestion returns early and never
-            // reaches the questioner, so nothing gets scored.
-            await app.inject({
-                method: 'GET',
-                url: `/api/create-new-game?session_id=${surveySessionId}&playerOne=Evan`
-            });
             return surveySessionId;
         }
 
@@ -418,7 +386,9 @@ describe('API endpoints', () => {
             const body = JSON.parse(res.body);
             expect(body.sessionId).toBe(finishedSessionId);
             expect(body.questionerType).toBe('developer');
-            expect(body.playerName).toBe('Evan');
+            // QUIZ-144. Nothing collects a name, so nothing is stored against
+            // a finished sitting. The column keeps its older rows.
+            expect(body.playerName).toBeNull();
             expect(typeof body.completedAt).toBe('string');
         });
 

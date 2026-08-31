@@ -3,7 +3,6 @@
 import {ref, computed} from "vue";
 import Navbar from '../components/Navbar.vue';
 import GameLobby from '../features/lobby/GameLobby.vue';
-import PlayerSetup from '../features/player-setup/PlayerSetup.vue';
 import GamePlay from '../features/gameplay/GamePlay.vue';
 import GameOver from '../features/game-over/GameOver.vue';
 import UserProfile from '../features/user-profile/UserProfile.vue';
@@ -28,10 +27,7 @@ const requestedTrack = trackFromLocation(window.location.search);
 if (requestedTrack) currentPage.value = 'role-track';
 
 const gameInstance = ref(false);
-const playersAdded = ref(false);
 const gameOver = ref(false);
-const currentPlayer = ref('Jeff');
-const winner = ref('');
 const finalMMR = ref(0);
 const sessionId = ref<string>('');
 const questionerType = ref<string>(quizRegistry[0]?.id || '');
@@ -59,14 +55,8 @@ const onGameCreated = (newSessionId: string, newQuestionerType: string, fromTrac
   startedFromTrack.value = fromTrack;
 };
 
-const onPlayersAdded = (playerName: string) => {
-  playersAdded.value = true;
-  currentPlayer.value = playerName;
-};
-
-const onGameOver = (winnerName: string, mmr: number) => {
+const onGameOver = (mmr: number) => {
   gameOver.value = true;
-  winner.value = winnerName;
   finalMMR.value = mmr;
 };
 
@@ -76,9 +66,7 @@ const onRestart = () => {
   currentPage.value = startedFromTrack.value ? 'role-track' : 'developer-quiz';
   startedFromTrack.value = false;
   gameInstance.value = false;
-  playersAdded.value = false;
   gameOver.value = false;
-  winner.value = '';
   finalMMR.value = 0;
   sessionId.value = '';
   questionerType.value = quizRegistry[0]?.id || '';
@@ -124,27 +112,16 @@ const handleBackToGame = () => {
         <div v-if="currentPage === 'developer-quiz'" class="card">
           <!-- Game Lobby Screen -->
           <GameLobby
-            v-if="!gameInstance && !playersAdded && !gameOver"
+            v-if="!gameInstance && !gameOver"
             :game-instance="gameInstance"
             :host-address="props.hostAddress"
             @game-created="onGameCreated"
             @open-track="currentPage = 'role-track'"
           />
 
-          <!-- Player Setup Screen -->
-          <PlayerSetup
-            v-if="gameInstance && !playersAdded && !gameOver"
-            :game-instance="gameInstance"
-            :session-id="sessionId"
-            :host-address="props.hostAddress"
-            :questioner-type="questionerType"
-            @players-added="onPlayersAdded"
-          />
-
           <!-- Game Play Screen -->
           <GamePlay
-            v-if="gameInstance && playersAdded && !gameOver"
-            :initial-player="currentPlayer"
+            v-if="gameInstance && !gameOver"
             :session-id="sessionId"
             :host-address="props.hostAddress"
             :questioner-type="questionerType"
@@ -153,8 +130,7 @@ const handleBackToGame = () => {
 
           <!-- Game Over Screen -->
           <GameOver
-            v-if="gameInstance && playersAdded && gameOver"
-            :current-player="winner"
+            v-if="gameInstance && gameOver"
             :final-mmr="finalMMR"
             :session-id="sessionId"
             :host-address="props.hostAddress"

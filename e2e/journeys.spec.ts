@@ -17,7 +17,7 @@ const tiered = playableQuizzes.find(q => q.id === 'dsa')!;
 const likert = playableQuizzes.find(q => q.answerStyle === 'likert');
 
 test('a tiered quiz reports a final score and shows its statistics', async ({ page }) => {
-    await startQuiz(page, tiered.label, 'Tiered Candidate');
+    await startQuiz(page, tiered.label);
     await playToGameOver(page, tiered);
 
     await expect(page.getByText('Assessment complete')).toBeVisible();
@@ -37,7 +37,7 @@ test('a tiered quiz reports a final score and shows its statistics', async ({ pa
 test('a Likert survey produces a personality result', async ({ page }) => {
     test.skip(likert === undefined, 'no Likert survey is playable');
 
-    await startQuiz(page, likert!.label, 'Likert Candidate');
+    await startQuiz(page, likert!.label);
 
     await playToGameOver(page, likert!);
 

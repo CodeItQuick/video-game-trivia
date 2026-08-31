@@ -36,7 +36,6 @@ async function sit(playerId, questionerType, count) {
     if (!body.gameInstanceMade) return body;
 
     const { sessionId } = body;
-    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
     const asked = [];
     const categories = [];

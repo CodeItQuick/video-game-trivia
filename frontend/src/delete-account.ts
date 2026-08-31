@@ -1,16 +1,13 @@
-import { forgetPlayerName } from './player-identity';
 import { forgetClaim } from './claim-history';
 
 /**
  * Deletes the account and everything this browser holds about it. QUIZ-138.
  *
- * An account that cannot be deleted is a one-way door, and QUIZ-131 promises a
- * name is kept "until the user is wiped". This is what makes that sentence
- * true.
+ * An account that cannot be deleted is a one-way door. The server deletes its
+ * rows and the Auth0 user; this clears what the browser holds.
  *
- * The server deletes its rows and the Auth0 user; this clears the GUID, the
- * name and the claim marker, so the browser is a stranger afterwards rather
- * than a stranger carrying the old id.
+ * The browser is a stranger afterwards rather than a stranger carrying the old
+ * id.
  */
 export async function deleteAccount(
   hostAddress: string,
@@ -36,12 +33,11 @@ export async function deleteAccount(
 }
 
 /**
- * Clears everything this browser knows about the player. The GUID goes last in
- * spirit but all at once in fact: a browser holding the old id would keep
- * playing as a player the server has just deleted.
+ * Clears everything this browser knows about the player: the id and the claim
+ * marker. A browser holding the old id would keep playing as a player the
+ * server has just deleted.
  */
 function forgetThisBrowser(): void {
-  forgetPlayerName();
   forgetClaim();
   try {
     localStorage.removeItem('quiz.playerId');

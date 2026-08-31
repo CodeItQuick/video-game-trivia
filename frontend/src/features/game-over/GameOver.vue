@@ -3,10 +3,8 @@ import { ref, computed } from 'vue';
 import Statistics from './Statistics.vue';
 import QuestionHistory from './QuestionHistory.vue';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
-import { forgetPlayerName } from '../../player-identity';
 
 const props = defineProps<{
-  currentPlayer: string;
   finalMmr: number;
   sessionId: string;
   hostAddress: string;
@@ -25,18 +23,11 @@ const quizDefinition = computed(() => quizRegistry.find(q => q.questionerType ==
 const requestNewInstance = () => {
   emit('restart');
 };
-
-// QUIZ-131. The name is kept until someone says it is the wrong one, which is
-// what a shared browser needs. The next sitting asks again.
-const startAsSomeoneElse = () => {
-  forgetPlayerName();
-  emit('restart');
-};
 </script>
 
 <template>
   <div class="p-4 text-center">
-    <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">Assessment complete, {{ currentPlayer }}</h1>
+    <h1 class="text-3xl font-bold mb-4 font-heading enter-step enter-step--1">Assessment complete</h1>
 
     <component
       class="enter-step enter-step--2"
@@ -71,14 +62,6 @@ const startAsSomeoneElse = () => {
         class="px-8 py-4 text-lg rounded-xl cursor-pointer transition-colors duration-200 font-semibold text-text-primary bg-surface border border-border hover:bg-bg"
       >
         Start another assessment
-      </button>
-
-      <button
-        type="button"
-        @click="startAsSomeoneElse"
-        class="text-sm underline cursor-pointer text-text-secondary hover:text-text-primary"
-      >
-        Not {{ currentPlayer }}?
       </button>
     </div>
 

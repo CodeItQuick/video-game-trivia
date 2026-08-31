@@ -3048,7 +3048,7 @@ After a quiz ends, the candidate should be able to copy a link to share their re
 ---
 
 ### QUIZ-144 · Stop asking for a name at all
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Supersedes:** QUIZ-131
 
 Every visitor is asked for a name before their first question, and the name does
@@ -3107,6 +3107,41 @@ destroy names on finished sittings to tidy a schema.
 - No player name is written or read anywhere in `frontend/src` or `server/src`
 - Whether `/api/create-new-game` survives is decided, and the reason recorded here
 - The e2e suite passes with no name typed anywhere
+
+**Shipped:** 2026-08-31. `PlayerSetup.vue` is deleted along with its step in
+`GamePage.vue`, the `playersAdded` flag and the `currentPlayer` ref that
+defaulted to `'Jeff'`. `player-identity.ts` keeps `playerId` and nothing else.
+`GameOver.vue` reads "Assessment complete" and no longer carries QUIZ-131's
+"Not <name>?" control. `GamePlay` lost the `initialPlayer` prop it never
+rendered, and its `gameOver` event now carries the MMR alone.
+
+**`/api/create-new-game` is deleted, which was the decision this ticket asked
+for.** The player is added inside `/api/` when the session is created. That
+removes an endpoint, a round trip and the race QUIZ-099 was filed for: a session
+could expire between the two calls while the player typed, and there is no
+longer a gap to expire in. `session-continuity.test.js` no longer has a name to
+submit against a second instance, so it now asks a question there instead, which
+tests the same thing the snapshot has to carry.
+
+**One departure.** `/api/ask-question`, `/api/end-turn` and
+`/api/answer-question` still return `currentPlayer`, now the constant
+`UNNAMED_PLAYER`. `Game.add` needs a name, nothing reads this one, and changing
+the response shape would be a wider diff than the ticket is worth. No name is
+collected, stored or displayed, which is what the ticket was for.
+
+**Two breaks found that were mine from earlier today**, both fixed here because
+they blocked this ticket's own criteria:
+
+- QUIZ-132 gave the role test a Game Over sentence that did not start with "You
+  completed", and `e2e/support/quiz-catalog.ts` requires that line from every
+  quiz. The whole e2e suite failed to load. It had not been run since.
+- QUIZ-134 deferred mounting behind `installAuth0`, which dynamically imports a
+  199 kB SDK when a tenant is configured, so the lobby is not in the DOM when
+  `load` fires. An accessibility probe read a null element. It now waits.
+
+786 frontend, 282 server and 346 domain tests pass, and the e2e suite is 45
+passed with 1 skipped. One full run failed `role-track` and a clean re-run
+passed it, which is QUIZ-117's signature rather than anything here.
 
 ---
 
@@ -5640,4 +5675,4 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
-| QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | No        |
+| QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |

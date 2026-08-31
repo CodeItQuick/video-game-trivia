@@ -2,15 +2,13 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { deleteAccount } from '../src/delete-account';
 
 /**
- * QUIZ-138. An account that cannot be deleted is a one-way door, and QUIZ-131
- * promises a name is kept "until the user is wiped". This is what makes that
- * sentence true.
+ * QUIZ-138. An account that cannot be deleted is a one-way door. This clears
+ * what the browser holds once the server has deleted its side.
  */
 const HOST = 'http://host';
 
 const storedBrowser = () => {
   localStorage.setItem('quiz.playerId', 'guid-1');
-  localStorage.setItem('quiz.playerName', 'Alice');
   localStorage.setItem('quiz.claimedBy', 'guid-1');
 };
 
@@ -63,14 +61,6 @@ describe('deleting an account', () => {
     expect(localStorage.getItem('quiz.playerId')).toBeNull();
   });
 
-  it('forgets the name QUIZ-131 stored', async () => {
-    okDelete();
-
-    await deleteAccount(HOST, 'a-token');
-
-    expect(localStorage.getItem('quiz.playerName')).toBeNull();
-  });
-
   it('forgets the claim marker, so a new id can be claimed later', async () => {
     okDelete();
 
@@ -94,6 +84,6 @@ describe('deleting an account', () => {
     const deleted = await deleteAccount(HOST, 'a-token');
 
     expect(deleted).toBe(false);
-    expect(localStorage.getItem('quiz.playerName')).toBe('Alice');
+    expect(localStorage.getItem('quiz.claimedBy')).toBe('guid-1');
   });
 });

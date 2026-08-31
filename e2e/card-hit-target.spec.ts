@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
+import { questionHeading } from './support/candidate';
 
 /**
  * The lobby card reads as one unit, so the whole surface starts the sitting.
@@ -29,7 +30,7 @@ test('the card body starts the sitting, not just the bar', async ({ page }) => {
 
     await clickCentreOf(card.locator('.quiz-card__body'));
 
-    await expect(page.getByLabel('Your Name')).toBeVisible();
+    await expect(questionHeading(page)).toBeVisible();
 });
 
 test('the topic picker stays above the stretched card', async ({ page }) => {
@@ -39,6 +40,6 @@ test('the topic picker stays above the stretched card', async ({ page }) => {
     await clickCentreOf(page.locator(`#topics-${quiz.id} button`).first());
 
     // Picking a topic drafts it. It must not start the sitting.
-    await expect(page.getByLabel('Your Name')).toHaveCount(0);
+    await expect(questionHeading(page)).toHaveCount(0);
     await expect(page.locator(`#topics-toggle-${quiz.id}`)).toContainText('1 picked');
 });

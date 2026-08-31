@@ -10,25 +10,21 @@ import type { Quiz } from './quiz-catalog';
  * wait rather than a claim about behaviour.
  */
 
-export const DEFAULT_CANDIDATE = 'E2E Candidate';
-
 /** Escapes a quiz label so it can sit inside an accessible-name RegExp. */
 export function escapeForRegExp(text: string): string {
     return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 /**
- * Lobby to the first question.
+ * Lobby to the first question. QUIZ-144 removed the name screen that used to
+ * sit between them, so this is one click.
  *
  * The lobby CTA reads "Start assessment" with the quiz label in an `sr-only`
  * span, so the accessible name carries both and a label match is enough.
  */
-export async function startQuiz(page: Page, label: string, playerName = DEFAULT_CANDIDATE) {
+export async function startQuiz(page: Page, label: string) {
     await page.goto('/');
     await page.getByRole('button', { name: new RegExp(escapeForRegExp(label)) }).click();
-
-    await page.getByLabel('Your Name').fill(playerName);
-    await page.getByRole('button', { name: new RegExp(`Begin ${escapeForRegExp(label)}`) }).click();
 }
 
 /**
@@ -44,7 +40,12 @@ export const answerOptions = (page: Page) =>
 
 export const firstOption = (page: Page) => answerOptions(page).first();
 const gameOverBanner = (page: Page) => page.getByText('Assessment complete');
-const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
+/**
+ * The question on the table. QUIZ-144 made this the signal that a sitting has
+ * started: the name field used to stand in for it, and there is no longer one.
+ * The lobby's quiz titles are level 2, so level 3 is the question alone.
+ */
+export const questionHeading = (page: Page) => page.getByRole('heading', { level: 3 });
 
 /**
  * Answers one question and waits for the quiz to move on.

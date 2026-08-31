@@ -4,14 +4,13 @@ import ButtonGroup from '../../components/ButtonGroup.vue';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
-  initialPlayer: string;
   sessionId: string;
   hostAddress: string;
   questionerType: string;
 }>();
 
 const emit = defineEmits<{
-  gameOver: [winner: string, finalMMR: number];
+  gameOver: [finalMMR: number];
 }>();
 
 const quizDefinition = quizRegistry.find(q => q.questionerType === props.questionerType) ?? quizRegistry[0]!;
@@ -58,7 +57,7 @@ const answerQuestion = async (answerIdx: number) => {
     console.log(answerQuestionResponse);
 
     if (answerQuestionResponse?.gameOver) {
-      emit('gameOver', answerQuestionResponse?.currentPlayer, answerQuestionResponse?.currentPlayerMMR || 0);
+      emit('gameOver', answerQuestionResponse?.currentPlayerMMR || 0);
       return;
     }
 

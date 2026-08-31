@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { playableQuizzes } from './support/quiz-catalog';
-import { DEFAULT_CANDIDATE, playToGameOver } from './support/candidate';
+import { playToGameOver } from './support/candidate';
 
 /**
  * QUIZ-118 to QUIZ-120. The track is only worth the page if a player can start
@@ -34,8 +34,6 @@ test('a branch is startable from the track and returns to it, rated', async ({ p
     await expect(page.locator('#branch-dsa')).toContainText('Not started');
     await page.locator('#start-branch-dsa').click();
 
-    await page.getByLabel('Your Name').fill(DEFAULT_CANDIDATE);
-    await page.getByRole('button', { name: new RegExp('Begin') }).click();
     await playToGameOver(page, dsa);
 
     await page.getByRole('button', { name: 'Start another assessment' }).click();

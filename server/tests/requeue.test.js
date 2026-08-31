@@ -55,7 +55,6 @@ async function alreadyGotWrong(questions) {
 async function sit(count) {
     const start = await app.inject({ method: 'GET', url: `/api/?questioner_type=${QUIZ}&player_id=${player}` });
     const { sessionId } = JSON.parse(start.body);
-    await app.inject({ method: 'GET', url: `/api/create-new-game?session_id=${sessionId}&playerOne=Evan` });
 
     const asked = [];
     let lastAnswer = null;

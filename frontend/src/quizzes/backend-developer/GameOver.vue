@@ -36,7 +36,7 @@ const getRankName = (mmr: number): string => {
 
 <template>
   <div>
-    <p class="text-xl my-4">You sat the Backend Developer test: ten questions across the whole role.</p>
+    <p class="text-xl my-4">You completed the Backend Developer Test by answering 10 questions across the whole role!</p>
 
     <div class="my-8 p-6 max-w-md mx-auto bg-surface border border-border rounded-xl">
       <p class="text-base text-text-secondary mb-2">Your Final MMR:</p>
