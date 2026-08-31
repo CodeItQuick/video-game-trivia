@@ -6,8 +6,8 @@
   "main": "index.ts",
   "scripts": {
     "test": "vitest",
-    "dev": "set NODE_ENV=dev && npm run build --prefix ../frontend && node src/app.js",
-    "start": "npm run build --prefix ../frontend && node src/app.js",
+    "dev": "set NODE_ENV=dev && npm run build --prefix ../frontend && node --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
+    "start": "npm run build --prefix ../frontend && node --env-file-if-exists=.env --env-file-if-exists=.env.local src/app.js",
     "migrate": "node --env-file-if-exists=.env scripts/migrate.mjs",
     "coverage": "vitest run --coverage --coverage.reporter=text --coverage.reporter=json-summary",
     "mutate": "stryker run --buildCommand \"\" --mutate"
