@@ -1,7 +1,21 @@
 <script setup lang="ts">
+import { ref } from 'vue';
+import { useAuthSession } from '../../auth-session';
+
 defineProps<{
   finalMmr: number;
 }>();
+
+/**
+ * QUIZ-137. The account is asked for here because this is the only moment the
+ * visitor has something to lose. Asking before the test trades a score nobody
+ * has yet for a sign-up form.
+ *
+ * The score renders above this. Declining is one click and is not asked again
+ * in this sitting, and a player who is already logged in never sees it.
+ */
+const session = useAuthSession();
+const declined = ref(false);
 
 /**
  * The rating this sitting earns for the whole role, not for one bank. QUIZ-132.
@@ -40,5 +54,86 @@ const getRankName = (mmr: number): string => {
         {{ getRankName(finalMmr) }}
       </p>
     </div>
+
+    <div
+      v-if="session.available && !session.isAuthenticated.value && !declined"
+      class="keep-result"
+    >
+      <p class="keep-result__ask">Keep this result?</p>
+      <p class="keep-result__why">
+        An account carries your rating to any browser. Without one it stays on this device
+        until you clear it.
+      </p>
+      <div class="keep-result__actions">
+        <button type="button" id="keep-result" class="keep-result__yes" @click="session.logIn()">
+          Create an account or log in
+        </button>
+        <button type="button" id="decline-account" class="keep-result__no" @click="declined = true">
+          Not now
+        </button>
+      </div>
+    </div>
   </div>
 </template>
+
+<style scoped>
+.keep-result {
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.keep-result__ask {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.keep-result__why {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.keep-result__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.keep-result__yes {
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-sage);
+  border: none;
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.keep-result__yes:hover {
+  background: var(--color-sage-hover);
+}
+
+/* The decline is deliberately quiet but not hidden: the anonymous path is a
+   whole path, and a player must be able to leave without hunting for the exit. */
+.keep-result__no {
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.keep-result__no:hover {
+  color: var(--color-text-primary);
+}
+</style>

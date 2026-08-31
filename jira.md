@@ -5085,7 +5085,7 @@ move any history onto any id for anyone who asked.
 ---
 
 ### QUIZ-137 · Offer the account at the end of the role test, and take no for an answer
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-132, QUIZ-134
 
 The account has to be asked for somewhere, and the end of the role test is the
@@ -5103,6 +5103,22 @@ whole path rather than a nagged one.
 - Declining dismisses the prompt for that sitting and stores the result under the GUID as today
 - A player who is already logged in never sees the prompt
 - Frontend tests cover accepting, declining, and an already logged-in player
+
+**Shipped:** 2026-08-31. The prompt lives in
+`frontend/src/quizzes/backend-developer/GameOver.vue`, under the score, and not
+behind a `questionerType` check in the shared shell. QUIZ-005 took those checks
+out of `GamePlay.vue` and they are not going back: a quiz-specific screen is
+where quiz-specific content belongs.
+
+It renders only when a tenant is configured, the player is logged out, and they
+have not already declined in this sitting. "Not now" is one click and dismisses
+it for the sitting; the result is stored under the GUID exactly as before.
+
+The copy says what the account is for rather than that it exists: an account
+carries the rating to any browser, and without one it stays on this device. The
+decline is quiet but not hidden, because the anonymous path is a whole path.
+
+825 frontend tests (9 new) pass and the frontend build is clean.
 
 ---
 
@@ -5327,7 +5343,7 @@ differently.
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | Yes       |
 | QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | Yes       |
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | Yes       |
-| QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |
+| QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | Yes       |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | No        |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
