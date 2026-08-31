@@ -16,6 +16,10 @@ const work_style_questioner_js_1 = require("./work-style-questioner.js");
 const leadership_questioner_js_1 = require("./leadership-questioner.js");
 const folklore_questioner_js_1 = require("./folklore-questioner.js");
 const grade_the_claim_questioner_js_1 = require("./grade-the-claim-questioner.js");
+const databases_questioner_js_1 = require("./databases-questioner.js");
+const api_design_questioner_js_1 = require("./api-design-questioner.js");
+const concurrency_questioner_js_1 = require("./concurrency-questioner.js");
+const observability_questioner_js_1 = require("./observability-questioner.js");
 // Constructors rather than instances, so a bank is only loaded when a sitting
 // asks for it. An unlisted type still falls through to the developer bank, and
 // QUIZ-118 needs the list itself to catch a role branch that names a type
@@ -36,6 +40,10 @@ const QUESTIONERS = {
     'leadership': () => new leadership_questioner_js_1.LeadershipQuestioner(),
     'folklore': () => new folklore_questioner_js_1.FolkloreQuestioner(),
     'grade-the-claim': () => new grade_the_claim_questioner_js_1.GradeTheClaimQuestioner(),
+    'databases': () => new databases_questioner_js_1.DatabasesQuestioner(),
+    'api-design': () => new api_design_questioner_js_1.ApiDesignQuestioner(),
+    'concurrency': () => new concurrency_questioner_js_1.ConcurrencyQuestioner(),
+    'observability': () => new observability_questioner_js_1.ObservabilityQuestioner(),
 };
 /**
  * Every type the factory answers with something other than the fallback.

@@ -14,6 +14,10 @@ import { WorkStyleQuestioner } from './work-style-questioner.js';
 import { LeadershipQuestioner } from './leadership-questioner.js';
 import { FolkloreQuestioner } from './folklore-questioner.js';
 import { GradeTheClaimQuestioner } from './grade-the-claim-questioner.js';
+import { DatabasesQuestioner } from './databases-questioner.js';
+import { ApiDesignQuestioner } from './api-design-questioner.js';
+import { ConcurrencyQuestioner } from './concurrency-questioner.js';
+import { ObservabilityQuestioner } from './observability-questioner.js';
 
 export type QuestionerType = string;
 
@@ -37,6 +41,10 @@ const QUESTIONERS: Record<string, () => IQuestioner> = {
     'leadership': () => new LeadershipQuestioner(),
     'folklore': () => new FolkloreQuestioner(),
     'grade-the-claim': () => new GradeTheClaimQuestioner(),
+    'databases': () => new DatabasesQuestioner(),
+    'api-design': () => new ApiDesignQuestioner(),
+    'concurrency': () => new ConcurrencyQuestioner(),
+    'observability': () => new ObservabilityQuestioner(),
 };
 
 /**

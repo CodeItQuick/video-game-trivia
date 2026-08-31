@@ -16,6 +16,10 @@ import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
 import { LeadershipQuestioner } from '../src/leadership-questioner.js';
 import { FolkloreQuestioner } from '../src/folklore-questioner.js';
 import { GradeTheClaimQuestioner } from '../src/grade-the-claim-questioner.js';
+import { DatabasesQuestioner } from '../src/databases-questioner.js';
+import { ApiDesignQuestioner } from '../src/api-design-questioner.js';
+import { ConcurrencyQuestioner } from '../src/concurrency-questioner.js';
+import { ObservabilityQuestioner } from '../src/observability-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {
@@ -171,5 +175,27 @@ describe('QuestionerFactory', () => {
     it('grade-the-claim questioner has totalQuestionsNeeded of 10', () => {
         const q = QuestionerFactory.create('grade-the-claim');
         expect(q.totalQuestionsNeeded).toBe(10);
+    });
+
+    it('creates a DatabasesQuestioner for databases type', () => {
+        expect(QuestionerFactory.create('databases')).toBeInstanceOf(DatabasesQuestioner);
+    });
+
+    it('creates an ApiDesignQuestioner for api-design type', () => {
+        expect(QuestionerFactory.create('api-design')).toBeInstanceOf(ApiDesignQuestioner);
+    });
+
+    it('creates a ConcurrencyQuestioner for concurrency type', () => {
+        expect(QuestionerFactory.create('concurrency')).toBeInstanceOf(ConcurrencyQuestioner);
+    });
+
+    it('creates an ObservabilityQuestioner for observability type', () => {
+        expect(QuestionerFactory.create('observability')).toBeInstanceOf(ObservabilityQuestioner);
+    });
+
+    it('gives each of the four new banks a ten-question sitting', () => {
+        for (const type of ['databases', 'api-design', 'concurrency', 'observability']) {
+            expect(QuestionerFactory.create(type).totalQuestionsNeeded, type).toBe(10);
+        }
     });
 });
