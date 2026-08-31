@@ -18,13 +18,14 @@ const openTrack = async (page: import('@playwright/test').Page) => {
     await expect(page.getByRole('heading', { name: 'Backend Developer' })).toBeVisible();
 };
 
-test('the track draws every branch of the role, built and unbuilt', async ({ page }) => {
+test('the track draws every branch of the role, each startable', async ({ page }) => {
     await openTrack(page);
 
+    // QUIZ-124 to QUIZ-127 filled the last four branches, so none is unbuilt.
     await expect(page.locator('.branch')).toHaveCount(13);
-    await expect(page.locator('#branch-fundamentals')).not.toHaveClass(/branch--unbuilt/);
-    await expect(page.locator('#branch-databases')).toContainText('No bank yet');
-    await expect(page.locator('#start-branch-databases')).toHaveCount(0);
+    await expect(page.locator('.branch--unbuilt')).toHaveCount(0);
+    await expect(page.locator('#branch-databases')).not.toContainText('No bank yet');
+    await expect(page.locator('#start-branch-databases')).toHaveCount(1);
 });
 
 test('a branch is startable from the track and returns to it, rated', async ({ page }) => {

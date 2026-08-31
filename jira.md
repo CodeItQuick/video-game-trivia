@@ -430,6 +430,28 @@ The trace names the question that stalled and how long the request took. Decide
 from that whether the fault is the app, the snapshot round trip, or a predicate
 that cannot see an advance it should.
 
+**It is not confined to work-style, measured 2026-08-30.** Three full runs after
+E13 landed, on an unchanged tree:
+
+- Run one, 45 cases: 9 failed. `developer`, `clean-code-book`, `grade-the-claim`,
+  `security`, `databases`, `concurrency`, plus `accessibility` and `motion`,
+  which both play a quiz to the results screen.
+- Run two, 37 cases: 3 failed. `api-design`, `code-quality`, `devops`.
+- Every one of those, re-run alone, passes in about 4 seconds.
+
+**The failing set is disjoint between runs**, which rules out any particular
+bank and rules out the new E13 quizzes as a cause: two of them failed in run one
+and passed in run two, and six quizzes that predate E13 failed across the two.
+The variable is the length and load of the run, not which quiz is being played.
+
+That changes the shape of this ticket. It was filed as one flaky case at about
+two runs in five; it is a suite-wide timing failure that any full-sitting case
+can hit, and the rate rises with the number of cases. E13 added four quizzes,
+so it made an existing problem fire more often without being its cause.
+
+**This also means the suite currently cannot gate anything.** A red run says
+nothing, which is the state the `Value alone` line below was written about.
+
 **Do not just raise the timeout.** A number chosen to make a flake go away
 hides the next real stall behind it, and this test is the one that proves a quiz
 is wired to its own views.
