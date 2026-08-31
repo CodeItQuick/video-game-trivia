@@ -6,7 +6,7 @@
 
 **Then:** QUIZ-141, so a rejected session stops reading as a broken server. QUIZ-086, the expiring certification, is unblocked by QUIZ-110 whenever those two are done.
 
-**On the radar:** E14 shipped to production on 2026-08-31 via PR #18 and login works there. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. Every new preview branch needs its alias added to the Auth0 callback lists.
+**On the radar:** E14 shipped to production on 2026-08-31 via PR #18 and login works there. QUIZ-138 cannot delete the Auth0 user until an M2M application with `delete:users` exists. Every new preview branch needs its alias added to all three Auth0 lists — callback, logout and web origins. Missing the logout one lets login succeed and fails logout with Auth0's own "Oops" page.
 
 **Not doing:** CI (QUIZ-044, skipped). A `users` table (QUIZ-139, decided against, with the conditions that would reopen it).
 
