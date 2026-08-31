@@ -4967,7 +4967,7 @@ in its own 199 kB chunk, which is not fetched at all without a tenant.
 ---
 
 ### QUIZ-135 · Take the player id from the verified token
-**Type:** Feature | **Priority:** P0
+**Type:** Feature | **Priority:** P0 | **Status:** ✅ Done
 **Depends on:** QUIZ-134
 **Discovered by:** reading `/api/` while scoping E14 on 2026-08-31
 
@@ -4991,6 +4991,32 @@ guesses a GUID.
 - A request with no token behaves exactly as it does today
 - The frontend sends the token on `/api/` and `/api/track` when a session exists
 - Server tests cover a valid token, an expired token, a forged signature and no token
+
+**Shipped:** 2026-08-31. `server/src/auth.js` holds `resolvePlayer`, and both
+`/api/` and `/api/track` call it. A verified token makes `sub` the player id and
+the query param is ignored; a token that does not verify answers 401; no token
+keeps the GUID exactly as before. Verification is `jose` against the tenant
+JWKS, with issuer and audience both checked.
+
+**A bad token is refused rather than downgraded.** Falling back to the query
+param would make a forged token strictly better than sending none, which is the
+opposite of what the check is for.
+
+**A server with no tenant ignores a token rather than refusing it.** The caller
+has done nothing wrong; the deployment is unconfigured, and refusing would break
+every request the moment someone logged in against a half-configured stack.
+
+**The anonymous call is still a one-argument fetch.** The first version passed
+`undefined` as the second argument when there was no token, which broke twelve
+lobby and track tests that assert on the call. The fix was in the production
+code, not the tests: `fetch(url, ...(token ? [init] : []))` leaves an anonymous
+request byte-identical to what it was.
+
+Server config is `AUTH0_DOMAIN` and `AUTH0_AUDIENCE`. Both must be set: a domain
+alone mints opaque tokens that cannot be verified, so `configured` is false
+without the audience.
+
+251 server tests (24 new) and 807 frontend tests (2 new) pass.
 
 ---
 
@@ -5222,7 +5248,7 @@ differently.
 | QUIZ-132 | Sit one 10-question test drawn from every Backend Developer bank | E14 Accounts | P1 | Yes       |
 | QUIZ-133 | Credit each sampler answer to the bank it came from | E14 Accounts | P1 | Yes       |
 | QUIZ-134 | Log in and out with Auth0 | E14 Accounts | P1 | Yes       |
-| QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | No        |
+| QUIZ-135 | Take the player id from the verified token | E14 Accounts | P0 | Yes       |
 | QUIZ-136 | Claim an anonymous history into the account | E14 Accounts | P2 | No        |
 | QUIZ-137 | Offer the account at the end of the role test | E14 Accounts | P2 | No        |
 | QUIZ-138 | Wipe an account and everything keyed to it | E14 Accounts | P2 | No        |

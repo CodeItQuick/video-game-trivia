@@ -112,6 +112,7 @@ import { computed, onMounted, ref } from 'vue';
 import { isNewlyReleased, playableQuizzes } from '../../quiz-registry/quiz-registry';
 import { lastVisit, recordVisit } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
+import { useAuthSession } from '../../auth-session';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -123,6 +124,8 @@ const emit = defineEmits<{
   gameCreated: [sessionId: string, questionerType: string];
   openTrack: [];
 }>();
+
+const session = useAuthSession();
 
 const error = ref<string | null>(null);
 const loadingQuizId = ref<string | null>(null);
@@ -189,7 +192,7 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   error.value = null;
   loadingQuizId.value = quizId;
   try {
-    const started = await startQuiz(props.hostAddress, questionerType, picked.value[quizId] ?? []);
+    const started = await startQuiz(props.hostAddress, questionerType, picked.value[quizId] ?? [], await session.token());
     if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
     else error.value = started.error;
   } finally {

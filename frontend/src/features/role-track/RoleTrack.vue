@@ -104,6 +104,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
+import { useAuthSession } from '../../auth-session';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -155,6 +156,8 @@ interface Track {
   branches: TrackBranch[];
 }
 
+const session = useAuthSession();
+
 const track = ref<Track | null>(null);
 const loading = ref(true);
 const error = ref<string | null>(null);
@@ -165,9 +168,13 @@ const load = async () => {
   try {
     const id = props.trackId ?? 'backend-developer';
     // The same localStorage GUID the lobby sends when it starts a sitting. It is
-    // what makes the ratings this player's rather than nobody's.
+    // what makes the ratings this player's rather than nobody's. QUIZ-135: a
+    // verified token overrides it, so an account's ratings follow it to a
+    // second device.
+    const token = await session.token();
     const response = await fetch(
       `${props.hostAddress}/api/track?track=${encodeURIComponent(id)}&player_id=${playerId()}`,
+      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
     );
     if (!response.ok) throw new Error(`Server error: ${response.status}`);
     track.value = await response.json();
@@ -207,7 +214,7 @@ const startType = async (startingId: string, questionerType: string) => {
   error.value = null;
   starting.value = startingId;
   try {
-    const started = await startQuiz(props.hostAddress, questionerType);
+    const started = await startQuiz(props.hostAddress, questionerType, [], await session.token());
     if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
     else error.value = started.error;
   } finally {

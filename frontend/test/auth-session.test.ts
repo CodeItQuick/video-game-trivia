@@ -94,3 +94,36 @@ describe('useAuthSession — with a tenant and a session', () => {
     expect(sessionFrom().available).toBe(false);
   });
 });
+
+// ---------------------------------------------------------------------------
+// Sending the token with a request — QUIZ-135
+// ---------------------------------------------------------------------------
+
+describe('startQuiz — carrying the account to the server', () => {
+  it('sends no Authorization header when nobody is logged in', async () => {
+    const { startQuiz } = await import('../src/start-quiz');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
+    }));
+
+    await startQuiz('http://host', 'security');
+
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('/api/'));
+  });
+
+  it('sends the bearer token when there is a session', async () => {
+    const { startQuiz } = await import('../src/start-quiz');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 's-1' }),
+    }));
+
+    await startQuiz('http://host', 'security', [], 'a-token');
+
+    expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+      expect.stringContaining('/api/'),
+      { headers: { Authorization: 'Bearer a-token' } },
+    );
+  });
+});

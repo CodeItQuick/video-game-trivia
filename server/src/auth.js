@@ -1,0 +1,106 @@
+const { createRemoteJWKSet, jwtVerify } = require('jose');
+
+/**
+ * Who a request belongs to. QUIZ-135.
+ *
+ * `/api/` and `/api/track` read `?player_id=` straight from the query string,
+ * so any caller can name any id and read or extend that player's history.
+ * Nothing identifying is stored against a GUID, which is why that has been
+ * tolerable. An account changes it, so the hole closes in the same ticket that
+ * opens the account.
+ *
+ * The rules, in order:
+ *
+ * - A verified Auth0 token means the player is its `sub`, and the query param
+ *   is ignored. A caller cannot name someone else by asking.
+ * - A token that does not verify is refused. Falling back to the query param
+ *   would make a forged token *better* than no token at all.
+ * - No token at all keeps the GUID exactly as it works today, because the
+ *   anonymous path is the product for anyone who never logs in.
+ */
+
+/** The tenant, or null when none is configured. */
+function auth0Config(env = process.env) {
+    const domain = (env.AUTH0_DOMAIN ?? '').trim();
+    const audience = (env.AUTH0_AUDIENCE ?? '').trim();
+    if (!domain || !audience) return null;
+    return { domain, audience };
+}
+
+/**
+ * Verifies a bearer token against the tenant's published keys.
+ *
+ * The key set is fetched once and cached by `jose`, so a sitting does not cost
+ * a round trip to Auth0 per request. The verifier is built lazily, because a
+ * deployment with no tenant must not reach out to a domain that is not set.
+ */
+function createTokenVerifier({ env = process.env, verify = null } = {}) {
+    const config = auth0Config(env);
+    let keys = null;
+
+    return {
+        /** True when tokens can be checked at all. */
+        configured: Boolean(config) || Boolean(verify),
+
+        /**
+         * The `sub` of a valid token, or null. Throws nothing: a caller must
+         * not have to tell a network failure from a forged signature, because
+         * the answer is the same either way.
+         */
+        async subjectOf(token) {
+            if (!token) return null;
+
+            try {
+                if (verify) return (await verify(token)).payload?.sub ?? null;
+                if (!config) return null;
+
+                if (!keys) {
+                    keys = createRemoteJWKSet(new URL(`https://${config.domain}/.well-known/jwks.json`));
+                }
+                const { payload } = await jwtVerify(token, keys, {
+                    issuer: `https://${config.domain}/`,
+                    audience: config.audience,
+                });
+                return payload.sub ?? null;
+            } catch {
+                return null;
+            }
+        },
+    };
+}
+
+/** The bearer token on a request, or null. */
+function bearerToken(request) {
+    const header = request.headers?.authorization ?? '';
+    const [scheme, token] = header.split(' ');
+    if (!token || scheme.toLowerCase() !== 'bearer') return null;
+    return token.trim() || null;
+}
+
+/**
+ * Resolves the player for a request.
+ *
+ * Answers `{ playerId, refused }`. `refused` means a token was sent and did not
+ * verify, which the route turns into a 401 rather than serving the anonymous
+ * path: a caller holding a bad token has to be told, not quietly downgraded.
+ */
+async function resolvePlayer(request, verifier) {
+    const token = bearerToken(request);
+    if (!token) {
+        return { playerId: request.query?.player_id || null, refused: false };
+    }
+
+    // A token arriving at a server with no tenant cannot be checked, and must
+    // not be believed. The request is anonymous rather than refused, because
+    // the caller has done nothing wrong: the deployment is unconfigured.
+    if (!verifier.configured) {
+        return { playerId: request.query?.player_id || null, refused: false };
+    }
+
+    const subject = await verifier.subjectOf(token);
+    if (!subject) return { playerId: null, refused: true };
+
+    return { playerId: subject, refused: false };
+}
+
+module.exports = { createTokenVerifier, resolvePlayer, bearerToken, auth0Config };

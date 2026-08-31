@@ -21,6 +21,7 @@ const {
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
+const { createTokenVerifier, resolvePlayer } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
@@ -69,6 +70,10 @@ const tiers = createPlayerTier({ logger: fastify.log });
 // QUIZ-077. How many finished sittings scored what, per quiz, so a score can
 // say whether it is normal. Counts only: no player, no session, no time.
 const histogram = createScoreHistogram({ logger: fastify.log });
+
+// QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
+// caller typed, and an account would be addressable by anyone who guessed it.
+const tokens = createTokenVerifier();
 
 // How many recorded plays a quiz needs before a percentile means anything.
 // Below it the screen shows the raw score and says so.
@@ -223,8 +228,14 @@ fastify.get('/api/', async function (request, reply) {
     }
 
     // A player who sends no id is a stranger every time, which is what losing
-    // the GUID has to look like: a fresh start, not an error.
-    const playerId = request.query?.player_id || null;
+    // the GUID has to look like: a fresh start, not an error. QUIZ-135: a
+    // verified token overrides the query param, and a bad one is refused.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const playerId = identity.playerId;
     const alreadyAnswered = playerId
         ? await answered.keysFor(playerId, questionerType)
         : new Set();
@@ -310,7 +321,14 @@ fastify.get('/api/track', async function (request, reply) {
         return;
     }
 
-    const playerId = request.query?.player_id;
+    // QUIZ-135. The same rule as /api/: a verified token names the player, a
+    // bad one is refused, and no token keeps the GUID.
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
     const [reached, distributions, accuracy] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
