@@ -33,6 +33,7 @@
 | E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 | E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached |
 | E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away |
+| E15 | Role Track Progression | Make the Backend Developer rating additive: random-difficulty banks, a question retired once it is right, and a tier per branch that only goes up |
 
 ---
 
@@ -3180,7 +3181,14 @@ A candidate can currently navigate away, refresh, or open dev tools to restart w
 ---
 
 ### QUIZ-091 · Make the answer buttons taller and easier to hit
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** `min-h-14` (56px) added to the shared button base class in
+`frontend/src/components/ButtonGroup.vue:74`, 2026-09-01. The padding stayed at
+`px-6 py-3`, which the ticket recorded as `px-8 py-2.5`. Grid and flex items
+stretch to the row height by default, so the equal-height and wrap criteria hold
+with no other change. The size sits on the component, not on the `GamePlay.vue`
+call site, because `ButtonGroup` has exactly one call site today.
 
 **Asked for 2026-08-30.** The answer buttons are hard to click. `ButtonGroup.vue:72`
 sets `px-8 py-2.5`, which is 10px of vertical padding, so a button is barely
@@ -5528,6 +5536,284 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 
 ---
 
+## E15 — Role Track Progression
+
+> **Why this epic exists.** The Backend Developer header reads `27 / 100` and
+> `13 of 13 branches attempted`. The two numbers measure different things.
+> `trackRating` in `domain/src/track-rating.ts` computes the score as the mean
+> stored tier over the top tier, and counts `attempted` as any branch above
+> level zero, so a player who answered one question on every branch reads as
+> fully covered and one third competent. Neither number names a next step, and
+> neither says what finishing looks like.
+>
+> **The rating can fall, because it is a snapshot.** `branchRating` reads
+> `player_tier`, which holds where `TieredQuestioner`'s adaptive climb stalled in
+> the last sitting. Three wrong answers drop a tier, so a returning player can
+> lose a rung by playing. E13 built that deliberately — the tier is where a
+> player stalled — and it is the wrong primitive for a progression the player is
+> meant to grind out.
+>
+> **The evidence for an additive model already exists.** Migration
+> `006_answered_questions_correct.sql` records the outcome per question, and
+> `server/src/answered-questions.js` keeps it keyed `(player_id,
+> questioner_type, question_key)`. Counting the distinct questions a player has
+> answered correctly needs no new store and no migration. Only the roll-up is
+> missing.
+>
+> **Two draw modes, not one.** A **test** stays adaptive: the ten-question role
+> test keeps the climb, the drop and `resumeAt`, because it measures a player
+> across thirteen banks in ten questions and has to converge. A **bank** draws at
+> random difficulty, because it is no longer measuring — it is the thing the
+> player works through, and an adaptive draw hides the extreme tier from anyone
+> who never strings two correct answers together.
+>
+> **Scope.** One role, Backend Developer, thirteen branches. Seven tickets. The
+> lobby and every other quiz are untouched: the random draw is opt-in and
+> adaptive stays the default.
+
+---
+
+### QUIZ-145 · Give a bank sitting a random draw, and keep the test adaptive
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the progression redesign on 2026-09-01
+
+`TieredQuestioner.onAnswerResult` climbs a tier after two consecutive correct
+answers and drops one after three consecutive wrong, and `poolToDrawFrom` draws
+from the current tier or the nearest stocked one. That is right for a test and
+wrong for a bank the player works through: a player who never strings two
+correct answers together never meets an `extreme` question at all, and the ten
+questions of a sitting read as one difficulty rather than a spread.
+
+Add a second draw mode rather than replacing the first. `drawAtRandom()` sets
+one private field. `poolToDrawFrom` then picks uniformly from the tiers that
+still hold a question, and `onAnswerResult` answers `{ resetCorrect: false,
+resetWrong: false }` and moves nothing. Adaptive stays the default, so no
+existing caller changes behaviour by omission.
+
+`server/src/player-questioner.js` is the one place that knows which kind of
+sitting is being built. `questionerForPlayer` builds a single bank and calls
+`drawAtRandom()`. `roleTrackForPlayer` builds the role test and must not. It
+calls `questionerForPlayer` per branch today, so the draw mode is an explicit
+argument rather than a default both call sites rely on.
+
+**Value alone:** a branch sitting spreads across all four difficulties on the
+first play, with no other ticket landing.
+
+**Acceptance Criteria:**
+- `TieredQuestioner` keeps its adaptive behaviour unchanged when the random mode is not asked for
+- A random-mode sitting draws from every stocked tier and never moves the tier on an answer
+- `displayCategory` and `getCurrentCategory` report the tier the question came from, under both modes
+- `RoleTrackQuestioner` and the role test are unchanged, and still climb
+- The requeue path in `displayQuestionAndAnswers` is unchanged
+- Domain tests cover both modes, and server tests cover the two call sites choosing differently
+
+---
+
+### QUIZ-146 · Retire a question once it is answered correctly
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the progression redesign on 2026-09-01
+
+`questionerForPlayer` filters the bank on `answeredKeys`, so a question asked
+once never returns whether the player got it right or wrong, and QUIZ-079's
+`REQUEUE_LIMIT` brings back at most three wrong ones per sitting. A player can
+therefore finish a bank having answered most of it incorrectly, which makes any
+count of what they covered a count of what they saw.
+
+Invert the filter. Exclude the keys answered **correctly**, and requeue every
+wrong key with no limit. A question comes back until it is right, then never
+again.
+
+`InMemoryAnsweredQuestions` and `PostgresAnsweredQuestions` both need
+`correctKeysFor(playerId, questionerType)`. The Postgres side is a `SELECT
+question_key ... WHERE correct = true`. Migration `006` already holds the
+column, so no migration is owed. `remaining` changes meaning to "questions not
+yet answered correctly", which is what `exhausted` should have measured.
+
+`REQUEUE_LIMIT` and its comment go. The limit existed to stop a sitting becoming
+a drill of four memorised questions. Under this model that drill is the point,
+and it ends when the question is right.
+
+**Value alone:** a question the player got wrong comes back, so a bank teaches
+instead of only sampling.
+
+**Acceptance Criteria:**
+- Both answered-question stores answer `correctKeysFor`
+- A question answered wrong is asked again on the next sitting of that bank
+- A question answered correctly is never asked again
+- `remaining` counts questions not yet answered correctly, and `exhausted` follows it
+- `REQUEUE_LIMIT` is gone, with no caller left
+- Server tests cover wrong, then right, then absent, across three sittings
+
+---
+
+### QUIZ-147 · Rate a branch by percent of its bank answered correctly
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-146, QUIZ-148
+**Discovered by:** the progression redesign on 2026-09-01
+
+`branchRating(tier, record)` reads the stored tier, so the rating is where the
+last sitting stalled and it can fall. Replace the input, not the ladder. The
+four rungs and the names `Junior`, `Mid-Level`, `Senior` and `Staff` stay
+exactly as `RUNGS` declares them, and so do `Level` and `TOP_LEVEL`.
+
+The new input is the count of questions answered correctly over the bank size of
+the branch. A quarter of the bank is Junior, half is Mid-Level, three quarters is
+Senior, and all of it is Staff. Below a quarter stays level 0, `Not started`. The
+rating is then additive and monotonic. It is a count of correct answers, and a
+count does not go down.
+
+`/api/track` stops calling `tiers.tiersFor` and calls a new
+`correctCountsFor(playerId, questionerTypes)`, in the batched shape `accuracyFor`
+already uses. QUIZ-119's reason holds: thirteen round trips to read thirteen
+integers is the wrong shape. Accuracy is unchanged and stays beside the rating.
+It answers a different question.
+
+**Value alone:** the branch chip stops falling, and says how much of the bank is
+left rather than where one sitting ended.
+
+**Acceptance Criteria:**
+- `branchRating` takes a correct count and a bank size, and no tier
+- The thresholds are 25, 50, 75 and 100 percent, and 100 percent is the only route to Staff
+- A rating never falls between two sittings of the same branch
+- `answered-questions.js` answers `correctCountsFor` in one query per call
+- `/api/track` reads no tier for a rating
+- Domain tests cover each threshold boundary, zero included, and a full bank
+
+---
+
+### QUIZ-148 · Cap every branch at forty questions
+**Type:** Feature | **Priority:** P2
+**Discovered by:** counting the banks during the redesign on 2026-09-01
+
+`dev_questions` holds 550 questions and every other branch of the track holds
+40. Under QUIZ-147, Staff on Fundamentals costs fourteen times what Staff on
+Security costs, and the finish line the header promises is unreachable on the
+one branch every other branch depends on.
+
+Add `questionCap` to `Branch` in `domain/src/role-track.ts`, defaulting to 40.
+`questionerForPlayer` sorts the bank by a hash of `playerId` and the question
+key, and keeps the first `questionCap`. The sort is deterministic, so a player
+meets the same forty on every visit. It is keyed to the player, so different
+players meet different forty and all 550 Fundamentals questions stay in use
+across the population instead of 510 going dark.
+
+The cap is the bank size QUIZ-147 divides by, so the two must agree on one
+number. It lives in `role-track.ts`, and both read it there.
+
+**Value alone:** Fundamentals becomes finishable, which is what makes the
+role-level finish line true.
+
+**Acceptance Criteria:**
+- `Branch` carries `questionCap`, defaulting to 40
+- A given player draws the same capped subset on every sitting of a branch
+- Two different player ids draw different subsets of `dev_questions`
+- The bank size QUIZ-147 divides by is the cap, not the authored bank length
+- Server tests cover determinism per player, and difference across players
+
+---
+
+### QUIZ-149 · Lock every branch until the role test is taken
+**Type:** Feature | **Priority:** P1
+**Discovered by:** the progression redesign on 2026-09-01
+
+QUIZ-132 put the ten-question role test above the graph, because thirteen
+branches is thirteen sittings nobody plays on a first visit. The thirteen start
+buttons are still there beside it, so the page offers fourteen ways in and
+recommends one by placement alone.
+
+Make the recommendation structural. `/api/track` answers `unlocked`, true once
+`results.findAll({ questionerType: 'backend-developer', playerId, limit: 1 })`
+returns a row. No new store and no migration: QUIZ-110 already records a
+completion per sitting, keyed to the player.
+
+`RoleTrack.vue` renders a locked branch with its label and what it measures, no
+start button, and one line saying the role test unlocks it. The role test button
+is unchanged. A player with no `playerId` reads as locked, which is the same
+answer as a player who has not sat it.
+
+**Value alone:** a first visit has exactly one action on it.
+
+**Acceptance Criteria:**
+- `/api/track` answers `unlocked`, derived from a completed `backend-developer` sitting
+- Every branch renders locked and unstartable while `unlocked` is false
+- Finishing the role test unlocks all thirteen
+- An anonymous player with no id reads as locked
+- Frontend tests cover the locked render and the unlocked render
+
+---
+
+### QUIZ-150 · Replace the score with the role tier and the branches at Staff
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-147, QUIZ-149
+**Discovered by:** the progression redesign on 2026-09-01
+
+`27 / 100` is a percentage of a mean of rungs, which is not a quantity anybody
+asked about, and `13 of 13 branches attempted` counts a branch with one answer
+as attempted. Replace both with the two facts the player plays for: what the
+role rates them, and how far the Staff sweep got.
+
+`trackRating` answers `{ level, label, atStaff, started, rateable }`. `level` is
+the **lowest** level across rateable branches, so "Staff in all thirteen" and
+"Staff Backend Developer" are the same statement, and the finish line the epic
+promises is the one the header shows. An unbuilt branch is left out, as today.
+
+The header renders `Mid-Level Backend Developer` over `4 of 13 branches at
+Staff · 9 started`. At the finish line it renders `Staff Backend Developer` over
+`All 13 branches at Staff`. While locked it renders `Take the test to see your
+level`. `.track-score__number` and `.track-score__of` go. QUIZ-122's point is
+kept and not weakened: the count travels with the word, so one Staff branch
+cannot read as mastery of the role.
+
+**Value alone:** the header states a level and a finish line, instead of two
+numbers that disagree.
+
+**Acceptance Criteria:**
+- `trackRating` answers a level, a label, a count at Staff, a count started, and the rateable total
+- The role level is the lowest level across rateable branches
+- All thirteen at Staff renders the completed state, and nothing else does
+- The locked state renders before the role test is taken
+- No `/ 100` is left anywhere on the page
+- Domain tests cover the floor, an empty track and a completed track, and frontend tests cover all three renders
+
+---
+
+### QUIZ-151 · Rebase the cohort chip off correct counts
+**Type:** Bugfix | **Priority:** P2
+**Depends on:** QUIZ-147
+**Discovered by:** tracing QUIZ-123's data source during the redesign on 2026-09-01
+
+`player_tier` stays. The role test is still adaptive, so `record`, `tierFor` and
+`resumeAt` still carry a returning player back to the tier they reached, and
+QUIZ-075 is not undone.
+
+What breaks is the cohort chip, "Ahead of N% of players". `cohortRank` ranks a
+branch level against `distributionsFor`, a histogram of stored tiers. After
+QUIZ-145 a bank sitting draws at random and never moves a tier, and after
+QUIZ-147 the branch level does not come from one. The chip would rank a new
+level against a ladder that stopped moving, which reads as a real rank and is
+not one. This is a defect the moment QUIZ-147 ships, not a nice-to-have.
+
+Rank against correct counts instead: a histogram of branch levels derived the
+QUIZ-147 way, over every player with a record on that branch. `cohortRank` and
+`COHORT_MIN_PLAYS` are unchanged. Only the source of the histogram moves.
+`levelHistogram` in `branch-rating.ts` converts tiers to rungs and is the wrong
+shape for counts, so it is replaced rather than fed.
+
+No player leaves the store with the counts, the way `score_histogram` and
+`distributionsFor` are both already deliberately anonymous.
+
+**Value alone:** the percentile means something again.
+
+**Acceptance Criteria:**
+- The cohort histogram is derived from correct counts, not from `player_tier`
+- `cohortRank` and `COHORT_MIN_PLAYS` are unchanged
+- A branch below the play threshold still answers a null percentile
+- No player id leaves the store with the distribution
+- `levelHistogram` has no caller left, or is replaced in place
+- Server tests cover a ranked branch, a branch under the threshold, and a read that fails
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -5629,7 +5915,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-113 | Add a guard against Tailwind utilities that no longer exist | Frontend | P3 | No        |
 | QUIZ-089 | Serve a licensed vendor the banks over a keyed API | E12 Bank Licensing | P2 | No        |
 | QUIZ-090 | Give sharpening-quiz-questions a Scope and a Stop section | E2 Tech Debt | P2 | Yes       |
-| QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | No        |
+| QUIZ-091 | Make the answer buttons taller and easier to hit | E6 Candidate Experience | P1 | Yes       |
 | QUIZ-092 | Open a security evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
 | QUIZ-093 | Open a DSA evidence ledger and take it to L2 | E3 Question Banks | P2 | Yes       |
 | QUIZ-094 | Open a system design evidence ledger and take it to L2 | E3 Question Banks | P1 | Yes       |
@@ -5676,3 +5962,10 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
+| QUIZ-145 | Give a bank sitting a random draw, and keep the test adaptive | E15 Role Track Progression | P1 | No        |
+| QUIZ-146 | Retire a question once it is answered correctly | E15 Role Track Progression | P1 | No        |
+| QUIZ-147 | Rate a branch by percent of its bank answered correctly | E15 Role Track Progression | P1 | No        |
+| QUIZ-148 | Cap every branch at forty questions | E15 Role Track Progression | P2 | No        |
+| QUIZ-149 | Lock every branch until the role test is taken | E15 Role Track Progression | P1 | No        |
+| QUIZ-150 | Replace the score with the role tier and the branches at Staff | E15 Role Track Progression | P1 | No        |
+| QUIZ-151 | Rebase the cohort chip off correct counts | E15 Role Track Progression | P2 | No        |
