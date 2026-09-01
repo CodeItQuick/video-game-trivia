@@ -5574,8 +5574,9 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 ---
 
 ### QUIZ-145 · Give a bank sitting a random draw, and keep the test adaptive
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** the progression redesign on 2026-09-01
+**Blocked by:** QUIZ-147, found while building this one
 
 `TieredQuestioner.onAnswerResult` climbs a tier after two consecutive correct
 answers and drops one after three consecutive wrong, and `poolToDrawFrom` draws
@@ -5607,10 +5608,30 @@ first play, with no other ticket landing.
 - The requeue path in `displayQuestionAndAnswers` is unchanged
 - Domain tests cover both modes, and server tests cover the two call sites choosing differently
 
+**Shipped:** 2026-09-01. `drawAtRandom()` and `randomPool` sit beside the
+adaptive draw in `domain/src/tiered-questioner.ts`, guarding one private field.
+`onAnswerResult` answers `{ resetCorrect: false, resetWrong: false }` under it
+and moves nothing. `RANDOM_DRAW` and `ADAPTIVE_DRAW` in
+`server/src/player-questioner.js` make the draw a required argument, so neither
+call site can take the wrong one by omission. `RoleTrackQuestioner` is
+untouched.
+
+**One thing the ticket did not predict, and it reordered the epic.** Under the
+random draw a bank sitting never moves a tier, and `branchRating` read exactly
+that tier, so switching the call site rated every branch "Not started". This
+ticket was therefore blocked by QUIZ-147, which the filing had backwards. The
+mechanism landed first, and the call site took `RANDOM_DRAW` only after
+QUIZ-147 moved the rating onto correct counts.
+
+**A second consequence, fixed here.** `recordTier` stored whatever category the
+sitting last showed, which under a random draw is where the dice landed.
+`Game.adapts()` now answers for the questioner and `recordTier` returns early,
+so the store holds no noise and QUIZ-123 does not rank a cohort against it.
+
 ---
 
 ### QUIZ-146 · Retire a question once it is answered correctly
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** the progression redesign on 2026-09-01
 
 `questionerForPlayer` filters the bank on `answeredKeys`, so a question asked
@@ -5644,10 +5665,22 @@ instead of only sampling.
 - `REQUEUE_LIMIT` is gone, with no caller left
 - Server tests cover wrong, then right, then absent, across three sittings
 
+**Shipped:** 2026-09-01. `correctKeysFor` sits beside `keysFor` in both stores
+in `server/src/answered-questions.js`. The in-memory one is graded minus wrong,
+and the Postgres one is `correct IS TRUE` against migration 006, so no migration
+was owed. `questionerForPlayer` filters on it, requeues every wrong key, and
+`remaining` now counts what is not yet right. `REQUEUE_LIMIT` is deleted.
+
+**Two tests changed meaning rather than breaking.** `requeue.test.js` asserted
+that a requeued question leads the sitting. It now leads its own tier, so the
+draw is pinned with `vi.spyOn(Math, 'random')`. `returning-player.test.js` and
+`role-test-crediting.test.js` asserted that ten questions take ten off what is
+left. They now take off only the ones answered correctly.
+
 ---
 
 ### QUIZ-147 · Rate a branch by percent of its bank answered correctly
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-146, QUIZ-148
 **Discovered by:** the progression redesign on 2026-09-01
 
@@ -5679,10 +5712,25 @@ left rather than where one sitting ended.
 - `/api/track` reads no tier for a rating
 - Domain tests cover each threshold boundary, zero included, and a full bank
 
+**Shipped:** 2026-09-01. `branchRating(correct, of, record)` in
+`domain/src/branch-rating.ts` replaces the tier read. `RUNGS` now carries the
+share each rung starts at, 0.25 to 1, and the four labels are unchanged.
+`/api/track` reads `answered.correctCountsFor`, one query per call, and
+`tiers.tiersFor` is deleted with no caller left.
+
+**The rating carries `correct` and `of` as well as the rung**, which the ticket
+did not ask for and QUIZ-150 did not need. It is what lets a branch say how much
+of its bank is left, and it costs two fields on a payload that already travels.
+
+**A count below the first rung still reports itself.** The first cut folded
+level 0 into `UNPLAYED`, which told a player who had answered nine of forty that
+they had answered none. A screen that reports zero where it measured nine is
+wrong about the only fact it holds.
+
 ---
 
 ### QUIZ-148 · Cap every branch at forty questions
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** counting the banks during the redesign on 2026-09-01
 
 `dev_questions` holds 550 questions and every other branch of the track holds
@@ -5710,10 +5758,27 @@ role-level finish line true.
 - The bank size QUIZ-147 divides by is the cap, not the authored bank length
 - Server tests cover determinism per player, and difference across players
 
+**Shipped:** 2026-09-01. `QUESTION_CAP = 40` in `domain/src/role-track.ts`, and
+`cappedKeys` in `server/src/player-questioner.js` sorts the bank by
+`sha1(playerId + questionKey)` and keeps the first forty. It runs before the
+correct-answer filter, so the denominator does not move as questions retire.
+`bankSize` answers what QUIZ-147 divides by.
+
+**The cap is one constant, not a field on `Branch`.** The ticket asked for
+`questionCap` per branch, defaulting to 40. All thirteen want 40, and a field
+nothing varies is a setting nobody sets, so it is a single exported number that
+both the draw and the ladder read. A branch that ever wants its own cap can have
+the field then.
+
+**Not capped: `bankQuestions`,** which feeds QUIZ-076's mastery map. The map
+therefore reports tag coverage over all 550 Fundamentals questions while the
+player can only be asked forty of them. Left alone deliberately. It is a
+separate screen and a separate decision.
+
 ---
 
 ### QUIZ-149 · Lock every branch until the role test is taken
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** the progression redesign on 2026-09-01
 
 QUIZ-132 put the ten-question role test above the graph, because thirteen
@@ -5740,10 +5805,18 @@ answer as a player who has not sat it.
 - An anonymous player with no id reads as locked
 - Frontend tests cover the locked render and the unlocked render
 
+**Shipped:** 2026-09-01. `/api/track` answers `unlocked` from
+`results.findAll({ questionerType: track.id, playerId, limit: 1 })`. No new
+store and no migration: QUIZ-110 already records a completion per sitting keyed
+to the player. `RoleTrack.vue` renders a locked branch with its label, what it
+measures, a `Locked` chip and one line naming the way in. The role test button
+is unchanged. `e2e/role-track.spec.ts` now walks the locked first visit, the
+role test, and the unlocked track.
+
 ---
 
 ### QUIZ-150 · Replace the score with the role tier and the branches at Staff
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-147, QUIZ-149
 **Discovered by:** the progression redesign on 2026-09-01
 
@@ -5775,10 +5848,19 @@ numbers that disagree.
 - No `/ 100` is left anywhere on the page
 - Domain tests cover the floor, an empty track and a completed track, and frontend tests cover all three renders
 
+**Shipped:** 2026-09-01. `trackRating` answers
+`{ level, label, atStaff, started, rateable }`, the level being the lowest rung
+across rateable branches. `RoleTrack.vue` renders the three states the ticket
+named, and `.track-score__number` and `.track-score__of` are gone.
+
+`started` counts a branch with something answered correctly, not with something
+answered. A branch a player got wrong throughout is not one they have started in
+any sense the header should claim.
+
 ---
 
 ### QUIZ-151 · Rebase the cohort chip off correct counts
-**Type:** Bugfix | **Priority:** P2
+**Type:** Bugfix | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-147
 **Discovered by:** tracing QUIZ-123's data source during the redesign on 2026-09-01
 
@@ -5811,6 +5893,50 @@ No player leaves the store with the counts, the way `score_histogram` and
 - No player id leaves the store with the distribution
 - `levelHistogram` has no caller left, or is replaced in place
 - Server tests cover a ranked branch, a branch under the threshold, and a read that fails
+
+**Shipped:** 2026-09-01. `levelHistogram(counts, of)` in `branch-rating.ts`
+buckets one correct-answer count per player, and
+`answered.correctCountDistributionsFor` supplies them, grouped by player and
+then dropped, so no player id leaves the store. `cohortRank` and
+`COHORT_MIN_PLAYS` are untouched. `player_tier`'s `tiersFor` and
+`distributionsFor` had no caller left and are deleted from both stores.
+`record`, `tierFor` and `forget` stay, because the role test still climbs.
+Migration `004_player_tier.sql` is left in place.
+
+**One assertion moved rather than being kept.** "A tie is beaten by nobody"
+cannot be asserted through `/api/track`: the in-memory store lives for the whole
+process, so every other test file that answers a question is in the cohort. It
+is asserted on `cohortRank` itself in `domain/tests/cohort-rank.test.ts`, and
+the server test now asserts the ranking rather than an exact percentile.
+
+---
+
+### QUIZ-152 · A role sitting stores its tier under a key the resume never reads
+**Type:** Bugfix | **Priority:** P3
+**Discovered by:** writing the resume tests for QUIZ-145 on 2026-09-01
+
+QUIZ-133 routes every recorder through `sourceTypeFor`, which answers the branch
+the question came from. `recordTier` therefore files a role sitting's tier under
+`dsa` or `security`, and never under `backend-developer`.
+
+`/api/` resumes by reading `tiers.tierFor(playerId, questionerType)`, and for a
+role sitting that key is `backend-developer`. Nothing writes it, so the read
+always answers null and every role test starts at easy however far the last one
+climbed. QUIZ-075 is not doing its job here, and has not been since QUIZ-132.
+
+The cost is small and the fix is not obvious, which is why this is filed rather
+than folded into QUIZ-145. Either the role sitting records its own tier
+alongside the branch one, or the resume reads the branch tiers and takes their
+floor. The second is closer to what the ten questions actually measured.
+
+**Value alone:** a returning player's role test starts where the last one
+finished, instead of at easy.
+
+**Acceptance Criteria:**
+- A second role test starts at the tier the first one reached
+- The per-branch recording QUIZ-133 relies on is unchanged
+- A player who has sat no role test still starts at easy
+- Server tests cover two sittings by one player, and a first sitting by another
 
 ---
 
@@ -5962,10 +6088,11 @@ No player leaves the store with the counts, the way `score_histogram` and
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
-| QUIZ-145 | Give a bank sitting a random draw, and keep the test adaptive | E15 Role Track Progression | P1 | No        |
-| QUIZ-146 | Retire a question once it is answered correctly | E15 Role Track Progression | P1 | No        |
-| QUIZ-147 | Rate a branch by percent of its bank answered correctly | E15 Role Track Progression | P1 | No        |
-| QUIZ-148 | Cap every branch at forty questions | E15 Role Track Progression | P2 | No        |
-| QUIZ-149 | Lock every branch until the role test is taken | E15 Role Track Progression | P1 | No        |
-| QUIZ-150 | Replace the score with the role tier and the branches at Staff | E15 Role Track Progression | P1 | No        |
-| QUIZ-151 | Rebase the cohort chip off correct counts | E15 Role Track Progression | P2 | No        |
+| QUIZ-145 | Give a bank sitting a random draw, and keep the test adaptive | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-146 | Retire a question once it is answered correctly | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-147 | Rate a branch by percent of its bank answered correctly | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-148 | Cap every branch at forty questions | E15 Role Track Progression | P2 | Yes       |
+| QUIZ-149 | Lock every branch until the role test is taken | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-150 | Replace the score with the role tier and the branches at Staff | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-151 | Rebase the cohort chip off correct counts | E15 Role Track Progression | P2 | Yes       |
+| QUIZ-152 | A role sitting stores its tier under a key the resume never reads | E1 Bug Fixes | P3 | No        |
