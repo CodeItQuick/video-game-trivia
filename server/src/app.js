@@ -434,7 +434,7 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [correct, distributions, accuracy, sat] = await Promise.all([
+    const [correct, distributions, accuracy] = await Promise.all([
         // QUIZ-147. The rating is the share of the bank answered correctly, so
         // it is read from answered_questions and never falls.
         playerId ? answered.correctCountsFor(playerId, built) : Promise.resolve({}),
@@ -444,16 +444,8 @@ fastify.get('/api/track', async function (request, reply) {
         answered.correctCountDistributionsFor(built),
         // QUIZ-128. The rating says how much of the bank is behind a player,
         // not how convincingly they got there.
-        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
-        // QUIZ-149. Thirteen branches on a first visit is thirteen decisions
-        // and no reason to prefer one, so the role test is the only way in
-        // until it is finished. QUIZ-110 already records a completion per
-        // sitting keyed to the player, so this needs no new store.
-        playerId
-            ? results.findAll({ questionerType: track.id, playerId, limit: 1 })
-            : Promise.resolve([])
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
     ]);
-    const unlocked = sat.length > 0;
 
     const branches = track.branches.map(branch => {
         // An unbuilt branch has nothing to rate, which is not the same as a
@@ -497,7 +489,6 @@ fastify.get('/api/track', async function (request, reply) {
     reply.send({
         id: track.id,
         label: track.label,
-        unlocked,
         rating: trackRating(branches.map(branch => branch.rating)),
         branches
     });

@@ -34,7 +34,6 @@ const branch = (
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
-  unlocked: true,
   rating: { level: 0, label: 'Not started', atStaff: 0, started: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
@@ -45,9 +44,6 @@ const TRACK = {
       { plays: 4, percentile: null, threshold: 20 }),
   ],
 };
-
-/** The same track, with the role test not yet taken. QUIZ-149. */
-const LOCKED_TRACK = { ...TRACK, unlocked: false };
 
 /** The same track, finished: every rateable branch at Staff. QUIZ-150. */
 const FINISHED_TRACK = {
@@ -241,43 +237,13 @@ describe('RoleTrack', () => {
     expect(score).toContain('All 3 branches at Staff');
   });
 
-  it('asks a player who has not taken the test to take it, rather than rating them', async () => {
-    mockFetchJson(LOCKED_TRACK);
-    const wrapper = await mountTrack();
-
-    const score = wrapper.find('.track-score').text();
-    expect(score).toContain('Take the test to see your level');
-    expect(score).not.toContain('branches at Staff');
-  });
-
-  it('locks every branch until the role test is taken', async () => {
-    mockFetchJson(LOCKED_TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#start-branch-dsa').exists()).toBe(false);
-    expect(wrapper.find('#branch-dsa').text()).toContain('Locked');
-    expect(wrapper.find('#branch-dsa').text()).toContain('The 10-question test unlocks this branch.');
-  });
-
-  it('keeps the role test itself offered while the branches are locked', async () => {
-    mockFetchJson(LOCKED_TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#start-role-test').exists()).toBe(true);
-  });
-
-  it('says what a locked branch measures, so the reader knows what it is for', async () => {
-    mockFetchJson(LOCKED_TRACK);
-    const wrapper = await mountTrack();
-
-    const dsa = quizRegistry.find(quiz => quiz.questionerType === 'dsa')!;
-    expect(wrapper.find('#branch-dsa').text()).toContain(dsa.description);
-  });
-
-  it('opens every branch once the test is taken', async () => {
+  // QUIZ-153 removed the lock. A branch is startable on a first visit, and the
+  // role test is the recommendation rather than the gate.
+  it('offers every built branch on a first visit, alongside the role test', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
+    expect(wrapper.find('#start-role-test').exists()).toBe(true);
     expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
     expect(wrapper.find('#branch-dsa').text()).not.toContain('Locked');
   });

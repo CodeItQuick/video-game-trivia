@@ -5778,8 +5778,9 @@ separate screen and a separate decision.
 ---
 
 ### QUIZ-149 · Lock every branch until the role test is taken
-**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
 **Discovered by:** the progression redesign on 2026-09-01
+**Reverted by:** QUIZ-153 on 2026-09-01
 
 QUIZ-132 put the ten-question role test above the graph, because thirteen
 branches is thirteen sittings nobody plays on a first visit. The thirteen start
@@ -5812,6 +5813,13 @@ to the player. `RoleTrack.vue` renders a locked branch with its label, what it
 measures, a `Locked` chip and one line naming the way in. The role test button
 is unchanged. `e2e/role-track.spec.ts` now walks the locked first visit, the
 role test, and the unlocked track.
+
+**Skipped 2026-09-01, after it shipped.** The lock was built, reviewed on the
+running app and taken back out the same day: a gate in front of thirteen banks
+costs more than the choice it saves, and a player who wants Security first
+should have it. QUIZ-153 removed the mechanism. Reopen only if the track is
+measured and a first visit is found to bounce off the thirteen branches, which
+is the evidence this ticket was filed without.
 
 ---
 
@@ -5908,6 +5916,46 @@ cannot be asserted through `/api/track`: the in-memory store lives for the whole
 process, so every other test file that answers a question is in the cohort. It
 is asserted on `cohortRank` itself in `domain/tests/cohort-rank.test.ts`, and
 the server test now asserts the ranking rather than an exact percentile.
+
+---
+
+### QUIZ-153 · Take the lock back off the question banks
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Discovered by:** the user, reviewing QUIZ-149 on the running app on 2026-09-01
+
+QUIZ-149 made the ten-question role test the only way into the track, and every
+branch unstartable until it was finished. On the page that reads as a paywall
+without a price: a visitor who came to answer Security questions is told to
+answer ten other things first, and the thirteen banks the product is built on
+are behind a door.
+
+The recommendation QUIZ-132 wanted is already made by placement. The role test
+sits above the graph, at full accent, with one line saying what it is for. That
+is a recommendation. The lock was an enforcement of it, and nothing measured
+said one was needed.
+
+Remove the mechanism rather than default it open. `unlocked` on `/api/track`,
+the `results.findAll` read behind it, the `Locked` chip, the branch line and
+the header's locked state all go, so there is no half-built gate for a later
+change to switch back on.
+
+**Value alone:** every bank is startable from the track on a first visit.
+
+**Acceptance Criteria:**
+- `/api/track` answers no `unlocked` field and reads no completion for one
+- Every built branch is startable on a first visit, with no role test taken
+- The header names the role level on a first visit rather than withholding it
+- No `Locked` chip, branch line or locked style is left in `RoleTrack.vue`
+- The role test keeps its place above the graph, unchanged
+
+**Shipped:** 2026-09-01. The `sat` read and the `unlocked` field are gone from
+`/api/track`; `RoleTrack.vue` is back to the branch node and header it had
+before QUIZ-149, minus nothing else. Four frontend tests for the locked render
+are replaced by one that asserts a first visit offers the role test and the
+branches together. `e2e/role-track.spec.ts` walks a branch straight from a
+first visit again.
+
+789 frontend tests, 295 server tests and 47 e2e pass.
 
 ---
 
@@ -6092,7 +6140,8 @@ finished, instead of at easy.
 | QUIZ-146 | Retire a question once it is answered correctly | E15 Role Track Progression | P1 | Yes       |
 | QUIZ-147 | Rate a branch by percent of its bank answered correctly | E15 Role Track Progression | P1 | Yes       |
 | QUIZ-148 | Cap every branch at forty questions | E15 Role Track Progression | P2 | Yes       |
-| QUIZ-149 | Lock every branch until the role test is taken | E15 Role Track Progression | P1 | Yes       |
+| QUIZ-149 | Lock every branch until the role test is taken | E15 Role Track Progression | P1 | Skipped   |
 | QUIZ-150 | Replace the score with the role tier and the branches at Staff | E15 Role Track Progression | P1 | Yes       |
 | QUIZ-151 | Rebase the cohort chip off correct counts | E15 Role Track Progression | P2 | Yes       |
 | QUIZ-152 | A role sitting stores its tier under a key the resume never reads | E1 Bug Fixes | P3 | No        |
+| QUIZ-153 | Take the lock back off the question banks | E15 Role Track Progression | P1 | Yes       |

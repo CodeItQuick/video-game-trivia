@@ -13,10 +13,7 @@
            point is kept: the count travels with the word, so one branch at
            Staff cannot read as mastery of the role. -->
       <div v-if="track?.rating" class="track-score">
-        <template v-if="!track.unlocked">
-          <p class="track-score__locked">Take the test to see your level</p>
-        </template>
-        <template v-else-if="finished">
+        <template v-if="finished">
           <p class="track-score__level">Staff {{ track.label }}</p>
           <p class="track-score__coverage">All {{ track.rating.rateable }} branches at Staff</p>
         </template>
@@ -80,7 +77,6 @@
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
             <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
-            <span v-else-if="!track?.unlocked" class="chip chip--locked">Locked</span>
             <span
               v-else-if="branch.rating"
               class="chip"
@@ -95,12 +91,8 @@
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
-            <p v-if="branch.built && !track?.unlocked" class="branch__locked">
-              The 10-question test unlocks this branch.
-            </p>
-
             <button
-              v-if="branch.built && track?.unlocked"
+              v-if="branch.built"
               type="button"
               class="branch__start"
               :id="`start-branch-${branch.id}`"
@@ -174,8 +166,6 @@ interface TrackScore {
 interface Track {
   id: string;
   label: string;
-  /** False until the player has finished the role test. QUIZ-149. */
-  unlocked: boolean;
   rating: TrackScore;
   branches: TrackBranch[];
 }
@@ -356,13 +346,6 @@ const levels = computed<TrackBranch[][]>(() => {
   margin: 0;
 }
 
-.track-score__locked {
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--color-text-secondary);
-  margin: 0;
-}
-
 .track-score__coverage {
   font-family: var(--font-body);
   font-size: 0.8rem;
@@ -520,17 +503,6 @@ const levels = computed<TrackBranch[][]>(() => {
   border-style: dashed;
 }
 
-/* QUIZ-149. A locked branch reads as not yet open, not as a failure. */
-.chip--locked {
-  border-style: dashed;
-}
-
-.branch__locked {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--color-text-secondary);
-  margin: 4px 0 0;
-}
 
 .chip--cohort {
   white-space: normal;
