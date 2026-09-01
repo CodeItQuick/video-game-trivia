@@ -354,3 +354,65 @@ describe('TieredQuestioner asking a requeued question first', () => {
         expect(questioner.displayQuestionAndAnswers()[0]).not.toBe(requeued.message());
     });
 });
+
+
+// QUIZ-145. A bank draws at random difficulty. A test still climbs.
+describe('TieredQuestioner drawing at random difficulty', () => {
+    /** The tier each of `count` draws came from. */
+    const drawnTiers = (questioner: TieredQuestioner, count: number): string[] =>
+        Array.from({ length: count }, () => {
+            questioner.displayQuestionAndAnswers();
+            return questioner.getCurrentCategory();
+        });
+
+    it('leaves the adaptive draw in place for a questioner that never asks for the random one', () => {
+        const questioner = questionerWithNamedTiers();
+
+        expect(drawnTiers(questioner, 6)).toEqual(Array(6).fill('easy'));
+    });
+
+    it('draws from every stocked tier rather than only the one the player is on', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawAtRandom();
+
+        expect(new Set(drawnTiers(questioner, 200))).toEqual(new Set(['easy', 'medium', 'hard', 'extreme']));
+    });
+
+    it('does not climb on two consecutive correct answers', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawAtRandom();
+
+        expect(questioner.onAnswerResult(2, 0)).toEqual({ resetCorrect: false, resetWrong: false });
+    });
+
+    it('does not drop on three consecutive wrong answers', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawAtRandom();
+
+        expect(questioner.onAnswerResult(0, 3)).toEqual({ resetCorrect: false, resetWrong: false });
+    });
+
+    it('draws a question from a bank down to its last tier rather than a blank one', () => {
+        const questioner = new TieredQuestioner([], [], tierQuestions('hard', 3), [], TIER_LABELS);
+        questioner.drawAtRandom();
+
+        expect(drawStems(questioner, 3).every(stem => stem.startsWith('hard'))).toBe(true);
+    });
+
+    it('answers a blank question only when every tier is empty, as the adaptive draw does', () => {
+        const questioner = new TieredQuestioner([], [], [], [], TIER_LABELS);
+        questioner.drawAtRandom();
+
+        expect(questioner.displayQuestionAndAnswers()[0]).toBe('');
+    });
+
+    it('names the tier the question actually came from, so the statistics stay truthful', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawAtRandom();
+
+        const stem = questioner.displayQuestionAndAnswers()[0];
+
+        expect(stem.startsWith(questioner.getCurrentCategory())).toBe(true);
+        expect(questioner.displayCategory()).toBe(TIER_LABELS[questioner.getCurrentCategory() as 'easy']);
+    });
+});

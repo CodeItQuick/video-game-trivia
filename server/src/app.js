@@ -17,8 +17,10 @@ const {
     roleTrackForPlayer,
     isRoleTrackType,
     bankQuestions,
+    bankSize,
     bankTags,
     MAX_DRAFTED_TAGS,
+    RANDOM_DRAW,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
@@ -174,6 +176,10 @@ function sourceTypeFor(session) {
 async function recordTier(session) {
     if (!session.playerId) return;
 
+    // QUIZ-145. A random draw's category is where the dice landed. Storing it
+    // would file noise, and QUIZ-123 ranks a cohort against this store.
+    if (!session.game.adapts()) return;
+
     // A survey answers its current dimension here, which is not a tier and
     // nothing reads: only a tiered questioner can resume.
     const tier = session.game.getCurrentCategory();
@@ -250,12 +256,14 @@ fastify.get('/api/', async function (request, reply) {
         return;
     }
     const playerId = identity.playerId;
-    const alreadyAnswered = playerId
-        ? await answered.keysFor(playerId, questionerType)
+    // QUIZ-146. Answered correctly, not merely answered. A question the player
+    // got wrong is still owed and stays in the bank.
+    const alreadyRight = playerId
+        ? await answered.correctKeysFor(playerId, questionerType)
         : new Set();
 
     // QUIZ-079. The questions this player got wrong come back, ahead of the
-    // unseen ones in their tier and capped so they cannot fill a sitting.
+    // unseen ones in their tier, and QUIZ-146 brings back all of them.
     const gotWrong = playerId
         ? await answered.wrongKeysFor(playerId, questionerType)
         : new Set();
@@ -273,7 +281,7 @@ fastify.get('/api/', async function (request, reply) {
     // sitting's own type, which nothing is ever recorded against.
     const { questioner, remaining, exhausted } = isRoleTrackType(questionerType)
         ? await roleTrackForPlayer(questionerType, playerId, answered)
-        : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+        : questionerForPlayer(questionerType, RANDOM_DRAW, alreadyRight, gotWrong, drafted, playerId ?? '');
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
@@ -426,42 +434,70 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, distributions, accuracy] = await Promise.all([
-        playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
-        // QUIZ-123. player_tier already holds one row per player per quiz, so
-        // grouping it is the cohort. No player leaves the store with it.
-        tiers.distributionsFor(built),
-        // QUIZ-128. The tier says where a player stalled, not how convincingly.
-        // answered_questions has held the outcome per question since migration
-        // 006, so this needed no change to the results table.
-        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
+    const [correct, distributions, accuracy, sat] = await Promise.all([
+        // QUIZ-147. The rating is the share of the bank answered correctly, so
+        // it is read from answered_questions and never falls.
+        playerId ? answered.correctCountsFor(playerId, built) : Promise.resolve({}),
+        // QUIZ-151. One count per player, and no player id with them. It ranks
+        // against the same numbers the rating is built from, which player_tier
+        // stopped holding once a bank sitting drew at random.
+        answered.correctCountDistributionsFor(built),
+        // QUIZ-128. The rating says how much of the bank is behind a player,
+        // not how convincingly they got there.
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
+        // QUIZ-149. Thirteen branches on a first visit is thirteen decisions
+        // and no reason to prefer one, so the role test is the only way in
+        // until it is finished. QUIZ-110 already records a completion per
+        // sitting keyed to the player, so this needs no new store.
+        playerId
+            ? results.findAll({ questionerType: track.id, playerId, limit: 1 })
+            : Promise.resolve([])
     ]);
+    const unlocked = sat.length > 0;
 
-    const branches = track.branches.map(branch => ({
-        id: branch.id,
-        label: branch.label,
-        questionerType: branch.questionerType,
-        dependsOn: branch.dependsOn,
-        built: branch.questionerType !== null,
+    const branches = track.branches.map(branch => {
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
-        rating: branch.questionerType === null
-            ? null
-            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
-        cohort: branch.questionerType === null
-            ? null
-            : cohortRank(
-                branchRating(reached[branch.questionerType], null).level,
-                levelHistogram(distributions[branch.questionerType] ?? {}),
+        if (branch.questionerType === null) {
+            return {
+                id: branch.id,
+                label: branch.label,
+                questionerType: null,
+                dependsOn: branch.dependsOn,
+                built: false,
+                rating: null,
+                cohort: null
+            };
+        }
+
+        const of = bankSize(branch.questionerType);
+        const rating = branchRating(
+            correct[branch.questionerType],
+            of,
+            accuracy[branch.questionerType] ?? null
+        );
+
+        return {
+            id: branch.id,
+            label: branch.label,
+            questionerType: branch.questionerType,
+            dependsOn: branch.dependsOn,
+            built: true,
+            rating,
+            cohort: cohortRank(
+                rating.level,
+                levelHistogram(distributions[branch.questionerType] ?? [], of),
                 COHORT_MIN_PLAYS
             )
-    }));
+        };
+    });
 
-    // QUIZ-122. The coverage travels with the score, so it cannot be read as
-    // mastery of branches nobody sat.
+    // QUIZ-122. The counts travel with the rung, so one branch at Staff cannot
+    // be read as mastery of the role.
     reply.send({
         id: track.id,
         label: track.label,
+        unlocked,
         rating: trackRating(branches.map(branch => branch.rating)),
         branches
     });

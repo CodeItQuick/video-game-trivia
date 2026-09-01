@@ -42,6 +42,10 @@ export class TieredQuestioner implements IQuestioner {
     private prioritised: Question[] = [];
     private currentQuestion?: Question;
     private currentQuestionDifficulty: Difficulty = 'easy';
+    // QUIZ-145. False is the adaptive draw this class has always done. True
+    // draws a tier at random and never moves it. Adaptive is the default, so a
+    // caller that says nothing keeps the behaviour it had.
+    private randomDraw = false;
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
@@ -141,8 +145,31 @@ export class TieredQuestioner implements IQuestioner {
     }
 
     /**
+     * Draws at random difficulty instead of adapting. QUIZ-145.
+     *
+     * A test measures a player and has to converge, so it climbs. A bank is the
+     * thing a player works through, and the climb hides the extreme tier from
+     * anyone who never strings two correct answers together. Both draws stay
+     * available; this is the opt-in.
+     */
+    public drawAtRandom(): void {
+        this.randomDraw = true;
+    }
+
+    /**
+     * False once the draw is random. QUIZ-145.
+     *
+     * A random draw's category is where the dice landed, not where the player
+     * reached, so storing it as a tier would file noise and QUIZ-123 would rank
+     * a cohort against it.
+     */
+    public adapts(): boolean {
+        return !this.randomDraw;
+    }
+
+    /**
      * The tier this question comes from: the player's own, or the nearest one
-     * that still holds a question.
+     * that still holds a question. Under the random draw, any stocked tier.
      *
      * A tier can empty inside one sitting, and QUIZ-074 lets a returning player
      * arrive with it already empty. Without the walk, the pool answers a tuple
@@ -158,6 +185,8 @@ export class TieredQuestioner implements IQuestioner {
             ['extreme', this.extreme],
         ];
 
+        if (this.randomDraw) return this.randomPool(tiers);
+
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers].sort(
             (left, right) =>
@@ -169,6 +198,22 @@ export class TieredQuestioner implements IQuestioner {
 
         this.currentQuestionDifficulty = found[0];
         return found[1];
+    }
+
+    /**
+     * One of the stocked tiers, chosen uniformly. QUIZ-145.
+     *
+     * Empty tiers are dropped before the draw rather than retried, so a bank
+     * with three questions left in one tier still answers a question instead of
+     * a blank one three times out of four.
+     */
+    private randomPool(tiers: [Difficulty, Question[]][]): Question[] {
+        const stocked = tiers.filter(([, questions]) => questions.length > 0);
+        if (stocked.length === 0) return [];
+
+        const [tier, questions] = stocked[Math.floor(Math.random() * stocked.length)];
+        this.currentQuestionDifficulty = tier;
+        return questions;
     }
 
     /**
@@ -209,6 +254,10 @@ export class TieredQuestioner implements IQuestioner {
         consecutiveCorrect: number,
         consecutiveWrong: number
     ): { resetCorrect: boolean; resetWrong: boolean } {
+        // QUIZ-145. A random draw picks its own tier every question, so there
+        // is nothing here to move and nothing to reset.
+        if (this.randomDraw) return { resetCorrect: false, resetWrong: false };
+
         let resetCorrect = false;
         let resetWrong = false;
         if (consecutiveCorrect >= 2) {

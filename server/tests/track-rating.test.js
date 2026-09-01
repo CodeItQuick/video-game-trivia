@@ -3,59 +3,42 @@ import { createRequire } from 'module';
 import { readyApp } from './support/app.js';
 
 /**
- * QUIZ-119. The tier a player reached is already stored per quiz. The track
- * reads it back, in one query rather than one per branch.
+ * QUIZ-147. A branch is rated on the share of its bank the player has answered
+ * correctly, and QUIZ-151 ranks that against the same counts across players.
+ *
+ * The rating used to be the tier a sitting stalled at, which fell when a player
+ * got three wrong. These tests seed correct answers rather than play, because
+ * an answer index against a shuffled ordering is a guess and a rung needs ten
+ * of them to land.
+ *
+ * The app reaches its stores through require, so this file does too: an import
+ * would build a second in-memory store and read an empty one.
  */
 const require = createRequire(import.meta.url);
-const { InMemoryPlayerTier, PostgresPlayerTier, createPlayerTier } = require('../src/player-tier');
+const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
+const { questionKey } = require('../src/question-key.js');
+const { questionerForPlayer, bankSize, ADAPTIVE_DRAW } = require('../src/player-questioner.js');
+const { QUESTION_CAP } = require('../src/domain/dist/role-track.js');
 
-const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
+/** The bank this player is allowed, in the order QUIZ-148 capped it to. */
+function bankFor(playerId, questionerType) {
+    const { questioner } = questionerForPlayer(
+        questionerType, ADAPTIVE_DRAW, new Set(), new Set(), [], playerId,
+    );
+    return ['easy', 'medium', 'hard', 'extreme'].flatMap(tier => questioner[tier]);
+}
 
-const tierWithoutADatabase = () =>
-    new PostgresPlayerTier({ connectionString: UNREACHABLE, logger: { error: () => {} } });
-
-describe('InMemoryPlayerTier.tiersFor', () => {
-    it('reads every quiz the caller asks about in one answer', async () => {
-        const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'hard');
-        await tiers.record('player-1', 'security', 'easy');
-
-        expect(await tiers.tiersFor('player-1', ['dsa', 'security'])).toEqual({
-            dsa: 'hard', security: 'easy'
-        });
-    });
-
-    it('answers null for a quiz the player has not sat, rather than leaving it out', async () => {
-        const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'hard');
-
-        expect(await tiers.tiersFor('player-1', ['dsa', 'devops'])).toEqual({
-            dsa: 'hard', devops: null
-        });
-    });
-
-    it('keeps one player out of another player\'s ratings', async () => {
-        const tiers = new InMemoryPlayerTier();
-        await tiers.record('player-1', 'dsa', 'extreme');
-
-        expect(await tiers.tiersFor('player-2', ['dsa'])).toEqual({ dsa: null });
-    });
-});
-
-describe('PostgresPlayerTier.tiersFor', () => {
-    it('answers null for every quiz when it cannot read, rather than a stale tier', async () => {
-        const tiers = tierWithoutADatabase();
-        await tiers.record('player-1', 'dsa', 'extreme');
-
-        expect(await tiers.tiersFor('player-1', ['dsa', 'devops'])).toEqual({
-            dsa: null, devops: null
-        });
-    });
-
-    it('asks nothing when the caller asks about no quizzes', async () => {
-        expect(await tierWithoutADatabase().tiersFor('player-1', [])).toEqual({});
-    });
-});
+/**
+ * Records questions `from` through `from + count` of this player's bank as
+ * answered, correctly or not. The offset is how a test marks one set right and
+ * a different set wrong.
+ */
+async function answer(playerId, questionerType, count, correct = true, from = 0) {
+    for (const question of bankFor(playerId, questionerType).slice(from, from + count)) {
+        await answeredStore.record(playerId, questionerType, questionKey(question));
+        await answeredStore.markAnswer(playerId, questionerType, questionKey(question), correct);
+    }
+}
 
 describe('GET /api/track ratings', () => {
     let app;
@@ -69,55 +52,69 @@ describe('GET /api/track ratings', () => {
 
     const find = (branches, id) => branches.find(branch => branch.id === id);
 
-    /** Plays one question of a quiz, which is what puts a tier in the store. */
-    const sit = async (playerId, questionerType) => {
-        const start = JSON.parse((await app.inject({
-            method: 'GET', url: `/api/?questioner_type=${questionerType}&player_id=${playerId}`
-        })).body);
-        await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${start.sessionId}` });
-        await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${start.sessionId}&answer_idx=1` });
-    };
-
     it('rates a branch the player has never sat as not started', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
         expect(find(branches, 'dsa').rating)
-            .toEqual({ level: 0, label: 'Not started', tier: null, accuracy: null });
+            .toEqual({ level: 0, label: 'Not started', correct: 0, of: QUESTION_CAP, accuracy: null });
+    });
+
+    it('rates a quarter of the bank as Junior', async () => {
+        await answer('quarter-player', 'dsa', bankSize('dsa') / 4);
+
+        expect(find(await branchesFor('?player_id=quarter-player'), 'dsa').rating)
+            .toMatchObject({ level: 1, label: 'Junior' });
+    });
+
+    it('rates the whole bank as Staff, which is the only way to reach it', async () => {
+        await answer('complete-player', 'dsa', bankSize('dsa'));
+
+        expect(find(await branchesFor('?player_id=complete-player'), 'dsa').rating)
+            .toMatchObject({ level: 4, label: 'Staff', correct: bankSize('dsa') });
+    });
+
+    it('rates a bank answered wrongly throughout as not started', async () => {
+        await answer('wrong-player', 'dsa', bankSize('dsa'), false);
+
+        expect(find(await branchesFor('?player_id=wrong-player'), 'dsa').rating.level).toBe(0);
+    });
+
+    it('never falls, because a count of correct answers cannot', async () => {
+        await answer('steady-player', 'dsa', 20);
+        const before = find(await branchesFor('?player_id=steady-player'), 'dsa').rating.level;
+
+        await answer('steady-player', 'security', bankSize('security'), false);
+        const after = find(await branchesFor('?player_id=steady-player'), 'dsa').rating.level;
+
+        expect(after).toBe(before);
     });
 
     it('reports the accuracy a player has shown on the branch', async () => {
-        await sit('accurate-player', 'dsa');
+        await answer('accurate-player', 'dsa', 4);
 
-        const branches = await branchesFor('?player_id=accurate-player');
-
-        // One question answered, so accuracy is 0 or 100 depending on the guess,
-        // and either way it is a number rather than null.
-        expect(find(branches, 'dsa').rating.accuracy).toBeTypeOf('number');
+        expect(find(await branchesFor('?player_id=accurate-player'), 'dsa').rating.accuracy).toBe(100);
     });
 
     it('leaves accuracy null on a branch the player has answered nothing on', async () => {
-        await sit('narrow-player', 'dsa');
+        await answer('narrow-player', 'dsa', 4);
 
-        const branches = await branchesFor('?player_id=narrow-player');
-
-        expect(find(branches, 'security').rating.accuracy).toBeNull();
+        expect(find(await branchesFor('?player_id=narrow-player'), 'security').rating.accuracy).toBeNull();
     });
 
-    it('rates a branch from the tier the sitting reached', async () => {
-        await sit('returning-player', 'dsa');
+    it('separates how far through the bank a player is from how convincingly', async () => {
+        await answer('halting-player', 'code-quality', 10);
+        await answer('halting-player', 'code-quality', 4, false, 10);
 
-        const branches = await branchesFor('?player_id=returning-player');
+        const rating = find(await branchesFor('?player_id=halting-player'), 'code-quality').rating;
 
-        expect(find(branches, 'dsa').rating.tier).toBe('easy');
-        expect(find(branches, 'dsa').rating.level).toBe(1);
+        expect(rating.correct).toBe(10);
+        expect(rating.accuracy).toBeLessThan(100);
     });
 
     it('leaves the other branches of the track unrated by that sitting', async () => {
-        await sit('one-branch-only', 'dsa');
+        await answer('one-branch-only', 'dsa', 20);
 
-        const branches = await branchesFor('?player_id=one-branch-only');
-
-        expect(find(branches, 'security').rating.level).toBe(0);
+        expect(find(await branchesFor('?player_id=one-branch-only'), 'security').rating.level).toBe(0);
     });
 
     it('rates every branch that has a bank', async () => {
@@ -131,61 +128,64 @@ describe('GET /api/track ratings', () => {
         }
     });
 
-    it('rolls the branches up into one score for the role', async () => {
-        const body = JSON.parse((await app.inject({
-            method: 'GET', url: '/api/track?player_id=stranger'
-        })).body);
+    it('rates every built branch as not started when no player is named', async () => {
+        const branches = await branchesFor('');
 
-        // All thirteen branches carry a bank as of QUIZ-127.
-        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 13 });
+        for (const branch of branches.filter(branch => branch.built)) {
+            expect(branch.rating.level).toBe(0);
+        }
+    });
+});
+
+describe('GET /api/track cohort', () => {
+    let app;
+
+    beforeEach(async () => {
+        app = (await readyApp()).fastify;
     });
 
-    it('raises the role score when a branch is climbed', async () => {
-        await sit('climber', 'dsa');
+    const branchesFor = async (query) =>
+        JSON.parse((await app.inject({ method: 'GET', url: `/api/track${query}` })).body).branches;
 
-        const body = JSON.parse((await app.inject({
-            method: 'GET', url: '/api/track?player_id=climber'
-        })).body);
-
-        expect(body.rating.score).toBeGreaterThan(0);
-        expect(body.rating.attempted).toBe(1);
-    });
+    const find = (branches, id) => branches.find(branch => branch.id === id);
 
     it('withholds a percentile until the cohort is big enough to mean anything', async () => {
-        await sit('lonely', 'dsa');
+        await answer('lonely', 'devops', 20);
 
-        const branches = await branchesFor('?player_id=lonely');
+        const cohort = find(await branchesFor('?player_id=lonely'), 'devops').cohort;
 
-        expect(find(branches, 'dsa').cohort.percentile).toBeNull();
-        expect(find(branches, 'dsa').cohort.plays).toBeGreaterThan(0);
+        expect(cohort.percentile).toBeNull();
+        expect(cohort.plays).toBeGreaterThan(0);
     });
 
-    it('ranks a branch against the tiers other players reached, once there are enough', async () => {
-        // The app holds the shared in-memory store when DATABASE_URL is unset,
-        // so seeding it here is seeding the cohort the route reads.
-        const cohort = createPlayerTier({ logger: { error: () => {} } });
+    it('ranks a branch against what other players answered correctly, once there are enough', async () => {
         for (let player = 0; player < 25; player++) {
-            await cohort.record(`crowd-${player}`, 'security', 'easy');
+            await answer(`crowd-${player}`, 'security', 10);
         }
-        await cohort.record('the-best', 'security', 'extreme');
+        await answer('the-best', 'security', bankSize('security'));
 
-        const branches = await branchesFor('?player_id=the-best');
+        const cohort = find(await branchesFor('?player_id=the-best'), 'security').cohort;
 
-        expect(find(branches, 'security').cohort.plays).toBeGreaterThanOrEqual(26);
+        expect(cohort.plays).toBeGreaterThanOrEqual(26);
         // Staff beats every one of the twenty-five at Junior, and ties nobody.
-        expect(find(branches, 'security').cohort.percentile).toBeGreaterThanOrEqual(95);
+        expect(cohort.percentile).toBeGreaterThanOrEqual(95);
     });
 
-    it('counts a tie as beaten by nobody, so a common rung is not an achievement', async () => {
-        const cohort = createPlayerTier({ logger: { error: () => {} } });
+    // A tie beating nobody is `cohortRank`'s rule and is asserted on the pure
+    // function in domain/tests/cohort-rank.test.ts. It cannot be asserted here:
+    // the in-memory store lives for the whole process, so every other test file
+    // that answers a question is in this cohort too.
+    it('ranks a player above one who has answered less of the same bank', async () => {
         for (let player = 0; player < 25; player++) {
-            await cohort.record(`herd-${player}`, 'agile', 'easy');
+            await answer(`pack-${player}`, 'concurrency', 10);
         }
-        await cohort.record('one-of-the-herd', 'agile', 'easy');
+        await answer('ahead-of-the-pack', 'concurrency', 30);
+        await answer('behind-the-pack', 'concurrency', 10);
 
-        const branches = await branchesFor('?player_id=one-of-the-herd');
+        const ahead = find(await branchesFor('?player_id=ahead-of-the-pack'), 'concurrency').cohort;
+        const behind = find(await branchesFor('?player_id=behind-the-pack'), 'concurrency').cohort;
 
-        expect(find(branches, 'agile').cohort.percentile).toBe(0);
+        expect(ahead.percentile).toBeGreaterThan(behind.percentile);
     });
 
     it('puts a cohort on every branch that has a bank', async () => {
@@ -196,11 +196,12 @@ describe('GET /api/track ratings', () => {
         }
     });
 
-    it('rates every built branch as not started when no player is named', async () => {
-        const branches = await branchesFor('');
+    it('names no player in the counts it ranks against', async () => {
+        await answer('private-player', 'observability', 12);
 
-        for (const branch of branches.filter(branch => branch.built)) {
-            expect(branch.rating.level).toBe(0);
-        }
+        const counts = await answeredStore.correctCountDistributionsFor(['observability']);
+
+        expect(counts.observability).toEqual(expect.arrayContaining([12]));
+        expect(JSON.stringify(counts)).not.toContain('private-player');
     });
 });

@@ -1,81 +1,120 @@
 import { describe, it, expect } from 'vitest';
-import { accuracyOf, branchRating, levelHistogram, TOP_LEVEL, UNPLAYED } from '../src/branch-rating.js';
+import { accuracyOf, branchRating, levelFor, levelHistogram, TOP_LEVEL, UNPLAYED } from '../src/branch-rating.js';
+
+/** A bank of forty, which is what QUIZ-148 caps every branch to. */
+const BANK = 40;
 
 describe('branchRating', () => {
-    it('rates the easy tier as the first rung', () => {
-        expect(branchRating('easy')).toEqual({ level: 1, label: 'Junior', tier: 'easy', accuracy: null });
+    it('rates a quarter of the bank as the first rung', () => {
+        expect(branchRating(10, BANK)).toMatchObject({ level: 1, label: 'Junior' });
     });
 
-    it('rates the medium tier as the second rung', () => {
-        expect(branchRating('medium')).toEqual({ level: 2, label: 'Mid-Level', tier: 'medium', accuracy: null });
+    it('rates half the bank as the second rung', () => {
+        expect(branchRating(20, BANK)).toMatchObject({ level: 2, label: 'Mid-Level' });
     });
 
-    it('rates the hard tier as the third rung', () => {
-        expect(branchRating('hard')).toEqual({ level: 3, label: 'Senior', tier: 'hard', accuracy: null });
+    it('rates three quarters of the bank as the third rung', () => {
+        expect(branchRating(30, BANK)).toMatchObject({ level: 3, label: 'Senior' });
     });
 
-    it('rates the extreme tier as the top rung', () => {
-        expect(branchRating('extreme')).toEqual({ level: TOP_LEVEL, label: 'Staff', tier: 'extreme', accuracy: null });
+    it('rates the whole bank as the top rung', () => {
+        expect(branchRating(40, BANK)).toMatchObject({ level: TOP_LEVEL, label: 'Staff' });
     });
 
-    it('rates a branch the player has never sat as unplayed rather than as a zero score', () => {
-        expect(branchRating(null)).toEqual(UNPLAYED);
-        expect(branchRating(null).label).toBe('Not started');
+    it('reaches the top rung only on the whole bank, not one question short', () => {
+        expect(branchRating(39, BANK).level).toBe(3);
     });
 
-    it('rates a missing tier as unplayed, which is what the store answers when it cannot read', () => {
-        expect(branchRating(undefined)).toEqual(UNPLAYED);
+    it('rates a branch the player has answered nothing on as not started', () => {
+        expect(branchRating(0, BANK)).toMatchObject({ level: 0, label: 'Not started' });
     });
 
-    it('rates a tier it does not recognise as unplayed rather than guessing at one', () => {
-        expect(branchRating('impossible')).toEqual(UNPLAYED);
+    it('rates a branch with no bank as unplayed rather than dividing by zero', () => {
+        expect(branchRating(5, 0)).toEqual(UNPLAYED);
+        expect(branchRating(5, null)).toEqual(UNPLAYED);
     });
 
-    it('climbs with the tier, so a level can be compared across branches', () => {
-        const levels = (['easy', 'medium', 'hard', 'extreme'] as const).map(tier => branchRating(tier).level);
+    it('rates a missing count as nothing answered, which is what a store with no row means', () => {
+        expect(branchRating(null, BANK).level).toBe(0);
+        expect(branchRating(undefined, BANK).level).toBe(0);
+    });
 
-        expect(levels).toEqual([1, 2, 3, 4]);
+    it('carries the count and the bank size, so a screen can say how far is left', () => {
+        expect(branchRating(17, BANK)).toMatchObject({ correct: 17, of: BANK });
+    });
+
+    it('reports the count below the first rung too, rather than a zero it did not measure', () => {
+        expect(branchRating(9, BANK).correct).toBe(9);
+    });
+
+    it('never rates above the top rung, however the count was arrived at', () => {
+        expect(branchRating(999, BANK)).toMatchObject({ level: TOP_LEVEL, correct: BANK });
+    });
+
+    it('climbs with the count, so a level can be compared across branches', () => {
+        const levels = [0, 10, 20, 30, 40].map(correct => branchRating(correct, BANK).level);
+
+        expect(levels).toEqual([0, 1, 2, 3, 4]);
+    });
+
+    it('never falls when the count rises, which is the point of the rebuild', () => {
+        const climbing = [0, 5, 10, 25, 31, 40].map(correct => branchRating(correct, BANK).level);
+        const sorted = [...climbing].sort((first, second) => first - second);
+
+        expect(climbing).toEqual(sorted);
+    });
+
+    it('rates a bank smaller than the cap on its own size', () => {
+        expect(branchRating(3, 12).level).toBe(1);
+        expect(branchRating(12, 12).level).toBe(TOP_LEVEL);
+    });
+});
+
+describe('levelFor', () => {
+    it('reads a share below the first rung as no rung at all', () => {
+        expect(levelFor(9, BANK)).toBe(0);
+    });
+
+    it('reads nothing answered and nothing to answer as no rung', () => {
+        expect(levelFor(0, BANK)).toBe(0);
+        expect(levelFor(10, 0)).toBe(0);
     });
 });
 
 describe('levelHistogram', () => {
-    it('restates a count of players per tier as a count per rung', () => {
-        expect(levelHistogram({ easy: 3, hard: 1 })).toEqual({ 1: 3, 3: 1 });
+    it('buckets a count per player into a count per rung', () => {
+        expect(levelHistogram([10, 10, 10, 30], BANK)).toEqual({ 1: 3, 3: 1 });
     });
 
     it('counts nobody for a cohort nobody is in', () => {
-        expect(levelHistogram({})).toEqual({});
+        expect(levelHistogram([], BANK)).toEqual({});
     });
 
-    it('drops a tier it does not recognise rather than counting it at the bottom rung', () => {
-        expect(levelHistogram({ easy: 2, impossible: 9 })).toEqual({ 1: 2 });
-    });
-
-    it('sums two tiers that share a rung, which no bank does today but the shape allows', () => {
-        expect(levelHistogram({ easy: 2 })[1]).toBe(2);
+    it('counts a player below the first rung, who is in the cohort and beats nobody', () => {
+        expect(levelHistogram([2, 20], BANK)).toEqual({ 0: 1, 2: 1 });
     });
 });
 
 describe('accuracy on a branch rating', () => {
     it('reports the percentage a player got right', () => {
-        expect(branchRating('hard', { answered: 10, correct: 9 }).accuracy).toBe(90);
+        expect(branchRating(20, BANK, { answered: 10, correct: 9 }).accuracy).toBe(90);
     });
 
-    it('separates two players who stalled at the same tier', () => {
-        const strong = branchRating('hard', { answered: 10, correct: 9 });
-        const weak = branchRating('hard', { answered: 10, correct: 4 });
+    it('separates two players who are the same distance through the bank', () => {
+        const strong = branchRating(20, BANK, { answered: 20, correct: 20 });
+        const weak = branchRating(20, BANK, { answered: 40, correct: 20 });
 
         expect(strong.level).toBe(weak.level);
         expect(strong.accuracy).toBeGreaterThan(weak.accuracy!);
     });
 
-    it('leaves the tier-only rating in place when nothing has been graded', () => {
-        expect(branchRating('hard', { answered: 0, correct: 0 }).accuracy).toBeNull();
-        expect(branchRating('hard').accuracy).toBeNull();
+    it('leaves accuracy null when nothing has been graded', () => {
+        expect(branchRating(20, BANK, { answered: 0, correct: 0 }).accuracy).toBeNull();
+        expect(branchRating(20, BANK).accuracy).toBeNull();
     });
 
-    it('reads no accuracy for a branch never sat', () => {
-        expect(branchRating(null, { answered: 10, correct: 10 })).toEqual(UNPLAYED);
+    it('reads no accuracy for a branch with no bank', () => {
+        expect(branchRating(10, 0, { answered: 10, correct: 10 })).toEqual(UNPLAYED);
     });
 });
 

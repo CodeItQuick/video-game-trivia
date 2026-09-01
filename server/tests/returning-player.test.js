@@ -5,6 +5,7 @@ import { readyApp } from './support/app.js';
 // The app reaches its stores through require, and this file is a module, so an
 // import here would build a second in-memory store and read an empty one.
 const require = createRequire(import.meta.url);
+const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 
 /**
  * QUIZ-074. A topic bank holds 40 questions and a sitting serves 10, so a
@@ -70,12 +71,17 @@ describe('a player who comes back', () => {
         expect(sittings).toBeGreaterThan(2);
     });
 
-    it('reports how much of the bank is left', async () => {
+    // QUIZ-146 changed what is left. A question is owed until it is answered
+    // correctly, so ten answered removes only the ones that were right, and
+    // the count cannot be predicted from the sitting length alone.
+    it('reports how much of the bank is left to answer correctly', async () => {
         const first = await sit(player, 'security', 10);
         expect(first.questionsRemaining).toBe(40);
 
+        const gotRight = (await answeredStore.correctKeysFor(player, 'security')).size;
         const second = await sit(player, 'security', 0);
-        expect(second.questionsRemaining).toBe(30);
+
+        expect(second.questionsRemaining).toBe(40 - gotRight);
     });
 
     it("keeps one quiz's history out of another's", async () => {
@@ -209,6 +215,11 @@ describe('the per-tag mastery map', () => {
 /**
  * QUIZ-075. The tier is stored, and the questioner names it by its own label,
  * so the two are compared through the label the player actually reads.
+ *
+ * QUIZ-145 narrowed where this applies. A bank draws its tier at random and has
+ * none to remember or resume, so only the role test still climbs and only its
+ * tier is stored. The bank cases below therefore assert the opposite of what
+ * they used to: that the stored tier no longer decides what a bank asks.
  */
 const tierStore = require('../src/player-tier.js').createPlayerTier();
 
@@ -219,49 +230,55 @@ function labelFor(questionerType, tier) {
     return questioner.displayCategory();
 }
 
-describe('a player who reached a tier', () => {
-    it('starts their first sitting at easy, like every new player', async () => {
-        const first = await sit(player, 'security', 1);
-
-        expect(first.categories[0]).toBe(labelFor('security', 'easy'));
-    });
-
-    it('has the tier they reached remembered', async () => {
+describe('a bank sitting, which no longer has a tier to reach', () => {
+    it('stores no tier, because the one it drew is where the dice landed', async () => {
         await sit(player, 'security', 10);
 
-        expect(['easy', 'medium', 'hard', 'extreme'])
-            .toContain(await tierStore.tierFor(player, 'security'));
+        expect(await tierStore.tierFor(player, 'security')).toBeNull();
     });
 
-    // The tier a real sitting reaches depends on how the answers land, and an
-    // answer here is a fixed index against a shuffled ordering. The tier is
-    // therefore set rather than played, so this asserts the resume and not the
-    // climb, which tiered-questioner.test.ts already covers.
-    it('starts the next sitting there rather than back at easy', async () => {
+    it('ignores a tier the player is on record as having reached', async () => {
         await tierStore.record(player, 'security', 'hard');
 
-        const sitting = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'security', 10);
+        const everyQuestionAtHard = sitting.categories
+            .every(category => category === labelFor('security', 'hard'));
 
-        expect(sitting.categories[0]).toBe(labelFor('security', 'hard'));
-    });
-
-    it("keeps one quiz's tier out of another's", async () => {
-        await sit(player, 'security', 10);
-
-        expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
-    });
-
-    it('is a stranger again without a GUID, and starts at easy', async () => {
-        await sit(player, 'security', 10);
-
-        const stranger = await sit(null, 'security', 1);
-
-        expect(stranger.categories[0]).toBe(labelFor('security', 'easy'));
+        expect(everyQuestionAtHard).toBe(false);
     });
 
     it('leaves a survey out of the store, which has no tier to reach', async () => {
         await sit(player, 'leadership', 4);
 
         expect(await tierStore.tierFor(player, 'leadership')).toBeNull();
+    });
+});
+
+describe('the role test, which still climbs', () => {
+    /** The branches of the Backend Developer track that have a bank. */
+    const branchTypes = () => {
+        const { backendDeveloperTrack, isBuilt } = require('../src/domain/dist/role-track');
+        return backendDeveloperTrack.branches.filter(isBuilt).map(branch => branch.questionerType);
+    };
+
+    // QUIZ-133 routes every recorder through the branch the question came from,
+    // so a role sitting files its tier under the branch and not under
+    // `backend-developer`. QUIZ-152: the resume reads the role's own key, which
+    // nothing writes, so the tier is stored and never read back.
+    it('remembers the tier it reached, against the branch the question came from', async () => {
+        await sit(player, 'backend-developer', 10);
+
+        const stored = [];
+        for (const branch of branchTypes()) {
+            stored.push(await tierStore.tierFor(player, branch));
+        }
+
+        expect(stored.filter(Boolean).length).toBeGreaterThan(0);
+    });
+
+    it('stores nothing for a player with no GUID', async () => {
+        await sit(null, 'backend-developer', 10);
+
+        expect(await tierStore.tierFor(null, 'backend-developer')).toBeNull();
     });
 });

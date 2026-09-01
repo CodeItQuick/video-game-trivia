@@ -8,14 +8,25 @@
         Every branch of the role, in the order they build on each other.
       </p>
 
-      <!-- QUIZ-122. The coverage sits with the score on purpose: a high number
-           over two branches of nine is not mastery of the role. -->
+      <!-- QUIZ-150. The role reads as its weakest branch, so "Staff on all
+           thirteen" and "Staff Backend Developer" are one statement. QUIZ-122's
+           point is kept: the count travels with the word, so one branch at
+           Staff cannot read as mastery of the role. -->
       <div v-if="track?.rating" class="track-score">
-        <span class="track-score__number">{{ track.rating.score }}</span>
-        <span class="track-score__of">/ 100</span>
-        <span class="track-score__coverage">
-          {{ track.rating.attempted }} of {{ track.rating.rateable }} branches attempted
-        </span>
+        <template v-if="!track.unlocked">
+          <p class="track-score__locked">Take the test to see your level</p>
+        </template>
+        <template v-else-if="finished">
+          <p class="track-score__level">Staff {{ track.label }}</p>
+          <p class="track-score__coverage">All {{ track.rating.rateable }} branches at Staff</p>
+        </template>
+        <template v-else>
+          <p class="track-score__level">{{ track.rating.label }} {{ track.label }}</p>
+          <p class="track-score__coverage">
+            {{ track.rating.atStaff }} of {{ track.rating.rateable }} branches at Staff ·
+            {{ track.rating.started }} started
+          </p>
+        </template>
       </div>
     </header>
 
@@ -69,6 +80,7 @@
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
             <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+            <span v-else-if="!track?.unlocked" class="chip chip--locked">Locked</span>
             <span
               v-else-if="branch.rating"
               class="chip"
@@ -83,8 +95,12 @@
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
+            <p v-if="branch.built && !track?.unlocked" class="branch__locked">
+              The 10-question test unlocks this branch.
+            </p>
+
             <button
-              v-if="branch.built"
+              v-if="branch.built && track?.unlocked"
               type="button"
               class="branch__start"
               :id="`start-branch-${branch.id}`"
@@ -120,7 +136,10 @@ const emit = defineEmits<{
 interface BranchRating {
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
-  tier: string | null;
+  /** Questions of this branch answered correctly, ever. QUIZ-147. */
+  correct: number;
+  /** Questions of this branch the player can be asked. QUIZ-148 caps it. */
+  of: number;
   /** Null until the player has answered something on this branch. */
   accuracy: number | null;
 }
@@ -144,14 +163,19 @@ interface TrackBranch {
 }
 
 interface TrackScore {
-  score: number;
-  attempted: number;
+  /** The rung every rateable branch has at least reached. QUIZ-150. */
+  level: 0 | 1 | 2 | 3 | 4;
+  label: string;
+  atStaff: number;
+  started: number;
   rateable: number;
 }
 
 interface Track {
   id: string;
   label: string;
+  /** False until the player has finished the role test. QUIZ-149. */
+  unlocked: boolean;
   rating: TrackScore;
   branches: TrackBranch[];
 }
@@ -186,6 +210,11 @@ const load = async () => {
 };
 
 onMounted(load);
+
+/** Every rateable branch at the top rung, which is the end of the role. */
+const finished = computed(
+  () => !!track.value?.rating.rateable && track.value.rating.atStaff === track.value.rating.rateable,
+);
 
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
@@ -312,32 +341,33 @@ const levels = computed<TrackBranch[][]>(() => {
 
 .track-score {
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  flex-direction: column;
+  align-items: center;
   margin-top: 20px;
-  flex-wrap: wrap;
-  justify-content: center;
+  text-align: center;
 }
 
-.track-score__number {
+.track-score__level {
   font-family: var(--font-heading);
-  font-size: 2.25rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-sage);
-  line-height: 1;
+  line-height: 1.2;
+  margin: 0;
 }
 
-.track-score__of {
+.track-score__locked {
   font-family: var(--font-body);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--color-text-secondary);
+  margin: 0;
 }
 
 .track-score__coverage {
   font-family: var(--font-body);
   font-size: 0.8rem;
   color: var(--color-text-secondary);
-  margin-left: 8px;
+  margin: 6px 0 0;
 }
 
 .track-status {
@@ -488,6 +518,18 @@ const levels = computed<TrackBranch[][]>(() => {
 /* A branch the player has never sat says so, rather than reading as a zero. */
 .chip--unplayed {
   border-style: dashed;
+}
+
+/* QUIZ-149. A locked branch reads as not yet open, not as a failure. */
+.chip--locked {
+  border-style: dashed;
+}
+
+.branch__locked {
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  margin: 4px 0 0;
 }
 
 .chip--cohort {

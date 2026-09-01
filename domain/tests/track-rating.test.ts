@@ -2,48 +2,71 @@ import { describe, it, expect } from 'vitest';
 import { trackRating } from '../src/track-rating.js';
 import { branchRating, UNPLAYED } from '../src/branch-rating.js';
 
-const at = (tier: string) => branchRating(tier);
+/** A bank of forty, which is what QUIZ-148 caps every branch to. */
+const BANK = 40;
+
+/** A branch rated at a named rung. */
+const junior = () => branchRating(10, BANK);
+const midLevel = () => branchRating(20, BANK);
+const senior = () => branchRating(30, BANK);
+const staff = () => branchRating(BANK, BANK);
+const notStarted = () => branchRating(0, BANK);
 
 describe('trackRating', () => {
-    it('scores a role nobody has sat at zero', () => {
-        expect(trackRating([UNPLAYED, UNPLAYED])).toEqual({ score: 0, attempted: 0, rateable: 2 });
+    it('rates a role nobody has started as not started', () => {
+        expect(trackRating([notStarted(), notStarted()]))
+            .toEqual({ level: 0, label: 'Not started', atStaff: 0, started: 0, rateable: 2 });
     });
 
-    it('scores a role sat to the top rung on every branch at a hundred', () => {
-        expect(trackRating([at('extreme'), at('extreme')]))
-            .toEqual({ score: 100, attempted: 2, rateable: 2 });
+    it('rates a role at Staff only once every branch is', () => {
+        expect(trackRating([staff(), staff()]))
+            .toEqual({ level: 4, label: 'Staff', atStaff: 2, started: 2, rateable: 2 });
     });
 
-    it('scores the mean rung as a share of the top rung', () => {
-        // Senior is 3 of 4, Junior is 1 of 4, so the mean is 2 of 4.
-        expect(trackRating([at('hard'), at('easy')]).score).toBe(50);
+    it('rates the role at its weakest branch, not its average', () => {
+        expect(trackRating([staff(), junior()]).label).toBe('Junior');
+    });
+
+    it('holds the role at not started while one branch is untouched', () => {
+        expect(trackRating([staff(), staff(), notStarted()]).level).toBe(0);
     });
 
     it('counts a branch with no bank neither for nor against the player', () => {
-        expect(trackRating([at('extreme'), null])).toEqual({ score: 100, attempted: 1, rateable: 1 });
+        expect(trackRating([staff(), null]))
+            .toEqual({ level: 4, label: 'Staff', atStaff: 1, started: 1, rateable: 1 });
     });
 
-    it('reports how many branches were attempted, so the score cannot read as mastery', () => {
-        expect(trackRating([at('extreme'), UNPLAYED, UNPLAYED]))
-            .toEqual({ score: 33, attempted: 1, rateable: 3 });
+    it('counts the branches at Staff, so one of them cannot read as the role', () => {
+        expect(trackRating([staff(), midLevel(), junior()]))
+            .toMatchObject({ atStaff: 1, started: 3, rateable: 3 });
     });
 
-    it('falls when the role grows a branch nobody has sat', () => {
-        const before = trackRating([at('extreme')]).score;
-        const after = trackRating([at('extreme'), UNPLAYED]).score;
+    it('counts a branch started once anything on it is answered correctly', () => {
+        expect(trackRating([junior(), notStarted()]).started).toBe(1);
+    });
+
+    it('does not count a branch answered wrongly throughout as started', () => {
+        expect(trackRating([branchRating(0, BANK, { answered: 12, correct: 0 })]).started).toBe(0);
+    });
+
+    it('falls to the new branch when the role grows one nobody has sat', () => {
+        const before = trackRating([staff()]).level;
+        const after = trackRating([staff(), notStarted()]).level;
 
         expect(after).toBeLessThan(before);
     });
 
-    it('does not rise when the role grows a branch nobody has sat', () => {
-        const before = trackRating([at('easy'), at('hard')]).score;
-        const after = trackRating([at('easy'), at('hard'), UNPLAYED]).score;
-
-        expect(after).toBeLessThanOrEqual(before);
+    it('reports the rateable total, so the Staff count has a denominator', () => {
+        expect(trackRating([senior(), senior(), null]).rateable).toBe(2);
     });
 
-    it('scores a role with no rateable branch at zero rather than dividing by nothing', () => {
-        expect(trackRating([null, null])).toEqual({ score: 0, attempted: 0, rateable: 0 });
-        expect(trackRating([])).toEqual({ score: 0, attempted: 0, rateable: 0 });
+    it('rates a role with no rateable branch as not started rather than finished', () => {
+        expect(trackRating([null, null]))
+            .toEqual({ level: 0, label: 'Not started', atStaff: 0, started: 0, rateable: 0 });
+        expect(trackRating([])).toEqual({ level: 0, label: 'Not started', atStaff: 0, started: 0, rateable: 0 });
+    });
+
+    it('treats the unplayed rating as a branch nobody started', () => {
+        expect(trackRating([UNPLAYED]).level).toBe(0);
     });
 });

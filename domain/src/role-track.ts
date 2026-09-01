@@ -58,6 +58,20 @@ export const backendDeveloperTrack: RoleTrack = {
     ],
 };
 
+/**
+ * How many questions of a bank one player is ever asked. QUIZ-148.
+ *
+ * `dev_questions` holds 550 and every other branch of the track holds 40, so
+ * without a cap Staff on Fundamentals costs fourteen times what Staff on
+ * Security costs and the finish line is unreachable on the one branch every
+ * other branch depends on.
+ *
+ * It is one number rather than a field per branch: all thirteen want the same
+ * cap, and a field nothing varies is a setting nobody sets. QUIZ-147 divides by
+ * this, so the ladder and the draw read the same number from here.
+ */
+export const QUESTION_CAP = 40;
+
 export const roleTracks: readonly RoleTrack[] = [backendDeveloperTrack];
 
 /** The track with this id, or undefined. Callers answer 404 on undefined. */

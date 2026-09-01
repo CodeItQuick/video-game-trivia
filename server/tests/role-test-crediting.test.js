@@ -135,11 +135,19 @@ describe('a player who sits the role test twice', () => {
         expect(other.asked.filter(stem => stem.length > 0)).toHaveLength(10);
     });
 
-    it('reports how much of the role is left to explore', async () => {
+    // QUIZ-146. What is left is what has not been answered correctly, so ten
+    // questions take out only the ones the player got right.
+    it('reports how much of the role is left to answer correctly', async () => {
+        const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
         const first = await sitRoleTest(player, 10);
+
+        let gotRight = 0;
+        for (const branch of branchTypes()) {
+            gotRight += (await answeredStore.correctKeysFor(player, branch)).size;
+        }
         const second = await sitRoleTest(player, 0);
 
-        expect(second.questionsRemaining).toBe(first.questionsRemaining - 10);
+        expect(second.questionsRemaining).toBe(first.questionsRemaining - gotRight);
     });
 });
 

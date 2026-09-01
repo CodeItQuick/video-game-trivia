@@ -1,5 +1,5 @@
 import { createRequire } from 'module';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { readyApp } from './support/app.js';
 
 /**
@@ -12,7 +12,7 @@ import { readyApp } from './support/app.js';
 const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 const { questionKey } = require('../src/question-key.js');
-const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
+const { bankQuestions } = require('../src/player-questioner.js');
 const { QuestionerFactory } = require('../src/domain/dist/questioner-factory.js');
 
 const QUIZ = 'dsa';
@@ -41,6 +41,10 @@ beforeEach(async () => {
     app = (await readyApp()).fastify;
     nextPlayer++;
     player = `requeue-player-${nextPlayer}`;
+});
+
+afterEach(() => {
+    vi.restoreAllMocks();
 });
 
 /** Marks these questions as asked and answered wrongly, without playing. */
@@ -77,10 +81,15 @@ describe('a question answered wrongly', () => {
         expect(queued.size).toBe(lastAnswer.correctAnswer === true ? 0 : 1);
     });
 
-    it('is asked again in the next sitting, ahead of the unseen ones', async () => {
+    // QUIZ-145 changed what "ahead of" can mean here. A bank draws its tier at
+    // random, so a requeued question leads its own tier and not the sitting.
+    // The draw is pinned to the first stocked tier, which is easy, so the test
+    // asserts the requeue rather than which tier the dice chose.
+    it('is asked again in the next sitting, ahead of the unseen ones in its tier', async () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         const { asked } = await sit(1);
 
         expect(asked[0]).toBe(missed.message());
@@ -99,6 +108,9 @@ describe('a question answered wrongly', () => {
         const [missed] = easyQuestions(1);
         await alreadyGotWrong([missed]);
 
+        // QUIZ-145 draws the tier at random, so it is pinned to the first
+        // stocked one to assert the requeue rather than the dice.
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         const { asked } = await sit(2);
 
         // QUIZ-074 removes an answered question from the bank. This is the one
@@ -106,14 +118,66 @@ describe('a question answered wrongly', () => {
         expect(asked).toContain(missed.message());
     });
 
-    it('never crowds the unseen questions out of a sitting', async () => {
-        const missed = easyQuestions(REQUEUE_LIMIT + 2);
+    // QUIZ-146 removed the cap of three. Every wrong answer comes back, and a
+    // player who owes five meets all five before anything unseen in that tier.
+    it('brings back every wrong answer, not the first three', async () => {
+        const missed = easyQuestions(5);
         await alreadyGotWrong(missed);
 
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const { asked } = await sit(5);
+
+        expect(asked.sort()).toEqual(missed.map(question => question.message()).sort());
+    });
+});
+
+/**
+ * QUIZ-146. A question is retired by being answered correctly, not by being
+ * answered. The three cases are one story, so they read as one sitting each.
+ */
+describe('a question answered correctly', () => {
+    /** Records this question as met and answered whichever way. */
+    async function alreadyAnswered(question, correct) {
+        await answeredStore.record(player, QUIZ, questionKey(question));
+        await answeredStore.markAnswer(player, QUIZ, questionKey(question), correct);
+    }
+
+    it('is never asked again', async () => {
+        const [retired] = easyQuestions(1);
+        await alreadyAnswered(retired, true);
+
+        vi.spyOn(Math, 'random').mockReturnValue(0);
         const { asked } = await sit(10);
 
-        const seenBefore = asked.filter(stem => missed.some(question => question.message() === stem));
-        expect(seenBefore.length).toBeLessThanOrEqual(REQUEUE_LIMIT);
-        expect(asked).toHaveLength(10);
+        expect(asked).not.toContain(retired.message());
+    });
+
+    it('comes back while it is still wrong, and stops once it is right', async () => {
+        const [owed] = easyQuestions(1);
+        await alreadyAnswered(owed, false);
+
+        vi.spyOn(Math, 'random').mockReturnValue(0);
+        const whileWrong = await sit(1);
+        expect(whileWrong.asked[0]).toBe(owed.message());
+
+        await alreadyAnswered(owed, true);
+        const onceRight = await sit(10);
+
+        expect(onceRight.asked).not.toContain(owed.message());
+    });
+
+    it('leaves a question the player has never met in the bank', async () => {
+        const [retired, untouched] = easyQuestions(2);
+        await alreadyAnswered(retired, true);
+
+        const { questioner } = require('../src/player-questioner.js').questionerForPlayer(
+            QUIZ,
+            'adaptive',
+            await answeredStore.correctKeysFor(player, QUIZ),
+        );
+        const stems = questioner.easy.map(question => question.message());
+
+        expect(stems).toContain(untouched.message());
+        expect(stems).not.toContain(retired.message());
     });
 });

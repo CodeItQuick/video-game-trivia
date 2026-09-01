@@ -10,9 +10,9 @@ import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
  * where each branch sits, from the edges, so a track with a new branch needs no
  * change here.
  */
-const rating = (level: number, label: string, tier: string | null, accuracy: number | null = null) =>
-  ({ level, label, tier, accuracy });
-const UNPLAYED = rating(0, 'Not started', null);
+const rating = (level: number, label: string, correct: number, accuracy: number | null = null) =>
+  ({ level, label, correct, of: 40, accuracy });
+const UNPLAYED = rating(0, 'Not started', 0);
 
 const branch = (
   id: string,
@@ -34,15 +34,25 @@ const branch = (
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
-  rating: { score: 25, attempted: 1, rateable: 3 },
+  unlocked: true,
+  rating: { level: 0, label: 'Not started', atStaff: 0, started: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 30, 82),
       { plays: 40, percentile: 82, threshold: 20 }),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
     branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED,
       { plays: 4, percentile: null, threshold: 20 }),
   ],
+};
+
+/** The same track, with the role test not yet taken. QUIZ-149. */
+const LOCKED_TRACK = { ...TRACK, unlocked: false };
+
+/** The same track, finished: every rateable branch at Staff. QUIZ-150. */
+const FINISHED_TRACK = {
+  ...TRACK,
+  rating: { level: 4, label: 'Staff', atStaff: 3, started: 3, rateable: 3 },
 };
 
 const mountTrack = async () => {
@@ -205,12 +215,71 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-databases .branch__measures').exists()).toBe(false);
   });
 
-  it('shows one score for the role, with the coverage beside it', async () => {
+  it('names the role at the rung its weakest branch reached', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('.track-score').text()).toContain('25');
-    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
+    const score = wrapper.find('.track-score').text();
+    expect(score).toContain('Not started Backend Developer');
+    expect(score).toContain('0 of 3 branches at Staff');
+    expect(score).toContain('1 started');
+  });
+
+  it('shows no score out of a hundred, which measured nothing anybody asked about', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.text()).not.toContain('/ 100');
+  });
+
+  it('says the role is finished only when every branch is at Staff', async () => {
+    mockFetchJson(FINISHED_TRACK);
+    const wrapper = await mountTrack();
+
+    const score = wrapper.find('.track-score').text();
+    expect(score).toContain('Staff Backend Developer');
+    expect(score).toContain('All 3 branches at Staff');
+  });
+
+  it('asks a player who has not taken the test to take it, rather than rating them', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    const score = wrapper.find('.track-score').text();
+    expect(score).toContain('Take the test to see your level');
+    expect(score).not.toContain('branches at Staff');
+  });
+
+  it('locks every branch until the role test is taken', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(false);
+    expect(wrapper.find('#branch-dsa').text()).toContain('Locked');
+    expect(wrapper.find('#branch-dsa').text()).toContain('The 10-question test unlocks this branch.');
+  });
+
+  it('keeps the role test itself offered while the branches are locked', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-role-test').exists()).toBe(true);
+  });
+
+  it('says what a locked branch measures, so the reader knows what it is for', async () => {
+    mockFetchJson(LOCKED_TRACK);
+    const wrapper = await mountTrack();
+
+    const dsa = quizRegistry.find(quiz => quiz.questionerType === 'dsa')!;
+    expect(wrapper.find('#branch-dsa').text()).toContain(dsa.description);
+  });
+
+  it('opens every branch once the test is taken', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+    expect(wrapper.find('#branch-dsa').text()).not.toContain('Locked');
   });
 
   it('ranks a branch against the players who sat it', async () => {

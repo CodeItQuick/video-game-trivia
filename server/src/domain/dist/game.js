@@ -138,6 +138,17 @@ class Game {
     getCurrentCategory() {
         return this.questioner.getCurrentCategory();
     }
+    /**
+     * Whether the category above is a tier the player climbed to. QUIZ-145.
+     *
+     * A questioner that draws at random says no, and QUIZ-075 stores nothing:
+     * the category is where the dice landed. Anything that does not answer at
+     * all adapts, which is what every questioner did before this.
+     */
+    adapts() {
+        const questioner = this.questioner;
+        return typeof questioner.adapts === 'function' ? questioner.adapts() : true;
+    }
     getCurrentQuestionTags() {
         return this.questioner.getCurrentQuestionTags();
     }

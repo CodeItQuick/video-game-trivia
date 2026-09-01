@@ -45,6 +45,55 @@ class InMemoryAnsweredQuestions {
         return new Set(this.#keysFor(playerId, questionerType));
     }
 
+    /**
+     * The questions this player has answered correctly. QUIZ-146.
+     *
+     * Graded minus wrong, rather than a fourth map: `markAnswer` already moves
+     * a key out of `#wrong` the moment it is answered right, so a third store
+     * would be the same fact kept twice.
+     */
+    async correctKeysFor(playerId, questionerType) {
+        const wrong = this.#wrongFor(playerId, questionerType);
+        const graded = this.#setIn(this.#graded, playerId, questionerType);
+        return new Set([...graded].filter(questionKey => !wrong.has(questionKey)));
+    }
+
+    /**
+     * How many questions this player has answered correctly, per quiz.
+     * QUIZ-147 rates a branch on it, and a role track asks about thirteen at
+     * once, so it is one call rather than thirteen.
+     */
+    async correctCountsFor(playerId, questionerTypes) {
+        const counts = {};
+        for (const questionerType of questionerTypes) {
+            counts[questionerType] = (await this.correctKeysFor(playerId, questionerType)).size;
+        }
+        return counts;
+    }
+
+    /**
+     * One correct-answer count per player who has any record on each quiz.
+     * QUIZ-151 buckets them into the cohort a branch rating is ranked against.
+     *
+     * No player is named in what comes back, the way the tier distribution it
+     * replaces was also deliberately anonymous.
+     */
+    async correctCountDistributionsFor(questionerTypes) {
+        const wanted = new Set(questionerTypes);
+        const byType = Object.fromEntries(questionerTypes.map(type => [type, []]));
+
+        for (const key of this.#graded.keys()) {
+            const separator = key.lastIndexOf(' ');
+            const playerId = key.slice(0, separator);
+            const questionerType = key.slice(separator + 1);
+            if (!wanted.has(questionerType)) continue;
+
+            byType[questionerType].push((await this.correctKeysFor(playerId, questionerType)).size);
+        }
+
+        return byType;
+    }
+
     async wrongKeysFor(playerId, questionerType) {
         return new Set(this.#wrongFor(playerId, questionerType));
     }
@@ -225,6 +274,90 @@ class PostgresAnsweredQuestions {
         } catch (error) {
             this.#logger.error(`[answered] read fell back to memory: ${error.message}`);
             return this.#fallback.keysFor(playerId, questionerType);
+        }
+    }
+
+    /**
+     * The questions this player has answered correctly. QUIZ-146.
+     *
+     * A read that fails answers an empty set, the same way `keysFor` and
+     * `wrongKeysFor` do. Nothing is filtered out, so the player meets questions
+     * they have already retired. That repeats work; a partial set would hide
+     * the rest of the bank instead.
+     */
+    async correctKeysFor(playerId, questionerType) {
+        try {
+            const rows = await this.#sql`
+                SELECT question_key FROM answered_questions
+                WHERE player_id = ${playerId}
+                  AND questioner_type = ${questionerType}
+                  AND correct IS TRUE
+            `;
+            return new Set(rows.map(row => row.question_key));
+        } catch (error) {
+            this.#logger.error(`[answered] correct-answer read answered none: ${error.message}`);
+            return new Set();
+        }
+    }
+
+    /**
+     * How many questions this player has answered correctly, per quiz.
+     * QUIZ-147 rates a branch on it, and a role track asks about thirteen at
+     * once, so it is one query rather than thirteen.
+     *
+     * A read that fails answers zero for every quiz. That rates a player as not
+     * started, which is what a missing history has always looked like; a
+     * partial count would rate them below where they are.
+     */
+    async correctCountsFor(playerId, questionerTypes) {
+        const empty = Object.fromEntries(questionerTypes.map(type => [type, 0]));
+        if (questionerTypes.length === 0) return {};
+
+        try {
+            const rows = await this.#sql`
+                SELECT questioner_type, count(*)::int AS correct
+                FROM answered_questions
+                WHERE player_id = ${playerId}
+                  AND questioner_type = ANY(${questionerTypes})
+                  AND correct IS TRUE
+                GROUP BY questioner_type
+            `;
+            const counts = { ...empty };
+            for (const row of rows) counts[row.questioner_type] = row.correct;
+            return counts;
+        } catch (error) {
+            this.#logger.error(`[answered] correct-count read answered nothing: ${error.message}`);
+            return empty;
+        }
+    }
+
+    /**
+     * One correct-answer count per player who has any record on each quiz.
+     * QUIZ-151 buckets them into the cohort a branch rating is ranked against.
+     *
+     * The player id is grouped by and then dropped, so no player leaves the
+     * store with the counts. A read that fails answers no counts, which reads
+     * as a cohort too small to rank against rather than a rank built on
+     * nothing.
+     */
+    async correctCountDistributionsFor(questionerTypes) {
+        const empty = Object.fromEntries(questionerTypes.map(type => [type, []]));
+        if (questionerTypes.length === 0) return {};
+
+        try {
+            const rows = await this.#sql`
+                SELECT questioner_type,
+                       count(*) FILTER (WHERE correct IS TRUE)::int AS correct
+                FROM answered_questions
+                WHERE questioner_type = ANY(${questionerTypes})
+                GROUP BY questioner_type, player_id
+            `;
+            const counts = { ...empty };
+            for (const row of rows) counts[row.questioner_type] = [...counts[row.questioner_type], row.correct];
+            return counts;
+        } catch (error) {
+            this.#logger.error(`[answered] cohort read answered nothing: ${error.message}`);
+            return empty;
         }
     }
 
