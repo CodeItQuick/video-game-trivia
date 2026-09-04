@@ -433,8 +433,11 @@ const levels = computed<TrackBranch[][]>(() => {
   gap: 6px;
 }
 
+/* A branch with no bank recedes by sitting flat on the page instead of on a
+   raised card. Opacity did the same job by fading the text with it, which put
+   the label at 3.75:1 and the body copy at 2.31:1. */
 .branch--unbuilt {
-  opacity: 0.55;
+  background-color: var(--color-bg);
   border-style: dashed;
   box-shadow: none;
 }
