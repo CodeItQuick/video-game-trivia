@@ -1,4 +1,4 @@
-import { TieredQuestioner, RawQuestion } from '../../src/tiered-questioner.js';
+import { TieredQuestioner, RawQuestion } from '../../src/questioners/tiered-questioner.js';
 
 /**
  * Reaching the parts of `TieredQuestioner` a test needs to see.

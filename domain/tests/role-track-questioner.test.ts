@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { RoleTrackQuestioner } from '../src/role-track-questioner.js';
-import type { SampledBranch } from '../src/role-track-questioner.js';
-import { QuestionerFactory } from '../src/questioner-factory.js';
-import { TieredQuestioner } from '../src/tiered-questioner.js';
-import type { Difficulty } from '../src/tiered-questioner.js';
-import { IQuestioner } from '../src/questioner-interface.js';
+import { RoleTrackQuestioner } from '../src/questioners/role-track-questioner.js';
+import type { SampledBranch } from '../src/questioners/role-track-questioner.js';
+import { QuestionerFactory } from '../src/questioners/questioner-factory.js';
+import { TieredQuestioner } from '../src/questioners/tiered-questioner.js';
+import type { Difficulty } from '../src/questioners/tiered-questioner.js';
+import { IQuestioner } from '../src/questioners/questioner-interface.js';
 
 /**
  * A branch that records what was asked of it, so a test can say which branch

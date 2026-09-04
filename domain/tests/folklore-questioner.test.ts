@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '../src/folklore-questioner.js';
+import { FolkloreQuestioner, folkloreQuestions, gradedClaims, areaLabel } from '../src/questioners/folklore-questioner.js';
 
 /**
  * QUIZ-080. Nothing in this mode is authored: every claim and grade comes from

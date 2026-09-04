@@ -1,4 +1,4 @@
-import { interleaveByFactor } from '../../src/work-style-questioner.js';
+import { interleaveByFactor } from '../../src/questioners/work-style-questioner.js';
 import { workStyleBank } from '../../src/work_style_questions/index.js';
 
 /**

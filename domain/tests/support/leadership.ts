@@ -1,4 +1,4 @@
-import type { LeadershipQuestioner } from '../../src/leadership-questioner.js';
+import type { LeadershipQuestioner } from '../../src/questioners/leadership-questioner.js';
 
 /** Answer index 3 is 'Mostly Agree' (+3); index 0 is 'Mostly Disagree' (-3). */
 export const MOSTLY_AGREE = 3;

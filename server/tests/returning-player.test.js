@@ -213,7 +213,7 @@ describe('the per-tag mastery map', () => {
 const tierStore = require('../src/player-tier.js').createPlayerTier();
 
 function labelFor(questionerType, tier) {
-    const { QuestionerFactory } = require('../src/domain/dist/questioner-factory.js');
+    const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
     const questioner = QuestionerFactory.create(questionerType);
     questioner.resumeAt(tier);
     return questioner.displayCategory();

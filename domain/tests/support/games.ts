@@ -1,6 +1,6 @@
 import { Game } from '../../src/game.js';
 import { GameRunner } from '../../src/game-runner.js';
-import { Questioner } from '../../src/questioner.js';
+import { Questioner } from '../../src/questioners/questioner.js';
 
 /**
  * Driving a `Game` far enough for a test to assert something.

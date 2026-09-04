@@ -1,5 +1,5 @@
 const { Game } = require('./domain/dist/game');
-const { QuestionerFactory } = require('./domain/dist/questioner-factory');
+const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
 
 class SessionStore {
     #sessions = new Map();

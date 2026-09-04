@@ -1,5 +1,5 @@
 import {describe, expect, it} from 'vitest';
-import {MBTIQuestioner} from '../src/mbti-questioner.js';
+import {MBTIQuestioner} from '../src/questioners/mbti-questioner.js';
 import {categoriesOver, mbtiDimensionPair, playAnswering, MBTI_MOSTLY_AGREE, mbtiSittingFavouringNegativePoles, mbtiStems} from './support/sittings.js';
 
 describe('MBTI Questioner', () => {

@@ -1,4 +1,4 @@
-import type { Difficulty } from './tiered-questioner.js';
+import type { Difficulty } from './questioners/tiered-questioner.js';
 
 /**
  * What a player has shown on one branch of a role. QUIZ-119.

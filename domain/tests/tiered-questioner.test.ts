@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { TieredQuestioner, RawQuestion } from '../src/tiered-questioner.js';
+import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
 import {

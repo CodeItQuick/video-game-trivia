@@ -1,6 +1,6 @@
-const { QuestionerFactory } = require('./domain/dist/questioner-factory');
-const { TieredQuestioner } = require('./domain/dist/tiered-questioner');
-const { RoleTrackQuestioner } = require('./domain/dist/role-track-questioner');
+const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
+const { TieredQuestioner } = require('./domain/dist/questioners/tiered-questioner');
+const { RoleTrackQuestioner } = require('./domain/dist/questioners/role-track-questioner');
 const { Question } = require('./domain/dist/question');
 const { questionKey } = require('./question-key');
 

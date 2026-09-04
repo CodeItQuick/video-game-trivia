@@ -4,7 +4,7 @@ exports.roleTracks = exports.backendDeveloperTrack = void 0;
 exports.trackById = trackById;
 exports.isBuilt = isBuilt;
 exports.trackProblems = trackProblems;
-const questioner_factory_js_1 = require("./questioner-factory.js");
+const questioner_factory_js_1 = require("./questioners/questioner-factory.js");
 const branch = (id, label, questionerType, dependsOn = []) => ({ id, label, questionerType, dependsOn });
 /**
  * The first role. Every branch has a bank as of QUIZ-124 to QUIZ-127; a branch
