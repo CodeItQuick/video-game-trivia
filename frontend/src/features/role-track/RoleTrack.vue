@@ -515,12 +515,18 @@ const levels = computed<TrackBranch[][]>(() => {
 }
 
 .branch__start:hover:not(:disabled),
-.branch:hover .branch__start:not(:disabled),
-.branch__start:focus-visible {
+.branch:hover .branch__start:not(:disabled) {
   background-color: var(--color-sage);
   border-color: var(--color-sage);
   color: white;
-  outline: none;
+}
+
+/* The keyboard indicator is a ring, not the hover accent. With the pointer
+   resting on a card, an identical treatment says nothing about where focus
+   sits. The ring clears 3:1 on the surface, the page and the sage hover. */
+.branch__start:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 .branch__start:disabled {
