@@ -75,9 +75,13 @@
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
             >{{ branch.rating.label }}<template v-if="branch.rating.accuracy !== null"> · {{ branch.rating.accuracy }}% correct</template></span>
             <!-- QUIZ-123. A rung means nothing without a reference, and no
-                 reference at all beats one built on four plays. -->
+                 reference at all beats one built on four plays. A percentile of
+                 zero is such a non-reference: "Ahead of 0% of players" tells a
+                 player they beat nobody, which is the score restated as a
+                 rebuke. cohortRank does not count ties, so it is also what a
+                 whole cohort sitting on one score reads as. -->
             <span
-              v-if="branch.cohort?.percentile !== null && branch.cohort !== null"
+              v-if="branch.cohort != null && branch.cohort.percentile"
               class="chip chip--cohort"
             >Ahead of {{ branch.cohort.percentile }}% of players</span>
 

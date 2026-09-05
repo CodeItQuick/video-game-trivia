@@ -227,6 +227,19 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-system-design').text()).not.toContain('Ahead of');
   });
 
+  it('says nothing about a cohort this play beat none of', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [
+        branch('dsa', 'Data Structures', 'dsa', [], rating(1, 'Junior', 'easy', 30),
+          { plays: 40, percentile: 0, threshold: 20 }),
+      ],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).not.toContain('Ahead of');
+  });
+
   it('shows the accuracy beside the rung, so two players at one tier differ', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
