@@ -100,6 +100,10 @@ function statisticsPayload(session) {
         incorrectAnswers: stats.getIncorrectAnswers(),
         accuracyRate: stats.getAccuracyRate(),
         totalMmrGained: stats.getTotalMmrGained(),
+        // QUIZ-149. What the sitting is worth on a branch: a correct answer adds
+        // the question's own MMR and a wrong one subtracts it. Not the player's
+        // MMR movement above, which halves a penalty.
+        netMmr: stats.getNetMmr(),
         tagPerformance: stats.getTagPerformance(),
         strongestTopics: stats.getStrongestTopics(5),
         weakestTopics: stats.getWeakestTopics(5),

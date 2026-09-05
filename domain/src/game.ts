@@ -65,7 +65,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 false,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 
@@ -102,7 +103,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 true,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 
@@ -132,7 +134,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 true,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 

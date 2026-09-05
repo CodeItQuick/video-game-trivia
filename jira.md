@@ -4988,7 +4988,7 @@ inherited.
 ---
 
 ### QUIZ-149 · Score a sitting by net MMR
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 
 Every question already carries an `mmr` · `TieredQuestioner.loadQuestions`
@@ -5026,6 +5026,27 @@ distributions before a schema or a threshold is fixed.
 - The figure is carried in `results.statistics`, with no new column
 - Domain tests cover an all-easy sitting and an all-extreme sitting scoring differently
 - Domain tests cover a sitting whose net is negative, which one sitting may be
+
+**Shipped:** 2026-09-05. `Statistics.getNetMmr()` sums the question's own MMR,
+added when the answer is right and subtracted when it is wrong.
+`statisticsPayload` carries it as `netMmr`, inside the `statistics` jsonb that
+`results` already holds. No migration.
+
+**`QuestionAttempt` gained a `questionMmr` field**, because the face value was
+not recorded anywhere. `mmrChange` is the movement in the *player's* MMR, and
+`Player.deductPenalty` halves a penalty (`mmr -= questionMmr / 2`), so the
+question's worth could only have been recovered by multiplying a penalty back
+out through a formula that is free to change. A test pins the two apart.
+
+**One departure from the acceptance criteria.** The figure is shown in the
+shared `features/game-over/Statistics.vue` shell rather than beside the
+correct-answer count, which lives in fourteen near-identical per-quiz panels.
+The count stays exactly as it was. Putting the net beside it meant editing
+fourteen files to add a fourth tile to each, the same reason QUIZ-076 put the
+mastery map in the shell.
+
+341 domain, 273 server and 781 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6165,7 +6186,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-146 | The spine draws a ladder over a dependency graph | E13 Role Tracks | P3 | No        |
 | QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
 | QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
-| QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | No        |
+| QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
 | QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | No        |
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | No        |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | No        |

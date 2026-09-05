@@ -64,6 +64,8 @@ export interface StatisticsData {
   incorrectAnswers: number;
   accuracyRate: number;
   totalMmrGained: number;
+  /** What the sitting is worth on a branch, counted net. QUIZ-149. */
+  netMmr?: number;
   tagPerformance: TagPerformance[];
   // The whole bank by tag, gaps included. Null for a survey, which has no bank
   // to cover. QUIZ-076.
