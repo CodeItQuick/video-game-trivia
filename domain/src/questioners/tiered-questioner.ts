@@ -42,6 +42,18 @@ export class TieredQuestioner implements IQuestioner {
     private prioritised: Question[] = [];
     private currentQuestion?: Question;
     private currentQuestionDifficulty: Difficulty = 'easy';
+    /**
+     * Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
+     *
+     * A branch sitting draws at random across the four tiers, so ten questions
+     * measure what a player knows across the spread rather than where they
+     * stop. The role test keeps the climb, because its Junior-to-Staff result
+     * is only meaningful as a stall point.
+     *
+     * A flag rather than a subclass: every bank is already its own subclass of
+     * this one, so a second hierarchy would mean fourteen more classes.
+     */
+    private drawsAtRandom = false;
     private readonly categoryLabels: CategoryLabels;
 
     readonly totalQuestionsNeeded = 10;
@@ -158,6 +170,27 @@ export class TieredQuestioner implements IQuestioner {
             ['extreme', this.extreme],
         ];
 
+        const stocked = tiers.filter(([, questions]) => questions.length > 0);
+        if (this.drawsAtRandom) {
+            // QUIZ-153. Every stocked tier is equally likely, so one sitting
+            // samples the bank rather than one rung of it. An empty tier is out
+            // of the draw for the same reason the walk below skips it: a blank
+            // question is reachable in normal play otherwise.
+            if (stocked.length === 0) return [];
+
+            // QUIZ-079 comes first. A requeued question sits in the tier it came
+            // from, and a uniform pick would step over that tier and leave the
+            // second attempt to chance. Narrowing the draw to the tiers holding
+            // one keeps the requeue a promise rather than a lottery.
+            const holdingRequeued = stocked.filter(([, questions]) =>
+                questions.some(question => this.prioritised.includes(question)));
+            const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
+
+            const picked = pool[Math.floor(Math.random() * pool.length)];
+            this.currentQuestionDifficulty = picked[0];
+            return picked[1];
+        }
+
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers].sort(
             (left, right) =>
@@ -179,7 +212,26 @@ export class TieredQuestioner implements IQuestioner {
      * never told a tier and starts at easy.
      */
     public resumeAt(tier: Difficulty): void {
+        // QUIZ-153. A random draw has nowhere to resume to, and honouring a
+        // stored tier would say the sitting starts somewhere it does not.
+        if (this.drawsAtRandom) return;
         this.currentQuestionDifficulty = tier;
+    }
+
+    /**
+     * Makes this sitting sample every tier instead of climbing. QUIZ-153.
+     *
+     * Set before the first question is drawn. The role test never calls it:
+     * `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
+     * branch that ignored that would break the one climb the role test has.
+     */
+    public drawEveryTierAtRandom(): void {
+        this.drawsAtRandom = true;
+    }
+
+    /** Whether this sitting samples at random rather than climbing. */
+    public isRandomDraw(): boolean {
+        return this.drawsAtRandom;
     }
 
     /**
@@ -209,6 +261,10 @@ export class TieredQuestioner implements IQuestioner {
         consecutiveCorrect: number,
         consecutiveWrong: number
     ): { resetCorrect: boolean; resetWrong: boolean } {
+        // QUIZ-153. A random draw has no rung to climb, and moving one would
+        // change which tier the next question is reported as coming from.
+        if (this.drawsAtRandom) return { resetCorrect: false, resetWrong: false };
+
         let resetCorrect = false;
         let resetWrong = false;
         if (consecutiveCorrect >= 2) {

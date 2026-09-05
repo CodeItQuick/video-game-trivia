@@ -220,10 +220,21 @@ function labelFor(questionerType, tier) {
 }
 
 describe('a player who reached a tier', () => {
-    it('starts their first sitting at easy, like every new player', async () => {
+    // QUIZ-153. A branch sitting samples the whole bank, so the first question
+    // comes from whichever tier the draw picked rather than always from easy.
+    const EVERY_LABEL = ['easy', 'medium', 'hard', 'extreme']
+        .map(tier => labelFor('security', tier));
+
+    it('starts a branch sitting at whichever tier the draw picked', async () => {
         const first = await sit(player, 'security', 1);
 
-        expect(first.categories[0]).toBe(labelFor('security', 'easy'));
+        expect(EVERY_LABEL).toContain(first.categories[0]);
+    });
+
+    it('meets more than one tier inside a single branch sitting', async () => {
+        const sitting = await sit(player, 'security', 10);
+
+        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it('has the tier they reached remembered', async () => {
@@ -233,16 +244,17 @@ describe('a player who reached a tier', () => {
             .toContain(await tierStore.tierFor(player, 'security'));
     });
 
-    // The tier a real sitting reaches depends on how the answers land, and an
-    // answer here is a fixed index against a shuffled ordering. The tier is
-    // therefore set rather than played, so this asserts the resume and not the
-    // climb, which tiered-questioner.test.ts already covers.
-    it('starts the next sitting there rather than back at easy', async () => {
+    // QUIZ-153. Resuming belongs to the role test, which still climbs. A branch
+    // draws at random and so has nowhere to resume to; honouring a stored tier
+    // would say the sitting starts somewhere it does not. The tier is still
+    // recorded, which the case above covers, and QUIZ-154 tracks the role test
+    // being unable to read its own back.
+    it('does not resume a branch sitting at the stored tier', async () => {
         await tierStore.record(player, 'security', 'hard');
 
-        const sitting = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'security', 10);
 
-        expect(sitting.categories[0]).toBe(labelFor('security', 'hard'));
+        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it("keeps one quiz's tier out of another's", async () => {
@@ -251,12 +263,13 @@ describe('a player who reached a tier', () => {
         expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
     });
 
-    it('is a stranger again without a GUID, and starts at easy', async () => {
+    it('is a stranger again without a GUID, with the whole bank to draw from', async () => {
         await sit(player, 'security', 10);
 
         const stranger = await sit(null, 'security', 1);
 
-        expect(stranger.categories[0]).toBe(labelFor('security', 'easy'));
+        expect(EVERY_LABEL).toContain(stranger.categories[0]);
+        expect(stranger.questionsRemaining).toBe(40);
     });
 
     it('leaves a survey out of the store, which has no tier to reach', async () => {

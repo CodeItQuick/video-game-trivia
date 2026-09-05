@@ -16,6 +16,18 @@ class TieredQuestioner {
     prioritised = [];
     currentQuestion;
     currentQuestionDifficulty = 'easy';
+    /**
+     * Whether this sitting samples the whole bank instead of climbing. QUIZ-153.
+     *
+     * A branch sitting draws at random across the four tiers, so ten questions
+     * measure what a player knows across the spread rather than where they
+     * stop. The role test keeps the climb, because its Junior-to-Staff result
+     * is only meaningful as a stall point.
+     *
+     * A flag rather than a subclass: every bank is already its own subclass of
+     * this one, so a second hierarchy would mean fourteen more classes.
+     */
+    drawsAtRandom = false;
     categoryLabels;
     totalQuestionsNeeded = 10;
     // Original answer positions that reach the player: a, b, c, e. Position 2
@@ -110,6 +122,24 @@ class TieredQuestioner {
             ['hard', this.hard],
             ['extreme', this.extreme],
         ];
+        const stocked = tiers.filter(([, questions]) => questions.length > 0);
+        if (this.drawsAtRandom) {
+            // QUIZ-153. Every stocked tier is equally likely, so one sitting
+            // samples the bank rather than one rung of it. An empty tier is out
+            // of the draw for the same reason the walk below skips it: a blank
+            // question is reachable in normal play otherwise.
+            if (stocked.length === 0)
+                return [];
+            // QUIZ-079 comes first. A requeued question sits in the tier it came
+            // from, and a uniform pick would step over that tier and leave the
+            // second attempt to chance. Narrowing the draw to the tiers holding
+            // one keeps the requeue a promise rather than a lottery.
+            const holdingRequeued = stocked.filter(([, questions]) => questions.some(question => this.prioritised.includes(question)));
+            const pool = holdingRequeued.length > 0 ? holdingRequeued : stocked;
+            const picked = pool[Math.floor(Math.random() * pool.length)];
+            this.currentQuestionDifficulty = picked[0];
+            return picked[1];
+        }
         const start = tiers.findIndex(([tier]) => tier === this.currentQuestionDifficulty);
         const byDistance = [...tiers].sort((left, right) => Math.abs(tiers.indexOf(left) - start) - Math.abs(tiers.indexOf(right) - start));
         const found = byDistance.find(([, questions]) => questions.length > 0);
@@ -126,7 +156,25 @@ class TieredQuestioner {
      * never told a tier and starts at easy.
      */
     resumeAt(tier) {
+        // QUIZ-153. A random draw has nowhere to resume to, and honouring a
+        // stored tier would say the sitting starts somewhere it does not.
+        if (this.drawsAtRandom)
+            return;
         this.currentQuestionDifficulty = tier;
+    }
+    /**
+     * Makes this sitting sample every tier instead of climbing. QUIZ-153.
+     *
+     * Set before the first question is drawn. The role test never calls it:
+     * `RoleTrackQuestioner` drives its branches through `resumeAt`, and a
+     * branch that ignored that would break the one climb the role test has.
+     */
+    drawEveryTierAtRandom() {
+        this.drawsAtRandom = true;
+    }
+    /** Whether this sitting samples at random rather than climbing. */
+    isRandomDraw() {
+        return this.drawsAtRandom;
     }
     /**
      * The questions to ask before the unseen ones. QUIZ-079.
@@ -148,6 +196,10 @@ class TieredQuestioner {
         return TieredQuestioner.DISPLAYED_ANSWER_INDEXES.length;
     }
     onAnswerResult(consecutiveCorrect, consecutiveWrong) {
+        // QUIZ-153. A random draw has no rung to climb, and moving one would
+        // change which tier the next question is reported as coming from.
+        if (this.drawsAtRandom)
+            return { resetCorrect: false, resetWrong: false };
         let resetCorrect = false;
         let resetWrong = false;
         if (consecutiveCorrect >= 2) {

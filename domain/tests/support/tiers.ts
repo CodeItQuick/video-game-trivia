@@ -9,7 +9,7 @@ import { TieredQuestioner, RawQuestion } from '../../src/questioners/tiered-ques
  * to read it — the alternative is drawing hundreds of questions and hoping
  * every row comes up.
  */
-class OpenTieredQuestioner extends TieredQuestioner {
+export class OpenTieredQuestioner extends TieredQuestioner {
     public orderings(): number[][] {
         return this.randIdx;
     }

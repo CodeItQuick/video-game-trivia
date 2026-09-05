@@ -5263,7 +5263,7 @@ clean.
 ---
 
 ### QUIZ-153 · Draw a branch sitting at random across the four tiers
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-151
 
@@ -5300,6 +5300,33 @@ the reason the role test's own resume does not currently work.
 - QUIZ-079's requeued wrong answers still come before unseen questions
 - A tier that runs out does not blank the question, as `poolToDrawFrom` guards today
 - The statistics screen still reports which tier each question came from
+
+**Shipped:** 2026-09-05. `TieredQuestioner.drawEveryTierAtRandom()` turns the
+climb off for one sitting: `poolToDrawFrom` picks among the stocked tiers,
+`onAnswerResult` stops moving the rung, and `resumeAt` becomes a no-op.
+`questionerForPlayer` calls it, so every single-bank sitting samples the bank;
+`roleTrackForPlayer` does not, so the role test still climbs.
+
+**A flag rather than a subclass.** Every bank is already a subclass of
+`TieredQuestioner`, so a second hierarchy would have meant fourteen more
+classes for one behaviour.
+
+**A regression the tests caught.** The first version broke QUIZ-079: a
+requeued question sits in the tier it came from, and a uniform pick stepped over
+that tier and left the second attempt to chance. The draw now narrows to the
+tiers holding a requeued question when there are any, so the requeue stays a
+promise. `requeue.test.js` failed on this and passes now.
+
+**QUIZ-075 narrows to the role test.** A branch has nowhere to resume to. The
+tier is still recorded, and `returning-player.test.js` still covers that; it now
+also covers a branch sitting meeting more than one tier and ignoring a stored
+one. QUIZ-154 tracks the role test being unable to read its own tier back.
+
+An empty tier is out of the draw, so a spent tier cannot blank a question, and a
+wholly spent bank still answers the empty tuple as before.
+
+357 domain, 300 server and 785 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6275,7 +6302,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
-| QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |
+| QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | Yes       |
 | QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | No        |
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | No        |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |

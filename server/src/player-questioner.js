@@ -55,6 +55,11 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     }
 
     questioner.prioritise(requeuedQuestions);
+    // QUIZ-153. A single-bank sitting is a branch, and a branch samples the
+    // whole bank rather than climbing to where the player stops. The role test
+    // keeps the climb; it builds its branch questioners through
+    // roleTrackForPlayer, which never calls this.
+    questioner.drawEveryTierAtRandom();
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }
 
