@@ -57,17 +57,28 @@ describe('a player who comes back', () => {
         expect(repeated).toEqual([]);
     });
 
-    it('is told when a tier has run out, rather than served a blank question', async () => {
-        const refused = await sitUntilExhausted(player, 'security');
+    // QUIZ-155. A spent branch comes round again rather than refusing. Under
+    // net progress a player below roughly half accuracy would otherwise meet
+    // every question, stall below the threshold, and be left with a button that
+    // will not start.
+    it('is given the bank again once it runs out, and told so', async () => {
+        const recycled = await sitUntilRecycled(player, 'security');
 
-        expect(refused.gameInstanceMade).toBe(false);
-        expect(refused.bankExhausted).toBe(true);
+        expect(recycled.gameInstanceMade).toBe(true);
+        expect(recycled.recycled).toBe(true);
+        expect(recycled.bankExhausted).toBeUndefined();
     });
 
     it('gets more than the two sittings the ticket set out to fix', async () => {
-        const { sittings } = await sitUntilExhaustedCounting(player, 'security');
+        const { sittings } = await sitUntilRecycledCounting(player, 'security');
 
         expect(sittings).toBeGreaterThan(2);
+    });
+
+    it('meets the whole bank again after a recycle, not a remnant of it', async () => {
+        const recycled = await sitUntilRecycled(player, 'security');
+
+        expect(recycled.questionsRemaining).toBe(40);
     });
 
     it('reports how much of the bank is left', async () => {
@@ -96,24 +107,24 @@ describe('a player who comes back', () => {
 });
 
 /**
- * Sits this player until a tier runs out. A sitting drains the tier it is drawn
- * from, and which tier that is depends on how the answers land, so the count is
+ * Sits this player until the bank comes round again. A branch draws from every
+ * stocked tier, so how many sittings that takes depends on the draw and is
  * measured rather than assumed.
  */
-async function sitUntilExhaustedCounting(playerId, questionerType) {
+async function sitUntilRecycledCounting(playerId, questionerType) {
     const CAP = 20;
     let sittings = 0;
 
     for (let attempt = 0; attempt < CAP; attempt++) {
         const result = await sit(playerId, questionerType, 10);
-        if (!result.gameInstanceMade) return { result, sittings };
+        if (result.recycled) return { result, sittings };
         sittings++;
     }
-    throw new Error(`${questionerType} still had a full tier after ${CAP} sittings`);
+    throw new Error(`${questionerType} had not recycled after ${CAP} sittings`);
 }
 
-async function sitUntilExhausted(playerId, questionerType) {
-    const { result } = await sitUntilExhaustedCounting(playerId, questionerType);
+async function sitUntilRecycled(playerId, questionerType) {
+    const { result } = await sitUntilRecycledCounting(playerId, questionerType);
     return result;
 }
 

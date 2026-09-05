@@ -121,7 +121,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [sessionId: string, questionerType: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string];
   openTrack: [];
 }>();
 
@@ -193,7 +193,7 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   loadingQuizId.value = quizId;
   try {
     const started = await startQuiz(props.hostAddress, questionerType, picked.value[quizId] ?? [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
     else error.value = started.error;
   } finally {
     loadingQuizId.value = null;

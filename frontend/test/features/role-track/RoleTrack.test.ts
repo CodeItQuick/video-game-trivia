@@ -157,7 +157,27 @@ describe('RoleTrack', () => {
     await wrapper.find('#start-branch-dsa').trigger('click');
     await flushPromises();
 
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa']]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa', undefined]]);
+  });
+
+  // QUIZ-155. A spent bank comes round again. The sitting starts, and the
+  // notice travels with it so the player is told why the questions look
+  // familiar rather than being left to wonder.
+  it('carries the recycle notice up with the sitting', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-8', recycled: true }),
+      }));
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#start-branch-dsa').trigger('click');
+    await flushPromises();
+
+    const [, , notice] = wrapper.emitted('gameCreated')![0] as [string, string, string];
+    expect(notice).toContain('every question');
+    expect(wrapper.text()).not.toContain('every question');
   });
 
   it('offers no way to start a branch with no bank', async () => {
@@ -319,7 +339,7 @@ describe('RoleTrack – the 10-question role test', () => {
     await wrapper.find('#start-role-test').trigger('click');
     await flushPromises();
 
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'backend-developer']]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'backend-developer', undefined]]);
   });
 
   it('does not offer the test while the track is still loading', () => {

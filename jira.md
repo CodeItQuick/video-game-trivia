@@ -5394,7 +5394,7 @@ the role test's alone.
 ---
 
 ### QUIZ-155 · Recycle an exhausted branch instead of stranding the player
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-152
 
@@ -5428,6 +5428,28 @@ at zero stops it running away. Completion already reached is not lost.
 - Completion already reached is not lost by a poor recycled sitting
 - The player is told the branch has recycled rather than meeting repeats unexplained
 - `bankExhausted` no longer strands a player on a built branch
+
+**Shipped:** 2026-09-05. A spent branch is rebuilt with an empty answered set
+and started, rather than refused. The response carries `recycled: true`.
+
+Recycling grants nothing on its own, which is what makes the whole bank safe to
+re-offer: a question contributes once, by its latest outcome, so meeting it
+again can only flip a sign. A recycled question answered wrong lowers progress
+by twice its MMR and the floor at zero still holds, both covered in
+`branch-progress.test.js`. Completion is stored separately and is not lost.
+
+**A drafted selection still refuses.** `tooFewQuestions` is a bad pick and not a
+spent bank, so the player is still asked to choose again. The role test also
+still refuses: it draws from thirteen banks, and exhausting all of them is a
+different condition from a branch running out.
+
+**The notice travels with the sitting.** The page that starts a sitting is
+replaced the moment it begins, so a banner there would never be read. The notice
+is emitted with `gameCreated`, held by `GamePage`, and shown above the sitting as
+a dismissible `role="status"` line. It is not an error: the sitting started.
+
+357 domain, 304 server and 786 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6331,6 +6353,6 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | Yes       |
 | QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | Yes       |
-| QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | No        |
+| QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | Yes       |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |

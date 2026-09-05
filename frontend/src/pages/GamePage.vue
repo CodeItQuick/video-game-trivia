@@ -47,12 +47,22 @@ const activeNavItem = computed(() => {
 // player who came through the track is following it, and dropping them on the
 // lobby loses their place in it.
 const startedFromTrack = ref(false);
+/** QUIZ-155. Why the questions in this sitting look familiar. Not an error. */
+const notice = ref<string | null>(null);
 
-const onGameCreated = (newSessionId: string, newQuestionerType: string, fromTrack = false) => {
+const onGameCreated = (
+  newSessionId: string,
+  newQuestionerType: string,
+  fromTrack = false,
+  newNotice?: string,
+) => {
   gameInstance.value = true;
   sessionId.value = newSessionId;
   questionerType.value = newQuestionerType;
   startedFromTrack.value = fromTrack;
+  // QUIZ-155. Carried onto the sitting rather than shown on the page that
+  // starts it: that page is replaced the moment the sitting begins.
+  notice.value = newNotice ?? null;
 };
 
 const onGameOver = (mmr: number) => {
@@ -115,9 +125,17 @@ const handleBackToGame = () => {
             v-if="!gameInstance && !gameOver"
             :game-instance="gameInstance"
             :host-address="props.hostAddress"
-            @game-created="onGameCreated"
+            @game-created="(id, type, note) => onGameCreated(id, type, false, note)"
             @open-track="currentPage = 'role-track'"
           />
+
+          <!-- QUIZ-155. The bank came round again. A notice, not an error:
+               the sitting started, and the player is told why the questions
+               look familiar. -->
+          <div v-if="notice && gameInstance && !gameOver" id="recycled-notice" class="error-banner" role="status">
+            <span>{{ notice }}</span>
+            <button type="button" class="error-dismiss" @click="notice = null">Dismiss</button>
+          </div>
 
           <!-- Game Play Screen -->
           <GamePlay
@@ -145,7 +163,7 @@ const handleBackToGame = () => {
             :host-address="props.hostAddress"
             :track-id="requestedTrack ?? undefined"
             @back="handleBackToGame"
-            @game-created="(id, type) => { currentPage = 'developer-quiz'; onGameCreated(id, type, true); }"
+            @game-created="(id, type, note) => { currentPage = 'developer-quiz'; onGameCreated(id, type, true, note); }"
           />
         </div>
 

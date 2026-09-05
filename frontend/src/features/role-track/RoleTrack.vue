@@ -116,7 +116,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   back: [];
-  gameCreated: [sessionId: string, questionerType: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string];
 }>();
 
 interface BranchRating {
@@ -215,7 +215,7 @@ const startType = async (startingId: string, questionerType: string) => {
   starting.value = startingId;
   try {
     const started = await startQuiz(props.hostAddress, questionerType, [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
     else error.value = started.error;
   } finally {
     starting.value = null;

@@ -305,9 +305,23 @@ fastify.get('/api/', async function (request, reply) {
     // seen is thirteen sets and not one. The keys read above are for the
     // sitting's own type, which nothing is ever recorded against.
     const roleTest = isRoleTrackType(questionerType);
-    const { questioner, remaining, exhausted } = roleTest
+    let { questioner, remaining, exhausted } = roleTest
         ? await roleTrackForPlayer(questionerType, playerId, answered)
         : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+
+    // QUIZ-155. A spent branch recycles rather than refusing. Completion needs
+    // roughly half the bank answered correctly, so a player under that line met
+    // every question, stalled below the threshold and was left with a button
+    // that would not start.
+    //
+    // Recycling grants nothing on its own: a question contributes once, by its
+    // latest outcome, so meeting it again can only flip a sign. A drafted
+    // selection is not a spent bank and still asks the player to pick again.
+    const recycled = exhausted && !roleTest && drafted.length === 0;
+    if (recycled) {
+        ({ questioner, remaining, exhausted } =
+            questionerForPlayer(questionerType, new Set(), gotWrong, drafted));
+    }
 
     // QUIZ-153. This is where the two formats part. A branch sitting samples
     // the whole bank; the role test climbs, and its thirteen branch questioners
@@ -349,7 +363,10 @@ fastify.get('/api/', async function (request, reply) {
         sessionId,
         questionerType,
         questionsRemaining: remaining,
-        draftedTags: drafted
+        draftedTags: drafted,
+        // QUIZ-155. The bank was spent and has come round again, so the player
+        // is told rather than left to wonder why they are meeting repeats.
+        recycled
     })
 })
 
