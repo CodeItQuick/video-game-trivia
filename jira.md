@@ -5068,7 +5068,7 @@ clean.
 ---
 
 ### QUIZ-150 · Store net progress per branch
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-149, QUIZ-142
 
@@ -5108,13 +5108,7 @@ lost every result on 2026-08-31.
 - An anonymous player keeps progress against the browser GUID, as with `player_tier`
 - Verified against a database that has actually had migration 008 applied
 
-**Landed 2026-09-05, and still open.** Every criterion but the last is met, and
-the last one is the whole point of QUIZ-142: the code is on disk and the
-migration has not been run. Marking this Done would assert exactly the thing
-that lost every result on 2026-08-31. Run `npm run migrate` in `server/`, check
-the branch scores survive a sitting, then close it.
-
-Migration `008_branch_progress.sql` adds the table,
+**Shipped:** 2026-09-05. Migration `008_branch_progress.sql` adds the table,
 keyed `(player_id, questioner_type)` like `player_tier`.
 `server/src/branch-progress.js` holds it, behind the same in-memory and
 Postgres pair every other store uses.
@@ -5137,11 +5131,16 @@ Progress follows a player onto an account with the rest of their history
 (QUIZ-136) and is deleted with it (QUIZ-138). `schema-check.js` now expects the
 new table, so a deploy that forgets the migration says so at boot.
 
-**Not verified against a real database.** The final criterion is unmet. Applying
-DDL to the shared Neon project is a one-way action and was not taken without the
-owner asking for it. Run `npm run migrate` in `server/` before deploying this;
-until then the boot check names `008_branch_progress.sql` and every write falls
-back to memory, which is exactly the failure QUIZ-142 was built to announce.
+**Verified against the live database.** `npm run migrate -- 008` applied the
+migration to Neon on 2026-09-05, with the owner's approval and on its own rather
+than bundled with the destructive 009. `npm run check:schema` then reported the
+schema up to date.
+
+The code path was exercised against that migrated database, not only the
+schema: a correct answer added the question's MMR, a wrong answer later answered
+right moved twice it, the floor at zero held, and completion survived progress
+falling back to zero. The verification wrote under a throwaway player id and
+deleted it again.
 
 341 domain, 298 server and 781 frontend tests pass, and the frontend build is
 clean.
@@ -5551,10 +5550,14 @@ applied does to this app.
 written, and `score_histogram` is out of `schema-check.js` because nothing reads
 or writes it since QUIZ-156. The table itself is still there.
 
-The migration was not run. It drops a table, which is the one step in this
-change that cannot be undone, and that is not a call to make unasked. **Running
-`npm run migrate` will drop `score_histogram`**, along with applying 008. The
-rows are anonymous counters, so what is lost is the distribution the removed
+**Decision 2026-09-05: not yet.** Asked directly, the owner applied 008 alone
+and left this one. Dropping the table is the only irreversible step in removing
+the comparison, and an unused table costs nothing while it waits. The trigger is
+simply wanting the schema to stop describing a removed feature.
+
+`npm run migrate -- 009` applies it on its own; the runner takes a name prefix
+for exactly this reason, and says out loud when a selected migration drops data.
+The rows are anonymous counters, so what is lost is the distribution the removed
 comparison was built on and nothing that identifies anybody.
 
 304 server tests pass.
@@ -6383,7 +6386,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
 | QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
 | QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
-| QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | No        |
+| QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | Yes       |
