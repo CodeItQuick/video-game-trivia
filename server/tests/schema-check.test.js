@@ -43,12 +43,13 @@ describe('expectedColumns', () => {
         ]);
     });
 
+    // QUIZ-157. score_histogram is deliberately absent: nothing reads or writes
+    // it since QUIZ-156, and migration 009 drops it.
     it('covers every table the server writes to', () => {
         const tables = [...new Set(expectedColumns().map(entry => entry.table))];
 
         expect(tables.sort()).toEqual([
-            'answered_questions', 'branch_progress', 'player_tier', 'results',
-            'score_histogram', 'sessions'
+            'answered_questions', 'branch_progress', 'player_tier', 'results', 'sessions'
         ]);
     });
 });

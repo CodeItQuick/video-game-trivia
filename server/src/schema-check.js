@@ -14,6 +14,10 @@ const { neon } = require('@neondatabase/serverless');
  * than parsed out of `server/migrations/*.sql`: parsing would keep itself in
  * step automatically and would therefore agree with a migration that was never
  * run, which is the failure being guarded against.
+ *
+ * It holds what the code needs, not everything the schema has. `score_histogram`
+ * left this list with QUIZ-156, which stopped reading and writing it, and
+ * migration 009 drops the table itself.
  */
 const EXPECTED = {
     results: {
@@ -29,9 +33,6 @@ const EXPECTED = {
     },
     player_tier: {
         '004_player_tier.sql': ['player_id', 'questioner_type', 'tier', 'reached_at']
-    },
-    score_histogram: {
-        '005_score_histogram.sql': ['questioner_type', 'score', 'plays']
     },
     branch_progress: {
         '008_branch_progress.sql': ['player_id', 'questioner_type', 'progress', 'completed_at']
