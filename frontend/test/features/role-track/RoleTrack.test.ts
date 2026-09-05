@@ -27,12 +27,15 @@ const branch = (
   dependsOn,
   built: questionerType !== null,
   rating: questionerType === null ? null : reached,
+  progress: questionerType === null
+    ? null
+    : { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
 
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
-  rating: { score: 25, attempted: 1, rateable: 3 },
+  rating: { score: 25, complete: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
     branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 1500)),
@@ -206,7 +209,38 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('.track-score').text()).toContain('25');
-    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
+    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches complete');
+  });
+
+  // QUIZ-152. Complete is said in words, so it does not depend on the reader
+  // separating one border colour from another.
+  it('says a finished branch is complete, in words', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).toContain('Complete');
+    expect(wrapper.find('#branch-dsa').classes()).toContain('branch--complete');
+  });
+
+  it('leaves an unfinished branch startable and unmarked', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).not.toContain('Complete');
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+  });
+
+  it('keeps a finished branch startable', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
   });
 
   // QUIZ-151. The rung says how far along the branch the player is, against the

@@ -141,18 +141,35 @@ describe('GET /api/track ratings', () => {
         })).body);
 
         // All thirteen branches carry a bank as of QUIZ-127.
-        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 13 });
+        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 13 });
     });
 
-    it('raises the role score when a branch is climbed', async () => {
+    // QUIZ-152. The role score is summed progress over summed thresholds. The
+    // arithmetic is pinned in domain/tests/track-rating.test.ts, where the
+    // inputs are chosen rather than guessed; this checks the route hands the
+    // roll-up a shape it can use.
+    it('scores the role between zero and a hundred after a sitting', async () => {
         await sit('climber', 'dsa');
 
         const body = JSON.parse((await app.inject({
             method: 'GET', url: '/api/track?player_id=climber'
         })).body);
 
-        expect(body.rating.score).toBeGreaterThan(0);
-        expect(body.rating.attempted).toBe(1);
+        expect(body.rating.score).toBeGreaterThanOrEqual(0);
+        expect(body.rating.score).toBeLessThanOrEqual(100);
+        expect(body.rating.rateable).toBe(13);
+    });
+
+    // One sitting of one question cannot finish a branch: the threshold is six
+    // top-tier questions' worth.
+    it('finishes no branch on a single answer', async () => {
+        await sit('climber', 'dsa');
+
+        const body = JSON.parse((await app.inject({
+            method: 'GET', url: '/api/track?player_id=climber'
+        })).body);
+
+        expect(body.rating.complete).toBe(0);
     });
 
     // QUIZ-150. Progress travels with the rating, so the page can draw how far

@@ -27,7 +27,7 @@ const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = req
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById } = require('./domain/dist/role-track');
-const { branchRating, thresholdFor } = require('./domain/dist/branch-rating');
+const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
@@ -205,11 +205,18 @@ async function recordOutcome(session, correct) {
     // the delta is what it contributes now less what it contributed before.
     // Answering right something previously wrong is worth twice the question's
     // MMR, and answering the same way twice is worth nothing.
-    await progress.add(session.playerId, branch, progressDelta({
+    const earned = await progress.add(session.playerId, branch, progressDelta({
         correct,
         previous,
         questionMmr: question.mmr()
     }));
+
+    // QUIZ-152. Completion is permanent, so it is stamped the first time the
+    // threshold is reached and never cleared. Progress is live and may fall
+    // afterwards; the branch stays finished.
+    if (reachesThreshold(earned, thresholdFor(topTierMmrFor(branch)))) {
+        await progress.markComplete(session.playerId, branch);
+    }
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -492,7 +499,17 @@ fastify.get('/api/track', async function (request, reply) {
     reply.send({
         id: track.id,
         label: track.label,
-        rating: trackRating(branches.map(branch => branch.rating)),
+        // QUIZ-152. Summed progress over summed thresholds, so the role score
+        // reports what the branch numbers actually hold rather than the mean of
+        // four rungs. The threshold comes from the bank rather than from the
+        // rating: an unstarted branch rates as UNPLAYED, whose threshold is
+        // zero, and taking that would leave it out of the denominator and
+        // flatter the score.
+        rating: trackRating(branches.map(branch => branch.questionerType === null ? null : {
+            progress: branch.progress?.progress ?? 0,
+            threshold: thresholdFor(topTierMmrFor(branch.questionerType)),
+            complete: branch.progress?.complete ?? false
+        })),
         branches
     });
 })

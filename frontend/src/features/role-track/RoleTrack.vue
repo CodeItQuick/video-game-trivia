@@ -14,7 +14,7 @@
         <span class="track-score__number">{{ track.rating.score }}</span>
         <span class="track-score__of">/ 100</span>
         <span class="track-score__coverage">
-          {{ track.rating.attempted }} of {{ track.rating.rateable }} branches attempted
+          {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
         </span>
       </div>
     </header>
@@ -59,7 +59,7 @@
             v-for="branch in row"
             :key="branch.id"
             class="branch"
-            :class="{ 'branch--unbuilt': !branch.built }"
+            :class="{ 'branch--unbuilt': !branch.built, 'branch--complete': branch.progress?.complete }"
             :id="`branch-${branch.id}`"
           >
             <h2 class="branch__label">{{ branch.label }}</h2>
@@ -77,6 +77,11 @@
               class="chip"
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
             >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
+            <!-- QUIZ-152. Complete says so in words. The border alone would
+                 leave the state unreadable to anyone who cannot separate it by
+                 colour, and a player who has finished a branch is exactly who
+                 wants to see it at a glance. -->
+            <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
@@ -132,11 +137,15 @@ interface TrackBranch {
   built: boolean;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
+  /** Null on a branch with no bank. QUIZ-150. */
+  progress: { progress: number; complete: boolean } | null;
 }
 
 interface TrackScore {
+  /** Summed progress as a percentage of summed thresholds. QUIZ-152. */
   score: number;
-  attempted: number;
+  /** Branches finished. Completion is permanent. QUIZ-152. */
+  complete: number;
   rateable: number;
 }
 
@@ -483,6 +492,20 @@ const levels = computed<TrackBranch[][]>(() => {
 /* A branch the player has never sat says so, rather than reading as a zero. */
 .chip--unplayed {
   border-style: dashed;
+}
+
+/* QUIZ-152. The chip carries the word, so the colour is reinforcement and not
+   the message. */
+.chip--complete {
+  border-color: var(--color-sage);
+  color: var(--color-sage);
+  font-weight: 600;
+}
+
+/* A finished branch is still startable, so this changes its edge and nothing
+   about whether it can be played. */
+.branch--complete {
+  border-color: var(--color-sage);
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby

@@ -5200,7 +5200,7 @@ clean.
 ---
 
 ### QUIZ-152 · Complete a branch, and score the role from progress
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-151
 
@@ -5233,6 +5233,32 @@ says how many of thirteen are done.
 - The track header reports how many branches are complete
 - Complete is distinguishable without relying on colour alone
 - An incomplete branch and a complete branch are both startable
+
+**Shipped:** 2026-09-05. `recordOutcome` stamps `completed_at` the first time
+progress reaches the branch threshold, and `markComplete` only writes where the
+stamp is null, so completion is set once and never moved. Progress is live and
+may fall afterwards; the branch stays finished, and a domain test covers a
+finished branch whose progress has since fallen to zero.
+
+`trackRating` now takes progress, threshold and completion per branch and
+answers summed progress over summed thresholds. It replaces the mean rung,
+which moved in 25% steps because rungs are quarters and so reported a coarser
+figure than the data holds. The score is capped at 100, because progress keeps
+rising after a branch is finished.
+
+**The denominator takes its threshold from the bank, not from the rating.** An
+unstarted branch rates as `UNPLAYED`, whose threshold is zero, and using that
+would drop the branch out of the denominator and flatter the score. This was
+wrong on the first pass and is now covered.
+
+The header reports "4 of 13 branches complete" in place of "attempted", which is
+the number a player on a roadmap wants and still guards QUIZ-122's point.
+
+Complete is stated in the word "Complete" on a chip, not by border colour alone.
+A finished branch keeps its start button.
+
+348 domain, 299 server and 785 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6248,7 +6274,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
 | QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
-| QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | No        |
+| QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |
 | QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | No        |
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | No        |
