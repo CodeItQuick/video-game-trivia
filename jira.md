@@ -5811,7 +5811,7 @@ instead of being told the server is broken.
 ---
 
 ### QUIZ-142 · An unapplied migration loses data silently
-**Type:** Tech Debt | **Priority:** P1
+**Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** QUIZ-110's column being absent from Neon on 2026-08-31, found
 only by querying `information_schema` while checking something else
 
@@ -5839,6 +5839,34 @@ quietly dropping every write.
 - The check names the migration to run, not just the column
 - The decision between "warn" and "refuse to boot" is recorded in this ticket
 - `npm run migrate` in the deploy path is considered, and either adopted or rejected with a reason
+
+**Shipped:** 2026-09-05. `server/src/schema-check.js` holds what the code
+expects the database to hold, keyed to the migration that puts it there.
+`app.js` calls it once at boot, unawaited, and logs one line naming the missing
+columns, the migrations to run, and the consequence of not running them.
+
+**Decision: warn, do not refuse to boot.** A sitting does not need the database.
+`createResultsRepository` answers an in-memory store when `DATABASE_URL` is
+absent, and every quiz plays through without one. Refusing to boot would turn a
+durability fault into a total outage. What went wrong on 2026-08-31 was never
+that the app kept serving; it was that nothing said anything.
+
+**Decision: `npm run migrate` is rejected in the deploy path.** The runner
+already exists at `server/scripts/migrate.mjs`, it is idempotent, and it is not
+wired into a build. It stays manual. Every preview branch deploys against the
+same Neon database, so a build-time migration would let any branch apply DDL to
+shared data, including a branch that is later abandoned. The boot check buys the
+safety without buying that. The rule is to run `npm run migrate` by hand before
+deploying a schema change, and the check is what catches a forgotten one.
+
+**The expected-column list is written by hand, not parsed from the migration
+files.** A parser would keep itself in step with the SQL automatically, and
+would therefore agree with a migration that was never run. That is the exact
+failure being guarded against.
+
+The fallback is unchanged: a transient failure still falls back per call, and an
+unreachable database reports no drift rather than reporting one it never managed
+to look for. 292 server tests pass, 10 of them new.
 
 ---
 
@@ -6112,7 +6140,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
-| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
+| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | Yes       |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
 | QUIZ-145 | A branch card promises a hit target it does not have | E6 Candidate Experience | P3 | No        |

@@ -12,6 +12,7 @@ const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
 const { createScoreHistogram } = require('./score-histogram');
+const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
@@ -74,6 +75,12 @@ const histogram = createScoreHistogram({ logger: fastify.log });
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
 const tokens = createTokenVerifier();
+
+// QUIZ-142. Says once, loudly, when the database is behind the code. Not
+// awaited: the check must never delay or fail a boot, and every repository
+// already falls back per call. The one thing missing on 2026-08-31 was anybody
+// being told.
+checkSchema({ logger: fastify.log });
 
 /**
  * What the domain calls the one player in a sitting. QUIZ-144.

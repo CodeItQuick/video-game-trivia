@@ -1,0 +1,105 @@
+const { neon } = require('@neondatabase/serverless');
+
+/**
+ * What the code expects the database to hold, and which migration puts it
+ * there. QUIZ-142.
+ *
+ * QUIZ-110 shipped the code that writes `results.player_id` and the migration
+ * that adds the column in the same commit. Nothing applies migrations, so every
+ * finished sitting failed its INSERT, fell back to memory, and was lost when
+ * the process ended. The app looked healthy the whole time, because the
+ * in-memory copy answered every read.
+ *
+ * This list is the thing that makes that loud. It is written by hand rather
+ * than parsed out of `server/migrations/*.sql`: parsing would keep itself in
+ * step automatically and would therefore agree with a migration that was never
+ * run, which is the failure being guarded against.
+ */
+const EXPECTED = {
+    results: {
+        '001_results.sql': ['session_id', 'questioner_type', 'player_name', 'completed_at', 'statistics'],
+        '007_results_player_id.sql': ['player_id']
+    },
+    sessions: {
+        '002_sessions.sql': ['session_id', 'snapshot', 'updated_at']
+    },
+    answered_questions: {
+        '003_answered_questions.sql': ['player_id', 'questioner_type', 'question_key', 'answered_at'],
+        '006_answered_questions_correct.sql': ['correct']
+    },
+    player_tier: {
+        '004_player_tier.sql': ['player_id', 'questioner_type', 'tier', 'reached_at']
+    },
+    score_histogram: {
+        '005_score_histogram.sql': ['questioner_type', 'score', 'plays']
+    }
+};
+
+/** Every expected column, flattened to `{ table, column, migration }`. */
+function expectedColumns(expected = EXPECTED) {
+    return Object.entries(expected).flatMap(([table, byMigration]) =>
+        Object.entries(byMigration).flatMap(([migration, columns]) =>
+            columns.map(column => ({ table, column, migration }))));
+}
+
+/**
+ * The expected columns the database does not have.
+ *
+ * A table that is missing entirely reports every one of its columns, which
+ * names the migration that creates it rather than leaving the reader to infer
+ * it from a table name.
+ */
+async function missingColumns(sql, expected = EXPECTED) {
+    const tables = Object.keys(expected);
+    const rows = await sql.query(
+        `SELECT table_name, column_name FROM information_schema.columns WHERE table_name = ANY($1)`,
+        [tables]
+    );
+
+    const present = new Set(rows.map(row => `${row.table_name}.${row.column_name}`));
+    return expectedColumns(expected).filter(({ table, column }) => !present.has(`${table}.${column}`));
+}
+
+/**
+ * Says once, at boot, when the schema is behind the code. QUIZ-142.
+ *
+ * It warns and returns rather than refusing to boot. A sitting does not need
+ * the database: `createResultsRepository` answers an in-memory store when
+ * DATABASE_URL is absent, and every quiz plays through. Refusing to boot would
+ * turn a durability fault into a total outage, and the fault on 2026-08-31 was
+ * never that the app kept serving. It was that nothing said anything.
+ *
+ * Answers the missing columns, so a caller can assert on them.
+ */
+async function checkSchema({ sql, logger = console, connectionString } = {}) {
+    const url = connectionString ?? process.env.DATABASE_URL;
+    if (!sql && !url) return [];
+
+    const client = sql ?? neon(url);
+
+    let missing;
+    try {
+        missing = await missingColumns(client);
+    } catch (error) {
+        // An unreachable database is not a schema fault. The repositories
+        // already fall back per call and log it there, so this stays quiet
+        // rather than reporting a drift it never managed to look for.
+        logger.error(`[schema] could not be checked: ${error.message}`);
+        return [];
+    }
+
+    if (missing.length === 0) return [];
+
+    const migrations = [...new Set(missing.map(({ migration }) => migration))].sort();
+    const columns = missing.map(({ table, column }) => `${table}.${column}`).join(', ');
+
+    logger.error(
+        `[schema] DATABASE IS BEHIND THE CODE. Missing: ${columns}. ` +
+        `Run \`npm run migrate\` in server/ to apply ${migrations.join(', ')}. ` +
+        `Until then every write to these tables falls back to memory and is lost when the process ends.`
+    );
+
+    return missing;
+}
+
+module.exports = { EXPECTED, expectedColumns, missingColumns, checkSchema };
