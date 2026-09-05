@@ -24,11 +24,26 @@ class InMemoryAnsweredQuestions {
         keys.add(questionKey);
     }
 
+    /**
+     * Records how the question went, and answers how it went last time.
+     *
+     * The previous outcome is `true`, `false`, or null when this player has
+     * never been graded on the question. QUIZ-150 needs it: a question counts
+     * once by its latest outcome, so answering it right after getting it wrong
+     * moves branch progress by twice the question's MMR, and answering it the
+     * same way twice moves nothing.
+     */
     async markAnswer(playerId, questionerType, questionKey, correct) {
         const wrong = this.#wrongFor(playerId, questionerType);
+        const graded = this.#setIn(this.#graded, playerId, questionerType);
+
+        const previous = graded.has(questionKey) ? !wrong.has(questionKey) : null;
+
         if (correct) wrong.delete(questionKey);
         else wrong.add(questionKey);
-        this.#setIn(this.#graded, playerId, questionerType).add(questionKey);
+        graded.add(questionKey);
+
+        return previous;
     }
 
     async accuracyFor(playerId, questionerTypes) {
@@ -145,17 +160,34 @@ class PostgresAnsweredQuestions {
         }
     }
 
+    /**
+     * Records the outcome and answers the one it replaced. QUIZ-150.
+     *
+     * The previous value is read in the same statement that overwrites it, so
+     * two requests cannot both read "never graded" and both credit the same
+     * question. A read that fails answers the fallback's value rather than
+     * null: null means "never graded" and would credit the question twice.
+     */
     async markAnswer(playerId, questionerType, questionKey, correct) {
-        await this.#fallback.markAnswer(playerId, questionerType, questionKey, correct);
+        const remembered = await this.#fallback.markAnswer(playerId, questionerType, questionKey, correct);
         try {
-            await this.#sql`
+            const rows = await this.#sql`
+                WITH previous AS (
+                    SELECT correct FROM answered_questions
+                    WHERE player_id = ${playerId}
+                      AND questioner_type = ${questionerType}
+                      AND question_key = ${questionKey}
+                )
                 UPDATE answered_questions SET correct = ${correct}
                 WHERE player_id = ${playerId}
                   AND questioner_type = ${questionerType}
                   AND question_key = ${questionKey}
+                RETURNING (SELECT correct FROM previous) AS previous
             `;
+            return rows.length ? rows[0].previous : null;
         } catch (error) {
             this.#logger.error(`[answered] outcome fell back to memory: ${error.message}`);
+            return remembered;
         }
     }
 

@@ -34,7 +34,7 @@ describe('GET /api/track', () => {
 
         for (const branch of body.branches) {
             expect(Object.keys(branch).sort())
-                .toEqual(['built', 'cohort', 'dependsOn', 'id', 'label', 'questionerType', 'rating']);
+                .toEqual(['built', 'dependsOn', 'id', 'label', 'progress', 'questionerType', 'rating']);
         }
     });
 

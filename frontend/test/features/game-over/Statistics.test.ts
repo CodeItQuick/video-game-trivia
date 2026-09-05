@@ -381,26 +381,6 @@ describe('Statistics – mastery map', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Cohort rank – QUIZ-077
-// ---------------------------------------------------------------------------
-
-describe('Statistics – cohort rank', () => {
-  it('shows the comparison when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
-      cohort: { plays: 40, percentile: 65, threshold: 20 },
-    }));
-
-    expect(wrapper.find('#cohort-percentile').text()).toContain('65%');
-  });
-
-  it('shows nothing at all for a sitting the server has not finished', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ cohort: null }));
-
-    expect(wrapper.find('#cohort-rank').exists()).toBe(false);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Belief audit – QUIZ-082
 // ---------------------------------------------------------------------------
 
@@ -608,5 +588,38 @@ describe('Statistics – mbti strongest, weakest and all categories', () => {
       strongestTopics: [{ tag: 'Energy', correct: 6, total: 6, percentage: 100 }],
     }));
     expect(wrapper.text()).toContain('Energy');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// What a sitting is worth on its branch - QUIZ-149
+// ---------------------------------------------------------------------------
+
+describe('Statistics - net MMR', () => {
+  it('shows what the sitting earned when the server sends it', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: 1650 }));
+
+    expect(wrapper.find('#net-mmr-positive').text()).toContain('+1650');
+  });
+
+  it('shows a losing sitting as a loss rather than hiding it', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: -300 }));
+
+    expect(wrapper.find('#net-mmr-negative').text()).toContain('-300');
+  });
+
+  // Zero is a real result, not an absent one: it is what a sitting that won and
+  // lost the same amount is worth.
+  it('shows a net of zero rather than treating it as missing', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats({ netMmr: 0 }));
+
+    expect(wrapper.find('#net-mmr-positive').text()).toContain('+0');
+  });
+
+  it('shows nothing for a sitting the server sent no net for', async () => {
+    const wrapper = await mountStatsAndFlush({}, makeDevStats());
+
+    expect(wrapper.find('#net-mmr-positive').exists()).toBe(false);
+    expect(wrapper.find('#net-mmr-negative').exists()).toBe(false);
   });
 });

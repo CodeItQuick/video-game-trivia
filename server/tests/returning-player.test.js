@@ -57,17 +57,28 @@ describe('a player who comes back', () => {
         expect(repeated).toEqual([]);
     });
 
-    it('is told when a tier has run out, rather than served a blank question', async () => {
-        const refused = await sitUntilExhausted(player, 'security');
+    // QUIZ-155. A spent branch comes round again rather than refusing. Under
+    // net progress a player below roughly half accuracy would otherwise meet
+    // every question, stall below the threshold, and be left with a button that
+    // will not start.
+    it('is given the bank again once it runs out, and told so', async () => {
+        const recycled = await sitUntilRecycled(player, 'security');
 
-        expect(refused.gameInstanceMade).toBe(false);
-        expect(refused.bankExhausted).toBe(true);
+        expect(recycled.gameInstanceMade).toBe(true);
+        expect(recycled.recycled).toBe(true);
+        expect(recycled.bankExhausted).toBeUndefined();
     });
 
     it('gets more than the two sittings the ticket set out to fix', async () => {
-        const { sittings } = await sitUntilExhaustedCounting(player, 'security');
+        const { sittings } = await sitUntilRecycledCounting(player, 'security');
 
         expect(sittings).toBeGreaterThan(2);
+    });
+
+    it('meets the whole bank again after a recycle, not a remnant of it', async () => {
+        const recycled = await sitUntilRecycled(player, 'security');
+
+        expect(recycled.questionsRemaining).toBe(40);
     });
 
     it('reports how much of the bank is left', async () => {
@@ -96,24 +107,24 @@ describe('a player who comes back', () => {
 });
 
 /**
- * Sits this player until a tier runs out. A sitting drains the tier it is drawn
- * from, and which tier that is depends on how the answers land, so the count is
+ * Sits this player until the bank comes round again. A branch draws from every
+ * stocked tier, so how many sittings that takes depends on the draw and is
  * measured rather than assumed.
  */
-async function sitUntilExhaustedCounting(playerId, questionerType) {
+async function sitUntilRecycledCounting(playerId, questionerType) {
     const CAP = 20;
     let sittings = 0;
 
     for (let attempt = 0; attempt < CAP; attempt++) {
         const result = await sit(playerId, questionerType, 10);
-        if (!result.gameInstanceMade) return { result, sittings };
+        if (result.recycled) return { result, sittings };
         sittings++;
     }
-    throw new Error(`${questionerType} still had a full tier after ${CAP} sittings`);
+    throw new Error(`${questionerType} had not recycled after ${CAP} sittings`);
 }
 
-async function sitUntilExhausted(playerId, questionerType) {
-    const { result } = await sitUntilExhaustedCounting(playerId, questionerType);
+async function sitUntilRecycled(playerId, questionerType) {
+    const { result } = await sitUntilRecycledCounting(playerId, questionerType);
     return result;
 }
 
@@ -213,17 +224,28 @@ describe('the per-tag mastery map', () => {
 const tierStore = require('../src/player-tier.js').createPlayerTier();
 
 function labelFor(questionerType, tier) {
-    const { QuestionerFactory } = require('../src/domain/dist/questioner-factory.js');
+    const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
     const questioner = QuestionerFactory.create(questionerType);
     questioner.resumeAt(tier);
     return questioner.displayCategory();
 }
 
 describe('a player who reached a tier', () => {
-    it('starts their first sitting at easy, like every new player', async () => {
+    // QUIZ-153. A branch sitting samples the whole bank, so the first question
+    // comes from whichever tier the draw picked rather than always from easy.
+    const EVERY_LABEL = ['easy', 'medium', 'hard', 'extreme']
+        .map(tier => labelFor('security', tier));
+
+    it('starts a branch sitting at whichever tier the draw picked', async () => {
         const first = await sit(player, 'security', 1);
 
-        expect(first.categories[0]).toBe(labelFor('security', 'easy'));
+        expect(EVERY_LABEL).toContain(first.categories[0]);
+    });
+
+    it('meets more than one tier inside a single branch sitting', async () => {
+        const sitting = await sit(player, 'security', 10);
+
+        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it('has the tier they reached remembered', async () => {
@@ -233,16 +255,17 @@ describe('a player who reached a tier', () => {
             .toContain(await tierStore.tierFor(player, 'security'));
     });
 
-    // The tier a real sitting reaches depends on how the answers land, and an
-    // answer here is a fixed index against a shuffled ordering. The tier is
-    // therefore set rather than played, so this asserts the resume and not the
-    // climb, which tiered-questioner.test.ts already covers.
-    it('starts the next sitting there rather than back at easy', async () => {
+    // QUIZ-153. Resuming belongs to the role test, which still climbs. A branch
+    // draws at random and so has nowhere to resume to; honouring a stored tier
+    // would say the sitting starts somewhere it does not. The tier is still
+    // recorded, which the case above covers, and QUIZ-154 tracks the role test
+    // being unable to read its own back.
+    it('does not resume a branch sitting at the stored tier', async () => {
         await tierStore.record(player, 'security', 'hard');
 
-        const sitting = await sit(player, 'security', 1);
+        const sitting = await sit(player, 'security', 10);
 
-        expect(sitting.categories[0]).toBe(labelFor('security', 'hard'));
+        expect(new Set(sitting.categories).size).toBeGreaterThan(1);
     });
 
     it("keeps one quiz's tier out of another's", async () => {
@@ -251,12 +274,13 @@ describe('a player who reached a tier', () => {
         expect(await tierStore.tierFor(player, 'dsa')).toBeNull();
     });
 
-    it('is a stranger again without a GUID, and starts at easy', async () => {
+    it('is a stranger again without a GUID, with the whole bank to draw from', async () => {
         await sit(player, 'security', 10);
 
         const stranger = await sit(null, 'security', 1);
 
-        expect(stranger.categories[0]).toBe(labelFor('security', 'easy'));
+        expect(EVERY_LABEL).toContain(stranger.categories[0]);
+        expect(stranger.questionsRemaining).toBe(40);
     });
 
     it('leaves a survey out of the store, which has no tier to reach', async () => {

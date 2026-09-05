@@ -3,7 +3,6 @@ import { computed, nextTick, ref, watch } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import TagMasteryMap from '../../components/TagMasteryMap.vue';
-import CohortRank from '../../components/CohortRank.vue';
 import BeliefAudit from '../../components/BeliefAudit.vue';
 
 const props = defineProps<{
@@ -109,17 +108,29 @@ const closeFromBackdrop = (event: MouseEvent) => {
 
       <div v-else-if="stats" class="flex flex-col gap-8">
         <component :is="quizDefinition.statisticsComponent" :stats="stats" />
+        <!-- QUIZ-149. What this sitting is worth on its branch. One section for
+             every quiz, for the same reason the mastery map is: the alternative
+             is a fourth tile in each of the fourteen panels below.
+             It is not the MMR figure in the panel above. That one is the
+             movement in the player's own MMR, which halves a penalty; this is
+             the question's face value, added when right and subtracted when
+             wrong. -->
+        <section v-if="stats.netMmr !== undefined" class="bg-white/5 rounded-lg p-5">
+          <h3 class="mt-0 mb-4 text-white text-[1.3rem]">🎯 Worth on this branch</h3>
+          <div
+            :id="stats.netMmr >= 0 ? 'net-mmr-positive' : 'net-mmr-negative'"
+            class="text-[1.75rem] font-bold tabular-nums"
+            :class="stats.netMmr >= 0 ? 'text-[#68d391]' : 'text-[#fc8181]'"
+          >
+            {{ stats.netMmr >= 0 ? '+' : '' }}{{ stats.netMmr }}
+          </div>
+          <p class="text-[0.8rem] text-[#a0aec0] mt-1">
+            A right answer adds what the question is worth. A wrong one subtracts it.
+          </p>
+        </section>
         <!-- QUIZ-076. One map for every quiz with a bank, rather than a tenth
              section in each of the nine tiered panels. -->
         <TagMasteryMap v-if="stats.tagMastery" :mastery="stats.tagMastery" />
-        <!-- QUIZ-077. Absent until the sitting is finished and the bank has
-             enough recorded plays to say anything. -->
-        <CohortRank
-          v-if="stats.cohort"
-          :rank="stats.cohort"
-          :correct-answers="stats.correctAnswers"
-          :total-attempts="stats.totalAttempts"
-        />
         <!-- QUIZ-082. Absent for a bank that cites no research; an empty list
              is a clean run and says so. -->
         <BeliefAudit v-if="stats.beliefAudit" :entries="stats.beliefAudit" />

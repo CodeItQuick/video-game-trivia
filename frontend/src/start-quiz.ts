@@ -5,9 +5,20 @@ import { playerId } from './player-identity';
  * track node starts the same quiz the lobby card does, and a second copy of
  * this would be a second set of messages for the same three refusals.
  */
-export type StartedQuiz = { sessionId: string | null; error: string | null };
+export type StartedQuiz = {
+  sessionId: string | null;
+  error: string | null;
+  /**
+   * The bank was spent and has come round again. QUIZ-155: not an error, so a
+   * caller shows it beside the sitting rather than instead of one.
+   */
+  notice?: string;
+};
 
 const refused = (error: string): StartedQuiz => ({ sessionId: null, error });
+
+const RECYCLED_NOTICE =
+  'You have answered every question here. They come round again, and only a changed answer moves your score.';
 
 /** QUIZ-074. The player id is what makes a second sitting new questions rather than a rerun. */
 /**
@@ -46,7 +57,11 @@ export async function startQuiz(
     }
 
     if (started?.gameInstanceMade && started?.sessionId) {
-      return { sessionId: started.sessionId, error: null };
+      return {
+        sessionId: started.sessionId,
+        error: null,
+        ...(started.recycled ? { notice: RECYCLED_NOTICE } : {}),
+      };
     }
 
     return refused('Failed to start game. Please try again.');

@@ -1,6 +1,6 @@
-const { QuestionerFactory } = require('./domain/dist/questioner-factory');
-const { TieredQuestioner } = require('./domain/dist/tiered-questioner');
-const { RoleTrackQuestioner } = require('./domain/dist/role-track-questioner');
+const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
+const { TieredQuestioner } = require('./domain/dist/questioners/tiered-questioner');
+const { RoleTrackQuestioner } = require('./domain/dist/questioners/role-track-questioner');
 const { Question } = require('./domain/dist/question');
 const { questionKey } = require('./question-key');
 
@@ -55,6 +55,11 @@ function questionerForPlayer(questionerType, answeredKeys, wrongKeys = new Set()
     }
 
     questioner.prioritise(requeuedQuestions);
+    // The draw is deliberately not chosen here. `roleTrackForPlayer` builds its
+    // thirteen branch questioners through this function, and those must keep
+    // the climb: `RoleTrackQuestioner` drives them through `resumeAt`, which a
+    // random draw ignores. QUIZ-153 turns the random draw on in `app.js`, where
+    // the two formats actually part.
     return { questioner, remaining, exhausted: remaining < questioner.totalQuestionsNeeded };
 }
 
@@ -113,6 +118,37 @@ const MAX_DRAFTED_TAGS = 3;
  * one per difficulty and names them itself, so the fields are found by what
  * they hold rather than by a list this file would have to keep in step.
  */
+/**
+ * The MMR of the hardest question in a bank. QUIZ-151.
+ *
+ * The maximum over the whole bank rather than the field named `extreme`, so it
+ * does not depend on a private property keeping its name through a refactor.
+ * The top tier holds the highest MMR in every bank by construction.
+ *
+ * Cached per questioner type: a bank is fixed for the life of the process, and
+ * building one means constructing every Question in it.
+ */
+const topTierMmrCache = new Map();
+
+function topTierMmrFor(questionerType) {
+    if (topTierMmrCache.has(questionerType)) return topTierMmrCache.get(questionerType);
+
+    let top = 0;
+    try {
+        const questioner = QuestionerFactory.create(questionerType);
+        for (const [, questions] of bankFields(questioner)) {
+            for (const question of questions) top = Math.max(top, question.mmr());
+        }
+    } catch {
+        // A type the factory does not answer to has no bank and no threshold.
+        // Zero reads as "cannot be rated", which is what an unbuilt branch is.
+        top = 0;
+    }
+
+    topTierMmrCache.set(questionerType, top);
+    return top;
+}
+
 function* bankFields(questioner) {
     for (const [field, value] of Object.entries(questioner)) {
         if (!Array.isArray(value) || value.length === 0) continue;
@@ -160,5 +196,6 @@ module.exports = {
     bankQuestions,
     bankTags,
     REQUEUE_LIMIT,
+    topTierMmrFor,
     MAX_DRAFTED_TAGS,
 };

@@ -38,7 +38,7 @@ const prompt = (query) => new Promise((resolve) => {
 exports.prompt = prompt;
 class GameRunner {
     static async main(consoleWrapper = console, runner = gamePrompter) {
-        const { Questioner } = await import('./questioner.js');
+        const { Questioner } = await import('./questioners/questioner.js');
         const game = new game_js_1.Game(new Questioner(), consoleWrapper);
         return [runner, game];
     }

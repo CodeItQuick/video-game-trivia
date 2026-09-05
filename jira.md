@@ -1162,6 +1162,51 @@ is not stopped by it.
 
 ---
 
+### QUIZ-147 · Nested radii are not concentric on either card
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+`.branch` and `.quiz-card` both use a 12px radius with 16px of padding. The
+concentric rule puts the child at `max(0, parent − padding)`, which is 0, and the
+chips sit at 6px with the branch CTA at 8px. The curves are not concentric at any
+nesting level, and the same three numbers are repeated in both files.
+
+This is craft, not behaviour, and it is worth one pass rather than an argument
+per component. The decision to make is which value drives: raise the card radius
+to `child + padding`, or square the inner corners.
+
+**Value alone:** one radius rule the next card can be built from, instead of
+three numbers copied between two files.
+
+**Acceptance Criteria:**
+- Every nested pair on the track and the lobby satisfies `child = max(0, parent − padding)`
+- The driving value is a token, not a literal repeated per file
+- Verified on rendered output, not on the stylesheet
+
+---
+
+### QUIZ-148 · A dashed border means two different things
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+On the track, `.branch--unbuilt` uses a dashed border to mean "this branch has no
+question bank", and `.chip--unplayed` uses a dashed border to mean "you have
+never sat this branch". One is a fact about the product, the other is a fact
+about the player, and they can appear on the same screen.
+
+Non-colour encoding is the right instinct, and it stops working when one mark
+carries two meanings. A player cannot learn what dashed means.
+
+**Value alone:** a dashed edge answers one question, so it can be read without a
+legend.
+
+**Acceptance Criteria:**
+- Dashed borders carry one meaning across the track
+- The other state is distinguishable without relying on colour alone
+- The meaning is written next to the token or the rule that defines it
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
@@ -3215,6 +3260,32 @@ defaults.
 
 ---
 
+### QUIZ-145 · A branch card promises a hit target it does not have
+**Type:** Bug | **Priority:** P3
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+`.branch:hover .branch__start` paints the card's own CTA when the pointer rests
+anywhere on the card, and `.quiz-card:hover .quiz-card__cta` does the same on the
+lobby. Neither card shell is clickable, and neither sets `cursor: pointer`. The
+whole surface lights up and only the button responds, so a player who clicks the
+title, the description, or the chip gets nothing.
+
+Both files learned the pattern from each other, so a fix on one page alone leaves
+the two screens behaving differently. Either the shell gains the click, or the
+hover rule stops reaching outside the button.
+
+**Value alone:** a player can start a branch by clicking the card, or is no
+longer told they can.
+
+**Acceptance Criteria:**
+- A click anywhere on a branch card starts that branch, or the shell no longer
+  changes the CTA on hover
+- `GameLobby.vue` and `RoleTrack.vue` resolve it the same way
+- The card keeps one tab stop and one accessible name
+- A pointer resting on the card is still distinguishable from keyboard focus
+
+---
+
 ## E7 — HR Dashboard
 
 ### QUIZ-035 · Implement simple API key authentication for HR endpoints
@@ -4887,6 +4958,612 @@ query string is caught rather than thrown. Two e2e cases cover both.
 
 ---
 
+### QUIZ-146 · The spine draws a ladder over a dependency graph
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+**Depends on:** QUIZ-118
+
+`.track-spine` is one 2px line centred above each row. It reads as a single
+trunk running top to bottom, which says the thirteen branches are a sequence.
+They are not: `backendDeveloperTrack` is a DAG, and System Design alone depends
+on two parents. The real edges are carried by the `After …` text inside each
+card, which the line contradicts.
+
+A player reading the graph learns the wrong order. Observability looks like the
+last rung of a ladder rather than the branch after DevOps.
+
+Drawing the true edges is the larger answer and needs positions the current
+flex-wrap layout does not expose. Removing the line and leaning on the `After …`
+text is the smaller one. This ticket exists so that choice is made rather than
+inherited.
+
+**Value alone:** the track stops asserting an order the domain does not have.
+
+**Acceptance Criteria:**
+- The rendered track does not imply a single linear path through the branches
+- A branch with two parents is readable as having two
+- The choice between drawing edges and dropping the spine is recorded here
+  before the work starts
+
+**Decision: drop the spine.** Drawing the true edges needs per-node positions,
+and the rows are a flex-wrap layout that does not expose them; it would mean
+measuring the DOM or replacing the layout, for a graph of thirteen nodes that
+the cards already describe in words. The `After ...` line states every edge,
+including both parents of System Design, and the line contradicted it. Removing
+a false signal beats adding a renderer to agree with it.
+
+**Shipped:** 2026-09-05. `.track-spine` and its element are gone. Rows are
+separated by `28px` of space instead, so depth still reads without asserting an
+order the domain does not have. `.branch__after` goes from `0.72rem` to
+`0.78rem`, because it is now the only place an edge is stated.
+
+Verified on rendered output at 1280px: no connecting line, and System Design
+reads "After Databases & SQL and APIs & HTTP". Two tests cover both.
+
+788 frontend tests pass and the build is clean.
+
+---
+
+### QUIZ-149 · Score a sitting by net MMR
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+
+Every question already carries an `mmr` · `TieredQuestioner.loadQuestions`
+defaults it by tier and `getCurrentQuestionMmr` reads it · and nothing consumes
+it. A sitting is reported as a count of correct answers, so ten easy questions
+and ten extreme ones score the same.
+
+The decisions this chain rests on were taken on 2026-09-05 and are recorded in
+`CONTEXT.md`. They are summarised here so they are not re-argued per ticket:
+
+- Progress is **net** MMR: a correct answer adds, a wrong answer subtracts.
+- A question counts **once**, by its latest outcome. Answering it right after
+  getting it wrong swings progress by twice its MMR.
+- The threshold is **relative to the bank**: six times that bank's top-tier MMR.
+- The rung is a quarter of the threshold. Staff means complete.
+- Progress is live and floors at zero. Completion is permanent.
+- Nothing compares one player to another.
+
+**Net, not a sum of correct answers.** Every question offers four answers, so
+chance is 25%. A survey of the banks on 2026-09-05 found that counting only
+correct answers puts a quarter of each bank within reach of guesswork, which is
+more than the threshold asks for in thirteen of fourteen banks. Subtracting a
+wrong answer removes that: a guesser drifts down, whatever the bank's scale.
+
+This ticket only computes and shows the number. It lands in the `statistics`
+jsonb that `results` already holds, so it needs no migration and commits to no
+schema before real distributions have been seen. That is why it comes first.
+
+**Value alone:** a player sees what a sitting was worth, and the team reads real
+distributions before a schema or a threshold is fixed.
+
+**Acceptance Criteria:**
+- A finished sitting reports its net MMR: a correct answer adds its `mmr`, a wrong answer subtracts it
+- The score appears on the results screen beside the correct-answer count, which stays
+- The figure is carried in `results.statistics`, with no new column
+- Domain tests cover an all-easy sitting and an all-extreme sitting scoring differently
+- Domain tests cover a sitting whose net is negative, which one sitting may be
+
+**Shipped:** 2026-09-05. `Statistics.getNetMmr()` sums the question's own MMR,
+added when the answer is right and subtracted when it is wrong.
+`statisticsPayload` carries it as `netMmr`, inside the `statistics` jsonb that
+`results` already holds. No migration.
+
+**`QuestionAttempt` gained a `questionMmr` field**, because the face value was
+not recorded anywhere. `mmrChange` is the movement in the *player's* MMR, and
+`Player.deductPenalty` halves a penalty (`mmr -= questionMmr / 2`), so the
+question's worth could only have been recovered by multiplying a penalty back
+out through a formula that is free to change. A test pins the two apart.
+
+**One departure from the acceptance criteria.** The figure is shown in the
+shared `features/game-over/Statistics.vue` shell rather than beside the
+correct-answer count, which lives in fourteen near-identical per-quiz panels.
+The count stays exactly as it was. Putting the net beside it meant editing
+fourteen files to add a fourth tile to each, the same reason QUIZ-076 put the
+mastery map in the shell.
+
+341 domain, 273 server and 781 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-150 · Store net progress per branch
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-149, QUIZ-142
+
+QUIZ-149 makes a number that dies with the sitting. The track needs it per
+player and per branch, as `player_tier` already keeps the reached tier.
+
+**Progress** is the net MMR over every question the player has met on one
+branch. A question contributes once, by its latest outcome: its MMR while the
+latest answer is correct, and its MMR subtracted while the latest answer is
+wrong. `answered_questions` already holds exactly one row per player, per
+branch, per question, so the schema already says "latest outcome" rather than
+"history".
+
+A question answered wrong and later answered right therefore swings progress by
+twice its MMR. That is what makes QUIZ-079 worth having: the explanation shown
+after a wrong answer teaches something the player can be credited for.
+
+Progress is stored rather than derived, and moved by a delta per answer. The
+reasoning is in `docs/adr/0001-store-branch-progress-rather-than-derive-it.md`:
+a question key is a hash of the wording, this project rewords questions, and a
+derived total falls silently when it happens.
+
+Progress never falls below zero. A wrong answer subtracts only what is there.
+
+**QUIZ-142 is a hard blocker, not a courtesy.** This ticket adds a table, and
+nothing applies migrations. Shipping the code and the migration together is what
+lost every result on 2026-08-31.
+
+**Value alone:** a branch score survives the sitting, and the track can show it.
+
+**Acceptance Criteria:**
+- Migration 008 adds the table, keyed by `(player_id, questioner_type)` like `player_tier`
+- Progress moves by a delta per answer rather than being recomputed on read
+- A question answered wrong and then right moves progress by twice its `mmr`
+- Progress never falls below zero
+- `/api/track` carries each branch's progress
+- An anonymous player keeps progress against the browser GUID, as with `player_tier`
+- Verified against a database that has actually had migration 008 applied
+
+**Shipped:** 2026-09-05. Migration `008_branch_progress.sql` adds the table,
+keyed `(player_id, questioner_type)` like `player_tier`.
+`server/src/branch-progress.js` holds it, behind the same in-memory and
+Postgres pair every other store uses.
+
+`progressDelta` is the rule, and it is a pure function with its own tests:
+a question counts once by its latest outcome, so the delta is what it
+contributes now less what it contributed before. Wrong to right is worth twice
+the question's MMR, and the same outcome twice is worth nothing.
+
+**`markAnswer` now answers the outcome it replaced.** The delta cannot be
+computed without it. In Postgres the previous value is read in the same
+statement that overwrites it, so two requests cannot both read "never graded"
+and both credit the same question. A failed write answers the fallback's memory
+rather than null, because null means "never graded" and would credit it twice.
+
+The floor at zero is applied by `GREATEST(0, progress + delta)` in the same
+statement that writes it, rather than by a read followed by a write.
+
+Progress follows a player onto an account with the rest of their history
+(QUIZ-136) and is deleted with it (QUIZ-138). `schema-check.js` now expects the
+new table, so a deploy that forgets the migration says so at boot.
+
+**Verified against the live database.** `npm run migrate -- 008` applied the
+migration to Neon on 2026-09-05, with the owner's approval and on its own rather
+than bundled with the destructive 009. `npm run check:schema` then reported the
+schema up to date.
+
+The code path was exercised against that migrated database, not only the
+schema: a correct answer added the question's MMR, a wrong answer later answered
+right moved twice it, the floor at zero held, and completion survived progress
+falling back to zero. The verification wrote under a throwaway player id and
+deleted it again.
+
+341 domain, 298 server and 781 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-151 · Rate a branch from its progress toward the threshold
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-150
+
+`branchRating` reads `player_tier`, so the rung says where a player stalled.
+Progress replaces that read.
+
+**The threshold is relative to the bank.** Six times that bank's top-tier MMR.
+The banks do not share a scale: the top tier is worth 400 in twelve of them, 385
+in Fundamentals and 2,000 in Code Quality. A flat number completes Code Quality
+on a single correct answer and asks six of everywhere else. Six top-tier
+questions' worth is the same demand whatever the scale, and it needs no edit to
+any of the 949 questions.
+
+The rung is a quarter of the threshold:
+
+| Progress | Rung |
+|---|---|
+| 0-25% | Junior |
+| 25-50% | Mid-Level |
+| 50-75% | Senior |
+| 75-100% | Staff |
+
+**The accuracy figure leaves the branch card.** This partly reverts QUIZ-128,
+which shipped on 2026-08-30. The `answered_questions.correct` column stays,
+because QUIZ-079 requeues wrong answers from it, but the track stops reporting
+how often a player is correct. A rate on a roadmap card stops being feedback and
+becomes a label on a person.
+
+**This is what makes QUIZ-153 safe.** A random draw has no stall point, so
+`player_tier` stops meaning anything on a branch. Doing this first means the
+draw can change without every branch rating going quietly wrong.
+
+**Value alone:** two players at one tier stop reading as the same player.
+
+**Acceptance Criteria:**
+- A branch rung is derived from progress as a quarter of that branch's threshold
+- The threshold is computed from the bank's top-tier MMR, not written per branch
+- The four rung names match the ones the statistics screen already uses
+- A branch where the player has met no questions reads "Not started", not Junior
+- Zero progress after a poor sitting is distinguishable from "Not started"
+- The accuracy figure no longer appears on the branch card
+- `answered_questions.correct` still drives the QUIZ-079 requeue
+
+**Shipped:** 2026-09-05. `branchRating` takes progress, a threshold and whether
+the player ever started, and answers the quarter of the threshold the progress
+falls in. It no longer reads `player_tier` and no longer carries a tier or an
+accuracy.
+
+`thresholdFor` is six times the bank's top-tier MMR.
+`player-questioner.js:topTierMmrFor` finds that by taking the maximum MMR across
+the whole bank rather than reading the field named `extreme`, so it does not
+depend on a private property keeping its name. It is cached per questioner
+type, because building a bank means constructing every Question in it.
+
+**"Not started" is a separate state from zero.** It is driven by
+`accuracyFor(...).answered > 0`, which is whether the player was ever asked a
+question here. A player who opened a branch and answered badly sits at the floor
+on the bottom rung; a player who never tried is not on the ladder. Tests pin
+both.
+
+A bank whose threshold cannot be worked out rates as not started rather than as
+Junior: an unreadable bank is not evidence about the player.
+
+`answered_questions.correct` is untouched and still drives the QUIZ-079 requeue.
+`accuracyOf` is kept for the results screen, which still reports one sitting's
+own accuracy.
+
+345 domain, 298 server and 782 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-152 · Complete a branch, and score the role from progress
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-151
+
+A branch has no finished state, which is the question the roadmap framing
+invites. A branch is complete once its progress has ever reached its threshold.
+
+**Completion is permanent.** Progress is live and can fall, because a recycled
+question answered wrong subtracts what it once added. Completion does not fall
+with it: a branch that has ever reached the threshold stays complete. Nothing a
+player earned is taken away.
+
+Nothing is gated. An incomplete branch is startable, a complete branch is
+startable, and a branch whose dependencies are untouched is startable.
+`dependsOn` stays advice.
+
+**The role score changes with it.** `trackRating` reports the mean rung as a
+percentage, which now moves in 25% steps because rungs are quarters. Summing
+progress across branches and dividing by the summed thresholds reports the same
+thing at the resolution the data actually has. Unbuilt branches stay out of both
+sums, as they do today. The coverage line QUIZ-122 insists on becomes "4 of 13
+complete", which is the number a player on a roadmap wants.
+
+**Value alone:** a player can tell which branches are behind them, and the track
+says how many of thirteen are done.
+
+**Acceptance Criteria:**
+- A branch reads as complete once its progress has ever reached its threshold
+- Completion survives progress falling afterwards
+- The role score is summed progress over summed thresholds, excluding unbuilt branches from both
+- The track header reports how many branches are complete
+- Complete is distinguishable without relying on colour alone
+- An incomplete branch and a complete branch are both startable
+
+**Shipped:** 2026-09-05. `recordOutcome` stamps `completed_at` the first time
+progress reaches the branch threshold, and `markComplete` only writes where the
+stamp is null, so completion is set once and never moved. Progress is live and
+may fall afterwards; the branch stays finished, and a domain test covers a
+finished branch whose progress has since fallen to zero.
+
+`trackRating` now takes progress, threshold and completion per branch and
+answers summed progress over summed thresholds. It replaces the mean rung,
+which moved in 25% steps because rungs are quarters and so reported a coarser
+figure than the data holds. The score is capped at 100, because progress keeps
+rising after a branch is finished.
+
+**The denominator takes its threshold from the bank, not from the rating.** An
+unstarted branch rates as `UNPLAYED`, whose threshold is zero, and using that
+would drop the branch out of the denominator and flatter the score. This was
+wrong on the first pass and is now covered.
+
+The header reports "4 of 13 branches complete" in place of "attempted", which is
+the number a player on a roadmap wants and still guards QUIZ-122's point.
+
+Complete is stated in the word "Complete" on a chip, not by border colour alone.
+A finished branch keeps its start button.
+
+348 domain, 299 server and 785 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-153 · Draw a branch sitting at random across the four tiers
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-151
+
+Both formats are `TieredQuestioner` today, so a branch sitting is an adaptive
+climb: it starts easy, moves up on two consecutive correct answers and down on
+three consecutive wrong ones. It measures where a player stops rather than what
+they know across the spread, and a player who opens with two wrong answers may
+never be shown a hard question at all.
+
+The two formats should differ:
+
+- **The role test keeps the current format.** The adaptive climb is what gives
+  its Junior-to-Staff result a meaning, and it stays on `TieredQuestioner`.
+- **A branch draws at random across the four tiers**, so one sitting samples the
+  whole bank rather than one rung of it. Scored net, a hard question answered
+  right is worth more than an easy one and a hard question answered wrong costs
+  more, which is what stops a random draw from being a lottery.
+
+**Take this after QUIZ-151.** While the rung is read from `player_tier`, a
+random draw makes the stored tier meaningless and every branch rating wrong,
+with nothing failing.
+
+`player_tier` survives this, for the role test alone. A branch no longer resumes
+at a stored tier, because a random draw has nowhere to resume to. QUIZ-154 is
+the reason the role test's own resume does not currently work.
+
+**Value alone:** a branch sitting measures a spread instead of a stall.
+
+**Acceptance Criteria:**
+- A branch sitting draws from all four tiers, independent of previous answers
+- The role test still climbs and drops as it does today
+- A branch sitting no longer resumes at a stored tier; the role test still does
+- Both questioners satisfy `IQuestioner`, and `questioner-factory` picks by type
+- QUIZ-079's requeued wrong answers still come before unseen questions
+- A tier that runs out does not blank the question, as `poolToDrawFrom` guards today
+- The statistics screen still reports which tier each question came from
+
+**Shipped:** 2026-09-05. `TieredQuestioner.drawEveryTierAtRandom()` turns the
+climb off for one sitting: `poolToDrawFrom` picks among the stocked tiers,
+`onAnswerResult` stops moving the rung, and `resumeAt` becomes a no-op.
+`questionerForPlayer` calls it, so every single-bank sitting samples the bank;
+`roleTrackForPlayer` does not, so the role test still climbs.
+
+**A flag rather than a subclass.** Every bank is already a subclass of
+`TieredQuestioner`, so a second hierarchy would have meant fourteen more
+classes for one behaviour.
+
+**A regression the tests caught.** The first version broke QUIZ-079: a
+requeued question sits in the tier it came from, and a uniform pick stepped over
+that tier and left the second attempt to chance. The draw now narrows to the
+tiers holding a requeued question when there are any, so the requeue stays a
+promise. `requeue.test.js` failed on this and passes now.
+
+**QUIZ-075 narrows to the role test.** A branch has nowhere to resume to. The
+tier is still recorded, and `returning-player.test.js` still covers that; it now
+also covers a branch sitting meeting more than one tier and ignoring a stored
+one. QUIZ-154 tracks the role test being unable to read its own tier back.
+
+An empty tier is out of the draw, so a spent tier cannot blank a question, and a
+wholly spent bank still answers the empty tuple as before.
+
+357 domain, 300 server and 785 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-154 · The role test writes a tier it can never read back
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05,
+while deciding whether `player_tier` survives the rework
+
+`recordTier` in `server/src/app.js:182` writes through `sourceTypeFor`, which
+answers `game.getCurrentQuestionerType()` before the session's own type. On a
+role-test sitting that is the branch the last question came from, so the row
+lands under `databases` or `dsa`.
+
+`app.js:280` reads the tier back with the sitting's own type, which for a role
+test is `backend-developer`. No row is ever written under that key, so
+`tierFor` answers null and the role test starts at easy every time. QUIZ-075
+promised a returning player their climb, and the role test never had it.
+
+There is a second effect. The role test holds one difficulty for the whole
+sitting, and writing it under a branch overwrites that branch's own reached
+tier with a number that came from a different quiz.
+
+**This is worth fixing now rather than later.** The E13 rework removes every
+other reader of `player_tier`: progress replaces the rung, and the cohort
+distribution is deleted. Resuming the role test becomes the table's only
+remaining purpose, and it is the one thing that does not work.
+
+**Value alone:** a returning player resumes the role test where they left off,
+which is what QUIZ-075 already claims.
+
+**Acceptance Criteria:**
+- A role-test sitting records its tier under the track's own questioner type
+- A second role test starts at the tier the first one reached
+- A branch's stored tier is not overwritten by a role-test sitting
+- A branch sitting still records and resumes as it does today
+- A server test covers a role test followed by a second role test
+
+**Shipped:** 2026-09-05. `recordTier` files the tier under
+`session.questionerType` rather than `sourceTypeFor(session)`. A tier is a
+property of the climb, and the role test holds one climb across thirteen banks.
+Which questions were seen and what they were worth still key on the branch
+through `sourceTypeFor`, so QUIZ-133 is unchanged.
+
+Four tests replace the one that asserted the old behaviour: the tier lands under
+the track, no branch tier is written by a role sitting, a first role test starts
+at easy, and a second starts where the first reached. The last is deterministic
+because one answer cannot move the rung — the climb needs two consecutive
+correct or three consecutive wrong.
+
+**This fix exposed a defect in QUIZ-153, shipped an hour earlier.**
+`roleTrackForPlayer` builds its thirteen branch questioners through
+`questionerForPlayer`, which QUIZ-153 had made turn the random draw on. Those
+branches ignored `resumeAt`, so the role test's own climb was broken and the
+comment claiming otherwise was wrong. The random draw now happens in `app.js`,
+where the two formats actually part, and the branch questioners the role test
+composes keep climbing. The resume test is what caught it.
+
+**One criterion is now inaccurate rather than unmet.** It reads "a branch
+sitting still records and resumes as it does today"; QUIZ-153 removed resume
+from branches on purpose. A branch still records its tier, and resuming is now
+the role test's alone.
+
+357 domain, 303 server and 785 frontend tests pass.
+
+---
+
+### QUIZ-155 · Recycle an exhausted branch instead of stranding the player
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-152
+
+Most banks hold forty questions, a sitting needs ten, and `exhausted` fires in
+`player-questioner.js` when fewer than ten unseen questions remain. The server
+then refuses to start and answers `bankExhausted`.
+
+Under net progress that becomes a dead end. Completion needs roughly 51% to 66%
+accuracy depending on the bank, because each sitting subtracts about as much as
+it adds below that line. A player under it meets every question, stalls below
+the threshold, and is left with a card that will not start and no way forward.
+
+**An exhausted branch recycles its whole bank.** Recycling grants nothing on its
+own: a question contributes once, by its latest outcome, so meeting it again can
+only flip a sign. There is nothing to farm and the ceiling stays the bank total.
+
+The whole bank recycles rather than only the failed questions. Recycling only
+the failures cannot fill a sitting once few failures remain, and that ties the
+feature to arithmetic that stops holding when a bank or a threshold changes.
+
+The cost is accepted deliberately: a recycled question answered wrong lowers
+progress by twice its MMR. Progress is live, so the card shows it, and the floor
+at zero stops it running away. Completion already reached is not lost.
+
+**Value alone:** no player is stranded on a branch they cannot finish.
+
+**Acceptance Criteria:**
+- An exhausted branch offers a sitting again, drawn from the whole bank
+- A recycled question answered wrong lowers progress by twice its `mmr`
+- Progress still floors at zero
+- Completion already reached is not lost by a poor recycled sitting
+- The player is told the branch has recycled rather than meeting repeats unexplained
+- `bankExhausted` no longer strands a player on a built branch
+
+**Shipped:** 2026-09-05. A spent branch is rebuilt with an empty answered set
+and started, rather than refused. The response carries `recycled: true`.
+
+Recycling grants nothing on its own, which is what makes the whole bank safe to
+re-offer: a question contributes once, by its latest outcome, so meeting it
+again can only flip a sign. A recycled question answered wrong lowers progress
+by twice its MMR and the floor at zero still holds, both covered in
+`branch-progress.test.js`. Completion is stored separately and is not lost.
+
+**A drafted selection still refuses.** `tooFewQuestions` is a bad pick and not a
+spent bank, so the player is still asked to choose again. The role test also
+still refuses: it draws from thirteen banks, and exhausting all of them is a
+different condition from a branch running out.
+
+**The notice travels with the sitting.** The page that starts a sitting is
+replaced the moment it begins, so a banner there would never be read. The notice
+is emitted with `gameCreated`, held by `GamePage`, and shown above the sitting as
+a dismissible `role="status"` line. It is not an error: the sitting started.
+
+357 domain, 304 server and 786 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-156 · Stop comparing players to each other
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+
+Two features rank a player against other players. QUIZ-123 puts "Ahead of 75% of
+players" on a branch card, and QUIZ-077 puts the same comparison on the results
+screen through `CohortRank.vue`. Both go. A player is measured against the
+threshold of the branch, never against the people who sat it.
+
+**The branch chip barely worked anyway.** `app.js:453` ranks one of five rungs
+against a histogram of rungs, and `cohortRank` deliberately does not count ties.
+With five buckets almost everyone ties, so the percentile collapsed to zero and
+the card read "Ahead of 0% of players". Commit `391d3c9` hid that. It did not
+fix why it happened, and this ticket removes the cause.
+
+The correct-answer count stays on the results screen. It describes one sitting
+that just ended rather than labelling a person, and a player needs it to make
+sense of the explanations QUIZ-079 shows.
+
+`score_histogram` stops being written. The table itself waits for QUIZ-157.
+
+**Value alone:** the product stops making a claim about a player relative to
+other people, which is a claim it never set out to make.
+
+**Acceptance Criteria:**
+- The branch card shows no percentile
+- The results screen shows no percentile, and keeps the correct-answer count
+- `cohortRank`, `levelHistogram` and `CohortRank.vue` are deleted with their tests
+- Nothing writes to `score_histogram`
+- The `/api/track` payload no longer carries a cohort for a branch
+
+**Shipped:** 2026-09-05. Deleted `domain/src/cohort-rank.ts`, `levelHistogram`
+in `branch-rating.ts`, `server/src/score-histogram.js`,
+`frontend/src/components/CohortRank.vue` and their tests. `app.js` no longer
+records a score to the histogram, no longer reads `distributionsFor`, and
+neither `/api/track` nor `/api/statistics` carries a cohort.
+
+`server/src/domain/dist/cohort-rank.js` was deleted by hand. `tsc` does not
+remove the output of a source file that no longer exists, so the stale copy
+would have kept resolving.
+
+The correct-answer count stays on the results screen, as decided: it describes
+one sitting rather than labelling a person.
+
+`score_histogram` is now unwritten and unread. The table waits for QUIZ-157.
+
+334 domain, 273 server and 777 frontend tests pass, and the frontend build is
+clean.
+
+---
+
+### QUIZ-157 · Drop the unused score_histogram table
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
+**Depends on:** QUIZ-156, QUIZ-142
+
+After QUIZ-156 nothing reads or writes `score_histogram`, and migration 005
+leaves a table behind that describes a feature the product no longer has.
+
+It is a separate ticket because dropping a table is the one irreversible step in
+that change. The rows are anonymous counters, so an unused table costs nothing
+while it waits, and QUIZ-142 is a fresh lesson in what a schema change nobody
+applied does to this app.
+
+**Value alone:** the schema stops describing a feature that was removed.
+
+**Acceptance Criteria:**
+- A migration drops `score_histogram`
+- The migration is verified as applied against a real database, not only written
+- No code references the table
+
+**Landed 2026-09-05, and still open.** `009_drop_score_histogram.sql` is
+written, and `score_histogram` is out of `schema-check.js` because nothing reads
+or writes it since QUIZ-156. The table itself is still there.
+
+**Decision 2026-09-05: not yet.** Asked directly, the owner applied 008 alone
+and left this one. Dropping the table is the only irreversible step in removing
+the comparison, and an unused table costs nothing while it waits. The trigger is
+simply wanting the schema to stop describing a removed feature.
+
+`npm run migrate -- 009` applies it on its own; the runner takes a name prefix
+for exactly this reason, and says out loud when a selected migration drops data.
+The rows are anonymous counters, so what is lost is the distribution the removed
+comparison was built on and nothing that identifies anybody.
+
+304 server tests pass.
+
+---
+
 ## E14 — Accounts
 
 A player is a GUID in `frontend/src/player-identity.ts` and nothing else. It
@@ -5372,7 +6049,7 @@ instead of being told the server is broken.
 ---
 
 ### QUIZ-142 · An unapplied migration loses data silently
-**Type:** Tech Debt | **Priority:** P1
+**Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
 **Discovered by:** QUIZ-110's column being absent from Neon on 2026-08-31, found
 only by querying `information_schema` while checking something else
 
@@ -5400,6 +6077,34 @@ quietly dropping every write.
 - The check names the migration to run, not just the column
 - The decision between "warn" and "refuse to boot" is recorded in this ticket
 - `npm run migrate` in the deploy path is considered, and either adopted or rejected with a reason
+
+**Shipped:** 2026-09-05. `server/src/schema-check.js` holds what the code
+expects the database to hold, keyed to the migration that puts it there.
+`app.js` calls it once at boot, unawaited, and logs one line naming the missing
+columns, the migrations to run, and the consequence of not running them.
+
+**Decision: warn, do not refuse to boot.** A sitting does not need the database.
+`createResultsRepository` answers an in-memory store when `DATABASE_URL` is
+absent, and every quiz plays through without one. Refusing to boot would turn a
+durability fault into a total outage. What went wrong on 2026-08-31 was never
+that the app kept serving; it was that nothing said anything.
+
+**Decision: `npm run migrate` is rejected in the deploy path.** The runner
+already exists at `server/scripts/migrate.mjs`, it is idempotent, and it is not
+wired into a build. It stays manual. Every preview branch deploys against the
+same Neon database, so a build-time migration would let any branch apply DDL to
+shared data, including a branch that is later abandoned. The boot check buys the
+safety without buying that. The rule is to run `npm run migrate` by hand before
+deploying a schema change, and the check is what catches a forgotten one.
+
+**The expected-column list is written by hand, not parsed from the migration
+files.** A parser would keep itself in step with the SQL automatically, and
+would therefore agree with a migration that was never run. That is the exact
+failure being guarded against.
+
+The fallback is unchanged: a transient failure still falls back per call, and an
+unreachable database reports no drift rather than reporting one it never managed
+to look for. 292 server tests pass, 10 of them new.
 
 ---
 
@@ -5673,6 +6378,19 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-139 | Decide whether anything about a user is stored locally | E14 Accounts | P3 | Yes       |
 | QUIZ-140 | A NUL byte stands in for a space in `answered-questions.js` | E2 Tech Debt | P3 | Yes       |
 | QUIZ-141 | A rejected session reads as "failed to load the track" | E1 Bug Fixes | P2 | No        |
-| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
+| QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | Yes       |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
+| QUIZ-145 | A branch card promises a hit target it does not have | E6 Candidate Experience | P3 | No        |
+| QUIZ-146 | The spine draws a ladder over a dependency graph | E13 Role Tracks | P3 | Yes       |
+| QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
+| QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
+| QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
+| QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
+| QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
+| QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
+| QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | Yes       |
+| QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | Yes       |
+| QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | Yes       |
+| QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
+| QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |

@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const { join } = require('node:path');
 const { gzipSync, gunzipSync } = require('node:zlib');
 
-const { QuestionerFactory } = require('./domain/dist/questioner-factory');
+const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
 const { questionKey } = require('./question-key');
 
 const DIST = join(__dirname, 'domain/dist');
@@ -15,12 +15,16 @@ const SKIPPED_MODULES = new Set(['index.js', 'game-runner.js']);
  * stores the name and the own fields, so restoring only has to put the
  * prototype back. Built by scanning the built domain rather than by a hand
  * written list, so a new questioner needs no edit here.
+ *
+ * The walk is recursive, because the questioners live in their own directory.
+ * A flat scan finds none of them, and a session then restores every questioner
+ * as a plain object with no prototype.
  */
 const CLASSES = buildClassRegistry();
 
 function buildClassRegistry() {
     const registry = {};
-    for (const file of fs.readdirSync(DIST)) {
+    for (const file of fs.readdirSync(DIST, { recursive: true })) {
         if (!file.endsWith('.js') || SKIPPED_MODULES.has(file)) continue;
         for (const exported of Object.values(require(join(DIST, file)))) {
             if (typeof exported === 'function' && exported.prototype) {

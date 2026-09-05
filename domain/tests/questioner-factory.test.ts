@@ -1,25 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { QuestionerFactory } from '../src/questioner-factory.js';
-import { Questioner } from '../src/questioner.js';
-import { MBTIQuestioner } from '../src/mbti-questioner.js';
-import { SystemDesignQuestioner } from '../src/system-design-questioner.js';
-import { DevOpsQuestioner } from '../src/devops-questioner.js';
-import { AgileQuestioner } from '../src/agile-questioner.js';
-import { SecurityQuestioner } from '../src/security-questioner.js';
-import { DSAQuestioner } from '../src/dsa-questioner.js';
+import { QuestionerFactory } from '../src/questioners/questioner-factory.js';
+import { Questioner } from '../src/questioners/questioner.js';
+import { MBTIQuestioner } from '../src/questioners/mbti-questioner.js';
+import { SystemDesignQuestioner } from '../src/questioners/system-design-questioner.js';
+import { DevOpsQuestioner } from '../src/questioners/devops-questioner.js';
+import { AgileQuestioner } from '../src/questioners/agile-questioner.js';
+import { SecurityQuestioner } from '../src/questioners/security-questioner.js';
+import { DSAQuestioner } from '../src/questioners/dsa-questioner.js';
 
-import { FrontendQuestioner } from '../src/frontend-questioner.js';
-import { CodeQualityQuestioner } from '../src/code-quality-questioner.js';
-import { CleanCodeBookQuestioner } from '../src/clean-code-book-questioner.js';
-import { SoftwareTestingQuestioner } from '../src/software-testing-questioner.js';
-import { WorkStyleQuestioner } from '../src/work-style-questioner.js';
-import { LeadershipQuestioner } from '../src/leadership-questioner.js';
-import { FolkloreQuestioner } from '../src/folklore-questioner.js';
-import { GradeTheClaimQuestioner } from '../src/grade-the-claim-questioner.js';
-import { DatabasesQuestioner } from '../src/databases-questioner.js';
-import { ApiDesignQuestioner } from '../src/api-design-questioner.js';
-import { ConcurrencyQuestioner } from '../src/concurrency-questioner.js';
-import { ObservabilityQuestioner } from '../src/observability-questioner.js';
+import { FrontendQuestioner } from '../src/questioners/frontend-questioner.js';
+import { CodeQualityQuestioner } from '../src/questioners/code-quality-questioner.js';
+import { CleanCodeBookQuestioner } from '../src/questioners/clean-code-book-questioner.js';
+import { SoftwareTestingQuestioner } from '../src/questioners/software-testing-questioner.js';
+import { WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
+import { LeadershipQuestioner } from '../src/questioners/leadership-questioner.js';
+import { FolkloreQuestioner } from '../src/questioners/folklore-questioner.js';
+import { GradeTheClaimQuestioner } from '../src/questioners/grade-the-claim-questioner.js';
+import { DatabasesQuestioner } from '../src/questioners/databases-questioner.js';
+import { ApiDesignQuestioner } from '../src/questioners/api-design-questioner.js';
+import { ConcurrencyQuestioner } from '../src/questioners/concurrency-questioner.js';
+import { ObservabilityQuestioner } from '../src/questioners/observability-questioner.js';
 
 describe('QuestionerFactory', () => {
     it('creates a Questioner for developer type', () => {

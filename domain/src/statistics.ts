@@ -7,6 +7,15 @@ export interface QuestionAttempt {
     tags: string[];
     correct: boolean;
     mmrChange: number;
+    /**
+     * What the question itself is worth, before any penalty rule. QUIZ-149.
+     *
+     * `mmrChange` is the movement in the player's own MMR, which halves a
+     * penalty and prorates partial credit. The branch progress in E13 needs the
+     * question's face value instead, so it is recorded rather than inferred
+     * back out of `mmrChange` through a formula that can change.
+     */
+    questionMmr: number;
 }
 
 export interface TagPerformance {
@@ -31,14 +40,16 @@ export class Statistics {
         category: string, // Can be difficulty level or MBTI dimension
         tags: string[],
         correct: boolean,
-        mmrChange: number
+        mmrChange: number,
+        questionMmr: number = Math.abs(mmrChange)
     ): void {
         this.attempts.push({
             question,
             category,
             tags,
             correct,
-            mmrChange
+            mmrChange,
+            questionMmr
         });
     }
 
@@ -148,6 +159,27 @@ export class Statistics {
 
     public getTotalMmrGained(): number {
         return this.attempts.reduce((sum, attempt) => sum + attempt.mmrChange, 0);
+    }
+
+    /**
+     * What this sitting is worth on a branch. QUIZ-149.
+     *
+     * A correct answer adds the question's own MMR and a wrong answer subtracts
+     * it, at face value both ways. This is not `getTotalMmrGained`, which
+     * reports the movement in the player's MMR and halves a penalty.
+     *
+     * Net because every tiered question offers four answers. Counting only the
+     * correct ones puts a quarter of a bank inside guessing range, which is
+     * more than most branch thresholds ask for.
+     *
+     * One sitting may be negative. The floor at zero belongs to stored
+     * progress, not to a single sitting.
+     */
+    public getNetMmr(): number {
+        return this.attempts.reduce(
+            (sum, attempt) => sum + (attempt.correct ? attempt.questionMmr : -attempt.questionMmr),
+            0
+        );
     }
 
     public reset(): void {

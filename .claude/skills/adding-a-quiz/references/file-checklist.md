@@ -29,8 +29,8 @@ domain/src/<topic>_questions/<tier-1>.ts      10 questions
 domain/src/<topic>_questions/<tier-2>.ts      10 questions
 domain/src/<topic>_questions/<tier-3>.ts      10 questions
 domain/src/<topic>_questions/<tier-4>.ts      10 questions
-domain/src/<topic>-questioner.ts              extends TieredQuestioner
-domain/src/questioner-factory.ts              one `if` line + one import
+domain/src/questioners/<topic>-questioner.ts   extends TieredQuestioner
+domain/src/questioners/questioner-factory.ts   one `if` line + one import
 domain/tests/questioner-factory.test.ts       one case for the new type
 ```
 
@@ -47,7 +47,7 @@ source, and `94e6f3e` shows a registration commit carrying only
 
 ### The questioner
 
-`domain/src/dsa-questioner.ts` is the shortest complete example: four imports,
+`domain/src/questioners/dsa-questioner.ts` is the shortest complete example: four imports,
 one `super()` call, four category labels. The four tier names are per-topic
 (`architect/principal/staff/distinguished`, `rookie/sre/platform/staff`,
 `team_member/scrum_master/agile_coach/enterprise_coach`), and they show in the

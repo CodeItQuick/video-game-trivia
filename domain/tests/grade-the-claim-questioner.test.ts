@@ -4,7 +4,7 @@ import {
     gradeQuestions,
     creditFor,
     GRADE_LADDER,
-} from '../src/grade-the-claim-questioner.js';
+} from '../src/questioners/grade-the-claim-questioner.js';
 
 /**
  * QUIZ-081. One claim, and the player says how well the evidence supports it.

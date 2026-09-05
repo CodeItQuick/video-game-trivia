@@ -1,4 +1,4 @@
-import { TieredQuestioner, RawQuestion } from '../../src/tiered-questioner.js';
+import { TieredQuestioner, RawQuestion } from '../../src/questioners/tiered-questioner.js';
 
 /**
  * Reaching the parts of `TieredQuestioner` a test needs to see.
@@ -9,7 +9,7 @@ import { TieredQuestioner, RawQuestion } from '../../src/tiered-questioner.js';
  * to read it — the alternative is drawing hundreds of questions and hoping
  * every row comes up.
  */
-class OpenTieredQuestioner extends TieredQuestioner {
+export class OpenTieredQuestioner extends TieredQuestioner {
     public orderings(): number[][] {
         return this.randIdx;
     }

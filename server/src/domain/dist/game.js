@@ -46,7 +46,7 @@ class Game {
         const mmrChange = currentPlayer.mmr - mmrBefore;
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), false, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), false, mmrChange, this.currentQuestionMmr);
         }
         this.console.log(this._displayMessages.displayPenaltyMessage(currentPlayer.name, currentPlayer.mmr, this.questioner.getCurrentCategory()));
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
@@ -68,7 +68,7 @@ class Game {
         const mmrChange = currentPlayer.mmr - mmrBefore;
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange, this.currentQuestionMmr);
         }
         this.console.log(`${currentPlayer.name} earned ${partialMmr} MMR (${creditPercentage * 100}% credit). Total MMR: ${currentPlayer.mmr}`);
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);
@@ -87,7 +87,7 @@ class Game {
         const mmrChange = currentPlayer.mmr - mmrBefore;
         const currentQuestion = this.questioner.getCurrentQuestion();
         if (currentQuestion) {
-            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange);
+            this.statistics.recordAttempt(currentQuestion.message(), this.questioner.getCurrentCategory(), currentQuestion.tags(), true, mmrChange, this.currentQuestionMmr);
         }
         this.console.log(this._displayMessages.displayRewardPlayer(currentPlayer.name, currentPlayer.correctAnswers, currentPlayer.totalQuestionsAnswered, currentPlayer.mmr));
         const r = this.questioner.onAnswerResult(currentPlayer.consecutiveCorrect, currentPlayer.consecutiveWrong);

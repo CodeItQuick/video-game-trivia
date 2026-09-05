@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { LeadershipQuestioner } from '../src/leadership-questioner.js';
+import { LeadershipQuestioner } from '../src/questioners/leadership-questioner.js';
 import { MOSTLY_AGREE, MOSTLY_DISAGREE, questionsPerDimension, questionsPerPole, sitting, sittingFavouringSecondPoles } from "./support/leadership.js";
 
 

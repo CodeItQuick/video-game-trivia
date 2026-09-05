@@ -4,7 +4,7 @@ import {DisplayMessages} from "./displayMessages.js";
 import {Player} from "./player.js";
 import {Question} from "./question.js";
 import {Statistics} from "./statistics.js";
-import {IQuestioner} from "./questioner-interface.js";
+import {IQuestioner} from "./questioners/questioner-interface.js";
 import {PracticeCitation} from "./generated/practice-citations.js";
 
 /**
@@ -65,7 +65,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 false,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 
@@ -102,7 +103,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 true,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 
@@ -132,7 +134,8 @@ export class Game {
                 this.questioner.getCurrentCategory(),
                 currentQuestion.tags(),
                 true,
-                mmrChange
+                mmrChange,
+                this.currentQuestionMmr
             );
         }
 

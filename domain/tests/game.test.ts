@@ -3,10 +3,10 @@ import {GameRunner} from '../src/game-runner.js';
 import {Game} from "../src/game.js";
 import {ConsoleWrapper} from "../src/consoleWrapper.js";
 import {Question} from "../src/question";
-import {Questioner} from "../src/questioner";
-import {MBTIQuestioner} from "../src/mbti-questioner.js";
-import {WorkStyleQuestioner} from "../src/work-style-questioner.js";
-import {TieredQuestioner} from "../src/tiered-questioner.js";
+import {Questioner} from "../src/questioners/questioner";
+import {MBTIQuestioner} from "../src/questioners/mbti-questioner.js";
+import {WorkStyleQuestioner} from "../src/questioners/work-style-questioner.js";
+import {TieredQuestioner} from "../src/questioners/tiered-questioner.js";
 import seniorTesterQuestions from "../src/software_testing_questions/senior_tester.js";
 import {
     answerCorrectly,

@@ -1,0 +1,177 @@
+import { describe, it, expect } from 'vitest';
+import { createRequire } from 'module';
+
+const require = createRequire(import.meta.url);
+const {
+    progressDelta,
+    InMemoryBranchProgress,
+    PostgresBranchProgress
+} = require('../src/branch-progress');
+
+// Resolves to a host the driver rejects before it opens a socket, so an
+// unreachable database costs the suite no network wait.
+const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
+
+const progressWithoutADatabase = () =>
+    new PostgresBranchProgress({ connectionString: UNREACHABLE, logger: { error: () => {} } });
+
+describe('progressDelta', () => {
+    it('adds what a question is worth the first time it is answered right', () => {
+        expect(progressDelta({ correct: true, previous: null, questionMmr: 400 })).toBe(400);
+    });
+
+    it('subtracts what a question is worth the first time it is answered wrong', () => {
+        expect(progressDelta({ correct: false, previous: null, questionMmr: 400 })).toBe(-400);
+    });
+
+    // QUIZ-079 shows an explanation after a wrong answer and brings the question
+    // back. The doubled swing is what makes reading that explanation worth
+    // something: the penalty comes back as well as the credit.
+    it('is worth twice the question when a wrong answer becomes right', () => {
+        expect(progressDelta({ correct: true, previous: false, questionMmr: 300 })).toBe(600);
+    });
+
+    it('costs twice the question when a right answer becomes wrong', () => {
+        expect(progressDelta({ correct: false, previous: true, questionMmr: 300 })).toBe(-600);
+    });
+
+    // A question counts once, by its latest outcome, so meeting it again after a
+    // recycle and answering the same way must not pay twice.
+    it('is worth nothing when the outcome does not change', () => {
+        expect(progressDelta({ correct: true, previous: true, questionMmr: 300 })).toBe(0);
+        expect(progressDelta({ correct: false, previous: false, questionMmr: 300 })).toBe(0);
+    });
+
+    it('treats an undefined previous outcome as never graded', () => {
+        expect(progressDelta({ correct: true, previous: undefined, questionMmr: 250 })).toBe(250);
+    });
+});
+
+describe('InMemoryBranchProgress', () => {
+    it('starts a branch at zero rather than at nothing', async () => {
+        expect(await new InMemoryBranchProgress().progressFor('nobody', 'dsa')).toBe(0);
+    });
+
+    it('accumulates across sittings', async () => {
+        const store = new InMemoryBranchProgress();
+
+        await store.add('player-1', 'dsa', 400);
+        await store.add('player-1', 'dsa', 300);
+
+        expect(await store.progressFor('player-1', 'dsa')).toBe(700);
+    });
+
+    it('never falls below zero, so effort always shows from the floor', async () => {
+        const store = new InMemoryBranchProgress();
+
+        await store.add('player-1', 'dsa', 100);
+        await store.add('player-1', 'dsa', -900);
+
+        expect(await store.progressFor('player-1', 'dsa')).toBe(0);
+
+        await store.add('player-1', 'dsa', 250);
+        expect(await store.progressFor('player-1', 'dsa')).toBe(250);
+    });
+
+    it('keeps one branch out of another branch', async () => {
+        const store = new InMemoryBranchProgress();
+
+        await store.add('player-1', 'dsa', 400);
+
+        expect(await store.progressFor('player-1', 'security')).toBe(0);
+    });
+
+    it('keeps one player out of another player\'s progress', async () => {
+        const store = new InMemoryBranchProgress();
+
+        await store.add('player-1', 'dsa', 400);
+
+        expect(await store.progressFor('player-2', 'dsa')).toBe(0);
+    });
+
+    it('reads many branches at once, answering zero for the untouched ones', async () => {
+        const store = new InMemoryBranchProgress();
+        await store.add('player-1', 'dsa', 400);
+
+        expect(await store.progressesFor('player-1', ['dsa', 'security'])).toEqual({
+            dsa: { progress: 400, complete: false },
+            security: { progress: 0, complete: false }
+        });
+    });
+
+    // Progress is live and may fall after a branch is finished. Completion does
+    // not fall with it.
+    it('keeps a branch complete after progress falls back below the threshold', async () => {
+        const store = new InMemoryBranchProgress();
+        await store.add('player-1', 'dsa', 2400);
+        await store.markComplete('player-1', 'dsa');
+
+        await store.add('player-1', 'dsa', -2400);
+
+        const read = await store.progressesFor('player-1', ['dsa']);
+        expect(read.dsa).toEqual({ progress: 0, complete: true });
+    });
+
+    it('forgets everything a player earned', async () => {
+        const store = new InMemoryBranchProgress();
+        await store.add('gone', 'dsa', 400);
+        await store.markComplete('gone', 'dsa');
+
+        await store.forget('gone');
+
+        expect(await store.progressesFor('gone', ['dsa'])).toEqual({
+            dsa: { progress: 0, complete: false }
+        });
+    });
+
+    it('moves a browser\'s progress onto an account', async () => {
+        const store = new InMemoryBranchProgress();
+        await store.add('browser', 'dsa', 400);
+        await store.markComplete('browser', 'dsa');
+
+        await store.reassign('browser', 'account');
+
+        expect(await store.progressesFor('account', ['dsa'])).toEqual({
+            dsa: { progress: 400, complete: true }
+        });
+        expect(await store.progressFor('browser', 'dsa')).toBe(0);
+    });
+
+    it('leaves a branch the account already earned on alone', async () => {
+        const store = new InMemoryBranchProgress();
+        await store.add('account', 'dsa', 1000);
+        await store.add('browser', 'dsa', 400);
+
+        await store.reassign('browser', 'account');
+
+        expect(await store.progressFor('account', 'dsa')).toBe(1000);
+        expect(await store.progressFor('browser', 'dsa')).toBe(0);
+    });
+});
+
+describe('PostgresBranchProgress', () => {
+    it('answers zero rather than a figure built on half the data', async () => {
+        expect(await progressWithoutADatabase().progressFor('player-1', 'dsa')).toBe(0);
+    });
+
+    it('answers zero for every branch when a batch read cannot run', async () => {
+        const read = await progressWithoutADatabase().progressesFor('player-1', ['dsa', 'security']);
+
+        expect(read).toEqual({
+            dsa: { progress: 0, complete: false },
+            security: { progress: 0, complete: false }
+        });
+    });
+
+    it('asks nothing when the caller asks about no branches', async () => {
+        expect(await progressWithoutADatabase().progressesFor('player-1', [])).toEqual({});
+    });
+
+    // The sitting must survive a database that is down, which is what the
+    // fallback is for. It costs durability and never the sitting.
+    it('keeps the sitting alive by falling back to memory on a failed write', async () => {
+        const store = progressWithoutADatabase();
+
+        expect(await store.add('player-1', 'dsa', 400)).toBe(400);
+    });
+});

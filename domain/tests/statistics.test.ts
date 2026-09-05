@@ -5,13 +5,17 @@ import { Statistics } from '../src/statistics.js';
 // site, so each test names only the field it is about.
 const record = (
     statistics: Statistics,
-    over: { question?: string; category?: string; tags?: string[]; correct?: boolean; mmrChange?: number } = {},
+    over: {
+        question?: string; category?: string; tags?: string[];
+        correct?: boolean; mmrChange?: number; questionMmr?: number;
+    } = {},
 ) => statistics.recordAttempt(
     over.question ?? 'A question',
     over.category ?? 'junior',
     over.tags ?? [],
     over.correct ?? true,
     over.mmrChange ?? 0,
+    over.questionMmr ?? 0,
 );
 
 describe('Statistics', () => {
@@ -29,12 +33,12 @@ describe('Statistics', () => {
 
         record(statistics, {
             question: 'What is a seam?', category: 'senior',
-            tags: ['legacy'], correct: false, mmrChange: -25,
+            tags: ['legacy'], correct: false, mmrChange: -25, questionMmr: 50,
         });
 
         expect(statistics.getAttempts()).toEqual([{
             question: 'What is a seam?', category: 'senior',
-            tags: ['legacy'], correct: false, mmrChange: -25,
+            tags: ['legacy'], correct: false, mmrChange: -25, questionMmr: 50,
         }]);
     });
 
@@ -44,6 +48,7 @@ describe('Statistics', () => {
 
         statistics.getAttempts().push({
             question: 'Forged', category: 'junior', tags: [], correct: true, mmrChange: 0,
+            questionMmr: 0,
         });
 
         expect(statistics.getTotalAttempts()).toBe(1);
@@ -174,5 +179,74 @@ describe('Statistics', () => {
         expect(statistics.getCategoryBreakdown()).toEqual([]);
         expect(statistics.getDifficultyBreakdown()).toEqual({});
         expect(statistics.getTotalMmrGained()).toBe(0);
+    });
+});
+
+describe('Statistics.getNetMmr', () => {
+    it('is zero for a sitting with no attempts', () => {
+        expect(new Statistics().getNetMmr()).toBe(0);
+    });
+
+    it('adds what a question is worth when the answer is right', () => {
+        const statistics = new Statistics();
+
+        record(statistics, { correct: true, questionMmr: 400 });
+
+        expect(statistics.getNetMmr()).toBe(400);
+    });
+
+    it('subtracts what a question is worth when the answer is wrong', () => {
+        const statistics = new Statistics();
+
+        record(statistics, { correct: false, questionMmr: 400 });
+
+        expect(statistics.getNetMmr()).toBe(-400);
+    });
+
+    // QUIZ-149. The reason a sitting is scored by MMR at all: ten easy answers
+    // and ten extreme ones used to be the same result.
+    it('scores an all-extreme sitting above an all-easy one', () => {
+        const easy = new Statistics();
+        const extreme = new Statistics();
+        for (let question = 0; question < 10; question++) {
+            record(easy, { correct: true, questionMmr: 100 });
+            record(extreme, { correct: true, questionMmr: 400 });
+        }
+
+        expect(easy.getNetMmr()).toBe(1000);
+        expect(extreme.getNetMmr()).toBe(4000);
+    });
+
+    // One sitting may be negative. The floor at zero belongs to stored
+    // progress, not to a single sitting.
+    it('reports a negative net for a sitting that lost more than it won', () => {
+        const statistics = new Statistics();
+        record(statistics, { correct: true, questionMmr: 100 });
+        record(statistics, { correct: false, questionMmr: 400 });
+
+        expect(statistics.getNetMmr()).toBe(-300);
+    });
+
+    // The guessing line the whole design turns on: four answers, so a guesser
+    // gets one in four and drifts down rather than up.
+    it('drifts negative for a player who answers one question in four', () => {
+        const statistics = new Statistics();
+        record(statistics, { correct: true, questionMmr: 250 });
+        for (let wrong = 0; wrong < 3; wrong++) {
+            record(statistics, { correct: false, questionMmr: 250 });
+        }
+
+        expect(statistics.getNetMmr()).toBeLessThan(0);
+    });
+
+    // getTotalMmrGained is the movement in the player's own MMR, which halves a
+    // penalty. These two must not be confused for each other.
+    it('is not the player MMR movement, which halves a penalty', () => {
+        const statistics = new Statistics();
+
+        record(statistics, { correct: false, mmrChange: -200, questionMmr: 400 });
+
+        expect(statistics.getTotalMmrGained()).toBe(-200);
+        expect(statistics.getNetMmr()).toBe(-400);
     });
 });

@@ -7,7 +7,7 @@ import { readyApp } from './support/app.js';
  * reads it back, in one query rather than one per branch.
  */
 const require = createRequire(import.meta.url);
-const { InMemoryPlayerTier, PostgresPlayerTier, createPlayerTier } = require('../src/player-tier');
+const { InMemoryPlayerTier, PostgresPlayerTier } = require('../src/player-tier');
 
 const UNREACHABLE = 'postgresql://user:pass@127.0.0.1/neondb';
 
@@ -82,34 +82,38 @@ describe('GET /api/track ratings', () => {
         const branches = await branchesFor('?player_id=stranger');
 
         expect(find(branches, 'dsa').rating)
-            .toEqual({ level: 0, label: 'Not started', tier: null, accuracy: null });
+            .toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
-    it('reports the accuracy a player has shown on the branch', async () => {
+    // QUIZ-151. Neither an accuracy nor a tier reaches the card any more. The
+    // rung is where progress falls between zero and the branch threshold.
+    it('puts no correctness rate on a branch', async () => {
         await sit('accurate-player', 'dsa');
 
         const branches = await branchesFor('?player_id=accurate-player');
 
-        // One question answered, so accuracy is 0 or 100 depending on the guess,
-        // and either way it is a number rather than null.
-        expect(find(branches, 'dsa').rating.accuracy).toBeTypeOf('number');
+        expect(find(branches, 'dsa').rating.accuracy).toBeUndefined();
+        expect(find(branches, 'dsa').rating.tier).toBeUndefined();
     });
 
-    it('leaves accuracy null on a branch the player has answered nothing on', async () => {
-        await sit('narrow-player', 'dsa');
-
-        const branches = await branchesFor('?player_id=narrow-player');
-
-        expect(find(branches, 'security').rating.accuracy).toBeNull();
-    });
-
-    it('rates a branch from the tier the sitting reached', async () => {
+    it('rates a branch the player has opened, however the answer went', async () => {
         await sit('returning-player', 'dsa');
 
         const branches = await branchesFor('?player_id=returning-player');
 
-        expect(find(branches, 'dsa').rating.tier).toBe('easy');
+        // A wrong first answer floors progress at zero, which is still the
+        // bottom rung rather than "Not started": the player did try.
+        expect(find(branches, 'dsa').rating.label).toBe('Junior');
         expect(find(branches, 'dsa').rating.level).toBe(1);
+    });
+
+    it('carries the threshold the branch is measured against', async () => {
+        await sit('returning-player', 'dsa');
+
+        const branches = await branchesFor('?player_id=returning-player');
+
+        // Six top-tier questions of a 400-top bank.
+        expect(find(branches, 'dsa').rating.threshold).toBe(2400);
     });
 
     it('leaves the other branches of the track unrated by that sitting', async () => {
@@ -137,63 +141,84 @@ describe('GET /api/track ratings', () => {
         })).body);
 
         // All thirteen branches carry a bank as of QUIZ-127.
-        expect(body.rating).toEqual({ score: 0, attempted: 0, rateable: 13 });
+        expect(body.rating).toEqual({ score: 0, complete: 0, rateable: 13 });
     });
 
-    it('raises the role score when a branch is climbed', async () => {
+    // QUIZ-152. The role score is summed progress over summed thresholds. The
+    // arithmetic is pinned in domain/tests/track-rating.test.ts, where the
+    // inputs are chosen rather than guessed; this checks the route hands the
+    // roll-up a shape it can use.
+    it('scores the role between zero and a hundred after a sitting', async () => {
         await sit('climber', 'dsa');
 
         const body = JSON.parse((await app.inject({
             method: 'GET', url: '/api/track?player_id=climber'
         })).body);
 
-        expect(body.rating.score).toBeGreaterThan(0);
-        expect(body.rating.attempted).toBe(1);
+        expect(body.rating.score).toBeGreaterThanOrEqual(0);
+        expect(body.rating.score).toBeLessThanOrEqual(100);
+        expect(body.rating.rateable).toBe(13);
     });
 
-    it('withholds a percentile until the cohort is big enough to mean anything', async () => {
-        await sit('lonely', 'dsa');
+    // One sitting of one question cannot finish a branch: the threshold is six
+    // top-tier questions' worth.
+    it('finishes no branch on a single answer', async () => {
+        await sit('climber', 'dsa');
 
-        const branches = await branchesFor('?player_id=lonely');
+        const body = JSON.parse((await app.inject({
+            method: 'GET', url: '/api/track?player_id=climber'
+        })).body);
 
-        expect(find(branches, 'dsa').cohort.percentile).toBeNull();
-        expect(find(branches, 'dsa').cohort.plays).toBeGreaterThan(0);
+        expect(body.rating.complete).toBe(0);
     });
 
-    it('ranks a branch against the tiers other players reached, once there are enough', async () => {
-        // The app holds the shared in-memory store when DATABASE_URL is unset,
-        // so seeding it here is seeding the cohort the route reads.
-        const cohort = createPlayerTier({ logger: { error: () => {} } });
-        for (let player = 0; player < 25; player++) {
-            await cohort.record(`crowd-${player}`, 'security', 'easy');
-        }
-        await cohort.record('the-best', 'security', 'extreme');
-
-        const branches = await branchesFor('?player_id=the-best');
-
-        expect(find(branches, 'security').cohort.plays).toBeGreaterThanOrEqual(26);
-        // Staff beats every one of the twenty-five at Junior, and ties nobody.
-        expect(find(branches, 'security').cohort.percentile).toBeGreaterThanOrEqual(95);
-    });
-
-    it('counts a tie as beaten by nobody, so a common rung is not an achievement', async () => {
-        const cohort = createPlayerTier({ logger: { error: () => {} } });
-        for (let player = 0; player < 25; player++) {
-            await cohort.record(`herd-${player}`, 'agile', 'easy');
-        }
-        await cohort.record('one-of-the-herd', 'agile', 'easy');
-
-        const branches = await branchesFor('?player_id=one-of-the-herd');
-
-        expect(find(branches, 'agile').cohort.percentile).toBe(0);
-    });
-
-    it('puts a cohort on every branch that has a bank', async () => {
+    // QUIZ-150. Progress travels with the rating, so the page can draw how far
+    // along a branch the player is without a second request.
+    it('carries progress for every branch that has a bank', async () => {
         const branches = await branchesFor('?player_id=stranger');
 
-        for (const branch of branches) {
-            expect(branch.cohort, branch.id).not.toBeNull();
+        for (const branch of branches.filter(branch => branch.built)) {
+            expect(branch.progress, branch.id).toEqual({ progress: 0, complete: false });
         }
+    });
+
+    it('carries no progress for a branch with no bank', async () => {
+        const branches = await branchesFor('?player_id=stranger');
+        const unbuilt = branches.filter(branch => !branch.built);
+
+        for (const branch of unbuilt) expect(branch.progress, branch.id).toBeNull();
+    });
+
+    it('reports progress on the branch a sitting actually answered', async () => {
+        await sit('earner', 'dsa');
+
+        const branches = await branchesFor('?player_id=earner');
+
+        // The guess lands on one of four answers, so this is the question's MMR
+        // when it was right and zero when it was wrong, floored. Either way it
+        // is a number, and the arithmetic behind it is pinned deterministically
+        // in branch-progress.test.js rather than guessed at here.
+        expect(find(branches, 'dsa').progress.progress).toBeTypeOf('number');
+        expect(find(branches, 'dsa').progress.progress).toBeGreaterThanOrEqual(0);
+    });
+
+    it('leaves every other branch of the track at zero', async () => {
+        await sit('narrow-earner', 'dsa');
+
+        const branches = await branchesFor('?player_id=narrow-earner');
+
+        expect(find(branches, 'security').progress).toEqual({ progress: 0, complete: false });
+    });
+
+    // Progress never goes below zero, so a player who opens a branch badly can
+    // still see the next right answer move the number.
+    it('never reports progress below zero', async () => {
+        await sit('unlucky', 'security');
+        await sit('unlucky', 'security');
+
+        const branches = await branchesFor('?player_id=unlucky');
+
+        expect(find(branches, 'security').progress.progress).toBeGreaterThanOrEqual(0);
     });
 
     it('rates every built branch as not started when no player is named', async () => {

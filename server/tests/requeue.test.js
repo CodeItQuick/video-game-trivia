@@ -13,7 +13,7 @@ const require = createRequire(import.meta.url);
 const answeredStore = require('../src/answered-questions.js').createAnsweredQuestions();
 const { questionKey } = require('../src/question-key.js');
 const { REQUEUE_LIMIT, bankQuestions } = require('../src/player-questioner.js');
-const { QuestionerFactory } = require('../src/domain/dist/questioner-factory.js');
+const { QuestionerFactory } = require('../src/domain/dist/questioners/questioner-factory.js');
 
 const QUIZ = 'dsa';
 

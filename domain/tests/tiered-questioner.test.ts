@@ -1,8 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { TieredQuestioner, RawQuestion } from '../src/tiered-questioner.js';
+import { TieredQuestioner, RawQuestion } from '../src/questioners/tiered-questioner.js';
 import { Question } from '../src/question.js';
 import { indicesOtherThan } from './support/games.js';
 import {
+    OpenTieredQuestioner,
     climb,
     correctAnswerSlotCounts,
     drawStems,
@@ -352,5 +353,121 @@ describe('TieredQuestioner asking a requeued question first', () => {
         questioner.prioritise([requeued]);
 
         expect(questioner.displayQuestionAndAnswers()[0]).not.toBe(requeued.message());
+    });
+});
+
+/**
+ * QUIZ-153. A branch sitting samples the whole bank instead of climbing to
+ * where the player stops. The role test keeps the climb, because its
+ * Junior-to-Staff result is only meaningful as a stall point.
+ */
+describe('TieredQuestioner drawing every tier at random', () => {
+    it('climbs by default, so the role test is unchanged', () => {
+        const questioner = questionerWithNamedTiers();
+
+        expect(questioner.isRandomDraw()).toBe(false);
+        expect(questioner.onAnswerResult(2, 0).resetCorrect).toBe(true);
+    });
+
+    it('does not climb on two correct answers once set to draw at random', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawEveryTierAtRandom();
+
+        expect(questioner.onAnswerResult(2, 0)).toEqual({ resetCorrect: false, resetWrong: false });
+    });
+
+    it('does not drop on three wrong answers once set to draw at random', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawEveryTierAtRandom();
+
+        expect(questioner.onAnswerResult(0, 3)).toEqual({ resetCorrect: false, resetWrong: false });
+    });
+
+    it('reaches every tier without the player answering anything', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawEveryTierAtRandom();
+
+        const seen = new Set<string>();
+        // Forty draws over four stocked tiers of twenty. Seeing fewer than all
+        // four would need a run this long to miss one entirely.
+        for (let draw = 0; draw < 40; draw++) {
+            questioner.displayQuestionAndAnswers();
+            seen.add(questioner.getCurrentCategory());
+        }
+
+        expect([...seen].sort()).toEqual(['easy', 'extreme', 'hard', 'medium']);
+    });
+
+    // The climbing draw starts at easy and needs two correct answers to leave
+    // it, so an untouched sitting stays on the bottom rung. Fifteen draws of a
+    // twenty-question tier, so the tier never empties: an empty one would move
+    // the draw by exhaustion rather than by climbing, which is QUIZ-074's guard
+    // and not the behaviour under test here.
+    it('is what makes a hard question reachable without answering anything', () => {
+        const climbing = questionerWithNamedTiers();
+
+        const seen = new Set<string>();
+        for (let draw = 0; draw < 15; draw++) {
+            climbing.displayQuestionAndAnswers();
+            seen.add(climbing.getCurrentCategory());
+        }
+
+        expect([...seen]).toEqual(['easy']);
+    });
+
+    it('ignores a stored tier, because a random draw has nowhere to resume to', () => {
+        const questioner = questionerWithNamedTiers();
+        questioner.drawEveryTierAtRandom();
+
+        questioner.resumeAt('extreme');
+
+        // The draw picks its own tier, so the stored one must not survive as
+        // the reported category of the next question.
+        const categories = new Set<string>();
+        for (let draw = 0; draw < 40; draw++) {
+            questioner.displayQuestionAndAnswers();
+            categories.add(questioner.getCurrentCategory());
+        }
+        expect(categories.size).toBeGreaterThan(1);
+    });
+
+    it('still resumes at a stored tier when it climbs', () => {
+        const questioner = questionerWithNamedTiers();
+
+        questioner.resumeAt('hard');
+
+        expect(questioner.getCurrentCategory()).toBe('hard');
+    });
+
+    // QUIZ-074 lets a returning player arrive with tiers already emptied, and a
+    // tier can empty inside one sitting. Neither may blank the question.
+    it('never draws from an empty tier', () => {
+        const questioner = new OpenTieredQuestioner(
+            tierQuestions('easy', 0),
+            tierQuestions('medium', 0),
+            tierQuestions('hard', 5),
+            tierQuestions('extreme', 0),
+            TIER_LABELS,
+        );
+        questioner.drawEveryTierAtRandom();
+
+        for (let draw = 0; draw < 5; draw++) {
+            const [stem] = questioner.displayQuestionAndAnswers();
+            expect(stem).not.toBe('');
+            expect(questioner.getCurrentCategory()).toBe('hard');
+        }
+    });
+
+    it('answers a blank question only when the whole bank is spent', () => {
+        const questioner = new OpenTieredQuestioner(
+            tierQuestions('easy', 0),
+            tierQuestions('medium', 0),
+            tierQuestions('hard', 0),
+            tierQuestions('extreme', 0),
+            TIER_LABELS,
+        );
+        questioner.drawEveryTierAtRandom();
+
+        expect(questioner.displayQuestionAndAnswers()).toEqual(['', '', '', '', '', '', '']);
     });
 });

@@ -1,6 +1,6 @@
 ---
 name: adding-a-quiz
-description: Use when adding a new quiz to this app end to end, when a quiz appears on the lobby but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioner-factory.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
+description: Use when adding a new quiz to this app end to end, when a quiz appears on the lobby but plays the wrong questions or renders the developer quiz's results screens, or when a QUIZ- ticket says "domain + frontend" (QUIZ-024 Code Quality, QUIZ-048 Software Testing, QUIZ-025 Leadership). Covers domain/src/<topic>_questions, domain/src/questioners/questioner-factory.ts, frontend/src/quizzes/<topic>/ and frontend/src/quiz-registry/quiz-registry.ts. Also use when a quiz was added and the tests, the questioner-factory registration or the built server/src/domain/dist output turn out to be missing.
 ---
 
 # Adding a Quiz
@@ -159,7 +159,7 @@ tells you which half is missing before you write anything.
 ### 2. Build the domain half
 
 The bank, the questioner, the factory branch, the factory test. Copy
-`domain/src/dsa-questioner.ts` for a tiered quiz, `domain/src/work-style-questioner.ts`
+`domain/src/questioners/dsa-questioner.ts` for a tiered quiz, `domain/src/questioners/work-style-questioner.ts`
 for a Likert one. Question *content* is not this skill's job — hand the bank to
 `sharpening-quiz-questions` before or after, not during.
 

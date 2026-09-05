@@ -20,7 +20,7 @@ if (!root) {
 }
 
 const REGISTRY = path.join(root, 'frontend/src/quiz-registry/quiz-registry.ts');
-const FACTORY = path.join(root, 'domain/src/questioner-factory.ts');
+const FACTORY = path.join(root, 'domain/src/questioners/questioner-factory.ts');
 const FRONTEND_TESTS = [
     path.join(root, 'frontend/test/features/lobby/GameLobby.test.ts'),
     path.join(root, 'frontend/test/features/game-over/Statistics.test.ts'),
@@ -56,7 +56,7 @@ const field = (src, key) => src.match(new RegExp(key + ":\\s*'([^']*)'"))?.[1];
 function bankTiers(questionerSource) {
     const dirs = new Set();
     const files = [];
-    for (const m of questionerSource.matchAll(/from\s*["']\.\/(\w+)\/([\w-]+)(?:\.js)?["']/g)) {
+    for (const m of questionerSource.matchAll(/from\s*["']\.\.?\/(\w+)\/([\w-]+)(?:\.js)?["']/g)) {
         if (!m[1].endsWith('_questions')) continue;
         dirs.add(m[1]);
         files.push([m[1], m[2]]);
@@ -156,13 +156,13 @@ function checkQuiz(symbol) {
         failures.push(`domain/tests/questioner-factory.test.ts never names '${questionerType}'`);
     }
 
-    const questioner = read(path.join(root, 'domain/src', questionerType + '-questioner.ts'));
-    const questionerSource = questioner ?? (legacy ? read(path.join(root, 'domain/src', legacy)) : null);
+    const questioner = read(path.join(root, 'domain/src/questioners', questionerType + '-questioner.ts'));
+    const questionerSource = questioner ?? (legacy ? read(path.join(root, 'domain/src/questioners', legacy)) : null);
     if (questionerSource === null) {
-        failures.push(`missing domain/src/${questionerType}-questioner.ts`);
+        failures.push(`missing domain/src/questioners/${questionerType}-questioner.ts`);
         return { id, failures, notes };
     }
-    if (!questioner && legacy) notes.push(`questioner is the legacy domain/src/${legacy}`);
+    if (!questioner && legacy) notes.push(`questioner is the legacy domain/src/questioners/${legacy}`);
 
     const tiers = bankTiers(questionerSource);
     if (tiers.dirs.length === 0) {

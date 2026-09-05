@@ -11,22 +11,23 @@ const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
-const { createScoreHistogram } = require('./score-histogram');
+const { createBranchProgress, progressDelta } = require('./branch-progress');
+const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
     roleTrackForPlayer,
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    topTierMmrFor,
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
-const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById } = require('./domain/dist/role-track');
-const { branchRating, levelHistogram } = require('./domain/dist/branch-rating');
+const { branchRating, thresholdFor, reachesThreshold } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
@@ -67,13 +68,19 @@ const answered = createAnsweredQuestions({ logger: fastify.log });
 // rather than at easy. Keyed the same way, and holding nothing else.
 const tiers = createPlayerTier({ logger: fastify.log });
 
-// QUIZ-077. How many finished sittings scored what, per quiz, so a score can
-// say whether it is normal. Counts only: no player, no session, no time.
-const histogram = createScoreHistogram({ logger: fastify.log });
+// QUIZ-150. The net MMR a player has earned on each branch. Moved by a delta
+// per answer, never recomputed, so a reworded question cannot lower it.
+const progress = createBranchProgress({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
 const tokens = createTokenVerifier();
+
+// QUIZ-142. Says once, loudly, when the database is behind the code. Not
+// awaited: the check must never delay or fail a boot, and every repository
+// already falls back per call. The one thing missing on 2026-08-31 was anybody
+// being told.
+checkSchema({ logger: fastify.log });
 
 /**
  * What the domain calls the one player in a sitting. QUIZ-144.
@@ -83,10 +90,6 @@ const tokens = createTokenVerifier();
  * domain keeps its shape without a name being asked for.
  */
 const UNNAMED_PLAYER = 'player';
-
-// How many recorded plays a quiz needs before a percentile means anything.
-// Below it the screen shows the raw score and says so.
-const COHORT_MIN_PLAYS = Number(process.env.COHORT_MIN_PLAYS) || 20;
 
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
@@ -103,6 +106,10 @@ function statisticsPayload(session) {
         incorrectAnswers: stats.getIncorrectAnswers(),
         accuracyRate: stats.getAccuracyRate(),
         totalMmrGained: stats.getTotalMmrGained(),
+        // QUIZ-149. What the sitting is worth on a branch: a correct answer adds
+        // the question's own MMR and a wrong one subtracts it. Not the player's
+        // MMR movement above, which halves a penalty.
+        netMmr: stats.getNetMmr(),
         tagPerformance: stats.getTagPerformance(),
         strongestTopics: stats.getStrongestTopics(5),
         weakestTopics: stats.getWeakestTopics(5),
@@ -126,9 +133,6 @@ function statisticsPayload(session) {
 async function recordCompletion(sessionId, session) {
     if (!session.winner || session.recorded) return;
     session.recorded = true;
-    // The score is the count of right answers, which is what the histogram
-    // ranks and what the screen already shows the player.
-    await histogram.record(session.questionerType, session.game.getStatistics().getCorrectAnswers());
     await results.save({
         sessionId,
         questionerType: session.questionerType,
@@ -179,7 +183,16 @@ async function recordTier(session) {
     const tier = session.game.getCurrentCategory();
     if (!TIERS.has(tier)) return;
 
-    await tiers.record(session.playerId, sourceTypeFor(session), tier);
+    // QUIZ-154. The sitting's own type, not `sourceTypeFor`. A tier is a
+    // property of the climb, and the role test holds one climb across thirteen
+    // banks. Filing it under the branch the last question came from wrote rows
+    // under `databases` that the read at `/api/` looks for under
+    // `backend-developer`, so the role test never resumed and a branch's own
+    // tier was overwritten by a number from a different quiz.
+    //
+    // Which questions were seen and what they were worth still key on the
+    // branch, through `sourceTypeFor`. QUIZ-133 is unchanged.
+    await tiers.record(session.playerId, session.questionerType, tier);
 }
 
 /**
@@ -192,7 +205,27 @@ async function recordOutcome(session, correct) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.markAnswer(session.playerId, sourceTypeFor(session), questionKey(question), correct);
+    const branch = sourceTypeFor(session);
+    const previous = await answered.markAnswer(
+        session.playerId, branch, questionKey(question), correct
+    );
+
+    // QUIZ-150. A question counts once on a branch, by its latest outcome, so
+    // the delta is what it contributes now less what it contributed before.
+    // Answering right something previously wrong is worth twice the question's
+    // MMR, and answering the same way twice is worth nothing.
+    const earned = await progress.add(session.playerId, branch, progressDelta({
+        correct,
+        previous,
+        questionMmr: question.mmr()
+    }));
+
+    // QUIZ-152. Completion is permanent, so it is stamped the first time the
+    // threshold is reached and never cleared. Progress is live and may fall
+    // afterwards; the branch stays finished.
+    if (reachesThreshold(earned, thresholdFor(topTierMmrFor(branch)))) {
+        await progress.markComplete(session.playerId, branch);
+    }
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -271,9 +304,32 @@ fastify.get('/api/', async function (request, reply) {
     // QUIZ-133. A role sitting crosses thirteen banks, so what the player has
     // seen is thirteen sets and not one. The keys read above are for the
     // sitting's own type, which nothing is ever recorded against.
-    const { questioner, remaining, exhausted } = isRoleTrackType(questionerType)
+    const roleTest = isRoleTrackType(questionerType);
+    let { questioner, remaining, exhausted } = roleTest
         ? await roleTrackForPlayer(questionerType, playerId, answered)
         : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+
+    // QUIZ-155. A spent branch recycles rather than refusing. Completion needs
+    // roughly half the bank answered correctly, so a player under that line met
+    // every question, stalled below the threshold and was left with a button
+    // that would not start.
+    //
+    // Recycling grants nothing on its own: a question contributes once, by its
+    // latest outcome, so meeting it again can only flip a sign. A drafted
+    // selection is not a spent bank and still asks the player to pick again.
+    const recycled = exhausted && !roleTest && drafted.length === 0;
+    if (recycled) {
+        ({ questioner, remaining, exhausted } =
+            questionerForPlayer(questionerType, new Set(), gotWrong, drafted));
+    }
+
+    // QUIZ-153. This is where the two formats part. A branch sitting samples
+    // the whole bank; the role test climbs, and its thirteen branch questioners
+    // must keep climbing because RoleTrackQuestioner drives them through
+    // resumeAt, which a random draw ignores.
+    if (!roleTest && typeof questioner.drawEveryTierAtRandom === 'function') {
+        questioner.drawEveryTierAtRandom();
+    }
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
@@ -307,7 +363,10 @@ fastify.get('/api/', async function (request, reply) {
         sessionId,
         questionerType,
         questionsRemaining: remaining,
-        draftedTags: drafted
+        draftedTags: drafted,
+        // QUIZ-155. The bank was spent and has come round again, so the player
+        // is told rather than left to wonder why they are meeting repeats.
+        recycled
     })
 })
 
@@ -351,6 +410,9 @@ fastify.post('/api/claim', async function (request, reply) {
     await Promise.all([
         answered.reassign(browser, account),
         tiers.reassign(browser, account),
+        // QUIZ-150. Progress is the player's, so it follows them onto the
+        // account with everything else they earned anonymously.
+        progress.reassign(browser, account),
         results.reassign(browser, account),
     ]);
 
@@ -377,6 +439,7 @@ fastify.delete('/api/me', async function (request, reply) {
     const account = identity.playerId;
     await Promise.all([
         answered.forget(account),
+        progress.forget(account),
         tiers.forget(account),
         results.forgetPlayer(account),
     ]);
@@ -426,15 +489,16 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, distributions, accuracy] = await Promise.all([
+    const [reached, accuracy, earned] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
-        tiers.distributionsFor(built),
         // QUIZ-128. The tier says where a player stalled, not how convincingly.
         // answered_questions has held the outcome per question since migration
         // 006, so this needed no change to the results table.
-        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
+        // QUIZ-150. One read for thirteen branches, as the tiers are read.
+        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -445,16 +509,24 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
+        // QUIZ-151. The rung is where the player's progress falls between zero
+        // and the branch threshold, not the tier they stalled at.
         rating: branch.questionerType === null
             ? null
-            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
-        cohort: branch.questionerType === null
+            : branchRating(
+                earned[branch.questionerType]?.progress ?? 0,
+                thresholdFor(topTierMmrFor(branch.questionerType)),
+                // Started is whether the player was ever asked a question here.
+                // It is not progress being zero: a player who answered badly
+                // sits at the floor, which is not the same as never trying.
+                (accuracy[branch.questionerType]?.answered ?? 0) > 0
+            ),
+        // QUIZ-150. What the player has earned here, and whether the branch has
+        // ever been finished. Null on a branch with no bank, which is not the
+        // same as a branch nobody has started.
+        progress: branch.questionerType === null
             ? null
-            : cohortRank(
-                branchRating(reached[branch.questionerType], null).level,
-                levelHistogram(distributions[branch.questionerType] ?? {}),
-                COHORT_MIN_PLAYS
-            )
+            : (earned[branch.questionerType] ?? { progress: 0, complete: false })
     }));
 
     // QUIZ-122. The coverage travels with the score, so it cannot be read as
@@ -462,7 +534,17 @@ fastify.get('/api/track', async function (request, reply) {
     reply.send({
         id: track.id,
         label: track.label,
-        rating: trackRating(branches.map(branch => branch.rating)),
+        // QUIZ-152. Summed progress over summed thresholds, so the role score
+        // reports what the branch numbers actually hold rather than the mean of
+        // four rungs. The threshold comes from the bank rather than from the
+        // rating: an unstarted branch rates as UNPLAYED, whose threshold is
+        // zero, and taking that would leave it out of the denominator and
+        // flatter the score.
+        rating: trackRating(branches.map(branch => branch.questionerType === null ? null : {
+            progress: branch.progress?.progress ?? 0,
+            threshold: thresholdFor(topTierMmrFor(branch.questionerType)),
+            complete: branch.progress?.complete ?? false
+        })),
         branches
     });
 })
@@ -613,17 +695,6 @@ async function tagMasteryFor(session) {
     );
 }
 
-/**
- * Where this sitting's score sits among the plays the bank has recorded.
- * QUIZ-077. Null until the sitting is finished, because an unfinished score is
- * not comparable with finished ones.
- */
-async function cohortFor(session) {
-    if (!session.winner) return null;
-
-    const counts = await histogram.countsFor(session.questionerType);
-    return cohortRank(session.game.getStatistics().getCorrectAnswers(), counts, COHORT_MIN_PLAYS);
-}
 
 /**
  * The wrong answers that were the widely held belief rather than the measured
@@ -654,7 +725,6 @@ fastify.get('/api/statistics', async function (request, reply) {
     reply.send({
         ...statisticsPayload(session),
         tagMastery: await tagMasteryFor(session),
-        cohort: await cohortFor(session),
         beliefAudit: beliefAuditFor(session)
     });
 });

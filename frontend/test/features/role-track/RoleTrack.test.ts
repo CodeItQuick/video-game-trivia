@@ -10,9 +10,9 @@ import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
  * where each branch sits, from the edges, so a track with a new branch needs no
  * change here.
  */
-const rating = (level: number, label: string, tier: string | null, accuracy: number | null = null) =>
-  ({ level, label, tier, accuracy });
-const UNPLAYED = rating(0, 'Not started', null);
+const rating = (level: number, label: string, progress = 0, threshold = 2400) =>
+  ({ level, label, progress, threshold });
+const UNPLAYED = rating(0, 'Not started', 0, 0);
 
 const branch = (
   id: string,
@@ -20,7 +20,6 @@ const branch = (
   questionerType: string | null,
   dependsOn: string[] = [],
   reached = UNPLAYED,
-  cohort: { plays: number; percentile: number | null; threshold: number } | null = null,
 ) => ({
   id,
   label,
@@ -28,20 +27,20 @@ const branch = (
   dependsOn,
   built: questionerType !== null,
   rating: questionerType === null ? null : reached,
-  cohort: questionerType === null ? null : cohort,
+  progress: questionerType === null
+    ? null
+    : { progress: reached.progress, complete: reached.progress >= reached.threshold && reached.threshold > 0 },
 });
 
 const TRACK = {
   id: 'backend-developer',
   label: 'Backend Developer',
-  rating: { score: 25, attempted: 1, rateable: 3 },
+  rating: { score: 25, complete: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82),
-      { plays: 40, percentile: 82, threshold: 20 }),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 1500)),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
-    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED,
-      { plays: 4, percentile: null, threshold: 20 }),
+    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED),
   ],
 };
 
@@ -108,6 +107,23 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-fundamentals').text()).not.toContain('After');
   });
 
+  // QUIZ-146. The track is a graph, not a ladder. A single centred line said
+  // otherwise, and the "After ..." text it contradicted is the real edge.
+  it('draws no connecting line between the rows', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('.track-spine').exists()).toBe(false);
+  });
+
+  it('states both parents of a branch that has two', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-system-design').text())
+      .toContain('After Data Structures and Databases & SQL');
+  });
+
   it('puts a branch one row below the deepest thing it depends on', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
@@ -158,7 +174,27 @@ describe('RoleTrack', () => {
     await wrapper.find('#start-branch-dsa').trigger('click');
     await flushPromises();
 
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa']]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-7', 'dsa', undefined]]);
+  });
+
+  // QUIZ-155. A spent bank comes round again. The sitting starts, and the
+  // notice travels with it so the player is told why the questions look
+  // familiar rather than being left to wonder.
+  it('carries the recycle notice up with the sitting', async () => {
+    vi.stubGlobal('fetch', vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: () => Promise.resolve(TRACK) })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: () => Promise.resolve({ gameInstanceMade: true, sessionId: 'sitting-8', recycled: true }),
+      }));
+    const wrapper = await mountTrack();
+
+    await wrapper.find('#start-branch-dsa').trigger('click');
+    await flushPromises();
+
+    const [, , notice] = wrapper.emitted('gameCreated')![0] as [string, string, string];
+    expect(notice).toContain('every question');
+    expect(wrapper.text()).not.toContain('every question');
   });
 
   it('offers no way to start a branch with no bank', async () => {
@@ -210,35 +246,65 @@ describe('RoleTrack', () => {
     const wrapper = await mountTrack();
 
     expect(wrapper.find('.track-score').text()).toContain('25');
-    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
+    expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches complete');
   });
 
-  it('ranks a branch against the players who sat it', async () => {
+  // QUIZ-152. Complete is said in words, so it does not depend on the reader
+  // separating one border colour from another.
+  it('says a finished branch is complete, in words', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-dsa').text()).toContain('Complete');
+    expect(wrapper.find('#branch-dsa').classes()).toContain('branch--complete');
+  });
+
+  it('leaves an unfinished branch startable and unmarked', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Ahead of 82% of players');
+    expect(wrapper.find('#branch-dsa').text()).not.toContain('Complete');
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
   });
 
-  it('says nothing about a cohort too small to rank against', async () => {
+  it('keeps a finished branch startable', async () => {
+    mockFetchJson({
+      ...TRACK,
+      branches: [branch('dsa', 'Data Structures', 'dsa', [], rating(4, 'Staff', 2400))],
+    });
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+  });
+
+  // QUIZ-151. The rung says how far along the branch the player is, against the
+  // threshold that completes it.
+  it('shows how far into the branch the player is, beside the rung', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-system-design').text()).not.toContain('Ahead of');
+    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 1500 / 2400');
   });
 
-  it('shows the accuracy beside the rung, so two players at one tier differ', async () => {
+  it('shows no progress figure on a branch the player has never started', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 82% correct');
+    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
+    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('/');
   });
 
-  it('shows no accuracy on a branch the player has answered nothing on', async () => {
+  // The rate a player answers correctly at is deliberately absent here. It
+  // describes a sitting on the results screen; on a roadmap card it becomes a
+  // label attached to a person.
+  it('shows no correctness rate anywhere on the track', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('% correct');
+    expect(wrapper.text()).not.toContain('% correct');
   });
 
   it('reports a track it could not load, and offers the reader a retry', async () => {
@@ -290,7 +356,7 @@ describe('RoleTrack – the 10-question role test', () => {
     await wrapper.find('#start-role-test').trigger('click');
     await flushPromises();
 
-    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'backend-developer']]);
+    expect(wrapper.emitted('gameCreated')).toEqual([['sitting-9', 'backend-developer', undefined]]);
   });
 
   it('does not offer the test while the track is still loading', () => {

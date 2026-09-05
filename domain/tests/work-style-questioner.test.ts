@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { interleaveByFactor, WorkStyleQuestioner } from '../src/work-style-questioner.js';
+import { interleaveByFactor, WorkStyleQuestioner } from '../src/questioners/work-style-questioner.js';
 import { workStyleBank } from '../src/work_style_questions/index.js';
 import { WORK_STYLE_FACTORS, WORK_STYLE_FACTOR_LABELS } from '../src/work_style_questions/work-style-question.js';
 import { factorsPerWindow, adjacentRepeatsAcross, distinctOrderings } from "./support/interleaving.js";

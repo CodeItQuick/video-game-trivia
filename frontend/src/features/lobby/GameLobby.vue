@@ -121,7 +121,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  gameCreated: [sessionId: string, questionerType: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string];
   openTrack: [];
 }>();
 
@@ -193,7 +193,7 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   loadingQuizId.value = quizId;
   try {
     const started = await startQuiz(props.hostAddress, questionerType, picked.value[quizId] ?? [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
     else error.value = started.error;
   } finally {
     loadingQuizId.value = null;
@@ -442,11 +442,18 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
 }
 
 .quiz-card__cta:hover:not(:disabled),
-.quiz-card:hover .quiz-card__cta:not(:disabled),
-.quiz-card__cta:focus-visible {
+.quiz-card:hover .quiz-card__cta:not(:disabled) {
   background-color: var(--color-sage);
   color: white;
-  outline: none;
+}
+
+/* The keyboard indicator is a ring, not the hover accent. With the pointer
+   resting on a card, an identical treatment says nothing about where focus
+   sits. The offset is negative because .quiz-card clips overflow, so an
+   outward ring would be cut off. */
+.quiz-card__cta:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: -2px;
 }
 
 .quiz-card__cta:disabled {

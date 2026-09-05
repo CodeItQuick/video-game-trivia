@@ -1,5 +1,5 @@
-import type { IQuestioner } from '../../src/questioner-interface.js';
-import type { WorkStyleQuestioner } from '../../src/work-style-questioner.js';
+import type { IQuestioner } from '../../src/questioners/questioner-interface.js';
+import type { WorkStyleQuestioner } from '../../src/questioners/work-style-questioner.js';
 import { WORK_STYLE_FACTORS } from '../../src/work_style_questions/work-style-question.js';
 
 /**

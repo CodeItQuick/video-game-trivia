@@ -1,22 +1,24 @@
-import { TOP_LEVEL } from './branch-rating.js';
-import type { BranchRating } from './branch-rating.js';
-
 /**
- * One number for a whole role. QUIZ-122.
+ * One number for a whole role. QUIZ-122, reworked by QUIZ-152.
  *
  * Thirteen rungs do not answer "how good is this person at backend work", which
  * is the question the role framing invites, so the branches roll up the way
  * Pluralsight's Role IQ sits over its Skill IQs.
+ *
+ * It used to be the mean rung as a share of the top rung. Rungs are now
+ * quarters of a threshold, so that mean moved in 25% steps and reported a
+ * coarser number than the data holds. Summing the progress and dividing by the
+ * summed thresholds says the same thing at the resolution actually available.
  *
  * The coverage travels with the score and is not optional. A score of 100 over
  * one branch of nine is not mastery of the role, and the fraction is the only
  * thing that stops it reading as one.
  */
 export type TrackRating = {
-    /** The mean rung as a percentage of the top rung, 0 to 100. */
+    /** Summed progress as a percentage of summed thresholds, 0 to 100. */
     score: number;
-    /** Branches the player has sat at least once. */
-    attempted: number;
+    /** Branches the player has finished. */
+    complete: number;
     /**
      * Branches that could be sat. A branch with no bank is not counted, because
      * a player cannot be marked down for a quiz that does not exist yet.
@@ -24,20 +26,35 @@ export type TrackRating = {
     rateable: number;
 };
 
-/**
- * The roll-up over one track's branch ratings. A null rating is a branch with
- * no bank and is left out entirely; an unplayed branch counts as a zero, so the
- * score falls when the role grows a branch nobody has sat.
- */
-export function trackRating(ratings: readonly (BranchRating | null)[]): TrackRating {
-    const rateable = ratings.filter((rating): rating is BranchRating => rating !== null);
-    if (rateable.length === 0) return { score: 0, attempted: 0, rateable: 0 };
+/** What one branch contributes to the roll-up. Null on a branch with no bank. */
+export type BranchStanding = {
+    progress: number;
+    threshold: number;
+    complete: boolean;
+};
 
-    const total = rateable.reduce((sum, rating) => sum + rating.level, 0);
+/**
+ * The roll-up over one track's branches. A null standing is a branch with no
+ * bank and is left out of both sums; an unstarted branch contributes zero
+ * progress against its full threshold, so the score falls when the role grows a
+ * branch nobody has sat.
+ *
+ * The score is capped at 100. Progress keeps rising after a branch is finished,
+ * so without the cap a player who kept answering would read as more than a
+ * whole role.
+ */
+export function trackRating(standings: readonly (BranchStanding | null)[]): TrackRating {
+    const rateable = standings.filter((standing): standing is BranchStanding => standing !== null);
+    if (rateable.length === 0) return { score: 0, complete: 0, rateable: 0 };
+
+    const earned = rateable.reduce((sum, standing) => sum + Math.max(0, standing.progress), 0);
+    const needed = rateable.reduce((sum, standing) => sum + Math.max(0, standing.threshold), 0);
 
     return {
-        score: Math.round((total / (rateable.length * TOP_LEVEL)) * 100),
-        attempted: rateable.filter(rating => rating.level > 0).length,
+        // A role whose banks are all unreadable has nothing to divide by, which
+        // is a score of zero rather than a division by zero.
+        score: needed === 0 ? 0 : Math.min(100, Math.round((earned / needed) * 100)),
+        complete: rateable.filter(standing => standing.complete).length,
         rateable: rateable.length,
     };
 }

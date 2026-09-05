@@ -1,4 +1,4 @@
-import { REGISTERED_QUESTIONER_TYPES } from './questioner-factory.js';
+import { REGISTERED_QUESTIONER_TYPES } from './questioners/questioner-factory.js';
 
 /**
  * A role is a graph of branches, and a branch is a quiz. QUIZ-118.

@@ -14,7 +14,7 @@
         <span class="track-score__number">{{ track.rating.score }}</span>
         <span class="track-score__of">/ 100</span>
         <span class="track-score__coverage">
-          {{ track.rating.attempted }} of {{ track.rating.rateable }} branches attempted
+          {{ track.rating.complete }} of {{ track.rating.rateable }} branches complete
         </span>
       </div>
     </header>
@@ -52,14 +52,18 @@
         <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
       </div>
 
+      <!-- QUIZ-146. No connecting line. One centred spine per row read as a
+           single trunk running top to bottom, which says the thirteen branches
+           are a sequence. They are not: the track is a graph, and System Design
+           alone depends on two parents. The real edges are the "After ..." text
+           in each card, and the line contradicted them. -->
       <div v-for="(row, depth) in levels" :key="depth" class="track-level">
-        <div class="track-spine" aria-hidden="true"></div>
         <ul class="track-row">
           <li
             v-for="branch in row"
             :key="branch.id"
             class="branch"
-            :class="{ 'branch--unbuilt': !branch.built }"
+            :class="{ 'branch--unbuilt': !branch.built, 'branch--complete': branch.progress?.complete }"
             :id="`branch-${branch.id}`"
           >
             <h2 class="branch__label">{{ branch.label }}</h2>
@@ -69,17 +73,19 @@
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
             <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+            <!-- QUIZ-151. The rung and how far into the branch it is. No
+                 correctness rate: on a roadmap card that stops being feedback
+                 about a sitting and becomes a label on a person. -->
             <span
               v-else-if="branch.rating"
               class="chip"
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
-            >{{ branch.rating.label }}<template v-if="branch.rating.accuracy !== null"> · {{ branch.rating.accuracy }}% correct</template></span>
-            <!-- QUIZ-123. A rung means nothing without a reference, and no
-                 reference at all beats one built on four plays. -->
-            <span
-              v-if="branch.cohort?.percentile !== null && branch.cohort !== null"
-              class="chip chip--cohort"
-            >Ahead of {{ branch.cohort.percentile }}% of players</span>
+            >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
+            <!-- QUIZ-152. Complete says so in words. The border alone would
+                 leave the state unreadable to anyone who cannot separate it by
+                 colour, and a player who has finished a branch is exactly who
+                 wants to see it at a glance. -->
+            <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
@@ -114,20 +120,16 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   back: [];
-  gameCreated: [sessionId: string, questionerType: string];
+  gameCreated: [sessionId: string, questionerType: string, notice?: string];
 }>();
 
 interface BranchRating {
+  /** 0 is a branch never started. 1 to 4 are Junior through Staff. */
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
-  tier: string | null;
-  /** Null until the player has answered something on this branch. */
-  accuracy: number | null;
-}
-
-interface Cohort {
-  plays: number;
-  percentile: number | null;
+  /** The net MMR earned here, floored at zero. QUIZ-150. */
+  progress: number;
+  /** The progress that completes this branch. QUIZ-151. */
   threshold: number;
 }
 
@@ -139,13 +141,15 @@ interface TrackBranch {
   built: boolean;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
-  /** Null on an unbuilt branch, and percentile null below the play threshold. */
-  cohort: Cohort | null;
+  /** Null on a branch with no bank. QUIZ-150. */
+  progress: { progress: number; complete: boolean } | null;
 }
 
 interface TrackScore {
+  /** Summed progress as a percentage of summed thresholds. QUIZ-152. */
   score: number;
-  attempted: number;
+  /** Branches finished. Completion is permanent. QUIZ-152. */
+  complete: number;
   rateable: number;
 }
 
@@ -215,7 +219,7 @@ const startType = async (startingId: string, questionerType: string) => {
   starting.value = startingId;
   try {
     const started = await startQuiz(props.hostAddress, questionerType, [], await session.token());
-    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType);
+    if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
     else error.value = started.error;
   } finally {
     starting.value = null;
@@ -401,13 +405,13 @@ const levels = computed<TrackBranch[][]>(() => {
   align-items: center;
 }
 
-/* The line between one row and the next. The first row has one above it too,
-   which reads as the track running off the top of the header. */
-.track-spine {
-  width: 2px;
-  height: 28px;
-  background-color: var(--color-border);
+/* Rows are separated by space rather than by a line, so depth still reads
+   without asserting an order the domain does not have. */
+.track-level + .track-level {
+  margin-top: 28px;
 }
+
+
 
 .track-row {
   display: flex;
@@ -433,8 +437,11 @@ const levels = computed<TrackBranch[][]>(() => {
   gap: 6px;
 }
 
+/* A branch with no bank recedes by sitting flat on the page instead of on a
+   raised card. Opacity did the same job by fading the text with it, which put
+   the label at 3.75:1 and the body copy at 2.31:1. */
 .branch--unbuilt {
-  opacity: 0.55;
+  background-color: var(--color-bg);
   border-style: dashed;
   box-shadow: none;
 }
@@ -456,9 +463,11 @@ const levels = computed<TrackBranch[][]>(() => {
   line-height: 1.4;
 }
 
+/* QUIZ-146. With the spine gone this is the only place an edge is stated, so
+   it is sized to be read rather than skimmed past. */
 .branch__after {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--color-text-secondary);
   margin: 0;
 }
@@ -476,12 +485,13 @@ const levels = computed<TrackBranch[][]>(() => {
   white-space: nowrap;
 }
 
-/* A reached rung is the one thing on the node worth the accent. Declared after
-   .chip: both carry one class, so the later rule wins. */
+/* A reached rung is stated by weight and text colour, not by the accent.
+   Thirteen sage chips beat the one sage button above them, so the page stopped
+   saying which action came first. Declared after .chip: both carry one class,
+   so the later rule wins. */
 .chip--rated {
-  background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
+  border-color: var(--color-border-control);
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
@@ -490,14 +500,27 @@ const levels = computed<TrackBranch[][]>(() => {
   border-style: dashed;
 }
 
-.chip--cohort {
-  white-space: normal;
+/* QUIZ-152. The chip carries the word, so the colour is reinforcement and not
+   the message. */
+.chip--complete {
+  border-color: var(--color-sage);
+  color: var(--color-sage);
+  font-weight: 600;
+}
+
+/* A finished branch is still startable, so this changes its edge and nothing
+   about whether it can be played. */
+.branch--complete {
+  border-color: var(--color-sage);
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby
    card's CTA does. Thirteen full-strength buttons would mark nothing. */
 .branch__start {
-  margin-top: 4px;
+  /* Auto, not a fixed gap: a row stretches its cards to one height, and the
+     nodes carry different numbers of chips. A fixed gap left the buttons on a
+     ragged line across the row. */
+  margin-top: auto;
   padding: 8px;
   min-height: 44px;
   background-color: var(--color-surface);
@@ -512,12 +535,18 @@ const levels = computed<TrackBranch[][]>(() => {
 }
 
 .branch__start:hover:not(:disabled),
-.branch:hover .branch__start:not(:disabled),
-.branch__start:focus-visible {
+.branch:hover .branch__start:not(:disabled) {
   background-color: var(--color-sage);
   border-color: var(--color-sage);
   color: white;
-  outline: none;
+}
+
+/* The keyboard indicator is a ring, not the hover accent. With the pointer
+   resting on a card, an identical treatment says nothing about where focus
+   sits. The ring clears 3:1 on the surface, the page and the sage hover. */
+.branch__start:focus-visible {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
 }
 
 .branch__start:disabled {

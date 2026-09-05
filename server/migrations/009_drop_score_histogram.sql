@@ -1,0 +1,11 @@
+-- QUIZ-157. Nothing reads or writes this table since QUIZ-156 removed both
+-- percentile features, so migration 005 left behind a table describing a
+-- feature the product no longer has.
+--
+-- The rows are anonymous counters: a questioner type, a score and a number of
+-- plays, with no player, no session and no time. Dropping them loses the
+-- distribution the comparison was built on and nothing that identifies anybody.
+--
+-- This is the one irreversible step in removing that feature, which is why it
+-- is its own migration and its own ticket rather than part of QUIZ-156.
+DROP TABLE IF EXISTS score_histogram;
