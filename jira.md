@@ -1162,6 +1162,51 @@ is not stopped by it.
 
 ---
 
+### QUIZ-147 · Nested radii are not concentric on either card
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+`.branch` and `.quiz-card` both use a 12px radius with 16px of padding. The
+concentric rule puts the child at `max(0, parent − padding)`, which is 0, and the
+chips sit at 6px with the branch CTA at 8px. The curves are not concentric at any
+nesting level, and the same three numbers are repeated in both files.
+
+This is craft, not behaviour, and it is worth one pass rather than an argument
+per component. The decision to make is which value drives: raise the card radius
+to `child + padding`, or square the inner corners.
+
+**Value alone:** one radius rule the next card can be built from, instead of
+three numbers copied between two files.
+
+**Acceptance Criteria:**
+- Every nested pair on the track and the lobby satisfies `child = max(0, parent − padding)`
+- The driving value is a token, not a literal repeated per file
+- Verified on rendered output, not on the stylesheet
+
+---
+
+### QUIZ-148 · A dashed border means two different things
+**Type:** Tech Debt | **Priority:** P4
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+On the track, `.branch--unbuilt` uses a dashed border to mean "this branch has no
+question bank", and `.chip--unplayed` uses a dashed border to mean "you have
+never sat this branch". One is a fact about the product, the other is a fact
+about the player, and they can appear on the same screen.
+
+Non-colour encoding is the right instinct, and it stops working when one mark
+carries two meanings. A player cannot learn what dashed means.
+
+**Value alone:** a dashed edge answers one question, so it can be read without a
+legend.
+
+**Acceptance Criteria:**
+- Dashed borders carry one meaning across the track
+- The other state is distinguishable without relying on colour alone
+- The meaning is written next to the token or the rule that defines it
+
+---
+
 ## E3 — Question Banks
 
 ### QUIZ-010 · Author System Design question bank (40+ questions)
@@ -3215,6 +3260,32 @@ defaults.
 
 ---
 
+### QUIZ-145 · A branch card promises a hit target it does not have
+**Type:** Bug | **Priority:** P3
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+
+`.branch:hover .branch__start` paints the card's own CTA when the pointer rests
+anywhere on the card, and `.quiz-card:hover .quiz-card__cta` does the same on the
+lobby. Neither card shell is clickable, and neither sets `cursor: pointer`. The
+whole surface lights up and only the button responds, so a player who clicks the
+title, the description, or the chip gets nothing.
+
+Both files learned the pattern from each other, so a fix on one page alone leaves
+the two screens behaving differently. Either the shell gains the click, or the
+hover rule stops reaching outside the button.
+
+**Value alone:** a player can start a branch by clicking the card, or is no
+longer told they can.
+
+**Acceptance Criteria:**
+- A click anywhere on a branch card starts that branch, or the shell no longer
+  changes the CTA on hover
+- `GameLobby.vue` and `RoleTrack.vue` resolve it the same way
+- The card keeps one tab stop and one accessible name
+- A pointer resting on the card is still distinguishable from keyboard focus
+
+---
+
 ## E7 — HR Dashboard
 
 ### QUIZ-035 · Implement simple API key authentication for HR endpoints
@@ -4887,6 +4958,203 @@ query string is caught rather than thrown. Two e2e cases cover both.
 
 ---
 
+### QUIZ-146 · The spine draws a ladder over a dependency graph
+**Type:** Bug | **Priority:** P3
+**Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
+**Depends on:** QUIZ-118
+
+`.track-spine` is one 2px line centred above each row. It reads as a single
+trunk running top to bottom, which says the thirteen branches are a sequence.
+They are not: `backendDeveloperTrack` is a DAG, and System Design alone depends
+on two parents. The real edges are carried by the `After …` text inside each
+card, which the line contradicts.
+
+A player reading the graph learns the wrong order. Observability looks like the
+last rung of a ladder rather than the branch after DevOps.
+
+Drawing the true edges is the larger answer and needs positions the current
+flex-wrap layout does not expose. Removing the line and leaning on the `After …`
+text is the smaller one. This ticket exists so that choice is made rather than
+inherited.
+
+**Value alone:** the track stops asserting an order the domain does not have.
+
+**Acceptance Criteria:**
+- The rendered track does not imply a single linear path through the branches
+- A branch with two parents is readable as having two
+- The choice between drawing edges and dropping the spine is recorded here
+  before the work starts
+
+---
+
+### QUIZ-149 · Score a sitting by the MMR of what the player got right
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a review of the track metrics with the product owner on 2026-09-05
+
+Every question already carries an `mmr` - `TieredQuestioner.loadQuestions`
+defaults it to 100, 200, 300 and 400 by tier, and `getCurrentQuestionMmr`
+reads it - and nothing consumes it. A sitting is reported as a count of right
+answers, so ten easy questions and ten extreme ones score the same.
+
+The three decisions this chain rests on were taken on 2026-09-05 and are
+recorded here so they are not re-argued per ticket:
+
+- Completion is an MMR points threshold, not a count of right answers.
+- The Junior/Mid/Senior/Staff ladder stays, derived from MMR bands.
+- Nothing is gated. `dependsOn` keeps describing the order without enforcing it.
+
+This ticket only computes and shows the number. It lands in the `statistics`
+jsonb that `results` already holds, so no migration is involved and no schema
+decision is made before the numbers have been seen on real sittings. That is
+the point of taking it first: the threshold in QUIZ-152 is a guess until
+somebody watches what a real sitting scores.
+
+**Value alone:** a player sees what a sitting was worth, and the team can read
+real score distributions before committing a schema or a threshold.
+
+**Acceptance Criteria:**
+- A finished sitting reports the summed `mmr` of its correct answers
+- A wrong answer contributes nothing
+- The score appears on the results screen beside the existing count
+- The figure is carried in `results.statistics`, with no new column
+- Domain tests cover an all-easy sitting and an all-extreme sitting scoring differently
+
+---
+
+### QUIZ-150 · Keep a player's best MMR score per branch
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a review of the track metrics with the product owner on 2026-09-05
+**Depends on:** QUIZ-149, QUIZ-142
+
+QUIZ-149 makes a score that dies with the sitting. The track needs it per
+player and per branch to show anything, exactly as `player_tier` keeps the
+reached tier today.
+
+The best score is kept rather than the latest, so replaying a branch can never
+take a rating away. That is the same promise `player_tier` already makes by
+only ever climbing.
+
+**QUIZ-142 is a hard blocker, not a courtesy.** This ticket adds a table, and
+nothing applies migrations. Shipping the code and the migration together is
+precisely what lost every result on 2026-08-31, and this ticket would lose
+every score the same way.
+
+**Value alone:** a score survives the sitting and the track can show it.
+
+**Acceptance Criteria:**
+- Migration 008 adds the table, keyed by `(player_id, questioner_type)` like `player_tier`
+- A finished branch sitting writes its score, and a lower later score does not replace it
+- `/api/track` carries each branch's best score
+- The branch card shows the score
+- An anonymous player keeps a score against the browser GUID, as with `player_tier`
+- Verified against a database that has actually had migration 008 applied
+
+---
+
+### QUIZ-151 · Rate a branch from MMR bands instead of the stored tier
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a review of the track metrics with the product owner on 2026-09-05
+**Depends on:** QUIZ-150
+
+`branchRating` reads `player_tier` and names the rung from it, so the rating
+says where a player stalled. Two players parked at `hard`, one scoring 2,100
+and one scoring 900, read identically. QUIZ-128 added accuracy beside the rung
+to soften this; the rung itself still comes from the stall.
+
+The bands replace that read:
+
+| Score | Rung |
+|---|---|
+| 0 - 600 | Junior |
+| 601 - 1200 | Mid-Level |
+| 1201 - 1800 | Senior |
+| 1801+ | Staff |
+
+The boundaries are a first cut over a 10-question sitting and are expected to
+move once QUIZ-149 has produced real distributions. They are a constant in one
+place for that reason.
+
+**This is what makes QUIZ-153 safe.** A random-difficulty draw has no stall
+point, so `player_tier` stops meaning anything on a branch. Doing this first
+means the draw can change without the rating going quietly wrong.
+
+**Value alone:** two players at one tier stop reading as the same player.
+
+**Acceptance Criteria:**
+- A branch rung is derived from the stored score, not from `player_tier`
+- The four band names match the ones the statistics screen already uses
+- A branch with no score still reads "Not started" rather than Junior
+- The band boundaries are one named constant, not four literals
+- `trackRating` still rolls the rungs up to one score for the role
+
+---
+
+### QUIZ-152 · Complete a branch by clearing an MMR threshold
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a review of the track metrics with the product owner on 2026-09-05
+**Depends on:** QUIZ-151
+
+A branch has no finished state. A player who has sat one reads a rung and an
+accuracy and cannot tell whether the branch is behind them, which is the
+question the roadmap framing invites.
+
+Completion is one threshold on the same score QUIZ-150 stores. One constant
+across every branch to start with: the thirteen banks differ in size, and a
+per-branch number is thirteen numbers to tune with no evidence for any of them.
+Per-branch tuning is a later ticket if the distributions demand it.
+
+Nothing is gated. An incomplete branch is still startable, and a branch whose
+dependencies are untouched is still startable. `dependsOn` stays advice.
+
+**Value alone:** a player can tell which branches are behind them, and the
+track can say how many of thirteen are done.
+
+**Acceptance Criteria:**
+- A branch reads as complete once its stored best score clears the threshold
+- Completion never reverts on a later, worse sitting
+- The track header reports how many branches are complete
+- The threshold is one named constant beside the band boundaries
+- An incomplete branch and a complete branch are both startable
+- Complete is distinguishable without relying on colour alone
+
+---
+
+### QUIZ-153 · Draw a branch sitting at random across the four tiers
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a review of the track metrics with the product owner on 2026-09-05
+**Depends on:** QUIZ-151
+
+Both formats are `TieredQuestioner` today, so a branch sitting is an adaptive
+climb: it starts easy, moves up on two consecutive correct and down on three
+consecutive wrong. It measures where a player stops rather than what they know
+across the spread, and a player who opens with two wrong answers may never be
+shown a hard question at all.
+
+The two formats should differ:
+
+- **The role test keeps the current format.** The adaptive climb is what gives
+  its Junior-to-Staff result a meaning, and it stays on `TieredQuestioner`.
+- **A branch draws at random across the four tiers**, so one sitting samples
+  the whole bank rather than one rung of it. Scored by MMR, a hard question
+  answered right is worth more than an easy one, which is what stops a random
+  draw from being a lottery.
+
+**Take this after QUIZ-151.** While the rung is read from `player_tier`, a
+random draw makes the stored tier meaningless and every branch rating wrong
+without anything failing.
+
+**Value alone:** a branch sitting measures a spread instead of a stall.
+
+**Acceptance Criteria:**
+- A branch sitting draws from all four tiers, independent of previous answers
+- The role test still climbs and drops as it does today
+- Both questioners satisfy `IQuestioner`, and `questioner-factory` picks by type
+- QUIZ-079's requeued wrong answers still come before unseen questions
+- A tier that runs out does not blank the question, as `poolToDrawFrom` guards today
+- The statistics screen still reports which tier each question came from
+
+---
+
 ## E14 — Accounts
 
 A player is a GUID in `frontend/src/player-identity.ts` and nothing else. It
@@ -5676,3 +5944,12 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-142 | An unapplied migration loses data silently | E2 Tech Debt | P1 | No        |
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
+| QUIZ-145 | A branch card promises a hit target it does not have | E6 Candidate Experience | P3 | No        |
+| QUIZ-146 | The spine draws a ladder over a dependency graph | E13 Role Tracks | P3 | No        |
+| QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
+| QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
+| QUIZ-149 | Score a sitting by the MMR of what the player got right | E13 Role Tracks | P2 | No        |
+| QUIZ-150 | Keep a player's best MMR score per branch | E13 Role Tracks | P2 | No        |
+| QUIZ-151 | Rate a branch from MMR bands instead of the stored tier | E13 Role Tracks | P2 | No        |
+| QUIZ-152 | Complete a branch by clearing an MMR threshold | E13 Role Tracks | P2 | No        |
+| QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |
