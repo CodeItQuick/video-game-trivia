@@ -505,7 +505,10 @@ const levels = computed<TrackBranch[][]>(() => {
 /* The accent lands on the node the player is pointing at, the way the lobby
    card's CTA does. Thirteen full-strength buttons would mark nothing. */
 .branch__start {
-  margin-top: 4px;
+  /* Auto, not a fixed gap: a row stretches its cards to one height, and the
+     nodes carry different numbers of chips. A fixed gap left the buttons on a
+     ragged line across the row. */
+  margin-top: auto;
   padding: 8px;
   min-height: 44px;
   background-color: var(--color-surface);
