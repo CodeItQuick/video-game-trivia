@@ -10,9 +10,9 @@ import { quizRegistry } from '../../../src/quiz-registry/quiz-registry';
  * where each branch sits, from the edges, so a track with a new branch needs no
  * change here.
  */
-const rating = (level: number, label: string, tier: string | null, accuracy: number | null = null) =>
-  ({ level, label, tier, accuracy });
-const UNPLAYED = rating(0, 'Not started', null);
+const rating = (level: number, label: string, progress = 0, threshold = 2400) =>
+  ({ level, label, progress, threshold });
+const UNPLAYED = rating(0, 'Not started', 0, 0);
 
 const branch = (
   id: string,
@@ -35,7 +35,7 @@ const TRACK = {
   rating: { score: 25, attempted: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82)),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 1500)),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
     branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED),
   ],
@@ -209,18 +209,31 @@ describe('RoleTrack', () => {
     expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
   });
 
-  it('shows the accuracy beside the rung, so two players at one tier differ', async () => {
+  // QUIZ-151. The rung says how far along the branch the player is, against the
+  // threshold that completes it.
+  it('shows how far into the branch the player is, beside the rung', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 82% correct');
+    expect(wrapper.find('#branch-dsa').text()).toContain('Senior · 1500 / 2400');
   });
 
-  it('shows no accuracy on a branch the player has answered nothing on', async () => {
+  it('shows no progress figure on a branch the player has never started', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
 
-    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('% correct');
+    expect(wrapper.find('#branch-fundamentals').text()).toContain('Not started');
+    expect(wrapper.find('#branch-fundamentals').text()).not.toContain('/');
+  });
+
+  // The rate a player answers correctly at is deliberately absent here. It
+  // describes a sitting on the results screen; on a roadmap card it becomes a
+  // label attached to a person.
+  it('shows no correctness rate anywhere on the track', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.text()).not.toContain('% correct');
   });
 
   it('reports a track it could not load, and offers the reader a retry', async () => {

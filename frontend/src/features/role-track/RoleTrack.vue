@@ -69,11 +69,14 @@
               After {{ branch.dependsOn.map(labelFor).join(' and ') }}
             </p>
             <span v-if="!branch.built" class="chip chip--unbuilt">No bank yet</span>
+            <!-- QUIZ-151. The rung and how far into the branch it is. No
+                 correctness rate: on a roadmap card that stops being feedback
+                 about a sitting and becomes a label on a person. -->
             <span
               v-else-if="branch.rating"
               class="chip"
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
-            >{{ branch.rating.label }}<template v-if="branch.rating.accuracy !== null"> · {{ branch.rating.accuracy }}% correct</template></span>
+            >{{ branch.rating.label }}<template v-if="branch.rating.level > 0"> · {{ branch.rating.progress }} / {{ branch.rating.threshold }}</template></span>
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
@@ -112,11 +115,13 @@ const emit = defineEmits<{
 }>();
 
 interface BranchRating {
+  /** 0 is a branch never started. 1 to 4 are Junior through Staff. */
   level: 0 | 1 | 2 | 3 | 4;
   label: string;
-  tier: string | null;
-  /** Null until the player has answered something on this branch. */
-  accuracy: number | null;
+  /** The net MMR earned here, floored at zero. QUIZ-150. */
+  progress: number;
+  /** The progress that completes this branch. QUIZ-151. */
+  threshold: number;
 }
 
 interface TrackBranch {

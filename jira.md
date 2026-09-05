@@ -5126,7 +5126,7 @@ clean.
 ---
 
 ### QUIZ-151 · Rate a branch from its progress toward the threshold
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-150
 
@@ -5169,6 +5169,33 @@ draw can change without every branch rating going quietly wrong.
 - Zero progress after a poor sitting is distinguishable from "Not started"
 - The accuracy figure no longer appears on the branch card
 - `answered_questions.correct` still drives the QUIZ-079 requeue
+
+**Shipped:** 2026-09-05. `branchRating` takes progress, a threshold and whether
+the player ever started, and answers the quarter of the threshold the progress
+falls in. It no longer reads `player_tier` and no longer carries a tier or an
+accuracy.
+
+`thresholdFor` is six times the bank's top-tier MMR.
+`player-questioner.js:topTierMmrFor` finds that by taking the maximum MMR across
+the whole bank rather than reading the field named `extreme`, so it does not
+depend on a private property keeping its name. It is cached per questioner
+type, because building a bank means constructing every Question in it.
+
+**"Not started" is a separate state from zero.** It is driven by
+`accuracyFor(...).answered > 0`, which is whether the player was ever asked a
+question here. A player who opened a branch and answered badly sits at the floor
+on the bottom rung; a player who never tried is not on the ladder. Tests pin
+both.
+
+A bank whose threshold cannot be worked out rates as not started rather than as
+Junior: an unreadable bank is not evidence about the player.
+
+`answered_questions.correct` is untouched and still drives the QUIZ-079 requeue.
+`accuracyOf` is kept for the results screen, which still reports one sitting's
+own accuracy.
+
+345 domain, 298 server and 782 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6220,7 +6247,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
 | QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
 | QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
-| QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | No        |
+| QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | No        |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |
 | QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | No        |

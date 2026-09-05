@@ -19,6 +19,7 @@ const {
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    topTierMmrFor,
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
 const { questionKey } = require('./question-key');
@@ -26,7 +27,7 @@ const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = req
 const { masteryMap } = require('./domain/dist/mastery-map');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById } = require('./domain/dist/role-track');
-const { branchRating } = require('./domain/dist/branch-rating');
+const { branchRating, thresholdFor } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
@@ -466,9 +467,18 @@ fastify.get('/api/track', async function (request, reply) {
         built: branch.questionerType !== null,
         // An unbuilt branch has nothing to rate, which is not the same as a
         // player who has not sat one that exists.
+        // QUIZ-151. The rung is where the player's progress falls between zero
+        // and the branch threshold, not the tier they stalled at.
         rating: branch.questionerType === null
             ? null
-            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
+            : branchRating(
+                earned[branch.questionerType]?.progress ?? 0,
+                thresholdFor(topTierMmrFor(branch.questionerType)),
+                // Started is whether the player was ever asked a question here.
+                // It is not progress being zero: a player who answered badly
+                // sits at the floor, which is not the same as never trying.
+                (accuracy[branch.questionerType]?.answered ?? 0) > 0
+            ),
         // QUIZ-150. What the player has earned here, and whether the branch has
         // ever been finished. Null on a branch with no bank, which is not the
         // same as a branch nobody has started.

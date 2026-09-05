@@ -82,34 +82,38 @@ describe('GET /api/track ratings', () => {
         const branches = await branchesFor('?player_id=stranger');
 
         expect(find(branches, 'dsa').rating)
-            .toEqual({ level: 0, label: 'Not started', tier: null, accuracy: null });
+            .toEqual({ level: 0, label: 'Not started', progress: 0, threshold: 0 });
     });
 
-    it('reports the accuracy a player has shown on the branch', async () => {
+    // QUIZ-151. Neither an accuracy nor a tier reaches the card any more. The
+    // rung is where progress falls between zero and the branch threshold.
+    it('puts no correctness rate on a branch', async () => {
         await sit('accurate-player', 'dsa');
 
         const branches = await branchesFor('?player_id=accurate-player');
 
-        // One question answered, so accuracy is 0 or 100 depending on the guess,
-        // and either way it is a number rather than null.
-        expect(find(branches, 'dsa').rating.accuracy).toBeTypeOf('number');
+        expect(find(branches, 'dsa').rating.accuracy).toBeUndefined();
+        expect(find(branches, 'dsa').rating.tier).toBeUndefined();
     });
 
-    it('leaves accuracy null on a branch the player has answered nothing on', async () => {
-        await sit('narrow-player', 'dsa');
-
-        const branches = await branchesFor('?player_id=narrow-player');
-
-        expect(find(branches, 'security').rating.accuracy).toBeNull();
-    });
-
-    it('rates a branch from the tier the sitting reached', async () => {
+    it('rates a branch the player has opened, however the answer went', async () => {
         await sit('returning-player', 'dsa');
 
         const branches = await branchesFor('?player_id=returning-player');
 
-        expect(find(branches, 'dsa').rating.tier).toBe('easy');
+        // A wrong first answer floors progress at zero, which is still the
+        // bottom rung rather than "Not started": the player did try.
+        expect(find(branches, 'dsa').rating.label).toBe('Junior');
         expect(find(branches, 'dsa').rating.level).toBe(1);
+    });
+
+    it('carries the threshold the branch is measured against', async () => {
+        await sit('returning-player', 'dsa');
+
+        const branches = await branchesFor('?player_id=returning-player');
+
+        // Six top-tier questions of a 400-top bank.
+        expect(find(branches, 'dsa').rating.threshold).toBe(2400);
     });
 
     it('leaves the other branches of the track unrated by that sitting', async () => {
