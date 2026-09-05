@@ -5331,7 +5331,7 @@ clean.
 ---
 
 ### QUIZ-154 · The role test writes a tier it can never read back
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05,
 while deciding whether `player_tier` survives the rework
 
@@ -5363,6 +5363,33 @@ which is what QUIZ-075 already claims.
 - A branch's stored tier is not overwritten by a role-test sitting
 - A branch sitting still records and resumes as it does today
 - A server test covers a role test followed by a second role test
+
+**Shipped:** 2026-09-05. `recordTier` files the tier under
+`session.questionerType` rather than `sourceTypeFor(session)`. A tier is a
+property of the climb, and the role test holds one climb across thirteen banks.
+Which questions were seen and what they were worth still key on the branch
+through `sourceTypeFor`, so QUIZ-133 is unchanged.
+
+Four tests replace the one that asserted the old behaviour: the tier lands under
+the track, no branch tier is written by a role sitting, a first role test starts
+at easy, and a second starts where the first reached. The last is deterministic
+because one answer cannot move the rung — the climb needs two consecutive
+correct or three consecutive wrong.
+
+**This fix exposed a defect in QUIZ-153, shipped an hour earlier.**
+`roleTrackForPlayer` builds its thirteen branch questioners through
+`questionerForPlayer`, which QUIZ-153 had made turn the random draw on. Those
+branches ignored `resumeAt`, so the role test's own climb was broken and the
+comment claiming otherwise was wrong. The random draw now happens in `app.js`,
+where the two formats actually part, and the branch questioners the role test
+composes keep climbing. The resume test is what caught it.
+
+**One criterion is now inaccurate rather than unmet.** It reads "a branch
+sitting still records and resumes as it does today"; QUIZ-153 removed resume
+from branches on purpose. A branch still records its tier, and resuming is now
+the role test's alone.
+
+357 domain, 303 server and 785 frontend tests pass.
 
 ---
 
@@ -6303,7 +6330,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | Yes       |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | Yes       |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | Yes       |
-| QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | No        |
+| QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | Yes       |
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | No        |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |

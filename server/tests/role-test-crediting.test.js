@@ -108,14 +108,49 @@ describe('crediting a role sitting to the banks it drew from', () => {
         expect(graded).toBe(10);
     });
 
-    it('leaves a tier on the branches it drew from', async () => {
-        const { createPlayerTier } = require('../src/player-tier');
-        const tiers = createPlayerTier();
+});
+
+/**
+ * QUIZ-154. A tier is a property of the climb, and the role test holds one
+ * climb across thirteen banks. It used to be filed under the branch the last
+ * question came from, so the role test wrote rows it could never read back and
+ * overwrote branch tiers with a number from a different quiz.
+ */
+describe('the tier a role sitting reaches', () => {
+    const tiers = () => require('../src/player-tier').createPlayerTier();
+
+    it('is recorded under the track, not under a branch', async () => {
         await sitRoleTest(player, 10);
 
-        const reached = await Promise.all(branchTypes().map(type => tiers.tierFor(player, type)));
+        expect(await tiers().tierFor(player, 'backend-developer'))
+            .toMatch(/^(easy|medium|hard|extreme)$/);
+    });
 
-        expect(reached.filter(Boolean).length).toBeGreaterThan(0);
+    it('leaves the branch tiers alone, so one quiz cannot rate another', async () => {
+        await sitRoleTest(player, 10);
+
+        const branchTiers = await Promise.all(
+            branchTypes().map(type => tiers().tierFor(player, type))
+        );
+
+        expect(branchTiers.filter(Boolean)).toEqual([]);
+    });
+
+    // One answer moves nothing: the climb needs two consecutive correct or
+    // three consecutive wrong. So the tier read back is the tier it started
+    // from, which is the resume QUIZ-075 promised and never delivered here.
+    it('starts the next role test where the last one reached', async () => {
+        await tiers().record(player, 'backend-developer', 'hard');
+
+        await sitRoleTest(player, 1);
+
+        expect(await tiers().tierFor(player, 'backend-developer')).toBe('hard');
+    });
+
+    it('starts a first role test at easy, like every new player', async () => {
+        await sitRoleTest(player, 1);
+
+        expect(await tiers().tierFor(player, 'backend-developer')).toBe('easy');
     });
 });
 

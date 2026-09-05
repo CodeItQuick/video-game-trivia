@@ -183,7 +183,16 @@ async function recordTier(session) {
     const tier = session.game.getCurrentCategory();
     if (!TIERS.has(tier)) return;
 
-    await tiers.record(session.playerId, sourceTypeFor(session), tier);
+    // QUIZ-154. The sitting's own type, not `sourceTypeFor`. A tier is a
+    // property of the climb, and the role test holds one climb across thirteen
+    // banks. Filing it under the branch the last question came from wrote rows
+    // under `databases` that the read at `/api/` looks for under
+    // `backend-developer`, so the role test never resumed and a branch's own
+    // tier was overwritten by a number from a different quiz.
+    //
+    // Which questions were seen and what they were worth still key on the
+    // branch, through `sourceTypeFor`. QUIZ-133 is unchanged.
+    await tiers.record(session.playerId, session.questionerType, tier);
 }
 
 /**
@@ -295,9 +304,18 @@ fastify.get('/api/', async function (request, reply) {
     // QUIZ-133. A role sitting crosses thirteen banks, so what the player has
     // seen is thirteen sets and not one. The keys read above are for the
     // sitting's own type, which nothing is ever recorded against.
-    const { questioner, remaining, exhausted } = isRoleTrackType(questionerType)
+    const roleTest = isRoleTrackType(questionerType);
+    const { questioner, remaining, exhausted } = roleTest
         ? await roleTrackForPlayer(questionerType, playerId, answered)
         : questionerForPlayer(questionerType, alreadyAnswered, gotWrong, drafted);
+
+    // QUIZ-153. This is where the two formats part. A branch sitting samples
+    // the whole bank; the role test climbs, and its thirteen branch questioners
+    // must keep climbing because RoleTrackQuestioner drives them through
+    // resumeAt, which a random draw ignores.
+    if (!roleTest && typeof questioner.drawEveryTierAtRandom === 'function') {
+        questioner.drawEveryTierAtRandom();
+    }
 
     // QUIZ-075. A player with no stored tier, and a quiz with no tiers at all,
     // both start where they always did.
