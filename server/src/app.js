@@ -11,7 +11,6 @@ const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
-const { createScoreHistogram } = require('./score-histogram');
 const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
@@ -24,10 +23,9 @@ const {
 const { questionKey } = require('./question-key');
 const { createTokenVerifier, resolvePlayer, bearerToken, deleteAuth0User } = require('./auth');
 const { masteryMap } = require('./domain/dist/mastery-map');
-const { cohortRank } = require('./domain/dist/cohort-rank');
 const { beliefAudit } = require('./domain/dist/belief-audit');
 const { trackById } = require('./domain/dist/role-track');
-const { branchRating, levelHistogram } = require('./domain/dist/branch-rating');
+const { branchRating } = require('./domain/dist/branch-rating');
 const { trackRating } = require('./domain/dist/track-rating');
 
 const fastify = Fastify({
@@ -68,10 +66,6 @@ const answered = createAnsweredQuestions({ logger: fastify.log });
 // rather than at easy. Keyed the same way, and holding nothing else.
 const tiers = createPlayerTier({ logger: fastify.log });
 
-// QUIZ-077. How many finished sittings scored what, per quiz, so a score can
-// say whether it is normal. Counts only: no player, no session, no time.
-const histogram = createScoreHistogram({ logger: fastify.log });
-
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
 const tokens = createTokenVerifier();
@@ -90,10 +84,6 @@ checkSchema({ logger: fastify.log });
  * domain keeps its shape without a name being asked for.
  */
 const UNNAMED_PLAYER = 'player';
-
-// How many recorded plays a quiz needs before a percentile means anything.
-// Below it the screen shows the raw score and says so.
-const COHORT_MIN_PLAYS = Number(process.env.COHORT_MIN_PLAYS) || 20;
 
 /** Records the state a later request has to find. Call after every mutation. */
 async function persist(sessionId, session) {
@@ -133,9 +123,6 @@ function statisticsPayload(session) {
 async function recordCompletion(sessionId, session) {
     if (!session.winner || session.recorded) return;
     session.recorded = true;
-    // The score is the count of right answers, which is what the histogram
-    // ranks and what the screen already shows the player.
-    await histogram.record(session.questionerType, session.game.getStatistics().getCorrectAnswers());
     await results.save({
         sessionId,
         questionerType: session.questionerType,
@@ -433,11 +420,10 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, distributions, accuracy] = await Promise.all([
+    const [reached, accuracy] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
-        tiers.distributionsFor(built),
         // QUIZ-128. The tier says where a player stalled, not how convincingly.
         // answered_questions has held the outcome per question since migration
         // 006, so this needed no change to the results table.
@@ -454,14 +440,7 @@ fastify.get('/api/track', async function (request, reply) {
         // player who has not sat one that exists.
         rating: branch.questionerType === null
             ? null
-            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
-        cohort: branch.questionerType === null
-            ? null
-            : cohortRank(
-                branchRating(reached[branch.questionerType], null).level,
-                levelHistogram(distributions[branch.questionerType] ?? {}),
-                COHORT_MIN_PLAYS
-            )
+            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null)
     }));
 
     // QUIZ-122. The coverage travels with the score, so it cannot be read as
@@ -620,17 +599,6 @@ async function tagMasteryFor(session) {
     );
 }
 
-/**
- * Where this sitting's score sits among the plays the bank has recorded.
- * QUIZ-077. Null until the sitting is finished, because an unfinished score is
- * not comparable with finished ones.
- */
-async function cohortFor(session) {
-    if (!session.winner) return null;
-
-    const counts = await histogram.countsFor(session.questionerType);
-    return cohortRank(session.game.getStatistics().getCorrectAnswers(), counts, COHORT_MIN_PLAYS);
-}
 
 /**
  * The wrong answers that were the widely held belief rather than the measured
@@ -661,7 +629,6 @@ fastify.get('/api/statistics', async function (request, reply) {
     reply.send({
         ...statisticsPayload(session),
         tagMastery: await tagMasteryFor(session),
-        cohort: await cohortFor(session),
         beliefAudit: beliefAuditFor(session)
     });
 });

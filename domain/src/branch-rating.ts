@@ -79,23 +79,3 @@ export function branchRating(
         accuracy: accuracyOf(record),
     };
 }
-
-/**
- * A count of players per tier, restated as a count per rung, so `cohortRank`
- * can rank a level in it. QUIZ-123.
- *
- * A tier nothing recognises is dropped rather than counted at level 0: it would
- * otherwise pad the cohort with plays that beat nobody and flatter every
- * percentile above it.
- */
-export function levelHistogram(distribution: Record<string, number>): Record<number, number> {
-    const histogram: Record<number, number> = {};
-
-    for (const [tier, players] of Object.entries(distribution)) {
-        const rung = RUNGS[tier as Difficulty];
-        if (!rung) continue;
-        histogram[rung.level] = (histogram[rung.level] ?? 0) + players;
-    }
-
-    return histogram;
-}

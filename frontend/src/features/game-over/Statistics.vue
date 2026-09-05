@@ -3,7 +3,6 @@ import { computed, nextTick, ref, watch } from 'vue';
 import type { StatisticsData } from '../../quizzes/statistics-types';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 import TagMasteryMap from '../../components/TagMasteryMap.vue';
-import CohortRank from '../../components/CohortRank.vue';
 import BeliefAudit from '../../components/BeliefAudit.vue';
 
 const props = defineProps<{
@@ -114,12 +113,6 @@ const closeFromBackdrop = (event: MouseEvent) => {
         <TagMasteryMap v-if="stats.tagMastery" :mastery="stats.tagMastery" />
         <!-- QUIZ-077. Absent until the sitting is finished and the bank has
              enough recorded plays to say anything. -->
-        <CohortRank
-          v-if="stats.cohort"
-          :rank="stats.cohort"
-          :correct-answers="stats.correctAnswers"
-          :total-attempts="stats.totalAttempts"
-        />
         <!-- QUIZ-082. Absent for a bank that cites no research; an empty list
              is a clean run and says so. -->
         <BeliefAudit v-if="stats.beliefAudit" :entries="stats.beliefAudit" />

@@ -18,17 +18,6 @@ export interface TagMastery {
   untouched: boolean;
 }
 
-/**
- * Where this score sits among the plays the bank has recorded. QUIZ-077:
- * `percentile` is null until `plays` reaches `threshold`, and the screen shows
- * the raw score and says the comparison is not available yet.
- */
-export interface CohortRank {
-  plays: number;
-  percentile: number | null;
-  threshold: number;
-}
-
 /** A source behind a graded claim, as the ledger records it. */
 export interface ClaimSource {
   n: number;
@@ -79,9 +68,6 @@ export interface StatisticsData {
   // The whole bank by tag, gaps included. Null for a survey, which has no bank
   // to cover. QUIZ-076.
   tagMastery?: TagMastery[] | null;
-  // Null until the sitting is finished, because an unfinished score is not
-  // comparable with finished ones. QUIZ-077.
-  cohort?: CohortRank | null;
   // Null for a bank that cites no research, where an empty audit would claim
   // the player believes no folklore rather than that nothing was checked.
   // QUIZ-082.

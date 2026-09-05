@@ -5272,7 +5272,7 @@ at zero stops it running away. Completion already reached is not lost.
 ---
 
 ### QUIZ-156 · Stop comparing players to each other
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 
 Two features rank a player against other players. QUIZ-123 puts "Ahead of 75% of
@@ -5301,6 +5301,24 @@ other people, which is a claim it never set out to make.
 - `cohortRank`, `levelHistogram` and `CohortRank.vue` are deleted with their tests
 - Nothing writes to `score_histogram`
 - The `/api/track` payload no longer carries a cohort for a branch
+
+**Shipped:** 2026-09-05. Deleted `domain/src/cohort-rank.ts`, `levelHistogram`
+in `branch-rating.ts`, `server/src/score-histogram.js`,
+`frontend/src/components/CohortRank.vue` and their tests. `app.js` no longer
+records a score to the histogram, no longer reads `distributionsFor`, and
+neither `/api/track` nor `/api/statistics` carries a cohort.
+
+`server/src/domain/dist/cohort-rank.js` was deleted by hand. `tsc` does not
+remove the output of a source file that no longer exists, so the stale copy
+would have kept resolving.
+
+The correct-answer count stays on the results screen, as decided: it describes
+one sitting rather than labelling a person.
+
+`score_histogram` is now unwritten and unread. The table waits for QUIZ-157.
+
+334 domain, 273 server and 777 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6154,5 +6172,5 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |
 | QUIZ-154 | The role test writes a tier it can never read back | E13 Role Tracks | P3 | No        |
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | No        |
-| QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | No        |
+| QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |

@@ -74,16 +74,6 @@
               class="chip"
               :class="branch.rating.level > 0 ? 'chip--rated' : 'chip--unplayed'"
             >{{ branch.rating.label }}<template v-if="branch.rating.accuracy !== null"> · {{ branch.rating.accuracy }}% correct</template></span>
-            <!-- QUIZ-123. A rung means nothing without a reference, and no
-                 reference at all beats one built on four plays. A percentile of
-                 zero is such a non-reference: "Ahead of 0% of players" tells a
-                 player they beat nobody, which is the score restated as a
-                 rebuke. cohortRank does not count ties, so it is also what a
-                 whole cohort sitting on one score reads as. -->
-            <span
-              v-if="branch.cohort != null && branch.cohort.percentile"
-              class="chip chip--cohort"
-            >Ahead of {{ branch.cohort.percentile }}% of players</span>
 
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
@@ -129,12 +119,6 @@ interface BranchRating {
   accuracy: number | null;
 }
 
-interface Cohort {
-  plays: number;
-  percentile: number | null;
-  threshold: number;
-}
-
 interface TrackBranch {
   id: string;
   label: string;
@@ -143,8 +127,6 @@ interface TrackBranch {
   built: boolean;
   /** Null on a branch with no bank: there is nothing to have reached. */
   rating: BranchRating | null;
-  /** Null on an unbuilt branch, and percentile null below the play threshold. */
-  cohort: Cohort | null;
 }
 
 interface TrackScore {
@@ -483,10 +465,10 @@ const levels = computed<TrackBranch[][]>(() => {
   white-space: nowrap;
 }
 
-/* A reached rung outranks the cohort chip beside it by weight and text colour,
-   not by the accent. Thirteen sage chips beat the one sage button above them,
-   so the page stopped saying which action came first. Declared after .chip:
-   both carry one class, so the later rule wins. */
+/* A reached rung is stated by weight and text colour, not by the accent.
+   Thirteen sage chips beat the one sage button above them, so the page stopped
+   saying which action came first. Declared after .chip: both carry one class,
+   so the later rule wins. */
 .chip--rated {
   border-color: var(--color-border-control);
   color: var(--color-text-primary);
@@ -496,10 +478,6 @@ const levels = computed<TrackBranch[][]>(() => {
 /* A branch the player has never sat says so, rather than reading as a zero. */
 .chip--unplayed {
   border-style: dashed;
-}
-
-.chip--cohort {
-  white-space: normal;
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby

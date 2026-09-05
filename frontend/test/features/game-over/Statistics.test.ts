@@ -381,26 +381,6 @@ describe('Statistics – mastery map', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Cohort rank – QUIZ-077
-// ---------------------------------------------------------------------------
-
-describe('Statistics – cohort rank', () => {
-  it('shows the comparison when the server sends one', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({
-      cohort: { plays: 40, percentile: 65, threshold: 20 },
-    }));
-
-    expect(wrapper.find('#cohort-percentile').text()).toContain('65%');
-  });
-
-  it('shows nothing at all for a sitting the server has not finished', async () => {
-    const wrapper = await mountStatsAndFlush({}, makeDevStats({ cohort: null }));
-
-    expect(wrapper.find('#cohort-rank').exists()).toBe(false);
-  });
-});
-
-// ---------------------------------------------------------------------------
 // Belief audit – QUIZ-082
 // ---------------------------------------------------------------------------
 

@@ -20,7 +20,6 @@ const branch = (
   questionerType: string | null,
   dependsOn: string[] = [],
   reached = UNPLAYED,
-  cohort: { plays: number; percentile: number | null; threshold: number } | null = null,
 ) => ({
   id,
   label,
@@ -28,7 +27,6 @@ const branch = (
   dependsOn,
   built: questionerType !== null,
   rating: questionerType === null ? null : reached,
-  cohort: questionerType === null ? null : cohort,
 });
 
 const TRACK = {
@@ -37,11 +35,9 @@ const TRACK = {
   rating: { score: 25, attempted: 1, rateable: 3 },
   branches: [
     branch('fundamentals', 'Fundamentals', 'developer'),
-    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82),
-      { plays: 40, percentile: 82, threshold: 20 }),
+    branch('dsa', 'Data Structures', 'dsa', ['fundamentals'], rating(3, 'Senior', 'hard', 82)),
     branch('databases', 'Databases & SQL', null, ['fundamentals']),
-    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED,
-      { plays: 4, percentile: null, threshold: 20 }),
+    branch('system-design', 'System Design', 'system-design', ['dsa', 'databases'], UNPLAYED),
   ],
 };
 
@@ -211,33 +207,6 @@ describe('RoleTrack', () => {
 
     expect(wrapper.find('.track-score').text()).toContain('25');
     expect(wrapper.find('.track-score').text()).toContain('1 of 3 branches attempted');
-  });
-
-  it('ranks a branch against the players who sat it', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-dsa').text()).toContain('Ahead of 82% of players');
-  });
-
-  it('says nothing about a cohort too small to rank against', async () => {
-    mockFetchJson(TRACK);
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-system-design').text()).not.toContain('Ahead of');
-  });
-
-  it('says nothing about a cohort this play beat none of', async () => {
-    mockFetchJson({
-      ...TRACK,
-      branches: [
-        branch('dsa', 'Data Structures', 'dsa', [], rating(1, 'Junior', 'easy', 30),
-          { plays: 40, percentile: 0, threshold: 20 }),
-      ],
-    });
-    const wrapper = await mountTrack();
-
-    expect(wrapper.find('#branch-dsa').text()).not.toContain('Ahead of');
   });
 
   it('shows the accuracy beside the rung, so two players at one tier differ', async () => {
