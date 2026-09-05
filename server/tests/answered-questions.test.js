@@ -122,8 +122,14 @@ describe('PostgresAnsweredQuestions with the database down', () => {
         await expect(answeredWithoutADatabase().record('player-1', 'developer', 'q1')).resolves.toBeUndefined();
     });
 
-    it('marks an answer without throwing', async () => {
-        await expect(answeredWithoutADatabase().markAnswer('player-1', 'developer', 'q1', false)).resolves.toBeUndefined();
+    // QUIZ-150. A failed write answers the fallback's memory of the previous
+    // outcome, not null. Null means "never graded", which would credit the
+    // question's MMR to the branch a second time.
+    it('marks an answer without throwing, answering what it replaced', async () => {
+        const answered = answeredWithoutADatabase();
+
+        await expect(answered.markAnswer('player-1', 'developer', 'q1', false)).resolves.toBeNull();
+        await expect(answered.markAnswer('player-1', 'developer', 'q1', true)).resolves.toBe(false);
     });
 
     it('reads the history back from memory', async () => {

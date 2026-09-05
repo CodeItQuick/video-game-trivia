@@ -47,7 +47,8 @@ describe('expectedColumns', () => {
         const tables = [...new Set(expectedColumns().map(entry => entry.table))];
 
         expect(tables.sort()).toEqual([
-            'answered_questions', 'player_tier', 'results', 'score_histogram', 'sessions'
+            'answered_questions', 'branch_progress', 'player_tier', 'results',
+            'score_histogram', 'sessions'
         ]);
     });
 });

@@ -151,6 +151,55 @@ describe('GET /api/track ratings', () => {
         expect(body.rating.attempted).toBe(1);
     });
 
+    // QUIZ-150. Progress travels with the rating, so the page can draw how far
+    // along a branch the player is without a second request.
+    it('carries progress for every branch that has a bank', async () => {
+        const branches = await branchesFor('?player_id=stranger');
+
+        for (const branch of branches.filter(branch => branch.built)) {
+            expect(branch.progress, branch.id).toEqual({ progress: 0, complete: false });
+        }
+    });
+
+    it('carries no progress for a branch with no bank', async () => {
+        const branches = await branchesFor('?player_id=stranger');
+        const unbuilt = branches.filter(branch => !branch.built);
+
+        for (const branch of unbuilt) expect(branch.progress, branch.id).toBeNull();
+    });
+
+    it('reports progress on the branch a sitting actually answered', async () => {
+        await sit('earner', 'dsa');
+
+        const branches = await branchesFor('?player_id=earner');
+
+        // The guess lands on one of four answers, so this is the question's MMR
+        // when it was right and zero when it was wrong, floored. Either way it
+        // is a number, and the arithmetic behind it is pinned deterministically
+        // in branch-progress.test.js rather than guessed at here.
+        expect(find(branches, 'dsa').progress.progress).toBeTypeOf('number');
+        expect(find(branches, 'dsa').progress.progress).toBeGreaterThanOrEqual(0);
+    });
+
+    it('leaves every other branch of the track at zero', async () => {
+        await sit('narrow-earner', 'dsa');
+
+        const branches = await branchesFor('?player_id=narrow-earner');
+
+        expect(find(branches, 'security').progress).toEqual({ progress: 0, complete: false });
+    });
+
+    // Progress never goes below zero, so a player who opens a branch badly can
+    // still see the next right answer move the number.
+    it('never reports progress below zero', async () => {
+        await sit('unlucky', 'security');
+        await sit('unlucky', 'security');
+
+        const branches = await branchesFor('?player_id=unlucky');
+
+        expect(find(branches, 'security').progress.progress).toBeGreaterThanOrEqual(0);
+    });
+
     it('rates every built branch as not started when no player is named', async () => {
         const branches = await branchesFor('');
 

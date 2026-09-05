@@ -5051,7 +5051,7 @@ clean.
 ---
 
 ### QUIZ-150 · Store net progress per branch
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a grilling session on the E13 metrics chain on 2026-09-05, which replaced the first draft of this chain
 **Depends on:** QUIZ-149, QUIZ-142
 
@@ -5090,6 +5090,38 @@ lost every result on 2026-08-31.
 - `/api/track` carries each branch's progress
 - An anonymous player keeps progress against the browser GUID, as with `player_tier`
 - Verified against a database that has actually had migration 008 applied
+
+**Shipped:** 2026-09-05. Migration `008_branch_progress.sql` adds the table,
+keyed `(player_id, questioner_type)` like `player_tier`.
+`server/src/branch-progress.js` holds it, behind the same in-memory and
+Postgres pair every other store uses.
+
+`progressDelta` is the rule, and it is a pure function with its own tests:
+a question counts once by its latest outcome, so the delta is what it
+contributes now less what it contributed before. Wrong to right is worth twice
+the question's MMR, and the same outcome twice is worth nothing.
+
+**`markAnswer` now answers the outcome it replaced.** The delta cannot be
+computed without it. In Postgres the previous value is read in the same
+statement that overwrites it, so two requests cannot both read "never graded"
+and both credit the same question. A failed write answers the fallback's memory
+rather than null, because null means "never graded" and would credit it twice.
+
+The floor at zero is applied by `GREATEST(0, progress + delta)` in the same
+statement that writes it, rather than by a read followed by a write.
+
+Progress follows a player onto an account with the rest of their history
+(QUIZ-136) and is deleted with it (QUIZ-138). `schema-check.js` now expects the
+new table, so a deploy that forgets the migration says so at boot.
+
+**Not verified against a real database.** The final criterion is unmet. Applying
+DDL to the shared Neon project is a one-way action and was not taken without the
+owner asking for it. Run `npm run migrate` in `server/` before deploying this;
+until then the boot check names `008_branch_progress.sql` and every write falls
+back to memory, which is exactly the failure QUIZ-142 was built to announce.
+
+341 domain, 298 server and 781 frontend tests pass, and the frontend build is
+clean.
 
 ---
 
@@ -6187,7 +6219,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
 | QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
 | QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |
-| QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | No        |
+| QUIZ-150 | Store net progress per branch | E13 Role Tracks | P2 | Yes       |
 | QUIZ-151 | Rate a branch from its progress toward the threshold | E13 Role Tracks | P2 | No        |
 | QUIZ-152 | Complete a branch, and score the role from progress | E13 Role Tracks | P2 | No        |
 | QUIZ-153 | Draw a branch sitting at random across the four tiers | E13 Role Tracks | P2 | No        |

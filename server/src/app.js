@@ -11,6 +11,7 @@ const { createSessionSnapshots } = require('./session-snapshots');
 const { encodeSession, decodeSession } = require('./session-codec');
 const { createAnsweredQuestions } = require('./answered-questions');
 const { createPlayerTier } = require('./player-tier');
+const { createBranchProgress, progressDelta } = require('./branch-progress');
 const { checkSchema } = require('./schema-check');
 const {
     questionerForPlayer,
@@ -65,6 +66,10 @@ const answered = createAnsweredQuestions({ logger: fastify.log });
 // QUIZ-075. The tier each player reached, so a returning player starts there
 // rather than at easy. Keyed the same way, and holding nothing else.
 const tiers = createPlayerTier({ logger: fastify.log });
+
+// QUIZ-150. The net MMR a player has earned on each branch. Moved by a delta
+// per answer, never recomputed, so a reworded question cannot lower it.
+const progress = createBranchProgress({ logger: fastify.log });
 
 // QUIZ-135. Who a request belongs to. Without this, ?player_id= is whatever the
 // caller typed, and an account would be addressable by anyone who guessed it.
@@ -190,7 +195,20 @@ async function recordOutcome(session, correct) {
     const question = session.game.getCurrentQuestion();
     if (!question) return;
 
-    await answered.markAnswer(session.playerId, sourceTypeFor(session), questionKey(question), correct);
+    const branch = sourceTypeFor(session);
+    const previous = await answered.markAnswer(
+        session.playerId, branch, questionKey(question), correct
+    );
+
+    // QUIZ-150. A question counts once on a branch, by its latest outcome, so
+    // the delta is what it contributes now less what it contributed before.
+    // Answering right something previously wrong is worth twice the question's
+    // MMR, and answering the same way twice is worth nothing.
+    await progress.add(session.playerId, branch, progressDelta({
+        correct,
+        previous,
+        questionMmr: question.mmr()
+    }));
 }
 
 /** Remembers the question on the table, so this player is not asked it again. */
@@ -349,6 +367,9 @@ fastify.post('/api/claim', async function (request, reply) {
     await Promise.all([
         answered.reassign(browser, account),
         tiers.reassign(browser, account),
+        // QUIZ-150. Progress is the player's, so it follows them onto the
+        // account with everything else they earned anonymously.
+        progress.reassign(browser, account),
         results.reassign(browser, account),
     ]);
 
@@ -375,6 +396,7 @@ fastify.delete('/api/me', async function (request, reply) {
     const account = identity.playerId;
     await Promise.all([
         answered.forget(account),
+        progress.forget(account),
         tiers.forget(account),
         results.forgetPlayer(account),
     ]);
@@ -424,14 +446,16 @@ fastify.get('/api/track', async function (request, reply) {
     }
     const playerId = identity.playerId;
     const built = track.branches.map(branch => branch.questionerType).filter(Boolean);
-    const [reached, accuracy] = await Promise.all([
+    const [reached, accuracy, earned] = await Promise.all([
         playerId ? tiers.tiersFor(playerId, built) : Promise.resolve({}),
         // QUIZ-123. player_tier already holds one row per player per quiz, so
         // grouping it is the cohort. No player leaves the store with it.
         // QUIZ-128. The tier says where a player stalled, not how convincingly.
         // answered_questions has held the outcome per question since migration
         // 006, so this needed no change to the results table.
-        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({})
+        playerId ? answered.accuracyFor(playerId, built) : Promise.resolve({}),
+        // QUIZ-150. One read for thirteen branches, as the tiers are read.
+        playerId ? progress.progressesFor(playerId, built) : Promise.resolve({})
     ]);
 
     const branches = track.branches.map(branch => ({
@@ -444,7 +468,13 @@ fastify.get('/api/track', async function (request, reply) {
         // player who has not sat one that exists.
         rating: branch.questionerType === null
             ? null
-            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null)
+            : branchRating(reached[branch.questionerType], accuracy[branch.questionerType] ?? null),
+        // QUIZ-150. What the player has earned here, and whether the branch has
+        // ever been finished. Null on a branch with no bank, which is not the
+        // same as a branch nobody has started.
+        progress: branch.questionerType === null
+            ? null
+            : (earned[branch.questionerType] ?? { progress: 0, complete: false })
     }));
 
     // QUIZ-122. The coverage travels with the score, so it cannot be read as

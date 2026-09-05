@@ -32,6 +32,9 @@ const EXPECTED = {
     },
     score_histogram: {
         '005_score_histogram.sql': ['questioner_type', 'score', 'plays']
+    },
+    branch_progress: {
+        '008_branch_progress.sql': ['player_id', 'questioner_type', 'progress', 'completed_at']
     }
 };
 
