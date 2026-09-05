@@ -483,12 +483,13 @@ const levels = computed<TrackBranch[][]>(() => {
   white-space: nowrap;
 }
 
-/* A reached rung is the one thing on the node worth the accent. Declared after
-   .chip: both carry one class, so the later rule wins. */
+/* A reached rung outranks the cohort chip beside it by weight and text colour,
+   not by the accent. Thirteen sage chips beat the one sage button above them,
+   so the page stopped saying which action came first. Declared after .chip:
+   both carry one class, so the later rule wins. */
 .chip--rated {
-  background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
+  border-color: var(--color-border-control);
+  color: var(--color-text-primary);
   font-weight: 600;
 }
 
