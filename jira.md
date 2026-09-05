@@ -4959,7 +4959,7 @@ query string is caught rather than thrown. Two e2e cases cover both.
 ---
 
 ### QUIZ-146 · The spine draws a ladder over a dependency graph
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
 **Discovered by:** a sleak audit of `RoleTrack.vue` on 2026-09-05
 **Depends on:** QUIZ-118
 
@@ -4984,6 +4984,23 @@ inherited.
 - A branch with two parents is readable as having two
 - The choice between drawing edges and dropping the spine is recorded here
   before the work starts
+
+**Decision: drop the spine.** Drawing the true edges needs per-node positions,
+and the rows are a flex-wrap layout that does not expose them; it would mean
+measuring the DOM or replacing the layout, for a graph of thirteen nodes that
+the cards already describe in words. The `After ...` line states every edge,
+including both parents of System Design, and the line contradicted it. Removing
+a false signal beats adding a renderer to agree with it.
+
+**Shipped:** 2026-09-05. `.track-spine` and its element are gone. Rows are
+separated by `28px` of space instead, so depth still reads without asserting an
+order the domain does not have. `.branch__after` goes from `0.72rem` to
+`0.78rem`, because it is now the only place an edge is stated.
+
+Verified on rendered output at 1280px: no connecting line, and System Design
+reads "After Databases & SQL and APIs & HTTP". Two tests cover both.
+
+788 frontend tests pass and the build is clean.
 
 ---
 
@@ -6344,7 +6361,7 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-143 | Serve the frontend as static output instead of through Fastify | E10 Infrastructure | P2 | Yes       |
 | QUIZ-144 | Stop asking for a name at all | E6 Candidate Experience | P2 | Yes       |
 | QUIZ-145 | A branch card promises a hit target it does not have | E6 Candidate Experience | P3 | No        |
-| QUIZ-146 | The spine draws a ladder over a dependency graph | E13 Role Tracks | P3 | No        |
+| QUIZ-146 | The spine draws a ladder over a dependency graph | E13 Role Tracks | P3 | Yes       |
 | QUIZ-147 | Nested radii are not concentric on either card | E2 Tech Debt | P4 | No        |
 | QUIZ-148 | A dashed border means two different things | E2 Tech Debt | P4 | No        |
 | QUIZ-149 | Score a sitting by net MMR | E13 Role Tracks | P2 | Yes       |

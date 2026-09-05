@@ -52,8 +52,12 @@
         <button type="button" class="error-dismiss" @click="error = null">Dismiss</button>
       </div>
 
+      <!-- QUIZ-146. No connecting line. One centred spine per row read as a
+           single trunk running top to bottom, which says the thirteen branches
+           are a sequence. They are not: the track is a graph, and System Design
+           alone depends on two parents. The real edges are the "After ..." text
+           in each card, and the line contradicted them. -->
       <div v-for="(row, depth) in levels" :key="depth" class="track-level">
-        <div class="track-spine" aria-hidden="true"></div>
         <ul class="track-row">
           <li
             v-for="branch in row"
@@ -401,13 +405,13 @@ const levels = computed<TrackBranch[][]>(() => {
   align-items: center;
 }
 
-/* The line between one row and the next. The first row has one above it too,
-   which reads as the track running off the top of the header. */
-.track-spine {
-  width: 2px;
-  height: 28px;
-  background-color: var(--color-border);
+/* Rows are separated by space rather than by a line, so depth still reads
+   without asserting an order the domain does not have. */
+.track-level + .track-level {
+  margin-top: 28px;
 }
+
+
 
 .track-row {
   display: flex;
@@ -459,9 +463,11 @@ const levels = computed<TrackBranch[][]>(() => {
   line-height: 1.4;
 }
 
+/* QUIZ-146. With the spine gone this is the only place an edge is stated, so
+   it is sized to be read rather than skimmed past. */
 .branch__after {
   font-family: var(--font-body);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   color: var(--color-text-secondary);
   margin: 0;
 }

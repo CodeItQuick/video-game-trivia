@@ -107,6 +107,23 @@ describe('RoleTrack', () => {
     expect(wrapper.find('#branch-fundamentals').text()).not.toContain('After');
   });
 
+  // QUIZ-146. The track is a graph, not a ladder. A single centred line said
+  // otherwise, and the "After ..." text it contradicted is the real edge.
+  it('draws no connecting line between the rows', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('.track-spine').exists()).toBe(false);
+  });
+
+  it('states both parents of a branch that has two', async () => {
+    mockFetchJson(TRACK);
+    const wrapper = await mountTrack();
+
+    expect(wrapper.find('#branch-system-design').text())
+      .toContain('After Data Structures and Databases & SQL');
+  });
+
   it('puts a branch one row below the deepest thing it depends on', async () => {
     mockFetchJson(TRACK);
     const wrapper = await mountTrack();
