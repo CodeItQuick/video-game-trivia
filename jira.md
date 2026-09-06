@@ -33,6 +33,7 @@
 | E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 | E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached |
 | E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away |
+| E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between |
 
 ---
 
@@ -6233,6 +6234,227 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 
 ---
 
+## E15 — Topic Selection
+
+A player can already draft topics before a sitting (QUIZ-078), and the tag
+vocabulary makes it useless. The Testing bank carries about thirty distinct tags
+over forty questions: `Test Strategy` sits on eighteen of them and says nothing,
+while `Assertions`, `Determinism` and `Test Signal` appear once each. There is
+nothing a player can meaningfully choose between.
+
+This epic gives a bank five or six subcategories that are worth choosing between,
+of which a player may pick at most two. Testing under Backend Developer goes
+first; the other thirteen banks follow the same shape once it is proven.
+
+**The constraint the whole epic turns on.** A sitting asks ten questions, and
+`questionerForPlayer` narrows the bank before the seen-question filter, so
+`exhausted` fires when fewer than ten match. Forty questions split six ways is
+about seven each, so five of six categories would refuse to start. A drafted
+selection is deliberately excluded from QUIZ-155's recycling, so that refusal is
+permanent rather than temporary. Either a category holds enough questions or the
+player must never be offered it.
+
+**The vocabulary.** Six categories, each covering a theme
+`docs/research/practice/software_testing.md` already researches:
+
+| Category | Covers |
+|---|---|
+| Test Design & Structure | Arrange-Act-Assert, fixtures, assertions, edge cases, test smells |
+| Test Doubles & Isolation | mocks, stubs, coupling to implementation, test data |
+| Coverage & Mutation | what a suite proves, coverage as a target, mutation score |
+| Flakiness & Reliability | async waits, order dependency, determinism, quarantine, retries |
+| Strategy & Levels | the pyramid, TDD, exploratory, integration against unit |
+| Testing in CI & Distributed Systems | test selection and prioritisation, contract testing, microservices |
+
+Questions keep the existing convention of exactly two tags: one category, and one
+free descriptive tag. The category drives the picker. The second tag keeps the
+mastery map (QUIZ-076) and the strongest and weakest topic lists informative,
+since all three read the same array.
+
+---
+
+### QUIZ-158 · Offer only the topics that can fill a sitting
+**Type:** Bug | **Priority:** P2
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+
+`GET /api/tags` reports every tag with a count across the whole bank, and the
+picker offers all of them. Neither figure accounts for what this player has
+already answered, so a player can pick a topic that cannot fill a sitting and be
+refused after committing to it. `tooFewQuestions` tells them to pick again, which
+is a refusal the picker could have prevented.
+
+The count that matters is what the player can still be asked, which is the bank
+count less their answered keys. `answered.keysFor` already provides it, and
+`bankTags` already walks the bank.
+
+**This comes first because it makes the rest of the epic safe.** Every later
+ticket changes how many questions sit behind a topic, and this is what stops a
+half-finished vocabulary from offering a choice that fails.
+
+**Value alone:** a player is never offered a topic that will refuse them, which
+is true of the vocabulary as it stands today.
+
+**Acceptance Criteria:**
+- `/api/tags` reports, per tag, how many questions this player can still be asked
+- A topic that cannot fill a sitting is offered as unpickable, with the reason
+- An anonymous player sees the whole-bank counts, as today
+- `tooFewQuestions` stays as the server's answer, because a URL can still ask for one
+- The picker still lists the most-answerable topic first
+
+---
+
+### QUIZ-159 · Regroup the Testing tags into six categories
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-158
+
+Rewrite `tags:` across the four files in
+`domain/src/software_testing_questions/` so every question carries one of the six
+categories above first, and one descriptive tag second.
+
+Nothing is authored here, so the bank still holds forty and no single category
+reaches ten. QUIZ-158 is what keeps that honest: the categories are offered as
+unpickable until QUIZ-160 fills them, rather than offered and then refused.
+
+The immediate gain is elsewhere. The mastery map and the topic chips on every
+results screen read the same tags, and thirty tags over forty questions makes
+both unreadable: most tags carry one question, so they show as gaps by
+construction and never clear the two-attempt floor in `getStrongestTopics`.
+
+**Value alone:** the results screens become readable, and the vocabulary is
+decided and written down.
+
+**Acceptance Criteria:**
+- Every Testing question carries exactly two tags, the first one a category
+- The six categories are the only category values used
+- The categories are recorded in `CONTEXT.md` as domain vocabulary
+- A domain test fails if a Testing question carries an unknown category
+- The mastery map and topic chips render the six rather than thirty
+
+---
+
+### QUIZ-160 · Grow the Testing bank to twenty questions a category
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-159
+
+Forty questions cannot support six pickable categories. Twenty each is a hundred
+and twenty, so this authors about eighty new questions.
+
+Use `keying-a-bank-to-its-ledger`.
+`docs/research/practice/software_testing.md` is at maturity L4 after seven passes
+and holds **sixty-eight claims, thirty-three of them not yet keyed to a question,
+twenty-six of those graded strong or moderate**. Those are the first source. A
+claim already carries more than one question where the evidence supports it —
+claim 14 carries five — so the rest come from keying further questions to
+existing claims rather than from a new research pass.
+
+Do not key a `contested` or `unsupported` claim. Seven of the unkeyed ones are
+graded that way, and the ledger says why in its boundary column.
+
+Add questions tier by tier so the four arrays stay near thirty each. The tiers
+are drawn from independently, so an uneven bank is not fatal, but a category that
+lives only in one tier is a category the random draw meets rarely.
+
+**Value alone:** every category can fill a sitting, so the picker becomes usable.
+
+**Acceptance Criteria:**
+- Each of the six categories holds at least twenty questions
+- Every category is present in at least three of the four tiers
+- Every new question is keyed to a claim graded strong or moderate
+- `npm run check:citations` passes
+- A test asserts the per-category floor, so a later edit cannot quietly break it
+
+---
+
+### QUIZ-161 · Cut the topic pick limit from three to two
+**Type:** Feature | **Priority:** P3
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-160
+
+`MAX_DRAFTED_TAGS` is 3. Three of six categories is half the bank, which is not a
+choice so much as a filter, and the narrower the pick the more the sitting
+measures what the player asked for.
+
+The constant is already served through `GET /api/tags` as `maxTags` and read by
+the picker, so the server and the interface stay in step by themselves.
+
+**Take it after QUIZ-160.** Two of six categories is forty questions once each
+holds twenty, and two of six is fourteen while they hold seven.
+
+**Value alone:** a pick names what the player wants to be tested on rather than
+what they want to avoid.
+
+**Acceptance Criteria:**
+- A player may pick at most two topics
+- A third is refused rather than silently dropping one of the two
+- `frontend/test/features/lobby/drafted-topics.test.ts` hardcodes `maxTags: 3`
+  in its fixture and asserts a fourth chip is disabled; update it to the new limit
+- The server still truncates a longer list from a URL rather than refusing it
+
+---
+
+### QUIZ-162 · Offer the topic picker on a track branch
+**Type:** Feature | **Priority:** P2
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-159
+
+The picker is on the lobby only. `RoleTrack.vue` starts a branch with an empty
+tag list, and `roleTrackForPlayer` takes no tags at all, so "subcategories within
+a section" does not work where the sections actually live.
+
+A branch sitting is built through `questionerForPlayer`, which already accepts
+tags, so the server change is to thread a list through `roleTrackForPlayer` and
+pass it down.
+
+**The role test itself must keep taking no tags.** It draws across thirteen
+banks, and a tag from one of them would narrow it to that branch while still
+reporting itself as a sitting across the role.
+
+The lobby picker and a track picker would otherwise be two copies of the same
+fetch-and-cap logic, so the markup and the `togglePick` and `maxTags` handling
+come out of `GameLobby.vue` into a shared component.
+
+**Value alone:** a player choosing a branch off the roadmap can say what part of
+it they want.
+
+**Acceptance Criteria:**
+- A branch card on the track offers the same topic picker the lobby card does
+- Picking topics there narrows the branch sitting to them
+- The whole-role test offers no picker and is sent no tags
+- One component serves both callers, rather than the logic existing twice
+- QUIZ-145 also touches these cards, so check whether the two want one diff
+
+---
+
+### QUIZ-163 · Decide what a drafted pick does once it runs dry
+**Type:** Spike | **Priority:** P4
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-160
+
+Twenty questions behind a category is two sittings. After that the player meets
+`tooFewQuestions` on that pick for good, because QUIZ-155 deliberately excludes a
+drafted selection from recycling: a narrow pick that cannot fill a sitting is a
+bad pick rather than a spent bank.
+
+That reasoning was written when a tag was one of thirty. A category is a subject
+a player may want to drill repeatedly, which is a different thing, and the answer
+may still be the same.
+
+The output is the decision, recorded here. Do not build until it is made.
+
+**Value alone:** the boundary is decided deliberately rather than discovered by a
+player who cannot start the topic they want.
+
+**Acceptance Criteria:**
+- The decision is recorded in this ticket with its reasoning
+- If a drafted pick recycles, say what stops it becoming a drill of the same
+  twenty questions
+- If it does not, say what the player is told and where they are sent
+- Whichever way it lands, QUIZ-155's comment is corrected or confirmed in place
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -6394,3 +6616,9 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | Yes       |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |
+| QUIZ-158 | Offer only the topics that can fill a sitting | E15 Topic Selection | P2 | No        |
+| QUIZ-159 | Regroup the Testing tags into six categories | E15 Topic Selection | P2 | No        |
+| QUIZ-160 | Grow the Testing bank to twenty questions a category | E15 Topic Selection | P2 | No        |
+| QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | No        |
+| QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | No        |
+| QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | No        |
