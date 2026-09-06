@@ -1,4 +1,4 @@
-const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
+const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('./domain/dist/questioners/questioner-factory');
 const { TieredQuestioner } = require('./domain/dist/questioners/tiered-questioner');
 const { RoleTrackQuestioner } = require('./domain/dist/questioners/role-track-questioner');
 const { Question } = require('./domain/dist/question');
@@ -134,17 +134,19 @@ function topTierMmrFor(questionerType) {
     if (topTierMmrCache.has(questionerType)) return topTierMmrCache.get(questionerType);
 
     let top = 0;
-    try {
+    // `QuestionerFactory.create` cannot report a miss: an unknown type falls
+    // back to a real quiz, so a typo would silently take the developer bank's
+    // top tier as this branch's threshold. The registry is what knows whether a
+    // type exists, which is what the factory's own comment says to ask.
+    if (REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {
         const questioner = QuestionerFactory.create(questionerType);
         for (const [, questions] of bankFields(questioner)) {
             for (const question of questions) top = Math.max(top, question.mmr());
         }
-    } catch {
-        // A type the factory does not answer to has no bank and no threshold.
-        // Zero reads as "cannot be rated", which is what an unbuilt branch is.
-        top = 0;
     }
 
+    // Zero reads as "cannot be rated", which `branchRating` answers as
+    // not started rather than as the bottom rung.
     topTierMmrCache.set(questionerType, top);
     return top;
 }

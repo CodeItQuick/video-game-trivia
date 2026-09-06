@@ -233,7 +233,7 @@ const staffDevQuestions = [
         b: 'Deploying the same version to every region',
         c: 'Maintaining consistency and resolving conflicts across regions',
         e: 'Choosing the correct timezone for the server clocks',
-        mmr: 385,
+        mmr: 400,
         tags: ["Strategic Architecture & Systems Design", "Reliability & Operations at Scale"],
         explanation: 'Accepting writes everywhere means conflicting writes are possible, and something must decide the ' +
             'outcome: last writer wins, a merge rule, or a business decision. The near miss names the latency and ' +
