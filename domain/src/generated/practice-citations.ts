@@ -4750,6 +4750,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is that test bound to?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-85",
+            "claim": "Renaming a private helper cannot break a test, because tests exercise behaviour through the public API",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What is the fix?": [
         {
             "area": "software_testing",
@@ -5092,6 +5135,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
                     "authors": "M. Fazzini et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the underlying issue?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
                 }
             ]
         }

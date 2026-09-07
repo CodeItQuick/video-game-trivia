@@ -119,9 +119,9 @@ const staffTesterQuestions = [
         mmr: 400,
         tags: ['Flakiness & Reliability', 'Determinism'],
         explanation: 'The test reads the clock at the moment it runs, so its result depends on when it runs, and a 24 hour ' +
-            'window crosses a date boundary only near midnight. Handing the test a fixed time makes it give the same ' +
-            'answer at any hour. Clock drift and deploy timing are unrelated, and a test that fails on a schedule is ' +
-            'not random, so treating it as noise would throw away a real finding.'
+            'window crosses a date boundary only near midnight. Ambient state is a flakiness cause in its own right, ' +
+            'alongside async wait and order dependency, and controlling the clock and randomness APIs finds these tests ' +
+            'far more cheaply than rerunning does. A test that fails on a schedule is not random.'
     },
     {
         setup: 'A teammate cites one study showing coverage predicts bug detection. Another cites one showing it does not.',

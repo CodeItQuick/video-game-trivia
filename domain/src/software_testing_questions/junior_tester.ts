@@ -93,9 +93,9 @@ const juniorTesterQuestions = [
         mmr: 250,
         tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'The feature behaves exactly as before, so the only thing that changed is the shape of the code inside. A ' +
-            'test that breaks on that is checking internals rather than what the code does, which makes every future ' +
-            'cleanup cost more. There is no bug, since behaviour is unchanged, and renaming the test would not stop the ' +
-            'same break happening next time.'
+            'test that breaks on that is bound to internals rather than to what the code does. This is more common than ' +
+            'the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and ' +
+            'renames are the refactoring most likely to break a suite. There is no bug, since behaviour is unchanged.'
     },
     {
         setup: 'A test needs the system in a known condition before it acts, and your team calls that condition a fixture.',

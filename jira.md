@@ -6885,8 +6885,33 @@ gain against the bank as it stands, before a single new question exists.
 ---
 
 ### QUIZ-169 · Evidence for what the bank already tests without a claim
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-168
+
+**Shipped:** 2026-09-07 as pass 9. Two queries, six claims, seven sources. The
+ledger is at 85 claims and **no question warns as uncited any more.**
+
+`staff_tester.ts#8`, the token expiring at midnight UTC, keys `-83`: ambient
+state is a flakiness cause in its own right, and controlling the clock and
+randomness APIs finds those tests far more cheaply than rerunning.
+
+`junior_tester.ts#7`, the renamed private helper, keys `-80` and takes the new
+folklore `-85` as its distractor, which is exactly the belief its scenario
+contradicts. About 28% of Java projects contain tests calling non-public methods
+directly, and renames are the refactoring most likely to break a suite. Both
+explanations were rewritten from the findings rather than left as craft advice.
+
+**The third target needed no query.** `mid_tester.ts#10` was already keyed to
+`-67` by pass 7; the Open gaps text describing it as outstanding was stale, as
+was the text describing `senior_tester.ts#2` as keying pyramid folklore. Both
+paragraphs are corrected in place.
+
+**What the budget looks like after two passes:** the shortfall for 400 is 23
+claims, down from 25, but the report counts only claims a question already keys.
+Fourteen of the seventeen new claims are unattached, and they land as Strategy &
+Levels 7, Test Design & Structure 4, Test Isolation 2, Flakiness 1. That
+re-aims QUIZ-170 away from Test Design, which this pass nearly covered, and
+towards Coverage & Mutation and Testing in CI, which neither pass touched.
 **Discovered by:** the ledger naming its own next targets under `## Open gaps`
 
 Three targets the ledger already wrote down. A clock- and randomness-driven
@@ -7310,7 +7335,7 @@ other ticket here.
 | QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | Yes       |
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | Yes       |
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
-| QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | No        |
+| QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | No        |
 | QUIZ-171 | Author the junior tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-172 | Author the mid tier to a hundred | E16 Bank Depth | P2 | No        |

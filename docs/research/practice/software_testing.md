@@ -89,6 +89,12 @@
 | software_testing-77 | Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported | moderate | 1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated | [127] | — |
 | software_testing-78 | The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support | moderate | The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief | [128][129] | — |
 | software_testing-79 | Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test | moderate | Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome | [130] | — |
+| software_testing-80 | Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced | moderate | 4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported | [131] | `junior_tester.ts#7:key` |
+| software_testing-81 | Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair | moderate | 615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ | [132] | — |
+| software_testing-82 | Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test | moderate | Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors | [133] | — |
+| software_testing-83 | Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does | strong | Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones | [19][134][135][136] | `staff_tester.ts#8:key` |
+| software_testing-84 | Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts | moderate | A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts | [137] | — |
+| software_testing-85 | Renaming a private helper cannot break a test, because tests exercise behaviour through the public API | folklore | — | [131][132] | `junior_tester.ts#7:distractor` |
 
 ## Research log
 
@@ -102,6 +108,7 @@
 | 6 | 2026-08-25 | L4 | 0 | senior_tester.ts: 1 question rewritten, 1 replaced; 6 rows |
 | 7 | 2026-08-25 | L4 | 1 | mid_tester.ts: 2 questions replaced, 1 distractor re-keyed; 2 claims added, 3 sources, 5 rows |
 | 8 | 2026-09-07 | L4 | 2 | QUIZ-168 folklore harvest: 11 claims added, 3 of them folklore, 12 sources added |
+| 9 | 2026-09-07 | L4 | 2 | QUIZ-169: 6 claims added, 1 folklore, 7 sources; the two warning questions keyed |
 
 ### Queries already run
 
@@ -125,6 +132,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `empirical distribution of software faults at input boundaries off-by-one errors boundary value analysis effectiveness`
 - `practitioner misconceptions about software testing beliefs not supported by empirical evidence`
 - `software engineering beliefs about defect distribution and code review effectiveness empirically validated`
+- `flaky tests caused by dependence on system time date and randomness empirical study`
+- `tests coupled to implementation details break during refactoring brittle test maintenance empirical`
 
 ### Pass 8, the folklore harvest, 2026-09-07
 
@@ -157,6 +166,30 @@ say that developer beliefs come from personal experience rather than research
 and hold only sporadically. They key questions about testing beliefs themselves,
 which is the subject this whole bank is about, and no question covers either
 yet.
+
+### Pass 9, closing the two reachable gaps, 2026-09-07
+
+QUIZ-169. The `## Uncited by design` list introduced by QUIZ-164 deliberately
+left two questions off it, because the ledger had already named a reachable
+claim for each. Both are now keyed.
+
+`staff_tester.ts#8`, the token that expires at midnight UTC, keys `-83`. Ambient
+state is a flakiness cause in its own right: the clock, randomness APIs and the
+environment make a test non-deterministic by construction, and controlling those
+APIs detects such tests far more cheaply than rerunning does.
+
+`junior_tester.ts#7`, the renamed private helper, keys `-80` and takes `-85` as
+its distractor. The folklore is the belief the scenario contradicts, that
+renaming a private helper cannot break a test because tests go through the
+public API. About 28% of Java projects contain tests that call non-public
+methods directly, and renames are the refactoring most likely to break a suite.
+
+**Correction to earlier prose in this section.** The L4 notes still described
+`senior_tester.ts#2` as keying pyramid folklore as its correct answer and
+`senior_tester.ts#9` as keying the unsupported `-43`. Passes 5 to 7 fixed both:
+`#2` now keys `-17` with "Lost trust" as its answer, and `#9` keys `-50`. The
+validator reports no folklore or unsupported claim in a keyed role. Those
+paragraphs described a bank that no longer existed.
 
 ## Claim ceilings
 
@@ -627,6 +660,13 @@ where no queries are run.
 128. [Test case quality: an empirical study on belief and evidence](https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop) (Daniel Lucrédio et al., 2023, 0 citations, ArXiv, DOI: 10.48550/arxiv.2307.06410)
 129. [Practitioners' Views on Good Software Testing Practices](https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop) (Pavneet Singh Kochhar et al., 2019, 53 citations, 2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), DOI: 10.1109/icse-seip.2019.00015)
 130. [A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation](https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop) (S. Di Meglio et al., 2026, 0 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3821538)
+131. [Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing](https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop) (Muhammad Firhard Roslan et al., 2024, 4 citations, 2024 IEEE International Conference on Software Maintenance and Evolution (ICSME), DOI: 10.1109/icsme58944.2024.00037)
+132. [Does Refactoring Break Tests and to What Extent?](https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop) (Yutaro Kashiwa et al., 2021, 14 citations, 2021 IEEE International Conference on Software Maintenance and Evolution (ICSME), DOI: 10.26226/morressier.613b5419842293c031b5b63f)
+133. [An empirical investigation into the impact of refactoring on regression testing](https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop) (Napol Rachatasumrit et al., 2012, 77 citations, 2012 28th IEEE International Conference on Software Maintenance (ICSM), DOI: 10.1109/icsm.2012.6405293)
+134. [Detecting Flaky Tests by Controlling Nondeterministic API Behavior](https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop) (Hengchen Yuan et al., 2026, 0 citations, Proceedings of the ACM on Programming Languages, DOI: 10.1145/3798265)
+135. [Detecting flaky tests in probabilistic and machine learning applications](https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop) (Saikat Dutta et al., 2020, 81 citations, Proceedings of the 29th ACM SIGSOFT International Symposium on Software Testing and Analysis, DOI: 10.1145/3395363.3397366)
+136. [Do Automatic Test Generation Tools Generate Flaky Tests?](https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop) (Martin Gruber et al., 2023, 21 citations, 2024 IEEE/ACM 46th International Conference on Software Engineering (ICSE), DOI: 10.1145/3597503.3608138)
+137. [Empirical analysis of practitioners' perceptions of test flakiness factors](https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop) (Azeem Ahmad et al., 2019, 22 citations, Software Testing, DOI: 10.1002/stvr.1791)
 
 ### The friction pass over `senior_tester.ts`
 
