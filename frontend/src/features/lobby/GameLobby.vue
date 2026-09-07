@@ -59,43 +59,15 @@
           </div>
         </div>
 
-        <!-- QUIZ-078. Optional: picking nothing behaves exactly as before. -->
-        <div v-if="quiz.answerStyle === 'multiple-choice'" class="quiz-card__topics">
-          <button
-            type="button"
-            class="topics-toggle"
-            :id="`topics-toggle-${quiz.id}`"
-            @click="toggleTopics(quiz)"
-          >
-            {{ openPicker === quiz.id ? 'Hide topics' : 'Choose topics (optional)' }}
-            <span v-if="picked[quiz.id]?.length" class="topics-count">
-              {{ picked[quiz.id]!.length }} picked
-            </span>
-          </button>
-
-          <div v-if="openPicker === quiz.id" :id="`topics-${quiz.id}`" class="topics-list">
-            <p v-if="!topics[quiz.id]" class="topics-hint">Loading topics…</p>
-            <p v-else class="topics-hint">Pick up to {{ maxTags }}. Anything else stays out of the sitting.</p>
-            <button
-              v-for="topic in topics[quiz.id] ?? []"
-              :key="topic.tag"
-              type="button"
-              :id="`topic-${quiz.id}-${topic.tag}`"
-              class="topic-chip"
-              :class="{
-                'topic-chip--picked': picked[quiz.id]?.includes(topic.tag),
-                'topic-chip--short': tooFewLeft(topic),
-              }"
-              :title="tooFewLeft(topic) ? shortReason(topic) : undefined"
-              :disabled="tooFewLeft(topic)
-                || (!picked[quiz.id]?.includes(topic.tag) && (picked[quiz.id]?.length ?? 0) >= maxTags)"
-              @click="togglePick(quiz.id, topic.tag)"
-            >
-              {{ topic.tag }} <span class="topic-chip__count">{{ topic.questions }}</span>
-              <span v-if="tooFewLeft(topic)" class="sr-only">{{ shortReason(topic) }}</span>
-            </button>
-          </div>
-        </div>
+        <TopicPicker
+          v-if="quiz.answerStyle === 'multiple-choice'"
+          class="quiz-card__topics"
+          :picker-id="quiz.id"
+          :host-address="hostAddress"
+          :questioner-type="quiz.questionerType"
+          :model-value="picked[quiz.id] ?? []"
+          @update:model-value="value => (picked = { ...picked, [quiz.id]: value })"
+        />
 
         <button
           type="button"
@@ -116,9 +88,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue';
 import { isNewlyReleased, playableQuizzes } from '../../quiz-registry/quiz-registry';
-import { lastVisit, playerId, recordVisit } from '../../player-identity';
+import { lastVisit, recordVisit } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
 import { useAuthSession } from '../../auth-session';
+import TopicPicker from '../../components/TopicPicker.vue';
 import type { QuizDefinition } from '../../quiz-registry/quiz-registry';
 
 const props = defineProps<{
@@ -149,51 +122,9 @@ const orderedQuizzes = computed(() =>
 );
 
 // QUIZ-078. The picks live here and nowhere else: a drafted sitting stores
-// nothing, so closing the tab forgets them.
-interface Topic { tag: string; questions: number }
-const topics = ref<Record<string, Topic[]>>({});
+// nothing, so closing the tab forgets them. QUIZ-162 moved the picker itself
+// into a component, because a track branch card offers the same choice.
 const picked = ref<Record<string, string[]>>({});
-const openPicker = ref<string | null>(null);
-const maxTags = ref(2);
-// QUIZ-158. How many questions a sitting asks, so a topic holding fewer is
-// offered as unpickable rather than refused after the player commits to it.
-const questionsNeeded = ref(0);
-
-const toggleTopics = async (quiz: QuizDefinition) => {
-  openPicker.value = openPicker.value === quiz.id ? null : quiz.id;
-  if (openPicker.value !== quiz.id || topics.value[quiz.id]) return;
-
-  try {
-    // QUIZ-158. Identified the same way the start request is, because the
-    // counts are what this player can still be asked and not what the bank holds.
-    const token = await session.token();
-    const response = await fetch(
-      `${props.hostAddress}/api/tags?questioner_type=${quiz.questionerType}&player_id=${playerId()}`,
-      ...(token ? [{ headers: { Authorization: `Bearer ${token}` } }] : []),
-    );
-    if (!response.ok) throw new Error(`Server error: ${response.status}`);
-    const body = await response.json();
-    topics.value = { ...topics.value, [quiz.id]: body.tags ?? [] };
-    maxTags.value = body.maxTags ?? maxTags.value;
-    questionsNeeded.value = body.questionsNeeded ?? questionsNeeded.value;
-  } catch {
-    error.value = 'Failed to load the topics for this quiz.';
-    openPicker.value = null;
-  }
-};
-
-const tooFewLeft = (topic: Topic): boolean => topic.questions < questionsNeeded.value;
-
-const shortReason = (topic: Topic): string =>
-  `Only ${topic.questions} left for you, and a sitting asks ${questionsNeeded.value}.`;
-
-const togglePick = (quizId: string, tag: string) => {
-  const current = picked.value[quizId] ?? [];
-  const next = current.includes(tag)
-    ? current.filter(picked => picked !== tag)
-    : [...current, tag].slice(0, maxTags.value);
-  picked.value = { ...picked.value, [quizId]: next };
-};
 
 // A multiple-choice question takes about eighteen seconds, so a ten-question
 // sitting is three minutes. It used to be costed at two minutes a question,
@@ -380,69 +311,6 @@ const requestNewInstance = async (questionerType: string, quizId: string) => {
   /* A deliberate hole in the card's hit target, so it must not take the card's
      pointer. Its own buttons set theirs back. */
   cursor: default;
-}
-
-.topics-toggle {
-  background: none;
-  border: none;
-  padding: 0;
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.topics-count {
-  margin-left: 6px;
-  color: var(--color-sage);
-}
-
-.topics-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.topics-hint {
-  width: 100%;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--color-text-secondary);
-}
-
-.topic-chip {
-  padding: 3px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background-color: var(--color-bg);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: var(--color-text-secondary);
-  cursor: pointer;
-}
-
-.topic-chip--picked {
-  background-color: var(--color-sage);
-  border-color: var(--color-sage);
-  color: white;
-}
-
-.topic-chip:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-/* QUIZ-158. Struck through, so a topic that cannot fill a sitting reads
-   differently from one disabled only because the pick limit is reached. */
-.topic-chip--short {
-  text-decoration: line-through;
-}
-
-.topic-chip__count {
-  opacity: 0.7;
 }
 
 /* ── CTA button ── */

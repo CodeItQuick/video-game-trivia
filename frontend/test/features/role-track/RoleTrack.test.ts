@@ -372,4 +372,58 @@ describe('RoleTrack – the 10-question role test', () => {
 
     expect(wrapper.find('#start-role-test').exists()).toBe(false);
   });
+  /**
+   * QUIZ-162. A branch is where the subjects live, so the picker the lobby card
+   * offers belongs on a branch card too. The whole-role test keeps offering
+   * none: it draws across thirteen banks, and one bank's tag would narrow it to
+   * that branch while still calling itself a sitting across the role.
+   */
+  describe('the topic picker on a branch', () => {
+    const withTopics = () => vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(
+        url.includes('/api/track') ? TRACK
+          : url.includes('/api/tags') ? { tags: [{ tag: 'graphs', questions: 20 }], maxTags: 2, questionsNeeded: 10 }
+            : { gameInstanceMade: true, sessionId: 'sitting-10' },
+      ),
+    })));
+
+    it('offers one on a branch that has a bank', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find('#topics-toggle-branch-dsa').exists()).toBe(true);
+    });
+
+    it('offers none on a branch with no bank', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find('#topics-toggle-branch-databases').exists()).toBe(false);
+    });
+
+    it('narrows the branch sitting to the topics picked', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await wrapper.find('#topics-toggle-branch-dsa').trigger('click');
+      await flushPromises();
+      await wrapper.find('#topic-branch-dsa-graphs').trigger('click');
+      await wrapper.find('#start-branch-dsa').trigger('click');
+      await flushPromises();
+
+      expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('tags=graphs'));
+    });
+
+    it('sends the whole-role test no tags and offers it no picker', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await wrapper.find('#start-role-test').trigger('click');
+      await flushPromises();
+
+      expect(wrapper.find('#topics-toggle-backend-developer').exists()).toBe(false);
+      expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
+    });
+  });
 });
