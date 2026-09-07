@@ -246,8 +246,12 @@ export function checkLedger(ledger, { questionCounts }) {
             failures.push(`${where}: grade '${claim.grade}' cites no sources — strong/moderate claims must cite at least one`);
         }
 
-        if (!new RegExp(`^${ledger.area}-\\d{2}$`).test(claim.id)) {
-            failures.push(`${where}: ID does not match '<${ledger.area}>-NN'`);
+        // QUIZ-175. Two digits capped a ledger at 99 claims, which
+        // `software_testing` reached during E16 and would have met as a
+        // malformed-id failure mid-pass. Ids stay zero-padded to two digits
+        // below 100, so `-07` and `-100` read and sort together.
+        if (!new RegExp(`^${ledger.area}-\\d{2,3}$`).test(claim.id)) {
+            failures.push(`${where}: ID does not match '<${ledger.area}>-NN' or '<${ledger.area}>-NNN'`);
         }
 
         if (claim.grade && !GRADES.has(claim.grade)) {

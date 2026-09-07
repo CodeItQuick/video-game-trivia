@@ -6939,8 +6939,23 @@ stops describing a bank that no longer exists.
 ---
 
 ### QUIZ-170 · Evidence for the categories the budget reports thinnest
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-165, QUIZ-168
+
+**Shipped:** 2026-09-07 as pass 10. Two queries, eleven claims, nine sources.
+The ledger reaches 96 claims, 79 of them keyable, with 20 keyable claims
+carrying no question yet, which is exactly the material the authoring needs.
+
+**Aimed by the measurement, not by this ticket's guess.** The ticket named Test
+Design & Structure and Test Isolation. QUIZ-169 had already nearly covered Test
+Design, so the pass went to Coverage & Mutation and Testing in CI, which neither
+earlier pass had touched.
+
+The two most surprising findings are both worth a question. Choosing which
+mutants to run barely beats choosing them at random: the ceiling over random
+sampling is about 13% and no strategy exceeded 5%. And a green build is not
+proof the work was done, with 11% of successful jobs rerun by developers who do
+not trust them. Both came with the folklore they correct, `-89` and `-95`.
 **Discovered by:** planning E16 on 2026-09-07
 
 One pass aimed where the budget runs out first. The measurement in the epic body
@@ -7107,7 +7122,14 @@ findings in many costumes, and the vocabulary says what it means.
 ---
 
 ### QUIZ-175 · Let a ledger hold more than ninety-nine claims
-**Type:** Bug | **Priority:** P3
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, on its trigger rather than on a schedule. Pass 10 took
+`software_testing` to 96 claims, and the next pass would have met the ceiling as
+a malformed-id failure with no hint of what it meant. The pattern accepts two or
+three digits, ids stay zero-padded below 100 so `-07` and `-100` sort together,
+and the convention is now in the skill's invariants. All nine ledgers still
+validate.
 **Discovered by:** reading `validate-ledger.mjs:192` while planning E16
 
 Claim ids are matched against `^<area>-\d{2}$`, so a ledger cannot pass 99
@@ -7336,11 +7358,11 @@ other ticket here.
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | Yes       |
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
-| QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | No        |
+| QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
 | QUIZ-171 | Author the junior tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-172 | Author the mid tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-173 | Author the senior tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-174 | Author the staff tier to a hundred | E16 Bank Depth | P2 | No        |
-| QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | No        |
+| QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | No        |
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |

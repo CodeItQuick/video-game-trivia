@@ -208,7 +208,9 @@ Check with
 - **L4 is the top rung, and an L4 area can still be researched.** See the
   deepening pass below. The rung stops moving; the ledger does not stop growing.
 - **Claim IDs are never reused or renumbered.** Question references point at
-  them. A wrong claim is graded `retired` in place.
+  them. A wrong claim is graded `retired` in place. They are zero-padded to two
+  digits below 100 and run to three above it, so `-07` and `-100` read and sort
+  together. `software_testing` passed 99 during E16.
 - **No citation that did not come back from a tool call.**
 - **A keyed answer traces to a `strong` or `moderate` claim.** `folklore` and
   `contested` may not key; `unsupported` may not be used at all.
