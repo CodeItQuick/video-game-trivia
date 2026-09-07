@@ -55,11 +55,17 @@ the other thirteen follow:
 | Category | Covers |
 |---|---|
 | Test Design & Structure | Arrange-Act-Assert, fixtures, assertions, edge cases, test smells |
-| Test Doubles & Isolation | mocks, stubs, coupling to implementation, test data |
+| Test Isolation | mocks, stubs, test data, shared state, order dependency |
 | Coverage & Mutation | what a suite proves, coverage as a target, mutation score |
-| Flakiness & Reliability | async waits, order dependency, determinism, quarantine, retries |
+| Flakiness & Reliability | async waits, determinism, quarantine, retries, trust in the suite |
 | Strategy & Levels | the pyramid, TDD, exploratory, integration against unit |
 | Testing in CI & Distributed Systems | test selection and prioritisation, contract testing, microservices |
+
+**Test Isolation** was called Test Doubles & Isolation until 2026-09-07. Order
+dependency sat under Flakiness, but a test that fails depending on what ran
+before it is a test that is not isolated, and the failure is the same one a
+missing double causes: something outside the test decided the result. The two
+halves are isolation from a dependency and isolation from another test.
 
 ## Role tracks
 

@@ -6572,9 +6572,44 @@ the ledger already calls that a defect at three, having caught flakiness root
 causes "asked three times in three costumes".
 
 So the epic asks its first question of itself: how many questions may one claim
-carry, and therefore how many claims does 400 need? At five apiece it needs
-eighty, which is 23 more than today. QUIZ-165 measures it rather than assuming
-it, and it is the ticket everything else is sized from.
+carry, and therefore how many claims does 400 need? **The ceiling is five, as a
+warning rather than a rule, and a claim may exceed it by recording in the ledger
+why its facets support more.** A flat number misjudges a compound claim: `-14`
+names async wait, concurrency, order dependency and infrastructure, which is
+four beliefs and can honestly carry four questions, while `-21` says 86% of
+JUnit classes carry a smell, which is one belief and one question.
+
+At five apiece, 400 needs about 84 keyable claims against 57 today.
+
+**Who the depth is for: a stranger practising.** E11 already settled that
+replayability here is for a stranger, and the author of a bank cannot be taught
+by it. Done means forty sittings without a repeat and every drafted topic fresh
+for six. It deliberately does **not** mean a reserve of questions held back from
+practice, which is what certification integrity would want. QUIZ-086's expiring
+credential inherits the consequence: a practised learner will have met the
+questions a re-test draws. That is accepted here rather than designed around,
+and QUIZ-086 should be read with it in mind.
+
+**The measurement, taken 2026-09-07** rather than assumed, is why the categories
+are being redrawn before anything is authored:
+
+| Category | Claims | Questions | Per claim |
+|---|---|---|---|
+| Strategy & Levels | 15 | 19 | 1.3 |
+| Testing in CI & Distributed Systems | 12 | 26 | 2.2 |
+| Coverage & Mutation | 9 | 20 | 2.2 |
+| Flakiness & Reliability | 9 | 21 | 2.3 |
+| Test Design & Structure | 9 | 18 | 2.0 |
+| Test Doubles & Isolation | 5 | 24 | 4.8 |
+
+Test Doubles & Isolation rests on four claims about mocking plus one, already at
+4.8 questions each, and sixteen queries have found no more. It would need
+fourteen claims to hold 67 questions. **QUIZ-177 redraws it into Test
+Isolation**, taking order dependency and the smell-causes-flakiness claim from
+Flakiness, because a test that fails depending on what ran before it is a test
+that is not isolated. That fixes a boundary that is wrong today. It does not
+create claims and does not remove the shortfall: every category still needs
+about five more.
 
 **Growing the ledger is blocked by the shape of the skill.**
 `evidence-based-practice-questions` defines L1 to L4, says one rung per run, and
@@ -6647,21 +6682,24 @@ research passes necessary rather than optional. And a report of claims against
 questions **per category**, because the binding constraint is not the total: a
 category whose 67 questions rest on five claims is the case that fails.
 
-**This is the ticket the epic is sized from.** It says with a number whether this
-evidence base can carry 400, and which categories are short. If it reports that
-400 needs more than five questions a claim even after the passes, that is a
-decision to bring back rather than to absorb.
+**The ceiling was decided on 2026-09-07: five, as a warning, and a claim may
+exceed it by recording in the ledger why its facets support more.** A flat
+number misjudges a compound claim, and the warning's job is to make somebody
+look rather than to be right. The one-off measurement is also already taken and
+is in the epic body above; what this ticket owes is the standing check, so the
+number is true next month as well.
 
-**Value alone:** the question "can this bank reach 400 honestly" is answered
-today, before anything is authored against a guess.
+**Value alone:** stacking seven questions on one claim stops being invisible,
+which is what makes the research passes necessary rather than optional.
 
 **Acceptance Criteria:**
-- `validate-ledger.mjs` warns when a claim carries more than the stated ceiling
-- The ceiling is recorded with the reasoning for its number
-- A per-category report of claims, questions and questions per claim
-- The report runs against the ledger as it stands and its output is recorded here
-- The warning does not fail the build, because the existing bank may already
-  exceed it and the run has to stay usable while that is true
+- `validate-ledger.mjs` warns when a claim carries more than five keyed questions
+- A claim may declare an override in the ledger, with the reason, and the warning
+  respects it
+- A per-category report of claims, questions and questions per claim, so the
+  figure in the epic body can be re-run rather than re-derived
+- The warning does not fail the build, because the bank already exceeds it in
+  places and the run has to stay usable while that is true
 
 ---
 
@@ -6788,15 +6826,15 @@ stops describing a bank that no longer exists.
 **Depends on:** QUIZ-165, QUIZ-168
 **Discovered by:** planning E16 on 2026-09-07
 
-One pass aimed where QUIZ-165 says the claim budget runs out first. On present
-reading that is Test Design & Structure and Test Doubles & Isolation: the whole
-of Test Doubles rests on four claims, `-33` to `-36`, and 67 questions cannot sit
-on four claims.
+One pass aimed where the budget runs out first. The measurement in the epic body
+says that is Test Isolation and Flakiness & Reliability once QUIZ-177 has moved
+the boundary between them, at six and seven claims against the fourteen each
+needs. Test Design & Structure and Coverage & Mutation follow at nine.
 
-**Do not start this before QUIZ-165 reports.** It may show that Coverage &
-Mutation and Strategy & Levels need no new research at all, in which case the
-first authoring ticket can begin while this one runs. Research is not a wall in
-front of the whole epic.
+**Strategy & Levels needs nothing.** Fifteen claims carrying nineteen questions
+is 1.3 apiece, so it can reach 67 on the evidence already graded, and the first
+authoring ticket can begin while this pass runs. Research is not a wall in front
+of the whole epic.
 
 **Value alone:** the two thinnest categories can be authored to their share
 without stacking seven questions on one claim.
@@ -6812,7 +6850,7 @@ without stacking seven questions on one claim.
 
 ### QUIZ-171 · Author the junior tier to a hundred
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167
+**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167, QUIZ-177
 **Discovered by:** planning E16 on 2026-09-07
 
 `junior_tester.ts` goes from 30 to about 100, with roughly twelve new questions
@@ -6894,6 +6932,45 @@ floor reaches its final number.
 - As QUIZ-171, for `staff_tester.ts`
 - The bank totals about 400 and every category holds about 67
 - QUIZ-166's tier-balance test passes against the finished bank
+
+---
+
+### QUIZ-177 · Redraw Test Doubles & Isolation into Test Isolation
+**Type:** Feature | **Priority:** P1
+**Depends on:** nothing, and QUIZ-171 to QUIZ-174 depend on it
+**Discovered by:** measuring claims per category on 2026-09-07 while grilling E16
+
+Test Doubles & Isolation rests on five claims carrying 24 questions, 4.8 apiece
+and already at the ceiling. It needs fourteen claims to hold its share of 400,
+and sixteen queries have found four claims about mocking. It is the one category
+that cannot be filled as drawn.
+
+The boundary is also wrong on its own terms, which is what makes this worth doing
+even if 400 never happens. Order dependency sits under Flakiness & Reliability,
+but a test that fails depending on what ran before it is a test that is not
+isolated, and the failure is the one a missing double causes: something outside
+the test decided the result. The category becomes **Test Isolation**, with two
+halves — isolation from a dependency, and isolation from another test.
+
+`-15` (order dependency dominates in Python) and `-48` (a smell capable of
+causing the flakiness) move with it.
+
+**This does not create claims.** Every category still needs about five more; the
+redraw stops one of them needing nine and fixes a boundary a player can feel.
+
+**Value alone:** the picker stops offering a topic whose questions are four
+findings in many costumes, and the vocabulary says what it means.
+
+**Acceptance Criteria:**
+- `TESTING_CATEGORIES` renames the category, and every question carrying it is
+  retagged
+- Order-dependency questions move from Flakiness & Reliability to Test Isolation
+- `CONTEXT.md` records the name, what it covers and why order dependency moved
+- The ledger's `Questions` column still resolves, because no question moved file
+  or index
+- The domain tests, the server test that asserts the six categories, and the
+  frontend fixtures that name a category all pass
+- No question is reordered, and `npm run check:citations` passes
 
 ---
 
@@ -7134,3 +7211,4 @@ other ticket here.
 | QUIZ-174 | Author the staff tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | No        |
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | No        |
+| QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | No        |
