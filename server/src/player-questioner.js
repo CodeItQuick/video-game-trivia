@@ -171,6 +171,11 @@ function* bankFields(questioner) {
  * the sitting it was picked for. An anonymous caller passes no keys and sees
  * the whole-bank counts.
  *
+ * QUIZ-159: a bank that declares categories offers those and nothing else, so
+ * the player chooses between six subjects rather than thirty labels. A bank
+ * with no categories yet falls back to its tags, because the banks are
+ * converted one at a time and the picker must keep working meanwhile.
+ *
  * Returns `{ questionsNeeded, tags }`, or null when the quiz has no bank. The
  * sitting size travels with the counts because a count alone does not say
  * whether it is enough.
@@ -184,7 +189,9 @@ function bankTags(questionerType, answeredKeys = new Set()) {
         const answered = answeredKeys.has(questionKey(question));
         // A tag every one of whose questions is answered still appears, at
         // zero: the picker shows it as unpickable rather than hiding it.
-        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + (answered ? 0 : 1));
+        for (const tag of reportedTags(questionerType, question)) {
+            counts.set(tag, (counts.get(tag) ?? 0) + (answered ? 0 : 1));
+        }
     }
 
     return {
@@ -193,6 +200,23 @@ function bankTags(questionerType, answeredKeys = new Set()) {
             .map(([tag, questions]) => ({ tag, questions }))
             .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag)),
     };
+}
+
+/**
+ * The tags a bank reports about one of its questions. QUIZ-159.
+ *
+ * A bank that declares categories reports the category alone, because the
+ * category is what a player picks and what the mastery map is a map of. The
+ * second tag is descriptive, and a bank does not police its tag vocabulary, so
+ * reporting it would put a singleton beside a subject and call them peers.
+ */
+function reportedTags(questionerType, question) {
+    return bankCategories(questionerType) ? question.tags().slice(0, 1) : question.tags();
+}
+
+/** The categories a bank declares, or null when it has none yet. QUIZ-159. */
+function bankCategories(questionerType) {
+    return QuestionerFactory.create(questionerType).categories ?? null;
 }
 
 /**
@@ -214,6 +238,7 @@ module.exports = {
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    reportedTags,
     REQUEUE_LIMIT,
     topTierMmrFor,
     MAX_DRAFTED_TAGS,

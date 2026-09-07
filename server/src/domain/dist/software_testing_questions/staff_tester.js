@@ -9,7 +9,7 @@ const staffTesterQuestions = [
         c: 'Published expectations',
         e: 'Central specification',
         mmr: 400,
-        tags: ['Contract Testing', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Contract Testing'],
         explanation: 'In a consumer-driven approach each consumer publishes what it actually uses, and your pipeline verifies ' +
             'your service against every published expectation, so you learn which team you would break before you ' +
             'deploy. That establishes syntactic compatibility between services that deploy independently, and it ' +
@@ -25,7 +25,7 @@ const staffTesterQuestions = [
         c: 'Shared causes',
         e: 'Blanket quarantine',
         mmr: 400,
-        tags: ['Flaky Tests', 'Test Reliability'],
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
         explanation: 'Flaky failures cluster rather than occurring independently. In one study of Java projects roughly three ' +
             'quarters of flaky tests belonged to a group sharing a root cause, so ten causes fix far more than ten ' +
             'tests. Failure frequency ranks symptoms. Reruns are an expensive way to measure this, since reaching high ' +
@@ -40,7 +40,7 @@ const staffTesterQuestions = [
         c: 'Failure causes',
         e: 'Noisiest tests',
         mmr: 400,
-        tags: ['CI', 'Test Signal'],
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
         explanation: 'Most of what is red is not a defect in the code under test. Across a large set of projects a substantial ' +
             'share of failures were flaky, and a quarter of the rest came from tests that were broken or obsolete. ' +
             'Until you know that split you cannot know what to buy, and the split also decides whether rerunning is ' +
@@ -56,7 +56,7 @@ const staffTesterQuestions = [
         c: 'Process-bound traces',
         e: 'Flaky results',
         mmr: 400,
-        tags: ['Microservices', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
         explanation: 'End-to-end regression test selection works by recording which code each test executes, and those traces ' +
             'are confined to a single process. Across a microservice system a request leaves that process almost ' +
             'immediately, so the trace stops at the boundary and the technique cannot tell which tests a change ' +
@@ -71,7 +71,7 @@ const staffTesterQuestions = [
         c: 'Cost-aware prioritisation',
         e: 'Deleting old tests',
         mmr: 400,
-        tags: ['CI', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Test Prioritisation'],
         explanation: 'Parallel execution and test prioritisation are orthogonal optimisations that combine, and under parallel ' +
             'execution cost-aware ordering outperforms the other techniques compared. Selection is the companion move, ' +
             'cutting the work itself rather than the wall-clock time, with reported savings around 84% of execution ' +
@@ -86,7 +86,7 @@ const staffTesterQuestions = [
         c: 'Pairwise coverage',
         e: 'Default states',
         mmr: 400,
-        tags: ['Feature Flags', 'Test Strategy'],
+        tags: ['Test Design & Structure', 'Pairwise Testing'],
         explanation: 'Each flag doubles the number of paths through the code, and this fault lives in a combination rather ' +
             'than in either setting alone, which is why testing each flag by itself missed it. Techniques that ' +
             'deliberately cover every pair of settings find these multi-factor faults in industrial systems, and they ' +
@@ -102,7 +102,7 @@ const staffTesterQuestions = [
         c: 'Failure history',
         e: 'Coverage data',
         mmr: 400,
-        tags: ['Test Observability', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Test Observability'],
         explanation: 'The question cannot be answered because nothing records how each test has behaved over time. Once that ' +
             'history exists it carries most of the signal: prioritisation driven by failure history alone is effective ' +
             'in continuous integration and frequently matches or beats far more complicated machine-learned models. A ' +
@@ -117,7 +117,7 @@ const staffTesterQuestions = [
         c: 'Unfixed clock',
         e: 'Random failure',
         mmr: 400,
-        tags: ['Test Reliability', 'Determinism'],
+        tags: ['Flakiness & Reliability', 'Determinism'],
         explanation: 'The test reads the clock at the moment it runs, so its result depends on when it runs, and a 24 hour ' +
             'window crosses a date boundary only near midnight. Handing the test a fixed time makes it give the same ' +
             'answer at any hour. Clock drift and deploy timing are unrelated, and a test that fails on a schedule is ' +
@@ -131,7 +131,7 @@ const staffTesterQuestions = [
         c: 'Genuinely disputed',
         e: 'Largely unstudied',
         mmr: 400,
-        tags: ['Code Coverage', 'Test Quality'],
+        tags: ['Coverage & Mutation', 'Code Coverage'],
         explanation: 'Both teammates are reporting real results. Studies using real bugs in large systems have found ' +
             'statistically significant coverage-to-bug-detection correlations, and mutation-based studies have found ' +
             'the correlation weak once suite size is controlled. Whether coverage predicts effectiveness is disputed ' +
@@ -146,7 +146,7 @@ const staffTesterQuestions = [
         c: 'Cross-team contracts',
         e: 'Service merge',
         mmr: 400,
-        tags: ['Microservices', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Microservices'],
         explanation: 'Nobody owns the flow, so the work is coordination: contracts between the services so each knows what ' +
             'the others rely on, an environment where the whole flow can be exercised, and a named owner for the flow ' +
             'itself. Consumer-driven contracts are what carry that knowledge across a team boundary. Every team\'s own ' +

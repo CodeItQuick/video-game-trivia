@@ -23,6 +23,42 @@ sitting asks ten questions.
 **Question key** — the identity of a question, taken from its wording rather
 than its position, so it survives a bank growing.
 
+**Category** — a subject inside one bank, and the unit a player picks when they
+choose what a sitting covers. A bank has five or six, and a player may pick two.
+
+A category is a subject, never a difficulty band. Every category carries
+questions in all four tiers, so choosing one narrows what a sitting is about and
+never how hard it is. "Distributed systems" is not a category, because it only
+exists at the top of a bank; it is a staff-tier question inside a category that
+also has a junior one.
+
+The interface calls a category a **topic** — "Choose topics" — and the two words
+mean the same thing to a player. Prefer "category" in code and "topic" on screen.
+
+**Tag** — a free descriptive label a question carries beside its category, such
+as "async waits". It sharpens the feedback on a results screen. Nothing selects
+on a tag, and a bank does not police its tag vocabulary.
+
+**Pickable** — a category the player can still be asked a full sitting from,
+counting only questions they have not already answered. A category that cannot
+fill a sitting is shown and not offered, because a choice that refuses after it
+is made is worse than a choice that was never there.
+
+A bank with no categories yet falls back to offering its tags, so the player
+meets one idea rather than two while the banks are converted one at a time.
+
+**The Software Testing categories** — the first bank converted, and the shape
+the other thirteen follow:
+
+| Category | Covers |
+|---|---|
+| Test Design & Structure | Arrange-Act-Assert, fixtures, assertions, edge cases, test smells |
+| Test Doubles & Isolation | mocks, stubs, coupling to implementation, test data |
+| Coverage & Mutation | what a suite proves, coverage as a target, mutation score |
+| Flakiness & Reliability | async waits, order dependency, determinism, quarantine, retries |
+| Strategy & Levels | the pyramid, TDD, exploratory, integration against unit |
+| Testing in CI & Distributed Systems | test selection and prioritisation, contract testing, microservices |
+
 ## Role tracks
 
 **Role track** — a job title, described as the branches it is made of. Backend

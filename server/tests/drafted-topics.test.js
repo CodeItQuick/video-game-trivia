@@ -10,6 +10,7 @@ import { readyApp } from './support/app.js';
  */
 const require = createRequire(import.meta.url);
 const { MAX_DRAFTED_TAGS } = require('../src/player-questioner.js');
+const { TESTING_CATEGORIES } = require('../src/domain/dist/software_testing_questions/testing-categories');
 
 const QUIZ = 'security';
 let app;
@@ -103,6 +104,19 @@ describe('the topics a quiz offers', () => {
         const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=mbti' });
 
         expect(res.statusCode).toBe(404);
+    });
+
+    /**
+     * QUIZ-159. Software Testing is the first bank grouped into subcategories,
+     * and the picker offers those rather than the descriptive second tag. The
+     * banks are converted one at a time, so an unconverted one still offers its
+     * tags: `security` above is the proof of that half.
+     */
+    it('offers the six categories of a converted bank, and not its tags', async () => {
+        const res = await app.inject({ method: 'GET', url: '/api/tags?questioner_type=software-testing' });
+
+        const offered = JSON.parse(res.body).tags.map(topic => topic.tag);
+        expect([...offered].sort()).toEqual([...TESTING_CATEGORIES].sort());
     });
 });
 

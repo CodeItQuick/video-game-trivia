@@ -7,7 +7,7 @@ const seniorTesterQuestions = [
         c: 'Contract testing',
         e: 'API versioning',
         mmr: 350,
-        tags: ['Contract Testing', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Contract Testing'],
         explanation: 'Contract testing records what each consumer actually relies on and checks your service against those ' +
             'recorded expectations inside your own pipeline, so a breaking change surfaces without running anyone ' +
             'else\'s application. It establishes syntactic compatibility between services that deploy independently, and ' +
@@ -23,7 +23,7 @@ const seniorTesterQuestions = [
         c: 'Lost trust',
         e: 'Missing coverage',
         mmr: 350,
-        tags: ['Test Strategy', 'Test Reliability'],
+        tags: ['Strategy & Levels', 'Testing Pyramid'],
         explanation: 'The hour of manual re-runs is the tell: the team no longer believes a red result. Survey and interview ' +
             'work finds that developers who meet unreliable tests often become likelier to ignore genuine failures too, ' +
             'so a suite nobody trusts catches nothing regardless of what it covers. The feedback is slow and the ratio is ' +
@@ -38,7 +38,7 @@ const seniorTesterQuestions = [
         c: 'Mutation testing',
         e: 'Higher threshold',
         mmr: 350,
-        tags: ['Mutation Testing', 'Test Quality'],
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
         explanation: 'The bug slipped through a line the suite ran but never checked, so any measure that counts execution will ' +
             'keep reporting success. Even in mature suites a large share of covered code is observed by no test oracle, ' +
             'and that gap tracks with defects getting through. Mutation testing changes the code deliberately and asks ' +
@@ -54,7 +54,7 @@ const seniorTesterQuestions = [
         c: 'Equal or better',
         e: 'Far more',
         mmr: 350,
-        tags: ['Exploratory Testing', 'Test Strategy'],
+        tags: ['Strategy & Levels', 'Exploratory Testing'],
         explanation: 'Measured per session, exploratory testing detected defects at least as efficiently as testing driven by ' +
             'pre-designed cases, and it produced significantly fewer false defect reports. So the intuition that ' +
             'unscripted work finds less is the belief the measurement contradicts. The result is bounded, though: it was ' +
@@ -69,7 +69,7 @@ const seniorTesterQuestions = [
         c: 'Unawaited promise',
         e: 'Silent timeout',
         mmr: 350,
-        tags: ['Async Testing', 'Test Reliability'],
+        tags: ['Flakiness & Reliability', 'Async Testing'],
         explanation: 'The test function returned before the callback ran, so the assertion failed after the runner had already ' +
             'recorded a pass and there was nothing left for it to fail. Returning or awaiting the promise ties the two ' +
             'together. Waiting on async work is one of the small set of causes that dominates flakiness across every ' +
@@ -84,7 +84,7 @@ const seniorTesterQuestions = [
         c: 'Step granularity',
         e: 'Tool support',
         mmr: 350,
-        tags: ['TDD', 'Test Strategy'],
+        tags: ['Strategy & Levels', 'TDD'],
         explanation: 'The benefits attributed to test-driven development do not come from the test-first ordering. What predicts ' +
             'quality and productivity is how finely and how uniformly the work is broken into steps, and sequencing does ' +
             'not. That was established against an iterative test-last baseline, so it says the granularity is the active ' +
@@ -99,7 +99,7 @@ const seniorTesterQuestions = [
         c: 'Per-test data',
         e: 'Longer timeouts',
         mmr: 350,
-        tags: ['Test Data', 'Test Strategy'],
+        tags: ['Test Doubles & Isolation', 'Test Data'],
         explanation: 'Both tests reach for the same row and one of them changes it, so the result depends on which ran first. ' +
             'Giving each test its own data removes the sharing, which is the cause rather than a symptom. Test order ' +
             'dependency is one of the small set of causes that dominates flakiness across ecosystems. Pinning the order ' +
@@ -114,7 +114,7 @@ const seniorTesterQuestions = [
         c: 'Unique paths',
         e: 'Automatic retries',
         mmr: 350,
-        tags: ['CI', 'Test Strategy'],
+        tags: ['Testing in CI & Distributed Systems', 'Parallel Execution'],
         explanation: 'Running in parallel means those tests now overlap in time, and three of them write to one path, so they ' +
             'overwrite each other. Giving each test its own path removes the sharing. Concurrency is one of the small ' +
             'set of causes that dominates flakiness across ecosystems, and this is that cause in its plainest form. ' +
@@ -129,7 +129,7 @@ const seniorTesterQuestions = [
         c: 'Unchanged count',
         e: 'Sharp drop',
         mmr: 350,
-        tags: ['Test Generation', 'Test Quality'],
+        tags: ['Coverage & Mutation', 'Test Generation'],
         explanation: 'Generated tests execute code, but with no maintained statement of what the result should be they pin ' +
             'whatever the code does today. Studies of automated generation find coverage rising by as much as three ' +
             'times with no increase in the bugs testers actually find. The number moves and the defect count does not, ' +
@@ -143,7 +143,7 @@ const seniorTesterQuestions = [
         c: 'Concurrent demand',
         e: 'Rare branches',
         mmr: 350,
-        tags: ['Performance Testing', 'Test Strategy'],
+        tags: ['Strategy & Levels', 'Performance Testing'],
         explanation: 'Two hundred simultaneous users is a question about behaviour under demand: contention for connections, ' +
             'locks, memory and threads, none of which a test running on its own will ever meet. Every functional test ' +
             'in the suite exercises one request at a time, so more of them examines the same thing again. Edge inputs, ' +

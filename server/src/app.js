@@ -19,6 +19,7 @@ const {
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    reportedTags,
     topTierMmrFor,
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
@@ -706,9 +707,11 @@ async function tagMasteryFor(session) {
         ? await answered.keysFor(session.playerId, session.questionerType)
         : new Set();
 
+    // QUIZ-159. The same tags the picker offers, so the map is a map of the
+    // subjects a player can choose rather than of every label a question wears.
     return masteryMap(
         bank.map(question => ({
-            tags: question.tags(),
+            tags: reportedTags(session.questionerType, question),
             covered: alreadyAnswered.has(questionKey(question))
         })),
         session.game.getStatistics().getTagPerformance()
