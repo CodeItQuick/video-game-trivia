@@ -34,6 +34,7 @@
 | E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached |
 | E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away |
 | E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between |
+| E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
 
 ---
 
@@ -6554,6 +6555,405 @@ player who cannot start the topic they want.
 
 ---
 
+## E16 — Bank Depth
+
+The Software Testing bank holds 121 questions. E15 grouped them into six
+categories and put a floor of twenty under each, which is two sittings on any one
+topic before the picker stops offering it. This epic takes the bank to **400**:
+about 67 a category, 100 a tier, six sittings deep on a drafted topic and forty
+on the whole bank.
+
+**The obstacle is evidence, not authoring.** Every question here keys a `strong`
+or `moderate` claim in `docs/research/practice/software_testing.md`, which is the
+only thing separating this bank from the other thirteen. The ledger holds 57
+keyable claims carrying 120 references: 2.1 questions each on average and 7 on
+the densest. All 57 already carry a question. 400 against 57 is seven apiece, and
+the ledger already calls that a defect at three, having caught flakiness root
+causes "asked three times in three costumes".
+
+So the epic asks its first question of itself: how many questions may one claim
+carry, and therefore how many claims does 400 need? At five apiece it needs
+eighty, which is 23 more than today. QUIZ-165 measures it rather than assuming
+it, and it is the ticket everything else is sized from.
+
+**Growing the ledger is blocked by the shape of the skill.**
+`evidence-based-practice-questions` defines L1 to L4, says one rung per run, and
+says L4 runs no queries because it is a mapping pass. Testing has been at L4
+since 2026-08-24, so there is no defined way to research it further. QUIZ-168
+runs the first pass anyway and writes down what it did, which is the order
+QUIZ-160 proved: run it, then put the practice in the skill.
+
+**The grid.** The bank is a clean five per cell today, six categories by four
+tiers, plus one extra in staff. 400 lands as about 17 a cell. Even tiers are not
+cosmetic: `tiered-questioner.ts:174` picks a tier uniformly and then a question
+inside it, so exposure is per tier. A tier of 200 beside a tier of 30 makes each
+question in the small tier six times likelier to be drawn.
+
+**Authoring is sliced by tier, not by category.** A category ticket would spread
+47 questions across four files, leaving the tiers lopsided at every intermediate
+state, and 47 Test Doubles questions written in one sitting would key about five
+claims, which is the same defect at nine costumes. No duplicate detector catches
+that, because those questions are not textually similar. Holding six categories
+in mind at once is the point.
+
+**400 is a Testing-only number.** QUIZ-155 ties the completion ceiling to the
+bank total, so a 400-question Testing branch and a 40-question Databases branch
+stop being comparable on the track. E15 framed Testing as the pattern the others
+follow; depth is deliberately not part of that pattern yet.
+
+---
+
+### QUIZ-164 · Decide whether every question must key a claim
+**Type:** Spike | **Priority:** P1
+**Discovered by:** planning E16 on 2026-09-07, counting 113 cited questions of 121
+
+Eight questions carry no ledger reference, and the ledger says none should be
+forced. They are definitional: what a fixture is, the unit against integration
+boundary, a test with no assertion, the test double taxonomy. "Vocabulary is the
+right thing to test here and no claim speaks to it."
+
+At 121 that is a rounding error. At 400, under a rule that reads "every question
+keys a strong or moderate claim", those eight are either grandfathered forever or
+deleted, and nobody has said which. Every authoring ticket in this epic quotes
+that invariant in its acceptance criteria, so the wording has to be true before
+279 questions are written against it.
+
+The output is the decision and the sentence, not a change to the bank.
+
+**Value alone:** the rule every later ticket cites is settled, and a reader can
+tell an uncited question from an oversight.
+
+**Acceptance Criteria:**
+- The decision is recorded here with its reasoning
+- The invariant is stated in one sentence, in `CONTEXT.md` or the ledger, in the
+  form the authoring tickets can quote verbatim
+- If the eight stay, say what marks them as deliberate rather than missed
+- If they go, say what replaces the vocabulary they test, or why nothing need
+
+---
+
+### QUIZ-165 · Measure the claim budget, and warn when one claim carries too many
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E16 on 2026-09-07, when 400 over 57 keyable claims came to seven apiece
+
+`validate-ledger.mjs` caps nothing about how many questions one claim may carry.
+One claim carries seven today and the average is 2.1, and the ledger's own prose
+names three as a defect. Nothing measures it, so 400 questions is reachable by
+writing seven costumes per claim and nobody would notice until a player met the
+same finding three times in one sitting.
+
+Two outputs. A warning when a claim exceeds a stated ceiling, which makes the
+research passes necessary rather than optional. And a report of claims against
+questions **per category**, because the binding constraint is not the total: a
+category whose 67 questions rest on five claims is the case that fails.
+
+**This is the ticket the epic is sized from.** It says with a number whether this
+evidence base can carry 400, and which categories are short. If it reports that
+400 needs more than five questions a claim even after the passes, that is a
+decision to bring back rather than to absorb.
+
+**Value alone:** the question "can this bank reach 400 honestly" is answered
+today, before anything is authored against a guess.
+
+**Acceptance Criteria:**
+- `validate-ledger.mjs` warns when a claim carries more than the stated ceiling
+- The ceiling is recorded with the reasoning for its number
+- A per-category report of claims, questions and questions per claim
+- The report runs against the ledger as it stands and its output is recorded here
+- The warning does not fail the build, because the existing bank may already
+  exceed it and the run has to stay usable while that is true
+
+---
+
+### QUIZ-166 · Hold the four tiers level
+**Type:** Feature | **Priority:** P2
+**Discovered by:** reading the draw in `tiered-questioner.ts` while planning E16
+
+`poolToDrawFrom` picks a tier uniformly and then a question uniformly inside it,
+so exposure is per tier and not per question. The tiers hold 30/30/30/31 today
+and that is fine. Grow one to 100 while another sits at 30 and every question in
+the small tier becomes more than three times likelier to be drawn, which quietly
+turns the tier a player is rated into a different quiz.
+
+This is a leading guard rather than a trailing one. It is worth having against
+the bank as it stands, and it is what fails loudly if an authoring ticket skews
+the bank halfway through the epic.
+
+**Value alone:** the draw's fairness stops depending on nobody making a mistake.
+
+**Acceptance Criteria:**
+- A domain test fails when the largest tier is more than a tenth larger than the
+  smallest
+- The tolerance is a named constant with its reasoning beside it
+- It passes against 30/30/30/31 today
+- The test names the draw as the reason, so a later reader does not read it as
+  tidiness
+
+---
+
+### QUIZ-167 · Report the questions that ask the same thing twice
+**Type:** Feature | **Priority:** P2
+**Discovered by:** planning E16 on 2026-09-07
+
+`generate-citations.mjs` throws on two cited questions sharing a byte-identical
+stem, and that is the whole of the duplicate protection. It cannot see two
+questions a player reads as the same, and at 400 that is the likelier failure.
+
+Key on `setup` plus stem rather than the stem alone. The friction gate caps a
+stem at ten words, so the distinguishing content lives in the setup and stems
+collide by construction: "What is the fix?" is not a duplicate of anything.
+
+Extend one of the scripts in `sharpening-quiz-questions` rather than adding a
+sixth. **Warn, never fail.** A hard gate on a fuzzy measure blocks a legitimate
+question at the worst moment, and the existing bank may already carry hits.
+
+**Value alone:** the 121 questions on disk are checked, and "is this already in
+the bank" stops being one person's memory.
+
+**Acceptance Criteria:**
+- The report flags near-duplicate `setup` plus stem pairs, and near-duplicate
+  option sets, within one area
+- It runs over `software_testing` and its findings are recorded here
+- It warns rather than exiting non-zero
+- A pair it flags can be marked as deliberate, so the same two are not re-read
+  every run
+
+---
+
+### QUIZ-168 · Harvest the folklore the distractors need
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-165
+**Discovered by:** the ledger's own note that a trap used three times would not be defensible
+
+Folklore stands at four claims and two are already spent twice. The ledger is
+explicit: "Reuse across tiers is defensible, but a third appearance of the same
+trap in one bank would not be." 279 new questions want wrong answers somebody
+actually believes, and four traps cannot carry them.
+
+Folklore comes from practitioner belief rather than from findings, so the query
+shapes of an L2 pass do not transfer and neither does its one-to-three claims a
+query. That uncertainty is why this pass goes first: it is the one whose method
+is least known.
+
+**It also writes down what a research pass on an L4 area is**, as its last step
+rather than its first. The skill says L4 runs no queries, and passes 5 to 7 ran
+at L4 with one query between them, so the practice already drifted from the
+written rule. Run the pass, then record the mode it needed.
+
+**Value alone:** the distractor vocabulary stops repeating, which is a quality
+gain against the bank as it stands, before a single new question exists.
+
+**Acceptance Criteria:**
+- New `folklore` claims, each with the practitioner source that states the belief
+- The queries are added verbatim to the research log, which the validator
+  requires to grow
+- No existing trap is left carrying a third question
+- `evidence-based-practice-questions` gains the mode this pass ran in, written
+  from what it did
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-169 · Evidence for what the bank already tests without a claim
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-168
+**Discovered by:** the ledger naming its own next targets under `## Open gaps`
+
+Three targets the ledger already wrote down. A clock- and randomness-driven
+flakiness claim, which is "missing and would cover a question already in the
+bank". The boundary-clustering belief behind `mid_tester.ts#10`, where "the
+honest next step is a claim to grade, not a rewrite". And tests coupled to
+implementation detail with no mock in the scenario, which `-34` does not cover
+because it is about mocks.
+
+**Refresh `## Open gaps` in the same pass.** It still describes
+`senior_tester.ts#2` as keying pyramid folklore and `senior_tester.ts#9` as
+keying an unsupported claim. Passes 5 to 7 fixed both, and the validator now
+reports zero warnings, so the ledger's prose contradicts its own table.
+
+**Value alone:** questions already on disk stop being uncited, and the ledger
+stops describing a bank that no longer exists.
+
+**Acceptance Criteria:**
+- The three named targets are searched and graded, whichever way they land
+- `mid_tester.ts#10` is re-keyed or confirmed against what the grading found
+- `## Open gaps` describes the bank as it is today
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-170 · Evidence for the categories the budget reports thinnest
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-165, QUIZ-168
+**Discovered by:** planning E16 on 2026-09-07
+
+One pass aimed where QUIZ-165 says the claim budget runs out first. On present
+reading that is Test Design & Structure and Test Doubles & Isolation: the whole
+of Test Doubles rests on four claims, `-33` to `-36`, and 67 questions cannot sit
+on four claims.
+
+**Do not start this before QUIZ-165 reports.** It may show that Coverage &
+Mutation and Strategy & Levels need no new research at all, in which case the
+first authoring ticket can begin while this one runs. Research is not a wall in
+front of the whole epic.
+
+**Value alone:** the two thinnest categories can be authored to their share
+without stacking seven questions on one claim.
+
+**Acceptance Criteria:**
+- The categories are chosen from QUIZ-165's report, not from this ticket's guess
+- Each targeted category ends with enough claims for its share at the ceiling
+- Where the evidence does not exist, say so here rather than grading thinly
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-171 · Author the junior tier to a hundred
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167
+**Discovered by:** planning E16 on 2026-09-07
+
+`junior_tester.ts` goes from 30 to about 100, with roughly twelve new questions
+in each of the six categories. The entry tier goes first because it is the tier
+the quiz opens on: promotion takes two consecutive correct answers, so a player
+meets this tier before any other.
+
+Follow `keying-a-bank-to-its-ledger`. Append only. Ledger references are
+`file#index`, and `domain/tests/tiered-questioner.test.ts:239` pins a verbatim
+stem, so a reorder silently re-points citations at other claims.
+
+**Value alone:** a player at the entry tier plays it fresh, and the tier that
+everyone meets first stops being the shallowest thing about the bank.
+
+**Acceptance Criteria:**
+- The tier holds about 100 questions, and each of the six categories at least 16
+- Every new question keys a `strong` or `moderate` claim
+- No claim exceeds the ceiling QUIZ-165 set
+- This tier raises the per-category floor in
+  `domain/tests/software-testing-bank.test.ts` rather than leaving it to a later
+  ticket
+- `short-form-stats.mjs`, `question-friction.mjs` and the duplicate report from
+  QUIZ-167 are all clean
+- `npm run check:citations` passes, and `validate-ledger.mjs` passes
+- Every `c` was read against its own stem by hand, as a separate pass from the
+  gates
+
+---
+
+### QUIZ-172 · Author the mid tier to a hundred
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-171
+**Discovered by:** planning E16 on 2026-09-07
+
+`mid_tester.ts` from 30 to about 100, twelve a category, on QUIZ-171's criteria.
+
+This tier carries the epic's one piece of inherited debt. Five of its original
+ten questions are test-double and test-level vocabulary, which the ledger calls
+"entry-tier material sitting in the mid tier", and none has a claim to key.
+QUIZ-164 decides whether they stay; this ticket is where that decision is
+carried out.
+
+**Value alone:** a player who has cleared the entry tier plays a fresh mid tier.
+
+**Acceptance Criteria:**
+- As QUIZ-171, for `mid_tester.ts`
+- QUIZ-164's decision is applied to the five vocabulary questions, and what was
+  done to them is recorded here
+
+---
+
+### QUIZ-173 · Author the senior tier to a hundred
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-172
+**Discovered by:** planning E16 on 2026-09-07
+
+`senior_tester.ts` from 30 to about 100, twelve a category, on QUIZ-171's
+criteria.
+
+**Value alone:** a player rated senior plays a fresh tier.
+
+**Acceptance Criteria:**
+- As QUIZ-171, for `senior_tester.ts`
+
+---
+
+### QUIZ-174 · Author the staff tier to a hundred
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-173
+**Discovered by:** planning E16 on 2026-09-07
+
+`staff_tester.ts` from 31 to about 100, twelve a category, on QUIZ-171's
+criteria. The last tier is where the bank reaches 400 and where the per-category
+floor reaches its final number.
+
+**Value alone:** the top tier plays fresh, and the bank is 400.
+
+**Acceptance Criteria:**
+- As QUIZ-171, for `staff_tester.ts`
+- The bank totals about 400 and every category holds about 67
+- QUIZ-166's tier-balance test passes against the finished bank
+
+---
+
+### QUIZ-175 · Let a ledger hold more than ninety-nine claims
+**Type:** Bug | **Priority:** P3
+**Discovered by:** reading `validate-ledger.mjs:192` while planning E16
+
+Claim ids are matched against `^<area>-\d{2}$`, so a ledger cannot pass 99
+claims. `software_testing-100` fails validation as a malformed id rather than as
+anything a reader would recognise.
+
+Eighty keyable claims, plus today's eleven contested, folklore and unsupported
+rows, plus whatever QUIZ-168 harvests, lands near 101. So this is likely and not
+certain, which is why it is filed rather than taken now.
+
+**Take it when a pass first pushes a ledger past 95.** Filing it early is the
+point: it records the ceiling so nobody meets it as a mystery failure in the
+middle of a research pass.
+
+**Value alone:** a known ceiling stops being a trap.
+
+**Acceptance Criteria:**
+- The id pattern accepts three digits, and the existing two-digit ids still pass
+- The zero-padding convention for ids under 100 is stated somewhere a later pass
+  will read
+- Every ledger in `docs/research/practice/` still validates
+
+---
+
+### QUIZ-176 · Build a bank once per request, not three times
+**Type:** Tech Debt | **Priority:** P3
+**Discovered by:** measuring the per-request cost while planning E16
+
+`GET /api/` constructs the whole bank up to twice, `/api/tags` twice, and the
+statistics endpoint once. Each construction allocates every `Question` in the
+bank, and the filtering then hashes a `questionKey` per question twice over. Only
+`topTierMmrCache` memoises anything, and its comment already gives the reason
+that applies to all of them: "building one means constructing every Question in
+it".
+
+**This is not a one-line module constant.** `player-questioner.js:37` assigns
+`questioner[field] = value.filter(...)`, so a request mutates the bank it built.
+A shared instance would be emptied by the first caller. The fix is either to
+cache the raw questions and build the filtered view without mutating, or to clone
+per request, and this ticket says which after reading it.
+
+It is worth doing at 121 and only more so at 400, and it is independent of every
+other ticket here.
+
+**Value alone:** every quiz gets cheaper to start, not only this one.
+
+**Acceptance Criteria:**
+- A start request builds the bank at most once
+- The mutation in `questionerForPlayer` cannot reach a shared instance, and a
+  test proves two sittings in a row are unaffected by each other
+- `/api/tags` stops constructing a second questioner to read its categories
+- The server suite passes unchanged
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -6721,3 +7121,16 @@ player who cannot start the topic they want.
 | QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | Yes       |
 | QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | Yes       |
 | QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
+| QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | No        |
+| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | No        |
+| QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | No        |
+| QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | No        |
+| QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | No        |
+| QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | No        |
+| QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | No        |
+| QUIZ-171 | Author the junior tier to a hundred | E16 Bank Depth | P2 | No        |
+| QUIZ-172 | Author the mid tier to a hundred | E16 Bank Depth | P2 | No        |
+| QUIZ-173 | Author the senior tier to a hundred | E16 Bank Depth | P2 | No        |
+| QUIZ-174 | Author the staff tier to a hundred | E16 Bank Depth | P2 | No        |
+| QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | No        |
+| QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | No        |
