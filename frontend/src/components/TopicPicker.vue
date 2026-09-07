@@ -19,7 +19,7 @@
         v-for="topic in topics ?? []"
         :key="topic.tag"
         type="button"
-        :id="`topic-${pickerId}-${topic.tag}`"
+        :id="`topic-${pickerId}-${slug(topic.tag)}`"
         class="topic-chip"
         :class="{
           'topic-chip--picked': modelValue.includes(topic.tag),
@@ -93,6 +93,13 @@ const toggle = async () => {
     topics.value = [];
   }
 };
+
+/**
+ * A tag, as an HTML id. QUIZ-159 gave a category spaces and an ampersand, and
+ * the chip id was the tag itself, which is neither a valid id nor a selector
+ * anything can find.
+ */
+const slug = (tag: string): string => tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const tooFewLeft = (topic: Topic): boolean => topic.questions < questionsNeeded.value;
 

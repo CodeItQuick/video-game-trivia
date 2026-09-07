@@ -173,3 +173,39 @@ describe('the topics a returning player is offered', () => {
         expect([...counts].sort((first, next) => next - first)).toEqual(counts);
     });
 });
+
+/**
+ * QUIZ-159. Two files have to agree: the questioner declares its categories,
+ * and the quiz definition says the lobby and the track may offer a picker for
+ * it. A bank converted without the second one offers six good categories that
+ * nobody is shown, which is silent, so it fails here instead.
+ *
+ * The definitions are read as text rather than imported, because they are Vue
+ * components' TypeScript and this suite is plain Node.
+ */
+describe('the banks that offer a topic picker', () => {
+    const { readdirSync, readFileSync } = require('fs');
+    const { join } = require('path');
+    const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('../src/domain/dist/questioners/questioner-factory');
+
+    const QUIZZES = join(import.meta.dirname, '..', '..', 'frontend', 'src', 'quizzes');
+
+    /** Every questioner type the frontend marks as offering a picker. */
+    const pickableInTheInterface = () => readdirSync(QUIZZES, { withFileTypes: true })
+        .filter(entry => entry.isDirectory())
+        .flatMap(entry => readdirSync(join(QUIZZES, entry.name))
+            .filter(file => file.endsWith('.definition.ts'))
+            .map(file => readFileSync(join(QUIZZES, entry.name, file), 'utf8')))
+        .filter(source => /topicsPickable:\s*true/.test(source))
+        .map(source => source.match(/questionerType:\s*'([^']+)'/)?.[1])
+        .filter(Boolean)
+        .sort();
+
+    const categorisedBanks = () => REGISTERED_QUESTIONER_TYPES
+        .filter(type => QuestionerFactory.create(type).categories)
+        .sort();
+
+    it('are exactly the banks that declare categories', () => {
+        expect(pickableInTheInterface()).toEqual(categorisedBanks());
+    });
+});

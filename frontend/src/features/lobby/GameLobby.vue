@@ -59,8 +59,11 @@
           </div>
         </div>
 
+        <!-- QUIZ-159. Only a bank with categories offers a choice. The rest
+             carry about thirty descriptive tags, which is a list to read
+             rather than something to pick between. -->
         <TopicPicker
-          v-if="quiz.answerStyle === 'multiple-choice'"
+          v-if="quiz.topicsPickable"
           class="quiz-card__topics"
           :picker-id="quiz.id"
           :host-address="hostAddress"

@@ -44,8 +44,10 @@ counting only questions they have not already answered. A category that cannot
 fill a sitting is shown and not offered, because a choice that refuses after it
 is made is worse than a choice that was never there.
 
-A bank with no categories yet falls back to offering its tags, so the player
-meets one idea rather than two while the banks are converted one at a time.
+A bank with no categories yet offers no picker at all. Falling back to its
+tags was tried and reverted: thirty labels, most of them on a single
+question, is a list to read rather than a choice to make. The banks are
+converted one at a time, and each one gains its picker on the day it is.
 
 **The Software Testing categories** — the first bank converted, and the shape
 the other thirteen follow:

@@ -28,7 +28,11 @@ const mockByUrl = (start: Record<string, unknown>) => {
   return fetchMock;
 };
 
-const openTopics = async (wrapper: ReturnType<typeof mountLobby>, quizId = 'dsa') => {
+// QUIZ-159. Only a bank grouped into categories offers a picker, and Software
+// Testing is the one converted so far.
+const PICKABLE = 'software-testing';
+
+const openTopics = async (wrapper: ReturnType<typeof mountLobby>, quizId = PICKABLE) => {
   await wrapper.find(`#topics-toggle-${quizId}`).trigger('click');
   await flushPromises();
 };
@@ -49,7 +53,7 @@ describe('drafting the topics of a sitting', () => {
 
     await openTopics(wrapper);
 
-    expect(wrapper.find('#topic-dsa-caching').text()).toContain('caching');
+    expect(wrapper.find('#topic-software-testing-caching').text()).toContain('caching');
   });
 
   it('asks for nothing until the picker is opened', () => {
@@ -62,8 +66,8 @@ describe('drafting the topics of a sitting', () => {
     const wrapper = mountLobby();
     await openTopics(wrapper);
 
-    await wrapper.find('#topic-dsa-caching').trigger('click');
-    await wrapper.find('#start-dsa').trigger('click');
+    await wrapper.find('#topic-software-testing-caching').trigger('click');
+    await wrapper.find('#start-software-testing').trigger('click');
     await flushPromises();
 
     expect(vi.mocked(fetch)).toHaveBeenCalledWith(expect.stringContaining('tags=caching'));
@@ -72,7 +76,7 @@ describe('drafting the topics of a sitting', () => {
   it('sends no topics at all when none are picked', async () => {
     const wrapper = mountLobby();
 
-    await wrapper.find('#start-dsa').trigger('click');
+    await wrapper.find('#start-software-testing').trigger('click');
     await flushPromises();
 
     expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
@@ -85,19 +89,19 @@ describe('drafting the topics of a sitting', () => {
     await openTopics(wrapper);
 
     for (const tag of ['caching', 'sharding']) {
-      await wrapper.find(`#topic-dsa-${tag}`).trigger('click');
+      await wrapper.find(`#topic-software-testing-${tag}`).trigger('click');
     }
 
-    expect(wrapper.find('#topic-dsa-queues').attributes('disabled')).toBeDefined();
+    expect(wrapper.find('#topic-software-testing-queues').attributes('disabled')).toBeDefined();
   });
 
   it('lets a picked topic be unpicked', async () => {
     const wrapper = mountLobby();
     await openTopics(wrapper);
 
-    await wrapper.find('#topic-dsa-caching').trigger('click');
-    await wrapper.find('#topic-dsa-caching').trigger('click');
-    await wrapper.find('#start-dsa').trigger('click');
+    await wrapper.find('#topic-software-testing-caching').trigger('click');
+    await wrapper.find('#topic-software-testing-caching').trigger('click');
+    await wrapper.find('#start-software-testing').trigger('click');
     await flushPromises();
 
     expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
@@ -118,16 +122,28 @@ describe('drafting the topics of a sitting', () => {
     const wrapper = mountLobby();
     await openTopics(wrapper);
 
-    expect(wrapper.find('#topic-dsa-caching').attributes('disabled')).toBeUndefined();
-    expect(wrapper.find('#topic-dsa-queues').attributes('disabled')).toBeDefined();
-    expect(wrapper.find('#topic-dsa-queues').text()).toContain('a sitting asks 6');
+    expect(wrapper.find('#topic-software-testing-caching').attributes('disabled')).toBeUndefined();
+    expect(wrapper.find('#topic-software-testing-queues').attributes('disabled')).toBeDefined();
+    expect(wrapper.find('#topic-software-testing-queues').text()).toContain('a sitting asks 6');
+  });
+
+  /**
+   * QUIZ-159. An unconverted bank carries about thirty descriptive tags, most of
+   * them on one question, which is a list to read rather than a choice. It
+   * offers no picker at all until its categories land.
+   */
+  it('offers no picker on a bank with no categories yet', async () => {
+    const wrapper = mountLobby();
+
+    expect(wrapper.find('#topics-toggle-dsa').exists()).toBe(false);
+    expect(wrapper.find(`#topics-toggle-${PICKABLE}`).exists()).toBe(true);
   });
 
   it('asks the player to pick again when the topics cannot fill a sitting', async () => {
     mockByUrl({ gameInstanceMade: false, tooFewQuestions: true, bankExhausted: false });
     const wrapper = mountLobby();
 
-    await wrapper.find('#start-dsa').trigger('click');
+    await wrapper.find('#start-software-testing').trigger('click');
     await flushPromises();
 
     expect(wrapper.text()).toContain('Pick another one');

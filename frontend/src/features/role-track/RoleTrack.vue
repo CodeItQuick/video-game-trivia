@@ -90,7 +90,7 @@
             <!-- QUIZ-162. A branch is where the subjects actually live, so
                  the picker the lobby card offers belongs here as well. -->
             <TopicPicker
-              v-if="branch.built && branch.questionerType"
+              v-if="branch.questionerType && topicsPickable(branch)"
               class="branch__topics"
               :picker-id="`branch-${branch.id}`"
               :host-address="hostAddress"
@@ -207,9 +207,18 @@ onMounted(load);
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
 
+const definitionFor = (branch: TrackBranch) =>
+  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType);
+
 /** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
-const measures = (branch: TrackBranch): string =>
-  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType)?.description ?? '';
+const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
+
+/**
+ * QUIZ-159. Only a bank grouped into categories offers a picker, and the
+ * registry is where that is recorded, so a branch card and a lobby card agree
+ * without asking the server which banks are converted.
+ */
+const topicsPickable = (branch: TrackBranch): boolean => definitionFor(branch)?.topicsPickable === true;
 
 const starting = ref<string | null>(null);
 
