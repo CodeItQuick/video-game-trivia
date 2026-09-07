@@ -318,6 +318,12 @@ fastify.get('/api/', async function (request, reply) {
     // Recycling grants nothing on its own: a question contributes once, by its
     // latest outcome, so meeting it again can only flip a sign. A drafted
     // selection is not a spent bank and still asks the player to pick again.
+    //
+    // QUIZ-163 re-asked this once a drafted topic became a category of twenty
+    // rather than a tag on one question, and confirmed it. QUIZ-158 shows a
+    // category that cannot fill a sitting as unpickable with its count, so the
+    // refusal now happens before the pick rather than after it, and a player
+    // who has spent every category recycles the whole bank by picking nothing.
     const recycled = exhausted && !roleTest && drafted.length === 0;
     if (recycled) {
         ({ questioner, remaining, exhausted } =

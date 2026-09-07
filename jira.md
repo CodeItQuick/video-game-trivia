@@ -6364,9 +6364,29 @@ decided and written down.
 ---
 
 ### QUIZ-160 · Grow the Testing bank to twenty questions a category
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
 **Depends on:** QUIZ-159
+
+**Shipped:** 2026-09-07, one tier per commit as `keying-a-bank-to-its-ledger`
+requires. Eighty-one new questions take the bank from 40 to 121: thirty in each
+of the first three tiers and thirty-one in staff. Testing in CI & Distributed
+Systems holds 21 and the other five hold 20 each.
+
+Every question is a new one rather than a rewrite, so no ledger reference moved.
+All twenty-six unkeyed strong and moderate claims now carry a question, and the
+rest of the eighty-one key further questions to claims that already carried one.
+No contested or unsupported claim is keyed. Folklore-65, that flakiness is a
+property of the hardware, and folklore-41, the 80% coverage gate, are the
+distractors of `junior_tester.ts#23` and `mid_tester.ts#25`.
+
+Two tests hold the line: the per-category floor of twenty, and every category in
+at least three of the four tiers. Short-form and friction gates report 0/121,
+the ledger validates, and the bank goes from 40 cited questions to 113.
+
+**Uncovered by design:** the four folklore rows and the six contested or
+unsupported claims stay unkeyed, because only `strong` and `moderate` may key an
+answer.
 
 Forty questions cannot support six pickable categories. Twenty each is a hundred
 and twenty, so this authors about eighty new questions.
@@ -6398,7 +6418,14 @@ lives only in one tier is a category the random draw meets rarely.
 ---
 
 ### QUIZ-161 · Cut the topic pick limit from three to two
-**Type:** Feature | **Priority:** P3
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `MAX_DRAFTED_TAGS` is 2. The picker reads it from
+`/api/tags` as `maxTags`, so nothing else needed changing to stay in step, and
+`GameLobby.vue`'s fallback moved with it. A third chip is disabled rather than
+one of the two being dropped, and a longer list from a URL is still truncated.
+`frontend/test/features/lobby/drafted-topics.test.ts` now fixtures `maxTags: 2`
+and asserts the third chip. Server 315 passing, frontend 789.
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
 **Depends on:** QUIZ-160
 
@@ -6425,7 +6452,21 @@ what they want to avoid.
 ---
 
 ### QUIZ-162 · Offer the topic picker on a track branch
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `frontend/src/components/TopicPicker.vue` holds the
+fetch, the pick cap and the unpickable rule, and both `GameLobby.vue` and
+`RoleTrack.vue` render it. The picks stay with the caller, because the caller is
+what starts the sitting.
+
+**No server change was needed, against what this ticket assumed.** A branch card
+starts its branch through the ordinary start endpoint, which
+`questionerForPlayer` already narrows by tag. `roleTrackForPlayer` is reached
+only by the whole-role type, and that test still offers no picker and is sent no
+tags. Nothing was threaded through it.
+
+QUIZ-145 was checked and does not want the same diff: it changes the branch card
+chips and this changes what sits between them and the start button.
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
 **Depends on:** QUIZ-159
 
@@ -6458,7 +6499,35 @@ it they want.
 ---
 
 ### QUIZ-163 · Decide what a drafted pick does once it runs dry
-**Type:** Spike | **Priority:** P4
+**Type:** Spike | **Priority:** P4 | **Status:** ✅ Done
+
+**Decided, 2026-09-07: a drafted pick still does not recycle. QUIZ-155's
+comment is confirmed in place, with the reasoning below added to it.**
+
+The ticket was right that the original reasoning was written about a tag on one
+question, and that a category of twenty is a different thing. It is still the
+same answer, because QUIZ-158 moved the refusal to before the pick. A category
+the player cannot fill is shown struck through with its remaining count and
+cannot be clicked, so nobody commits to a topic and is then refused. What was a
+dead end is now a closed door with a label on it.
+
+**What the player is told and where they go.** The chip reads how many
+questions are left for them against the ten a sitting needs. They pick another
+category, or pick nothing: an undrafted sitting on a spent bank recycles under
+QUIZ-155 already, so a player who has answered all 121 questions still has a way
+to start. `tooFewQuestions` stays as the server's answer, because a URL can
+still ask for a spent category.
+
+**Why not recycle a drafted pick.** Twenty questions is two sittings. Recycling
+one category would return the same twenty in the same narrow subject, and a
+question contributes once by its latest outcome, so a third sitting could only
+flip signs on questions the player has already met twice. That is a drill
+wearing the clothes of an assessment. Recycling the whole bank does not have
+that shape, because the draw crosses six categories and four tiers.
+
+**What would reopen this.** A deliberate drill mode, where repetition is the
+declared point and the sitting does not report an MMR. That is a different
+feature from a drafted sitting, and it would not change this rule.
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
 **Depends on:** QUIZ-160
 
@@ -6648,7 +6717,7 @@ player who cannot start the topic they want.
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |
 | QUIZ-158 | Offer only the topics that can fill a sitting | E15 Topic Selection | P2 | Yes       |
 | QUIZ-159 | Regroup the Testing tags into six categories | E15 Topic Selection | P2 | Yes       |
-| QUIZ-160 | Grow the Testing bank to twenty questions a category | E15 Topic Selection | P2 | No        |
-| QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | No        |
-| QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | No        |
-| QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | No        |
+| QUIZ-160 | Grow the Testing bank to twenty questions a category | E15 Topic Selection | P2 | Yes       |
+| QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | Yes       |
+| QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | Yes       |
+| QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
