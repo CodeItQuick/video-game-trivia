@@ -110,8 +110,15 @@ function isRoleTrackType(questionerType) {
  */
 const REQUEUE_LIMIT = 3;
 
-/** How many topics a player may draft. QUIZ-078. */
-const MAX_DRAFTED_TAGS = 3;
+/**
+ * How many topics a player may draft. QUIZ-078.
+ *
+ * QUIZ-161 cut it from three to two. A bank carries five or six categories, so
+ * three of them is half the bank: that is a filter rather than a choice, and
+ * the narrower the pick the more the sitting measures what the player asked
+ * for. Two of six is forty questions once each category holds twenty.
+ */
+const MAX_DRAFTED_TAGS = 2;
 
 /**
  * The tier arrays a questioner holds, by field name. A tiered questioner keeps

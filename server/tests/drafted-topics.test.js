@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { readyApp } from './support/app.js';
 
 /**
- * QUIZ-078. A player picks up to three topics and is asked only about those.
+ * QUIZ-078. A player picks up to two topics and is asked only about those.
  *
  * Needs no identity and stores nothing: the picks live in the request that
  * starts the sitting.
@@ -51,11 +51,11 @@ describe('the topics a player drafts', () => {
         expect(sitting.draftedTags).toEqual(['access control', 'cryptography']);
     });
 
-    it('stop at three, because a fourth comes from a URL and not from the picker', async () => {
+    it('stop at the limit, because an extra one comes from a URL and not from the picker', async () => {
         const { tags } = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
-        const four = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
+        const tooMany = tags.slice(0, MAX_DRAFTED_TAGS + 1).map(tag => tag.tag);
 
-        const sitting = await start(`&tags=${four.map(encodeURIComponent).join(',')}`);
+        const sitting = await start(`&tags=${tooMany.map(encodeURIComponent).join(',')}`);
 
         expect(sitting.draftedTags).toHaveLength(MAX_DRAFTED_TAGS);
     });

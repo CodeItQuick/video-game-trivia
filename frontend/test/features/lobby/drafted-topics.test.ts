@@ -4,7 +4,7 @@ import { mountLobby } from '../../support/lobby';
 import { mockFetchJson } from '../../support/fetch-stubs';
 
 /**
- * QUIZ-078. A player picks up to three topics on the card and is asked only
+ * QUIZ-078. A player picks up to two topics on the card and is asked only
  * about those. Picking nothing behaves exactly as it did before.
  *
  * The picker and the start button call different endpoints, so these specs
@@ -21,7 +21,7 @@ const mockByUrl = (start: Record<string, unknown>) => {
   const fetchMock = vi.fn((url: string) =>
     Promise.resolve({
       ok: true,
-      json: () => Promise.resolve(url.includes('/api/tags') ? { tags: TOPICS, maxTags: 3 } : start),
+      json: () => Promise.resolve(url.includes('/api/tags') ? { tags: TOPICS, maxTags: 2 } : start),
     }),
   );
   vi.stubGlobal('fetch', fetchMock);
@@ -78,15 +78,17 @@ describe('drafting the topics of a sitting', () => {
     expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
   });
 
-  it('refuses a fourth topic rather than dropping one of the three', async () => {
+  // QUIZ-161 cut the limit from three to two, so the third chip is the one
+  // that must refuse rather than silently dropping one of the two.
+  it('refuses a third topic rather than dropping one of the two', async () => {
     const wrapper = mountLobby();
     await openTopics(wrapper);
 
-    for (const tag of ['caching', 'sharding', 'queues']) {
+    for (const tag of ['caching', 'sharding']) {
       await wrapper.find(`#topic-dsa-${tag}`).trigger('click');
     }
 
-    expect(wrapper.find('#topic-dsa-indexes').attributes('disabled')).toBeDefined();
+    expect(wrapper.find('#topic-dsa-queues').attributes('disabled')).toBeDefined();
   });
 
   it('lets a picked topic be unpicked', async () => {
@@ -110,7 +112,7 @@ describe('drafting the topics of a sitting', () => {
     vi.stubGlobal('fetch', vi.fn(() =>
       Promise.resolve({
         ok: true,
-        json: () => Promise.resolve({ tags: TOPICS, maxTags: 3, questionsNeeded: 6 }),
+        json: () => Promise.resolve({ tags: TOPICS, maxTags: 2, questionsNeeded: 6 }),
       }),
     ));
     const wrapper = mountLobby();

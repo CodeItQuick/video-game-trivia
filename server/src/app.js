@@ -294,7 +294,7 @@ fastify.get('/api/', async function (request, reply) {
         ? await answered.wrongKeysFor(playerId, questionerType)
         : new Set();
 
-    // QUIZ-078. Up to three topics, and anything past the third is dropped
+    // QUIZ-078. Up to two topics, and anything past the second is dropped
     // rather than refused: extra tags come from a URL, not from the picker.
     const drafted = String(request.query?.tags ?? '')
         .split(',')

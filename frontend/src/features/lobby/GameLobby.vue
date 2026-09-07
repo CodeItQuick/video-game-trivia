@@ -154,7 +154,7 @@ interface Topic { tag: string; questions: number }
 const topics = ref<Record<string, Topic[]>>({});
 const picked = ref<Record<string, string[]>>({});
 const openPicker = ref<string | null>(null);
-const maxTags = ref(3);
+const maxTags = ref(2);
 // QUIZ-158. How many questions a sitting asks, so a topic holding fewer is
 // offered as unpickable rather than refused after the player commits to it.
 const questionsNeeded = ref(0);
