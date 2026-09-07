@@ -423,17 +423,18 @@ const staffTesterQuestions = [
             'working in equally small steps end up in a similar place whichever order they write in.'
     },
     {
-        setup: 'You ask what TDD buys across the accumulated studies, in industry and in academia together.',
-        question: 'What is the measured effect?',
-        a: 'Large quality gain',
-        b: 'Large productivity gain',
-        c: 'Small quality gain',
-        e: 'Small productivity loss',
+        setup: 'The measured quality gain from TDD is small on average. You must decide where to spend it.',
+        question: 'Where does the gain grow?',
+        a: 'On small tasks',
+        b: 'In academic settings',
+        c: 'On large tasks',
+        e: 'With novice teams',
         mmr: 400,
         tags: ['Strategy & Levels', 'TDD'],
-        explanation: 'Across the accumulated studies TDD has a small positive effect on external quality and little to no ' +
-            'effect on productivity. Both effects are larger in industry than in academia, and the quality gain grows ' +
-            'with task size, so a small average hides settings where the gain is worth having.'
+        explanation: 'The average hides where the effect lives. The quality gain grows with task size and is larger in ' +
+            'industry than in academia, so the small headline figure is an average across settings that differ. A team ' +
+            'choosing where to spend the discipline should spend it on the large work, which is the opposite of the ' +
+            'usual advice to try it on something small first.'
     },
 ];
 

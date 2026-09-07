@@ -6786,7 +6786,20 @@ the bank halfway through the epic.
 ---
 
 ### QUIZ-167 · Report the questions that ask the same thing twice
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, inside `short-form-stats.mjs` rather than as a sixth
+script. It compares every question against every other on `setup` plus stem,
+reporting a pair above 55% shared meaningful wording or with an identical option
+set. It prints after the flag count and does not touch the exit code, because a
+fuzzy measure must not block a good question.
+
+**It found a real pair on its first run, and it was mine.**
+`staff_tester.ts#31` and `mid_tester.ts#2` both keyed `-53` with the same four
+options and the same explanation, shipped in QUIZ-160 nine days after the ledger
+recorded the identical defect on `-14`. The staff question is rewritten onto a
+different facet of the claim, that the quality gain grows with task size, so the
+claim keeps two questions and they now ask two things. Nothing was reordered.
 **Discovered by:** planning E16 on 2026-09-07
 
 `generate-citations.mjs` throws on two cited questions sharing a byte-identical
@@ -7272,7 +7285,7 @@ other ticket here.
 | QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | Yes       |
 | QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
 | QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | Yes       |
-| QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | No        |
+| QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | Yes       |
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | No        |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | No        |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | No        |

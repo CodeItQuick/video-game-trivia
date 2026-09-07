@@ -4863,32 +4863,6 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What is the measured effect?": [
-        {
-            "area": "software_testing",
-            "claimId": "software_testing-53",
-            "claim": "Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size",
-            "grade": "strong",
-            "boundary": "A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 104,
-                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
-                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
-                    "authors": "Yahya Rafique et al.",
-                    "year": 2013
-                },
-                {
-                    "n": 105,
-                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
-                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
-                    "authors": "Wilson Bissi et al.",
-                    "year": 2016
-                }
-            ]
-        }
-    ],
     "What is the most likely cause?": [
         {
             "area": "software_testing",
@@ -6670,6 +6644,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
                     "authors": "Hussan Munir et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where does the gain grow?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-53",
+            "claim": "Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size",
+            "grade": "strong",
+            "boundary": "A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 105,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
                 }
             ]
         }
