@@ -6980,90 +6980,81 @@ without stacking seven questions on one claim.
 
 ---
 
-### QUIZ-171 · Author the junior tier to a hundred
+### QUIZ-171 · Grow the bank, round 1 of four
 **Type:** Feature | **Priority:** P2
-**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167, QUIZ-177
-**Discovered by:** planning E16 on 2026-09-07
+**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167, QUIZ-170, QUIZ-177
 
-`junior_tester.ts` goes from 30 to about 100, with roughly twelve new questions
-in each of the six categories. The entry tier goes first because it is the tier
-the quiz opens on: promotion takes two consecutive correct answers, so a player
-meets this tier before any other.
+**These four were re-sliced on 2026-09-07, before any of them started.** They
+were one ticket per tier file, taking junior to 100, then mid, and so on.
+QUIZ-166 shipped first and made that impossible: it fails when the largest tier
+exceeds the smallest by more than a tenth, so a ticket taking one tier from 30 to
+100 leaves the suite red until the fourth lands. Three of the four would have
+been unmergeable. The guard is right and the slicing was wrong. **QUIZ-160 ran at
+30/10/10/10 for three commits and had no test to notice.**
 
-Follow `keying-a-bank-to-its-ledger`. Append only. Ledger references are
-`file#index`, and `domain/tests/tiered-questioner.test.ts:239` pins a verbatim
-stem, so a reorder silently re-points citations at other claims.
+Each ticket is now a **round**: about 70 questions spread evenly, roughly 17 to
+each of the four tiers and 3 to each of the six categories within a tier. Every
+round leaves the tiers level and every category deeper.
 
-**Value alone:** a player at the entry tier plays it fresh, and the tier that
-everyone meets first stops being the shallowest thing about the bank.
+| Round | Bank after | Per tier | Per category |
+|---|---|---|---|
+| Round 1 | 191 | ~48 | ~32 |
+| Round 2 | 261 | ~65 | ~44 |
+| Round 3 | 331 | ~83 | ~55 |
+| Round 4 | 400 | ~100 | ~67 |
 
-**Acceptance Criteria:**
-- The tier holds about 100 questions, and each of the six categories at least 16
-- Every new question keys a `strong` or `moderate` claim
-- No claim exceeds the ceiling QUIZ-165 set
-- This tier raises the per-category floor in
-  `domain/tests/software-testing-bank.test.ts` rather than leaving it to a later
-  ticket
-- `short-form-stats.mjs`, `question-friction.mjs` and the duplicate report from
-  QUIZ-167 are all clean
-- `npm run check:citations` passes, and `validate-ledger.mjs` passes
-- Every `c` was read against its own stem by hand, as a separate pass from the
-  gates
+**Round 1 keys the twenty claims that carry no question**, because the ledger
+warns about them and they are the freshest evidence in it.
+
+**Value alone:** every tier and every topic gets deeper at once, so a player at
+any rating and on any drafted topic meets fresh questions after this round. A
+single tier would only serve the players currently rated into it.
+
+**Acceptance Criteria, shared by all four rounds:**
+- Every new question keys a `strong` or `moderate` claim, except one listed under
+  `## Uncited by design` per QUIZ-164
+- No claim exceeds the ceiling QUIZ-165 set, unless it declares its facets
+- The four tiers stay within a tenth of each other, per QUIZ-166
+- The round ratchets the per-category floor in
+  `domain/tests/software-testing-bank.test.ts` to what it achieved
+- `short-form-stats.mjs`, including its near-duplicate report, and
+  `question-friction.mjs` are clean
+- `validate-ledger.mjs` and `npm run check:citations` pass
+- Questions are appended, never reordered, because references are `file#index`
+- Every `c` is read against its own stem by hand, separately from the gates
 
 ---
 
-### QUIZ-172 · Author the mid tier to a hundred
+### QUIZ-172 · Grow the bank, round 2 of four
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-171
-**Discovered by:** planning E16 on 2026-09-07
 
-`mid_tester.ts` from 30 to about 100, twelve a category, on QUIZ-171's criteria.
+About 70 more questions on QUIZ-171's criteria, taking the bank to roughly 261
+and every category to about 44.
 
-This tier carries the epic's one piece of inherited debt. Five of its original
-ten questions are test-double and test-level vocabulary, which the ledger calls
-"entry-tier material sitting in the mid tier", and none has a claim to key.
-QUIZ-164 decides whether they stay; this ticket is where that decision is
-carried out.
-
-**Value alone:** a player who has cleared the entry tier plays a fresh mid tier.
-
-**Acceptance Criteria:**
-- As QUIZ-171, for `mid_tester.ts`
-- QUIZ-164's decision is applied to the five vocabulary questions, and what was
-  done to them is recorded here
+**Value alone:** a second round of fresh questions at every tier and topic.
 
 ---
 
-### QUIZ-173 · Author the senior tier to a hundred
+### QUIZ-173 · Grow the bank, round 3 of four
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-172
-**Discovered by:** planning E16 on 2026-09-07
 
-`senior_tester.ts` from 30 to about 100, twelve a category, on QUIZ-171's
-criteria.
+About 70 more on QUIZ-171's criteria, taking the bank to roughly 331 and every
+category to about 55.
 
-**Value alone:** a player rated senior plays a fresh tier.
-
-**Acceptance Criteria:**
-- As QUIZ-171, for `senior_tester.ts`
+**Value alone:** a drafted topic reaches five sittings deep.
 
 ---
 
-### QUIZ-174 · Author the staff tier to a hundred
+### QUIZ-174 · Grow the bank, round 4 of four
 **Type:** Feature | **Priority:** P2
 **Depends on:** QUIZ-173
-**Discovered by:** planning E16 on 2026-09-07
 
-`staff_tester.ts` from 31 to about 100, twelve a category, on QUIZ-171's
-criteria. The last tier is where the bank reaches 400 and where the per-category
-floor reaches its final number.
+The last round, taking the bank to 400 and every category to about 67.
 
-**Value alone:** the top tier plays fresh, and the bank is 400.
-
-**Acceptance Criteria:**
-- As QUIZ-171, for `staff_tester.ts`
-- The bank totals about 400 and every category holds about 67
-- QUIZ-166's tier-balance test passes against the finished bank
+**Value alone:** the epic's target. Forty sittings without a repeat, and six on
+any drafted topic.
 
 ---
 
@@ -7378,10 +7369,10 @@ other ticket here.
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
-| QUIZ-171 | Author the junior tier to a hundred | E16 Bank Depth | P2 | No        |
-| QUIZ-172 | Author the mid tier to a hundred | E16 Bank Depth | P2 | No        |
-| QUIZ-173 | Author the senior tier to a hundred | E16 Bank Depth | P2 | No        |
-| QUIZ-174 | Author the staff tier to a hundred | E16 Bank Depth | P2 | No        |
+| QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |
