@@ -152,6 +152,289 @@ const staffTesterQuestions = [
             'Assigning one team to test all six leaves them answerable for code they cannot change, and merging the ' +
             'services is a large architectural change for a testing problem.'
     },
+    {
+        setup: 'You have budget to harden a fraction of a large codebase. You also have the last defect list.',
+        question: 'Which modules hold the next faults?',
+        a: 'The large modules',
+        b: 'The new modules',
+        c: 'The same modules',
+        e: 'The small modules',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Fault Distribution'],
+        explanation: 'Faults concentrate in a small minority of modules, and that concentration persists across test phases ' +
+            'and across releases, so last release names most of this release\'s risk. Module size does not predict ' +
+            'which modules they are, which is what makes targeting by size or by age the wrong instinct.'
+    },
+    {
+        setup: 'Your configuration space is too large to test exhaustively. The failures you see involve two or three settings.',
+        question: 'What does covering all pairs buy?',
+        a: 'Exhaustive coverage',
+        b: 'Nothing measurable',
+        c: 'Real fault detection',
+        e: 'Faster execution',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Pairwise Testing'],
+        explanation: 'Combinatorial testing covers every pair of settings, and then every triple, rather than every ' +
+            'combination. It detects real multi-factor faults in industrial systems and beats random testing where ' +
+            'failure rates are low, because random sampling rarely lands on a rare pair. It is a sample, so it is not ' +
+            'exhaustive.'
+    },
+    {
+        setup: 'A smell detector reports a backlog of two thousand instances across your suite.',
+        question: 'What is the right response?',
+        a: 'A cleanup sprint',
+        b: 'A tool removal',
+        c: 'A triage pass',
+        e: 'A build gate',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Most individual smell types have only a minimal effect on post-release defects, and the detection rules ' +
+            'are widely judged too strict, so a backlog is a list of candidates rather than a list of defects. Heuristic ' +
+            'detectors also misclassify most of what they report, so neither clearing the list nor gating on it is ' +
+            'justified.'
+    },
+    {
+        setup: 'The production code exercised by your smelliest tests is also your most defect-prone code.',
+        question: 'What can you conclude?',
+        a: 'A causal link',
+        b: 'A reverse link',
+        c: 'An untested link',
+        e: 'A false link',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Test code containing smells is more change-prone and defect-prone, and so is the production code it ' +
+            'exercises, but the studies are correlational. Smelly tests may be marking complex code rather than making ' +
+            'it worse. The association is measured repeatedly and holds, so the measure has not failed either.'
+    },
+    {
+        setup: 'You compare mocking adoption between open-source projects generally and Apache Java projects.',
+        question: 'What does that comparison show?',
+        a: 'Equal in both',
+        b: 'Lower in Apache',
+        c: 'Higher in Apache',
+        e: 'Unknown in Apache',
+        mmr: 400,
+        tags: ['Test Doubles & Isolation', 'Mocking'],
+        explanation: 'Mocking frameworks appear in roughly a quarter of open-source projects that have tests and in about ' +
+            'two thirds of Apache Java projects. Adoption is a property of the ecosystem rather than of testing in ' +
+            'general. Even where a framework is present, only a subset of any class\'s dependencies is ever replaced.'
+    },
+    {
+        setup: 'Your architecture group wants one rule for when a test may replace a dependency with a stand-in.',
+        question: 'What does measured practice draw the line on?',
+        a: 'Team preference',
+        b: 'Class size',
+        c: 'Architectural role',
+        e: 'Language support',
+        mmr: 400,
+        tags: ['Test Doubles & Isolation', 'Mocking'],
+        explanation: 'Developers mock by architectural role. Dependencies that make testing difficult, meaning ' +
+            'infrastructure and external services, are replaced, and classes that encapsulate a domain concept are ' +
+            'deliberately left real. The line is drawn on what the dependency is for, not on how big it is or on what ' +
+            'the language allows.'
+    },
+    {
+        setup: 'A mocked collaborator in a five-year-old test still encodes the call shape it had in its first week.',
+        question: 'What does that cost the team?',
+        a: 'Slower suites',
+        b: 'Lower coverage',
+        c: 'Blocked refactoring',
+        e: 'Weaker assertions',
+        mmr: 400,
+        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        explanation: 'A mock introduced with a test is kept for the whole life of that test, and it couples the test to how ' +
+            'the production code calls its collaborator. Every change to that call forces a test change, so the cost ' +
+            'lands on the refactoring rather than on the run. Mocks make suites faster, not slower.'
+    },
+    {
+        setup: 'A reviewer finds a stand-in object that returns a status the real service cannot return.',
+        question: 'What does that make the tests using it?',
+        a: 'Slower',
+        b: 'Stricter',
+        c: 'Meaningless',
+        e: 'Flakier',
+        mmr: 400,
+        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        explanation: 'A test double is code, and doubles are measured introducing both smells and outright mistakes into ' +
+            'test code. A double answering something the real dependency never answers turns every test that uses it ' +
+            'into a check of the double. Such a test passes reliably, which is why it is not flaky and not strict.'
+    },
+    {
+        setup: 'Your team mocks every collaborator by default, down to the value objects.',
+        question: 'What grows fastest?',
+        a: 'Coverage',
+        b: 'Runtime',
+        c: 'Coupling',
+        e: 'Assertions',
+        mmr: 400,
+        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        explanation: 'Every mock records how the production code calls something, so mocking by default multiplies the ' +
+            'points at which a test is tied to an implementation detail. Those mocks persist for the life of each test. ' +
+            'Runtime falls rather than grows, and neither coverage nor the number of assertions moves.'
+    },
+    {
+        setup: 'You must justify running mutation testing on every change at company scale.',
+        question: 'What did deploying it change?',
+        a: 'Coverage targets',
+        b: 'Build duration',
+        c: 'Developer behaviour',
+        e: 'Defect severity',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Deployed at scale with mutant filtering, mutation testing changed what developers did: they wrote more ' +
+            'tests and left fewer surviving mutants, and the survivors turned out to be coupled with real ' +
+            'high-priority faults. The evidence is one organisation with no comparison against not deploying it, so ' +
+            'the direction is firmer than the size.'
+    },
+    {
+        setup: 'You must choose between generated mutants and faults seeded by hand for a study of two test criteria.',
+        question: 'Which distorts the result more?',
+        a: 'Generated mutants',
+        b: 'Neither of them',
+        c: 'Hand-seeded faults',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Generated mutants are a defensible stand-in for real faults when test criteria are compared, because ' +
+            'their detection predicts the detection of real faults. Hand-seeded faults distort results more, since ' +
+            'somebody chose them. Neither is free of distortion, so the honest answer is a ranking rather than a ' +
+            'clean bill.'
+    },
+    {
+        setup: 'A vendor promises a threefold coverage rise from generated tests. Your metric is escaped defects.',
+        question: 'Which number actually moves?',
+        a: 'The escape rate',
+        b: 'The defect count',
+        c: 'The coverage number',
+        e: 'The review time',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'Automated unit test generation raises coverage dramatically, by up to three times, without increasing ' +
+            'the number of bugs testers actually find. Generated tests assert what the code already does, so they ' +
+            'record behaviour rather than judge it. The coverage gain is real and buys nothing on the metric that ' +
+            'matters here.'
+    },
+    {
+        setup: 'A tool ranks suites by how many mutants they kill. You want the metric that predicts that ranking.',
+        question: 'Which metric predicts mutation kills?',
+        a: 'Mutation score',
+        b: 'Branch coverage',
+        c: 'Statement coverage',
+        e: 'Suite runtime',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'The outcome variable decides which metric wins. Mutation score is the better predictor of real ' +
+            'fault-detection capability and statement coverage is the weakest there, but statement coverage is the ' +
+            'better predictor of how many mutants a suite kills. Mutation score cannot predict the ranking here ' +
+            'because it is the ranking.'
+    },
+    {
+        setup: 'You run a flakiness detector only over newly added and directly modified tests.',
+        question: 'What share does that miss?',
+        a: 'About one half',
+        b: 'About one third',
+        c: 'About one seventh',
+        e: 'About two thirds',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Most flaky tests are flaky from the moment they are added, so detectors aimed at new and modified ' +
+            'tests catch around 85% of them. The remaining seventh turn flaky later, through changes elsewhere, and ' +
+            'are invisible to that strategy. Catching them means periodically running the detector over the whole ' +
+            'suite.'
+    },
+    {
+        setup: 'Your organisation leaves a hundred flaky tests in place for a year.',
+        question: 'What is the measured cost?',
+        a: 'Longer builds',
+        b: 'Lower coverage',
+        c: 'Lost trust',
+        e: 'More defects',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'What the studies measure is trust: developers who meet flaky tests more often become more likely to ' +
+            'ignore genuine failures. Trust is self-reported in surveys and interviews, and no study measures the real ' +
+            'defects missed as a result, so the extra escaped defects are the plausible consequence rather than the ' +
+            'finding.'
+    },
+    {
+        setup: 'You have a hundred flaky tests and can fund twenty investigations.',
+        question: 'What should each investigation target?',
+        a: 'One test',
+        b: 'One suite',
+        c: 'One root cause',
+        e: 'One service',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Flaky failures cluster rather than occurring independently, and roughly 75% of flaky tests belong to a ' +
+            'group sharing a root cause, so one fix clears a group. The clusters are found statistically and the shared ' +
+            'cause is inferred from stack traces, so each cluster is a lead worth confirming rather than a certainty.'
+    },
+    {
+        setup: 'Two teams run the same TDD experiment on different tasks and report different quality results.',
+        question: 'What explains the difference?',
+        a: 'The developers',
+        b: 'The tooling',
+        c: 'The task',
+        e: 'The ordering',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'What is being built dominates the technique. In TDD experiments the task, and how finely the task ' +
+            'description is broken down, predict quality more strongly than the development approach does. That is why ' +
+            'two honest experiments on the same technique disagree, and why the ordering explains little on its own.'
+    },
+    {
+        setup: 'A TDD study recruits subjects who have never practised it before.',
+        question: 'Who do the results describe?',
+        a: 'Developers generally',
+        b: 'Expert practitioners',
+        c: 'Inexperienced subjects',
+        e: 'Future practitioners',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'Results from subjects inexperienced in TDD do not generalise to practitioners of it. Experts conform to ' +
+            'the cycle more closely, run shorter cycles and write higher-coverage tests, so they are doing a different ' +
+            'thing. The study is still valid evidence about beginners, which is what most of the literature samples.'
+    },
+    {
+        setup: 'A study uses students on a carefully scoped task, and the approach is new to students and professionals alike.',
+        question: 'What does that do to the results?',
+        a: 'Invalidates them',
+        b: 'Inflates them',
+        c: 'Leaves them usable',
+        e: 'Reverses them',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Student subjects are not automatically a threat to validity. Given a carefully scoped task on an ' +
+            'approach that is new to both groups, students and professionals produce comparable code quality. The ' +
+            'conditions carry the result, so the same design with an approach professionals already know would not ' +
+            'transfer.'
+    },
+    {
+        setup: 'Two teams build the same feature in small steps. One writes its tests first and the other writes them last.',
+        question: 'What predicts the quality difference?',
+        a: 'The ordering',
+        b: 'The team size',
+        c: 'The step size',
+        e: 'The tooling',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'The benefits attributed to TDD do not come from the test-first ordering. Granularity and uniformity of ' +
+            'the development steps predict quality and productivity, while the sequencing does not, so two teams ' +
+            'working in equally small steps end up in a similar place whichever order they write in.'
+    },
+    {
+        setup: 'You ask what TDD buys across the accumulated studies, in industry and in academia together.',
+        question: 'What is the measured effect?',
+        a: 'Large quality gain',
+        b: 'Large productivity gain',
+        c: 'Small quality gain',
+        e: 'Small productivity loss',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'Across the accumulated studies TDD has a small positive effect on external quality and little to no ' +
+            'effect on productivity. Both effects are larger in industry than in academia, and the quality gain grows ' +
+            'with task size, so a small average hides settings where the gain is worth having.'
+    },
 ];
 
 export default staffTesterQuestions;

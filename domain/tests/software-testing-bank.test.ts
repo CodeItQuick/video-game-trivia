@@ -49,3 +49,44 @@ describe('the Software Testing bank', () => {
         expect([...TESTING_CATEGORIES].filter(category => !used.has(category))).toEqual([]);
     });
 });
+
+/**
+ * QUIZ-160. A sitting asks ten questions and a drafted topic narrows the bank
+ * before the seen-question filter, so a category holding fewer than twenty is a
+ * category a returning player cannot draft twice. The floor is asserted here
+ * rather than left to the picker, because QUIZ-158 would hide the breakage by
+ * offering the category as unpickable instead of failing.
+ */
+describe('the floor under each Testing category', () => {
+    const QUESTIONS_PER_CATEGORY = 20;
+    const TIERS_PER_CATEGORY = 3;
+
+    const tiers = {
+        junior: juniorTesterQuestions,
+        mid: midTesterQuestions,
+        senior: seniorTesterQuestions,
+        staff: staffTesterQuestions,
+    };
+
+    const countIn = (questions: { tags: string[] }[], category: string): number =>
+        questions.filter(question => categoryOf(question) === category).length;
+
+    it('holds at least twenty questions in every category', () => {
+        const short = TESTING_CATEGORIES.filter(
+            category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
+        );
+
+        expect(short).toEqual([]);
+    });
+
+    it('places every category in at least three of the four tiers', () => {
+        // A category living in one tier is a category the random draw meets
+        // rarely, because the four tiers are drawn from independently.
+        const thin = TESTING_CATEGORIES.filter(
+            category => Object.values(tiers)
+                .filter(questions => countIn(questions, category) > 0).length < TIERS_PER_CATEGORY,
+        );
+
+        expect(thin).toEqual([]);
+    });
+});
