@@ -412,5 +412,240 @@ const juniorTesterQuestions = [
             'exists, so new and restructured tests are invisible to it. It is competitive rather than uniformly ' +
             'superior.'
     },
+    {
+        setup: 'Your team writes down the habits it believes make a good test. Someone checks them against the repositories.',
+        question: 'What did the check find?',
+        a: 'Firm support',
+        b: 'Partial support',
+        c: 'Absent support',
+        e: 'Reversed support',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Test Quality'],
+        explanation: 'A survey of 261 practitioners produced 29 hypotheses about what makes a test case good. When eight of ' +
+            'them were checked against open-source repositories, none found support. That does not make the habits bad ' +
+            'advice; it means nobody has shown they produce the outcome they promise, and belief is not evidence.'
+    },
+    {
+        setup: 'A tool flags the classes that are hardest to test. Your lead expects the bugs to be in them.',
+        question: 'What did measurement find?',
+        a: 'A strong link',
+        b: 'A weak link',
+        c: 'No link',
+        e: 'A reversed link',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Testability'],
+        explanation: 'Across 1,115 Java repositories, testability smells did not correlate with test smells or with suite ' +
+            'size, and no causal relationship with reported bugs was found. Developers expected otherwise, which is the ' +
+            'finding: the perspective is widely held and the data does not carry it.'
+    },
+    {
+        setup: 'You rename a class and its main attribute. You expect the tests to carry on unchanged.',
+        question: 'What is most likely to break?',
+        a: 'Nothing at all',
+        b: 'The build script',
+        c: 'The test suite',
+        e: 'The documentation',
+        mmr: 250,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Measured across 615,196 test cases, most refactoring operations seldom break tests, and renames are the ' +
+            'exception: renaming an attribute or a class has a markedly higher chance of breaking a suite. Adding a ' +
+            'parameter or changing a return type breaks fewer tests but takes the most lines to repair.'
+    },
+    {
+        setup: 'You refactor twenty methods. Your lead asks how many of them the existing regression tests actually cover.',
+        question: 'Roughly what share is covered?',
+        a: 'About four fifths',
+        b: 'About a half',
+        c: 'About a fifth',
+        e: 'Almost all',
+        mmr: 250,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Only about 22% of refactored methods and fields were covered by an existing regression test, so most ' +
+            'refactoring happens without a net. Refactorings were 8% of atomic changes yet touched 38% of the affected ' +
+            'tests, so they are a small share of the work and a large share of the test churn.'
+    },
+    {
+        setup: 'Your class talks to a message queue and also builds a Money object.',
+        question: 'Which one gets the stand-in?',
+        a: 'The Money object',
+        b: 'Both of them',
+        c: 'The message queue',
+        e: 'Neither of them',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Doubles'],
+        explanation: 'Developers replace by architectural role: infrastructure and external services are stood in for, and ' +
+            'classes carrying a domain concept are deliberately left real. A queue is slow and outside your process. A ' +
+            'Money object is fast, has no side effects, and replacing it removes the behaviour the test exists to check.'
+    },
+    {
+        setup: 'Your company wants mutation testing on a codebase of two billion lines.',
+        question: 'What makes that affordable?',
+        a: 'Faster machines',
+        b: 'Fewer tests',
+        c: 'Changed code only',
+        e: 'Weekly batches',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'What made it work at that scale was mutating only the code a review touched, filtering mutants ' +
+            'unlikely to interest a developer, and capping mutants per line. That produces orders of magnitude fewer ' +
+            'mutants. Buying hardware scales the cost with the codebase, and running less often only delays it.'
+    },
+    {
+        setup: 'A tool offers to pick the best mutation operators so you run fewer mutants.',
+        question: 'How does that compare with picking at random?',
+        a: 'Far better',
+        b: 'Clearly better',
+        c: 'Barely better',
+        e: 'Far worse',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'The theoretical ceiling for any selection strategy over random sampling is about 13%, and no strategy ' +
+            'evaluated, including operator selection and stratified sampling, exceeded 5%. Some performed worse than ' +
+            'random. Sampling mutants at random is a defensible default, and a strategy needs its own justification.'
+    },
+    {
+        setup: 'Your suite meets every structural coverage rule your safety standard demands.',
+        question: 'What can that suite still miss?',
+        a: 'Nothing serious',
+        b: 'Only rare paths',
+        c: 'Real faults',
+        e: 'Only slow code',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'A safety-critical C suite that already met its standard killed 82% of mutants, and 92% once equivalent ' +
+            'and duplicate mutants were discounted. Killing the survivors grew the suite by 18%. Meeting a structural ' +
+            'criterion says the code ran, and mutation testing found the checks that were missing behind it.'
+    },
+    {
+        setup: 'You rank your tests to guess which are flaky. You may sort on one property of the test itself.',
+        question: 'Which property should you sort on?',
+        a: 'Assertion count',
+        b: 'Author seniority',
+        c: 'Test size',
+        e: 'File location',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Of the nineteen factors practitioners name, test case size and test case simplicity are the two that ' +
+            'held up against the test artefacts, and average execution time correlates strongly elsewhere. Bigger tests ' +
+            'touch more that can vary. Who wrote a test and where it lives predict nothing measured.'
+    },
+    {
+        setup: 'A test seeds a random order id and asserts on the total. It fails about once a week.',
+        question: 'What should you control first?',
+        a: 'The thread count',
+        b: 'The network',
+        c: 'The random seed',
+        e: 'The machine',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'Ambient state is a flakiness cause in its own right, beside async wait and order dependency: a test ' +
+            'reading the clock, a randomness API or the environment is non-deterministic by construction. Randomness and ' +
+            'network APIs account for around 13% of Python flakiness, and fixing the seed makes the test answer the same ' +
+            'way every run.'
+    },
+    {
+        setup: 'A teammate closes a ticket saying the flaky test is fixed. You watch the test for a month.',
+        question: 'What most likely happened to its failure rate?',
+        a: 'It fell sharply',
+        b: 'It fell slightly',
+        c: 'It stayed put',
+        e: 'It rose sharply',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Changes developers describe as fixing a flaky test frequently do not reduce that test\'s failure ' +
+            'frequency at all, so the claim of a fix is not evidence of one. The only way to know is to measure the rate ' +
+            'before and after. Some fixes do work, which is why watching is worth the month.'
+    },
+    {
+        setup: 'Your team reviews a change and logs everything it found. Most items are not bugs.',
+        question: 'What are those other findings?',
+        a: 'Wasted effort',
+        b: 'Style opinions',
+        c: 'Evolvability defects',
+        e: 'Duplicate reports',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'About three quarters of what code review finds does not affect visible functionality. Those findings ' +
+            'make the code easier to understand and change, which is a benefit no execution-based technique can deliver ' +
+            'at all. Reviewers say defects are the point, and defects are the smaller half of what they produce.'
+    },
+    {
+        setup: 'You review 800 lines in one hour and find little. A colleague suggests a slower pace.',
+        question: 'What does the evidence recommend?',
+        a: 'Two thousand lines',
+        b: 'One thousand lines',
+        c: 'Two hundred lines',
+        e: 'Five thousand lines',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'Reading at 200 lines an hour or slower, a reviewer found nearly two thirds of design defects and more ' +
+            'than half of code defects, after controlling for the ability of the developer. Review rate is the process ' +
+            'variable that moved the result, so pace is not a matter of taste.'
+    },
+    {
+        setup: 'Two developers disagree about what makes code buggy. Each is certain and each cites their own work.',
+        question: 'Where does that certainty come from?',
+        a: 'Published research',
+        b: 'Team convention',
+        c: 'Personal experience',
+        e: 'Tooling defaults',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Developers hold strong beliefs about what drives quality and form them from personal experience rather ' +
+            'than from research, and the beliefs do not necessarily match the evidence in the very project they work on. ' +
+            'Practitioners also rate the beliefs of peers as more credible than empirical findings.'
+    },
+    {
+        setup: 'A belief about what makes code bug-prone held firmly on your last project. It does not hold here.',
+        question: 'What does that tell you?',
+        a: 'A wrong belief',
+        b: 'A different project',
+        c: 'Two real effects',
+        e: 'A failed measure',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Checked across 300,000 changes, most widely held beliefs about bug-proneness hold sporadically: a large ' +
+            'effect appears in one project or release and is absent in the next. The experience was real and so is its ' +
+            'absence here, which is why effects need reporting with their context rather than as rules.'
+    },
+    {
+        setup: 'Your build is red. You want to know what usually causes that, before you look.',
+        question: 'Which category leads?',
+        a: 'Compilation errors',
+        b: 'Dependency errors',
+        c: 'Test failures',
+        e: 'Checkout errors',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Across Java projects on a hosted CI service, test failures are the largest error category, reaching ' +
+            'over 80% of failures in some projects. The strongest predictor of the next result is the recent history: ' +
+            'for most projects more than half of failed builds directly follow another failed build.'
+    },
+    {
+        setup: 'Your team asks why the build breaks so often. Two answers come back, one technical and one social.',
+        question: 'What is the technical answer?',
+        a: 'Weak hardware',
+        b: 'Poor tooling',
+        c: 'Inadequate testing',
+        e: 'Large commits',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Surveyed CI users name inadequate testing as the most common technical reason a build breaks and lack ' +
+            'of time as the most common social one. The same survey found developers unsure whether a job failure ' +
+            'represents a real failure, and reported a false sense of confidence when test results are trusted blindly.'
+    },
+    {
+        setup: 'A job in your pipeline reports success. A teammate reruns it anyway.',
+        question: 'What are they checking for?',
+        a: 'A slow job',
+        b: 'A flaky job',
+        c: 'A silent failure',
+        e: 'A stale cache',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Across 142,387 industrial jobs, 11% of successful jobs were rerun, and a third of those reruns came ' +
+            'more than a day later. What they are looking for is a job marked successful that quietly skipped part of ' +
+            'its work, which comes from artifact errors, caching errors and ignored exit codes.'
+    },
 ];
 exports.default = juniorTesterQuestions;

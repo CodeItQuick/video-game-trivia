@@ -6981,8 +6981,27 @@ without stacking seven questions on one claim.
 ---
 
 ### QUIZ-171 · Grow the bank, round 1 of four
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-164, QUIZ-166, QUIZ-167, QUIZ-170, QUIZ-177
+
+**Shipped:** 2026-09-07. 71 new questions take the bank from 121 to 192, with
+all four tiers level at 48. Every category grew: Flakiness 29, Test Design 31,
+Coverage & Mutation 32, CI 32, Strategy 33, Test Isolation 35. The floor
+ratchets from 17 to 29.
+
+**All twenty uncovered claims are now keyed**, so the ledger warns about none.
+Ten folklore distractors are placed, including the four claims QUIZ-168 and
+QUIZ-170 harvested.
+
+**Two defects the gates could not catch, and what caught them.**
+`junior_tester.ts#34` shipped its correct answer in `a`: the claim says 22% of
+refactored methods carry a regression test, and `c` said "About four fifths".
+The hand read of every `c` against its stem found it, which is why that pass
+exists. And `generate-citations.mjs` refused the build because
+`staff_tester.ts#33` and `mid_tester.ts#37` both asked "What should you tell
+them?" byte for byte. QUIZ-167's report had correctly ignored that pair, because
+their setups differ and they test different claims; the two checks are
+complementary rather than redundant.
 
 **These four were re-sliced on 2026-09-07, before any of them started.** They
 were one ticket per tier file, taking junior to 100, then mid, and so on.
@@ -7369,7 +7388,7 @@ other ticket here.
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
-| QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | No        |

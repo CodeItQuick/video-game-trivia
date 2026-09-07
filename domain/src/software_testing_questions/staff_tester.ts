@@ -436,6 +436,227 @@ const staffTesterQuestions = [
             'choosing where to spend the discipline should spend it on the large work, which is the opposite of the ' +
             'usual advice to try it on something small first.'
     },
+    {
+        setup: 'You are asked to gate merges on a test smell detector. You check what the detector is worth first.',
+        question: 'What accuracy do the tools reach?',
+        a: 'Near perfect',
+        b: 'Eighty percent',
+        c: 'Fifty percent',
+        e: 'Wholly random',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Heuristic detectors misclassify over 70% of instances, and machine-learned detectors do not exceed an ' +
+            'average F-measure of about 51%. A gate built on that blocks real work half the time it fires and passes ' +
+            'real smells the rest, which is why these tools belong in advice rather than in a gate.'
+    },
+    {
+        setup: 'Leadership wants to target the classes a tool says are hardest to test, expecting fewer bugs.',
+        question: 'What should they expect?',
+        a: 'Expect fewer bugs',
+        b: 'Expect fewer smells',
+        c: 'Expect no change',
+        e: 'Expect faster tests',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Testability'],
+        explanation: 'Across 1,115 repositories, testability smells showed no causal relationship with reported bugs and no ' +
+            'correlation with test smells or suite size. Improving testability is defensible on its own terms, and ' +
+            'promising a defect reduction from it is promising something the measurement does not support.'
+    },
+    {
+        setup: 'Your organisation wants a standard defining a good test case, drawn from your best engineers.',
+        question: 'What must accompany that standard?',
+        a: 'Executive sponsorship',
+        b: 'Tool enforcement',
+        c: 'Outcome measurement',
+        e: 'Annual revision',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Quality'],
+        explanation: 'A standard built from practitioner belief is worth writing and is not self-justifying: when eight ' +
+            'belief-derived hypotheses about good test cases were checked against repositories, none found support. ' +
+            'Without measuring the outcome you cannot tell a standard that works from one everyone merely agrees with.'
+    },
+    {
+        setup: 'You choose which refactorings your tooling will automate. Test breakage is the cost you want to cut.',
+        question: 'Which operation should you automate first?',
+        a: 'Method extraction',
+        b: 'Field move',
+        c: 'Class rename',
+        e: 'Comment removal',
+        mmr: 400,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Renaming a class or an attribute breaks test suites markedly more often than other refactorings, so ' +
+            'that is where automation pays. IDE support does not eliminate the breakage, which is what makes this a ' +
+            'question of reducing a large cost rather than removing it.'
+    },
+    {
+        setup: 'You write a testing standard for an organisation split on whether to test non-public methods.',
+        question: 'What does the evidence let you assert?',
+        a: 'One correct practice',
+        b: 'No prevailing practice',
+        c: 'A genuine disagreement',
+        e: 'A tooling gap',
+        mmr: 400,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'About 28% of Java projects test non-public methods directly and developers are demonstrably ' +
+            'disunited, with experience correlating with the public-API view. A standard can pick a side and say why; ' +
+            'what it cannot honestly claim is that one side is the established practice.'
+    },
+    {
+        setup: 'You are budgeting test maintenance for a year of planned refactoring work.',
+        question: 'What should the budget assume?',
+        a: 'Proportional churn',
+        b: 'Negligible churn',
+        c: 'Outsized churn',
+        e: 'Zero churn',
+        mmr: 400,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Refactorings were 8% of atomic changes and touched 38% of the affected tests, and only 22% of ' +
+            'refactored methods had an existing regression test covering them. So the test work is far larger than the ' +
+            'change share suggests, and much of it is unprotected while it happens.'
+    },
+    {
+        setup: 'A vendor offers mutant selection that beats running every mutant. You must design the evaluation.',
+        question: 'What baseline do you demand?',
+        a: 'Their previous release',
+        b: 'Full mutation',
+        c: 'Random sampling',
+        e: 'Statement coverage',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Against full mutation any reduction looks good, which makes it the wrong baseline. Against random ' +
+            'sampling of the same size, the theoretical ceiling for improvement is about 13% and no evaluated strategy ' +
+            'exceeded 5%, with some doing worse. Random is the baseline that can actually fail a claim.'
+    },
+    {
+        setup: 'Your product meets a safety standard through structural coverage. A regulator asks what that guarantees.',
+        question: 'What does meeting it guarantee?',
+        a: 'Absent faults',
+        b: 'Rare faults',
+        c: 'Executed code',
+        e: 'Adequate checks',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'A structural criterion certifies that the code ran under test and nothing about what was checked. A ' +
+            'nuclear-industry suite meeting its standard still left mutants alive, and killing them grew the suite by ' +
+            '18%. The standard is a floor and it is routinely read as a ceiling.'
+    },
+    {
+        setup: 'You are setting a mutation score target for every team in a large organisation.',
+        question: 'What should replace the target?',
+        a: 'Complete adequacy',
+        b: 'Higher adequacy',
+        c: 'Productive mutants',
+        e: 'Lower adequacy',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Achieving mutation adequacy is neither practical nor desirable at scale, because a large share of ' +
+            'surviving mutants are redundant, equivalent or uninteresting. What worked across 1.9 million change sets ' +
+            'was surfacing productive mutants at review time, with no score to hit and no overhead worth measuring.'
+    },
+    {
+        setup: 'You have a year of flaky-test data and must pick one measurement to drive the programme.',
+        question: 'What should you measure?',
+        a: 'Failures per team',
+        b: 'Failures per release',
+        c: 'Failures per cause',
+        e: 'Failures per machine',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Roughly three quarters of flaky tests belong to a cluster sharing a root cause, so counting by cause ' +
+            'tells you how much one fix buys. Counting by team or release measures where the pain lands rather than what ' +
+            'removes it, and counting by machine chases a factor that did not correlate.'
+    },
+    {
+        setup: 'You must design detection for an organisation whose tests read clocks, random numbers and the environment.',
+        question: 'What should the detector do?',
+        a: 'Nightly reruns',
+        b: 'History ranking',
+        c: 'API perturbation',
+        e: 'Failure quarantine',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'Perturbing the non-deterministic APIs directly, within their specifications, finds more of these tests ' +
+            'and finds them faster than rerunning, which needed around 170 runs for confidence. History-based ranking ' +
+            'works on tests that have already failed, and quarantine removes the signal rather than the cause.'
+    },
+    {
+        setup: 'You can afford a flakiness detector over one slice of a very large suite, every day.',
+        question: 'Which slice earns the budget?',
+        a: 'The slowest tests',
+        b: 'The sampled tests',
+        c: 'The changed tests',
+        e: 'The newest tests',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Running detectors over newly added and directly modified tests catches around 85% of flaky tests, ' +
+            'because most are flaky in the commit that adds them. The other 15% turn flaky through unrelated changes and ' +
+            'need an occasional pass over everything, which is a different budget.'
+    },
+    {
+        setup: 'You set a review policy for an organisation. Reviewers currently take a thousand lines an hour.',
+        question: 'What should the policy cap?',
+        a: 'Reviewers per change',
+        b: 'Comments per review',
+        c: 'Lines per hour',
+        e: 'Days per review',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'Review rate is the process variable that moved defect removal after controlling for developer ' +
+            'ability: at 200 lines an hour or slower a reviewer found nearly two thirds of design defects and over half ' +
+            'of code defects. Capping the pace is what the evidence supports capping.'
+    },
+    {
+        setup: 'Leadership asks why review should survive when the test suite is strong.',
+        question: 'What is the argument that holds?',
+        a: 'More defects',
+        b: 'Replaced testing',
+        c: 'Different findings',
+        e: 'Auditor comfort',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'About three quarters of what review finds does not affect visible functionality, so a suite cannot ' +
+            'substitute for it: no execution-based technique detects that code will be hard to change. Review also ' +
+            'spreads knowledge across a team. Claiming it beats testing at finding defects is the weaker argument.'
+    },
+    {
+        setup: 'A study reports a large effect in three projects. You must decide whether to act on it here.',
+        question: 'What should you check first?',
+        a: 'The author affiliation',
+        b: 'The citation count',
+        c: 'Your own data',
+        e: 'The publication year',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Most widely held beliefs about bug-proneness hold sporadically: a large effect appears in one project ' +
+            'or release and is absent in the next, which is why an effect reported now may not be the effect you have. ' +
+            'The finding is worth testing against your own history before it becomes a policy.'
+    },
+    {
+        setup: 'Your pipeline is red often and you can fund one programme this year.',
+        question: 'Where does the evidence point?',
+        a: 'Faster machines',
+        b: 'Stricter reviews',
+        c: 'The test suite',
+        e: 'More parallelism',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Test failures are the largest category of build failure, reaching over 80% in some projects, and the ' +
+            'strongest predictor of the next build result is the recent history, so instability compounds. Hardware and ' +
+            'parallelism change how fast you learn the build is broken, not how often it is.'
+    },
+    {
+        setup: 'Your teams report high confidence in quality because the pipeline is green almost always.',
+        question: 'What does that confidence rest on?',
+        a: 'Measured coverage',
+        b: 'Defect history',
+        c: 'Untested assumption',
+        e: 'Reviewer judgment',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Surveyed CI users report a false sense of confidence when test results are trusted blindly, and are ' +
+            'often unsure whether a job failure represents a real failure at all. A green pipeline says the tests that ' +
+            'exist passed, and confidence in quality adds an assumption about what those tests cover.'
+    },
 ];
 
 export default staffTesterQuestions;

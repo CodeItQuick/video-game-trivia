@@ -65,12 +65,11 @@ describe('the Software Testing bank', () => {
  * offering the category as unpickable instead of failing.
  */
 describe('the floor under each Testing category', () => {
-    // QUIZ-177 moved three questions from Flakiness & Reliability into Test
-    // Isolation, which left Flakiness at 17 and dropped the floor from 20. The
-    // guard still holds what it exists to hold: a sitting asks ten, so every
-    // category can still fill one. QUIZ-171 onwards ratchets this back up as
-    // each tier is authored.
-    const QUESTIONS_PER_CATEGORY = 17;
+    // Ratcheted by each round of E16 to what that round actually achieved, so
+    // the depth bought cannot be quietly spent later. QUIZ-177 dropped it to 17
+    // when it moved three questions out of Flakiness; QUIZ-171 took the
+    // thinnest category to 29.
+    const QUESTIONS_PER_CATEGORY = 29;
     const TIERS_PER_CATEGORY = 3;
 
 

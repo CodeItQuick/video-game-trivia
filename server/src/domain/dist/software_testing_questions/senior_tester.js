@@ -421,5 +421,239 @@ const seniorTesterQuestions = [
             'no prior experience of the techniques, so this is about untested belief rather than about experts being ' +
             'wrong.'
     },
+    {
+        setup: 'You expect the classes your tool calls hard to test to also carry more smells and more tests.',
+        question: 'What did the data show?',
+        a: 'Both correlations',
+        b: 'Only the smells',
+        c: 'Neither correlation',
+        e: 'Only the count',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Testability'],
+        explanation: 'Testability smells did not correlate with test smells at class granularity, nor with test suite size, ' +
+            'and no causal relationship with reported bugs was found. The measurement spanned 1,115 Java repositories ' +
+            'and 46 million lines, so the absence is well powered rather than a null from a small sample.'
+    },
+    {
+        setup: 'Faults clustered in a tenth of your modules last release. You want to know if that holds next release.',
+        question: 'What happens to the concentration?',
+        a: 'It disperses',
+        b: 'It inverts',
+        c: 'It persists',
+        e: 'It halves',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Fault Distribution'],
+        explanation: 'Fault concentration persists across test phases and across releases, which is what makes it worth ' +
+            'planning against rather than merely observing. Module size does not identify which modules they are, so the ' +
+            'previous defect list carries information no structural metric does.'
+    },
+    {
+        setup: 'A checklist of good test-case characteristics is offered to your team. It was built from a practitioner survey.',
+        question: 'What does that origin make it?',
+        a: 'Validated guidance',
+        b: 'Measured practice',
+        c: 'Recorded belief',
+        e: 'Vendor marketing',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Test Quality'],
+        explanation: 'The 29 characteristics came from interviewing 21 practitioners and surveying 261 more, so they record ' +
+            'what experienced people believe. When eight were later checked against repositories, none found support. ' +
+            'Recorded belief is worth having and is not the same thing as evidence.'
+    },
+    {
+        setup: 'Two developers argue about testing non-public methods directly. One has fifteen years and one has two.',
+        question: 'Which view does experience track?',
+        a: 'Testing internals',
+        b: 'Neither view',
+        c: 'The public API',
+        e: 'Deleting the test',
+        mmr: 350,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Developers are genuinely split, and those favouring the public API tend to be the more experienced. ' +
+            'They read the need to reach past it as a signal of poor design, while those testing non-public methods ' +
+            'directly worry about untested complexity and overly intricate tests. Both concerns are real.'
+    },
+    {
+        setup: 'You audit the failing tests in your history and ask how many involved a behaviour-preserving change.',
+        question: 'Roughly what share?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'About half',
+        e: 'Almost all',
+        mmr: 350,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Refactorings were involved in almost half of the failing test cases studied, while making up only 8% ' +
+            'of atomic changes. A change that preserves behaviour by definition should not fail a test that checks ' +
+            'behaviour, so that share is a measure of how much the suite checks structure instead.'
+    },
+    {
+        setup: 'Your architecture group wants to know how much of a class is typically replaced by stand-ins.',
+        question: 'How much is mocked?',
+        a: 'Every dependency',
+        b: 'Most dependencies',
+        c: 'A few dependencies',
+        e: 'No dependencies',
+        mmr: 350,
+        tags: ['Test Isolation', 'Mocking'],
+        explanation: 'Even in projects that use a mocking framework, only a subset of any class\'s dependencies is ever ' +
+            'replaced. Frameworks appear in roughly a quarter of open-source projects with tests and about two thirds of ' +
+            'Apache Java projects, so both the adoption and the depth of use are partial.'
+    },
+    {
+        setup: 'Your mutation report is full of mutants nobody acts on. Your lead asks what they cost.',
+        question: 'What do unproductive mutants cost?',
+        a: 'Only machine time',
+        b: 'Nothing measurable',
+        c: 'Developer attention',
+        e: 'Test coverage',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'The expensive resource is the developer looking at a mutant that is redundant, equivalent or simply ' +
+            'uninteresting. With those filtered out, mutation testing added no significant overhead across 1.9 million ' +
+            'change sets, which is why the industrial conclusion is that mutation adequacy is not worth reaching.'
+    },
+    {
+        setup: 'A vendor claims their operator selection cuts your mutants by 80% with no loss of effectiveness.',
+        question: 'What is the right comparison?',
+        a: 'Full mutation',
+        b: 'Zero mutation',
+        c: 'Random sampling',
+        e: 'Line coverage',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Any reduction strategy has to beat sampling the same number of mutants at random, and the ceiling for ' +
+            'doing so is about 13%. No evaluated strategy exceeded 5%, and several performed worse than random. Compared ' +
+            'against running everything, any reduction looks impressive and says nothing.'
+    },
+    {
+        setup: 'You want mutation results a developer will act on, and your codebase is far too large to mutate whole.',
+        question: 'What do you mutate?',
+        a: 'The oldest code',
+        b: 'The hottest code',
+        c: 'The changed code',
+        e: 'The sampled code',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutating only what a code review touches puts the mutant in front of the person who just wrote the ' +
+            'code and still has it in mind, which is what makes it actionable rather than a backlog item. It also makes ' +
+            'the work proportional to the change rather than to the codebase.'
+    },
+    {
+        setup: 'You must find the tests in your suite that depend on the clock or on randomness.',
+        question: 'What beats rerunning them?',
+        a: 'More reruns',
+        b: 'Longer timeouts',
+        c: 'Perturbing APIs',
+        e: 'Static typing',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'Controlling the non-deterministic APIs directly, by perturbing what system time and randomness return ' +
+            'while staying within their specifications, detects more of these tests and detects them more efficiently ' +
+            'than rerunning. Reruns are expensive: reaching high confidence took around 170 of them on average.'
+    },
+    {
+        setup: 'You have one budget and two theories: the machines are overloaded, or the tests are too big.',
+        question: 'Which theory did measurement support?',
+        a: 'The machines',
+        b: 'Both equally',
+        c: 'The tests',
+        e: 'Neither theory',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Average test execution time correlates most strongly with flakiness rate, and test size and simplicity ' +
+            'are the perceived factors that held up against the artefacts. Infrastructure load was measured and did not ' +
+            'correlate, though that null comes from one product with its own capacity headroom.'
+    },
+    {
+        setup: 'A team reports twelve flaky tests fixed this quarter. You have the failure rates before and after.',
+        question: 'What should you check?',
+        a: 'The commit messages',
+        b: 'The review comments',
+        c: 'The rate change',
+        e: 'The test names',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Changes described as fixing a flaky test frequently do not reduce that test\'s failure frequency, so ' +
+            'the claim and the outcome come apart. The rate before and against the rate after is the only thing that ' +
+            'settles it, and it is available whenever the reruns were recorded.'
+    },
+    {
+        setup: 'You show a developer evidence that contradicts a belief they hold about their own project.',
+        question: 'What usually formed that belief?',
+        a: 'Prior studies',
+        b: 'Team standards',
+        c: 'Personal experience',
+        e: 'Tool defaults',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Beliefs are formed primarily from personal experience rather than from research findings, they vary ' +
+            'by project, and they do not necessarily correspond to the evidence within the project the developer works ' +
+            'on. Practitioners also find the beliefs of peers more credible than published results.'
+    },
+    {
+        setup: 'You look for the evidence base behind the benefits and limits of test automation.',
+        question: 'How large is that base?',
+        a: 'Hundreds of papers',
+        b: 'Thousands of papers',
+        c: 'Dozens of papers',
+        e: 'Millions of papers',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'A systematic review found only 25 papers offering evidence either way, which is thin for a practice ' +
+            'this widely adopted. Benefits were reported from experiments and case studies while limitations came from ' +
+            'experience reports, which is what publication bias for positive results looks like in a field.'
+    },
+    {
+        setup: 'Your performance tests are built from blog posts and habit. You want a check against known mistakes.',
+        question: 'What does the literature give you?',
+        a: 'A validated method',
+        b: 'A tool comparison',
+        c: 'A bad-practice taxonomy',
+        e: 'A benchmark suite',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Performance Testing'],
+        explanation: 'The first systematic investigation of the area produced a taxonomy of 29 recurring bad practices in ' +
+            'performance testing, from 415 practitioner sources validated by a survey and interviews. It is a list of ' +
+            'what goes wrong rather than a prescribed method, which is the honest state of that knowledge.'
+    },
+    {
+        setup: 'Your pipeline fails on nearly half its builds. A consultant recommends batching commits to save money.',
+        question: 'What will batching buy you?',
+        a: 'Half the executions',
+        b: 'A third fewer',
+        c: 'Almost no saving',
+        e: 'No saving',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'The saving from batching is strongly inverse to the failure rate, because every failure triggers a ' +
+            'bisection that spends the executions the batch saved. Projects failing fewer than 40% of builds gain, and ' +
+            'the gains are large at low failure rates. Yours is above the line where it pays.'
+    },
+    {
+        setup: 'A build fails and it is nobody in particular. You classify a sample of such failures.',
+        question: 'What is the largest known category?',
+        a: 'Compiler versions',
+        b: 'Machine capacity',
+        c: 'Test failures',
+        e: 'Dependency drift',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Unrelated test failures account for about a fifth of the cases where developers judge a legitimate ' +
+            'build failure to be unrelated to their push. The category matters because deciding relatedness costs a ' +
+            'median of four hours, which is spent before any fix is attempted.'
+    },
+    {
+        setup: 'A job in your pipeline is green and did not do its work. You look for the mechanism.',
+        question: 'Which mechanism is most common?',
+        a: 'Runner crashes',
+        b: 'Job cancellations',
+        c: 'Ignored exit codes',
+        e: 'Missing reports',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Silent failures, where a job reports success without completing its tasks, come chiefly from artifact ' +
+            'operation errors, caching errors and ignored exit codes. A crash or a cancellation is loud and shows up as ' +
+            'a failure, which is precisely why neither produces the illusion of success.'
+    },
 ];
 exports.default = seniorTesterQuestions;

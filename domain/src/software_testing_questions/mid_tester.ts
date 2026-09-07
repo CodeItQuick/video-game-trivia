@@ -411,6 +411,240 @@ const midTesterQuestions = [
             'flaky. A further 26% of the non-flaky failures come from broken or obsolete tests. Flakiness is a large ' +
             'minority of the noise rather than the whole of it, and most red builds still mean something.'
     },
+    {
+        setup: 'You can harden a tenth of a large codebase. A teammate proposes starting with the biggest modules.',
+        question: 'What does size predict?',
+        a: 'Fault count',
+        b: 'Fault severity',
+        c: 'Nothing useful',
+        e: 'Fault clustering',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Fault Distribution'],
+        explanation: 'Faults concentrate in a small minority of modules and that concentration persists across test phases ' +
+            'and releases, so the previous defect list is a better guide than any structural property. Module size does ' +
+            'not predict which modules they are, which is what makes the biggest-first instinct expensive.'
+    },
+    {
+        setup: 'Your detector reports a test smell. You must decide what that report entitles you to conclude.',
+        question: 'What is the report worth?',
+        a: 'A confirmed defect',
+        b: 'A blocking finding',
+        c: 'A candidate',
+        e: 'A false positive',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Heuristic detectors misclassify over 70% of the instances they report, and machine-learned ones do not ' +
+            'exceed an average F-measure of about 51%. So a report is neither a finding nor noise. Treating it as ' +
+            'confirmed builds work on a coin flip, and dismissing it throws away the half that is real.'
+    },
+    {
+        setup: 'You compare random inputs against splitting the range into equivalence groups, on the same faults.',
+        question: 'How many random cases match the groups?',
+        a: 'About eighty',
+        b: 'About eight hundred',
+        c: 'About eight',
+        e: 'About eighty thousand',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Edge Cases'],
+        explanation: 'Random testing needed roughly eight cases to match what equivalence partitioning found, and roughly ' +
+            'fifty thousand to match boundary value analysis. So the gap between random and group-based selection is ' +
+            'small, and the gap between random and boundary selection is four orders of magnitude.'
+    },
+    {
+        setup: 'Four refactorings are on the table. You want the one that will cost the most lines of test repair.',
+        question: 'Which one costs most to repair?',
+        a: 'A class rename',
+        b: 'A method extraction',
+        c: 'A parameter addition',
+        e: 'A field move',
+        mmr: 300,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Renames break more test suites, but adding a parameter or changing a return type demands the most ' +
+            'additional lines to fix the tests they break. Modern IDEs automate both and still cannot always avoid the ' +
+            'break, so the cost lands on a human either way.'
+    },
+    {
+        setup: 'Refactorings are a small fraction of the changes in your history. You measure their share of test churn.',
+        question: 'What is that share?',
+        a: 'Smaller still',
+        b: 'Slightly larger',
+        c: 'Far larger',
+        e: 'Barely measurable',
+        mmr: 300,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Refactorings were 8% of atomic changes yet touched 38% of the affected tests and were involved in ' +
+            'almost half of the failing test cases. A change that by definition preserves behaviour is where a ' +
+            'disproportionate share of test maintenance goes, which is the cost of tests bound to structure.'
+    },
+    {
+        setup: 'A teammate says nobody writes tests against non-public methods, because everyone tests the public API.',
+        question: 'What share of projects do otherwise?',
+        a: 'About one fiftieth',
+        b: 'About one tenth',
+        c: 'About one quarter',
+        e: 'About four fifths',
+        mmr: 300,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'About 28% of Java projects contain tests that call non-public methods directly. Developers are split ' +
+            'on whether that is acceptable, with the more experienced tending to favour the public API and to read the ' +
+            'need to break that rule as a signal of poor design.'
+    },
+    {
+        setup: 'Your mutation score sits at 71%. Your lead wants a plan to reach 100%.',
+        question: 'What should you tell them?',
+        a: 'More sprints',
+        b: 'Better tooling',
+        c: 'Diminishing returns',
+        e: 'Different operators',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'At industrial scale mutation adequacy is neither practical nor desirable: a large share of surviving ' +
+            'mutants are redundant, equivalent or simply uninteresting, and chasing them spends real effort on nothing. ' +
+            'With unproductive mutants filtered out, mutation testing added no significant overhead to development.'
+    },
+    {
+        setup: 'Your mutation tool floods every review with mutants and developers start ignoring it.',
+        question: 'What makes the report actionable?',
+        a: 'More operators',
+        b: 'Higher thresholds',
+        c: 'Filtered mutants',
+        e: 'Nightly runs',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Filtering out mutants unlikely to interest a developer, and capping how many appear per line and per ' +
+            'review, is what made mutation testing usable across a two-billion-line codebase. Adding operators makes the ' +
+            'flood worse, and moving it to the night removes it from the moment a developer can act on it.'
+    },
+    {
+        setup: 'Your suite kills 82% of mutants. Someone removes the equivalent and duplicate ones and measures again.',
+        question: 'What happens to the score?',
+        a: 'It falls',
+        b: 'It holds',
+        c: 'It rises',
+        e: 'It doubles',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Equivalent and duplicate mutants cannot be killed or are killed twice, so they drag the score down and ' +
+            'misrepresent the suite. Applying trivial compiler equivalence moved one safety-critical suite from 82% to ' +
+            '92% without a single new test. The suite did not improve; the measurement stopped lying.'
+    },
+    {
+        setup: 'You must make a test that reads the wall clock give the same answer on every run.',
+        question: 'What do you hand it?',
+        a: 'A longer timeout',
+        b: 'A retry wrapper',
+        c: 'A fixed clock',
+        e: 'A faster machine',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'Ambient state, meaning the clock, randomness APIs and the environment, is a flakiness cause in its own ' +
+            'right, and controlling those APIs detects and fixes such tests far more cheaply than rerunning. Timeouts and ' +
+            'retries hide a result that depends on when it ran without making it depend on anything else.'
+    },
+    {
+        setup: 'Practitioners named nineteen factors they believe drive flakiness. Two survived checking against the tests.',
+        question: 'Which two survived?',
+        a: 'Load and hardware',
+        b: 'Age and authorship',
+        c: 'Size and simplicity',
+        e: 'Language and framework',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Of nineteen perceived factors, test case size and test case simplicity had a strong effect on the test ' +
+            'artefacts. Infrastructure load was measured separately and did not correlate with the flakiness rate, which ' +
+            'is the belief practitioners most often name and the one the data does not carry.'
+    },
+    {
+        setup: 'A test in your suite was added two years ago and turned flaky last month.',
+        question: 'How common is that story?',
+        a: 'The usual case',
+        b: 'The even split',
+        c: 'The minority case',
+        e: 'The unheard case',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'About 75% of flaky tests are flaky in the commit that adds them, and the figure reaches 85% once ' +
+            'directly modified tests are included. The remaining share turn flaky later through changes elsewhere, so ' +
+            'this story is real, uncommon, and invisible to a detector aimed only at new tests.'
+    },
+    {
+        setup: 'A vendor cites studies showing large benefits from test automation. You ask where the limitations were reported.',
+        question: 'Where do the limitations come from?',
+        a: 'Controlled experiments',
+        b: 'Case studies',
+        c: 'Experience reports',
+        e: 'Nowhere at all',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'A systematic review found only 25 papers offering evidence either way. Benefits came from experiments ' +
+            'and case studies while limitations came from experience reports, which is publication bias for positive ' +
+            'results. The asymmetry is in the evidence base rather than in automation itself.'
+    },
+    {
+        setup: 'Your team writes its first performance tests. Someone asks what usually goes wrong with them.',
+        question: 'What does the evidence offer?',
+        a: 'Rare pitfalls',
+        b: 'Unknown pitfalls',
+        c: 'Catalogued pitfalls',
+        e: 'Solved pitfalls',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Performance Testing'],
+        explanation: 'A review of 415 practitioner sources plus a survey and interviews produced an empirically grounded ' +
+            'taxonomy of 29 bad practices in performance testing, spanning design, implementation and execution. The ' +
+            'field has documented mistakes rather than a validated method, so the useful knowledge is what to avoid.'
+    },
+    {
+        setup: 'Your team drops code review because the tests already catch the defects.',
+        question: 'What does that decision lose?',
+        a: 'Faster releases',
+        b: 'Higher coverage',
+        c: 'Evolvability findings',
+        e: 'Nothing measurable',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'Around three quarters of what review finds does not affect visible functionality, and no ' +
+            'execution-based technique can find those at all: a test cannot tell you the code will be hard to change. ' +
+            'Review also carries knowledge across a team, which the studies report as a benefit reviewers underrate.'
+    },
+    {
+        setup: 'Your CI runs the suite on every single commit and the bill is climbing.',
+        question: 'What halves the executions?',
+        a: 'Fewer tests',
+        b: 'Nightly runs',
+        c: 'Batched commits',
+        e: 'Bigger machines',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Testing four commits together and bisecting only on failure cuts executions by about 48% with no ' +
+            'change to what is run or its order, and any project failing fewer than 40% of its builds gains. The saving ' +
+            'is strongly inverse to the failure rate, so a project that fails constantly gains nothing.'
+    },
+    {
+        setup: 'Your build fails and the failure is real. You still do not know whether your push caused it.',
+        question: 'How long does deciding take?',
+        a: 'Under a minute',
+        b: 'About an hour',
+        c: 'About four hours',
+        e: 'About a week',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Developers invest a median of about four hours deciding whether a legitimate build failure relates to ' +
+            'their own change, and unrelated test failures account for a fifth of the cases where it does not. The cost ' +
+            'is the attribution rather than the fix, which is what makes concurrent builds expensive.'
+    },
+    {
+        setup: 'Your build failed yesterday and failed again today. You want to know if that is a coincidence.',
+        question: 'What predicts the next result best?',
+        a: 'The team size',
+        b: 'The change size',
+        c: 'The build history',
+        e: 'The clock time',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Across every project studied, the strongest influence on a build result is the stability of the recent ' +
+            'build history: for most projects more than half of failed builds directly follow another failure, reaching ' +
+            '80% in some. Process metrics mattered in some projects; history mattered in all of them.'
+    },
 ];
 
 export default midTesterQuestions;

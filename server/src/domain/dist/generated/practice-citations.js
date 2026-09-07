@@ -70,6 +70,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How common is that story?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "How did behaviour change compare?": [
         {
             "area": "security",
@@ -261,6 +280,42 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How does that compare with picking at random?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "How far apart was throughput?": [
         {
             "area": "system_design",
@@ -302,6 +357,44 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
                     "authors": "Qingzhu Gao et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "How large is that base?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-75",
+            "claim": "The evidence base for test automation's benefits is thinner and more biased than its adoption suggests: benefits are reported from experiments and case studies while limitations come from experience reports, which is publication bias for positive results",
+            "grade": "moderate",
+            "boundary": "A 2012 systematic review found only 25 papers offering evidence either way, so the imbalance is over a small base",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+                    "url": "https://consensus.app/papers/details/50de02d2d9e55424a3cd6c578ba30d6b/?utm_source=claude_desktop",
+                    "authors": "D. Rafi et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "How long does deciding take?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -513,6 +606,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How many random cases match the groups?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-67",
+            "claim": "Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis",
+            "grade": "moderate",
+            "boundary": "One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "An empirical analysis of equivalence partitioning, boundary value analysis and random testing",
+                    "url": "https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop",
+                    "authors": "S. Reid",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
     "How many real vulnerabilities do scanners miss?": [
         {
             "area": "security",
@@ -628,6 +740,32 @@ exports.citationsByStem = {
                     "title": "An eye tracking study assessing source code readability rules for program comprehension",
                     "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
                     "authors": "Kang-il Park et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much is mocked?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
                     "year": 2024
                 }
             ]
@@ -749,6 +887,70 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop",
                     "authors": "S. Reid",
                     "year": 1997
+                }
+            ]
+        }
+    ],
+    "Roughly what share is covered?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Roughly what share?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What accuracy do the tools reach?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -890,6 +1092,175 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What are they checking for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-95",
+            "claim": "A build that passes means the change is safe to ship",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What are those other findings?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What baseline do you demand?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What beats rerunning them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What can an alternative library save?": [
         {
             "area": "dsa",
@@ -905,6 +1276,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9ba440d6d90e57e2945604ed57d59a89/?utm_source=claude_desktop",
                     "authors": "D. Costa et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What can that suite still miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -1402,6 +1792,42 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did measurement find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did measurement of real developers show?": [
         {
             "area": "software_testing",
@@ -1485,6 +1911,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the check find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What did the controlled comparison find?": [
         {
             "area": "software_testing",
@@ -1500,6 +1952,42 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3491c3e7d3b5512cba40221f9a9d838e/?utm_source=claude_desktop",
                     "authors": "Juha Itkonen et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "What did the data show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -2175,6 +2663,84 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do unproductive mutants cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do you hand it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do you mutate?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What do you need to know first?": [
         {
             "area": "software_testing",
@@ -2616,6 +3182,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does meeting it guarantee?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does modular maintenance shift?": [
         {
             "area": "system_design",
@@ -2791,6 +3376,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does size predict?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-74",
+            "claim": "Larger files are the defect-prone ones, so file size is where to aim quality effort",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Perceptions, Expectations, and Challenges in Defect Prediction",
+                    "url": "https://consensus.app/papers/details/2f08f7bd3e3f5d0d8dd68eae09bd39e0/?utm_source=claude_desktop",
+                    "authors": "Zhiyuan Wan et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does sustained refactoring do?": [
         {
             "area": "code_quality",
@@ -2902,6 +3530,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that confidence rest on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-95",
+            "claim": "A build that passes means the change is safe to ship",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does that cost the team?": [
         {
             "area": "agile",
@@ -2943,6 +3614,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does that decision lose?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -3107,6 +3828,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that origin make it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What does that pairing show?": [
         {
             "area": "software_testing",
@@ -3205,6 +3952,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that tell you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -3487,6 +4253,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the evidence let you assert?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the evidence offer?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-79",
+            "claim": "Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test",
+            "grade": "moderate",
+            "boundary": "Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation",
+                    "url": "https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop",
+                    "authors": "S. Di Meglio et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the evidence predict?": [
         {
             "area": "software_testing",
@@ -3509,6 +4313,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6204cedf3e765a0799167c805f946535/?utm_source=claude_desktop",
                     "authors": "P. Frankl et al.",
                     "year": 1998
+                }
+            ]
+        }
+    ],
+    "What does the evidence recommend?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-73",
+            "claim": "Review effectiveness is governed by the rate at which code is read: at 200 lines an hour or slower a reviewer finds nearly two thirds of design defects and more than half of code defects",
+            "grade": "moderate",
+            "boundary": "Personal Software Process data, so individual review rather than a group inspection meeting; controlled for developer ability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "The Impact of Design and Code Reviews on Software Quality: An Empirical Study Based on PSP Data",
+                    "url": "https://consensus.app/papers/details/1a456709afe9555191f76ae1dca7a75e/?utm_source=claude_desktop",
+                    "authors": "C. Kemerer et al.",
+                    "year": 2009
                 }
             ]
         }
@@ -3724,6 +4547,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/90586de618845bc287c458ab02b889b2/?utm_source=claude_desktop",
                     "authors": "Qingzhu Gao et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the literature give you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-79",
+            "claim": "Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test",
+            "grade": "moderate",
+            "boundary": "Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation",
+                    "url": "https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop",
+                    "authors": "S. Di Meglio et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -4271,6 +5113,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What halves the executions?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What happened when those smells were refactored?": [
         {
             "area": "software_testing",
@@ -4460,6 +5321,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What happens to the concentration?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What happens to the cost?": [
         {
             "area": "system_design",
@@ -4482,6 +5369,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
                     "authors": "Saulo Ferreira et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What happens to the score?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -4721,6 +5627,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is most likely to break?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is that share?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What is that test bound to?": [
         {
             "area": "software_testing",
@@ -4760,6 +5704,56 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
                     "authors": "Yutaro Kashiwa et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the argument that holds?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -4821,6 +5815,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the largest known category?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -4934,6 +5947,68 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the report worth?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the right comparison?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -5110,6 +6185,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is the technical answer?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What is the underlying issue?": [
         {
             "area": "software_testing",
@@ -5235,6 +6329,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What makes that affordable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What makes that comparison unsafe?": [
         {
             "area": "software_testing",
@@ -5257,6 +6370,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
                     "authors": "J. Andrews et al.",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "What makes the report actionable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -5406,6 +6538,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What most likely happened to its failure rate?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What most predicts transformation success?": [
         {
             "area": "agile",
@@ -5421,6 +6572,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/09caf9809b345639a8d4ff80e269746e/?utm_source=claude_desktop",
                     "authors": "Kim-Karol Dikert et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What must accompany that standard?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -5504,6 +6681,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
                     "authors": "J. Hunter et al.",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "What predicts the next result best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -5933,6 +7129,49 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What share of projects do otherwise?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-85",
+            "claim": "Renaming a private helper cannot break a test, because tests exercise behaviour through the public API",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What share of the failures are flaky?": [
         {
             "area": "software_testing",
@@ -6030,6 +7269,177 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What should replace the target?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should the budget assume?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What should the detector do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should the policy cap?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-73",
+            "claim": "Review effectiveness is governed by the rate at which code is read: at 200 lines an hour or slower a reviewer finds nearly two thirds of design defects and more than half of code defects",
+            "grade": "moderate",
+            "boundary": "Personal Software Process data, so individual review rather than a group inspection meeting; controlled for developer ability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "The Impact of Design and Code Reviews on Software Quality: An Empirical Study Based on PSP Data",
+                    "url": "https://consensus.app/papers/details/1a456709afe9555191f76ae1dca7a75e/?utm_source=claude_desktop",
+                    "authors": "C. Kemerer et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What should they expect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should you check first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you check?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What should you compare instead?": [
         {
             "area": "code_quality",
@@ -6045,6 +7455,65 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/58ad0b8b4b1f5d51add1f85feac20ce7/?utm_source=claude_desktop",
                     "authors": "A. Yamashita et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What should you control first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should you measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -6071,6 +7540,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/dc373f1e3277552188deb9c4ee1b1043/?utm_source=claude_desktop",
                     "authors": "Georg-Daniel Schwarz et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you tell them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -6195,6 +7683,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What usually formed that belief?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-69",
+            "claim": "Developers hold strong beliefs about what drives software quality, form them from personal experience rather than from research, and those beliefs do not necessarily match the evidence in the very project they work on",
+            "grade": "strong",
+            "boundary": "Microsoft developers plus a tool-evaluation survey; belief is self-reported and the projects are the ones the believers worked on, which is the point rather than a limitation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Belief & Evidence in Empirical Software Engineering",
+                    "url": "https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop",
+                    "authors": "Premkumar T. Devanbu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 121,
+                    "title": "Practitioner Evaluations on Software Testing Tools",
+                    "url": "https://consensus.app/papers/details/e70364cb46d055a8ad041510560c270c/?utm_source=claude_desktop",
+                    "authors": "Päivi Raulamo-Jurvanen et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What varies most between the two?": [
         {
             "area": "code_quality",
@@ -6248,6 +7762,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6ab7bfea9d445e46a814c51dfd9e70e7/?utm_source=claude_desktop",
                     "authors": "Julia Prümmer et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What will batching buy you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -6470,6 +8003,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "Where do the limitations come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-75",
+            "claim": "The evidence base for test automation's benefits is thinner and more biased than its adoption suggests: benefits are reported from experiments and case studies while limitations come from experience reports, which is publication bias for positive results",
+            "grade": "moderate",
+            "boundary": "A 2012 systematic review found only 25 papers offering evidence either way, so the imbalance is over a small base",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+                    "url": "https://consensus.app/papers/details/50de02d2d9e55424a3cd6c578ba30d6b/?utm_source=claude_desktop",
+                    "authors": "D. Rafi et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "Where do those traces stop?": [
         {
             "area": "software_testing",
@@ -6575,6 +8127,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2ac266a09c515457ade3405a67d8a294/?utm_source=claude_desktop",
                     "authors": "Anh-Duy Tran et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does that certainty come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-69",
+            "claim": "Developers hold strong beliefs about what drives software quality, form them from personal experience rather than from research, and those beliefs do not necessarily match the evidence in the very project they work on",
+            "grade": "strong",
+            "boundary": "Microsoft developers plus a tool-evaluation survey; belief is self-reported and the projects are the ones the believers worked on, which is the point rather than a limitation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Belief & Evidence in Empirical Software Engineering",
+                    "url": "https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop",
+                    "authors": "Premkumar T. Devanbu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 121,
+                    "title": "Practitioner Evaluations on Software Testing Tools",
+                    "url": "https://consensus.app/papers/details/e70364cb46d055a8ad041510560c270c/?utm_source=claude_desktop",
+                    "authors": "Päivi Raulamo-Jurvanen et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -6698,6 +8276,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
                     "authors": "Hussan Munir et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where does the evidence point?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -6858,6 +8455,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/20d38f2945345ac1afaf41b96713720b/?utm_source=claude_desktop",
                     "authors": "Sebastian G. Elbaum et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which category leads?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -7265,6 +8881,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which mechanism is most common?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which metric predicts mutation kills?": [
         {
             "area": "software_testing",
@@ -7383,7 +9018,52 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which one costs most to repair?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which one do you replace with a stand-in?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which one gets the stand-in?": [
         {
             "area": "software_testing",
             "claimId": "software_testing-33",
@@ -7423,6 +9103,25 @@ exports.citationsByStem = {
                     "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which operation should you automate first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
                     "year": 2021
                 }
             ]
@@ -7528,6 +9227,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which property should you sort on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -7650,6 +9368,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which slice earns the budget?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which source ranked lowest for practitioners?": [
         {
             "area": "code_quality",
@@ -7747,6 +9484,44 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which theory did measurement support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which two survived?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which type links most strongly to faults?": [
         {
             "area": "code_quality",
@@ -7787,6 +9562,25 @@ exports.citationsByStem = {
                     "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which view does experience track?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
                     "year": 2024
                 }
             ]
