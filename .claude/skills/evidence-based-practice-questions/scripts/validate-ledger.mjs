@@ -135,6 +135,28 @@ function parseCeilings(lines = []) {
     return ceilings;
 }
 
+/**
+ * The questions a ledger declares it will never key, as `file#index — reason`.
+ * QUIZ-164.
+ *
+ * "Every question keys a claim" is the rule that makes this bank worth more
+ * than the other thirteen, and it has always had exceptions: a question asking
+ * what a fixture is tests vocabulary, and no finding speaks to vocabulary. The
+ * exceptions were prose in `## Open gaps`, which cannot tell a deliberate gap
+ * from a question somebody forgot to key.
+ *
+ * Declaring this section opts a ledger into the check. A ledger without one is
+ * unaffected, because most areas are mid-conversion and would drown in it.
+ */
+function parseUncited(lines = []) {
+    const uncited = {};
+    for (const line of lines) {
+        const match = line.match(/^-\s+`([\w.-]+#\d+)`\s+—\s+(.+?)\s*$/);
+        if (match) uncited[match[1]] = match[2];
+    }
+    return uncited;
+}
+
 /** True when a `## Open gaps` section has at least one non-blank line. */
 function hasOpenGaps(lines = []) {
     return lines.some(line => line.trim().length > 0);
@@ -150,6 +172,8 @@ export function parseLedger(text) {
         queries: parseQueries(found['research log'] ?? []),
         sources: parseSources(found['sources'] ?? []),
         ceilings: parseCeilings(found['claim ceilings'] ?? []),
+        uncited: parseUncited(found['uncited by design'] ?? []),
+        declaresUncited: Boolean(found['uncited by design']),
         hasOpenGaps: hasOpenGaps(found['open gaps'] ?? []),
     };
 }
@@ -287,6 +311,26 @@ export function checkLedger(ledger, { questionCounts }) {
                     ? `${where}: ${keyed} questions key this, past its declared ceiling of ${ceiling} (${override.reason})`
                     : `${where}: ${keyed} questions key this, past the ceiling of ${ceiling} — find another claim, or declare its facets in '## Claim ceilings'`,
             );
+        }
+    }
+
+    // QUIZ-164. A question with no keyed claim is either a deliberate gap or an
+    // oversight, and only the ledger can tell them apart. Opt-in, because a
+    // ledger mid-conversion is uncited nearly everywhere by definition.
+    if (level >= 4 && ledger.declaresUncited) {
+        const keyed = new Set();
+        for (const claim of ledger.claims) {
+            for (const ref of claim.questions) if (ref.role === 'key') keyed.add(`${ref.file}#${ref.index}`);
+        }
+        for (const [file, count] of Object.entries(questionCounts)) {
+            for (let index = 1; index <= count; index++) {
+                const ref = `${file}#${index}`;
+                if (keyed.has(ref) || ledger.uncited[ref]) continue;
+                warnings.push(`${ref}: keys no claim and is not listed under '## Uncited by design'`);
+            }
+        }
+        for (const ref of Object.keys(ledger.uncited)) {
+            if (keyed.has(ref)) failures.push(`${ref}: listed as uncited by design but a claim keys it`);
         }
     }
 

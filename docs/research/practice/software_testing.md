@@ -127,6 +127,31 @@ was written for, and production change forces test change. That is the stacking
 this ceiling exists to catch, and it stays a warning until a later pass finds
 claims to re-key two of those questions to.
 
+## Uncited by design
+
+Questions that key no claim and never will. QUIZ-164. The rule is that every
+question keys a `strong` or `moderate` claim; these are the exceptions, and they
+are listed so that a deliberate gap can be told from a question somebody forgot
+to key. Anything uncited and absent from this list is now a warning.
+
+A question earns a place here by testing something no empirical finding speaks
+to. Vocabulary is the honest case: a candidate who cannot say what a fixture is
+will not follow a question about fixture smells, and the quiz has to teach the
+word somewhere.
+
+- `junior_tester.ts#2` — the unit against integration boundary is a definition
+- `junior_tester.ts#5` — names the term "false positive", not a belief evidence corrects
+- `junior_tester.ts#8` — what a fixture is
+- `junior_tester.ts#9` — that an unasserted test can still fail by throwing
+- `junior_tester.ts#10` — a regression test is missing; `-25` is about selection in CI, a different subject
+- `senior_tester.ts#10` — load and performance testing, named as a gap at L1 and unreached after sixteen queries
+
+**Two questions are deliberately not listed**, because a claim for each is
+reachable and QUIZ-169 goes after it: `junior_tester.ts#7`, a test coupled to a
+renamed private helper with no mock in the scenario, and `staff_tester.ts#8`,
+which fails at midnight UTC. Both warn until that pass lands, which is the
+warning doing its job.
+
 ## Open gaps
 
 ### Entry tier brought into scope

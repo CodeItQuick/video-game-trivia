@@ -6639,7 +6639,32 @@ follow; depth is deliberately not part of that pattern yet.
 ---
 
 ### QUIZ-164 · Decide whether every question must key a claim
-**Type:** Spike | **Priority:** P1
+**Type:** Spike | **Priority:** P1 | **Status:** ✅ Done
+
+**Decided, 2026-09-07. The invariant, in the form the authoring tickets quote:**
+
+> Every question keys a `strong` or `moderate` claim, except one whose subject
+> the ledger lists under `## Uncited by design`.
+
+The eight uncited questions are not one kind, which is what the ticket assumed.
+Six test something no finding speaks to and are now listed: the unit against
+integration boundary, the term "false positive", what a fixture is, that an
+unasserted test can fail by throwing, a missing regression test, and load
+testing, which was named as a gap at L1 and is unreached after sixteen queries.
+Vocabulary is the honest exception, because a candidate who cannot say what a
+fixture is will not follow a question about fixture smells.
+
+**The other two are not exceptions, they are unfinished.**
+`junior_tester.ts#7`, a test coupled to a renamed private helper with no mock in
+the scenario, and `staff_tester.ts#8`, which fails at midnight UTC. The ledger
+already says a claim for each is reachable, and QUIZ-169 goes after both.
+
+**The decision is enforced rather than recorded.** `validate-ledger.mjs` warns
+at L4 for any bank question that keys nothing and is not listed, and fails if a
+listed question turns out to be keyed after all. It is opt-in by declaring the
+section, because a ledger mid-conversion is uncited nearly everywhere. The two
+unfinished questions warn today, which is the check working rather than failing.
+Every other ledger still passes.
 **Discovered by:** planning E16 on 2026-09-07, counting 113 cited questions of 121
 
 Eight questions carry no ledger reference, and the ledger says none should be
@@ -7239,7 +7264,7 @@ other ticket here.
 | QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | Yes       |
 | QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | Yes       |
 | QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
-| QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | No        |
+| QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | Yes       |
 | QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
 | QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | No        |
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | No        |
