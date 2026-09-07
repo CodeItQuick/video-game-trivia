@@ -160,6 +160,44 @@ have to key a `strong` or `moderate` claim like any other: the tier is in scope,
 the standard is unchanged. Widen an area's `Banks:` line only for that reason,
 not to make coverage numbers look better.
 
+## The deepening pass
+
+**Written from the pass that needed it, QUIZ-168 on 2026-09-07.** L4 is the top
+rung and it is a mapping pass that runs no queries, which left no defined way to
+research an area already at L4. `software_testing` had been at L4 since
+2026-08-24, and passes 5 to 7 ran there with one query between them, so the
+practice had already drifted from the written rule.
+
+A deepening pass is what you run when the area is at L4 and the **bank needs more
+claims than the ledger holds**. Not because the area is under-researched, but
+because a bank grows either by finding claims or by asking the same claim more
+ways, and only the first is honest.
+
+**It is aimed, never a second landscape pass.** Three things aim it:
+
+1. `claim-budget.mjs` in `keying-a-bank-to-its-ledger`, which reports claims and
+   questions per category. The category with the fewest claims per question is
+   where the next queries go.
+2. The ledger's own `## Open gaps`, which names what the bank tests with no claim
+   behind it. Those are the cheapest claims to find, because a question is
+   already waiting for them.
+3. `## Claim ceilings` and the warnings from this validator: a claim carrying
+   more questions than its facets support is a claim whose questions want
+   re-keying to something that does not exist yet.
+
+**Folklore is queried differently, and it is the hardest kind to find.** A
+finding comes from measuring a system; a folklore claim needs a source that
+documents *the belief* and then contradicts it. Query the disconnect rather than
+the subject: "practitioner misconceptions about X not supported by evidence",
+"beliefs about X empirically validated". Papers whose abstract says developers'
+perspectives do not match the evidence are the seam, and they usually yield both
+a `folklore` row and the `moderate` row that corrects it. QUIZ-168 got three
+folklore claims and eight graded ones from two queries that way.
+
+**The rung stays at L4 and the pass is still recorded.** The validator requires
+the verbatim query list to grow every pass, which is what stops a deepening pass
+from being a re-run of an earlier one.
+
 ## Invariants
 
 Check with
@@ -167,6 +205,8 @@ Check with
 
 - **One rung per run.** An area advances L0→L1→L2→L3→L4, never further in a
   single pass. A run that races to L4 leaves fourteen ungraded claims behind it.
+- **L4 is the top rung, and an L4 area can still be researched.** See the
+  deepening pass below. The rung stops moving; the ledger does not stop growing.
 - **Claim IDs are never reused or renumbered.** Question references point at
   them. A wrong claim is graded `retired` in place.
 - **No citation that did not come back from a tool call.**

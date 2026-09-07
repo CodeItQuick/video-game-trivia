@@ -6828,8 +6828,31 @@ the bank" stops being one person's memory.
 ---
 
 ### QUIZ-168 · Harvest the folklore the distractors need
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-165
+
+**Shipped:** 2026-09-07 as pass 8. Two queries, eleven claims, twelve sources.
+The ledger goes from 68 claims to 79 and folklore from four to seven.
+
+**The method that made the yield high, and it is now in the skill.** Query the
+disconnect rather than the subject. A paper whose abstract says developers'
+perspectives do not match the evidence gives a `folklore` row and the graded row
+that corrects it in one hit. All three new folklore claims came paired that way:
+review is believed to be for finding defects while three quarters of what it
+finds is evolvability; larger files are believed defect-prone against the
+evidence on size; hard-to-test code is believed buggier while testability smells
+show no causal link to bugs.
+
+**`evidence-based-practice-questions` gains `## The deepening pass`**, written
+from what this pass did. L4 was the top rung with no defined way to research an
+area already there, which is a rule the practice had already drifted from:
+passes 5 to 7 ran at L4 with one query between them. The rung stops moving; the
+ledger does not stop growing. It is aimed by `claim-budget.mjs`, by `## Open
+gaps`, and by the ceiling warnings from QUIZ-165.
+
+**The two most useful claims are about belief itself.** `-69` and `-70` say
+developer beliefs come from personal experience rather than research and hold
+only sporadically, which is the subject this entire bank is about.
 **Discovered by:** the ledger's own note that a trap used three times would not be defensible
 
 Folklore stands at four claims and two are already spent twice. The ledger is
@@ -7286,7 +7309,7 @@ other ticket here.
 | QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
 | QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | Yes       |
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | Yes       |
-| QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | No        |
+| QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | No        |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | No        |
 | QUIZ-171 | Author the junior tier to a hundred | E16 Bank Depth | P2 | No        |

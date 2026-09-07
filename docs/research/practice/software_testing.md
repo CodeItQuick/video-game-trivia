@@ -3,8 +3,8 @@
 - **Area:** `software_testing`
 - **Banks:** `domain/src/software_testing_questions/{junior_tester,mid_tester,senior_tester,staff_tester}.ts`
 - **Maturity:** L4
-- **Passes:** 7
-- **Last researched:** 2026-08-24
+- **Passes:** 8
+- **Last researched:** 2026-09-07
 
 ## Claims ledger
 
@@ -78,6 +78,17 @@
 | software_testing-66 | A test that has failed intermittently is untrustworthy and should be deleted or permanently quarantined | folklore | — | — | `staff_tester.ts#2:distractor` |
 | software_testing-67 | Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis | moderate | One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains | [116] | `mid_tester.ts#10:key`, `junior_tester.ts#11:key`, `senior_tester.ts#15:key` |
 | software_testing-68 | Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are | strong | Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance | [117][118] | `staff_tester.ts#11:key` |
+| software_testing-69 | Developers hold strong beliefs about what drives software quality, form them from personal experience rather than from research, and those beliefs do not necessarily match the evidence in the very project they work on | strong | Microsoft developers plus a tool-evaluation survey; belief is self-reported and the projects are the ones the believers worked on, which is the point rather than a limitation | [119][121] | — |
+| software_testing-70 | Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer | moderate | 300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone | [120] | — |
+| software_testing-71 | Reviewers say finding defects is the point of code review, and most of what review actually produces is something else | folklore | — | [122][123] | — |
+| software_testing-72 | Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all | strong | Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present | [122][123] | — |
+| software_testing-73 | Review effectiveness is governed by the rate at which code is read: at 200 lines an hour or slower a reviewer finds nearly two thirds of design defects and more than half of code defects | moderate | Personal Software Process data, so individual review rather than a group inspection meeting; controlled for developer ability | [124] | — |
+| software_testing-74 | Larger files are the defect-prone ones, so file size is where to aim quality effort | folklore | — | [125] | — |
+| software_testing-75 | The evidence base for test automation's benefits is thinner and more biased than its adoption suggests: benefits are reported from experiments and case studies while limitations come from experience reports, which is publication bias for positive results | moderate | A 2012 systematic review found only 25 papers offering evidence either way, so the imbalance is over a small base | [126] | — |
+| software_testing-76 | Code that is hard to test is buggier, so testability smells predict defects | folklore | — | [127] | — |
+| software_testing-77 | Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported | moderate | 1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated | [127] | — |
+| software_testing-78 | The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support | moderate | The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief | [128][129] | — |
+| software_testing-79 | Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test | moderate | Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome | [130] | — |
 
 ## Research log
 
@@ -90,6 +101,7 @@
 | 5 | 2026-08-25 | L4 | 0 | staff_tester.ts: 1 question rewritten, 1 replaced; 2 folklore claims added, 7 rows |
 | 6 | 2026-08-25 | L4 | 0 | senior_tester.ts: 1 question rewritten, 1 replaced; 6 rows |
 | 7 | 2026-08-25 | L4 | 1 | mid_tester.ts: 2 questions replaced, 1 distractor re-keyed; 2 claims added, 3 sources, 5 rows |
+| 8 | 2026-09-07 | L4 | 2 | QUIZ-168 folklore harvest: 11 claims added, 3 of them folklore, 12 sources added |
 
 ### Queries already run
 
@@ -111,6 +123,40 @@ Verbatim, so a later pass can target what these did not reach.
 - `context factors limiting generalizability of flaky test and test smell findings across ecosystems project maturity test level`
 - `test driven development meta-analysis moderating variables developer experience task size academic versus industrial settings`
 - `empirical distribution of software faults at input boundaries off-by-one errors boundary value analysis effectiveness`
+- `practitioner misconceptions about software testing beliefs not supported by empirical evidence`
+- `software engineering beliefs about defect distribution and code review effectiveness empirically validated`
+
+### Pass 8, the folklore harvest, 2026-09-07
+
+QUIZ-168. Folklore stood at four claims with two already spent twice, and E16
+authors 279 more questions, each wanting a wrong answer somebody believes. Two
+queries aimed at the disconnect rather than at the subject, which is what a
+folklore row needs: a source documenting the belief and then contradicting it.
+
+Three folklore claims came back, `-71`, `-74` and `-76`, each paired with the
+graded claim that corrects it: reviewers say review is for finding defects while
+three quarters of what it finds is evolvability (`-72`); larger files are where
+practitioners aim while the evidence on size and defect density disagrees
+(`-68`); hard-to-test code is believed buggier while testability smells show no
+causal link to bugs (`-77`). **Pairing is what made the yield high.** A paper
+whose abstract says developers' perspectives do not match the evidence gives
+both rows at once.
+
+Folklore now stands at seven. The three already spent twice are unchanged, so
+the constraint that no trap appear three times in one bank still binds `-41` and
+`-44`.
+
+**`-79` covers performance testing practice but does not cover
+`senior_tester.ts#10`.** That question asks what a passing functional suite
+never exercised, and the answer is the system under load. `-79` is a catalogue
+of mistakes made *while* performance testing, which is a different subject. The
+question stays uncited by design.
+
+**The meta-claims are the most useful thing this pass found.** `-69` and `-70`
+say that developer beliefs come from personal experience rather than research
+and hold only sporadically. They key questions about testing beliefs themselves,
+which is the subject this whole bank is about, and no question covers either
+yet.
 
 ## Claim ceilings
 
@@ -569,6 +615,18 @@ where no queries are run.
 116. [An empirical analysis of equivalence partitioning, boundary value analysis and random testing](https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop) (S. Reid, 1997, 121 citations, Fourth International Software Metrics Symposium, DOI: 10.1109/metric.1997.637166)
 117. [A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop) (Carina Andersson et al., 2007, 156 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2007.1005)
 118. [A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems](https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop) (Tihana Galinac Grbac et al., 2007, 112 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2012.46)
+119. [Belief & Evidence in Empirical Software Engineering](https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop) (Premkumar T. Devanbu et al., 2016, 175 citations, 2016 IEEE/ACM 38th International Conference on Software Engineering (ICSE), DOI: 10.1145/2884781.2884812)
+120. [Assessing Practitioner Beliefs about Software Defect Prediction](https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop) (Shrikanth N. C. et al., 2019, 29 citations, 2020 IEEE/ACM 42nd International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), DOI: 10.1145/3377813.3381367)
+121. [Practitioner Evaluations on Software Testing Tools](https://consensus.app/papers/details/e70364cb46d055a8ad041510560c270c/?utm_source=claude_desktop) (Päivi Raulamo-Jurvanen et al., 2019, 16 citations, Proceedings of the 23rd International Conference on Evaluation and Assessment in Software Engineering, DOI: 10.1145/3319008.3319018)
+122. [What Types of Defects Are Really Discovered in Code Reviews?](https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop) (M. Mäntylä et al., 2009, 220 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2008.71)
+123. [Expectations, outcomes, and challenges of modern code review](https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop) (Alberto Bacchelli et al., 2013, 876 citations, 2013 35th International Conference on Software Engineering (ICSE), DOI: 10.1109/icse.2013.6606617)
+124. [The Impact of Design and Code Reviews on Software Quality: An Empirical Study Based on PSP Data](https://consensus.app/papers/details/1a456709afe9555191f76ae1dca7a75e/?utm_source=claude_desktop) (C. Kemerer et al., 2009, 155 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2009.27)
+125. [Perceptions, Expectations, and Challenges in Defect Prediction](https://consensus.app/papers/details/2f08f7bd3e3f5d0d8dd68eae09bd39e0/?utm_source=claude_desktop) (Zhiyuan Wan et al., 2020, 155 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2018.2877678)
+126. [Benefits and limitations of automated software testing: Systematic literature review and practitioner survey](https://consensus.app/papers/details/50de02d2d9e55424a3cd6c578ba30d6b/?utm_source=claude_desktop) (D. Rafi et al., 2012, 236 citations, 2012 7th International Workshop on Automation of Software Test (AST), DOI: 10.1109/iwast.2012.6228988)
+127. [Investigating developers' perception on software testability and its effects](https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop) (Tushar Sharma et al., 2023, 9 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10373-0)
+128. [Test case quality: an empirical study on belief and evidence](https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop) (Daniel Lucrédio et al., 2023, 0 citations, ArXiv, DOI: 10.48550/arxiv.2307.06410)
+129. [Practitioners' Views on Good Software Testing Practices](https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop) (Pavneet Singh Kochhar et al., 2019, 53 citations, 2019 IEEE/ACM 41st International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), DOI: 10.1109/icse-seip.2019.00015)
+130. [A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation](https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop) (S. Di Meglio et al., 2026, 0 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3821538)
 
 ### The friction pass over `senior_tester.ts`
 
