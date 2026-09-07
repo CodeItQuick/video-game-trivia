@@ -139,5 +139,278 @@ const juniorTesterQuestions = [
             'behind that still remembers this bug six months later, and a rollback plan limits the damage rather than ' +
             'catching the cause.'
     },
+    {
+        setup: 'You have time for ten test cases on a function that accepts numbers from 1 to 100.',
+        question: 'Which inputs earn the first cases?',
+        a: 'Random values',
+        b: 'Typical values',
+        c: 'Boundary values',
+        e: 'Repeated values',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Edge Cases'],
+        explanation: 'Measured per test case, boundary inputs find faults at a far higher rate than either splitting the range ' +
+            'into equivalence groups or picking at random. Random testing needed about eight cases to match the group ' +
+            'approach and about fifty thousand to match boundary analysis. Typical mid-range values sit where the code ' +
+            'is already right, and repeating a value adds no new information.'
+    },
+    {
+        setup: 'Your team finds that the test files full of duplicated setup sit beside the buggiest production code.',
+        question: 'What does that pairing show?',
+        a: 'A proven cause',
+        b: 'A reversed cause',
+        c: 'An unexplained correlation',
+        e: 'A measurement error',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Smelly test code is measurably more change-prone and defect-prone, and so is the production code it ' +
+            'exercises, but the studies are correlational. Smelly tests may be marking complex code rather than making ' +
+            'it worse, so neither direction of cause is established. The pairing is repeatedly measured, so it is not a ' +
+            'measurement artefact either.'
+    },
+    {
+        setup: 'You are testing an order class. It calls a payment gateway over the network and uses a Money value object.',
+        question: 'Which one do you replace with a stand-in?',
+        a: 'Both dependencies',
+        b: 'The value object',
+        c: 'The payment gateway',
+        e: 'Neither dependency',
+        mmr: 250,
+        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        explanation: 'Developers mock by architectural role rather than by habit. The dependencies that make a test hard to ' +
+            'set up, such as infrastructure and external services, are replaced, and the classes that hold a domain ' +
+            'concept are deliberately left alone. A Money object is fast, has no side effects, and standing it in ' +
+            'removes the very behaviour under test.'
+    },
+    {
+        setup: 'You replace a collaborator with a mock, a scripted stand-in object, and the test passes.',
+        question: 'What does the mock cost you later?',
+        a: 'Slower runs',
+        b: 'Weaker assertions',
+        c: 'Extra coupling',
+        e: 'Lower coverage',
+        mmr: 250,
+        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        explanation: 'A mock records how the production code calls its collaborator, so the test now depends on that shape. ' +
+            'Mocks introduced with a test are kept for its whole life, and the test must change whenever the production ' +
+            'code does. A mock is faster than the real thing rather than slower, and it changes neither what the test ' +
+            'checks nor which lines run.'
+    },
+    {
+        setup: 'A teammate says almost every open-source project with tests uses a mocking framework.',
+        question: 'What share of them actually do?',
+        a: 'Almost all',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'Almost none',
+        mmr: 250,
+        tags: ['Test Doubles & Isolation', 'Mocking'],
+        explanation: 'Across open-source projects that have tests, roughly a quarter use a mocking framework, and the figure ' +
+            'reaches about two thirds inside Apache Java projects. Even where a framework is present, only some of the ' +
+            'dependencies of a class are ever replaced. Mocking is common in one ecosystem and far from universal ' +
+            'across all of them.'
+    },
+    {
+        setup: 'Your team writes hand-rolled stand-in objects wherever a dependency is awkward to set up.',
+        question: 'What do those stand-ins add to the tests?',
+        a: 'Missing coverage',
+        b: 'Slower feedback',
+        c: 'New smells',
+        e: 'Fewer assertions',
+        mmr: 250,
+        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        explanation: 'A test double is code, so it carries the same defects and the same smells any other code does. Studies ' +
+            'of double usage report doubles introducing both smells and outright mistakes into test code. A double is ' +
+            'faster than the dependency it replaces, and it neither removes assertions nor hides lines from a coverage ' +
+            'report.'
+    },
+    {
+        setup: 'Your team wants one honest use for the coverage number rather than a target to hit.',
+        question: 'What is coverage good for?',
+        a: 'Judging quality',
+        b: 'Stopping testing',
+        c: 'Finding gaps',
+        e: 'Ranking developers',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Coverage reliably shows which parts of a program no test runs, and that is what it is for. It is not a ' +
+            'valid quality target and not a stopping rule, because a line can run without anything checking the result. ' +
+            'Used to rank people it becomes a number to game, which is the failure the same evidence warns about.'
+    },
+    {
+        setup: 'Your suite sits at 50% line coverage. Your lead asks what raising it to 60% would buy.',
+        question: 'Where does fault detection actually improve?',
+        a: 'Evenly throughout',
+        b: 'At low coverage',
+        c: 'Near the top',
+        e: 'Nowhere at all',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'The relationship between coverage and fault detection is not a straight line. Detection rises sharply ' +
+            'only as coverage approaches very high levels, so a step in the middle of the range buys little. That is ' +
+            'not the same as coverage being worthless, and the effect is concentrated rather than spread evenly.'
+    },
+    {
+        setup: 'A line runs during your suite. No test ever looks at what it produced.',
+        question: 'What does the coverage report call it?',
+        a: 'Partially covered',
+        b: 'Uncovered',
+        c: 'Covered',
+        e: 'Skipped',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Coverage counts lines executed, not lines checked, so a line nothing observes still reports as covered. ' +
+            'Even in mature suites an average of 34 percentage points of covered code is watched by no assertion, and ' +
+            'that gap correlates strongly with worse fault detection. The tool has no way to report the difference.'
+    },
+    {
+        setup: 'A tool writes tests for your service overnight. Coverage triples by morning.',
+        question: 'What happens to the bugs testers find?',
+        a: 'Triples as well',
+        b: 'Rises slightly',
+        c: 'Stays the same',
+        e: 'Falls sharply',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'Automated generation raises coverage dramatically, by up to three times in controlled studies, and the ' +
+            'number of bugs testers actually find does not move with it. Generated tests assert what the code already ' +
+            'does, so they lock in behaviour rather than judge it. The coverage gain is real and the detection gain is ' +
+            'not.'
+    },
+    {
+        setup: 'You want to catch flaky tests early rather than waiting for a random red build.',
+        question: 'Which tests should the detector run on?',
+        a: 'The slowest tests',
+        b: 'The whole suite',
+        c: 'Newly added tests',
+        e: 'The oldest tests',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Most flaky tests are flaky from the moment they are written, so running a detector over newly added and ' +
+            'directly modified tests catches around 85% of them for a fraction of the cost. The remaining share turn ' +
+            'flaky later through unrelated changes. Scanning the whole suite finds those too and costs far more, and ' +
+            'age alone predicts nothing.'
+    },
+    {
+        setup: 'Your suite has failed at random for months. A real failure appears today.',
+        question: 'What does the team do with it?',
+        a: 'Fix it',
+        b: 'Revert it',
+        c: 'Ignore it',
+        e: 'Rerun it',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Flaky tests erode trust in the suite, and developers who meet them often become measurably more likely ' +
+            'to dismiss a genuine failure as noise. That is the real cost of leaving flakiness alone. The signal still ' +
+            'arrives and nobody acts on it, so the disciplined responses are what the team stops doing.'
+    },
+    {
+        setup: 'Tests fail at random on your build server. A teammate blames the machines.',
+        question: 'Where do most flaky failures come from?',
+        a: 'Server hardware',
+        b: 'Network capacity',
+        c: 'The test code',
+        e: 'Compiler versions',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Flakiness is dominated by a small number of causes in the tests themselves: waiting on something ' +
+            'asynchronous, concurrency, depending on the order tests run in, and test infrastructure. Blaming the ' +
+            'hardware is the common belief and it survives because it is never checked. Infrastructure load was ' +
+            'measured and did not correlate with the flakiness rate.'
+    },
+    {
+        setup: 'Your team argues about whether to review the code or to test it, and has time for one.',
+        question: 'What does the evidence favour?',
+        a: 'Review alone',
+        b: 'Testing alone',
+        c: 'Both together',
+        e: 'Neither reliably',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'No single defect-detection technique dominates, and the replicated experiments find combinations far ' +
+            'more effective than any one technique used alone. Reading and testing find different faults rather than ' +
+            'more of the same ones. Each works on its own, so the honest answer is not that neither does.'
+    },
+    {
+        setup: 'A requirement is written wrongly. The feature is then built exactly to that wrong rule.',
+        question: 'What catches a defect of that kind?',
+        a: 'Unit testing',
+        b: 'End-to-end testing',
+        c: 'Inspection',
+        e: 'Load testing',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Inspection is the better instrument for defects in requirements and design, and testing is the better ' +
+            'instrument for defects in code. Every test here checks the code against the requirement, so a wrong ' +
+            'requirement passes all of them. Reading the requirement is the only step that can find it.'
+    },
+    {
+        setup: 'Your pipeline is red. A teammate says a red build always means the system is broken.',
+        question: 'How many failures are not defects?',
+        a: 'Almost none',
+        b: 'Nearly all',
+        c: 'About a third',
+        e: 'About half',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Measured across CI runs, about 18% of test suite executions fail. Roughly 13% of those failures are ' +
+            'flaky, and about 26% of the rest come from broken or obsolete tests, so around a third of red builds say ' +
+            'nothing about the system under test. Most failures are still real, which is why the rest must stay ' +
+            'trustworthy.'
+    },
+    {
+        setup: 'A test fails once and passes when rerun. Investigating it properly costs a developer an afternoon.',
+        question: 'Why do teams rerun instead?',
+        a: 'It fixes flakiness',
+        b: 'It improves coverage',
+        c: 'It costs less',
+        e: 'It proves stability',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Rerunning a failed test automatically costs orders of magnitude less than investigating it by hand, so ' +
+            'retrying is the economically rational first response. It is also diagnostically useless. It fixes nothing, ' +
+            'it changes no coverage, and a test that passes on the second run has not been shown to be stable.'
+    },
+    {
+        setup: 'Your build takes an hour because every change runs every test.',
+        question: 'What cuts the wait without new hardware?',
+        a: 'Longer timeouts',
+        b: 'Fewer assertions',
+        c: 'Test selection',
+        e: 'Nightly builds',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Choosing the tests a change can affect, and running the most informative ones first, cuts feedback time ' +
+            'substantially. Reported savings reach about 84% of execution time while still triggering roughly 90% of ' +
+            'the failures. Longer timeouts and fewer assertions weaken the suite, and moving it to the night removes ' +
+            'the feedback rather than shortening it.'
+    },
+    {
+        setup: 'Two services are deployed separately. You add contract tests between them.',
+        question: 'What do those tests establish?',
+        a: 'Semantic correctness',
+        b: 'Performance limits',
+        c: 'Syntactic compatibility',
+        e: 'Deployment order',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Contract Testing'],
+        explanation: 'A consumer-driven contract test pins the shape of the messages two independently deployed services ' +
+            'exchange, so an incompatible change is caught before staging. It says nothing about whether the behaviour ' +
+            'behind that shape is right, nothing about speed, and nothing about ordering. It complements the other test ' +
+            'levels rather than replacing them.'
+    },
+    {
+        setup: 'Your team wants to run the tests most likely to fail first. A vendor offers a machine-learned model.',
+        question: 'How does plain failure history compare?',
+        a: 'Clearly worse',
+        b: 'Slightly worse',
+        c: 'Just as well',
+        e: 'Far better',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Prioritisation'],
+        explanation: 'Ordering tests by which of them failed recently frequently matches or beats the complex learned models ' +
+            'in CI, and it needs no training and no coverage data. The catch is that it needs a failure history that ' +
+            'exists, so new and restructured tests are invisible to it. It is competitive rather than uniformly ' +
+            'superior.'
+    },
 ];
 exports.default = juniorTesterQuestions;

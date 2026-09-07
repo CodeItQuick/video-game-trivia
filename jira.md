@@ -6274,8 +6274,17 @@ since all three read the same array.
 ---
 
 ### QUIZ-158 · Offer only the topics that can fill a sitting
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+
+**Shipped:** 2026-09-07. `bankTags` takes the player's answered keys and returns
+`{ questionsNeeded, tags }`, counting each tag by what the player can still be
+asked. `/api/tags` resolves the player the way the start endpoint does, so an
+anonymous caller still gets the whole-bank counts, and the picker in
+`GameLobby.vue` sends `player_id` and the bearer token. A topic holding fewer
+than `questionsNeeded` renders struck through, disabled, and carries the reason.
+Four server tests and one frontend test cover it. Server 314 passing, frontend
+789 passing.
 
 `GET /api/tags` reports every tag with a count across the whole bank, and the
 picker offers all of them. Neither figure accounts for what this player has
@@ -6304,9 +6313,30 @@ is true of the vocabulary as it stands today.
 ---
 
 ### QUIZ-159 · Regroup the Testing tags into six categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
 **Depends on:** QUIZ-158
+
+**Shipped:** 2026-09-07. All forty questions retagged, category first and one
+descriptive tag second. The vocabulary lives in
+`domain/src/software_testing_questions/testing-categories.ts` and in
+`CONTEXT.md`, and `SoftwareTestingQuestioner` declares it as `categories`.
+
+A bank that declares categories reports the category alone through
+`reportedTags`, which both `/api/tags` and the mastery map now read, so the
+picker offers six rather than thirty-six. A bank that declares none still
+reports its tags, because the fourteen banks convert one at a time.
+
+**Decided against the ticket's wording on one point.** The results-screen
+strongest and weakest topic lists keep reading both tags, because the epic's own
+vocabulary section says the descriptive tag exists to keep them informative. The
+mastery map is a map of the bank, so it takes the categories.
+
+The four categories that hold fewer than ten are offered unpickable by QUIZ-158
+until QUIZ-160 fills them: Strategy & Levels 10, Testing in CI & Distributed
+Systems 8, Flakiness & Reliability 7, Test Design & Structure 7, Coverage &
+Mutation 4, Test Doubles & Isolation 4. Four domain tests and one server test
+cover the vocabulary. Domain 361 passing, server 315, frontend 789.
 
 Rewrite `tags:` across the four files in
 `domain/src/software_testing_questions/` so every question carries one of the six
@@ -6616,8 +6646,8 @@ player who cannot start the topic they want.
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | Yes       |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |
-| QUIZ-158 | Offer only the topics that can fill a sitting | E15 Topic Selection | P2 | No        |
-| QUIZ-159 | Regroup the Testing tags into six categories | E15 Topic Selection | P2 | No        |
+| QUIZ-158 | Offer only the topics that can fill a sitting | E15 Topic Selection | P2 | Yes       |
+| QUIZ-159 | Regroup the Testing tags into six categories | E15 Topic Selection | P2 | Yes       |
 | QUIZ-160 | Grow the Testing bank to twenty questions a category | E15 Topic Selection | P2 | No        |
 | QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | No        |
 | QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | No        |
