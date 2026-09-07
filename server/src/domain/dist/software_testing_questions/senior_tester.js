@@ -876,5 +876,239 @@ const seniorTesterQuestions = [
             'is the shape of a flaky failure rather than a reproducible one. Parallelising is orthogonal to ' +
             'prioritisation and combines with it, provided the tests do not quietly share resources.'
     },
+    {
+        setup: 'You are asked to reduce test environment cost across four product teams.',
+        question: 'Which lever comes first?',
+        a: 'Faster hardware',
+        b: 'Shared licences',
+        c: 'Product testability',
+        e: 'Nightly rebuilds',
+        mmr: 350,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'The success of a large-scale test environment depended primarily on extrinsic factors, among them ' +
+            'the testability of the product itself. A product that is hard to stand up forces the environment to be ' +
+            'elaborate, so testability is upstream of everything the environment team can buy.'
+    },
+    {
+        setup: 'Your test environments each drifted separately, and four teams each solved it their own way.',
+        question: 'What does the research call that?',
+        a: 'A tooling gap',
+        b: 'A staffing gap',
+        c: 'A management challenge',
+        e: 'An unavoidable cost',
+        mmr: 350,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'Environment challenges group into classical test management, development and evolution, ' +
+            'configuration, and automation of the environment itself. Four independent solutions to one drift problem ' +
+            'is the management and configuration category, and it is a documented cost driver rather than a given.'
+    },
+    {
+        setup: 'You audit how much of each class your suite replaces with doubles across a large codebase.',
+        question: 'What pattern should you expect?',
+        a: 'Whole classes',
+        b: 'Zero classes',
+        c: 'Partial mocking',
+        e: 'Uniform mocking',
+        mmr: 350,
+        tags: ['Test Isolation', 'Mocking'],
+        explanation: 'Even where a mocking framework is present, only a subset of any class\'s dependencies is ever ' +
+            'replaced, and the selection follows architectural role: infrastructure and external services are stood in ' +
+            'for, domain classes are left real. Uniform mocking is a policy, not a practice anyone was found following.'
+    },
+    {
+        setup: 'A smell detector, a coverage tool and a mutation run all point at different parts of your suite.',
+        question: 'Which signal is least reliable?',
+        a: 'Coverage signals',
+        b: 'Mutation signals',
+        c: 'Smell signals',
+        e: 'Equal signals',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Heuristic smell detectors misclassify over 70% of what they report and learned ones do not exceed ' +
+            'an average F-measure near 51%. Coverage measures something real and narrow, and mutation is expensive and ' +
+            'well validated, so the smell signal is the one to weight least.'
+    },
+    {
+        setup: 'A rare fault in your system needs three specific settings at once to appear.',
+        question: 'What does pairwise coverage miss?',
+        a: 'Nothing important',
+        b: 'Frequent faults',
+        c: 'Three-factor faults',
+        e: 'Rare faults',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Pairwise Testing'],
+        explanation: 'Covering every pair finds faults that depend on two settings and can miss one that needs three, ' +
+            'which is why combinatorial techniques extend to triples and beyond at increasing cost. They still detect ' +
+            'real multi-factor faults in industrial systems and beat random testing where failure rates are low.'
+    },
+    {
+        setup: 'You must aim a limited review budget at the modules most likely to hold defects next release.',
+        question: 'What is the best available predictor?',
+        a: 'Module size',
+        b: 'Change frequency',
+        c: 'Prior defects',
+        e: 'Author count',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Fault Distribution'],
+        explanation: 'Faults concentrate in a small minority of modules and that concentration persists across phases and ' +
+            'releases, while module size does not predict which modules they are. Replications also find prior defects ' +
+            'among the strongest signals for post-release defects, ahead of review measures.'
+    },
+    {
+        setup: 'Your safety-critical suite meets its coverage standard and you want to know what remains.',
+        question: 'What does mutation reveal there?',
+        a: 'Nothing further',
+        b: 'Only equivalents',
+        c: 'Real gaps',
+        e: 'Coverage errors',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'A nuclear-industry C suite that already met the structural criteria its standard required killed ' +
+            '82% of mutants, and 92% once trivial compiler equivalence discounted equivalent and duplicate ones. ' +
+            'Killing the survivors grew the suite by 18%, so the gaps were real work rather than measurement noise.'
+    },
+    {
+        setup: 'A method returns an object and your test asserts on one field of it, which is the team habit.',
+        question: 'What does that habit cost?',
+        a: 'Slower suites',
+        b: 'Lower coverage',
+        c: 'Missed regressions',
+        e: 'Longer reviews',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Human-written assertions systematically observe less of the available state than they could. ' +
+            'Exposing unchecked intermediate return values, choosing getters carefully and extracting state more deeply ' +
+            'improved regression detection by about 36% on average, without capturing overwhelming amounts of state.'
+    },
+    {
+        setup: 'Your coverage is 88% and the team asks whether pushing to 96% is worth a quarter of work.',
+        question: 'What shape does the return take?',
+        a: 'Linear returns',
+        b: 'Flat returns',
+        c: 'Top-heavy returns',
+        e: 'Bottom-heavy returns',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'The relationship between coverage and fault detection is non-linear and concentrated at the top of ' +
+            'the range, so detection rises sharply only as coverage approaches very high levels. That makes this ' +
+            'particular step one of the few where the number is worth chasing.'
+    },
+    {
+        setup: 'Your monolith is being split into services and the test suite is expected to get flakier.',
+        question: 'What did one product actually measure?',
+        a: 'Sharply flakier',
+        b: 'Somewhat flakier',
+        c: 'Rather less flaky',
+        e: 'Unchanged flakiness',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Distributed tests had a lower flaky failure rate than non-distributed ones in that product, and the ' +
+            'resources a test needed were inconclusive. Execution time remained the strong correlate at r near 0.79, so ' +
+            'what predicts flakiness is how long a test runs rather than how distributed it is.'
+    },
+    {
+        setup: 'Your suite has flaky tests in clusters and you can fund investigation of four root causes.',
+        question: 'What share of the tests can that reach?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About three quarters',
+        e: 'Every one',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Roughly 75% of flaky tests belong to a cluster sharing a root cause, with a mean cluster size ' +
+            'around thirteen, and intermittent networking and unstable external dependencies were the predominant ' +
+            'shared causes. The clusters are inferred statistically, so each is a lead to confirm.'
+    },
+    {
+        setup: 'A developer claims a flaky test is fixed and the rate is unchanged three weeks later.',
+        question: 'How should you treat the claim?',
+        a: 'As settled',
+        b: 'As probably right',
+        c: 'As unverified',
+        e: 'As dishonest',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Changes developers describe as fixing a flaky test frequently do not reduce that test\'s failure ' +
+            'frequency, so a claimed fix is not evidence of one and is not evidence of bad faith either. The rate ' +
+            'before against the rate after is what settles it, and it is usually already recorded.'
+    },
+    {
+        setup: 'Your organisation wants to catch the defects that only appear against real production data.',
+        question: 'What is the established approach?',
+        a: 'Larger staging',
+        b: 'Longer soak tests',
+        c: 'Field testing',
+        e: 'More unit tests',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Testing in the field, in the deployed environment, is a surveyed family of techniques categorised ' +
+            'by the environment and system they run against, and it exists because some faults escape everything done ' +
+            'in-house. Bigger staging chases the same fidelity and never quite reaches it.'
+    },
+    {
+        setup: 'Your team picks its testing technique by which one the seniors believe finds the most defects.',
+        question: 'What does that selection method cost?',
+        a: 'Nothing measurable',
+        b: 'Some team time',
+        c: 'Real quality',
+        e: 'Only tooling budget',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Perceptions of which technique is most effective do not match measured effectiveness, and the ' +
+            'mismatch is costly in quality terms. The perceptions studied came from subjects with no prior experience ' +
+            'of the techniques, and appeared to rest on how well they thought they had applied them.'
+    },
+    {
+        setup: 'A TDD study recruits practitioners who have used it daily for years.',
+        question: 'How do they differ from novices?',
+        a: 'Longer cycles',
+        b: 'Looser conformance',
+        c: 'Shorter cycles',
+        e: 'Lower coverage',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'Experts conform to the cycle more closely, run shorter cycles and write higher-coverage tests than ' +
+            'inexperienced subjects, which is why results from novices do not generalise to practitioners. Most of the ' +
+            'literature samples novices, so most of the literature describes them.'
+    },
+    {
+        setup: 'A prioritisation technique that won in a published study loses badly in your pipeline.',
+        question: 'What differs most likely?',
+        a: 'The language',
+        b: 'The team',
+        c: 'The time budget',
+        e: 'The tooling',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Prioritisation'],
+        explanation: 'Prioritisation is governed by the constraints it runs under: the time budget, the faultiness level ' +
+            'and the test granularity decide which technique wins, and static techniques do better than expected once ' +
+            'the metric is time-aware. A result quoted without its budget says little about your pipeline.'
+    },
+    {
+        setup: 'Your microservice suite is slow and trace-based selection is proposed to cut it down.',
+        question: 'What must you supply for that to work?',
+        a: 'More machines',
+        b: 'Longer traces',
+        c: 'Cross-process tracing',
+        e: 'Coverage data',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'The execution traces those techniques depend on are confined to a single process, so a request ' +
+            'leaving the process leaves the trace and the tool cannot tell which tests a change affects. Making the ' +
+            'technique transfer means making the tracing cross the boundary the architecture introduced.'
+    },
+    {
+        setup: 'Your pipeline batches four commits per run and a failure means bisecting to find the culprit.',
+        question: 'When does that stop paying?',
+        a: 'Small batches',
+        b: 'Slow machines',
+        c: 'High failure rates',
+        e: 'Large teams',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'The saving from batching is strongly inverse to the failure rate, because every failure triggers a ' +
+            'bisection that spends the executions the batch saved. Projects failing under 40% of builds gain, and ' +
+            'roughly 85% of projects sit in that range.'
+    },
 ];
 exports.default = seniorTesterQuestions;

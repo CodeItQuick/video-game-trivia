@@ -7076,8 +7076,33 @@ and every category to about 44.
 ---
 
 ### QUIZ-173 · Grow the bank, round 3 of four
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-172
+
+**Shipped:** 2026-09-07. 70 new questions take the bank to 331, tiers at
+83/82/83/83, thinnest category 53. The floor ratchets from 41 to 52.
+
+A one-query deepening pass came first and added six claims on test environments,
+machine-learning testing and field testing, including one that cuts against the
+intuition it tests: distributed tests were measurably **less** flaky than
+non-distributed ones in the product studied.
+
+**QUIZ-167's duplicate report earned its place three times.** It caught
+`senior#79` against both `senior#6` and `staff#30`, all three asking what
+predicted TDD's quality gains, and `senior#73` against `staff#9` on the coverage
+dispute. Both were rewritten onto claims nothing had keyed. It also caught
+`junior#80` against `mid#9`, where two questions asked the same thing about
+developers over-estimating testing time; that one moved to the other half of the
+same claim, about running tests in the IDE.
+
+**The hand read caught what no gate could, again.** `junior_tester.ts#80` had
+its correct answer in `b`: the claim says half of developers do not run tests in
+the IDE, and `c` said "Almost none".
+
+**The claim budget is now the binding constraint.** Six claims went past the
+ceiling and each was given a declared facet count with its reasoning, rather
+than the questions being stacked silently. Round 4 needs another deepening pass
+or the bank stops short of 400.
 
 About 70 more on QUIZ-171's criteria, taking the bank to roughly 331 and every
 category to about 55.
@@ -7410,7 +7435,7 @@ other ticket here.
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
 | QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | Yes       |
-| QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |

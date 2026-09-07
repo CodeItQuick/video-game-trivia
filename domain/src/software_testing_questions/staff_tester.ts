@@ -891,6 +891,227 @@ const staffTesterQuestions = [
             'hard part and generation does not supply it. Checking what those tests assert, rather than what they run, ' +
             'is what separates a suite that guards behaviour from one that records it.'
     },
+    {
+        setup: 'You are accountable for test environments across a company and everything is blamed on capacity.',
+        question: 'What should you investigate first?',
+        a: 'Machine capacity',
+        b: 'Licence limits',
+        c: 'Strategic alignment',
+        e: 'Network latency',
+        mmr: 400,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'Success depended primarily on extrinsic factors: whether the environment supports the business ' +
+            'strategy, the test organisation and the testability of the product. Capability, usability and stability ' +
+            'are optimised afterwards, and capacity complaints are usually the visible end of a misalignment.'
+    },
+    {
+        setup: 'Your company standardises one mocking policy for two hundred services.',
+        question: 'What does the measured practice suggest?',
+        a: 'Mock everything',
+        b: 'Mock nothing',
+        c: 'Mock by role',
+        e: 'Mock by team',
+        mmr: 400,
+        tags: ['Test Isolation', 'Mocking'],
+        explanation: 'Developers replace dependencies by architectural role, standing in for infrastructure and external ' +
+            'services while leaving domain classes real, and only a subset of any class is ever mocked. A policy that ' +
+            'ignores role either removes the behaviour under test or leaves the slow dependency in place.'
+    },
+    {
+        setup: 'Your end-to-end suite is rewritten every eighteen months as the interface changes.',
+        question: 'What should the strategy accept?',
+        a: 'Stable rewrites',
+        b: 'Zero maintenance',
+        c: 'Continuous maintenance',
+        e: 'Full automation',
+        mmr: 400,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Around 70% of GUI test changes are induced by the interface rather than the logic, and frequent ' +
+            'maintenance is measurably cheaper than infrequent big-bang maintenance. One company abandoned visual GUI ' +
+            'testing entirely on that balance, so the cost is structural rather than a sign of a bad suite.'
+    },
+    {
+        setup: 'You must set a company-wide rule for what a test smell report may trigger.',
+        question: 'What may it justify?',
+        a: 'A blocked merge',
+        b: 'An automatic fix',
+        c: 'A human look',
+        e: 'A deleted test',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Heuristic detectors misclassify over 70% of instances and learned ones sit near an F-measure of ' +
+            '51%, so a report is a candidate. Most individual smell types also have only a minimal effect on ' +
+            'post-release defects, which means an automatic action on that signal is expensive and usually wrong.'
+    },
+    {
+        setup: 'Leadership wants the defect-prone modules identified before the next release starts.',
+        question: 'What should the model use?',
+        a: 'Module size',
+        b: 'Team ownership',
+        c: 'Prior defects',
+        e: 'Comment density',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Fault Distribution'],
+        explanation: 'Faults concentrate in a small minority of modules and that concentration persists across releases, ' +
+            'so last release names most of the next release\'s risk. Module size does not predict which modules, and ' +
+            'replications find prior defects among the strongest predictors available.'
+    },
+    {
+        setup: 'A team proposes replacing manual test design with a generation tool across the organisation.',
+        question: 'What should the proposal state?',
+        a: 'Expected defect drop',
+        b: 'Expected speed gain',
+        c: 'Oracle strategy',
+        e: 'Licence savings',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Generation'],
+        explanation: 'Generation raises coverage dramatically without raising the defects testers find, because the tool ' +
+            'supplies inputs and the developer still has to supply or verify the oracle. A proposal that does not say ' +
+            'who writes the checks is proposing a coverage number.'
+    },
+    {
+        setup: 'You run mutation testing across a company and want the number that survives comparison between teams.',
+        question: 'What travels between teams?',
+        a: 'The mutation score',
+        b: 'The operator set',
+        c: 'Neither figure',
+        e: 'The kill count',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score varies substantially with the operator set, which each team configures, so scores ' +
+            'are comparable with themselves over time and not with each other. A cross-team leaderboard measures ' +
+            'configuration choices and reports them as quality.'
+    },
+    {
+        setup: 'Your organisation must decide whether to fund mutation testing at all, given its cost.',
+        question: 'What makes it affordable?',
+        a: 'Fewer operators',
+        b: 'Faster machines',
+        c: 'Incremental scope',
+        e: 'Quarterly runs',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutating only the code a review touches, filtering uninteresting mutants and capping them per line ' +
+            'produced orders of magnitude fewer mutants and no significant development overhead across 1.9 million ' +
+            'change sets. Operator selection barely beats random sampling, so that lever is the weaker one.'
+    },
+    {
+        setup: 'A quality gate is proposed requiring 90% coverage before any service may deploy.',
+        question: 'What is the strongest objection?',
+        a: 'Excessive slowness',
+        b: 'Excessive strictness',
+        c: 'Measured execution',
+        e: 'Poor popularity',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Coverage counts lines executed and not lines checked, and in mature suites tens of percentage ' +
+            'points of covered code are watched by no oracle. A gate on it can be passed by tests that assert nothing, ' +
+            'which is why the objection is about what it measures rather than where the threshold sits.'
+    },
+    {
+        setup: 'Your flakiness dashboard shows clusters and your teams want to work through them by test.',
+        question: 'What should the dashboard rank?',
+        a: 'Individual tests',
+        b: 'Owning teams',
+        c: 'Shared causes',
+        e: 'Failure counts',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Roughly three quarters of flaky tests sit in clusters with a mean size around thirteen, and the ' +
+            'predominant shared causes were intermittent networking and unstable external dependencies. Ranking tests ' +
+            'makes the team pay the investigation cost repeatedly for one underlying problem.'
+    },
+    {
+        setup: 'Two of your products disagree about whether distribution makes tests flakier, and both have data.',
+        question: 'What should you write down?',
+        a: 'Helpful distribution',
+        b: 'Harmful distribution',
+        c: 'Local measurement',
+        e: 'Irrelevant distribution',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'One large product found distributed tests less flaky than non-distributed ones and infrastructure ' +
+            'load uncorrelated, against the common intuition. It is a single context, so the transferable part is the ' +
+            'method rather than the direction: execution time is the correlate worth checking first.'
+    },
+    {
+        setup: 'You must decide how much confidence a green rerun gives before you close a flakiness ticket.',
+        question: 'How many green runs suffice?',
+        a: 'Single runs',
+        b: 'Dozens of runs',
+        c: 'Hundreds of runs',
+        e: 'Impossible confidence',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Reaching 95% confidence that a passing test is not flaky took an average of about 170 reruns, which ' +
+            'is why rerunning is a poor instrument for proving stability even though it is cheap per run. A number does ' +
+            'suffice; it is simply far larger than teams assume.'
+    },
+    {
+        setup: 'Your division adopts test-driven development and mandates the ordering in its engineering standard.',
+        question: 'What should the standard mandate instead?',
+        a: 'Test-first ordering',
+        b: 'Pair programming',
+        c: 'Small uniform steps',
+        e: 'Coverage floors',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'Granularity and uniformity of development steps predict quality and productivity while the ' +
+            'sequencing does not, so mandating the order enforces the part that was not doing the work. Across the ' +
+            'accumulated studies the quality effect is small and grows with task size.'
+    },
+    {
+        setup: 'A study using students reports a result you would like to apply to your senior engineers.',
+        question: 'When does that transfer?',
+        a: 'Never transfers',
+        b: 'Always transfers',
+        c: 'On unfamiliar tasks',
+        e: 'On familiar tasks',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Given a carefully scoped task on an approach new to both groups, students and professionals ' +
+            'produced comparable code quality, so student subjects are not automatically a threat to validity. The ' +
+            'transfer depends on the approach being new to both, which is exactly what your seniors would not be.'
+    },
+    {
+        setup: 'You are asked whether your ML-backed feature can be tested like the rest of the system.',
+        question: 'What must the plan add?',
+        a: 'More unit tests',
+        b: 'Faster pipelines',
+        c: 'Drift checks',
+        e: 'Stricter reviews',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Industrial teams testing machine-learning systems report the difficulty in test data collection, ' +
+            'entanglement between components and regression in model performance. The execution is the familiar part; ' +
+            'what the plan owes is how the data is chosen and how performance regression is caught.'
+    },
+    {
+        setup: 'Your pre-submit budget can no longer hold the whole suite as the company grows.',
+        question: 'What should the second phase carry?',
+        a: 'The whole suite',
+        b: 'Nothing further',
+        c: 'Prioritised tests',
+        e: 'Manual testing',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Selecting before submit and prioritising after it is more cost-effective than either alone and can ' +
+            'be done without coverage data. The evidence comes from one organisation at very large scale, which is ' +
+            'exactly the position a company reaches when the full suite stops fitting.'
+    },
+    {
+        setup: 'Leadership asks for a single number describing whether your testing is working.',
+        question: 'What should you refuse to give?',
+        a: 'A defect count',
+        b: 'A trend line',
+        c: 'A single number',
+        e: 'A cost figure',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Coverage measures execution and not checking, mutation score is not comparable across ' +
+            'configurations, a green pipeline can hide silent failures, and a third of red builds say nothing about the ' +
+            'system. Every candidate for the single number is known to mislead in a documented way.'
+    },
 ];
 
 export default staffTesterQuestions;

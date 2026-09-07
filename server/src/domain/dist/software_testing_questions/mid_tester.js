@@ -868,5 +868,226 @@ const midTesterQuestions = [
             'developers spend a median of four hours deciding which it is. Failures sharing an error message with a ' +
             'recent failure, and the latency between patch and push, are the signals that predict it best.'
     },
+    {
+        setup: 'Your test environment drifts from production and nobody owns keeping the two aligned.',
+        question: 'What category of problem is that?',
+        a: 'A tooling problem',
+        b: 'A hardware problem',
+        c: 'A management problem',
+        e: 'A coding problem',
+        mmr: 300,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'The recognised challenges in test environments group into classical test management, development ' +
+            'and evolution, configuration, and automation of the environment itself. Drift with nobody owning it is a ' +
+            'management and evolution problem wearing technical clothes.'
+    },
+    {
+        setup: 'Your test environment is capable and stable, and teams still avoid using it.',
+        question: 'Where should you look?',
+        a: 'Its performance',
+        b: 'Its tooling',
+        c: 'Its fit',
+        e: 'Its capacity',
+        mmr: 300,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'Capability, usability and stability are intrinsic factors and they come second. Success depended ' +
+            'primarily on extrinsic ones: whether the environment supports the business strategy, the test organisation ' +
+            'and the testability of the product. A capable environment nobody needs stays unused.'
+    },
+    {
+        setup: 'Your team mocks a collaborator whose real implementation changes twice a year.',
+        question: 'What must accompany that mock?',
+        a: 'A performance test',
+        b: 'A code comment',
+        c: 'A contract check',
+        e: 'A second mock',
+        mmr: 300,
+        tags: ['Test Isolation', 'Test Doubles'],
+        explanation: 'A double keeps answering as it always did while the real thing moves, and every test using it keeps ' +
+            'passing. Something has to compare the double against the real interface, which is what a consumer-driven ' +
+            'contract test establishes between independently deployed services.'
+    },
+    {
+        setup: 'A generation tool gives you high coverage and unreadable tests. Another gives fewer tests you can read.',
+        question: 'What does the comparison show?',
+        a: 'Clear winners',
+        b: 'Slight differences',
+        c: 'Sharp trade-offs',
+        e: 'Identical outputs',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Test Generation'],
+        explanation: 'Six Java generation tools compared on coverage, mutation score, suite size, readability and real ' +
+            'fault detection differed sharply and none led on all of them. Readability and meaningful assertions were ' +
+            'named as the improvements the field still owes.'
+    },
+    {
+        setup: 'Your team plans to delete every test flagged by a smell detector before the release.',
+        question: 'What does the evidence say about that?',
+        a: 'Fewer defects',
+        b: 'Faster suites',
+        c: 'Lost coverage',
+        e: 'Zero effect',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Detectors misclassify most of what they report, and most individual smell types have only a minimal ' +
+            'effect on post-release defects. Deleting on a signal that wrong throws away real tests to remove a problem ' +
+            'that mostly is not there.'
+    },
+    {
+        setup: 'You must decide whether a belief-derived rule about good tests belongs in your review checklist.',
+        question: 'What should you require first?',
+        a: 'Team consensus',
+        b: 'Tool support',
+        c: 'Supporting evidence',
+        e: 'Management approval',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Test Quality'],
+        explanation: 'Twenty-nine characteristics of good test cases were drawn from practitioners, and when eight were ' +
+            'checked against repositories none found support. Consensus is what produced the list, so requiring more ' +
+            'consensus adds nothing that has not already been supplied.'
+    },
+    {
+        setup: 'You run mutation testing with one tool, then with another, and get different scores.',
+        question: 'What should you conclude?',
+        a: 'Broken tooling',
+        b: 'Changed suites',
+        c: 'Relative scores',
+        e: 'Unstable code',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score varies substantially with the operator set, and the operator set is chosen by ' +
+            'whoever runs the tool. A score is comparable with itself over time on a fixed configuration, and not ' +
+            'across tools or across teams.'
+    },
+    {
+        setup: 'You want to justify comparing two test criteria using generated mutants rather than real bugs.',
+        question: 'What is the alternative you are avoiding?',
+        a: 'Random inputs',
+        b: 'Coverage metrics',
+        c: 'Hand-seeded faults',
+        e: 'Production defects',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'The practical alternative is seeding faults by hand, and hand-seeded faults distort results more ' +
+            'than generated mutants do because someone chose them. Generated mutants predict the detection of real ' +
+            'faults, which is what makes them a defensible stand-in rather than a convenience.'
+    },
+    {
+        setup: 'A vendor claims mutant selection cuts your runs by 90% with no loss. You must design the check.',
+        question: 'What should the control arm be?',
+        a: 'Their old version',
+        b: 'Full mutation',
+        c: 'Random selection',
+        e: 'Branch coverage',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Selection has to beat sampling the same number of mutants at random, and the theoretical ceiling ' +
+            'for doing so is about 13%, with no evaluated strategy exceeding 5%. Against running everything, any cut ' +
+            'looks impressive and demonstrates nothing.'
+    },
+    {
+        setup: 'Your architects argue that splitting into services will make the tests flakier.',
+        question: 'What did one large product measure?',
+        a: 'Much flakier',
+        b: 'Somewhat flakier',
+        c: 'Rather less flaky',
+        e: 'Unchanged flakiness',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Distributed tests had a lower flaky failure rate than non-distributed ones in that product, and the ' +
+            'memory and processor a test required gave inconclusive results. Execution time was the strong correlate, ' +
+            'and it is one product, so this contradicts the intuition rather than settling it.'
+    },
+    {
+        setup: 'A test added last week is already failing at random, and your detector only runs monthly.',
+        question: 'What does that schedule miss?',
+        a: 'Nothing important',
+        b: 'Later flakiness',
+        c: 'The critical window',
+        e: 'Older tests',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'About 75% of flaky tests are flaky in the commit that adds them, and 85% counting directly modified ' +
+            'ones, so a detector aimed at new and changed tests catches most of them at the moment they appear. A ' +
+            'monthly sweep finds the same tests after a month of red builds.'
+    },
+    {
+        setup: 'Half your flaky tests contain a sleep or a shared fixture, and your team wants a general rule.',
+        question: 'What does refactoring the smell do?',
+        a: 'Displaced flakiness',
+        b: 'Hidden flakiness',
+        c: 'Removed flakiness',
+        e: 'Doubled flakiness',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Test Smells'],
+        explanation: 'In one study 54% of flaky tests contained a smell capable of causing the flakiness, and refactoring ' +
+            'that smell removed the flakiness in every one of those cases. The smell was the cause rather than a marker, ' +
+            'which is what makes this a rule worth having.'
+    },
+    {
+        setup: 'Your team must test a model whose output changes when it is retrained on new data.',
+        question: 'What breaks first?',
+        a: 'The test runner',
+        b: 'The build script',
+        c: 'The oracle',
+        e: 'The coverage tool',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Practitioners testing machine-learning systems report the difficulty in test data collection, ' +
+            'entanglement between components and regression in model performance. Deciding what the right answer is, ' +
+            'when the right answer is statistical, is the part ordinary test tooling does not carry.'
+    },
+    {
+        setup: 'Your unit testing effort is questioned because the defects it prevents are invisible.',
+        question: 'What does the safety-critical evidence show?',
+        a: 'Cost is understated',
+        b: 'Benefit is overstated',
+        c: 'Cost is overstated',
+        e: 'Benefit is invisible',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'In safety-related industrial projects the perceived cost of unit testing is exaggerated relative to ' +
+            'the defects it detects. In at least one other industrial context the monetary cost genuinely exceeded the ' +
+            'savings, so the answer depends on what a defect costs where you are.'
+    },
+    {
+        setup: 'You are choosing an order for integrating and testing modules, and your lead says it makes no difference.',
+        question: 'What did the comparison find?',
+        a: 'Equal strategies',
+        b: 'Bottom-up leading',
+        c: 'Top-down leading',
+        e: 'Random leading',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Integration Testing'],
+        explanation: 'Integration strategy affected defect detection, with top-down integration correcting the most ' +
+            'defects in the comparison. The same study favoured neither the presence nor the absence of spot unit ' +
+            'testing, so the order mattered and that particular addition did not.'
+    },
+    {
+        setup: 'Your CI has no coverage data and a vendor offers a machine-learned test ordering model.',
+        question: 'What is the cheaper first move?',
+        a: 'The learned model',
+        b: 'Coverage collection',
+        c: 'Failure history',
+        e: 'Alphabetical order',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Prioritisation'],
+        explanation: 'Ordering by failure history alone is effective in CI and frequently matches or beats complex ' +
+            'learned models, needing no coverage data and no training. Its blind spot is tests with no history, which ' +
+            'is precisely the new ones, so it wants a rule for those.'
+    },
+    {
+        setup: 'Your microservice teams each test their own service thoroughly and a cross-service flow still breaks.',
+        question: 'What do practitioners report using?',
+        a: 'Dedicated solutions',
+        b: 'Formal verification',
+        c: 'Unit and end-to-end',
+        e: 'Nothing at all',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Microservices'],
+        explanation: 'Practitioners report unit and end-to-end testing as their most-used microservice strategies while ' +
+            'also reporting that no dedicated solutions exist for the design, monitoring and testing complexity ' +
+            'microservices introduce. The specialised techniques exist and are not what the work runs on.'
+    },
 ];
 exports.default = midTesterQuestions;

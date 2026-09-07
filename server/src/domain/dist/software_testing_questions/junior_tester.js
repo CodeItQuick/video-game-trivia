@@ -868,5 +868,239 @@ const juniorTesterQuestions = [
             'can exceed 80%. In industrial projects with hardware in the loop the split moves, with compilation at 47% ' +
             'and testing at 36%, so the answer depends on the pipeline and testing leads where it was studied here.'
     },
+    {
+        setup: 'Your team spends most of a sprint getting a test environment to stand up correctly.',
+        question: 'How common is that experience?',
+        a: 'Unusual',
+        b: 'Occasional',
+        c: 'Typical',
+        e: 'Unheard of',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'Defining, setting up and maintaining a test environment is a recurring source of pitfalls and a major ' +
+            'cost driver in test automation. It is one of the standard problems of the practice rather than a sign that ' +
+            'your team is doing something unusual.'
+    },
+    {
+        setup: 'You must choose which test environment problem to fix first, and everything looks technical.',
+        question: 'What usually decides success?',
+        a: 'Hardware capacity',
+        b: 'Tool selection',
+        c: 'Organisational fit',
+        e: 'Network speed',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Environments'],
+        explanation: 'Across five large companies, successful test environments depended first on things outside the ' +
+            'environment: alignment with the business strategy, the test organisation and the testability of the ' +
+            'product. Capability, usability and stability were optimised after those were right.'
+    },
+    {
+        setup: 'A hand-written stand-in returns a fixed list. Six months later the real service returns pages.',
+        question: 'What happens to those tests?',
+        a: 'They fail loudly',
+        b: 'They slow down',
+        c: 'They pass wrongly',
+        e: 'They stop running',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Doubles'],
+        explanation: 'A double keeps answering the way it always did, so every test using it keeps passing while the real ' +
+            'behaviour has moved. Test doubles are measured introducing both smells and outright mistakes into test ' +
+            'code, and this is the failure mode that never announces itself.'
+    },
+    {
+        setup: 'Two tools generate tests for the same class. One scores higher on coverage, the other finds more faults.',
+        question: 'Which tool should you pick?',
+        a: 'The coverage tool',
+        b: 'The faster tool',
+        c: 'Neither automatically',
+        e: 'The newer tool',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Test Generation'],
+        explanation: 'Compared head to head, generation tools differ sharply on coverage, mutation score, suite size, ' +
+            'readability and real fault detection, and no single tool leads on all of them. The choice is a trade-off ' +
+            'against what you need, which is why the tools have not converged.'
+    },
+    {
+        setup: 'You inherit a suite where almost every test class carries at least one smell.',
+        question: 'How unusual is that suite?',
+        a: 'Highly unusual',
+        b: 'Mildly unusual',
+        c: 'Entirely normal',
+        e: 'Structurally impossible',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Test Smells'],
+        explanation: 'Around 86% of JUnit test classes carry at least one smell by the standard detection rules, so a ' +
+            'smelly suite is the ordinary case rather than a sign of neglect. Their measured cost is comprehension of ' +
+            'both the test code and the production code it exercises.'
+    },
+    {
+        setup: 'Your team asks whether adding more test cases or better checks would help most.',
+        question: 'Which one moves detection?',
+        a: 'More cases',
+        b: 'Faster cases',
+        c: 'Better checks',
+        e: 'Fewer cases',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Assertion count correlates strongly with a suite\'s effectiveness and explains why larger suites ' +
+            'appear better. Cases without checks raise coverage and leave detection where it was, which is exactly what ' +
+            'automatically generated suites demonstrate.'
+    },
+    {
+        setup: 'Your coverage sits at 60% and your manager asks what raising it to 70% will prevent.',
+        question: 'What can you honestly say?',
+        a: 'Many defects',
+        b: 'Some defects',
+        c: 'Negligible defects',
+        e: 'Countless defects',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Detection rises sharply only as coverage approaches very high levels, so a step in the middle of the ' +
+            'range buys little. Coverage is useful for finding the parts nothing reaches and is not a valid target, ' +
+            'which is the distinction the request quietly skips.'
+    },
+    {
+        setup: 'A generator writes two thousand tests overnight and every one of them passes.',
+        question: 'What did those tests record?',
+        a: 'Correct behaviour',
+        b: 'Expected behaviour',
+        c: 'Current behaviour',
+        e: 'Broken behaviour',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'With no specification, a generated test asserts whatever the code does today, so it pins the present ' +
+            'behaviour rather than the intended one. That is why generation triples coverage without changing the ' +
+            'number of bugs testers find.'
+    },
+    {
+        setup: 'Your suite is a hundred tests and your lead asks which single metric to watch.',
+        question: 'Which metric misleads least?',
+        a: 'Line coverage',
+        b: 'Test count',
+        c: 'Mutation score',
+        e: 'Suite runtime',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score asks whether a change to the code would be noticed, which is closer to what a suite ' +
+            'is for than whether a line ran. It predicts real fault detection better than the coverage metrics compared ' +
+            'against it, and it costs more to compute, which is the trade.'
+    },
+    {
+        setup: 'A teammate says your distributed tests will be flakier because there are more moving parts.',
+        question: 'What did one product measure?',
+        a: 'Markedly flakier',
+        b: 'Mildly flakier',
+        c: 'Less flaky',
+        e: 'Equally flaky',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'In one large industrial product the distributed tests had a lower flaky failure rate than the ' +
+            'non-distributed ones, and the memory and processor a test needed showed no clear relationship. Execution ' +
+            'time was the strong correlate, not architectural complexity.'
+    },
+    {
+        setup: 'Your longest test runs for four minutes and fails at random about once a week.',
+        question: 'What should you try first?',
+        a: 'More retries',
+        b: 'Faster machines',
+        c: 'Smaller tests',
+        e: 'Permanent quarantine',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Average execution time is the test characteristic most strongly correlated with flakiness rate, and ' +
+            'splitting long-running tests is the mitigation reported as effective. Splitting also narrows what has to be ' +
+            'rerun after a flaky failure, though each split carries its own setup cost.'
+    },
+    {
+        setup: 'You have twelve flaky tests. Someone suggests fixing them one at a time in ticket order.',
+        question: 'What should you do instead?',
+        a: 'Fix the oldest',
+        b: 'Fix the newest',
+        c: 'Group by cause',
+        e: 'Fix the slowest',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Roughly three quarters of flaky tests belong to a group sharing a root cause, so one fix can clear ' +
+            'several tests. Working in ticket order treats symptoms in an arbitrary sequence and pays the investigation ' +
+            'cost repeatedly for the same underlying problem.'
+    },
+    {
+        setup: 'Your team starts testing a machine-learning component the way it tests ordinary code.',
+        question: 'Where does the difficulty move?',
+        a: 'To execution',
+        b: 'To assertions',
+        c: 'To the data',
+        e: 'To the tooling',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Practitioners testing machine-learning systems report the hard parts as collecting test data, ' +
+            'entanglement between components, and regression in model performance. Running the tests is not what makes ' +
+            'it difficult, which is why the usual test tooling helps less than expected.'
+    },
+    {
+        setup: 'Some defects only appear in production, on real data your test environment never holds.',
+        question: 'What is the recognised response?',
+        a: 'More unit tests',
+        b: 'Longer staging',
+        c: 'Field testing',
+        e: 'Bigger environments',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Testing in the deployed environment to reveal what in-house testing cannot is an established family ' +
+            'of techniques with a surveyed body of approaches behind it. It is a recognised answer to a real limit ' +
+            'rather than an admission that the earlier testing was inadequate.'
+    },
+    {
+        setup: 'Your team assumes every developer runs the tests in their editor before pushing.',
+        question: 'How many actually do?',
+        a: 'Almost all',
+        b: 'Almost none',
+        c: 'About half',
+        e: 'Every junior',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Monitored over 2.5 years across 2,443 engineers, half of developers did not run tests in the IDE at ' +
+            'all, and most programming sessions ended without a test execution. Those who did test tended to do it ' +
+            'extensively, so the practice is concentrated rather than spread.'
+    },
+    {
+        setup: 'Your pipeline is red and you must tell leadership what fraction of red builds are real defects.',
+        question: 'What is the honest figure?',
+        a: 'Nearly all',
+        b: 'About two thirds',
+        c: 'About a third',
+        e: 'Almost none',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'About 18% of suite executions fail, roughly 13% of those failures are flaky and about 26% of the ' +
+            'rest come from broken or obsolete tests, so roughly a third say nothing about the system. Two thirds do, ' +
+            'which is why the signal is worth keeping honest.'
+    },
+    {
+        setup: 'Your suite runs an hour on every commit and your team wants both speed and coverage.',
+        question: 'What combination is supported?',
+        a: 'Selection and deletion',
+        b: 'Sampling and retries',
+        c: 'Selection and prioritisation',
+        e: 'Batching and deletion',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Selecting the tests a change can affect and ordering the rest by how likely they are to fail cuts ' +
+            'feedback time substantially, with reported savings around 84% while still triggering roughly 90% of the ' +
+            'failures. Deleting and sampling drop coverage permanently instead.'
+    },
+    {
+        setup: 'You already run tests in parallel across eight machines and want another improvement that stacks.',
+        question: 'What stacks with parallel execution?',
+        a: 'More machines',
+        b: 'Longer timeouts',
+        c: 'Prioritisation',
+        e: 'Fewer tests',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Parallel Execution'],
+        explanation: 'Parallelising execution and prioritising tests are orthogonal optimisations that combine, and under ' +
+            'parallel execution cost-aware prioritisation outperformed the other techniques compared. More machines buy ' +
+            'a constant factor and change nothing about the order failures arrive in.'
+    },
 ];
 exports.default = juniorTesterQuestions;
