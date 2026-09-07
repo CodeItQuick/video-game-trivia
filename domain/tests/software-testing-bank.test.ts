@@ -20,6 +20,13 @@ const bank = [
 
 const categoryOf = (question: { tags: string[] }): string => question.tags[0];
 
+const tiersByName = {
+    junior: juniorTesterQuestions,
+    mid: midTesterQuestions,
+    senior: seniorTesterQuestions,
+    staff: staffTesterQuestions,
+};
+
 describe('the Software Testing bank', () => {
     it('tags every question with exactly two tags', () => {
         const wrong = bank.filter(question => question.tags.length !== 2);
@@ -66,17 +73,11 @@ describe('the floor under each Testing category', () => {
     const QUESTIONS_PER_CATEGORY = 17;
     const TIERS_PER_CATEGORY = 3;
 
-    const tiers = {
-        junior: juniorTesterQuestions,
-        mid: midTesterQuestions,
-        senior: seniorTesterQuestions,
-        staff: staffTesterQuestions,
-    };
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
 
-    it('holds at least twenty questions in every category', () => {
+    it('holds at least QUESTIONS_PER_CATEGORY questions in every category', () => {
         const short = TESTING_CATEGORIES.filter(
             category => countIn(bank, category) < QUESTIONS_PER_CATEGORY,
         );
@@ -88,10 +89,35 @@ describe('the floor under each Testing category', () => {
         // A category living in one tier is a category the random draw meets
         // rarely, because the four tiers are drawn from independently.
         const thin = TESTING_CATEGORIES.filter(
-            category => Object.values(tiers)
+            category => Object.values(tiersByName)
                 .filter(questions => countIn(questions, category) > 0).length < TIERS_PER_CATEGORY,
         );
 
         expect(thin).toEqual([]);
+    });
+});
+
+/**
+ * QUIZ-166. `TieredQuestioner.poolToDrawFrom` picks a tier uniformly and then a
+ * question uniformly inside it, so exposure is per tier and not per question.
+ * The tiers hold roughly equal counts today and that is what keeps the draw
+ * even. Let one reach 100 while another stays at 30 and every question in the
+ * small tier becomes more than three times likelier to be asked, which quietly
+ * turns the tier a player is rated into a different quiz.
+ *
+ * This guards the bank as it stands and fails loudly if authoring skews it.
+ */
+describe('the balance between the four Testing tiers', () => {
+    // A tenth is wide enough for the odd extra question a category needs and
+    // narrow enough that a tier cannot quietly run ahead of the others.
+    const TOLERANCE = 1.1;
+
+    it('keeps the largest tier within a tenth of the smallest', () => {
+        const sizes = Object.entries(tiersByName).map(([name, questions]) => [name, questions.length] as const);
+        const smallest = Math.min(...sizes.map(([, size]) => size));
+
+        const runaway = sizes.filter(([, size]) => size > smallest * TOLERANCE);
+
+        expect(runaway).toEqual([]);
     });
 });

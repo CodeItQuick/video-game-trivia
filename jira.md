@@ -6755,7 +6755,12 @@ which is what makes the research passes necessary rather than optional.
 ---
 
 ### QUIZ-166 · Hold the four tiers level
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. A domain test fails when the largest tier exceeds the
+smallest by more than a tenth, named as a constant with the draw as its reason.
+It passes against 30/30/30/31 today. The tier map was lifted to module scope so
+the floor test and this one read the same thing.
 **Discovered by:** reading the draw in `tiered-questioner.ts` while planning E16
 
 `poolToDrawFrom` picks a tier uniformly and then a question uniformly inside it,
@@ -7266,7 +7271,7 @@ other ticket here.
 | QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
 | QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | Yes       |
 | QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
-| QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | No        |
+| QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | Yes       |
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | No        |
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | No        |
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | No        |
