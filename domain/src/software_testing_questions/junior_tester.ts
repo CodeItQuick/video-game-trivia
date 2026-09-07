@@ -645,6 +645,227 @@ const juniorTesterQuestions = [
             'more than a day later. What they are looking for is a job marked successful that quietly skipped part of ' +
             'its work, which comes from artifact errors, caching errors and ignored exit codes.'
     },
+    {
+        setup: 'Two suites cover the same code. One holds twice as many assertions as the other.',
+        question: 'Which suite finds more faults?',
+        a: 'The shorter suite',
+        b: 'Neither reliably',
+        c: 'The asserting suite',
+        e: 'Both equally',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'The number of assertions in a suite correlates strongly with how many faults it detects, and it is ' +
+            'that factor rather than the number of tests which explains why bigger suites look better. Two suites can ' +
+            'run identical lines and differ entirely in what they notice.'
+    },
+    {
+        setup: 'A test calls the code and asserts nothing. It fails only when something throws.',
+        question: 'What share of faults does that catch?',
+        a: 'About half',
+        b: 'About a third',
+        c: 'About a tenth',
+        e: 'Almost all',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Leaving the runtime to be the oracle caught under 11% of faults in a controlled comparison. Adding ' +
+            'runtime assertions caught about 53% of what it missed. A test with no check is not worthless, and it is ' +
+            'close to it.'
+    },
+    {
+        setup: 'A colleague asserts on the whole returned object in every test, to be thorough.',
+        question: 'What does that extra checking buy?',
+        a: 'Far more failures',
+        b: 'Twice the failures',
+        c: 'Slightly more failures',
+        e: 'Zero extra failures',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Checking part of the output state revealed nearly as many failures as checking all of it, and ' +
+            'checking less frequently was about as effective as checking more often. The gain from exhaustive checking ' +
+            'is real and small, and it is paid for in tests that are harder to read and to keep.'
+    },
+    {
+        setup: 'A test asserts on a timestamp the code generated. Nothing in the test decides that value.',
+        question: 'What is that assertion?',
+        a: 'Thorough',
+        b: 'Redundant',
+        c: 'Brittle',
+        e: 'Flaky',
+        mmr: 250,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'An assertion that depends on a value the test does not control is brittle by construction: it will ' +
+            'change when something unrelated changes. Automated analysis of over 4,000 real tests found 164 such ' +
+            'assertions and 1,618 tests supplying inputs that no assertion ever checked.'
+    },
+    {
+        setup: 'Your Android GUI tests need changing almost every release. You classify why.',
+        question: 'What causes most of the changes?',
+        a: 'Application logic',
+        b: 'Test logic',
+        c: 'Interface changes',
+        e: 'Framework upgrades',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Around 70% of the modifications to GUI test methods are induced by changes to the interface rather ' +
+            'than to the application logic, and GUI-related causes appear in about 55% of modified test methods. The ' +
+            'test is coupled to how the screen is arranged, which changes for reasons that have nothing to do with it.'
+    },
+    {
+        setup: 'Your team lets GUI test maintenance pile up for a quarter, then fixes everything at once.',
+        question: 'What does that cost compared with fixing continuously?',
+        a: 'Rather less',
+        b: 'Broadly equal',
+        c: 'Rather more',
+        e: 'Nothing extra',
+        mmr: 250,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Frequent maintenance of automated GUI tests is measurably less costly than infrequent big-bang ' +
+            'maintenance, and writing a new script costs more than maintaining an existing one. Deferring the work ' +
+            'compounds it, because each deferred change makes the next one harder to attribute.'
+    },
+    {
+        setup: 'A teammate says a test that runs the buggy line will find the bug.',
+        question: 'What else must be true?',
+        a: 'Covered lines',
+        b: 'Fast execution',
+        c: 'Observed results',
+        e: 'Isolated state',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'A fault is found only if the code runs and something notices the wrong result. Leaving that to the ' +
+            'runtime alone catches under 11% of faults, and in mature suites a large share of covered code is watched by ' +
+            'no oracle at all. Running the line is half of the requirement and gets all of the attention.'
+    },
+    {
+        setup: 'Your coverage report is at 90% and your team wants a second number that means something different.',
+        question: 'Which number adds most?',
+        a: 'Test count',
+        b: 'Suite runtime',
+        c: 'Mutation score',
+        e: 'Branch coverage',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score predicts real fault-detection capability better than any coverage metric compared ' +
+            'against it, because it asks whether a change to the code would be noticed rather than whether a line ran. ' +
+            'Branch coverage is another structural measure and adds less than it appears to.'
+    },
+    {
+        setup: 'Your suite runs in four minutes and your team wants to know if that is cheap or expensive.',
+        question: 'What does an automatic rerun cost?',
+        a: 'Dollars each',
+        b: 'Cents each',
+        c: 'Fractions each',
+        e: 'Hours each',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'In one industrial project an automatic rerun cost a small fraction of a cent, while letting the ' +
+            'pipeline fail and having a developer investigate cost several dollars. That gap is why rerunning is ' +
+            'rational as a first response even though it diagnoses nothing.'
+    },
+    {
+        setup: 'Your organisation asks what flaky tests are costing it in developer time over a year.',
+        question: 'What share of productive time goes there?',
+        a: 'Under one percent',
+        b: 'About ten percent',
+        c: 'A few percent',
+        e: 'About a third',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'A five-year study of one commercial project put the cost at about 2.5% of productive developer time: ' +
+            'roughly 1.1% investigating potentially flaky failures, 1.3% repairing them and 0.1% building tooling to ' +
+            'watch them. Small as a percentage and large as a headcount.'
+    },
+    {
+        setup: 'A test fails once in fifty runs. You are asked whether to fix it now or later.',
+        question: 'What decides that?',
+        a: 'The test age',
+        b: 'The test author',
+        c: 'The investigation cost',
+        e: 'The failure count',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'The comparison that decides it is the cost of investigating against the cost of rerunning, and ' +
+            'investigation is orders of magnitude dearer. Where reruns are cheap and investigation is not, deferring is ' +
+            'defensible. What that buys is time, not a fix, because a claimed fix often does not lower the rate.'
+    },
+    {
+        setup: 'A technique found real defects at your company and was dropped after three years anyway.',
+        question: 'What most likely ended it?',
+        a: 'Poor detection',
+        b: 'Team turnover',
+        c: 'Maintenance cost',
+        e: 'Tool licensing',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Visual GUI testing was adopted, shown to find defects, and abandoned after years of industrial use ' +
+            'because its maintenance burden outweighed what it found. A technique earns its place on the balance of ' +
+            'both, and finding defects is the half that gets measured in the pilot.'
+    },
+    {
+        setup: 'Your team must choose between inspecting a design document and testing the code that implements it.',
+        question: 'Which finds a wrong requirement?',
+        a: 'Unit tests',
+        b: 'Integration tests',
+        c: 'Inspection',
+        e: 'Either equally',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'Inspection is the better instrument for defects in requirements and design, and testing is the ' +
+            'better instrument for defects in code. Every test checks the code against the requirement, so a requirement ' +
+            'that is wrong passes all of them.'
+    },
+    {
+        setup: 'You are asked why two teams running the same practice report different results.',
+        question: 'What explains it best?',
+        a: 'Reporting error',
+        b: 'Team skill',
+        c: 'Different context',
+        e: 'Publication bias',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Most widely held beliefs about what drives quality hold sporadically: an effect that is large in one ' +
+            'project or release is absent in the next. Both teams can be reporting honestly, which is why an effect is ' +
+            'worth reporting with the conditions it held under.'
+    },
+    {
+        setup: 'Your pipeline reruns a failed job automatically and it passes. The build goes green.',
+        question: 'What has been established?',
+        a: 'The code works',
+        b: 'The test works',
+        c: 'Very little',
+        e: 'The machine failed',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'A rerun that passes tells you the failure was not deterministic and nothing else. Reaching real ' +
+            'confidence that a passing test is not flaky took around 170 reruns on average. Rerunning is cheap and ' +
+            'rational; treating a green rerun as evidence is where it goes wrong.'
+    },
+    {
+        setup: 'You want faster CI feedback and your suite already runs on every commit.',
+        question: 'Which change keeps the coverage?',
+        a: 'Deleting slow tests',
+        b: 'Running weekly',
+        c: 'Selecting tests',
+        e: 'Sampling tests',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Choosing the tests a change can affect cuts execution time substantially, with reported savings ' +
+            'around 84% while still triggering roughly 90% of failures. Deleting and sampling both drop coverage ' +
+            'permanently, and running weekly keeps everything and removes the feedback.'
+    },
+    {
+        setup: 'Your team is told compilation is the biggest cause of CI failure. You check your own logs.',
+        question: 'What do open-source projects show?',
+        a: 'Compilation leads',
+        b: 'Checkout leads',
+        c: 'Testing leads',
+        e: 'Nothing leads',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Across open-source Java projects, test failures are the largest single category of build failure and ' +
+            'can exceed 80%. In industrial projects with hardware in the loop the split moves, with compilation at 47% ' +
+            'and testing at 36%, so the answer depends on the pipeline and testing leads where it was studied here.'
+    },
 ];
 
 export default juniorTesterQuestions;

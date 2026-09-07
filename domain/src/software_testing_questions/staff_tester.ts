@@ -657,6 +657,240 @@ const staffTesterQuestions = [
             'often unsure whether a job failure represents a real failure at all. A green pipeline says the tests that ' +
             'exist passed, and confidence in quality adds an assumption about what those tests cover.'
     },
+    {
+        setup: 'You set one measurable standard for test quality across an organisation.',
+        question: 'Which standard has the strongest support?',
+        a: 'Suite size',
+        b: 'Line coverage',
+        c: 'Assertion density',
+        e: 'Execution speed',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Assertion count correlates strongly with fault-detection effectiveness and explains the apparent ' +
+            'effect of suite size. Coverage correlates weakly once size is controlled, and speed measures cost rather ' +
+            'than value, so density of checking is the measure with evidence behind it.'
+    },
+    {
+        setup: 'A vendor ships a generator that produces tests with no oracles and triples your coverage.',
+        question: 'What do you expect to change?',
+        a: 'Escaped defects',
+        b: 'Detection ability',
+        c: 'Reported coverage',
+        e: 'Review burden',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Test Generation'],
+        explanation: 'Generation raises coverage dramatically, by up to three times, without increasing the bugs testers ' +
+            'find, because a generated test without an oracle records behaviour rather than judging it. Leaving the ' +
+            'runtime as the only oracle catches under 11% of faults.'
+    },
+    {
+        setup: 'Your teams argue about how much program state a test should check after each action.',
+        question: 'What should the guidance say?',
+        a: 'Check everything',
+        b: 'Check nothing',
+        c: 'Check selectively',
+        e: 'Check repeatedly',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Checking part of the output state revealed nearly as many failures as checking all of it, and ' +
+            'checking less frequently was about as effective. Human-written assertions also under-observe available ' +
+            'state, so the guidance is to choose what to check deliberately rather than to maximise or minimise it.'
+    },
+    {
+        setup: 'You must reduce the maintenance cost of an end-to-end suite that breaks on every redesign.',
+        question: 'What should you attack first?',
+        a: 'Test data',
+        b: 'Assertion depth',
+        c: 'Element locators',
+        e: 'Execution order',
+        mmr: 400,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Around 70% of GUI test modifications are induced by interface changes, and locator and ' +
+            'synchronisation issues are the most commonly performed changes. Better test design, such as removing ' +
+            'duplicated keywords, has been estimated to cut the required changes by roughly 70%.'
+    },
+    {
+        setup: 'Your organisation asks whether to adopt visual GUI testing across all product lines.',
+        question: 'What does the long-term evidence show?',
+        a: 'Sustained adoption',
+        b: 'Immediate failure',
+        c: 'Eventual abandonment',
+        e: 'Universal success',
+        mmr: 400,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'One company adopted it, found real defects with it, used it for years and then abandoned it because ' +
+            'maintenance outweighed the benefit, replacing it with an interface that does not exercise the GUI a user ' +
+            'sees. Long-term viability is a separate question from whether a technique works.'
+    },
+    {
+        setup: 'You are asked to certify that a suite meeting your coverage standard is adequate.',
+        question: 'What does the standard omit?',
+        a: 'Execution breadth',
+        b: 'Path coverage',
+        c: 'Oracle quality',
+        e: 'Test count',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Structural coverage computation does not consider what any oracle observed, and the gap between ' +
+            'executed and observed reaches tens of percentage points even in mature suites, correlating strongly and ' +
+            'negatively with fault detection. The standard certifies execution and is read as certifying adequacy.'
+    },
+    {
+        setup: 'Mutation analysis is too slow for your codebase and you need a fast proxy for where tests fall short.',
+        question: 'Which proxy is quickest?',
+        a: 'Dynamic slicing',
+        b: 'Observational slicing',
+        c: 'Pseudo-tested statements',
+        e: 'Branch counting',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Identifying pseudo-tested statements ran in seconds where dynamic slicing took minutes and ' +
+            'observational slicing took over an hour, and it isolated the areas with the lowest mutation scores. It ' +
+            'points at where oracles are missing rather than where execution is missing.'
+    },
+    {
+        setup: 'A team proposes a mutation score target in every service scorecard across the company.',
+        question: 'What should you put there instead?',
+        a: 'Higher targets',
+        b: 'Lower targets',
+        c: 'Surviving mutants',
+        e: 'Coverage targets',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation adequacy is neither practical nor desirable at scale, and what worked across 1.9 million ' +
+            'change sets was surfacing productive mutants during review with no score to reach. A list of survivors a ' +
+            'developer can act on carries information a percentage does not.'
+    },
+    {
+        setup: 'Your flakiness programme must choose between funding investigation and funding automatic reruns.',
+        question: 'What did the cost data support?',
+        a: 'More investigation',
+        b: 'Equal funding',
+        c: 'More reruns',
+        e: 'Neither activity',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'An automatic rerun cost a fraction of a cent against several dollars for a manual investigation of ' +
+            'the same failure, which led that organisation to shift effort from investigation towards rerunning. It is ' +
+            'a decision about where the money goes, and it fixes nothing, which is the trade being made.'
+    },
+    {
+        setup: 'You must set a flakiness policy covering both unit tests and a large browser suite.',
+        question: 'What must the policy separate?',
+        a: 'Owners',
+        b: 'Test age',
+        c: 'Execution cost',
+        e: 'Test outcome',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Test Fragility'],
+        explanation: 'Detection by rerunning assumes cheap executions, and UI tests are resource-heavy with far larger ' +
+            'input spaces, so a single rerun policy is either wasteful for one group or useless for the other. Most ' +
+            'flakiness research studies unit tests, which is where the default advice comes from.'
+    },
+    {
+        setup: 'Your organisation asks for one figure describing what flakiness costs it each year.',
+        question: 'What is the honest answer?',
+        a: 'Precise figures',
+        b: 'Unknown figures',
+        c: 'Expected magnitude',
+        e: 'Vendor benchmarks',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'One five-year industrial study put it near 2.5% of productive developer time using a cost model ' +
+            'anyone can instantiate, and it is one project in one context. Quoting it as your number is wrong; quoting ' +
+            'it as the scale to expect, and then measuring your own, is what the model was built for.'
+    },
+    {
+        setup: 'Two of your teams report opposite results from the same practice, and both have data.',
+        question: 'What should the organisation conclude?',
+        a: 'Team error',
+        b: 'Practice failure',
+        c: 'Context dependence',
+        e: 'Measurement noise',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Most widely held beliefs about what drives quality hold sporadically, appearing strongly in one ' +
+            'project or release and vanishing in the next, which is why two honest reports can disagree. The useful ' +
+            'output is the conditions under which each held, not a ruling on which team was right.'
+    },
+    {
+        setup: 'You are writing the testing strategy for a new division and have budget for two techniques.',
+        question: 'How should you choose them?',
+        a: 'Highest detection',
+        b: 'Lowest cost',
+        c: 'Different fault types',
+        e: 'Team familiarity',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'No single technique dominates, and combinations are consistently far more effective than any one ' +
+            'alone because different techniques find different faults. Choosing the two that overlap most buys the ' +
+            'least, even if each ranks highly on its own.'
+    },
+    {
+        setup: 'A performance test suite is proposed for a system that has never had one.',
+        question: 'What is the first risk to manage?',
+        a: 'Insufficient load',
+        b: 'Hardware cost',
+        c: 'Known bad practices',
+        e: 'Tool selection',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Performance Testing'],
+        explanation: 'Performance testing has an empirically grounded catalogue of 29 recurring bad practices across ' +
+            'design, implementation and execution, drawn from 415 practitioner sources and validated with engineers. ' +
+            'The documented risk is doing it wrongly in a way that silently invalidates the measurement.'
+    },
+    {
+        setup: 'Your pipeline runs at very large scale and coverage data for every test is too costly to collect.',
+        question: 'What can still order the tests?',
+        a: 'Static analysis',
+        b: 'Code ownership',
+        c: 'Failure history',
+        e: 'Alphabetical order',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Prioritisation'],
+        explanation: 'Prioritisation driven by failure history alone is effective in CI and frequently matches or beats ' +
+            'complex machine-learned models, and it needs no coverage data. Its limitation is tests with no history, ' +
+            'which are exactly the new ones, so it pairs badly with a rapidly changing suite on its own.'
+    },
+    {
+        setup: 'You must explain to leadership why a green pipeline is not the same as a shippable product.',
+        question: 'What is the sharpest evidence?',
+        a: 'Flaky failures',
+        b: 'Slow builds',
+        c: 'Silent failures',
+        e: 'Skipped tests',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Jobs marked successful that skipped part of their work are the sharpest case, because they defeat ' +
+            'the signal itself rather than adding noise to it. Eleven percent of successful jobs are rerun by ' +
+            'developers who suspect it, and artifact errors, caching errors and ignored exit codes are the mechanisms.'
+    },
+    {
+        setup: 'Your organisation runs concurrent builds and developers keep debugging failures caused by other pushes.',
+        question: 'What should you build first?',
+        a: 'More machines',
+        b: 'Stricter merges',
+        c: 'Relatedness signals',
+        e: 'Longer timeouts',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Developers spend a median of four hours deciding whether a legitimate failure relates to their own ' +
+            'push. Failures sharing an error message with a recent failure, the latency from patch to push, and the ' +
+            'comment volume before the failure all predict it, so the attribution can be assisted before it is removed.'
+    },
+    {
+        setup: 'You inherit a suite where most tests were generated automatically and coverage is very high.',
+        question: 'What should you audit first?',
+        a: 'Execution time',
+        b: 'Test naming',
+        c: 'Oracle presence',
+        e: 'Branch coverage',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'Generated suites raise coverage without raising the defects found, because the oracle is the ' +
+            'hard part and generation does not supply it. Checking what those tests assert, rather than what they run, ' +
+            'is what separates a suite that guards behaviour from one that records it.'
+    },
 ];
 
 export default staffTesterQuestions;

@@ -647,5 +647,226 @@ const midTesterQuestions = [
             'build history: for most projects more than half of failed builds directly follow another failure, reaching ' +
             '80% in some. Process metrics mattered in some projects; history mattered in all of them.'
     },
+    {
+        setup: 'You must raise the fault detection of a suite whose coverage is already high.',
+        question: 'What should you add?',
+        a: 'More test cases',
+        b: 'More fixtures',
+        c: 'More assertions',
+        e: 'More test data',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Assertion count correlates strongly with a suite\'s effectiveness, and it is that factor rather than ' +
+            'the number of tests which explains why larger suites detect more. Adding cases without adding checks grows ' +
+            'the runtime and moves the detection very little.'
+    },
+    {
+        setup: 'Your generated tests execute the code and assert only that nothing throws.',
+        question: 'What have they established?',
+        a: 'Correct behaviour',
+        b: 'Regression safety',
+        c: 'Absence of crashes',
+        e: 'Adequate coverage',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'The runtime alone catches under 11% of faults, so a suite asserting nothing establishes that the code ' +
+            'did not crash on those inputs. It does raise coverage, which is why generated suites look strong on the ' +
+            'metric and do not move the number of bugs found.'
+    },
+    {
+        setup: 'A reviewer asks you to assert on every field of every returned object, in every test.',
+        question: 'What is the honest counter-argument?',
+        a: 'Runtime cost',
+        b: 'Reviewer preference',
+        c: 'Small marginal gain',
+        e: 'Coverage loss',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Checking part of the output state revealed nearly as many failures as checking all of it. The gain ' +
+            'from exhaustive checking is real and small, and it is paid for in tests that are harder to read and that ' +
+            'break on changes nobody cares about.'
+    },
+    {
+        setup: 'Your test supplies three inputs and asserts on one returned field.',
+        question: 'What has the analysis found in real suites?',
+        a: 'Rare unused inputs',
+        b: 'Absent unused inputs',
+        c: 'Common unused inputs',
+        e: 'Unmeasurable inputs',
+        mmr: 300,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'Automated analysis of more than 4,000 real JUnit tests found 1,618 with inputs that no assertion ' +
+            'ever checked, alongside 164 brittle assertions depending on values the test did not control. Both are ' +
+            'common and both are detectable without reading the test.'
+    },
+    {
+        setup: 'You are choosing a locator strategy for a new web test suite that must survive redesigns.',
+        question: 'What does fragility research warn about?',
+        a: 'Slow selectors',
+        b: 'Nested selectors',
+        c: 'Positional selectors',
+        e: 'Cached selectors',
+        mmr: 300,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'GUI test fragility is dominated by locator and synchronisation issues, and around 70% of GUI test ' +
+            'changes are induced by the interface rather than by the logic. A locator tied to where an element sits ' +
+            'breaks on any rearrangement, which is the change a redesign guarantees.'
+    },
+    {
+        setup: 'Your keyword-driven suite has thirty percent duplicated keywords across its test cases.',
+        question: 'What does better test design buy here?',
+        a: 'Faster execution',
+        b: 'Higher coverage',
+        c: 'Fewer edits',
+        e: 'Simpler tooling',
+        mmr: 300,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'An industrial study of keyword-driven suites found over 30% of keywords duplicated and estimated that ' +
+            'better design could cut the changes needed to follow the application by roughly 70%. Duplication turns one ' +
+            'interface change into many edits, which is the maintenance cost rather than the runtime.'
+    },
+    {
+        setup: 'You must justify mutation testing to a team that already tracks branch coverage.',
+        question: 'What does mutation add that branches do not?',
+        a: 'Faster feedback',
+        b: 'Simpler reporting',
+        c: 'Oracle sensitivity',
+        e: 'Broader execution',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'A branch metric asks whether a path ran. A mutant asks whether a change to the code would be ' +
+            'noticed, which is a question about the checks rather than the execution. That is why mutation score ' +
+            'predicts real fault detection better than the coverage metrics it has been compared against.'
+    },
+    {
+        setup: 'A statement is executed by ten tests. No assertion ever observes what it produced.',
+        question: 'What is that statement called?',
+        a: 'Dead code',
+        b: 'Uncovered code',
+        c: 'Pseudo-tested code',
+        e: 'Duplicated code',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Code that runs but is checked by no oracle is pseudo-tested, and identifying it is a cheap ' +
+            'alternative to mutation analysis for finding where a suite falls short. Even in mature suites the gap ' +
+            'between covered and observed reaches tens of percentage points and tracks fault detection closely.'
+    },
+    {
+        setup: 'Your team debates whether to spend the next sprint on coverage or on the oracle gap.',
+        question: 'Which correlates with fault detection?',
+        a: 'Coverage alone',
+        b: 'Neither measure',
+        c: 'The oracle gap',
+        e: 'Both equally',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'The gap between what runs and what any oracle observes correlates strongly and negatively with ' +
+            'fault detection, and coverage on its own correlates weakly once suite size is controlled. Closing the gap ' +
+            'is the work that shows up as defects caught.'
+    },
+    {
+        setup: 'Your organisation spends about a fortieth of its developer time on flaky tests.',
+        question: 'Where does most of that time go?',
+        a: 'Building tooling',
+        b: 'Rerunning tests',
+        c: 'Investigating failures',
+        e: 'Rewriting suites',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'In the industrial case study the 2.5% split roughly as 1.1% investigating potentially flaky ' +
+            'failures, 1.3% repairing them and 0.1% on tooling. Reruns were negligible in cost, which is what led that ' +
+            'team to shift effort away from investigation and towards rerunning automatically.'
+    },
+    {
+        setup: 'Your web UI tests fail intermittently and rerunning the whole suite many times is too expensive.',
+        question: 'Why does rerunning suit them badly?',
+        a: 'They are unreliable',
+        b: 'They are numerous',
+        c: 'They are expensive',
+        e: 'They are old',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Test Fragility'],
+        explanation: 'UI tests have larger input spaces, more diverse running conditions and far higher cost per ' +
+            'execution than unit tests, which makes detection by repeated running impractical for exactly the tests ' +
+            'most prone to flakiness. Most flakiness research studies unit tests, so the usual advice transfers poorly.'
+    },
+    {
+        setup: 'A test asserts inside a callback. You are asked whether that pattern is safe.',
+        question: 'What can go wrong?',
+        a: 'A slow test',
+        b: 'A duplicated test',
+        c: 'A silent pass',
+        e: 'A skipped test',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Async Testing'],
+        explanation: 'If the test finishes before the callback runs, the assertion never executes and the test reports ' +
+            'green with nothing checked. Async wait is among the dominant causes of flakiness in Java and JavaScript, ' +
+            'and this variant is worse than a flaky failure because it never fails at all.'
+    },
+    {
+        setup: 'Your company pilots a testing technique, measures real defects found, and calls the pilot a success.',
+        question: 'What has the pilot not measured?',
+        a: 'Detection ability',
+        b: 'Developer opinion',
+        c: 'Maintenance cost',
+        e: 'Execution time',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Visual GUI testing was adopted on demonstrated defect-finding ability and abandoned years later ' +
+            'because maintenance outweighed it. A pilot measures the half that arrives first, and the cost that ends a ' +
+            'technique accumulates over releases the pilot never sees.'
+    },
+    {
+        setup: 'Two techniques each find about the same number of defects in your trial.',
+        question: 'What does the evidence suggest doing?',
+        a: 'Pick the cheaper',
+        b: 'Pick the faster',
+        c: 'Use both',
+        e: 'Pick either',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'No single defect-detection technique dominates, and combinations are consistently far more ' +
+            'effective than any one technique alone, because different techniques find different faults rather than ' +
+            'more of the same ones. Equal counts in a trial do not mean equal sets.'
+    },
+    {
+        setup: 'Your pipeline fails a fifth of the time. You must decide whether to batch commits.',
+        question: 'What does that failure rate mean?',
+        a: 'Batching is pointless',
+        b: 'Batching is risky',
+        c: 'Batching still pays',
+        e: 'Batching is required',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Every project failing fewer than 40% of its builds gains from batching, and a batch of four cuts ' +
+            'executions by roughly 48% without bisection. At a fifth you are comfortably inside the range where the ' +
+            'saving survives the bisections that failures trigger.'
+    },
+    {
+        setup: 'A job in your pipeline caches dependencies. The cache step fails and the job reports success.',
+        question: 'What has your pipeline produced?',
+        a: 'A flaky failure',
+        b: 'A real failure',
+        c: 'A false success',
+        e: 'A skipped job',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Caching errors are among the most frequent causes of silent failures, where a job is marked ' +
+            'successful without completing its work. Eleven percent of successful jobs are rerun by developers who ' +
+            'suspect exactly this, and a third of those reruns happen more than a day later.'
+    },
+    {
+        setup: 'Two builds run concurrently. Yours fails and the other passes on nearly the same code.',
+        question: 'What should you check before debugging?',
+        a: 'The test names',
+        b: 'The machine load',
+        c: 'The other build',
+        e: 'The compiler version',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'In a busy pipeline a legitimate failure is often unrelated to the push that triggered it, and ' +
+            'developers spend a median of four hours deciding which it is. Failures sharing an error message with a ' +
+            'recent failure, and the latency between patch and push, are the signals that predict it best.'
+    },
 ];
 exports.default = midTesterQuestions;

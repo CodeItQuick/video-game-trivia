@@ -653,6 +653,227 @@ const seniorTesterQuestions = [
             'operation errors, caching errors and ignored exit codes. A crash or a cancellation is loud and shows up as ' +
             'a failure, which is precisely why neither produces the illusion of success.'
     },
+    {
+        setup: 'A study reports that larger test suites detect more faults. You want the mechanism behind it.',
+        question: 'What carries that effect?',
+        a: 'Execution time',
+        b: 'Test count',
+        c: 'Assertion count',
+        e: 'Coverage breadth',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Assertion count correlates strongly with effectiveness and directly influences the relationship ' +
+            'between suite size and effectiveness. Treating the test method as the smallest unit hides that, which is ' +
+            'why the size finding looked like a fact about quantity rather than about checking.'
+    },
+    {
+        setup: 'You must choose between adding runtime assertions to the code and adding tests without oracles.',
+        question: 'Which buys more detection?',
+        a: 'Oracle-free tests',
+        b: 'Neither measurably',
+        c: 'Runtime assertions',
+        e: 'Both equally',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'The implicit oracle provided by the runtime caught under 11% of faults, while runtime assertions ' +
+            'embedded in the implementation caught about 53% of the rest. Simple code metrics also predicted which ' +
+            'methods benefit from assertion-based oracles, so the effort can be aimed.'
+    },
+    {
+        setup: 'Your model-based tests check the entire program state after every step, and the suite is slow to maintain.',
+        question: 'What does the evidence permit?',
+        a: 'Checking everything',
+        b: 'Checking nothing',
+        c: 'Checking less',
+        e: 'Checking twice',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Assertions'],
+        explanation: 'Across ten oracle strategies, checking partial state revealed nearly as many failures as checking ' +
+            'entire states, and checking less frequently was about as effective as checking more often. Checking state ' +
+            'invariants emerged as a reasonably effective low-cost approach.'
+    },
+    {
+        setup: 'You audit your suite for assertions that depend on values the tests never set.',
+        question: 'What are you looking for?',
+        a: 'Weak assertions',
+        b: 'Missing assertions',
+        c: 'Brittle assertions',
+        e: 'Duplicate assertions',
+        mmr: 350,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'An assertion depending on values derived from uncontrolled inputs is brittle: it fails for reasons ' +
+            'unrelated to the behaviour under test. Dynamic tainting finds these alongside inputs no assertion checks, ' +
+            'and both were common across more than 4,000 real tests at reasonable analysis cost.'
+    },
+    {
+        setup: 'Your Android GUI suite consumes eight percent of all modified lines of code per release.',
+        question: 'How does that compare with other test code?',
+        a: 'Rather lower',
+        b: 'Broadly equal',
+        c: 'Rather higher',
+        e: 'Far lower',
+        mmr: 350,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'The share of modified lines belonging to GUI test code exceeded what generic JUnit-based test code ' +
+            'required in the same projects, and around 70% of those GUI test changes were induced by interface changes ' +
+            'rather than logic. That cost is cited as an obstacle to adopting GUI automation at all.'
+    },
+    {
+        setup: 'You must decide whether to fix GUI test breakage as it happens or in a quarterly sweep.',
+        question: 'What does the cost data support?',
+        a: 'The quarterly sweep',
+        b: 'Neither approach',
+        c: 'Continuous repair',
+        e: 'Rewriting instead',
+        mmr: 350,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Frequent maintenance was measurably less costly than infrequent big-bang maintenance across two ' +
+            'industrial companies, and developing a new script cost more than maintaining an existing one. Deferring ' +
+            'also removes the context that makes each break cheap to attribute.'
+    },
+    {
+        setup: 'You must find where a high-coverage suite is weakest, and mutation analysis is too slow to run.',
+        question: 'What is the cheaper substitute?',
+        a: 'Branch coverage',
+        b: 'Test counting',
+        c: 'Oracle gap analysis',
+        e: 'Static linting',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Identifying covered statements that no oracle observes costs far less than mutation analysis and ' +
+            'points at the same weakness. Pseudo-tested statement identification ran in seconds where slicing-based ' +
+            'approaches took minutes to hours, and it found the areas with the lowest mutation scores.'
+    },
+    {
+        setup: 'Your team runs mutation analysis to compare two test criteria, and a reviewer questions the design.',
+        question: 'What justifies using mutants?',
+        a: 'Cheap generation',
+        b: 'Exhaustive faults',
+        c: 'Real-fault prediction',
+        e: 'Unbiased sampling',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Generated mutants predict the detection of real faults well enough to substitute for them when ' +
+            'criteria are compared, and hand-seeded faults distort results more. Mutants are neither cheap nor ' +
+            'exhaustive, which is why the justification has to be about validity rather than convenience.'
+    },
+    {
+        setup: 'A team reports a mutation score of 95% and asks whether to keep pushing towards a hundred.',
+        question: 'What does the last stretch consist of?',
+        a: 'The hardest faults',
+        b: 'The rarest paths',
+        c: 'Unproductive mutants',
+        e: 'Untested branches',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'What survives at the top of the range is dominated by mutants that are equivalent, redundant or ' +
+            'simply uninteresting, which is why mutation adequacy is judged neither practical nor desirable at scale. ' +
+            'The effort buys tests for changes no user could observe.'
+    },
+    {
+        setup: 'You must justify a flakiness programme to a finance director who wants a number.',
+        question: 'Which budget does it come from?',
+        a: 'Testing time',
+        b: 'Build time',
+        c: 'Developer time',
+        e: 'Release time',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'A five-year study of one commercial project put the cost of flakiness at about 2.5% of productive ' +
+            'developer time, split across investigation, repair and tooling. It is one project and one context, which ' +
+            'is what makes it a defensible order of magnitude rather than a benchmark.'
+    },
+    {
+        setup: 'Your UI tests are the flakiest thing you own and rerunning them a hundred times is not affordable.',
+        question: 'What does that rule out?',
+        a: 'Root-cause analysis',
+        b: 'Locator changes',
+        c: 'Rerun-based detection',
+        e: 'Test rewriting',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Test Fragility'],
+        explanation: 'Detection by repeated running assumes cheap executions, and UI tests are resource-heavy with large ' +
+            'input spaces and diverse running conditions. That leaves the causes: most flakiness research studies unit ' +
+            'tests, so techniques validated there do not transfer to the tests that need them most.'
+    },
+    {
+        setup: 'Your team wants one rule that reduces flakiness in the tests it writes tomorrow.',
+        question: 'Which rule has measured support?',
+        a: 'More retries',
+        b: 'Solo execution',
+        c: 'Smaller tests',
+        e: 'Longer timeouts',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'Test size and test simplicity are the two perceived factors that held up against the artefacts, and ' +
+            'average execution time correlates most strongly with flakiness rate, with splitting long tests reported as ' +
+            'an effective mitigation. Retries and timeouts hide the symptom and leave the rate untouched.'
+    },
+    {
+        setup: 'A technique your organisation adopted three years ago is now being removed.',
+        question: 'What does that outcome establish?',
+        a: 'It never worked',
+        b: 'It was misapplied',
+        c: 'Its costs won',
+        e: 'It was replaced',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Visual GUI testing was abandoned at one company after years of use despite demonstrated ' +
+            'defect-finding ability, because the drawbacks outweighed it. Adoption and abandonment are both evidence, ' +
+            'and a technique that works can still lose on the balance of what it costs to keep.'
+    },
+    {
+        setup: 'You are asked whether inspection or testing should be cut when the budget halves.',
+        question: 'What does the comparison support?',
+        a: 'Cutting inspection',
+        b: 'Cutting testing',
+        c: 'Cutting neither',
+        e: 'Cutting either',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'No single technique dominates and combinations are far more effective than any one alone, because ' +
+            'each finds faults the others do not. Inspection is the better instrument for requirements and design ' +
+            'defects and testing for code defects, so cutting either removes a class of defect rather than a fraction.'
+    },
+    {
+        setup: 'Your CI already selects tests before merge. You must decide what happens after merge.',
+        question: 'What should the second phase do?',
+        a: 'Repeated selection',
+        b: 'Nothing further',
+        c: 'Test prioritisation',
+        e: 'Failure reruns',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Splitting into a pre-submit phase that selects and a post-submit phase that prioritises is more ' +
+            'cost-effective than either alone, and it can be done without coverage information. The evidence is one ' +
+            'organisation at very large scale, so a team whose full suite fits pre-submit gains less.'
+    },
+    {
+        setup: 'You are handed a green pipeline and asked to say what it proves about the product.',
+        question: 'What does it prove?',
+        a: 'Working product',
+        b: 'Adequate tests',
+        c: 'Passing tests',
+        e: 'Fast builds',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'A green pipeline says the tests that exist ran and passed, and 11% of successful jobs are rerun by ' +
+            'developers who do not believe even that. Surveyed CI users report a false sense of confidence when results ' +
+            'are trusted blindly, which is the gap between what a signal says and what it is read to say.'
+    },
+    {
+        setup: 'Your suite is sharded across machines and a hardcoded temporary path is shared by three tests.',
+        question: 'What kind of failure follows?',
+        a: 'A compilation error',
+        b: 'A permanent failure',
+        c: 'An intermittent failure',
+        e: 'A silent success',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Parallel Execution'],
+        explanation: 'Shared mutable state across parallel workers produces failures that depend on interleaving, which ' +
+            'is the shape of a flaky failure rather than a reproducible one. Parallelising is orthogonal to ' +
+            'prioritisation and combines with it, provided the tests do not quietly share resources.'
+    },
 ];
 
 export default seniorTesterQuestions;

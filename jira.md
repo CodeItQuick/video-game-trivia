@@ -7045,8 +7045,28 @@ single tier would only serve the players currently rated into it.
 ---
 
 ### QUIZ-172 · Grow the bank, round 2 of four
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-171
+
+**Shipped:** 2026-09-07. 69 new questions take the bank to 261, tiers at
+65/65/65/66, thinnest category 41. The floor ratchets from 29 to 41.
+
+**A deepening pass came first, and it was needed.** At 106 claims the budget
+showed 211 free slots against 208 questions still to write, which is 400 reached
+only by putting every claim at exactly five. Two queries added eleven claims on
+test oracles and GUI fragility, which is subject matter the bank had none of and
+a working tester meets constantly.
+
+**Three ceiling warnings were relieved rather than declared away.**
+`mid_tester.ts#60`, a test asserting inside a callback, moved from `-14` to
+`-15`, which is where async wait actually lives. `staff_tester.ts#19` moved from
+`-34` to `-82`, clearing the debt QUIZ-165 recorded. `junior_tester.ts#59` moved
+from `-105` to `-47`. Only `-105` needed a declared ceiling, and it earned one by
+carrying four separately measured figures.
+
+**One key had no claim, so the claim was written rather than the key bent.**
+`-107` says oracle-gap analysis is the cheap substitute for mutation analysis;
+the two questions had been hung on `-07`, which does not say that.
 
 About 70 more questions on QUIZ-171's criteria, taking the bank to roughly 261
 and every category to about 44.
@@ -7389,7 +7409,7 @@ other ticket here.
 | QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
 | QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
 | QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | Yes       |
-| QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | No        |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
