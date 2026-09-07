@@ -961,6 +961,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How often do they match?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How often do two developers agree?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How often does the warning describe it?": [
         {
             "area": "security",
@@ -1649,6 +1687,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can that cost you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What can that suite still miss?": [
         {
             "area": "software_testing",
@@ -1664,6 +1745,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
                     "authors": "Pedro Delgado-Pérez et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What can the evidence support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1942,6 +2042,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What confidence does that give?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What cuts the wait without new hardware?": [
         {
             "area": "software_testing",
@@ -2008,6 +2127,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What decides between them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
         }
     ],
     "What decides that?": [
@@ -2601,6 +2739,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
                     "authors": "Tushar Sharma et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did the experiment measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-04",
+            "claim": "Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports",
+            "grade": "moderate",
+            "boundary": "One controlled experiment measured per session; says nothing about regression protection over a release",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Defect Detection Efficiency: Test Case Based vs. Exploratory Testing",
+                    "url": "https://consensus.app/papers/details/3491c3e7d3b5512cba40221f9a9d838e/?utm_source=claude_desktop",
+                    "authors": "Juha Itkonen et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What did the measurement show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -3911,6 +4087,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does it actually prove?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does it prove?": [
         {
             "area": "software_testing",
@@ -4427,6 +4646,68 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that change?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that comparison reveal?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does that comparison show?": [
         {
             "area": "software_testing",
@@ -4898,6 +5179,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that policy cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does that predict about culture?": [
         {
             "area": "security",
@@ -5187,6 +5487,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cf362e0e1bd3583fae72a65e5fded360/?utm_source=claude_desktop",
                     "authors": "John R. Black et al.",
                     "year": 1998
+                }
+            ]
+        }
+    ],
+    "What does the comparison actually cover?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-04",
+            "claim": "Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports",
+            "grade": "moderate",
+            "boundary": "One controlled experiment measured per session; says nothing about regression protection over a release",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Defect Detection Efficiency: Test Case Based vs. Exploratory Testing",
+                    "url": "https://consensus.app/papers/details/3491c3e7d3b5512cba40221f9a9d838e/?utm_source=claude_desktop",
+                    "authors": "Juha Itkonen et al.",
+                    "year": 2007
                 }
             ]
         }
@@ -5692,6 +6011,58 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence support keeping?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What does the evidence support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-02",
+            "claim": "Defect-detection techniques are consistently far more effective in combination than any one of them used alone",
+            "grade": "moderate",
+            "boundary": "Small C programs and student subjects, across the same replicated experiment family",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 3,
+                    "title": "What do we know about defect detection methods? [software testing]",
+                    "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
+                    "authors": "P. Runeson et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
     "What does the joint session buy?": [
         {
             "area": "agile",
@@ -5879,6 +6250,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the long-term evidence warn about?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does the measured practice suggest?": [
         {
             "area": "software_testing",
@@ -5920,6 +6310,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the naming research suggest?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -5991,6 +6400,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/73ff998180175a0b9d6d7349ecd11b2c/?utm_source=claude_desktop",
                     "authors": "Parker Hartman et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the reduction strategy affect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -6119,6 +6547,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
                     "authors": "Megan Maton et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the strategy choice govern?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -6302,6 +6749,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else did the reduction affect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
     "What else does low review coverage predict?": [
         {
             "area": "code_quality",
@@ -6478,6 +6944,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
                     "authors": "Negar Hashemi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What figure should you assume?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -7027,7 +7519,64 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has not been generated?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What has one industrial study found?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-31",
+            "claim": "In at least one industrial context the monetary cost of writing unit tests exceeded the savings from the defects they prevented",
+            "grade": "moderate",
+            "boundary": "One application in one financial institution, under that paper's own cost model and its stated limitations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Cost Effectiveness of Unit Testing: A Case Study in a Financial Institution",
+                    "url": "https://consensus.app/papers/details/6e5d6e1add6f59468872241cfc9e3706/?utm_source=claude_desktop",
+                    "authors": "Diego B. Delgado et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What has the analysis found in real suites?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What has the analysis of real suites found?": [
         {
             "area": "software_testing",
             "claimId": "software_testing-101",
@@ -7122,6 +7671,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What have you built in?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What have you coupled it to?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What is coverage good for?": [
         {
             "area": "software_testing",
@@ -7158,6 +7745,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
                     "authors": "Gregory Gay et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is it likely to omit?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -7255,6 +7861,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
                     "authors": "Chen Huo et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What is that method?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -7525,6 +8150,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the cheapest first check?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the defensible reason?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What is the established approach?": [
         {
             "area": "software_testing",
@@ -7540,6 +8203,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9b5ab8cbbc1e528ea9b2d404df9e8dc6/?utm_source=claude_desktop",
                     "authors": "A. Bertolino et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the expected outcome?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -7688,6 +8370,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the known remedy?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What is the largest known category?": [
         {
             "area": "software_testing",
@@ -7816,6 +8517,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
                     "authors": "Amjed Tahir et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the most likely gap?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-111",
+            "claim": "Testing in the deployed field, to catch what in-house testing cannot, is an established family of techniques rather than an anomaly, with a body of approaches categorised by the environment and the system they run against",
+            "grade": "moderate",
+            "boundary": "A systematic survey of 80 studies; a catalogue of what exists rather than evidence that field testing outperforms in-house testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Survey of Field-based Testing Techniques",
+                    "url": "https://consensus.app/papers/details/9b5ab8cbbc1e528ea9b2d404df9e8dc6/?utm_source=claude_desktop",
+                    "authors": "A. Bertolino et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -8537,6 +9257,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most likely changed?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-11",
+            "claim": "Mutation score is not a stable measure: the same test suite and program yield very different mutation scores depending on which mutation operators are used",
+            "grade": "moderate",
+            "boundary": "Operator sets are researcher-chosen; for control and data-flow criteria mutants still predict real-fault detection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Mutation Coverage is Not Strongly Correlated with Mutation Coverage",
+                    "url": "https://consensus.app/papers/details/9c35d1b1fbb45f40b89de27fa83271b7/?utm_source=claude_desktop",
+                    "authors": "Samia Alblwi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
     "What most likely differs?": [
         {
             "area": "dsa",
@@ -8632,6 +9378,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most reduces your reading time?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What must accompany that mock?": [
         {
             "area": "software_testing",
@@ -8684,6 +9449,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What must the budget account for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What must the plan add?": [
         {
             "area": "software_testing",
@@ -8722,6 +9506,49 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What must the proposal quantify?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What must you supply for that to work?": [
         {
             "area": "software_testing",
@@ -8737,6 +9564,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
                     "authors": "Daniel Elsner et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What number supports the case?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -8831,6 +9677,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What position is defensible?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-114",
+            "claim": "Whether removing redundant tests preserves fault detection is disputed: early studies found little loss, replications on the same designs found detection severely compromised, and studies of real JUnit suites found no substantial loss",
+            "grade": "contested",
+            "boundary": "The disagreement tracks the subject programs and how the suites were built, so neither direction is keyable",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 168,
+                    "title": "An Empirical Study of JUnit Test-Suite Reduction",
+                    "url": "https://consensus.app/papers/details/e458638cf9d45e22be9d920671348547/?utm_source=claude_desktop",
+                    "authors": "Lingming Zhang et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "What predicts job performance best?": [
         {
             "area": "dsa",
@@ -8846,6 +9742,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
                     "authors": "J. Hunter et al.",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "What predicts that best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -9002,6 +9917,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
                     "authors": "T. Colanzi et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What recovers most of it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
                 }
             ]
         }
@@ -9498,6 +10432,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should appear there?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What should each investigation target?": [
         {
             "area": "software_testing",
@@ -9513,6 +10466,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
                     "authors": "Owain Parry et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should it prescribe?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -9716,6 +10688,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should the policy forbid?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should the policy vary by?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should the policy weigh?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What should the proposal state?": [
         {
             "area": "software_testing",
@@ -9738,6 +10767,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
                     "authors": "Gordon Fraser et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should the report contain?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -9868,6 +10916,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should they use?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What should you add?": [
         {
             "area": "software_testing",
@@ -9883,6 +10950,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
                     "authors": "Yucheng Zhang et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What should you ask for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-05",
+            "claim": "Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms",
+            "grade": "moderate",
+            "boundary": "Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "On (Mis)perceptions of testing effectiveness: an empirical study",
+                    "url": "https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop",
+                    "authors": "S. Vegas et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -10100,6 +11193,53 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you do about that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-13",
+            "claim": "Studies using real bugs in large systems have found statistically significant coverage-to-bug-detection correlations, contradicting the mutation-based studies — whether coverage predicts effectiveness is disputed rather than settled",
+            "grade": "strong",
+            "boundary": "Documents a disagreement rather than resolving it; both sides are Java-dominated and use generated suites",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Code coverage and test suite effectiveness: Empirical study with real bugs in large systems",
+                    "url": "https://consensus.app/papers/details/57933170b0a95fb291ea35275fc9d11e/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "On factors that impact the relationship between code coverage and test suite effectiveness: a survey",
+                    "url": "https://consensus.app/papers/details/b9b54a478dd05a82873a2a7939a04cb7/?utm_source=claude_desktop",
+                    "authors": "Maryam Barani et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 52,
+                    "title": "The influence of size and coverage on test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/6315869ad630510da35ccad00b763cd6/?utm_source=claude_desktop",
+                    "authors": "A. Namin et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 54,
+                    "title": "Effect of test set size and block coverage on the fault detection effectiveness",
+                    "url": "https://consensus.app/papers/details/df7f445e1bf75050b0b378f007d2c196/?utm_source=claude_desktop",
+                    "authors": "W. E. Wong et al.",
+                    "year": 1994
+                }
+            ]
+        }
+    ],
     "What should you do instead?": [
         {
             "area": "software_testing",
@@ -10119,6 +11259,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you do with that figure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you establish first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-05",
+            "claim": "Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms",
+            "grade": "moderate",
+            "boundary": "Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "On (Mis)perceptions of testing effectiveness: an empirical study",
+                    "url": "https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop",
+                    "authors": "S. Vegas et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What should you investigate first?": [
         {
             "area": "software_testing",
@@ -10134,6 +11319,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3dba823d3244591db758afb095c332bc/?utm_source=claude_desktop",
                     "authors": "Torvald Mårtensson et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should you keep?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What should you look for first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What should you measure it against?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you measure next?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -10202,6 +11463,67 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you recommend?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-01",
+            "claim": "No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type",
+            "grade": "strong",
+            "boundary": "Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Comparing the Effectiveness of Software Testing Strategies",
+                    "url": "https://consensus.app/papers/details/1f823d200c275fbb9537af3e97ff7fed/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 4,
+                    "title": "A replicated empirical study to evaluate software testing methods",
+                    "url": "https://consensus.app/papers/details/8df4831581be5ca1b9f5bf5e8b52a5a8/?utm_source=claude_desktop",
+                    "authors": "Sheikh Umar Farooq et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 85,
+                    "title": "Effectiveness for detecting faults within and outside the scope of testing techniques: an independent replication",
+                    "url": "https://consensus.app/papers/details/44055cc4ca3c53c391dca0d35b0bac1a/?utm_source=claude_desktop",
+                    "authors": "Cecilia Apa et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 87,
+                    "title": "An Empirical Evaluation of Three Defect-Detection Techniques",
+                    "url": "https://consensus.app/papers/details/65dce98052175187a642875962f43553/?utm_source=claude_desktop",
+                    "authors": "Erik Kamsties et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 88,
+                    "title": "Functional Testing, Structural Testing, and Code Reading: What Fault Type Do They Each Detect?",
+                    "url": "https://consensus.app/papers/details/77e32c3e994453f9b6d233a8d46f9409/?utm_source=claude_desktop",
+                    "authors": "Natalia Juristo Juzgado et al.",
+                    "year": 2003
+                }
+            ]
+        }
+    ],
     "What should you refuse to give?": [
         {
             "area": "software_testing",
@@ -10243,6 +11565,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
                     "authors": "Pavneet Singh Kochhar et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you suspect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -10299,6 +11640,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
                     "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
                     "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What sinks the proposal?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
                     "year": 2024
                 }
             ]
@@ -10590,6 +11950,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What will that standard miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What would have caught that gap?": [
         {
             "area": "software_testing",
@@ -10630,6 +12009,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What would that improve?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
         }
     ],
     "When are most smells introduced?": [
@@ -10736,6 +12134,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "When does that pay off?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-122",
+            "claim": "Longer descriptive identifier names help find semantic defects about 14% faster, the effect disappears when the defect is syntactic, and it appears for experienced developers rather than for less experienced ones",
+            "grade": "moderate",
+            "boundary": "88 Java developers in a web-based study; the benefit is specific to defects that require understanding the code rather than scanning it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Descriptive Compound Identifier Names Improve Source Code Comprehension",
+                    "url": "https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop",
+                    "authors": "Andrea Schankin et al.",
+                    "year": 2018
+                }
+            ]
         }
     ],
     "When does that stop paying?": [
@@ -11251,6 +12668,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where should the money go?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where should you look first?": [
         {
             "area": "software_testing",
@@ -11700,6 +13136,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which factor carries the effect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-51",
+            "claim": "The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not",
+            "grade": "strong",
+            "boundary": "Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 106,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 112,
+                    "title": "Impact of test-driven development on productivity, code and tests: A controlled experiment",
+                    "url": "https://consensus.app/papers/details/37b8343c1f785b66932bfda8e3300afd/?utm_source=claude_desktop",
+                    "authors": "M. Pancur et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "Which factor most affects team productivity?": [
         {
             "area": "agile",
@@ -11855,6 +13324,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3dba823d3244591db758afb095c332bc/?utm_source=claude_desktop",
                     "authors": "Torvald Mårtensson et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which measurement makes the case?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -12625,6 +14113,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which standard has the evidence?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-48",
+            "claim": "Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases",
+            "grade": "moderate",
+            "boundary": "Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Does Refactoring of Test Smells Induce Fixing Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/0d1e355516bb5f289ac0308d9cd1807e/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 102,
+                    "title": "On the use of test smells for prediction of flaky tests",
+                    "url": "https://consensus.app/papers/details/f6388b6b455d5901907d6480a16ff7cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Henrique Pachulski Camara et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which standard has the strongest support?": [
         {
             "area": "software_testing",
@@ -12900,6 +14414,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Who should not judge it alone?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Whose reading time tells you least?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Why do teams rerun instead?": [
         {
             "area": "software_testing",
@@ -13057,6 +14609,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
                     "authors": "Adam Alami et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Why would that be?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
                 }
             ]
         }

@@ -69,7 +69,7 @@ describe('the floor under each Testing category', () => {
     // the depth bought cannot be quietly spent later. QUIZ-177 dropped it to 17
     // when it moved three questions out of Flakiness; QUIZ-171 took the
     // thinnest category to 29.
-    const QUESTIONS_PER_CATEGORY = 52;
+    const QUESTIONS_PER_CATEGORY = 63;
     const TIERS_PER_CATEGORY = 3;
 
 

@@ -1110,5 +1110,226 @@ const seniorTesterQuestions = [
             'bisection that spends the executions the batch saved. Projects failing under 40% of builds gain, and ' +
             'roughly 85% of projects sit in that range.'
     },
+    {
+        setup: 'You must argue for renaming identifiers across a large legacy test suite.',
+        question: 'What number supports the case?',
+        a: 'Coverage gained',
+        b: 'Tests removed',
+        c: 'Defect-hunting speed',
+        e: 'Lines deleted',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Word identifiers let professional developers locate defects about 19% faster than single letters or ' +
+            'abbreviations. That is the measurable return: the suite does not change what it catches, and the person ' +
+            'reading it during an incident gets there sooner.'
+    },
+    {
+        setup: 'You propose a naming convention and a colleague says good developers converge on names anyway.',
+        question: 'How often do two developers agree?',
+        a: 'Frequent agreement',
+        b: 'Even agreement',
+        c: 'Rare agreement',
+        e: 'Total agreement',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'The median probability that two developers chose the same name across 47 scenarios was about 7%. ' +
+            'Convergence does not happen on its own, though a name once chosen is usually understood, so the convention ' +
+            'is about production rather than comprehension.'
+    },
+    {
+        setup: 'Your readability guidance for tests comes entirely from peer-reviewed sources.',
+        question: 'What is it likely to omit?',
+        a: 'Naming factors',
+        b: 'Structural factors',
+        c: 'Practitioner factors',
+        e: 'Nothing important',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Of fourteen influence factors on test code readability, five were discussed only in practitioner ' +
+            'sources and two only in academic ones, with seven shared. A controlled experiment then confirmed an effect ' +
+            'for some of the practitioner-only factors, so the omission is substantive.'
+    },
+    {
+        setup: 'Your team reduced its suite last year using coverage and now wants to know what it lost.',
+        question: 'What should you measure it against?',
+        a: 'Seeded faults',
+        b: 'Coverage retained',
+        c: 'Real failed builds',
+        e: 'Suite size',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Evaluated against 1,478 real failed builds, reduced suites missed every fault the original caught ' +
+            'in up to 52% of them, which is worse than seeded-fault evaluations suggest. The traditional reduction ' +
+            'metrics were also poor predictors of that loss, so they cannot stand in for it.'
+    },
+    {
+        setup: 'You must reduce a suite and keep the ability to localise faults, not only to detect them.',
+        question: 'What does the reduction strategy affect?',
+        a: 'Only detection',
+        b: 'Only runtime',
+        c: 'Both capabilities',
+        e: 'Neither capability',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Localisation techniques read the pattern of passing and failing tests, so reduction removes the ' +
+            'evidence they work from. Across ten reduction strategies and four localisation techniques, the effect on ' +
+            'localisation varied by strategy, which makes the choice of strategy a debugging decision too.'
+    },
+    {
+        setup: 'A coverage-adequate reduction has cut your suite by 60% and lost measurable detection.',
+        question: 'What recovers most of it?',
+        a: 'Stronger criteria',
+        b: 'Smaller reductions',
+        c: 'Retained redundancy',
+        e: 'More coverage data',
+        mmr: 350,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Selectively keeping tests the criterion calls redundant recovers much of the lost detection without ' +
+            'severely affecting how much the suite shrinks. Those tests are redundant against the criterion and not ' +
+            'against what they assert, which is the information the criterion never had.'
+    },
+    {
+        setup: 'You are choosing who reviews a new test suite for comprehensibility.',
+        question: 'Whose reading time tells you least?',
+        a: 'A newcomer',
+        b: 'A language expert',
+        c: 'A project veteran',
+        e: 'An automation expert',
+        mmr: 350,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Prior knowledge of the project decreased total reading time, so a veteran reads it quickly whether ' +
+            'or not it is comprehensible. Language experience changed where the time went rather than how much, and ' +
+            'experience with automated tests predicted the ability to extend the suite.'
+    },
+    {
+        setup: 'A test asserts on a field the code derives from an uncontrolled input, and it fails at random.',
+        question: 'What has the analysis of real suites found?',
+        a: 'A rare pattern',
+        b: 'An impossible pattern',
+        c: 'A common pattern',
+        e: 'An undetectable pattern',
+        mmr: 350,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'Dynamic tainting of more than 4,000 real JUnit tests found 164 brittle assertions of exactly this ' +
+            'kind, and 1,618 tests supplying inputs no assertion ever checked. Both are common and both can be detected ' +
+            'automatically at reasonable cost.'
+    },
+    {
+        setup: 'Your organisation wants one rule about what tests may reach inside a class.',
+        question: 'What can the evidence support?',
+        a: 'A universal ban',
+        b: 'A universal allowance',
+        c: 'A stated trade-off',
+        e: 'A tooling rule',
+        mmr: 350,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'About 28% of Java projects test non-public methods directly and developers are demonstrably split, ' +
+            'with experience correlating with the public-API view. A rule can pick a side and give its reasons; what it ' +
+            'cannot claim is that one side is settled practice.'
+    },
+    {
+        setup: 'You must estimate how much of your test maintenance next year is caused by interface change.',
+        question: 'What figure should you assume?',
+        a: 'Under a tenth',
+        b: 'About a third',
+        c: 'About two thirds',
+        e: 'Nearly all',
+        mmr: 350,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'Around 70% of the modifications to GUI test methods were induced by interface changes rather than ' +
+            'by application logic, and GUI-related causes appeared in about 55% of modified test methods. The figure is ' +
+            'for GUI suites specifically, where the coupling to a changing surface is highest.'
+    },
+    {
+        setup: 'You must convince a team that its 95% coverage number is not the reassurance it looks like.',
+        question: 'Which measurement makes the case?',
+        a: 'Suite runtime',
+        b: 'Test count',
+        c: 'The oracle gap',
+        e: 'Branch coverage',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'The gap between what executes and what any oracle observes reaches as much as 51 percentage points ' +
+            'and averages 34 in mature suites, and it correlates strongly and negatively with fault detection. It is ' +
+            'measurable, so the argument does not have to rest on intuition.'
+    },
+    {
+        setup: 'A team asks whether to compute mutation score or find pseudo-tested statements first.',
+        question: 'What decides between them?',
+        a: 'Language support',
+        b: 'Team seniority',
+        c: 'Available budget',
+        e: 'Suite size',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Both point at where the checks are missing, and they differ by orders of magnitude in cost: ' +
+            'identifying pseudo-tested statements ran in seconds where slicing-based approaches took minutes to hours, ' +
+            'and mutation analysis is dearer again. What you can afford is what chooses.'
+    },
+    {
+        setup: 'Your generated suite has excellent coverage and your escape rate has not moved in two quarters.',
+        question: 'What is the expected outcome?',
+        a: 'Surprising results',
+        b: 'Tooling failure',
+        c: 'Measured results',
+        e: 'Sampling error',
+        mmr: 350,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'Controlled experiments found coverage rising by up to three times with automated generation and no ' +
+            'measurable improvement in the bugs developers actually found. The generated tests supply inputs and record ' +
+            'behaviour, and the oracle is the part the tool cannot infer.'
+    },
+    {
+        setup: 'Your suite has both unit tests and a heavy browser suite, and one flakiness budget.',
+        question: 'What must the budget account for?',
+        a: 'Equal rerun costs',
+        b: 'Equal failure rates',
+        c: 'Unequal rerun costs',
+        e: 'Equal test counts',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Test Fragility'],
+        explanation: 'Rerun-based detection assumes cheap executions, and UI tests are resource-heavy with far larger ' +
+            'input spaces and more diverse running conditions. A single policy either wastes the unit budget or fails ' +
+            'to reach the browser tests, which are the ones most prone to flakiness.'
+    },
+    {
+        setup: 'You are asked how confident a hundred consecutive green runs make you about a test.',
+        question: 'What confidence does that give?',
+        a: 'Near certainty',
+        b: 'Strong confidence',
+        c: 'Partial confidence',
+        e: 'Zero confidence',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'Reaching 95% confidence that a passing test is not flaky took an average of about 170 reruns, so a ' +
+            'hundred is meaningful and short of the mark. Rerunning is cheap per run and expensive as an instrument, ' +
+            'which is why detection aimed at causes wins on cost.'
+    },
+    {
+        setup: 'Two industrial studies disagree about whether infrastructure load drives flakiness.',
+        question: 'What should you do about that?',
+        a: 'Larger studies',
+        b: 'Newer studies',
+        c: 'Local measurement',
+        e: 'Confident dismissal',
+        mmr: 350,
+        tags: ['Flakiness & Reliability', 'Flakiness Prediction'],
+        explanation: 'One product found infrastructure load uncorrelated with flakiness and distributed tests less flaky ' +
+            'than non-distributed ones, both against intuition and both single-context. Where the evidence is one ' +
+            'product deep, the transferable part is the method rather than the direction.'
+    },
+    {
+        setup: 'Your team wants to add exploratory sessions and fears losing regression protection.',
+        question: 'What does the comparison actually cover?',
+        a: 'Regression protection',
+        b: 'Long-term coverage',
+        c: 'Per-session detection',
+        e: 'Total defect count',
+        mmr: 350,
+        tags: ['Strategy & Levels', 'Exploratory Testing'],
+        explanation: 'Exploratory testing detected defects at least as efficiently as pre-designed cases and produced ' +
+            'significantly fewer false reports, measured per session. The study says nothing about protection across a ' +
+            'release, which is the job the scripted suite is doing and the fear is about.'
+    },
 ];
 exports.default = seniorTesterQuestions;

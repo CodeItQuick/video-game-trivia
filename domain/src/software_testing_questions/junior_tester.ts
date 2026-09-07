@@ -1100,6 +1100,227 @@ const juniorTesterQuestions = [
             'parallel execution cost-aware prioritisation outperformed the other techniques compared. More machines buy ' +
             'a constant factor and change nothing about the order failures arrive in.'
     },
+    {
+        setup: 'A test uses single letters for its variables. A colleague rewrites them as words.',
+        question: 'What does that change?',
+        a: 'Nothing measurable',
+        b: 'Execution speed',
+        c: 'Defect-finding speed',
+        e: 'Compilation time',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Professional developers located defects about 19% faster with word identifiers than with single ' +
+            'letters or abbreviations, and letters and abbreviations did not differ from each other. Renaming is not ' +
+            'decoration; it is the difference between reading and decoding.'
+    },
+    {
+        setup: 'Two developers on your team independently name the same helper. You expect them to agree.',
+        question: 'How often do they match?',
+        a: 'Near-certain agreement',
+        b: 'Frequent agreement',
+        c: 'Rare agreement',
+        e: 'Total agreement',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Across 47 naming scenarios the median probability that two developers chose the same name was about ' +
+            '7%. A given name is still usually understood by the majority, so the disagreement is about production ' +
+            'rather than comprehension, and it is why naming conventions have to be explicit.'
+    },
+    {
+        setup: 'Your team removes every test whose coverage another test already provides.',
+        question: 'What can that cost you?',
+        a: 'Only runtime',
+        b: 'Only coverage',
+        c: 'Real fault detection',
+        e: 'Nothing at all',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Measured against real failing builds rather than seeded faults, reduced suites missed every fault ' +
+            'the original caught in up to 52% of failed builds. Two tests can cover identical lines and still differ in ' +
+            'what they check, so covering nothing new is not the same as adding nothing.'
+    },
+    {
+        setup: 'You must shrink a suite and keep as much fault detection as you can.',
+        question: 'What should you keep?',
+        a: 'Only unique tests',
+        b: 'Only fast tests',
+        c: 'Some redundant tests',
+        e: 'Only new tests',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Deliberately retaining tests that a coverage criterion calls redundant recovers much of the ' +
+            'detection that minimisation loses, and costs only a little of the reduction. The redundancy is redundant ' +
+            'with respect to the criterion, not with respect to what the tests actually check.'
+    },
+    {
+        setup: 'After reducing your suite, a failure appears and you try to work out which line caused it.',
+        question: 'What else did the reduction affect?',
+        a: 'Nothing further',
+        b: 'Only the runtime',
+        c: 'Fault localisation',
+        e: 'Only coverage',
+        mmr: 250,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Reduction degrades the ability to localise a fault as well as the ability to detect one, and by how ' +
+            'much depends on the strategy used. Localisation techniques work from the pattern of which tests pass and ' +
+            'fail, so removing tests removes the evidence they were reading.'
+    },
+    {
+        setup: 'You join a project and are handed its test suite to read before touching anything.',
+        question: 'What most reduces your reading time?',
+        a: 'Shorter tests',
+        b: 'Faster hardware',
+        c: 'Project knowledge',
+        e: 'Newer tooling',
+        mmr: 250,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Prior knowledge of the software project decreased the total time developers spent reading a test ' +
+            'suite. Experience with the language shifted where that time went, between the arrange and assert sections, ' +
+            'and experience with automated tests predicted the ability to extend the suite afterwards.'
+    },
+    {
+        setup: 'A test asserts on a value the code generated from the current time.',
+        question: 'What have you built in?',
+        a: 'A slow test',
+        b: 'A thorough test',
+        c: 'A brittle test',
+        e: 'A duplicate test',
+        mmr: 250,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'An assertion depending on a value the test does not control will change when something unrelated ' +
+            'changes. Analysis of over 4,000 real tests found 164 such assertions, alongside 1,618 tests supplying ' +
+            'inputs that no assertion ever looked at.'
+    },
+    {
+        setup: 'Your manager wants the money spent on unit tests justified against the defects they prevent.',
+        question: 'What has one industrial study found?',
+        a: 'Savings dominated',
+        b: 'Both matched exactly',
+        c: 'Costs dominated',
+        e: 'Nothing was measurable',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'In at least one industrial context the monetary cost of writing the unit tests exceeded the ' +
+            'savings from the defects they prevented. Elsewhere, in safety-related projects, the perceived cost was ' +
+            'found exaggerated against the benefit. What a defect costs where you are is what decides it.'
+    },
+    {
+        setup: 'You want your tests to survive a rename of the class they exercise.',
+        question: 'What should they use?',
+        a: 'Private methods',
+        b: 'Internal fields',
+        c: 'Public methods',
+        e: 'Reflective access',
+        mmr: 250,
+        tags: ['Test Isolation', 'Coupling to Implementation'],
+        explanation: 'Renaming a class or an attribute is the refactoring most likely to break a suite, and about 28% of ' +
+            'Java projects contain tests that reach past the public API to non-public methods. Going through the public ' +
+            'surface is what lets the inside move without the tests noticing.'
+    },
+    {
+        setup: 'A colleague says a green suite proves the feature works.',
+        question: 'What does it actually prove?',
+        a: 'Correct behaviour',
+        b: 'Adequate coverage',
+        c: 'Checked behaviour',
+        e: 'Fast execution',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'A green suite proves that whatever the tests check came out as expected. Coverage counts lines ' +
+            'executed rather than lines checked, and in mature suites a large share of covered code is watched by no ' +
+            'assertion, so the gap between what ran and what was verified is where the surprises live.'
+    },
+    {
+        setup: 'Your mutation run reports twelve surviving mutants and you can only look at a few.',
+        question: 'What should you look for first?',
+        a: 'The newest mutants',
+        b: 'The fastest mutants',
+        c: 'Behaviour changes',
+        e: 'The largest mutants',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Many survivors are equivalent, redundant or simply uninteresting, so the ones worth reading are ' +
+            'those where the mutation changes behaviour a user could notice. Filtering for that is what made mutation ' +
+            'testing usable at very large scale rather than a report nobody opened.'
+    },
+    {
+        setup: 'A generated suite reaches 90% coverage on your service overnight.',
+        question: 'What has not been generated?',
+        a: 'The inputs',
+        b: 'The execution',
+        c: 'The expectations',
+        e: 'The coverage',
+        mmr: 250,
+        tags: ['Coverage & Mutation', 'Test Generation'],
+        explanation: 'Generation supplies inputs and reaches the code. What it cannot supply without a specification is ' +
+            'what the answer should be, so a developer still has to write or verify the oracle. That is why coverage ' +
+            'triples and the number of bugs found does not move.'
+    },
+    {
+        setup: 'A test in your suite fails once a fortnight and nobody can reproduce it.',
+        question: 'What is the cheapest first check?',
+        a: 'New machines',
+        b: 'Code review',
+        c: 'Ambient inputs',
+        e: 'Full rewrite',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'The clock, randomness APIs and the environment make a test non-deterministic by construction, and ' +
+            'they are cheap to check because the test either reads them or it does not. Controlling those APIs finds ' +
+            'such tests far more efficiently than rerunning, which needs around 170 runs for confidence.'
+    },
+    {
+        setup: 'Your team quarantines every test that has ever failed at random.',
+        question: 'What does that policy cost?',
+        a: 'Nothing at all',
+        b: 'Only runtime',
+        c: 'Real coverage',
+        e: 'Only tooling',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'A quarantined test stops reporting, so whatever it was checking is no longer checked. Quarantine ' +
+            'and blanket retrying are the common industrial responses to flakiness, and the effective ones reported are ' +
+            'root-cause categorisation, stable infrastructure and explicit team guidelines.'
+    },
+    {
+        setup: 'A test fails on the build server and passes on your laptop, every time.',
+        question: 'What should you suspect?',
+        a: 'Compiler bugs',
+        b: 'Real defects',
+        c: 'Environment differences',
+        e: 'Network latency',
+        mmr: 250,
+        tags: ['Flakiness & Reliability', 'Test Environments'],
+        explanation: 'A result that is consistent on each machine and different between them is a difference in the ' +
+            'environment rather than non-determinism. Defining and maintaining test environments is a recognised cost ' +
+            'driver and a common source of exactly this pitfall.'
+    },
+    {
+        setup: 'Your team argues about whether to write the test before the code.',
+        question: 'Which factor carries the effect?',
+        a: 'Writing tests first',
+        b: 'Writing tests last',
+        c: 'Small even steps',
+        e: 'Pair programming',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'TDD'],
+        explanation: 'Granularity and uniformity of the development steps predict quality and productivity, while the ' +
+            'test-first ordering does not. Across the accumulated studies the effect on external quality is small and ' +
+            'positive, and the effect on productivity is close to nothing.'
+    },
+    {
+        setup: 'Your manager asks which testing technique your team should standardise on.',
+        question: 'What should you recommend?',
+        a: 'Unit testing',
+        b: 'Exploratory testing',
+        c: 'Combined techniques',
+        e: 'Automated testing',
+        mmr: 250,
+        tags: ['Strategy & Levels', 'Test Levels'],
+        explanation: 'No single defect-detection technique dominates: code reading, functional testing and structural ' +
+            'testing find broadly similar numbers of faults and their relative effectiveness depends on the program and ' +
+            'the fault type. Combinations are consistently far more effective than any one alone.'
+    },
 ];
 
 export default juniorTesterQuestions;

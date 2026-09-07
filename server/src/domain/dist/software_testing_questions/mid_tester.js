@@ -1089,5 +1089,239 @@ const midTesterQuestions = [
             'also reporting that no dedicated solutions exist for the design, monitoring and testing complexity ' +
             'microservices introduce. The specialised techniques exist and are not what the work runs on.'
     },
+    {
+        setup: 'Your team debates whether abbreviated identifiers in tests are a real problem.',
+        question: 'What did the measurement show?',
+        a: 'Abbreviations helped',
+        b: 'Abbreviations led',
+        c: 'Words led',
+        e: 'Nothing differed',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Professional developers found defects about 19% faster with word identifiers than with single ' +
+            'letters or abbreviations, and abbreviations were no better than letters. The shortening that feels ' +
+            'harmless is the part that costs, and it costs at the moment somebody is hunting a bug.'
+    },
+    {
+        setup: 'A reviewer asks for longer descriptive names in a test that has a subtle logic error.',
+        question: 'When does that pay off?',
+        a: 'On syntax errors',
+        b: 'On every defect',
+        c: 'On semantic defects',
+        e: 'On no defects',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Descriptive compound names helped developers find semantic defects about 14% faster, and the effect ' +
+            'disappeared for syntax errors where no understanding of the code is needed. It also showed for experienced ' +
+            'developers rather than for less experienced ones.'
+    },
+    {
+        setup: 'Your team writes a test readability standard by copying industry blog advice.',
+        question: 'What will that standard miss?',
+        a: 'Nothing important',
+        b: 'The tooling factors',
+        c: 'The academic factors',
+        e: 'The naming factors',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Of fourteen factors influencing test code readability, seven appear in both the academic and the ' +
+            'practitioner literature, five only in practitioner sources and two only in academic ones. Either source ' +
+            'alone leaves a documented gap, which is why the two were combined in the first place.'
+    },
+    {
+        setup: 'You reduce a suite by coverage and check the result against real failing builds rather than seeded faults.',
+        question: 'What does that comparison reveal?',
+        a: 'Smaller losses',
+        b: 'Equal losses',
+        c: 'Larger losses',
+        e: 'Zero losses',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Against 1,478 real failed builds, a reduced suite missed every fault the original caught in up to ' +
+            '52% of them, which is higher than the traditional reduction metrics suggest. Those metrics also turned out ' +
+            'to be poor predictors of the loss, so they cannot be used to decide whether to reduce.'
+    },
+    {
+        setup: 'Your reduced suite keeps only tests that add unique coverage, and detection has dropped.',
+        question: 'What is the known remedy?',
+        a: 'Stronger criteria',
+        b: 'Larger reductions',
+        c: 'Selective redundancy',
+        e: 'More coverage data',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Keeping some tests the criterion calls redundant recovers much of the lost detection while ' +
+            'preserving most of the reduction. Those tests are redundant with respect to the coverage criterion and not ' +
+            'with respect to what they assert, which is the distinction the criterion cannot see.'
+    },
+    {
+        setup: 'After reducing your suite, debugging the failures that remain has become noticeably harder.',
+        question: 'Why would that be?',
+        a: 'Fewer assertions',
+        b: 'Slower feedback',
+        c: 'Weaker localisation',
+        e: 'Lower coverage',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Fault localisation techniques work from the pattern of which tests pass and which fail, so removing ' +
+            'tests removes the signal they read. Reduction degrades localisation as well as detection, and how much ' +
+            'depends on which reduction strategy was used.'
+    },
+    {
+        setup: 'You are asked to predict who will read a new test suite fastest.',
+        question: 'What predicts that best?',
+        a: 'Years of experience',
+        b: 'Language expertise',
+        c: 'Project familiarity',
+        e: 'Reading speed',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Prior knowledge of the project decreased total reading time for a test suite. Language experience ' +
+            'changed where the time went, between the arrange and assert sections, rather than how much there was, and ' +
+            'experience with automated tests predicted the ability to extend the suite.'
+    },
+    {
+        setup: 'Your test names are generated from method names and read as noise to a newcomer.',
+        question: 'What does the naming research suggest?',
+        a: 'Shorter names',
+        b: 'Generated names',
+        c: 'Deliberate construction',
+        e: 'Numbered names',
+        mmr: 300,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Two developers pick the same name for the same thing about 7% of the time, so agreement will not ' +
+            'emerge on its own. Choosing names as an explicit process, selecting the concepts then the words then the ' +
+            'construction, produced names judged better two to one against names chosen freely.'
+    },
+    {
+        setup: 'You must justify keeping an old test whose coverage is entirely duplicated by newer ones.',
+        question: 'What is the defensible reason?',
+        a: 'Faster execution',
+        b: 'Better naming',
+        c: 'Different checks',
+        e: 'Wider familiarity',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Coverage says which lines ran and nothing about what was asserted, so two tests can be identical on ' +
+            'coverage and different in what they would catch. That is why retaining selected redundant tests recovers ' +
+            'detection, and why reduction judged on coverage alone loses more than its metrics admit.'
+    },
+    {
+        setup: 'Your suite covers a method through ten tests and none of them asserts on its return value.',
+        question: 'What is that method?',
+        a: 'Well tested',
+        b: 'Uncovered',
+        c: 'Pseudo-tested',
+        e: 'Deprecated',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Code that executes under test but is observed by no oracle is pseudo-tested, and identifying it is ' +
+            'a cheap way to find where a suite falls short. The gap between covered and observed reaches tens of ' +
+            'percentage points even in mature suites and tracks fault detection closely.'
+    },
+    {
+        setup: 'A tool offers to add assertions to your existing tests automatically.',
+        question: 'What would that improve?',
+        a: 'Line coverage',
+        b: 'Execution speed',
+        c: 'Fault detection',
+        e: 'Test count',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Assertion count correlates strongly with a suite\'s effectiveness, and adding checks to code that ' +
+            'already runs closes the gap between executed and observed without changing coverage at all. Whether a tool ' +
+            'can choose the right assertions is the harder question underneath.'
+    },
+    {
+        setup: 'Your mutation score fell after a refactoring that changed no behaviour.',
+        question: 'What most likely changed?',
+        a: 'The test quality',
+        b: 'The code quality',
+        c: 'The mutant population',
+        e: 'The coverage',
+        mmr: 300,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score depends on which mutants the operators generate against the code as it now stands, ' +
+            'so restructuring changes the population being scored. The same suite and program yield very different ' +
+            'scores under different operator sets, which is why the number is comparable only against itself.'
+    },
+    {
+        setup: 'A test in your suite reads an environment variable that differs between machines.',
+        question: 'What have you coupled it to?',
+        a: 'The test runner',
+        b: 'The build order',
+        c: 'Ambient state',
+        e: 'The compiler',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Determinism'],
+        explanation: 'Ambient state, meaning the clock, randomness APIs and the environment, makes a test ' +
+            'non-deterministic by construction and is a flakiness cause in its own right. Controlling those APIs finds ' +
+            'such tests far more cheaply than rerunning them and hoping to see the failure.'
+    },
+    {
+        setup: 'Your team wants a policy for how long to spend before quarantining a flaky test.',
+        question: 'What should the policy weigh?',
+        a: 'The test age',
+        b: 'The team size',
+        c: 'The investigation cost',
+        e: 'The failure count',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'An automatic rerun costs a fraction of a cent against several dollars for a manual investigation of ' +
+            'the same failure, so the economics decide how long waiting is rational. Quarantine is different again: it ' +
+            'removes the coverage rather than deferring the work.'
+    },
+    {
+        setup: 'Your organisation reports that flakiness consumes a small but steady share of engineering time.',
+        question: 'What should you do with that figure?',
+        a: 'Local benchmark',
+        b: 'Random noise',
+        c: 'Local measurement',
+        e: 'Total irrelevance',
+        mmr: 300,
+        tags: ['Flakiness & Reliability', 'Flaky Tests'],
+        explanation: 'One five-year industrial study put the cost near 2.5% of productive developer time, using a cost ' +
+            'model any organisation can instantiate. The model transfers and the number does not, because the split ' +
+            'between investigation, repair and tooling depends on how a team currently responds.'
+    },
+    {
+        setup: 'Your division wants to know whether to keep funding exploratory testing alongside scripted tests.',
+        question: 'What did the experiment measure?',
+        a: 'Scripted found more',
+        b: 'Exploratory found less',
+        c: 'Exploratory matched it',
+        e: 'Neither found anything',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Exploratory Testing'],
+        explanation: 'Exploratory testing detected defects at least as efficiently as pre-designed test cases per ' +
+            'session, and produced significantly fewer false defect reports. The comparison is per session and says ' +
+            'nothing about regression protection across a release, which is what the scripted suite is for.'
+    },
+    {
+        setup: 'You are handed a testing practice that worked at another company and asked to adopt it.',
+        question: 'What should you establish first?',
+        a: 'Its popularity',
+        b: 'Its tooling cost',
+        c: 'Its context',
+        e: 'Its age',
+        mmr: 300,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Most widely held beliefs about what drives quality hold sporadically, appearing strongly in one ' +
+            'project or release and vanishing in the next. A practice that worked elsewhere is evidence about that ' +
+            'context, and the conditions it held under are the part worth carrying over.'
+    },
+    {
+        setup: 'Your CI pipeline is green, fast and trusted, and a serious defect reaches production.',
+        question: 'What is the most likely gap?',
+        a: 'Too few tests',
+        b: 'Too slow feedback',
+        c: 'Unobserved behaviour',
+        e: 'Too little hardware',
+        mmr: 300,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'The common gap is behaviour that ran under test and was checked by nothing, which coverage reports ' +
+            'as covered. Some faults also only appear against production data no environment holds, which is why field ' +
+            'testing exists as a recognised family of techniques.'
+    },
 ];
 exports.default = midTesterQuestions;

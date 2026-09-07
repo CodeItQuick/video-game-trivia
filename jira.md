@@ -7112,8 +7112,33 @@ category to about 55.
 ---
 
 ### QUIZ-174 · Grow the bank, round 4 of four
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-173
+
+**Shipped:** 2026-09-07. **The bank is 400 questions**, one hundred in each of
+the four tiers, and every category holds between 63 and 71. The floor ratchets
+from 52 to 63.
+
+A two-query deepening pass came first and added ten claims on test suite
+reduction and on test code readability and naming, including one `contested` row
+that cannot key anything: whether removing redundant tests preserves fault
+detection is genuinely disputed, with early studies, their replications and real
+JUnit studies disagreeing.
+
+**The claim budget finishes with room.** Every category needs fourteen claims for
+67 questions at the ceiling of five, and the thinnest holds seventeen. Average
+density is 3.1 questions a claim, against 2.1 when the epic started at 121
+questions, so the bank tripled without the evidence thinning much.
+
+**The mapping was wrong on its first attempt and the validator said so.** Thirteen
+claims went past their ceiling. Rather than declaring thirteen more facet
+overrides, two questions were rewritten onto claims with room and one key was
+moved, which brought it to zero warnings.
+
+**A third misplaced key, found by hand.** `senior_tester.ts#95` had its answer in
+`a`. That is one per round in three of the four rounds, and no gate has ever
+found one: they measure shape, length and friction, and nothing measures whether
+`c` is true.
 
 The last round, taking the bank to 400 and every category to about 67.
 
@@ -7436,7 +7461,7 @@ other ticket here.
 | QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | Yes       |
-| QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | No        |
+| QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | Yes       |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |

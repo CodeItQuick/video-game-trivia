@@ -1112,6 +1112,227 @@ const staffTesterQuestions = [
             'configurations, a green pipeline can hide silent failures, and a third of red builds say nothing about the ' +
             'system. Every candidate for the single number is known to mislead in a documented way.'
     },
+    {
+        setup: 'You write the naming section of an engineering standard for two hundred developers.',
+        question: 'What should it prescribe?',
+        a: 'Short identifiers',
+        b: 'Abbreviated identifiers',
+        c: 'Explicit process',
+        e: 'Generated identifiers',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Two developers agree on a name about 7% of the time, so a list of approved words will not converge ' +
+            'behaviour. Choosing names as an explicit process, concepts then words then construction, produced names ' +
+            'judged better two to one, and word identifiers beat abbreviations by about 19% on defect-finding speed.'
+    },
+    {
+        setup: 'Your organisation proposes an automated readability score to gate test code.',
+        question: 'What sinks the proposal?',
+        a: 'It is slow',
+        b: 'It is unpopular',
+        c: 'The factors disagree',
+        e: 'It is expensive',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Academia and industry share only seven of fourteen identified readability factors, with five ' +
+            'appearing solely in practitioner sources and two solely in academic ones. A single score has to pick a ' +
+            'definition, and there is not yet a common one to pick.'
+    },
+    {
+        setup: 'A director asks you to halve the regression suite to halve the pipeline bill.',
+        question: 'What must the proposal quantify?',
+        a: 'Coverage retained',
+        b: 'Runtime saved',
+        c: 'Detection lost',
+        e: 'Tests removed',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Measured against real failed builds, reduced suites missed every fault the original caught in up ' +
+            'to 52% of them, and the traditional reduction metrics predicted that loss poorly. Coverage retained and ' +
+            'tests removed are the figures that look reassuring and do not answer the question.'
+    },
+    {
+        setup: 'Your reduction tool offers adequate and inadequate modes, and the inadequate one shrinks far more.',
+        question: 'What position is defensible?',
+        a: 'Adequate reduction',
+        b: 'Inadequate reduction',
+        c: 'Judged trade-offs',
+        e: 'Neither approach',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Whether reduction preserves fault detection is genuinely disputed: early studies found little ' +
+            'loss, replications found detection severely compromised, and studies of real JUnit suites found no ' +
+            'substantial loss. With the direction unsettled, the honest position is a trade-off you decide and measure.'
+    },
+    {
+        setup: 'You must keep debuggability while cutting the suite for cost.',
+        question: 'What does the strategy choice govern?',
+        a: 'Only the size',
+        b: 'Only detection',
+        c: 'Detection and localisation',
+        e: 'Only runtime',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Across ten reduction strategies and four localisation techniques, both the ability to detect a ' +
+            'fault and the ability to locate it varied by strategy. Localisation reads the pattern of passes and ' +
+            'failures, so the tests removed are evidence removed from the debugging that follows.'
+    },
+    {
+        setup: 'You must decide whether your organisation should keep tests that add no unique coverage.',
+        question: 'What does the evidence support keeping?',
+        a: 'Universal retention',
+        b: 'Zero redundant tests',
+        c: 'Selected redundant tests',
+        e: 'Only new tests',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Selection'],
+        explanation: 'Selectively retaining redundant tests significantly improves the fault detection of a reduced suite ' +
+            'without severely affecting the reduction achieved. Redundancy against a coverage criterion is not ' +
+            'redundancy against what the tests check, which is what the criterion cannot see.'
+    },
+    {
+        setup: 'You must choose reviewers to judge whether a new test suite is comprehensible.',
+        question: 'Who should not judge it alone?',
+        a: 'A recent joiner',
+        b: 'A language novice',
+        c: 'A project veteran',
+        e: 'An external reviewer',
+        mmr: 400,
+        tags: ['Test Design & Structure', 'Readability'],
+        explanation: 'Prior knowledge of the project reduced the time developers spent reading a test suite, so a ' +
+            'veteran will read an incomprehensible suite quickly and report no problem. Comprehensibility is a claim ' +
+            'about the next reader, which makes the newcomer the informative judge.'
+    },
+    {
+        setup: 'You own the policy for what a test may assert on across a large codebase.',
+        question: 'What should the policy forbid?',
+        a: 'Multiple assertions',
+        b: 'Deep assertions',
+        c: 'Uncontrolled values',
+        e: 'Negative assertions',
+        mmr: 400,
+        tags: ['Test Isolation', 'Assertions'],
+        explanation: 'An assertion depending on values the test does not control is brittle by construction and both ' +
+            'those and unchecked inputs are detectable automatically. Deep and multiple assertions go the other way: ' +
+            'human assertions systematically under-observe the state available to them.'
+    },
+    {
+        setup: 'Your division must decide whether to keep a large visual GUI test suite for another three years.',
+        question: 'What does the long-term evidence warn about?',
+        a: 'Poor detection',
+        b: 'Tooling obsolescence',
+        c: 'Maintenance overtaking value',
+        e: 'Falling coverage',
+        mmr: 400,
+        tags: ['Test Isolation', 'Test Fragility'],
+        explanation: 'One company used visual GUI testing for years, found real defects with it, and abandoned it ' +
+            'because the maintenance outweighed the benefit, replacing it with an interface that does not exercise the ' +
+            'GUI a user sees. Around 70% of GUI test churn is driven by the interface rather than the logic.'
+    },
+    {
+        setup: 'You are asked for the single most defensible investment to raise fault detection across many suites.',
+        question: 'Where should the money go?',
+        a: 'More test cases',
+        b: 'Faster pipelines',
+        c: 'Closing oracle gaps',
+        e: 'Higher coverage targets',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Assertion count correlates strongly with effectiveness, the gap between executed and observed code ' +
+            'correlates strongly and negatively with fault detection, and closing that gap changes no coverage number. ' +
+            'More cases without more checks is what generated suites already demonstrate the limits of.'
+    },
+    {
+        setup: 'You must decide how mutation testing appears in your engineering scorecards, if at all.',
+        question: 'What should appear there?',
+        a: 'Team scores',
+        b: 'Service scores',
+        c: 'Mutant lists',
+        e: 'Release scores',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Mutation Testing'],
+        explanation: 'Mutation score varies substantially with the operator set each team configures, so any ' +
+            'cross-cutting score compares configurations. What worked at scale was surfacing productive mutants during ' +
+            'review, with no target to reach and no significant overhead across 1.9 million change sets.'
+    },
+    {
+        setup: 'Your suites are green, your coverage is high, and defects keep escaping to production.',
+        question: 'What should you measure next?',
+        a: 'Suite runtime',
+        b: 'Test counts',
+        c: 'Unobserved code',
+        e: 'Build frequency',
+        mmr: 400,
+        tags: ['Coverage & Mutation', 'Line Coverage'],
+        explanation: 'Executed but unobserved code is the documented gap between a green suite and a working product, ' +
+            'reaching tens of percentage points even in mature suites and correlating strongly with worse fault ' +
+            'detection. It is measurable cheaply through pseudo-tested statement identification.'
+    },
+    {
+        setup: 'You must set the rerun policy for a pipeline that runs both unit and browser tests.',
+        question: 'What should the policy vary by?',
+        a: 'Owning team',
+        b: 'Test age',
+        c: 'Execution cost',
+        e: 'Failure count',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Test Fragility'],
+        explanation: 'Rerunning is rational where a rerun costs a fraction of a cent against several dollars for a ' +
+            'manual investigation, and that arithmetic inverts for resource-heavy UI tests. A single policy across both ' +
+            'either wastes money or leaves the flakiest tests undetected.'
+    },
+    {
+        setup: 'You must choose one engineering standard that will reduce flakiness across every team.',
+        question: 'Which standard has the evidence?',
+        a: 'Bounded reruns',
+        b: 'Machine sizing',
+        c: 'Smell removal',
+        e: 'Test quarantines',
+        mmr: 400,
+        tags: ['Flakiness & Reliability', 'Test Smells'],
+        explanation: 'In one study 54% of flaky tests contained a test smell capable of causing the flakiness, and ' +
+            'refactoring that smell removed the flakiness in every one of those cases. Retry limits and quarantine ' +
+            'rules govern what happens after a flaky failure rather than whether one occurs.'
+    },
+    {
+        setup: 'Your organisation must choose between funding more automated tests and funding code review.',
+        question: 'What does the evidence support?',
+        a: 'Funding tests',
+        b: 'Funding review',
+        c: 'Funding both',
+        e: 'Funding neither',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Code Review'],
+        explanation: 'No single technique dominates and combinations are far more effective than any one alone, because ' +
+            'each finds different faults. Around three quarters of what review finds does not affect visible ' +
+            'functionality at all, so no suite can substitute for it however well funded.'
+    },
+    {
+        setup: 'A practice is proposed to your board on the strength of a single compelling case study.',
+        question: 'What should you ask for?',
+        a: 'Larger studies',
+        b: 'Vendor references',
+        c: 'Stated conditions',
+        e: 'Cost estimates',
+        mmr: 400,
+        tags: ['Strategy & Levels', 'Developer Practice'],
+        explanation: 'Effects in this field hold sporadically, appearing strongly in one project or release and vanishing ' +
+            'in the next, and developers form beliefs from experience that does not match the evidence in their own ' +
+            'project. The conditions a result held under are what tell you whether it can hold here.'
+    },
+    {
+        setup: 'You must report to leadership on the health of testing across fourteen teams.',
+        question: 'What should the report contain?',
+        a: 'Composite scores',
+        b: 'Coverage figures',
+        c: 'Several measures',
+        e: 'Defect counts',
+        mmr: 400,
+        tags: ['Testing in CI & Distributed Systems', 'Test Signal'],
+        explanation: 'Every candidate for a single number misleads in a documented way: coverage measures execution ' +
+            'rather than checking, mutation score is not comparable across configurations, a green pipeline can hide ' +
+            'silent failures, and about a third of red builds say nothing about the system under test.'
+    },
 ];
 
 export default staffTesterQuestions;
