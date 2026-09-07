@@ -105,3 +105,57 @@ describe('the topics a quiz offers', () => {
         expect(res.statusCode).toBe(404);
     });
 });
+
+/**
+ * QUIZ-158. The picker offered every tag of the whole bank, so a player who had
+ * answered most of a topic could pick it and be refused after committing to it.
+ */
+describe('the topics a returning player is offered', () => {
+    const offered = async (player) => {
+        const identity = player === null ? '' : `&player_id=${player}`;
+        const res = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}${identity}` });
+        return JSON.parse(res.body);
+    };
+
+    /** Answers a whole sitting, so the player has ten questions behind them. */
+    const sit = async (player) => {
+        const { sessionId } = await start(`&player_id=${player}`);
+        for (let answeredSoFar = 0; answeredSoFar < 10; answeredSoFar++) {
+            await app.inject({ method: 'GET', url: `/api/ask-question?session_id=${sessionId}` });
+            await app.inject({ method: 'GET', url: `/api/answer-question?session_id=${sessionId}&answer_idx=1` });
+        }
+    };
+
+    it('says how many questions a sitting asks, so a short topic can be shown as such', async () => {
+        expect((await offered(null)).questionsNeeded).toBe(10);
+    });
+
+    it('counts what the player can still be asked, not what the bank holds', async () => {
+        const player = `tag-counts-${Date.now()}`;
+        const before = await offered(player);
+
+        await sit(player);
+        const after = await offered(player);
+
+        const total = (body) => body.tags.reduce((sum, topic) => sum + topic.questions, 0);
+        expect(total(after)).toBeLessThan(total(before));
+    });
+
+    it('gives an anonymous player the whole-bank counts', async () => {
+        const player = `tag-anon-${Date.now()}`;
+        const before = await offered(null);
+
+        await sit(player);
+
+        expect(await offered(null)).toEqual(before);
+    });
+
+    it('still lists the most answerable topic first', async () => {
+        const player = `tag-order-${Date.now()}`;
+        await sit(player);
+
+        const counts = (await offered(player)).tags.map(topic => topic.questions);
+
+        expect([...counts].sort((first, next) => next - first)).toEqual(counts);
+    });
+});

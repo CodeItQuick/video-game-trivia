@@ -101,6 +101,26 @@ describe('drafting the topics of a sitting', () => {
     expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
   });
 
+  /**
+   * QUIZ-158. The server reports what this player can still be asked, so a
+   * topic that cannot fill a sitting is refused here rather than after the
+   * player commits to it.
+   */
+  it('offers a topic that cannot fill a sitting as unpickable', async () => {
+    vi.stubGlobal('fetch', vi.fn(() =>
+      Promise.resolve({
+        ok: true,
+        json: () => Promise.resolve({ tags: TOPICS, maxTags: 3, questionsNeeded: 6 }),
+      }),
+    ));
+    const wrapper = mountLobby();
+    await openTopics(wrapper);
+
+    expect(wrapper.find('#topic-dsa-caching').attributes('disabled')).toBeUndefined();
+    expect(wrapper.find('#topic-dsa-queues').attributes('disabled')).toBeDefined();
+    expect(wrapper.find('#topic-dsa-queues').text()).toContain('a sitting asks 6');
+  });
+
   it('asks the player to pick again when the topics cannot fill a sitting', async () => {
     mockByUrl({ gameInstanceMade: false, tooFewQuestions: true, bankExhausted: false });
     const wrapper = mountLobby();

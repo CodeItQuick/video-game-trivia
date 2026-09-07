@@ -451,7 +451,12 @@ fastify.delete('/api/me', async function (request, reply) {
     reply.send({ deleted: true, auth0Deleted });
 });
 
-/** The topics a player can draft from, with how many questions each holds. */
+/**
+ * The topics a player can draft from, with how many questions each still holds
+ * for them. QUIZ-158: the count is what this player can be asked, so the picker
+ * can refuse a topic that cannot fill a sitting instead of offering it and
+ * letting the start endpoint answer `tooFewQuestions`.
+ */
 fastify.get('/api/tags', async function (request, reply) {
     const questionerType = request.query?.questioner_type || 'developer';
     if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
@@ -459,7 +464,22 @@ fastify.get('/api/tags', async function (request, reply) {
         return;
     }
 
-    reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const alreadyAnswered = identity.playerId
+        ? await answered.keysFor(identity.playerId, questionerType)
+        : new Set();
+
+    const bank = bankTags(questionerType, alreadyAnswered);
+    reply.send({
+        questionerType,
+        maxTags: MAX_DRAFTED_TAGS,
+        questionsNeeded: bank?.questionsNeeded ?? 0,
+        tags: bank?.tags ?? [],
+    });
 })
 
 /**

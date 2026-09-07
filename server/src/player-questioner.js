@@ -160,22 +160,39 @@ function* bankFields(questioner) {
 }
 
 /**
- * The tags a quiz's bank carries, each with how many questions hold it, most
- * common first. QUIZ-078: a player drafts from this list, so it names what can
- * actually be asked rather than what a question happens to be tagged with once.
+ * The tags a quiz's bank carries, each with how many questions this player can
+ * still be asked, most answerable first. QUIZ-078: a player drafts from this
+ * list, so it names what can actually be asked rather than what a question
+ * happens to be tagged with once.
+ *
+ * QUIZ-158: the count is the bank count less what the player already answered,
+ * because `questionerForPlayer` narrows the bank before the seen-question
+ * filter. A tag counted across the whole bank offers a topic that then refuses
+ * the sitting it was picked for. An anonymous caller passes no keys and sees
+ * the whole-bank counts.
+ *
+ * Returns `{ questionsNeeded, tags }`, or null when the quiz has no bank. The
+ * sitting size travels with the counts because a count alone does not say
+ * whether it is enough.
  */
-function bankTags(questionerType) {
+function bankTags(questionerType, answeredKeys = new Set()) {
     const bank = bankQuestions(questionerType);
     if (!bank) return null;
 
     const counts = new Map();
     for (const question of bank) {
-        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+        const answered = answeredKeys.has(questionKey(question));
+        // A tag every one of whose questions is answered still appears, at
+        // zero: the picker shows it as unpickable rather than hiding it.
+        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + (answered ? 0 : 1));
     }
 
-    return [...counts.entries()]
-        .map(([tag, questions]) => ({ tag, questions }))
-        .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
+    return {
+        questionsNeeded: QuestionerFactory.create(questionerType).totalQuestionsNeeded,
+        tags: [...counts.entries()]
+            .map(([tag, questions]) => ({ tag, questions }))
+            .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag)),
+    };
 }
 
 /**
