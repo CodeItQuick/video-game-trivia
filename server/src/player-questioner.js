@@ -202,7 +202,7 @@ function bankTags(questionerType, answeredKeys = new Set()) {
     }
 
     return {
-        questionsNeeded: QuestionerFactory.create(questionerType).totalQuestionsNeeded,
+        questionsNeeded: questionsNeededFor(questionerType),
         tags: [...counts.entries()]
             .map(([tag, questions]) => ({ tag, questions }))
             .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag)),
@@ -221,9 +221,30 @@ function reportedTags(questionerType, question) {
     return bankCategories(questionerType) ? question.tags().slice(0, 1) : question.tags();
 }
 
-/** The categories a bank declares, or null when it has none yet. QUIZ-159. */
+/**
+ * The categories a bank declares, or null when it has none yet. QUIZ-159.
+ *
+ * Memoised by QUIZ-176. `reportedTags` asks per question, and every miss built
+ * a whole questioner: `/api/tags` on a 121-question bank constructed the bank
+ * 121 times to read one static field off it, and the mastery map did the same.
+ * The field cannot change while the process lives, which is the same reasoning
+ * `topTierMmrCache` above already records.
+ */
+const categoriesCache = new Map();
 function bankCategories(questionerType) {
-    return QuestionerFactory.create(questionerType).categories ?? null;
+    if (!categoriesCache.has(questionerType)) {
+        categoriesCache.set(questionerType, QuestionerFactory.create(questionerType).categories ?? null);
+    }
+    return categoriesCache.get(questionerType);
+}
+
+/** How many questions one sitting asks. Static per quiz, so memoised with it. */
+const questionsNeededCache = new Map();
+function questionsNeededFor(questionerType) {
+    if (!questionsNeededCache.has(questionerType)) {
+        questionsNeededCache.set(questionerType, QuestionerFactory.create(questionerType).totalQuestionsNeeded);
+    }
+    return questionsNeededCache.get(questionerType);
 }
 
 /**

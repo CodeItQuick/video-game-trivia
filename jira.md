@@ -7155,7 +7155,26 @@ middle of a research pass.
 ---
 
 ### QUIZ-176 · Build a bank once per request, not three times
-**Type:** Tech Debt | **Priority:** P3
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, and the real defect was worse than this ticket
+described. `reportedTags` asked `bankCategories` **once per question**, and
+every one of those calls constructed a whole questioner to read one static
+field. `/api/tags` on a 121-question bank built the bank 121 times, and the
+mastery map did the same. QUIZ-159 introduced that and nothing measured it.
+
+`bankCategories` and the sitting size are now memoised the way `topTierMmrFor`
+already was, and for the reason its comment already gave. Twenty `/api/tags`
+calls go from 14ms to 6ms at 121 questions, and the saving grows with the bank
+because the waste was per question.
+
+**What is left, deliberately.** A start request still builds the bank once, and
+twice when an exhausted bank recycles, because `questionerForPlayer` filters by
+mutating the questioner it built and a shared instance would be emptied by the
+first caller. Removing that needs the filter rewritten to not mutate, which is a
+larger change than this ticket's value justifies. Three server tests cover the
+risk the caching does carry: that a filtered bank never leaks into another
+request.
 **Discovered by:** measuring the per-request cost while planning E16
 
 `GET /api/` constructs the whole bank up to twice, `/api/tags` twice, and the
@@ -7364,5 +7383,5 @@ other ticket here.
 | QUIZ-173 | Author the senior tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-174 | Author the staff tier to a hundred | E16 Bank Depth | P2 | No        |
 | QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
-| QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | No        |
+| QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |

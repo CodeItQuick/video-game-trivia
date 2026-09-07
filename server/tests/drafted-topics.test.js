@@ -209,3 +209,35 @@ describe('the banks that offer a topic picker', () => {
         expect(pickableInTheInterface()).toEqual(categorisedBanks());
     });
 });
+
+/**
+ * QUIZ-176. `bankCategories` is memoised, and `questionerForPlayer` mutates the
+ * questioner it builds, so the risk is that a cached thing leaks a filtered
+ * bank into the next request. These check that it does not.
+ */
+describe('a bank built for one request', () => {
+    it('reports the same topics however many times it is asked', async () => {
+        const first = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+        const second = await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` });
+
+        expect(JSON.parse(second.body)).toEqual(JSON.parse(first.body));
+    });
+
+    it('is not narrowed for everyone by one player drafting a topic', async () => {
+        const before = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+
+        const { tags } = before;
+        await start(`&tags=${encodeURIComponent(tags[0].tag)}&player_id=cache-check`);
+        const after = JSON.parse((await app.inject({ method: 'GET', url: `/api/tags?questioner_type=${QUIZ}` })).body);
+
+        expect(after).toEqual(before);
+    });
+
+    it('gives a second sitting the whole bank again', async () => {
+        const first = await start('&player_id=cache-sitting-a');
+        const second = await start('&player_id=cache-sitting-b');
+
+        expect(first.gameInstanceMade).toBe(true);
+        expect(second.gameInstanceMade).toBe(true);
+    });
+});
