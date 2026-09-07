@@ -9,7 +9,7 @@ const midTesterQuestions = [
         c: 'Welded to internals',
         e: 'More reliable overall',
         mmr: 300,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Mocking increases coupling between test and production code. A mock introduced with a test persists for that ' +
             'test\'s whole lifetime and forces test changes whenever the production code moves, which is the opposite of set ' +
             'and forget. Teams that mock deliberately fake infrastructure and external services, and leave classes holding ' +
@@ -38,7 +38,7 @@ const midTesterQuestions = [
         c: 'New test smells',
         e: 'Better coverage',
         mmr: 300,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'Test doubles are test code, and like any test code they can carry smells and outright mistakes of their own. ' +
             'A double is written once and then trusted, so a mistake inside one is easy to miss and can make a test pass ' +
             'while the real collaborator would have failed it. Doubles do often make a test faster and easier to set up, ' +
@@ -178,7 +178,7 @@ const midTesterQuestions = [
         c: 'Domain objects',
         e: 'File systems',
         mmr: 300,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Mocking follows architectural role. What gets replaced is the dependency that makes a test hard to set ' +
             'up, which is infrastructure, external services, network clients and the file system. Classes that carry a ' +
             'domain concept are deliberately kept real, because replacing them would remove the behaviour the test ' +
@@ -192,7 +192,7 @@ const midTesterQuestions = [
         c: 'Kept forever',
         e: 'Rewritten yearly',
         mmr: 300,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'A mock introduced with a test is kept for the whole life of that test. It records how the production ' +
             'code calls its collaborator, so it also forces the test to change whenever that production code changes. ' +
             'Mocks are rarely swapped back for the real dependency, and they add test changes rather than removing ' +
@@ -206,7 +206,7 @@ const midTesterQuestions = [
         c: 'Invented behaviour',
         e: 'Faster behaviour',
         mmr: 300,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'A test double is code, and studies of double usage report doubles introducing both smells and outright ' +
             'mistakes into test code. A double that answers something the real dependency never answers turns the suite ' +
             'into a check of the double. Nothing about the real service has been exercised, so the pass is not partial ' +
@@ -248,7 +248,7 @@ const midTesterQuestions = [
         c: 'Flakiness disappeared',
         e: 'Flakiness moved',
         mmr: 300,
-        tags: ['Flakiness & Reliability', 'Test Smells'],
+        tags: ['Test Isolation', 'Test Smells'],
         explanation: 'Flakiness and test smells overlap causally. In one study 54% of flaky tests contained a smell capable ' +
             'of causing the flakiness, and refactoring that smell removed the flakiness in every one of those cases. ' +
             'The smell was the cause rather than a marker, so the failure did not reappear elsewhere.'

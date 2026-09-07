@@ -214,7 +214,7 @@ const staffTesterQuestions = [
         c: 'Higher in Apache',
         e: 'Unknown in Apache',
         mmr: 400,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Mocking frameworks appear in roughly a quarter of open-source projects that have tests and in about ' +
             'two thirds of Apache Java projects. Adoption is a property of the ecosystem rather than of testing in ' +
             'general. Even where a framework is present, only a subset of any class\'s dependencies is ever replaced.'
@@ -227,7 +227,7 @@ const staffTesterQuestions = [
         c: 'Architectural role',
         e: 'Language support',
         mmr: 400,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Developers mock by architectural role. Dependencies that make testing difficult, meaning ' +
             'infrastructure and external services, are replaced, and classes that encapsulate a domain concept are ' +
             'deliberately left real. The line is drawn on what the dependency is for, not on how big it is or on what ' +
@@ -241,7 +241,7 @@ const staffTesterQuestions = [
         c: 'Blocked refactoring',
         e: 'Weaker assertions',
         mmr: 400,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'A mock introduced with a test is kept for the whole life of that test, and it couples the test to how ' +
             'the production code calls its collaborator. Every change to that call forces a test change, so the cost ' +
             'lands on the refactoring rather than on the run. Mocks make suites faster, not slower.'
@@ -254,7 +254,7 @@ const staffTesterQuestions = [
         c: 'Meaningless',
         e: 'Flakier',
         mmr: 400,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'A test double is code, and doubles are measured introducing both smells and outright mistakes into ' +
             'test code. A double answering something the real dependency never answers turns every test that uses it ' +
             'into a check of the double. Such a test passes reliably, which is why it is not flaky and not strict.'
@@ -267,7 +267,7 @@ const staffTesterQuestions = [
         c: 'Coupling',
         e: 'Assertions',
         mmr: 400,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'Every mock records how the production code calls something, so mocking by default multiplies the ' +
             'points at which a test is tied to an implementation detail. Those mocks persist for the life of each test. ' +
             'Runtime falls rather than grows, and neither coverage nor the number of assertions moves.'

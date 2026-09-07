@@ -37,7 +37,7 @@ const juniorTesterQuestions = [
         c: 'Leftover data',
         e: 'Duplicate coverage',
         mmr: 250,
-        tags: ['Flakiness & Reliability', 'Order Dependency'],
+        tags: ['Test Isolation', 'Order Dependency'],
         explanation: 'Passing alone and failing after another test is the signature of shared state: the first test leaves behind ' +
             'data, a file or a global value, and the second inherits it. The runner is doing what it was told. Retrying ' +
             'hides the problem rather than fixing it, and order dependence is a defect in the tests, not a normal ' +
@@ -93,7 +93,7 @@ const juniorTesterQuestions = [
         c: 'Internal structure',
         e: 'Runtime performance',
         mmr: 250,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'The feature behaves exactly as before, so the only thing that changed is the shape of the code inside. A ' +
             'test that breaks on that is checking internals rather than what the code does, which makes every future ' +
             'cleanup cost more. There is no bug, since behaviour is unchanged, and renaming the test would not stop the ' +
@@ -175,7 +175,7 @@ const juniorTesterQuestions = [
         c: 'The payment gateway',
         e: 'Neither dependency',
         mmr: 250,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'Developers mock by architectural role rather than by habit. The dependencies that make a test hard to ' +
             'set up, such as infrastructure and external services, are replaced, and the classes that hold a domain ' +
             'concept are deliberately left alone. A Money object is fast, has no side effects, and standing it in ' +
@@ -189,7 +189,7 @@ const juniorTesterQuestions = [
         c: 'Extra coupling',
         e: 'Lower coverage',
         mmr: 250,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'A mock records how the production code calls its collaborator, so the test now depends on that shape. ' +
             'Mocks introduced with a test are kept for its whole life, and the test must change whenever the production ' +
             'code does. A mock is faster than the real thing rather than slower, and it changes neither what the test ' +
@@ -203,7 +203,7 @@ const juniorTesterQuestions = [
         c: 'About a quarter',
         e: 'Almost none',
         mmr: 250,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Across open-source projects that have tests, roughly a quarter use a mocking framework, and the figure ' +
             'reaches about two thirds inside Apache Java projects. Even where a framework is present, only some of the ' +
             'dependencies of a class are ever replaced. Mocking is common in one ecosystem and far from universal ' +
@@ -217,7 +217,7 @@ const juniorTesterQuestions = [
         c: 'New smells',
         e: 'Fewer assertions',
         mmr: 250,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'A test double is code, so it carries the same defects and the same smells any other code does. Studies ' +
             'of double usage report doubles introducing both smells and outright mistakes into test code. A double is ' +
             'faster than the dependency it replaces, and it neither removes assertions nor hides lines from a coverage ' +

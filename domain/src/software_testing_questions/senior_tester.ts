@@ -99,7 +99,7 @@ const seniorTesterQuestions = [
         c: 'Per-test data',
         e: 'Longer timeouts',
         mmr: 350,
-        tags: ['Test Doubles & Isolation', 'Test Data'],
+        tags: ['Test Isolation', 'Test Data'],
         explanation: 'Both tests reach for the same row and one of them changes it, so the result depends on which ran first. ' +
             'Giving each test its own data removes the sharing, which is the cause rather than a symptom. Test order ' +
             'dependency is one of the small set of causes that dominates flakiness across ecosystems. Pinning the order ' +
@@ -223,7 +223,7 @@ const seniorTesterQuestions = [
         c: 'About two thirds',
         e: 'About one tenth',
         mmr: 350,
-        tags: ['Test Doubles & Isolation', 'Mocking'],
+        tags: ['Test Isolation', 'Mocking'],
         explanation: 'Roughly two thirds of Apache Java projects use a mocking framework, against about a quarter of ' +
             'open-source projects with tests generally. Even inside those projects only a subset of any class\'s ' +
             'dependencies is ever replaced, so a framework being present says little about how much is mocked.'
@@ -236,7 +236,7 @@ const seniorTesterQuestions = [
         c: 'The mocking tests',
         e: 'The build script',
         mmr: 350,
-        tags: ['Test Doubles & Isolation', 'Coupling to Implementation'],
+        tags: ['Test Isolation', 'Coupling to Implementation'],
         explanation: 'A mock records the shape of the call between the production code and its collaborator, so the test ' +
             'depends on that shape and must be edited whenever it moves. That coupling lasts for the life of the test, ' +
             'because mocks introduced with a test are kept. Nothing about the behaviour, the coverage or the build has ' +
@@ -250,7 +250,7 @@ const seniorTesterQuestions = [
         c: 'A simpler constructor',
         e: 'A deleted class',
         mmr: 350,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'Developers mock by architectural role. Infrastructure and external services are replaced, and classes ' +
             'holding a domain concept are deliberately left real, because replacing one removes the behaviour under ' +
             'test. A domain class that is hard to build is a design signal, so the awkward construction is the thing to ' +
@@ -264,7 +264,7 @@ const seniorTesterQuestions = [
         c: 'The stand-ins',
         e: 'The imports',
         mmr: 350,
-        tags: ['Test Doubles & Isolation', 'Test Doubles'],
+        tags: ['Test Isolation', 'Test Doubles'],
         explanation: 'A test double is code, and studies of double usage report doubles introducing both smells and outright ' +
             'mistakes into test code. A wrong double makes every test that uses it pass for the wrong reason, so it ' +
             'costs more than a weak assertion. Nothing else in the diff can fail so quietly.'
@@ -277,7 +277,7 @@ const seniorTesterQuestions = [
         c: 'Order dependency',
         e: 'Network timeouts',
         mmr: 350,
-        tags: ['Flakiness & Reliability', 'Order Dependency'],
+        tags: ['Test Isolation', 'Order Dependency'],
         explanation: 'The dominant cause of flakiness differs by language. Order dependency dominates in Python, while ' +
             'concurrency and async wait dominate in Java and JavaScript. Language is a proxy for what is built in it ' +
             'and for the test frameworks used, so the ranking travels with the ecosystem rather than with the ' +

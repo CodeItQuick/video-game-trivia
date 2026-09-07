@@ -15,7 +15,7 @@ exports.TESTING_CATEGORIES = void 0;
  */
 exports.TESTING_CATEGORIES = [
     'Test Design & Structure',
-    'Test Doubles & Isolation',
+    'Test Isolation',
     'Coverage & Mutation',
     'Flakiness & Reliability',
     'Strategy & Levels',

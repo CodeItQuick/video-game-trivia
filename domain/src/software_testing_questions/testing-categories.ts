@@ -12,7 +12,7 @@
  */
 export const TESTING_CATEGORIES = [
     'Test Design & Structure',
-    'Test Doubles & Isolation',
+    'Test Isolation',
     'Coverage & Mutation',
     'Flakiness & Reliability',
     'Strategy & Levels',
