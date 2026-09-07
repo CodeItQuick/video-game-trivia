@@ -112,6 +112,21 @@ Verbatim, so a later pass can target what these did not reach.
 - `test driven development meta-analysis moderating variables developer experience task size academic versus industrial settings`
 - `empirical distribution of software faults at input boundaries off-by-one errors boundary value analysis effectiveness`
 
+## Claim ceilings
+
+How many questions one claim may key, where the default of five is wrong.
+QUIZ-165. A claim earns a higher number by naming the distinct beliefs it holds,
+not by being important.
+
+- `software_testing-14` — 6 — names async wait, concurrency, order dependency and
+  test infrastructure as separate causes, plus the pervasiveness itself
+
+**`software_testing-34` is deliberately not listed.** Six questions key it and it
+holds three beliefs: mocks couple test to production, a mock outlives the test it
+was written for, and production change forces test change. That is the stacking
+this ceiling exists to catch, and it stays a warning until a later pass finds
+claims to re-key two of those questions to.
+
 ## Open gaps
 
 ### Entry tier brought into scope

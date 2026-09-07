@@ -6668,7 +6668,33 @@ tell an uncited question from an oversight.
 ---
 
 ### QUIZ-165 · Measure the claim budget, and warn when one claim carries too many
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `validate-ledger.mjs` warns when more than five
+questions key one claim, counting keyed roles only because a claim behind many
+distractors is reused rather than restated. A claim may declare a higher ceiling
+in a new `## Claim ceilings` section by naming the distinct beliefs it holds.
+
+`software_testing-14` declares 6: four named root causes plus the pervasiveness.
+**`software_testing-34` is left warning on purpose** — six questions on three
+beliefs is the stacking this exists to catch, and silencing it would have made
+the first use of the tool a lie. It is recorded as debt for a later pass to
+re-key.
+
+`claim-budget.mjs` in `keying-a-bank-to-its-ledger` reports the per-category
+figure, which is where the shortfall bites. Against a target of 67:
+
+| Category | Claims | Questions | Per claim | Short by |
+|---|---|---|---|---|
+| Strategy & Levels | 15 | 17 | 1.1 | 0 |
+| Testing in CI & Distributed Systems | 12 | 21 | 1.8 | 2 |
+| Coverage & Mutation | 9 | 20 | 2.2 | 5 |
+| Test Design & Structure | 9 | 18 | 2.0 | 5 |
+| Flakiness & Reliability | 8 | 15 | 1.9 | 6 |
+| Test Isolation | 7 | 22 | 3.1 | 7 |
+
+**25 more claims are needed for 400.** QUIZ-177's redraw is visible here: Test
+Isolation was 5 claims at 4.8 apiece and is now 7 at 3.1.
 **Discovered by:** planning E16 on 2026-09-07, when 400 over 57 keyable claims came to seven apiece
 
 `validate-ledger.mjs` caps nothing about how many questions one claim may carry.
@@ -7214,7 +7240,7 @@ other ticket here.
 | QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | Yes       |
 | QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
 | QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | No        |
-| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | No        |
+| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
 | QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | No        |
 | QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | No        |
 | QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | No        |

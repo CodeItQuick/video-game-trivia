@@ -18,6 +18,23 @@ export const KEYABLE = new Set(['strong', 'moderate']);
 const EMPTY_CELL = /^(—|-|)$/;
 
 /**
+ * How many questions one claim may key before the ledger is warned about it.
+ * QUIZ-165.
+ *
+ * A bank grows either by finding more claims or by asking the same claim more
+ * ways, and only the first is honest. The ledger caught itself doing the second
+ * once already, with flakiness root causes "asked three times in three
+ * costumes", and nothing measured it.
+ *
+ * Five rather than three, because a flat number misjudges a compound claim.
+ * `software_testing-14` names async wait, concurrency, order dependency and
+ * infrastructure, which is four beliefs and four honest questions, while a
+ * claim stating one measured proportion is one question. A claim that genuinely
+ * holds more facets says so in `## Claim ceilings` rather than being ignored.
+ */
+const DEFAULT_CLAIM_CEILING = 5;
+
+/**
  * Splits the document into `## Heading` sections, lower-cased. A `###`
  * subheading stays inside its parent section, which is how the query list
  * rides along with the research log.
@@ -103,6 +120,21 @@ function field(text, name) {
     return match ? match[1].replace(/`/g, '').trim() : '';
 }
 
+/**
+ * The per-claim overrides in `## Claim ceilings`, as `id — number — reason`.
+ * QUIZ-165. A claim may carry more questions than the default only by saying
+ * here how many facets it holds, so the exception is written down rather than
+ * argued each time.
+ */
+function parseCeilings(lines = []) {
+    const ceilings = {};
+    for (const line of lines) {
+        const match = line.match(/^-\s+`([\w-]+)`\s+—\s+(\d+)\s+—\s+(.+?)\s*$/);
+        if (match) ceilings[match[1]] = { limit: Number(match[2]), reason: match[3] };
+    }
+    return ceilings;
+}
+
 /** True when a `## Open gaps` section has at least one non-blank line. */
 function hasOpenGaps(lines = []) {
     return lines.some(line => line.trim().length > 0);
@@ -117,6 +149,7 @@ export function parseLedger(text) {
         log: parseLog(found['research log'] ?? []),
         queries: parseQueries(found['research log'] ?? []),
         sources: parseSources(found['sources'] ?? []),
+        ceilings: parseCeilings(found['claim ceilings'] ?? []),
         hasOpenGaps: hasOpenGaps(found['open gaps'] ?? []),
     };
 }
@@ -241,6 +274,19 @@ export function checkLedger(ledger, { questionCounts }) {
 
         if (level >= 4 && KEYABLE.has(claim.grade) && claim.questions.length === 0) {
             warnings.push(`${where}: graded '${claim.grade}' but no question covers it`);
+        }
+
+        // QUIZ-165. Counted on keyed questions only: a claim standing behind
+        // many distractors is reused, not restated.
+        const keyed = claim.questions.filter(ref => ref.role === 'key').length;
+        const override = ledger.ceilings?.[claim.id];
+        const ceiling = override?.limit ?? DEFAULT_CLAIM_CEILING;
+        if (keyed > ceiling) {
+            warnings.push(
+                override
+                    ? `${where}: ${keyed} questions key this, past its declared ceiling of ${ceiling} (${override.reason})`
+                    : `${where}: ${keyed} questions key this, past the ceiling of ${ceiling} — find another claim, or declare its facets in '## Claim ceilings'`,
+            );
         }
     }
 
