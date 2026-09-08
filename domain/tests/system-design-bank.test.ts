@@ -65,16 +65,19 @@ describe('the System Design bank', () => {
  * rather than left to the picker, because QUIZ-158 would hide the breakage by
  * offering the category as unpickable instead of failing.
  *
- * The no-empty-cell rule is deliberately not here. Six of the twenty
- * category-by-tier cells are empty today and only round 1 fills them, so a
- * guard filed now would leave the suite red until QUIZ-183 lands. It ships in
- * that diff instead. A guard ships before the growth when it is already true,
- * and inside the change when it is not.
+ * QUIZ-183 added the no-empty-cell rule below, in the same diff as the
+ * questions that make it pass. It was deliberately left out of QUIZ-179,
+ * because six of the twenty cells were empty then and a guard filed ahead of
+ * the change would have left the suite red for three sittings. A guard ships
+ * before the growth when it is already true, and inside the change when it is
+ * not.
  */
 describe('the floor under each System Design category', () => {
-    // Ratcheted by each round of E17. Scaling & Resource Cost is the thinnest
-    // today at five, which is the whole of its keyable evidence.
-    const QUESTIONS_PER_CATEGORY = 5;
+    // Ratcheted by each round of E17 to what that round achieved, so the depth
+    // bought cannot be quietly spent later. QUIZ-179 filed it at five, which
+    // was the whole of Scaling's evidence; QUIZ-183 took the thinnest category
+    // to 21.
+    const QUESTIONS_PER_CATEGORY = 21;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -85,6 +88,21 @@ describe('the floor under each System Design category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        const missing = SYSTEM_DESIGN_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

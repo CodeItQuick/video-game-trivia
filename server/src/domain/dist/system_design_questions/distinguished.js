@@ -140,6 +140,258 @@ const distinguishedQuestions = [
             'accumulating debt and resolving it, a pattern the authors call the microservice architecture technical debt ' +
             'gamble. Maintainability and evolvability are the qualities the style promises and also the ones most exposed ' +
             'to debt, because a small service is cheap to compromise and the compromises are numerous.'
+    },
+    {
+        setup: 'A benchmark shows the monolith beating the service version, and another shows the reverse.',
+        question: 'What reconciles the two results?',
+        a: 'The language used',
+        b: 'The team size',
+        c: 'The replication state',
+        e: 'The benchmark tool',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Monolith'],
+        explanation: 'Unreplicated on a single machine, the monolith outperforms the equivalent microservice ' +
+            'implementation. Replicated and scaled out, the microservice version is more efficient in memory and CPU and ' +
+            'reaches optimal performance with fewer replicas. Both findings are keyable and neither is answerable without ' +
+            'the regime, which is why a question that omits the replication state should be rejected.'
+    },
+    {
+        setup: 'Your migration budget is drawn up entirely from estimates of code to be rewritten.',
+        question: 'What has the estimate omitted?',
+        a: 'Test rewriting',
+        b: 'Library upgrades',
+        c: 'Infrastructure and process',
+        e: 'Documentation work',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
+        explanation: 'A microservice migration is a long-running organisational change rather than a technical one, and a ' +
+            'large share of the work is building supporting infrastructure and changing how software is developed. A budget ' +
+            'drawn from code volume prices the part that is easiest to count. The finding comes from large organisational ' +
+            'migrations rather than from extracting a single service.'
+    },
+    {
+        setup: 'Mature teams are asked how they actually decide where a service boundary goes.',
+        question: 'What do they weigh most?',
+        a: 'Business capabilities',
+        b: 'Bounded contexts',
+        c: 'Resource and deployment',
+        e: 'Team ownership',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Service Boundaries'],
+        explanation: 'Teams with at least two years of microservice experience deliberately deviate from the standard ' +
+            'decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather ' +
+            'than by business capability. This is what mature teams do, not advice for a first migration, and it is ' +
+            'evidence that the standard advice is a starting position rather than a destination.'
+    },
+    {
+        setup: 'Teams that succeeded with microservices are asked what contributed most to that success.',
+        question: 'What did they name?',
+        a: 'Strict service sizing',
+        b: 'Polyglot freedom',
+        c: 'Early shared infrastructure',
+        e: 'Separate databases',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Shared Infrastructure'],
+        explanation: 'Practitioners at 37 companies identified robust and shared infrastructural support, established early ' +
+            'in development, as a main factor contributing to their success. Several also declined the polyglot freedom the ' +
+            'style offers, because multiple languages destroy reuse across services. These are teams that succeeded, so ' +
+            'survivorship applies to the list.'
+    },
+    {
+        setup: 'Your network is healthy and a colleague says CAP therefore imposes nothing on your design.',
+        question: 'What still constrains the design?',
+        a: 'Nothing until partition',
+        b: 'Only availability',
+        c: 'Consistency against latency',
+        e: 'Only durability',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The consistency and latency trade-off applies even when no partition is occurring, which is the part ' +
+            'of the design space CAP does not describe. Your colleague is right about CAP and wrong about the system: ' +
+            'coordination between replicas costs time whether or not the network is broken. PACELC names the normal-' +
+            'operation half that CAP leaves out.'
+    },
+    {
+        setup: 'You detect partitions explicitly and choose what the system does during one.',
+        question: 'What does that buy you?',
+        a: 'Full availability always',
+        b: 'Full consistency always',
+        c: 'Three-way trade-offs',
+        e: 'Freedom from partitions',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'By handling partitions explicitly, a designer can trade off all three CAP properties rather than ' +
+            'surrendering one of them outright. The theorem is usually read as forcing a permanent choice of two. Its own ' +
+            'author has written that detecting the partition and deciding what to do during and after it is the design ' +
+            'space the theorem actually leaves open.'
+    },
+    {
+        setup: 'Two systems of equal size are refactored, one hierarchical and one core-periphery.',
+        question: 'How do the benefits compare?',
+        a: 'Broadly identical',
+        b: 'Slightly different',
+        c: 'Sharply different',
+        e: 'Impossible to compare',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
+        explanation: 'The maintenance benefit available from refactoring depends on the shape of the existing architecture ' +
+            'and differs sharply between hierarchical and core-periphery designs. The size of the prize is a property of ' +
+            'what you already have. Estimating a refactoring payoff from another team\'s reported result imports their ' +
+            'architecture along with their number.'
+    },
+    {
+        setup: 'You find higher architectural complexity correlates with more effort going to bug fixing.',
+        question: 'What may a question not claim?',
+        a: 'The correlation exists',
+        b: 'The sample sufficed',
+        c: 'Reduction causes throughput',
+        e: 'Sentiment tracks it',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Complexity Cost'],
+        explanation: 'The finding is correlational across 1,252 projects and the direction is not established, so nothing ' +
+            'here supports the claim that reducing complexity causes feature throughput to rise. A later study sharpens the ' +
+            'shape: the adverse effect is amplified only where complexity is already high, so it is non-linear rather than ' +
+            'proportional, and code-metric results contradict each other unless context and granularity are fixed.'
+    },
+    {
+        setup: 'Your service boundaries and your team boundaries have drifted apart over two years.',
+        question: 'What accumulates faster now?',
+        a: 'Deployment failures',
+        b: 'Test flakiness',
+        c: 'Technical debt',
+        e: 'Licence costs',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Conway Misalignment'],
+        explanation: 'Misalignment between architectural structure and organisational structure worsens technical debt ' +
+            'accumulation in microservice systems. The drift is easy to miss because neither structure looks wrong on its ' +
+            'own. What the evidence measures is the pair: a boundary owned by nobody in particular is where the debt ' +
+            'gathers, and the cost is paid in coordination rather than in code.'
+    },
+    {
+        setup: 'You track how often files carrying architectural smells change alongside other files.',
+        question: 'What strengthens the effect?',
+        a: 'Their age',
+        b: 'Their authorship',
+        c: 'Their size',
+        e: 'Their language',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
+        explanation: 'Files carrying architectural smells co-change more frequently than clean files, and the effect ' +
+            'strengthens as the files grow larger. Size is therefore a confound as well as an amplifier: a large smelly ' +
+            'file is the worst case and is also the case a size metric alone would have flagged. The pipeline that finds ' +
+            'both is more informative than either measure.'
+    },
+    {
+        setup: 'You ask several industrial teams what actually triggered their last architectural refactoring.',
+        question: 'What did they report?',
+        a: 'A planned cycle',
+        b: 'A quality target',
+        c: 'A delivery crisis',
+        e: 'A new hire',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
+        explanation: 'Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically ' +
+            'triggered reactively by a crisis in delivery rather than planned. The multiple-case study observed this rather ' +
+            'than proving it must be so, and it is a useful thing to know before proposing a planned programme: you would ' +
+            'be asking teams to do something the evidence says they rarely do.'
+    },
+    {
+        setup: 'You compare the cost of remediating architectural debt against code-level debt.',
+        question: 'How does architectural debt compare?',
+        a: 'Cheaper to fix',
+        b: 'Similar to fix',
+        c: 'Far more expensive',
+        e: 'Cheaper but slower',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
+        explanation: 'Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, ' +
+            'because it propagates through architectural dependencies rather than sitting in one file. That propagation is ' +
+            'the mechanism and the reason the two cannot be managed with the same tools. The comparison is about cost, not ' +
+            'about whether the remediation succeeds.'
+    },
+    {
+        setup: 'Your microservice system is loosely coupled, so you expect little architectural debt.',
+        question: 'What do the case studies show?',
+        a: 'Debt stays low',
+        b: 'Debt grows slowly',
+        c: 'Rapid debt cycling',
+        e: 'Debt never repaid',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Microservice Debt'],
+        explanation: 'Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to ' +
+            'technical debt, cycling rapidly through accumulation and repayment. Shared databases and poor API design are ' +
+            'the debts practitioners report most in these systems, and both create coupling between teams. Loose coupling ' +
+            'is a property of the diagram more often than of the deployment.'
+    },
+    {
+        setup: 'A small service is at capacity and the team proposes a horizontal scaling project.',
+        question: 'What should be checked first?',
+        a: 'The cluster manager',
+        b: 'The load balancer',
+        c: 'The user count',
+        e: 'The cache policy',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Vertical scaling is more cost-effective than horizontal scaling for applications without very large ' +
+            'concurrent user counts, so the concurrency figure decides which project is worth starting. It is the cheapest ' +
+            'thing to check and the one most often skipped, because scaling out is the reflex. Above those counts the ' +
+            'evidence is silent and the reflex may well be right.'
+    },
+    {
+        setup: 'You keep adding instances to a scaled-out service and watch the response time.',
+        question: 'What eventually happens?',
+        a: 'It keeps falling',
+        b: 'It stops falling',
+        c: 'It starts rising',
+        e: 'It becomes constant',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Scaling out beyond a certain number of instances degrades application performance rather than ' +
+            'improving it. Coordination, shared bottlenecks and communication grow with the instance count until they ' +
+            'dominate the gain. The count where it turns is workload-specific and is not a fixed number, so the finding ' +
+            'tells you to measure for the knee rather than where to expect it.'
+    },
+    {
+        setup: 'Both versions of your application are replicated and scaled out across several machines.',
+        question: 'Which uses memory and CPU better?',
+        a: 'The monolith',
+        b: 'Neither clearly',
+        c: 'The service version',
+        e: 'Both identically',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Replication'],
+        explanation: 'Once the workload is replicated and scaled out, the microservice architecture outperforms the ' +
+            'monolith and is more efficient in memory and CPU use at that point, reaching optimal performance with fewer ' +
+            'replicas. This is the regime in which the microservice case is genuinely supported, and it is the opposite of ' +
+            'the single-machine result that is equally well supported.'
+    },
+    {
+        setup: 'You replicate every service and the throughput ceiling does not move.',
+        question: 'What is left unreplicated?',
+        a: 'The message broker',
+        b: 'The service registry',
+        c: 'The API gateway',
+        e: 'The config store',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'API Gateway'],
+        explanation: 'A replicated microservice deployment reaches a performance ceiling unless the API gateway is ' +
+            'replicated too, at which point the gateway itself becomes the bottleneck. Every request passes through it, so ' +
+            'it is the one component whose replication cannot be deferred. The finding holds while the gateway is the ' +
+            'single unreplicated component, which is what makes it diagnosable.'
+    },
+    {
+        setup: 'You compare an unreplicated microservice deployment against the equivalent monolith on energy.',
+        question: 'Which draws more?',
+        a: 'The monolith',
+        b: 'Neither clearly',
+        c: 'The services',
+        e: 'Both identically',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Energy Cost'],
+        explanation: 'Microservice deployments consume more CPU and more energy than the equivalent monolith when the ' +
+            'services are not replicated. The comparison holds the workload equivalent, so the extra is the cost of the ' +
+            'architecture rather than of the traffic. Replication is what reverses it, which makes energy another figure ' +
+            'that cannot be quoted without the deployment regime.'
     }
 ];
 exports.default = distinguishedQuestions;

@@ -7853,8 +7853,42 @@ questions on one claim.
 ---
 
 ### QUIZ-183 · Grow the architecture bank, round 1 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-179, QUIZ-182
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 40 to 112, tiers
+level at 28 each. Domain 371, server 319, frontend 795 passing.
+
+**Every cell of the grid is now stocked**, at five or six questions each:
+
+| | architect | principal | staff | distinguished |
+|---|---|---|---|---|
+| Decomposition & Service Boundaries | 6 | 6 | 6 | 6 |
+| Consistency & Its Price | 6 | 6 | 6 | 6 |
+| Coupling & Change Cost | 5 | 6 | 5 | 6 |
+| Architectural Debt Over Time | 6 | 5 | 5 | 5 |
+| Scaling & Resource Cost | 5 | 5 | 6 | 5 |
+
+The six empty cells are filled and the floor ratchets from 5 to 21.
+
+**All 42 uncovered claims are keyed**, so the validator warns about none. Eleven
+folklore claims are placed as distractors, including seven of the eight harvested
+by QUIZ-181 and QUIZ-182. **`-47` and `-51` were deliberately passed over**: they
+already carry three and two references, and a trap on its third appearance in one
+bank is not defensible.
+
+**The near-duplicate report earned its place on the first run.** A staff question
+keying `-14` came back at 65% shared wording with `architect.ts#4`, which keys the
+same claim — "How much throughput does that cost?" against "Roughly what
+throughput does that cost?". It was rewritten onto the claim's boundary instead,
+asking which deployment the ten-to-twenty-five percent figure assumes. Two
+questions on one claim now ask two things.
+
+**The option gate caught six shapes and taught one rule worth writing down.**
+`short-form-stats.mjs` classifies any option opening with "a" or "an" as a
+quantity, because those are quantifiers, so an option set mixing "A bigger
+machine" with noun phrases reads as two shapes. Avoid the leading article unless
+every option carries one.
 
 **Discovered by:** planning E17 on 2026-09-08
 
@@ -8165,7 +8199,7 @@ point of grouping the bank.
 | QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
