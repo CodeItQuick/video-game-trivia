@@ -3,7 +3,7 @@
 - **Area:** `system_design`
 - **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
 - **Maturity:** L4
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-094, taking up the deferral that
@@ -80,6 +80,21 @@ architect can be wrong about.
 | system_design-50 | Splitting a monolith along business capabilities is what successful teams do | folklore | — |  | `principal.ts#8:distractor` |
 | system_design-51 | Loose coupling means a microservice system avoids architectural technical debt | folklore | — |  | `principal.ts#6:distractor`, `staff.ts#3:distractor` |
 | system_design-52 | Horizontal scaling is the cost-effective way to add capacity | folklore | — |  | `architect.ts#2:distractor` |
+| system_design-53 | Applying a design pattern improves the quality of the code it touches | folklore | — |  | — |
+| system_design-54 | Design patterns in practice impact several quality attributes negatively during maintenance and evolution, against the belief that they improve quality | moderate | Measured on quality attributes in maintenance and evolution, not on the design problem the pattern solves | [53] | — |
+| system_design-55 | Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it | moderate | Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general | [54] | — |
+| system_design-56 | A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework | strong | The literature up to 2009, and only eleven formal experiments existed to review | [55] | — |
+| system_design-57 | Defect rates differ sharply between patterns in industrial code, ranging from 63 to 154 percent of the average rate | moderate | One 500,000-line commercial C++ product over three years. The ranking is per pattern, not per project | [56] | — |
+| system_design-58 | Classes that follow a design pattern are more stable and change less often | folklore | — |  | — |
+| system_design-59 | Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size | moderate | One industrial system over 39 versions. Change-proneness, not defect-proneness | [57] | — |
+| system_design-60 | Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity | moderate | Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system | [58] | — |
+| system_design-61 | A technical debt tool tells you how much debt the system actually has | folklore | — |  | — |
+| system_design-62 | Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes | moderate | Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions | [59] | — |
+| system_design-63 | Architectural decisions are the most important source of technical debt, and practitioners report that existing tools do not help manage the details | strong | Survey of 1,831 practitioners on long-lived software-intensive projects in three large organisations | [60][23] | — |
+| system_design-64 | About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it | moderate | Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement | [61] | — |
+| system_design-65 | Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells | moderate | Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally | [62] | — |
+| system_design-66 | Developers agree on what causes technical debt | folklore | — |  | — |
+| system_design-67 | What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it | moderate | Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues | [63] | — |
 
 ## Research log
 
@@ -89,6 +104,7 @@ architect can be wrong about.
 | 2 | 2026-08-30 | L2 | 2 | all 38 graded; 14 claims added, 8 findings and 6 folklore |
 | 3 | 2026-09-08 | L3 | 2 | all 46 keyable claims bounded; 3 sources added, no claims added |
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 6 uncovered claims named, 0 uncited questions, `## Uncited by design` opened |
+| 5 | 2026-09-08 | L4 | 2 | deepening pass; 15 claims added, 4 of them folklore, 11 sources |
 
 ### Queries already run
 
@@ -102,6 +118,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `CAP theorem misinterpretation distributed systems availability consistency`
 - `consistency level throughput cost moderating factors workload geographic distribution replication`
 - `architectural complexity maintenance effort moderating factors project size context`
+- `technical debt developer perception mismatch measured impact empirical evidence`
+- `design patterns architecture practitioner beliefs contradicted empirical evidence maintainability`
 
 ## Open gaps
 
@@ -148,11 +166,18 @@ answer, and reviewers should reject it.
   projects. It is correlational and the direction is not established; do not
   let a question imply that reducing complexity causes feature throughput.
 
-**Six folklore claims is thin for 46 keyable ones.** The same shortfall
-`security` hit, for the same reason: the architecture-debt and consistency
-findings correct vague optimism rather than stated beliefs. The microservices and
-CAP clusters are where the real folklore lives, and that is where the distractors
-should come from.
+**Folklore stands at ten claims after pass 5**, up from six. The pass that found
+the four new ones did not query the subject; it queried the disconnect between
+what practitioners believe and what the evidence shows, which returns the belief
+and its correction in one result. Design patterns and technical debt tooling both
+paid: patterns are believed to improve quality and measurably do not, and a debt
+tool is believed to say how much debt a system has when tool readings and
+self-admitted debt differ significantly.
+
+**Where folklore is still thin is scaling and consistency.** Those findings
+correct vague optimism rather than stated beliefs, so the disconnect query has
+less to bite on. `-52` is the only scaling trap and it already carries a
+question.
 
 Four subjects the bank tests that this pass did not reach:
 
@@ -248,3 +273,14 @@ whether the ledger could reach the subject with another query.
 50. [Dissecting the Performance of Strongly-Consistent Replication Protocols](https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop) (Ailidani Ailijiang et al., 2019, Proceedings of the 2019 International Conference on Management of Data, DOI: 10.1145/3299869.3319893)
 51. [How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity](https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop) (M. Benaroch et al., 2023, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3222119)
 52. [Revisiting the debate: Are code metrics useful for measuring maintenance effort?](https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop) (Reid Holmes et al., 2022, Empirical Software Engineering, DOI: 10.1007/s10664-022-10193-8)
+53. [Do Design Patterns Impact Software Quality Positively?](https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop) (F. Khomh et al., 2008, 12th European Conference on Software Maintenance and Reengineering, DOI: 10.1109/csmr.2008.4493325)
+54. [A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts](https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop) (Jonathan L. Krein et al., 2016, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2015.2488625)
+55. [What Do We Know about the Effectiveness of Software Design Patterns?](https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop) (Cheng Zhang et al., 2012, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2011.79)
+56. [Defect frequency and design patterns: an empirical study of industrial code](https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop) (Marek Vokác, 2004, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2004.99)
+57. [OO design patterns, design structure, and program changes: an industrial case study](https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop) (J. Bieman et al., 2001, IEEE International Conference on Software Maintenance, DOI: 10.1109/icsm.2001.972775)
+58. [On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis](https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop) (J. Bogner et al., 2019, PeerJ Computer Science, DOI: 10.7717/peerj-cs.213)
+59. [The Gap between the Admitted and the Measured Technical Debt: An Empirical Study](https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop) (Luka Pavlič et al., 2022, Applied Sciences, DOI: 10.3390/app12157482)
+60. [Measure it? Manage it? Ignore it? software practitioners and technical debt](https://consensus.app/papers/details/3d73e375af385cdbb7b1a42245456e68/?utm_source=claude_desktop) (Neil A. Ernst et al., 2015, Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering, DOI: 10.1145/2786805.2786848)
+61. [The Pricey Bill of Technical Debt: When and by Whom will it be Paid?](https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop) (Terese Besker et al., 2017, IEEE International Conference on Software Maintenance and Evolution, DOI: 10.1109/icsme.2017.42)
+62. [The broken windows theory applies to technical debt](https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop) (William Levén et al., 2022, Empirical Software Engineering, DOI: 10.1007/s10664-024-10456-6)
+63. [How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt](https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop) (S. Freire et al., 2021, IEEE/ACM 13th International Workshop on Cooperative and Human Aspects of Software Engineering, DOI: 10.1109/chase52884.2021.00011)

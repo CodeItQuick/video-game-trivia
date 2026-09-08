@@ -7665,8 +7665,38 @@ which is what aims QUIZ-182 and QUIZ-189 and what round 1 authors against.
 ---
 
 ### QUIZ-181 · Harvest the folklore the architecture distractors need
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-188
+
+**Shipped:** 2026-09-08 as pass 5. Two queries, **15 claims and 11 sources**.
+Folklore goes from six to ten and the ledger from 52 claims to 67.
+
+**The disconnect query paid twice over, which is QUIZ-168's method holding on a
+second area.** Neither query named a subject; both named a mismatch.
+
+- `design patterns architecture practitioner beliefs contradicted empirical
+  evidence maintainability` was the richer of the two. Patterns are believed to
+  improve quality and a 2008 study says the opposite in as many words: "contrary
+  to popular beliefs, design patterns in practice impact negatively several
+  quality attributes". A systematic mapping of all 23 catalogued patterns found
+  **no firm support for any general claim** made for them. A multi-site
+  replication then supplies the boundary that keeps this honest: Decorator does
+  beat the simpler solution, but only for a developer who already knows the
+  pattern. And pattern classes turn out to be among the *most* change-prone in a
+  system, after accounting for size, which is the second folklore pair.
+- `technical debt developer perception mismatch measured impact empirical
+  evidence` gave the debt-tooling trap. Measured debt and self-admitted debt
+  differ significantly across fourteen production products, so a tool reading is
+  not the amount owed. Beside it sits the broken-windows result, which is a
+  **causal** finding from a controlled experiment rather than a correlation:
+  working in a high-debt system makes a developer more likely to add debt.
+
+**No trap carries a third question**, which the ticket required. The eight
+distractor references are unchanged; this pass added claims and keyed nothing.
+
+**Twelve keyable claims now carry no question**, up from six. Eleven of the
+fifteen new claims are keyable and unattached, which is exactly the material the
+authoring rounds need.
 
 **Discovered by:** the ledger's own note that six folklore claims is thin for 46 keyable ones
 
@@ -8072,7 +8102,7 @@ point of grouping the bank.
 | QUIZ-178 | Group the architecture bank into five categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | Yes       |
-| QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | No        |
