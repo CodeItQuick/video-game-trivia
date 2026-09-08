@@ -3,7 +3,7 @@
 - **Area:** `observability`
 - **Banks:** `domain/src/observability_questions/{on_call_developer,service_owner,sre,principal_sre}.ts`
 - **Maturity:** L4
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-194, the first ticket of E18. All four tiers are in scope, on the
@@ -98,6 +98,20 @@ and any claim drawn from it has to say so.
 | observability-65 | Manual labelling of only the most severe incidents gives a skewed picture of fault patterns, and labelling at full volume reveals trends the severe-only sample misses | moderate | Over 10,000 incidents across 30+ cloud services at one provider, deployed for six months | [54] | — |
 | observability-66 | The software-engineering burnout literature measures workload, culture and role clarity, and does not isolate paging volume or alert load as a factor, so findings about alert fatigue in other settings have no software equivalent to be checked against | moderate | Two systematic reviews of software-engineering burnout, one mapping 92 articles and one synthesising 44 studies over 16,086 participants. An absence in the literature, which is weaker than a measured null result | [55][56][57] | — |
 | observability-67 | The measured drivers of developer burnout are organisational rather than tooling: culture, climate for learning, belonging and inclusiveness predict work satisfaction, which predicts reduced burnout | strong | 3,281 developers at one multinational, with a 13,000-respondent replication of the attrition half. Organisational factors, measured without any on-call variable | [58][59] | — |
+| observability-68 | More dashboards mean more observability | folklore | — | — | — |
+| observability-69 | Buying an observability platform makes an uninstrumented service observable | folklore | — | — | — |
+| observability-70 | Tracing every request is the safe default, because any sampling loses something you might later need | folklore | — | — | — |
+| observability-71 | An objective is a target to hit, so a service comfortably above its SLO is a service doing well | folklore | — | — | — |
+| observability-72 | A postmortem should identify the root cause, meaning one cause | folklore | — | — | — |
+| observability-73 | An incident that has been mitigated is an incident that has been understood | folklore | — | — | — |
+| observability-74 | Measuring what engineers do improves what they deliver | folklore | — | — | — |
+| observability-75 | Logging more is safer than logging less, because storage is cheap | folklore | — | — | — |
+| observability-76 | Industrial decision-makers do not perceive monitoring as a key asset, even though application downtime correlates with the automation and responsiveness that monitoring enables | moderate | Interviews and a survey of 140+ practitioners across 70+ organisations, as of 2020. Correlational | [60] | — |
+| observability-77 | Incidents are commonly discovered by clients rather than by the owners of the application | moderate | The same industrial survey. What practitioners report, not a measured detection rate | [60] | — |
+| observability-78 | Industrial monitoring is commonly done with crude tooling rather than with the capable tools the market offers, and the investment required is the reported reason | moderate | The same survey. Tool choice as of 2020, which moves faster than the finding | [60] | — |
+| observability-79 | Observability design decisions are typically made on professional intuition rather than by any systematic method, although fault observability can be turned into a testable and quantifiable property | moderate | Cloud-native microservice applications. The testable framing is demonstrated on one open-source application | [61][62] | — |
+| observability-80 | Electronic monitoring of workers shows no evidence of improving performance and is associated with increased stress, while monitoring that is more transparent and less invasive produces more positive attitudes | strong | A meta-analysis of 94 samples and 23,461 workers, about monitoring **people** rather than systems. It bounds what a dashboard of engineer activity can be expected to achieve, and says nothing about monitoring a service | [63] | — |
+| observability-81 | Widely held developer beliefs are supported only sporadically in project data: a large effect can appear in one release and vanish in the next, which is why a belief formed on prior work need not hold on current work | moderate | Ten beliefs checked across 300,000+ changes in dozens of open-source projects. About belief formation, not about any one belief | [64] | — |
 
 ## Research log
 
@@ -107,6 +121,7 @@ and any claim drawn from it has to say so.
 | 2 | 2026-09-08 | L2 | 2 | all 44 graded; 21 claims added for the two categories pass 1 left unqueried; 19 sources |
 | 3 | 2026-09-08 | L3 | 1 | all 66 keyable claims bounded; 2 claims added and 5 sources, both about the gap under `-37` to `-41` |
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 14 questions keyed, 12 uncited by design, 14 uncited by history |
+| 5 | 2026-09-08 | L4 | 1 | deepening pass; 14 claims added, 8 of them folklore, 5 sources |
 
 ### Queries already run
 
@@ -119,14 +134,14 @@ Verbatim, so a later pass can target what these did not reach.
 - `monitoring metrics storage cost time series cardinality telemetry data volume reduction`
 - `postmortem blameless incident review root cause analysis software outages empirical study`
 - `software engineers on-call rotation paging burnout workload production support empirical study`
+- `practitioner beliefs about monitoring and observability not supported by empirical evidence misconceptions`
 
 ## Open gaps
 
-**The budget is open by eighteen claims.** E18 gates at 84 keyable claims and
-aims at 96. Three passes have produced **66 keyable**: 17 `strong`, 49
-`moderate`, one `contested`. Eighteen more reach the gate and thirty reach the
-aim. QUIZ-198 and QUIZ-199 buy them; QUIZ-197 buys distractors and buys no
-budget at all.
+**The budget is open by twelve claims.** E18 gates at 84 keyable claims and aims
+at 96. Five passes have produced **72 keyable**: 18 `strong`, 54 `moderate`, one
+`contested`, and 8 `folklore` which buy no budget by design. Twelve more reach
+the gate and twenty-four reach the aim. QUIZ-198 and QUIZ-199 buy them.
 
 **The measured rate is falling as expected.** Pass 1 returned 44 claims, pass 2
 returned 21, pass 3 returned 2. That is the shape E16 recorded, and it is why the
@@ -159,13 +174,18 @@ measured it where they work.**
   that deleting logs would reduce defects, and a question that implies causation
   from any of the three is keying folklore.
 
-**Folklore is still unharvested**, which is QUIZ-197. Both research passes
-queried for findings rather than for the disconnect between belief and evidence,
-so no claim here is graded `folklore` and no authored question yet has a real
-belief to put in a wrong answer. The beliefs to chase: that more dashboards mean
-more observability, that tracing everything is the safe default, that an SLO is a
-target to hit rather than a budget to spend, and that a postmortem names a cause
-in a person. `-56` already contradicts the last of those.
+**Folklore is harvested: `-68` through `-75`.** Every belief the epic named is
+there, and each has a graded finding beside it that corrects it: `-68` against
+`-76` and `-78`, `-69` against `-79`, `-70` against `-21` and `-23`, `-72`
+against `-56`, `-73` against `-62`, and `-74` against `-80`. That pairing is what
+makes a distractor test calibration rather than recall.
+
+**`-80` is the sharpest of them and the easiest to misuse.** A meta-analysis over
+23,461 workers finds no evidence that electronic monitoring improves performance
+and finds it raises stress. It is about monitoring **people**, not services, and
+its boundary says so. It bounds what a dashboard of engineer activity can be
+expected to do, and a question that stretches it to service monitoring is keying
+the wrong thing.
 
 **What the bank tests with no claim behind it** is still unknown until QUIZ-196
 runs. Expect the definitional majority that `frontend`, `security` and
@@ -280,3 +300,8 @@ by QUIZ-208.
 57. [Occupational burnout in information technology workers](https://consensus.app/papers/details/41f351eae1035131b4a5bcb20d688bed/) (Garcia Colato et al., 2026, Frontiers in Public Health)
 58. [A Model for Understanding and Reducing Developer Burnout](https://consensus.app/papers/details/5e223bc6ae3e58d995c024d8d96cbe7c/) (Trinkenreich et al., 2023, ICSE-SEIP)
 59. [Predicting Attrition among Software Professionals: Antecedents and Consequences of Burnout and Engagement](https://consensus.app/papers/details/0ba3b555c78054b8a875c4dc5a87f398/) (Trinkenreich et al., 2024, ACM TOSEM)
+60. [Cloud applications monitoring: An industrial study](https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/) (Tamburri et al., 2020, Information and Software Technology)
+61. [Informed and Assessable Observability Design Decisions in Cloud-Native Microservice Applications](https://consensus.app/papers/details/885795bb084b5d30806d52e3b67df843/) (Borges et al., 2024, IEEE ICSA)
+62. [OXN - Automated Observability Assessments for Cloud-Native Applications](https://consensus.app/papers/details/eea84c2528e053ecbe37cf00302d7e70/) (Borges et al., 2024, IEEE ICSA-C)
+63. [A meta-analysis of the effects of electronic performance monitoring on work outcomes](https://consensus.app/papers/details/c7184ed13f8b5cc9abce0fc8c43f2601/) (Ravid et al., 2022, Personnel Psychology)
+64. [What disconnects Practitioner Belief and Empirical Evidence?](https://consensus.app/papers/details/0fff9119ebe05cc18b85ffbe21276125/) (Shrikanth et al., 2020, ICSE Companion)

@@ -8899,8 +8899,42 @@ evidence behind it, and `validate-ledger.mjs` goes quiet at L4.
 ---
 
 ### QUIZ-197 · Harvest the folklore the observability distractors need
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-194
+
+**Shipped:** 2026-09-08 as pass 5. One query, five sources, 14 claims added,
+**8 of them `folklore`**. Maturity stays at L4, which is what a deepening pass
+does.
+
+**Every belief the epic named is now a claim, and each has its correction beside
+it.** `-68` more dashboards mean more observability, `-69` a platform makes an
+uninstrumented service observable, `-70` tracing everything is the safe default,
+`-71` an SLO is a target to hit, `-72` a postmortem finds *the* root cause, `-73`
+a mitigated incident is an understood one, `-74` measuring engineers improves
+what they deliver, `-75` logging more is safer because storage is cheap.
+
+The pairing is the point: `-68` against `-76` and `-78`, `-69` against `-79`,
+`-70` against `-21` and `-23`, `-72` against `-56`, `-73` against `-62`, and
+`-74` against `-80`. A distractor drawn from a real belief with a finding that
+contradicts it tests calibration; an invented wrong answer tests recall.
+
+**The query shape the skill prescribes is what found them.** Asking for the
+disconnect rather than the subject returned an industrial survey of 140+
+practitioners across 70+ organisations, and a paper explicitly titled
+*What disconnects Practitioner Belief and Empirical Evidence?*. Both yielded the
+folklore rows and the graded rows that correct them in the same pass, exactly as
+`evidence-based-practice-questions` describes.
+
+**`-80` is the strongest finding here and the easiest to misuse.** A
+meta-analysis over 94 samples and 23,461 workers finds no evidence that
+electronic performance monitoring improves performance, and finds it raises
+stress. It is about monitoring **people**. Its boundary says so, and a question
+that stretches it to service monitoring keys the wrong thing.
+
+**This bought no budget, as filed.** `folklore` may never key an answer, so the
+keyable count moved only by the six graded findings that came with them: 66 to 72
+against a gate of 84.
+
 
 **Discovered by:** QUIZ-168, which did the same job for Testing
 
@@ -9344,7 +9378,7 @@ point of grouping the bank.
 | QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
