@@ -374,6 +374,238 @@ const principalSreQuestions = [
             'supported only sporadically: a large effect appears in one project or release and disappears in the ' +
             'next. That is why a belief formed on prior work is genuinely evidence about that work, and genuinely ' +
             'weak evidence about the current one.'
+    },
+    {
+        setup: 'A platform team wants to treat log output as a stable contract for downstream tools.',
+        question: 'What makes that hard to hold?',
+        a: 'Log volume grows faster than the tools can consume',
+        b: 'Log levels are configured differently per environment',
+        c: 'Statements are edited freely, often within days',
+        e: 'Structured formats vary between the logging libraries',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Contracts'],
+        explanation: 'Between a fifth and nearly half of logging statements change over their lifetime, with a median ' +
+            'of days between writing one and first editing it. Nobody treats a log line as an interface while ' +
+            'editing it, which is what makes a contract built on the text a contract with no counterparty.'
+    },
+    {
+        question: 'What makes log output safe to depend on?',
+        a: 'A review step covering every change to logging code',
+        b: 'A schema validated at build time for each service',
+        c: 'A stable event identifier the code commits to keeping',
+        e: 'A freeze on log wording for released service versions',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Stability'],
+        explanation: 'Research on log stability recommends that tool authors choose deliberately which statements to ' +
+            'depend on, because the text is edited without consulting them. An identifier the emitting code promises ' +
+            'to preserve is a contract. Prose that happens to be stable today is a coincidence.'
+    },
+    {
+        setup: 'A model predicts where a logging statement belongs with high accuracy.',
+        question: 'What does that accuracy actually demonstrate?',
+        a: 'That logging placement can be safely automated now',
+        b: 'That existing placement is close to optimal already',
+        c: 'That a shared convention exists without being written',
+        e: 'That log placement follows from the control flow',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Conventions'],
+        explanation: 'Models trained on two large industrial systems predicted log placement with up to 90 percent ' +
+            'F-score, and the developers involved reported no shared guideline. Regularity shows a tacit convention ' +
+            'exists. It says nothing about whether the convention puts the statements in the right places.'
+    },
+    {
+        setup: 'You want to cap logging cost without deciding which levels to disable.',
+        question: 'What mechanism does that?',
+        a: 'Sampling every statement at a fixed percentage',
+        b: 'Rotating files more aggressively at the host',
+        c: 'A volume budget per interval, filtered against',
+        e: 'Compressing at the agent before shipping anything',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Budgets'],
+        explanation: 'A cost-aware logging mechanism takes a maximum volume per interval and makes the decision to ' +
+            'log against it in two phases, discarding the clearly irrelevant and caching the useful within budget. ' +
+            'Evaluated on a Microsoft service, it controlled overhead while preserving effectiveness.'
+    },
+    {
+        setup: 'Your organisation collects every signal it can in case it is needed later.',
+        question: 'What is the measured alternative?',
+        a: 'Sampling everything uniformly at a lower rate',
+        b: 'Tiering older data into cheaper cold storage',
+        c: 'Collecting by health and locality, in real time',
+        e: 'Aggregating at the agent before it leaves the host',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Selective Collection'],
+        explanation: 'Collecting indiscriminately is documented as a real practice driven by fear of missing out. A ' +
+            'system that collects selectively, by which component is unhealthy and at what granularity, cut log ' +
+            'volume by as much as 95 percent while preserving quality for downstream diagnosis tasks.'
+    },
+    {
+        setup: 'Your team assumes everyone else runs better monitoring than they do.',
+        question: 'What does the survey evidence say?',
+        a: 'The assumption is broadly correct across the industry',
+        b: 'It is correct for large organisations specifically',
+        c: 'Crude tooling is the industrial norm, not the exception',
+        e: 'It is unmeasured, since firms do not disclose this',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Practice'],
+        explanation: 'A survey across more than 70 organisations found industrial monitoring commonly done with ' +
+            'crude technology despite a capable market, with the required investment given as the reason, and ' +
+            'incidents commonly discovered by clients rather than owners. The gap between available and running is ' +
+            'the normal condition.'
+    },
+    {
+        setup: 'A sampler decides what to keep before anything has looked at it.',
+        question: 'What is wrong with that ordering?',
+        a: 'It requires buffering that most collection agents cannot do',
+        b: 'It biases the sample toward longer running requests',
+        c: 'A record is judged before its value is known',
+        e: 'It makes the sampling rate impossible to guarantee',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Sampling Order'],
+        explanation: 'Sample-before-analysis is the prevailing paradigm and it discards data before its diagnostic ' +
+            'value is known. Running a lightweight anomaly detection and root cause pass over the full stream ' +
+            'first, and sampling after, retained far more of the critical material at the same nominal rate.'
+    },
+    {
+        setup: 'You want every request represented in the trace store at a fraction of the cost.',
+        question: 'What structural move makes that possible?',
+        a: 'Storing the spans without any parent relationships between them',
+        b: 'Keeping one representative trace for each separate endpoint',
+        c: 'Separating shared patterns from varying parameters',
+        e: 'Deferring the writes until the whole request has completed',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Trace Volume'],
+        explanation: 'Parsing traces into common patterns and variable parameters, then aggregating the patterns and ' +
+            'filtering the parameters, captured every request while cutting trace storage to roughly three percent ' +
+            'and network overhead to about four. The keep-or-discard framing is what made the trade-off look forced.'
+    },
+    {
+        question: 'What property of a sampled set do samplers ignore?',
+        a: 'How recent the retained traces are on average',
+        b: 'How evenly they are spread across the services',
+        c: 'Whether the set as a whole is balanced and comprehensive',
+        e: 'How large the resulting set is in stored bytes',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Sample Quality'],
+        explanation: 'Tail-based samplers evaluate traces individually, which leaves the collective attributes of ' +
+            'the retained set unmanaged. Comprehensiveness, balance and consistency belong to the sample rather than ' +
+            'to any trace in it, and optimising per trace does not produce them.'
+    },
+    {
+        question: 'Where has most service level agreement research been conducted?',
+        a: 'In production systems run by the large cloud providers',
+        b: 'In regulated industries where penalties are contractual',
+        c: 'In academic and controlled settings, not industry',
+        e: 'In standards bodies working on common terminology',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Evidence Base'],
+        explanation: 'A systematic mapping of 328 primary studies found most approaches to managing agreements ' +
+            'applied in academic or controlled experiments with limited industrial settings, and concrete metrics ' +
+            'for assessing quality of service within them scarce. The advice available is mostly untested where you ' +
+            'would apply it.'
+    },
+    {
+        setup: 'You are asked to reproduce a published cloud performance result and cannot.',
+        question: 'What is the most likely explanation?',
+        a: 'The original result was measured incorrectly',
+        b: 'Cloud performance has changed since publication',
+        c: 'The conditions were never reported completely enough',
+        e: 'Your workload differs more than you have realised',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Reproducibility'],
+        explanation: 'A systematic review of cloud performance work across six years of top venues, assessed against ' +
+            'eight principles for sound measurement, found few studies following them. The results are usually real. ' +
+            'What is missing is enough of the conditions to know what would have to match for you to see them.'
+    },
+    {
+        setup: 'You can fund either a queueing redesign or removal of three rare slow paths.',
+        question: 'Which is the better bet for the tail?',
+        a: 'The slow paths, since they are the identifiable cause',
+        b: 'Neither, without first measuring the current distribution',
+        c: 'The queueing work, where most of the tail comes from',
+        e: 'Both together, since the two effects compound each other',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Prioritisation'],
+        explanation: 'Because slow requests block the ones behind them, the bulk of a measured tail is ordinary work ' +
+            'that waited, and improving queueing behaviour often returns more than mitigating the individual ' +
+            'hiccups. The slow paths still deserve fixing. They are just not where most of the tail is made.'
+    },
+    {
+        question: 'What is actually known to work for managing on-call fatigue?',
+        a: 'Shorter rotations, which are well established',
+        b: 'Handover practices between successive shifts',
+        c: 'Little beyond hours limits, plus training and rest',
+        e: 'Compensating rest days after a heavy rotation',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Evidence Gaps'],
+        explanation: 'A systematic review across occupations found seventeen studies of on-call fatigue management, ' +
+            'most about prescriptive hours limits, with training, education and protected naps carrying some ' +
+            'support. Nearly everything else teams do here is untested, which is worth saying before mandating any ' +
+            'of it.'
+    },
+    {
+        setup: 'You must choose between two detectors and your team can absorb ten alerts a day.',
+        question: 'How does that constraint change the choice?',
+        a: 'It does not, the more accurate detector still wins',
+        b: 'It favours whichever detector is faster to run',
+        c: 'It can reverse which detector is the better one',
+        e: 'It rules out any detector without adjustable sensitivity',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Alert Budget'],
+        explanation: 'Evaluating detectors under matched alert budgets showed no detector dominating, and rankings ' +
+            'that looked clear under unconstrained metrics reversing once the workload a team can absorb was ' +
+            'enforced. Some methods reached near-zero misses at more than ten times the intended alert load.'
+    },
+    {
+        setup: 'A team standardises on one anomaly detection algorithm across every service.',
+        question: 'What does the comparative evidence predict?',
+        a: 'Consistent results, since the method is held constant',
+        b: 'Better results than per-service choices, through familiarity',
+        c: 'Uneven results, because the winner depends on the data',
+        e: 'Poor results, since general algorithms underperform everywhere',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Standardisation'],
+        explanation: 'A comparison of 71 algorithms across 976 datasets, with a second study of 17 more, found no ' +
+            'method dominating. Effectiveness depends on the anomaly type, the data and the threshold, so one ' +
+            'standard choice buys consistency of process and not consistency of result.'
+    },
+    {
+        setup: 'Every action item from a review targets the exact failure that happened.',
+        question: 'What is the systemic risk in that?',
+        a: 'The items will be too small to prioritise properly',
+        b: 'The items will duplicate work already planned',
+        c: 'The next failure of the same class is not prevented',
+        e: 'The items will expire before anyone starts them',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Action Items'],
+        explanation: 'An analysis of 359 action items across 75 public incident reports found them mostly targeting ' +
+            'performance efficiency and reliability, and mostly scoped to narrow scenarios tied to the incident that ' +
+            'produced them. Fixing the instance is necessary and it is not the same as addressing the class.'
+    },
+    {
+        question: 'Why is root cause analysis the most automated step?',
+        a: 'Because it is the most repetitive part of the work',
+        b: 'Because the data needed is already fully structured',
+        c: 'Because doing it by hand is slow and error-prone',
+        e: 'Because it requires the least domain knowledge',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Automation'],
+        explanation: 'Manual investigation across logs and traces is repeatedly described as laborious and ' +
+            'error-prone for on-call engineers, which is the stated motivation behind the wave of automated root ' +
+            'cause work. It is the step where human time is worst spent, not the step that needs least expertise.'
+    },
+    {
+        setup: 'A practice is defended on the grounds that it worked at three previous companies.',
+        question: 'What does the evidence say about such reasoning?',
+        a: 'Three independent cases is reasonably strong support',
+        b: 'It is sound where the companies were similar in size',
+        c: 'Effects often appear in one project and vanish in another',
+        e: 'It is unreliable because memory of outcomes is poor',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Belief Formation'],
+        explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
+            'supported only sporadically, with large effects appearing in one project or release and disappearing ' +
+            'in the next. The experience is real evidence about those projects and weak evidence about this one.'
     }
 ];
 exports.default = principalSreQuestions;

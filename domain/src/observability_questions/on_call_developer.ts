@@ -364,6 +364,241 @@ const onCallDeveloperQuestions = [
         explanation: 'A study of 586 Java microbenchmarks found that 38 percent had a 99th-percentile time more ' +
             'than 30 percent above their median even in the steady phase, with a worst case of 659 times the ' +
             'median. A single run tells you about the middle of the distribution and almost nothing about its tail.'
+    },
+    {
+        setup: 'You review a year of changes to one service and most touch the wording of log lines.',
+        question: 'Is that a waste of effort?',
+        a: 'Yes, because the wording does not change behaviour',
+        b: 'Yes, because nobody reads those lines anyway',
+        c: 'No, it is the normal shape of maintaining logs',
+        e: 'No, but only if the changes were reviewed properly',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Maintenance'],
+        explanation: 'A replication study across 21 Apache projects found a higher share of logging changes were ' +
+            'quality edits, meaning formatting, style and spelling, than were co-changes with the feature the log ' +
+            'describes. Log lines are read by people under pressure, so their wording is part of the work rather ' +
+            'than an afterthought.'
+    },
+    {
+        setup: 'A developer says they always log at the start and end of a request.',
+        question: 'What does the code usually show?',
+        a: 'The code matches what they described exactly',
+        b: 'The code logs more than they described',
+        c: 'Several such places have no logging at all',
+        e: 'The logging was added later by someone else',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Intent'],
+        explanation: 'An industrial study combining interviews with source analysis found major gaps between what ' +
+            'developers said their logging intentions were and what the code actually did, including snippets with ' +
+            'no logging that the same people believed they had instrumented. Stated policy and shipped behaviour ' +
+            'come apart quietly here.'
+    },
+    {
+        question: 'How do developers decide how much to log?',
+        a: 'By following the logging guideline for the project',
+        b: 'By matching the level used in nearby code',
+        c: 'By weighing costs and benefits case by case',
+        e: 'By logging everything and filtering it later',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Decisions'],
+        explanation: 'A survey of 66 developers with a study of 223 logging issues found a wide range of benefits ' +
+            'and costs being weighed, and ad hoc strategies for balancing them rather than any stated rule. Most of ' +
+            'those considerations had never been written down in the research either, so the tacit part is large.'
+    },
+    {
+        setup: 'Tracing is slowing your service and you have already reduced the number of spans.',
+        question: 'What else is worth looking at?',
+        a: 'The number of services the request touches',
+        b: 'The size of each individual span record',
+        c: 'The work of serialising the trace data for export',
+        e: 'The sampling rate configured on the agent',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Tracing Overhead'],
+        explanation: 'Measurements across common tracing frameworks found that serialising trace data for export is ' +
+            'the largest single source of overhead, ahead of recording the spans themselves. That points at the ' +
+            'exporter and the batching settings rather than at how finely the code is instrumented.'
+    },
+    {
+        question: 'Why is a dashboard query over raw telemetry expensive?',
+        a: 'Because the query language is hard to optimise',
+        b: 'Because dashboards refresh more often than needed',
+        c: 'Because ingesting, recomputing and storing all cost together',
+        e: 'Because raw data cannot be indexed at all',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Query Cost'],
+        explanation: 'The cost of a rule query over telemetry is not one thing. It is raw ingestion, repeated ' +
+            'computation over the same windows, and expensive storage, all at once. That is why approximating at ' +
+            'one stage alone tends to disappoint, and why the cheapest wins usually change what is ingested.'
+    },
+    {
+        question: 'What do most organisations actually monitor with?',
+        a: 'The leading commercial observability platforms',
+        b: 'A mix of open-source tools chosen per team',
+        c: 'Crude tooling, because better costs real investment',
+        e: 'Whatever their cloud provider includes by default',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Practice'],
+        explanation: 'A survey of over 140 practitioners across more than 70 organisations found industrial ' +
+            'monitoring commonly done with crude technology despite a rich market, with the investment required ' +
+            'given as the reason. The gap between what is available and what is running is the normal state, not a ' +
+            'sign of an unusual team.'
+    },
+    {
+        setup: 'A colleague proposes deleting log statements from the files with the most defects.',
+        question: 'What is wrong with that plan?',
+        a: 'It would break the log-processing pipeline downstream',
+        b: 'It would make the defect count harder to measure',
+        c: 'The logs mark where developers were worried, not the cause',
+        e: 'It would violate the retention policy for the service',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Correlation'],
+        explanation: 'Files containing logging statements do show higher post-release defect densities, in seven of ' +
+            'eight studied releases. The direction is not established and the reading the authors give is the ' +
+            'opposite of the plan: developers log where they are concerned, so those files deserve more inspection ' +
+            'rather than fewer logs.'
+    },
+    {
+        setup: 'One file in the service carries far more logging than its neighbours.',
+        question: 'What can that tell you?',
+        a: 'How experienced the author of the file was',
+        b: 'How often the file has been refactored',
+        c: 'Roughly as much about defects as prior defect counts',
+        e: 'How well the file is covered by tests',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Signals'],
+        explanation: 'Log-related product and process metrics correlated with post-release defects about as strongly ' +
+            'as pre-release defect counts, which are among the best-known predictors, and added up to 40 percent to ' +
+            'the explanatory power of a defect model. It is a signal about attention, not a measure of quality.'
+    },
+    {
+        setup: 'A log-related bug is fixed by someone who did not write the line or own the method.',
+        question: 'Is that unusual?',
+        a: 'Yes, log fixes normally go to the author',
+        b: 'Yes, ownership rules usually prevent it',
+        c: 'No, it is the common case for log defects',
+        e: 'No, but it usually means the fix was rushed',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Ownership'],
+        explanation: 'A study of log-related issues found the developer fixing one is often neither the author of ' +
+            'the statement nor the owner of the method containing it. Logging has no clear expert, which is part of ' +
+            'why defects in it sit unreported for so long before anyone acts.'
+    },
+    {
+        setup: 'A vendor quotes an availability figure in its marketing material.',
+        question: 'What should you want to see instead?',
+        a: 'The same figure broken down by region',
+        b: 'A longer measurement window for the figure',
+        c: 'What it measures, over what period, and the penalty',
+        e: 'An independent audit of the reported number',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Agreements'],
+        explanation: 'Research on service level agreements is dominated by academic and controlled settings rather ' +
+            'than industrial ones, and reviews find concrete metrics for assessing quality of service in them to be ' +
+            'scarce. A number without its indicator, its window and its consequence is not yet a commitment.'
+    },
+    {
+        question: 'How many published cloud quality metrics have been empirically validated?',
+        a: 'Most of them, since they are widely used',
+        b: 'About half, with the rest under review',
+        c: 'Around one in ten of those proposed',
+        e: 'Nearly all, because vendors validate before publishing',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Metric Validity'],
+        explanation: 'A review catalogued 470 metric operationalizations across 84 studies and found only about ten ' +
+            'percent had been empirically validated, with most addressing performance efficiency rather than other ' +
+            'qualities. Being widely cited and being shown to measure something are different properties.'
+    },
+    {
+        setup: 'Two papers report very different latency figures for similar cloud setups.',
+        question: 'What most likely explains the gap?',
+        a: 'One of them used faster hardware than the other',
+        b: 'One of them measured a different percentile',
+        c: 'The conditions were not reported well enough to compare',
+        e: 'Cloud performance simply varies too much to measure',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Reproducibility'],
+        explanation: 'A systematic review of cloud performance studies across six years of top venues found few ' +
+            'following established principles for reproducible measurement. The numbers are usually real. What is ' +
+            'missing is enough about the conditions to know whether two of them are measuring the same thing.'
+    },
+    {
+        setup: 'A doctor receives the same drug alert three times in one patient visit.',
+        question: 'What happens to their acceptance of it?',
+        a: 'It stays the same, since the alert is unchanged',
+        b: 'It rises, because repetition signals importance',
+        c: 'It falls sharply with each additional repeat',
+        e: 'It falls, but only after several weeks of exposure',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Repetition'],
+        explanation: 'A study of 112 clinicians over three and a half years found the likelihood of accepting a ' +
+            'reminder dropped by around 30 percent for each additional one received in the same encounter. This is ' +
+            'clinical decision support, not a paging rota, and the mechanism is repetition rather than time.'
+    },
+    {
+        setup: 'A team caps on-call hours to reduce fatigue on the rota.',
+        question: 'What can go wrong with that alone?',
+        a: 'The cap is hard to enforce across time zones',
+        b: 'Fewer hours means less familiarity with the systems',
+        c: 'The work moves elsewhere and total risk may rise',
+        e: 'The cap has no measurable effect on fatigue at all',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Rota Design'],
+        explanation: 'A systematic review of on-call fatigue management found hours limits generally reduce fatigue ' +
+            'and often carry the unintended consequence of increasing workload elsewhere, which may raise overall ' +
+            'risk. A limit redistributes the load unless something also reduces what generates it.'
+    },
+    {
+        question: 'What does research say about paging volume and engineer burnout?',
+        a: 'Higher paging volume clearly predicts higher burnout',
+        b: 'Paging volume has been shown not to matter',
+        c: 'It has not been isolated as a factor at all',
+        e: 'It matters only above a known nightly threshold',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Evidence Gaps'],
+        explanation: 'The software burnout literature, including a mapping study of 92 articles and a review across ' +
+            '16,086 participants, measures workload, organisational culture and role clarity. None of it isolates ' +
+            'paging volume. The effect is plausible and the measurement has not been made, which is worth knowing ' +
+            'before quoting a number.'
+    },
+    {
+        setup: 'A tool proposes a root cause category for an incident and is right about three quarters of the time.',
+        question: 'What is that good for?',
+        a: 'Closing the incident without further investigation',
+        b: 'Replacing the on-call engineer for common incidents',
+        c: 'Speeding up triage, with a human still deciding',
+        e: 'Nothing, since a quarter of the time it is wrong',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Automation'],
+        explanation: 'Automated root cause analysis over a year of real production incidents reached an accuracy of ' +
+            'about 0.77 against the recorded category. That is genuinely useful for routing and for narrowing the ' +
+            'search, and it is not diagnosis. The recorded category is itself a simplification of what caused the ' +
+            'incident.'
+    },
+    {
+        setup: 'Your team has troubleshooting guides for the ten most common alerts.',
+        question: 'What should you expect from them?',
+        a: 'They will remove the need for an experienced responder',
+        b: 'They will go stale faster than they can be updated',
+        c: 'They help measurably, and many will be incomplete',
+        e: 'They mostly duplicate what the dashboards already show',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Runbooks'],
+        explanation: 'A study of more than four thousand troubleshooting guides, with feedback from over four ' +
+            'hundred on-call engineers, found them widely used and measurably helpful in reducing mitigation ' +
+            'effort, while a taxonomy of their problems showed significant gaps in quality. Both halves are true at ' +
+            'once.'
+    },
+    {
+        question: 'What should an incident write-up say about the people involved?',
+        a: 'As little as possible, to keep it blameless',
+        b: 'Only which team was on call at the time',
+        c: 'What they could see and decide at each point',
+        e: 'Only the actions they took, without their reasoning',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Human Factors'],
+        explanation: 'An analysis of 89 failures across 70 incident reports found that what is recorded about the ' +
+            'role of people, as designers, operators and responders, is a substantial part of what gets learned ' +
+            'about reliability. Blameless means not assigning fault, not omitting the human half of the system.'
     }
 ];
 

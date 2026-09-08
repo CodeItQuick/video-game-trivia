@@ -366,6 +366,251 @@ const sreQuestions = [
             'and labelling at full volume across thousands of incidents surfaced trends the severe-only sample ' +
             'missed. The incidents you do not write up are still telling you something about where the system is ' +
             'weak.'
+    },
+    {
+        setup: 'Two subsystems of one project log at wildly different densities and levels.',
+        question: 'What should you conclude about the project?',
+        a: 'One subsystem is far more critical than the other',
+        b: 'One subsystem was written much more recently',
+        c: 'There is no shared criterion, only individual judgement',
+        e: 'The logging library changed between the two',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Consistency'],
+        explanation: 'Kernel subsystems vary sharply in logging density and level with no apparent reason, and the ' +
+            'same inconsistency appears across dozens of open-source projects. What stays consistent is the choice ' +
+            'of what context to log, so developers agree on what matters and disagree on how loudly to say it.'
+    },
+    {
+        setup: 'Practitioners ask about logging library configuration and dependency conflicts.',
+        question: 'What does the literature offer them?',
+        a: 'A well developed body of configuration guidance',
+        b: 'Guidance drawn from a few industrial case studies',
+        c: 'Almost nothing, since research targets analysis instead',
+        e: 'Contradictory advice from competing research groups',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Research Gap'],
+        explanation: 'A review pairing 204 papers against more than twenty thousand practitioner questions found five ' +
+            'of seven high-level topics people actually ask about, including library configuration and handling the ' +
+            'files, uncovered by the literature. Most of the research addresses preprocessing logs after they exist.'
+    },
+    {
+        setup: 'Engineers say observability work is urgent and it never reaches the roadmap.',
+        question: 'What is the most useful way to read that?',
+        a: 'The engineers have not made a strong enough case',
+        b: 'The work is genuinely lower value than it feels',
+        c: 'A perception gap that practitioners report as a barrier',
+        e: 'A budgeting problem that will resolve next cycle',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Organisation'],
+        explanation: 'Interview studies record a discrepancy in perceived importance between management and ' +
+            'developers, and a separate industrial survey found decision-makers not treating monitoring as a key ' +
+            'asset even where downtime tracks how well it is automated. Naming it as a known pattern is more useful ' +
+            'than relitigating the pitch.'
+    },
+    {
+        setup: 'A team keeps fewer metrics at a lower frequency than they would like.',
+        question: 'What forced that trade?',
+        a: 'The ingest limit imposed by their vendor contract',
+        b: 'The cost of storing points over long windows',
+        c: 'Query time rising with the count of distinct series',
+        e: 'The scrape interval their agent is able to support',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Series Count'],
+        explanation: 'Access time in a time-series store rises with data cardinality and the number of measurements, ' +
+            'which historically forced teams to keep few metrics at low frequency to hold queries within acceptable ' +
+            'bounds. The constraint is the read path, not the write path, which is why buying storage does not fix ' +
+            'it.'
+    },
+    {
+        setup: 'Your compression ratio varies widely across blocks of the same metric stream.',
+        question: 'What does that suggest doing?',
+        a: 'Choose the algorithm that wins on average overall',
+        b: 'Normalise the data before it reaches the compressor',
+        c: 'Pick the compressor for each block from its shape',
+        e: 'Increase the block size until the variation smooths',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Adaptive Encoding'],
+        explanation: 'Application monitoring data is highly repetitive and unevenly so. A lightweight heuristic ' +
+            'choosing a compressor per block from its statistical profile came within about two percent of optimal ' +
+            'and beat the best single algorithm, at negligible overhead. The variation is the signal, not noise to ' +
+            'be smoothed.'
+    },
+    {
+        setup: 'A metric is scraped every second and its underlying value changes hourly.',
+        question: 'What is the collection interval costing you?',
+        a: 'Nothing, since the extra points compress away',
+        b: 'Only storage, because the query cost is unchanged',
+        c: 'Collection and storage for points carrying no information',
+        e: 'Accuracy, because oversampling introduces aliasing',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Sampling Rate'],
+        explanation: 'Treating monitored signals as sampled time series lets sampling theory say when an interval is ' +
+            'finer than the signal needs. Analysis of production datacenter measurement systems on that basis found ' +
+            'large savings available, because a sample identical to the last one answers nothing new.'
+    },
+    {
+        setup: 'A quality initiative proposes reducing logging in the most defect-prone files.',
+        question: 'What does the evidence say about that?',
+        a: 'It should reduce defects by simplifying those files',
+        b: 'It has no measurable effect on defect density',
+        c: 'It removes the marks of where developers were worried',
+        e: 'It helps only where the logging is unstructured',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Correlation'],
+        explanation: 'Heavily logged files do carry more post-release defects, and the authors are explicit that ' +
+            'removing logs is not the lever. Developers log where they have concerns, so the correlation points ' +
+            'those files toward inspection and testing. Acting on it backwards costs you the diagnostics and keeps ' +
+            'the defects.'
+    },
+    {
+        setup: 'You need to cut trace storage without losing the traces that explain failures.',
+        question: 'What unit should the decision work on?',
+        a: 'The whole trace, kept or discarded as one',
+        b: 'The service, tracing some and not others',
+        c: 'The span, keeping structure while dropping detail',
+        e: 'The time window, sampling heavily outside peaks',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Span Sampling'],
+        explanation: 'Sampling at the span level while preserving trace structure cut stored volume by about 81 ' +
+            'percent while retaining around 98 percent of faulty spans, beating trace-level methods and improving ' +
+            'downstream root cause analysis. Changing the unit of the decision, rather than the rate, is what moved ' +
+            'the trade-off.'
+    },
+    {
+        setup: 'A team with strong debugging habits is given tracing and visualisation tools.',
+        question: 'What does the evidence predict?',
+        a: 'The tools will be abandoned within a few months',
+        b: 'Debugging time will be unchanged until habits change',
+        c: 'Their existing practice measurably improves with them',
+        e: 'The tools will mostly replace what they did before',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Adoption'],
+        explanation: 'An empirical study using a benchmark microservice system with replicated industrial faults ' +
+            'found that current industrial debugging practice improves when proper tracing and visualisation are ' +
+            'introduced. The effect is additive: the tools raise what existing skill can reach rather than ' +
+            'substituting for it.'
+    },
+    {
+        setup: 'A service is at moderate load and its tail latency is already poor.',
+        question: 'What does that pattern usually indicate?',
+        a: 'The hardware is undersized for the workload',
+        b: 'A dependency is intermittently timing out',
+        c: 'Service-time disparity is magnifying rare hiccups',
+        e: 'The percentile is being computed over too short a window',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Queueing'],
+        explanation: 'Under a high-disparity service-time distribution, queueing effects magnify rare hiccups ' +
+            'dramatically and produce a bad tail even at modest load. Most of what is measured in the tail is ' +
+            'ordinary work that waited behind something slow, so load alone does not explain it away.'
+    },
+    {
+        setup: 'A vendor benchmark reports a tail latency far better than you can reproduce.',
+        question: 'What should you examine first?',
+        a: 'Whether their hardware matched the specification',
+        b: 'Whether they warmed the system before measuring',
+        c: 'How the load was generated and the results aggregated',
+        e: 'Whether the workload matched your traffic mix',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Measurement'],
+        explanation: 'Work on statistically rigorous tail measurement identifies load-tester design, inaccurate ' +
+            'aggregation and improper attribution as recurring faults that produce misleading conclusions. Those ' +
+            'are properties of the measurement rather than of the system, and they are rarely reported in enough ' +
+            'detail to check.'
+    },
+    {
+        setup: 'A team sets its objective on document completion time because it is easy to collect.',
+        question: 'What have they accepted by doing so?',
+        a: 'A metric that will be hard to compare over time',
+        b: 'A metric that cannot be measured in the field',
+        c: 'A known gap between the number and the experience',
+        e: 'A metric that penalises slow client devices unfairly',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Proxy Metrics'],
+        explanation: 'The web performance literature states the trade-off plainly: metrics like document completion ' +
+            'are simple and knowingly inaccurate as proxies for experience, while the better-correlated ones are ' +
+            'complex enough to be confined to lab settings. Choosing the cheap number is a decision about fidelity.'
+    },
+    {
+        setup: 'The same alert fires four times during one shift for the same underlying issue.',
+        question: 'What does the evidence predict about responses?',
+        a: 'Response quality stays constant across the four',
+        b: 'Response improves as the responder gains context',
+        c: 'Acceptance falls with each repeat within the period',
+        e: 'Only the fourth is likely to be acted on properly',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Repetition'],
+        explanation: 'In clinical decision support, acceptance dropped about 30 percent for each additional alert in ' +
+            'the same encounter, and repeats rather than elapsed time drove it. That setting is not a paging rota, ' +
+            'so the transfer is plausible rather than established, and the mechanism is worth knowing either way.'
+    },
+    {
+        setup: 'A director proposes reducing burnout by capping pages per engineer per week.',
+        question: 'What does the measured evidence support?',
+        a: 'The cap directly, since paging drives burnout',
+        b: 'The cap, but only for services with poor alerting',
+        c: 'Nothing directly, since paging load has not been measured',
+        e: 'The opposite, since caps shift work to fewer people',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Burnout'],
+        explanation: 'Large studies of developer burnout find organisational culture, climate for learning, ' +
+            'belonging and role clarity predicting it, across thousands of engineers. None isolates paging volume. ' +
+            'The cap may well help, and the honest framing is that it is an experiment rather than a finding.'
+    },
+    {
+        setup: 'A detector scores well per timestamp and your responders say it is unusable.',
+        question: 'What most likely explains both being true?',
+        a: 'The responders have not been trained on it',
+        b: 'The detector is tuned to the wrong sensitivity',
+        c: 'It fragments one incident into many separate alerts',
+        e: 'The scores are computed on a stale training set',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Event Level'],
+        explanation: 'Point-level accuracy does not imply event-level detection. A detector can score well on ' +
+            'individual points while splitting one incident into a stream of alerts or missing its onset, and ' +
+            'threshold choice with minimum-duration filtering changes that substantially without touching the ' +
+            'model.'
+    },
+    {
+        setup: 'An organisation where failure is catastrophic has no written process for learning from it.',
+        question: 'How unusual is that?',
+        a: 'Very, such organisations are the most rigorous',
+        b: 'Unusual, though common in commercial software',
+        c: 'Common, even where the consequences are severe',
+        e: 'Impossible, since regulation would require one',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Learning'],
+        explanation: 'Interviews at a national space research centre and other high-reliability organisations found ' +
+            'failure learning informal, ad hoc and inconsistently integrated into the lifecycle, with recurring ' +
+            'failures persisting where no structured process existed. Time pressure, turnover and scattered ' +
+            'documentation were the reasons given.'
+    },
+    {
+        setup: 'Your postmortem process is mature and the same class of failure keeps recurring.',
+        question: 'What does that tell you about the process?',
+        a: 'It is being applied to the wrong incidents',
+        b: 'The action items are not detailed enough',
+        c: 'Producing lessons and applying them are different things',
+        e: 'The reviews are happening too long after the event',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Follow-through'],
+        explanation: 'Research into how teams learn from failure found that turning what was learned into an actual ' +
+            'reliability improvement is not straightforward, and that an established postmortem process does not by ' +
+            'itself achieve it. The gap sits between the write-up and the change, which is where nobody owns the ' +
+            'work.'
+    },
+    {
+        setup: 'You need visibility across services that no team will instrument this quarter.',
+        question: 'What can you still get?',
+        a: 'Nothing meaningful without application instrumentation',
+        b: 'Only infrastructure metrics from the host agents',
+        c: 'Where time goes between services, from the network',
+        e: 'Only aggregate error rates at the ingress layer',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Instrumentation Cost'],
+        explanation: 'A network-level tracing framework needing no application changes located over seventy critical ' +
+            'performance anomalies across more than twenty-six companies and cut troubleshooting from hours to ' +
+            'minutes. It cannot see inside the application, which bounds it, and the boundary is further out than ' +
+            'most teams assume.'
     }
 ];
 

@@ -363,6 +363,239 @@ const serviceOwnerQuestions = [
             'critical performance anomalies across more than twenty-six companies and cut troubleshooting from ' +
             'hours to minutes. It cannot see application-internal state, which bounds the claim, and it shows how ' +
             'much is reachable without instrumenting anything.'
+    },
+    {
+        question: 'How much of a large codebase is typically logging code?',
+        a: 'Under one percent, concentrated in the error paths',
+        b: 'Around fifteen percent, spread through the code',
+        c: 'A few percent, but present in most of the files',
+        e: 'It varies far too much between projects to say',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Prevalence'],
+        explanation: 'A study of 22 Linux kernel releases put logging code at about 3.73 percent of source lines and ' +
+            'present in 72.36 percent of files. Small in volume and nearly everywhere is the usual shape, which is ' +
+            'why a change to logging conventions touches far more of a codebase than its size suggests.'
+    },
+    {
+        question: 'Which logging question has the research answered least?',
+        a: 'Which line of code should carry a statement',
+        b: 'How to parse and cluster logs after collection',
+        c: 'Why to log, and whether the logging is good',
+        e: 'Which severity level a given event deserves',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Evidence Gaps'],
+        explanation: 'A mapping study organising the field as why, where, what and how well found where and what ' +
+            'taking most of the attention, with why and how well comparatively unstudied. Those are the two that ' +
+            'decide whether the logging earns its cost, so the gap is not a neutral one.'
+    },
+    {
+        setup: 'A platform team wants tracing but only half the services will adopt it.',
+        question: 'What does that do to the traces?',
+        a: 'Nothing, each service traces itself independently',
+        b: 'It halves the volume without changing their value',
+        c: 'Requests break at every service that does not propagate',
+        e: 'It only affects the sampling rate that is achievable',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Propagation'],
+        explanation: 'Trace context has to be accepted and passed on by every component in the path, which is why ' +
+            'the instrumentation requirement is repeatedly named as what slowed adoption. A partially instrumented ' +
+            'path yields fragments, and fragments are worth much less than half a trace.'
+    },
+    {
+        question: 'What makes an in-memory monitoring store affordable?',
+        a: 'Keeping only the metrics that dashboards query',
+        b: 'Storing aggregates and discarding the raw points',
+        c: 'Encodings that shrink the data by about tenfold',
+        e: 'Sharding the data across many smaller machines',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Compression'],
+        explanation: 'Encoding timestamps as deltas of deltas and values by exclusive-or against the previous point ' +
+            'reduced one production store around ten times, which is what put the recent window in memory. Query ' +
+            'latency fell dramatically as a result, so the compression bought speed rather than costing it.'
+    },
+    {
+        setup: 'A monitoring store admits it may drop a little data when a node fails.',
+        question: 'Is that a defect?',
+        a: 'Yes, monitoring data must be complete to be trusted',
+        b: 'Yes, unless the dropped data can be backfilled later',
+        c: 'No, it is a deliberate trade for staying available',
+        e: 'No, because dropped points are interpolated on read',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Availability'],
+        explanation: 'One production monitoring store accepts losing small amounts of data on the write path in ' +
+            'order to stay available for reads and writes through failures, on the reasoning that operators want ' +
+            'aggregate behaviour now rather than a complete record later. A billing system could not make that ' +
+            'trade.'
+    },
+    {
+        setup: 'Someone proposes cutting log retention from ninety days to fourteen.',
+        question: 'What is the likely effect on debugging?',
+        a: 'It removes most of the data investigations rely on',
+        b: 'It has no effect at all on any investigation',
+        c: 'Almost none, because logs are read soon or never',
+        e: 'It depends entirely on the compliance requirement',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Retention'],
+        explanation: 'A cost analysis of retention windows found that cutting ninety days to fourteen reduced storage ' +
+            'cost by up to 78 percent while preserving more than 97 percent of the logs actually accessed during ' +
+            'debugging. Compliance is a separate obligation and usually applies to a subset rather than to all of ' +
+            'it.'
+    },
+    {
+        setup: 'The same log message appears from five different call sites.',
+        question: 'What does that usually mean?',
+        a: 'The logging framework is emitting it more than once',
+        b: 'The message is important enough to log repeatedly',
+        c: 'The surrounding code was copied, taking the log with it',
+        e: 'The log level was set too low for that message',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Duplication'],
+        explanation: 'A manual study of thousands of duplicate logging statements found 83 percent of the ' +
+            'problematic ones inside cloned code. The practical harm is that a message appearing from five places ' +
+            'cannot tell you which path ran, which is exactly what you need it for during an incident.'
+    },
+    {
+        question: 'What do large microservice organisations tend to build for tracing?',
+        a: 'Whatever their main cloud provider offers them',
+        b: 'A bespoke design that differs at every layer',
+        c: 'A similar pipeline, with different trade-offs inside',
+        e: 'Nothing shared, since each team owns its services',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Convergence'],
+        explanation: 'An industrial survey across ten companies found large microservice systems commonly adopting a ' +
+            'tracing and analysis pipeline of the same broad shape, with the differences between implementations ' +
+            'reflecting trade-offs rather than maturity. There is a common design, and the interesting choices are ' +
+            'inside it.'
+    },
+    {
+        setup: 'You are asked whether a proposed latency objective is realistic.',
+        question: 'What can you check before running anything?',
+        a: 'Whether comparable services publish that number',
+        b: 'Whether the current code path is efficient enough',
+        c: 'What queueing theory allows at that utilisation',
+        e: 'Whether the monitoring can measure it precisely',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Feasibility'],
+        explanation: 'Queueing models bound what a system with a given service-time distribution can achieve at a ' +
+            'given load, which is a cheap check against a number somebody hopes for. It gives a ceiling rather than ' +
+            'a prediction, so a proposal above it is not ambitious, it is arithmetic that does not work.'
+    },
+    {
+        setup: 'A proposal justifies an objective by citing a widely used cloud quality metric.',
+        question: 'What is worth asking about the metric?',
+        a: 'Whether your monitoring vendor implements it',
+        b: 'Whether it is used by companies of your size',
+        c: 'Whether anyone has validated that it measures anything',
+        e: 'Whether it can be computed without sampling',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Metric Validity'],
+        explanation: 'A systematic review found only around one in ten proposed cloud quality metrics had been ' +
+            'empirically validated, out of 470 catalogued. Wide use is evidence that a metric is convenient, and it ' +
+            'is not evidence that the number tracks the property it is named after.'
+    },
+    {
+        question: 'What does a tighter tail latency objective usually cost?',
+        a: 'Only the engineering time to optimise the code',
+        b: 'Nothing, if the service is already fast enough',
+        c: 'Utilisation or power, since the three trade off',
+        e: 'Availability, which has to be relaxed to pay for it',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Trade-offs'],
+        explanation: 'Measurements of servers under load show explicit trade-offs between throughput, energy and ' +
+            'tail latency. Headroom and responsive power settings are what a tight tail is bought with, so an ' +
+            'objective proposed without naming its funding is a cost someone else will discover.'
+    },
+    {
+        question: 'How well can alert fatigue be defined and measured?',
+        a: 'Well, with an agreed scale used across studies',
+        b: 'Well enough, since override rate captures it',
+        c: 'Poorly, with reviews finding no consistent definition',
+        e: 'It cannot be measured, only reported by the affected',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Measurement'],
+        explanation: 'A systematic review of systematic reviews found only one article giving an operational ' +
+            'definition, with most studies reporting alert quantity, override rate and acceptance rate as proxies. ' +
+            'The recommended measure is a sustained fall in appropriate response against a baseline, which requires ' +
+            'having established one.'
+    },
+    {
+        setup: 'A detector reports a strong score on a standard anomaly benchmark.',
+        question: 'What would make that score meaningless?',
+        a: 'A benchmark drawn from a different industry',
+        b: 'A benchmark with too few labelled anomalies',
+        c: 'A metric that rewards random scores almost as well',
+        e: 'A benchmark that has been public for many years',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Evaluation'],
+        explanation: 'A comparison of anomaly-detection evaluation metrics under genuine, random and oracle ' +
+            'detection found several widely used ones resisting random-score inflation poorly. If randomness scores ' +
+            'nearly as well as the detector, the number is about the metric rather than about the detector.'
+    },
+    {
+        question: 'Where is alert fatigue documented as causing missed critical signals?',
+        a: 'In software on-call rotations at large providers',
+        b: 'In network operations centres for telecoms',
+        c: 'In security operations centres and in healthcare',
+        e: 'In aviation, where it was first identified',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Evidence Base'],
+        explanation: 'Reviews of security operations centres document alert fatigue as a cause of overlooked threats ' +
+            'and analyst burnout, and the clinical literature measures it in detail. A security operations centre is ' +
+            'the closer analogue to a paging rota in alert economy, and it is still not the same setting.'
+    },
+    {
+        setup: 'Your incident categories were agreed in a workshop and have not changed since.',
+        question: 'What will they tend to miss?',
+        a: 'Incidents that span more than one service',
+        b: 'Incidents that recur within a short period',
+        c: 'Contributing factors nobody in the room imagined',
+        e: 'Incidents that were mitigated without diagnosis',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Taxonomy'],
+        explanation: 'Analysis of over two thousand production incidents found ad hoc root-cause taxonomies failing ' +
+            'to reflect the diversity of factors that actually contribute, which is what motivated deriving a ' +
+            'hierarchy from the incidents themselves. A taxonomy made in a room encodes the imagination of that ' +
+            'room.'
+    },
+    {
+        setup: 'A configuration change brings down a service that was working minutes earlier.',
+        question: 'What kind of fault is that likely to be?',
+        a: 'A defect in the application code being configured',
+        b: 'A hardware fault exposed by the new settings',
+        c: 'A constraint violated, or the semantics misread',
+        e: 'A race between the config reload and traffic',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Misconfiguration'],
+        explanation: 'A study of 772 real misconfiguration issues classified their causes as constraint violation, ' +
+            'resource unavailability, component integration error, and misinterpretation of configuration ' +
+            'semantics. Two of the four are about the operator understanding what a setting means, not about the ' +
+            'system being broken.'
+    },
+    {
+        setup: 'Traces are kept only where a request failed, and the normal ones discarded.',
+        question: 'What does that make impossible?',
+        a: 'Finding the slowest span inside a failed request',
+        b: 'Measuring how many requests failed in total',
+        c: 'Comparing a failure against how it normally runs',
+        e: 'Reconstructing the call graph between the services',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Baselines'],
+        explanation: 'Retaining only anomalous traces discards the normal ones that comparison depends on, which is ' +
+            'the limitation span-level approaches were built to avoid. A trace is much easier to read against a ' +
+            'baseline of the same request behaving, and a store of pure anomalies has no baseline in it at all.'
+    },
+    {
+        setup: 'You have written up every severity-one incident this year and nothing below it.',
+        question: 'What does that record support?',
+        a: 'A reliable ranking of your most common faults',
+        b: 'An accurate estimate of total incident cost',
+        c: 'Conclusions about severe incidents, and no more',
+        e: 'A trend line for how reliability is changing',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Sampling Bias'],
+        explanation: 'Manual labelling of only the most severe incidents produces a skewed view of fault patterns, ' +
+            'and automated labelling across ten thousand incidents at one provider surfaced trends the severe-only ' +
+            'sample had missed. The sample answers questions about itself and not about the system.'
     }
 ];
 exports.default = serviceOwnerQuestions;

@@ -9301,8 +9301,25 @@ rounds after it inherit a shape worth copying.
 ---
 
 ### QUIZ-202 · Grow the observability bank, round 2 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-201
+
+**Shipped:** 2026-09-08. The bank holds **184 questions**, tiers level at 46, no
+empty cell, per-category floor ratcheted 16 to 28. 72 new questions key 67
+claims. All four form gates clean. Domain 378 and server 319 passing, 1092
+questions cited.
+
+**Three questions per category per tier**, which is what makes the arithmetic
+come out at 184 with the tiers exactly level and every cell fed. Round 1 balanced
+by hand and this one balanced by construction, which was faster and produced a
+better grid.
+
+**The form gates caught four things during authoring**, all fixed before commit:
+two answers where the key ran more than 35 percent past its distractors, one stem
+over the ten-word limit, and one stem colliding with another question's. Writing
+to the shape QUIZ-209 established meant the round arrived nearly clean rather
+than needing a second pass over it.
+
 
 Take the bank from about 112 to about 184, on the same terms as QUIZ-201.
 
@@ -9616,7 +9633,7 @@ point of grouping the bank.
 | QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
 | QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
