@@ -11,6 +11,9 @@ export const observabilityQuizDefinition: QuizDefinition = {
   totalQuestions: 10,
   releasedOn: '2026-08-30',
   questionerType: 'observability',
+  // QUIZ-206. Round 1 put every category past sixteen questions and into all
+  // four tiers, so the picker is honest now and was not before.
+  topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: observabilityGameOver,

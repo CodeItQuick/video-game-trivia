@@ -9329,8 +9329,27 @@ Everything else is the list under QUIZ-201.
 ---
 
 ### QUIZ-206 · Offer observability topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-201
+
+**Shipped:** 2026-09-08. `topicsPickable: true` on the observability definition
+and `observability` removed from the `UNDER_CONVERSION` list QUIZ-192 added to
+`server/tests/drafted-topics.test.js`. That list is empty again, which is its
+resting state. Server 319 and frontend 795 passing.
+
+**No component work was needed**, as the ticket expected. The picker has been one
+component shared by `GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, and both
+read `topicsPickable` from the definition.
+
+**Both conditions the ticket set are met.** Every category holds at least 16
+questions, which is one and a half sittings before QUIZ-158's guard could strike
+it out, and every category carries questions in all four tiers. Drafting one
+narrows what a sitting is about without changing which rungs it draws from.
+
+**It waited on round 1 and not on round 5**, as filed. At 40 questions the
+thinnest category held four and the picker would have offered a topic that could
+not fill a sitting.
+
 
 **Discovered by:** the server test QUIZ-162 added, which fails when a categorised bank ships with the picker hidden
 
@@ -9568,7 +9587,7 @@ point of grouping the bank.
 | QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
-| QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |
