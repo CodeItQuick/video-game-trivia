@@ -7504,8 +7504,25 @@ the epic means, which is what aims every research ticket after this one.
 ---
 
 ### QUIZ-179 · Hold the architecture tiers level and ratchet a per-category floor
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-178
+
+**Shipped:** 2026-09-08. `domain/tests/system-design-bank.test.ts` holds six
+tests: two tags a question, a known category, the category in the first tag
+only, no empty category, a floor of five a category, and the tiers within a
+tenth. Domain 370 passing.
+
+**The floor starts at five**, which is Scaling & Resource Cost and is the whole
+of that category's keyable evidence. Each round ratchets it.
+
+**The tier names in the test are the rung order, not the file order.**
+`SystemDesignQuestioner` passes architect, principal, staff, distinguished as
+easy, medium, hard, extreme, so `staff.ts` is the third rung and not the second.
+The file order misled the first draft of the epic body, which has been corrected.
+
+**No `TIERS_PER_CATEGORY` test here.** Testing's equivalent requires three tiers
+of four; E17 requires all four, and that is stricter than the bank can pass
+today. It ships inside QUIZ-183 with the questions that satisfy it.
 
 **Discovered by:** E16 re-slicing four authoring tickets after QUIZ-166 shipped
 
@@ -8010,7 +8027,7 @@ point of grouping the bank.
 | QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |
 | QUIZ-178 | Group the architecture bank into five categories | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | No        |
 | QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | No        |
