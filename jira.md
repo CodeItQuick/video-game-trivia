@@ -7794,8 +7794,39 @@ ceiling of five and shipped with no headroom.
 ---
 
 ### QUIZ-189 · Evidence for the remaining three architecture categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-182
+
+**Shipped:** 2026-09-08 as pass 7. Two queries, 9 claims, 7 sources. **The
+budget is closed**: 96 claims, 82 of them keyable against a target of 80, and
+every category clears its share of 16.
+
+| Category | Keyable claims |
+|---|---|
+| Decomposition & Service Boundaries | 17 |
+| Architectural Debt Over Time | 17 |
+| Consistency & Its Price | 16 |
+| Coupling & Change Cost | 16 |
+| Scaling & Resource Cost | 16 |
+
+**The best claim in the pass answers a question the bank never asked.** A
+retrospective cohort study — a design chosen specifically to assess causality —
+compared microservice-first GitHub projects against comparable monolithic ones
+and found **no statistically significant difference in velocity**. The bank
+already had `-48`, the folklore that migrating makes a system faster; this is the
+delivery-speed half of the same belief, and it is now gradable rather than
+folklore.
+
+**The aging-system pair is the other one worth naming.** 1,300 systems over 19
+million changes and 25 years: atrophy stunts evolution, raises bug-proneness and
+disengages developers, and small increments of modularity are a powerful antidote
+whose potency fades as the system ages. The authors' own conclusion becomes
+folklore `-95`: refactoring the architecture **slows** decay and does not stop
+it, so organisations must plan to retire systems rather than hope to maintain
+them.
+
+**42 keyable claims carry no question**, which is what the five authoring rounds
+now consume.
 
 **Discovered by:** a grilling session on 2026-09-08, costing the shortfall at E16's measured rate
 
@@ -8140,5 +8171,5 @@ point of grouping the bank.
 | QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
-| QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | No        |

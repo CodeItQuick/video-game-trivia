@@ -3,7 +3,7 @@
 - **Area:** `system_design`
 - **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
 - **Maturity:** L4
-- **Passes:** 6
+- **Passes:** 7
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-094, taking up the deferral that
@@ -115,6 +115,15 @@ architect can be wrong about.
 | system_design-85 | Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself | moderate | Modelled and validated against a real testbed at 95 percent confidence | [71] | — |
 | system_design-86 | Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent | moderate | Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity | [72] | — |
 | system_design-87 | Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary | moderate | The state of checking tools rather than of databases. Predicate operations are common in real workloads | [79] | — |
+| system_design-88 | Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones | moderate | A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on | [80] | — |
+| system_design-89 | Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability | moderate | One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is | [81] | — |
+| system_design-90 | The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services | moderate | 38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure | [82] | — |
+| system_design-91 | Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort | moderate | 421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause | [83] | — |
+| system_design-92 | Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module | moderate | 38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself | [84] | — |
+| system_design-93 | System atrophy stunts a system's evolution, makes it more bug-prone and disengages its developers, and it also makes new systems harder to introduce alongside it | moderate | 1,300 systems over 19 million changes and 25 years. An econometric study of open-source code | [85] | — |
+| system_design-94 | Small increments of modularity as a system evolves are a powerful antidote to atrophy, but the antidote loses potency as the system ages, so architectural improvement slows atrophy without stopping it | moderate | The same 25-year corpus. The authors' conclusion is that organisations must plan to retire systems rather than expect to maintain them indefinitely | [85] | — |
+| system_design-95 | Refactoring the architecture of an aging system will arrest its decay | folklore | — |  | — |
+| system_design-96 | Erosion symptoms surface in code review discussions, and most reviews that identify one lead to its removal, though the share of review comments that discuss erosion is small | moderate | Two OpenStack projects, 21,274 comments checked by hand. Architectural violation, duplicate functionality and cyclic dependency were the symptoms found most | [86] | — |
 
 ## Research log
 
@@ -126,6 +135,7 @@ architect can be wrong about.
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 6 uncovered claims named, 0 uncited questions, `## Uncited by design` opened |
 | 5 | 2026-09-08 | L4 | 2 | deepening pass; 15 claims added, 4 of them folklore, 11 sources |
 | 6 | 2026-09-08 | L4 | 2 | deepening pass aimed at Scaling and Consistency; 20 claims added, 3 of them folklore, 16 sources |
+| 7 | 2026-09-08 | L4 | 2 | deepening pass closing the budget; 9 claims added, 1 of them folklore, 7 sources |
 
 ### Queries already run
 
@@ -143,6 +153,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `design patterns architecture practitioner beliefs contradicted empirical evidence maintainability`
 - `autoscaling elasticity resource cost empirical evaluation cloud application scaling policies`
 - `transaction isolation level performance empirical evaluation database anomalies`
+- `microservice granularity service size empirical evaluation coupling maintenance`
+- `architecture erosion drift long-lived systems empirical study prevention`
 
 ## Open gaps
 
@@ -152,23 +164,24 @@ deepening passes, which is the mode `evidence-based-practice-questions` defines
 for an area already at L4. QUIZ-181 harvests folklore, QUIZ-182 and QUIZ-189 buy
 keyable claims.
 
-**The shortfall is the reason, and passes 5 and 6 have nearly closed it.** E17
-takes this bank to 400 questions across five categories. At the ceiling of five
-questions a claim, that is 16 keyable claims a category and 80 for the bank. The
-ledger held 46 keyable claims on 2026-09-08 and holds 74 after two deepening
-passes. Where each category stands:
+**The budget is closed.** E17 takes this bank to 400 questions across five
+categories. At the ceiling of five questions a claim, that is 16 keyable claims
+a category and 80 for the bank. The ledger held 46 keyable claims on the morning
+of 2026-09-08 and holds 82 after three deepening passes. Every category clears
+its share:
 
-| Category | Keyable claims | Short by |
+| Category | Keyable claims | Share needed |
 |---|---|---|
-| Consistency & Its Price | 16 | 0 |
-| Scaling & Resource Cost | 16 | 0 |
-| Decomposition & Service Boundaries | 15 | 1 |
-| Coupling & Change Cost | 15 | 1 |
-| Architectural Debt Over Time | 12 | 4 |
+| Decomposition & Service Boundaries | 17 | 16 |
+| Architectural Debt Over Time | 17 | 16 |
+| Consistency & Its Price | 16 | 16 |
+| Coupling & Change Cost | 16 | 16 |
+| Scaling & Resource Cost | 16 | 16 |
 
-Six claims remain owed and QUIZ-189 owes them. Note that `claim-budget.mjs`
-counts only claims a question already keys, so it reports lower until the
-authoring catches up.
+**What is owed now is questions, not claims.** 42 keyable claims carry no
+question and the validator warns about each. Note that `claim-budget.mjs` counts
+only claims a question already keys, so it reports far lower than this table
+until the authoring catches up.
 
 **Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
 `-46`. The validator warns about each. They are the freshest material for the
@@ -335,3 +348,10 @@ whether the ledger could reach the subject with another query.
 77. [Consistency anomalies in multi-tier architectures: automatic detection and prevention](https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop) (Kamal Zellag et al., 2013, The VLDB Journal, DOI: 10.1007/s00778-013-0318-x)
 78. [Efficient Black-box Checking of Snapshot Isolation in Databases](https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop) (Kaile Huang et al., 2023, ArXiv, DOI: 10.48550/arxiv.2301.07313)
 79. [Validating Database System Isolation Level Implementations with Version Certificate Recovery](https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop) (Jack Clark et al., 2024, Proceedings of the Nineteenth European Conference on Computer Systems, DOI: 10.1145/3627703.3650080)
+80. [Does microservice adoption impact the velocity? A cohort study](https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop) (Nyyti Saarimäki et al., 2025, Empirical Software Engineering, DOI: 10.1007/s10664-025-10673-7)
+81. [Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework](https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop) (Ricardo César Mendonça Filho et al., 2024, DOI: 10.1007/978-3-031-70797-1_13)
+82. [Exploring microservice ownership and organizational coupling in open-source projects: an empirical study](https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop) (Xiaozhou Li et al., 2025, Computing, DOI: 10.1007/s00607-025-01454-7)
+83. [An Empirical Study of Architectural Decay in Open-Source Software](https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop) (D. Le et al., 2018, IEEE International Conference on Software Architecture, DOI: 10.1109/icsa.2018.00027)
+84. [Forecasting Architectural Decay From Evolutionary History](https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop) (Joshua Garcia et al., 2022, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2021.3060068)
+85. [Atrophy in Aging Systems: Evidence, Dynamics, and Antidote](https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop) (A. Tiwana et al., 2023, Information Systems Research, DOI: 10.1287/isre.2023.1218)
+86. [Symptoms of Architecture Erosion in Code Reviews: A Study of Two OpenStack Projects](https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop) (Ruiyin Li et al., 2022, IEEE 19th International Conference on Software Architecture, DOI: 10.1109/icsa53651.2022.00011)
