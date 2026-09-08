@@ -602,7 +602,7 @@ const principalQuestions = [
     },
     {
         setup: 'A colleague asks at how many instances scaling out stops helping your service.',
-        question: 'What is the honest answer?',
+        question: 'What is the truthful answer?',
         a: 'Sixteen instances',
         b: 'Thirty-two instances',
         c: 'Workload-specific',
@@ -893,6 +893,258 @@ const principalQuestions = [
             'replicated too, at which point the gateway becomes the bottleneck. Every request crosses it, so its capacity ' +
             'caps the whole deployment regardless of how many replicas sit behind it. The finding holds while it is the ' +
             'single unreplicated component, which is what makes the symptom recognisable.'
+    },
+    {
+        setup: 'You benchmark a monolith against its service split and forget to record the machine count.',
+        question: 'What is the result worth?',
+        a: 'Fully usable',
+        b: 'Usable for planning',
+        c: 'Not interpretable',
+        e: 'Usable with caveats',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Monolith'],
+        explanation: 'On a single machine the monolith wins, and once replicated and scaled out the service version does, ' +
+            'on memory and CPU and on replicas needed. The two findings are equally supported and point opposite ways, so ' +
+            'a benchmark that does not record which regime it ran in has produced a number that cannot be attached to ' +
+            'either claim.'
+    },
+    {
+        setup: 'Your platform is genuinely past what one machine can serve and you cite the case studies.',
+        question: 'How well do they apply now?',
+        a: 'Barely better',
+        b: 'Slightly better',
+        c: 'Much better',
+        e: 'Not differently',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'The evidence does not support extrapolating large-platform benefits to systems that can still be ' +
+            'scaled vertically, which makes exhausting vertical scaling the condition that brings the case studies into ' +
+            'range. Once you are in the regime those platforms were operating in, their experience is about your ' +
+            'situation rather than about a much larger one.'
+    },
+    {
+        setup: 'A modular monolith is proposed as a reversible first step with little committed cost.',
+        question: 'Which half of that is wrong?',
+        a: 'Reversible',
+        b: 'First',
+        c: 'Little cost',
+        e: 'Proposed',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Modular Monolith'],
+        explanation: 'Migration effort and performance cost are already significant at the modular monolith step, before ' +
+            'any move to separate services. Reversibility is a fair claim about the architecture. The cost claim is the ' +
+            'one the case study contradicts, and it is the half a plan usually leans on when it sequences the work this ' +
+            'way.'
+    },
+    {
+        setup: 'A domain-driven design study reports better modularity and offers no measurements.',
+        question: 'How should you weigh it?',
+        a: 'As strong evidence',
+        b: 'As a refutation',
+        c: 'As a report',
+        e: 'As a measurement',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Domain-Driven Design'],
+        explanation: 'Domain-driven design is widely applied to microservice decomposition and reported to improve ' +
+            'systems, and a substantial share of the studies reporting that lack empirical evidence. A report of ' +
+            'improvement is worth something: it records practitioner experience. What it is not is the measurement it is ' +
+            'routinely cited as, and the ledger grades it accordingly.'
+    },
+    {
+        setup: 'Your system is healthy and you want to know what limits its response time today.',
+        question: 'Which trade-off is live?',
+        a: 'Availability against consistency',
+        b: 'Durability against cost',
+        c: 'Latency against consistency',
+        e: 'Throughput against storage',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The consistency and latency trade-off applies even when no partition is occurring, which is the part ' +
+            'of the design space the CAP theorem does not describe. Availability against consistency is the partition-time ' +
+            'trade and it is not live on a healthy network. PACELC names both halves, and the second is where a system ' +
+            'spends nearly all of its life.'
+    },
+    {
+        setup: 'A reviewer asks you to name what CAP forbids while your network is behaving.',
+        question: 'What is the correct reply?',
+        a: 'One property',
+        b: 'Two properties',
+        c: 'No properties',
+        e: 'All three properties',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The CAP theorem constrains a system only while a partition is occurring and imposes no restriction ' +
+            'on its capabilities during normal operation. Reading it as a permanent budget of two out of three is the ' +
+            'misapplication its own authors have written about. The constraint that does apply outside a partition comes ' +
+            'from a different result.'
+    },
+    {
+        setup: 'You handle partitions explicitly and a colleague says you have therefore beaten CAP.',
+        question: 'What have you actually gained?',
+        a: 'Complete freedom',
+        b: 'Partition immunity',
+        c: 'Tunable trade-offs',
+        e: 'Guaranteed availability',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'By handling partitions explicitly a designer can trade off all three properties rather than ' +
+            'surrendering one outright. Trading all three is not having all three: the theorem still holds during the ' +
+            'partition. What explicit handling buys is the ability to choose how much of each to give up, and when, ' +
+            'rather than discovering the answer under load.'
+    },
+    {
+        setup: 'You have a complexity measurement and a room full of developers with opinions.',
+        question: 'How should you use both?',
+        a: 'Metrics override people',
+        b: 'Sentiment stands alone',
+        c: 'Sentiment aims measurement',
+        e: 'Use only one',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Developer Sentiment'],
+        explanation: 'Developer sentiment about being hindered by complexity aligns with measured architectural ' +
+            'complexity, so the intuition is real and need not be relied on alone. Sentiment is cheap and points at ' +
+            'places; measurement is expensive and quantifies them. Using the first to aim the second is what the ' +
+            'alignment makes possible, and it is cheaper than either used alone.'
+    },
+    {
+        setup: 'Your modular maintenance programme has cut local defects and the failure count has not moved.',
+        question: 'Where did the failures go?',
+        a: 'Into configuration',
+        b: 'Into deployment',
+        c: 'Into interactions',
+        e: 'Into reporting',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Modular Maintenance'],
+        explanation: 'Modular maintenance is markedly more effective than architectural maintenance at reducing failures ' +
+            'caused by local errors, while increasing failures arising from the interactions it does not address. Fixing ' +
+            'the parts leaves the joins. The total is not what the intervention moves, and a programme measured on the ' +
+            'total will look like it did nothing.'
+    },
+    {
+        setup: 'Your architecture has one service per team and the same three people review everything.',
+        question: 'What does that arrangement create?',
+        a: 'Clean ownership',
+        b: 'Faster reviews',
+        c: 'Cross-service coupling',
+        e: 'Lower bus factor',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Organisational Coupling'],
+        explanation: 'The one-service-per-team arrangement is rare in practice, and the organisational coupling that ' +
+            'results is caused mainly by the leaders and major contributors who work across several services. The ' +
+            'ownership diagram can be exactly as designed while the contribution data shows the boundaries being crossed ' +
+            'daily by the same few people.'
+    },
+    {
+        setup: 'You want to know whether your repayment programme is actually reducing system risk.',
+        question: 'Over what horizon does that show?',
+        a: 'A single sprint',
+        b: 'A single quarter',
+        c: 'A few years',
+        e: 'A single release',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Reliability'],
+        explanation: 'A competing risks analysis found that technical debt measurably reduces the reliability of ' +
+            'enterprise systems over a multi-year lifecycle. That is the horizon on which the effect was demonstrated, so ' +
+            'it is the horizon on which a reduction would show. A quarterly reliability figure is too short to carry the ' +
+            'argument either way.'
+    },
+    {
+        setup: 'Your repayment lands, quality rises, and six months later the architecture feels heavier.',
+        question: 'What may have happened?',
+        a: 'The gain reversed',
+        b: 'The metrics drifted',
+        c: 'Dependencies centralised',
+        e: 'The team changed',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Repayment'],
+        explanation: 'Repaying architectural debt improves quality in the short term while increasing dependency ' +
+            'centralisation, so the architecture can become more complex after the repayment than before it. ' +
+            'Consolidating scattered responsibilities is often what the repayment consisted of. The improvement was real ' +
+            'and it left a shape the next repayment has to work against.'
+    },
+    {
+        setup: 'You want your debt figure to be defensible to both engineers and auditors.',
+        question: 'What should the figure combine?',
+        a: 'Tool output alone',
+        b: 'Comments alone',
+        c: 'Both sources together',
+        e: 'Neither, use estimates',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'Measured technical debt and self-admitted technical debt differ significantly in amount across ' +
+            'production products, with tools strong on low-level rule violations and weak on higher-level design ' +
+            'decisions. The two instruments see different things, so the defensible figure is the one that names both ' +
+            'and the gap between them rather than the one that picks a side.'
+    },
+    {
+        setup: 'You plan to cut the time your team loses to debt and start with a repayment sprint.',
+        question: 'What does the breakdown suggest?',
+        a: 'Start with repayment',
+        b: 'Start with tooling',
+        c: 'Start with visibility',
+        e: 'Start with hiring',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Practitioners estimate about 36 percent of development time is wasted on technical debt, and the ' +
+            'largest single share of that goes on understanding and measuring the debt rather than on repaying it. The ' +
+            'first available saving is therefore in seeing the debt clearly. The figure is a self-estimate rather than a ' +
+            'measurement, which is worth stating when it is quoted.'
+    },
+    {
+        setup: 'Your team is choosing between two published autoscalers and a control-theoretic one.',
+        question: 'What did the comparison find?',
+        a: 'Providers won clearly',
+        b: 'Results were tied',
+        c: 'Theory won mostly',
+        e: 'Neither was usable',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Control-theoretic and queueing-theoretic solutions outperformed the autoscalers of the three major ' +
+            'cloud providers in most cases, evaluated on the trade-off between service level violations and optimal ' +
+            'resource use across synthetic and real workloads. Most cases rather than all is the honest boundary, and it ' +
+            'is still enough to stop treating the provider default as a ceiling.'
+    },
+    {
+        setup: 'Two quotes meet the same availability target and differ by a third in price.',
+        question: 'What explains the difference?',
+        a: 'The target definition',
+        b: 'The uptime history',
+        c: 'Contract and configuration',
+        e: 'The support tier',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Cloud enterprises charge materially different amounts for configurations meeting equivalent service ' +
+            'level agreements, driven by contract type, instance type and autoscaling parameters. The target is identical ' +
+            'by construction, so it cannot be what separates the quotes. The price of an availability figure is a ' +
+            'property of how it is bought rather than of the figure.'
+    },
+    {
+        setup: 'Your unreplicated services draw more energy than the monolith they replaced.',
+        question: 'What would change that?',
+        a: 'Smaller instances',
+        b: 'Fewer services',
+        c: 'Replicating them',
+        e: 'Cheaper regions',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Energy Cost'],
+        explanation: 'Microservice deployments consume more CPU and more energy than the equivalent monolith when the ' +
+            'services are not replicated, and the comparison reverses once the workload is replicated and scaled out. ' +
+            'Replication is the regime change rather than a tuning knob, which is why the energy figure cannot be quoted ' +
+            'without saying which side of it the deployment sits on.'
+    },
+    {
+        setup: 'A colleague argues scaling out always wins because its per-instance overhead is lower.',
+        question: 'Which condition decides it?',
+        a: 'The instance size',
+        b: 'The region count',
+        c: 'The sustained load',
+        e: 'The team size',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Scaling out carries much lower overhead than scaling up, and scaling up is nonetheless the more ' +
+            'cost-effective way to sustain a heavier sustained workload. Both come from the same benchmarking work, and ' +
+            'the second is the half a per-instance overhead argument drops. Which applies is set by the workload pattern ' +
+            'and the utilisation rate.'
     }
 ];
 

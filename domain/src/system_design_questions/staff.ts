@@ -894,6 +894,258 @@ const staffQuestions = [
             'nines of availability and 6 to 18 percent lower cost than the industry-standard CPU-based autoscaler on two ' +
             'microservice applications. Those are the two figures a business case is made of, and they were improved ' +
             'together rather than traded against each other.'
+    },
+    {
+        setup: 'Two microservice systems in the same sector report opposite experiences of the style.',
+        question: 'What should you conclude?',
+        a: 'Someone is mistaken',
+        b: 'The style failed',
+        c: 'Variation is expected',
+        e: 'The sector differs',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Industry Practice'],
+        explanation: 'Microservice systems built in industry vary widely in the practices they adopt and the benefits they ' +
+            'achieve, and differ markedly from what the literature advocates. Two opposite reports are the expected shape ' +
+            'of that evidence rather than a contradiction to resolve. Reconciling them by declaring one wrong discards the ' +
+            'finding that the variation itself is the result.'
+    },
+    {
+        setup: 'You expect polyglot freedom to be the main benefit your teams take from the split.',
+        question: 'What do observed systems show?',
+        a: 'Freedom widely used',
+        b: 'Freedom used carefully',
+        c: 'Freedom rarely used',
+        e: 'Freedom used early',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Polyglot Persistence'],
+        explanation: 'Most industrial microservice systems do not exhibit the technological diversity commonly expected ' +
+            'of the style, and very few teams strictly follow the principle that each service may choose its own stack. ' +
+            'Mature teams report declining it deliberately because multiple languages destroy reuse across services. The ' +
+            'freedom is real, available, and mostly refused on purpose.'
+    },
+    {
+        setup: 'A new team copies the boundary rules that an experienced team uses successfully.',
+        question: 'What risk does that carry?',
+        a: 'Slower delivery',
+        b: 'Wrong tooling',
+        c: 'Skipped groundwork',
+        e: 'Higher cost',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Service Boundaries'],
+        explanation: 'Mature teams deliberately deviate from standard decomposition advice, splitting by resource ' +
+            'consumption and intended deployment infrastructure rather than by business capability. That deviation is ' +
+            'reported by teams with two or more years of experience and is not offered as advice for a first migration. ' +
+            'Copying the destination skips the work that made it reachable.'
+    },
+    {
+        setup: 'Your migration is justified by an expected improvement in how fast the team ships.',
+        question: 'What does the evidence offer?',
+        a: 'A supporting result',
+        b: 'A measured gain',
+        c: 'No measured gain',
+        e: 'A measured loss',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Velocity'],
+        explanation: 'A retrospective cohort study comparing microservice-first projects against comparable monolithic ' +
+            'ones found no statistically significant difference in velocity, and adjusting for confounders did not ' +
+            'produce one. That is a null result rather than evidence of harm, and it removes velocity from the list of ' +
+            'benefits a migration case can lean on.'
+    },
+    {
+        setup: 'You cite CAP in a design document and a reviewer objects to the framing.',
+        question: 'What is the fair objection?',
+        a: 'It is outdated',
+        b: 'It is unproven',
+        c: 'Its terms disputed',
+        e: 'It is proprietary',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'CAP Critique'],
+        explanation: 'CAP\'s definitions are ambiguous and its formalisation contested enough that its usefulness as a ' +
+            'practical reasoning tool is disputed. The theorem is proven under its own definitions; the dispute is about ' +
+            'whether those definitions describe the systems people apply it to. That is a critique of the framing rather ' +
+            'than a claim that the trade-off is not real.'
+    },
+    {
+        setup: 'Your contention is low and you move from read committed to snapshot isolation.',
+        question: 'What does the inversion require?',
+        a: 'Any configuration',
+        b: 'Low contention',
+        c: 'High contention',
+        e: 'Single-region clusters',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'The region where snapshot isolation produces more integrity violations than multi-version read ' +
+            'committed is identified by multiprogramming level and contention frequency. It is a corner of the ' +
+            'configuration space rather than a general reversal, so a low-contention system is unlikely to be in it. That ' +
+            'is an argument for measuring rather than for assuming either direction.'
+    },
+    {
+        setup: 'You want serializable guarantees and cannot afford serializable performance.',
+        question: 'What should you investigate?',
+        a: 'Vendor extensions',
+        b: 'Custom locking',
+        c: 'Robustness results',
+        e: 'Longer timeouts',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'For a fixed set of transaction programs, read committed can provide the same guarantees as ' +
+            'serializability, because not every anomaly the weaker level permits can be realised by those programs. That ' +
+            'is a free lunch where it applies and it has to be established for your specific programs, which is what makes ' +
+            'it an investigation rather than a setting.'
+    },
+    {
+        setup: 'A pattern helps one developer on your team and hinders another on the same task.',
+        question: 'What tells them apart?',
+        a: 'Their seniority',
+        b: 'Their language',
+        c: 'Their pattern knowledge',
+        e: 'Their tenure',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A joint replication across four universities found Decorator preferable to the simpler solution for ' +
+            'developers with at least some prior knowledge of the pattern, and Abstract Factory requiring more knowledge ' +
+            'still. The moderator identified was knowledge of the specific pattern, which is not the same thing as ' +
+            'seniority or as time on the team.'
+    },
+    {
+        setup: 'Your team asks whether the pattern literature settles the question for your codebase.',
+        question: 'What does the mapping show?',
+        a: 'It settles it',
+        b: 'It nearly does',
+        c: 'It cannot',
+        e: 'It reverses it',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'A systematic mapping of the 23 catalogued patterns found no firm support for any of the general ' +
+            'claims made for them, drawing on ten papers describing eleven formal experiments. Thin evidence is not ' +
+            'contrary evidence. What it means is that the literature cannot decide the question for a specific codebase, ' +
+            'and the decision has to be made on the problem in front of you.'
+    },
+    {
+        setup: 'You have mapped which components in your system are the tightly coupled ones.',
+        question: 'What does that map predict?',
+        a: 'Defect severity',
+        b: 'Release frequency',
+        c: 'Maintenance cost',
+        e: 'Review duration',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Maintenance Cost'],
+        explanation: 'Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a ' +
+            'small number of components generate a large proportion of total maintenance cost. The relationship measured ' +
+            'is with maintenance effort rather than with how often something breaks or how long a review takes, so that is ' +
+            'the quantity the map can be used to forecast.'
+    },
+    {
+        setup: 'You must choose between two candidate refactorings in differently shaped subsystems.',
+        question: 'What is worth comparing?',
+        a: 'The line counts',
+        b: 'The commit counts',
+        c: 'The available benefit',
+        e: 'The author counts',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
+        explanation: 'The maintenance benefit available from refactoring depends on the shape of the existing ' +
+            'architecture and differs sharply between hierarchical and core-periphery designs. Equal effort in two ' +
+            'differently shaped subsystems does not buy equal improvement, so the comparison that matters is the benefit ' +
+            'available in each rather than the size of either.'
+    },
+    {
+        setup: 'Your team dismisses a smell report because the flagged files are simply the biggest ones.',
+        question: 'What does that dismissal miss?',
+        a: 'Size is unrelated',
+        b: 'Smells are cosmetic',
+        c: 'Both raise co-change',
+        e: 'Reports are random',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
+        explanation: 'Files carrying architectural smells co-change more frequently than clean files, and the effect ' +
+            'strengthens as the files grow larger. Size and smells are therefore both real contributors rather than one ' +
+            'explaining the other away. Dismissing the report because the files are large discards the interaction that ' +
+            'made those files the expensive ones.'
+    },
+    {
+        setup: 'You want to catch architectural erosion before it needs an expensive remediation.',
+        question: 'Which practice is already running?',
+        a: 'Static analysis',
+        b: 'Load testing',
+        c: 'Code review',
+        e: 'Incident review',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Erosion Symptoms'],
+        explanation: 'Erosion symptoms surface in code review discussions, most often as architectural violation, ' +
+            'duplicate functionality and cyclic dependency, and most reviews that identify one lead to its removal. The ' +
+            'practice is already in place in most teams and costs nothing extra, which makes it the cheapest detector ' +
+            'available before any tooling is bought.'
+    },
+    {
+        setup: 'You want to know which module will decay next and your issue tracker looks quiet.',
+        question: 'What can still forecast it?',
+        a: 'Ticket volume',
+        b: 'Release cadence',
+        c: 'Architectural metrics',
+        e: 'Team surveys',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Forecasting Decay'],
+        explanation: 'Models built from structural and semantic architectural views together with architectural metrics ' +
+            'predicted low architectural quality with high performance, including decay that appeared suddenly in a ' +
+            'module. Sudden decay is exactly the case a quiet tracker misses, because the tracker records what has ' +
+            'already gone wrong rather than what the structure implies.'
+    },
+    {
+        setup: 'Your ten-year-old system gets another modularity improvement and the return feels smaller.',
+        question: 'What does the evidence report?',
+        a: 'You measured wrongly',
+        b: 'The return holds',
+        c: 'The antidote weakens',
+        e: 'The return grows',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Little increments in modularity are a powerful antidote to atrophy, and the antidote gradually loses ' +
+            'its potency as a system ages further. The diminishing return is the finding rather than a measurement error. ' +
+            'It is also the basis for the authors\' conclusion that organisations must plan to phase such systems out ' +
+            'rather than expect maintenance to hold forever.'
+    },
+    {
+        setup: 'You keep spare instances warm and want to know what that policy is buying.',
+        question: 'What does the churn cost?',
+        a: 'Only memory',
+        b: 'Only network',
+        c: 'Memory and CPU',
+        e: 'Only storage',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Serverless systems exhibit computational overhead from instance churn equivalent to 10 to 40 percent ' +
+            'of the CPU cycles spent handling requests, alongside memory allocation two to ten times what is actively ' +
+            'used. Both resources are consumed by the scaling policy rather than by the application, which is why tuning ' +
+            'the application does not reach either.'
+    },
+    {
+        setup: 'A fault in your metrics pipeline coincides with an unexplained scaling event.',
+        question: 'What should you check first?',
+        a: 'The scaling thresholds',
+        b: 'The instance types',
+        c: 'The metric integrity',
+        e: 'The billing records',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Autoscalers depend on accurate performance metrics, and infrastructure faults that corrupt them ' +
+            'cause systematic over- or under-provisioning, with horizontal scaling the more susceptible mode near ' +
+            'threshold boundaries. Retuning thresholds against corrupted input tunes the response to a signal that was ' +
+            'wrong, which is why the input is the first thing to establish.'
+    },
+    {
+        setup: 'Three scaling policies perform alike and you must still choose one to operate.',
+        question: 'What ought to decide it?',
+        a: 'Published benchmarks',
+        b: 'Vendor support',
+        c: 'Operational complexity',
+        e: 'Author reputation',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'Three scaling policies of different styles all improved performance in the evaluated scenario with ' +
+            'no significant difference between them, and the trade-offs appeared instead in cost, efficiency and ' +
+            'complexity. When the dimension you were comparing on cannot separate the candidates, the decision moves to ' +
+            'the ones that can, and complexity is the one an operator lives with.'
     }
 ];
 

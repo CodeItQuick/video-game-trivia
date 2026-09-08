@@ -770,7 +770,7 @@ const distinguishedQuestions = [
     },
     {
         setup: 'Your organisational structure changes and the service boundaries stay exactly where they were.',
-        question: 'What should you expect?',
+        question: 'What is the likely outcome?',
         a: 'Nothing changes',
         b: 'Cleaner ownership',
         c: 'Faster debt growth',
@@ -893,6 +893,258 @@ const distinguishedQuestions = [
             'immediately cut simulated rental cost by about 7 percent, and the saving exists only because the remainder of ' +
             'the period was already paid for. Per-second billing leaves almost no remainder, so the technique keeps ' +
             'working and has almost nothing left to recover.'
+    },
+    {
+        setup: 'A survey of migration motivations is offered as the business case for your programme.',
+        question: 'What must be added?',
+        a: 'A larger sample',
+        b: 'A newer survey',
+        c: 'An outcome measure',
+        e: 'A vendor endorsement',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'Maintainability and scalability rank above performance as motivations for migrating, and few studies ' +
+            'assess whether the migration delivered either. A motivation survey is strong evidence about what teams ' +
+            'wanted. A business case needs the other half, and the literature currently cannot supply it, which is itself ' +
+            'worth writing into the case rather than hiding.'
+    },
+    {
+        setup: 'Your programme has named service boundaries and now faces the data behind them.',
+        question: 'What does the research emphasise?',
+        a: 'Boundary discovery',
+        b: 'Deployment automation',
+        c: 'Data and messaging',
+        e: 'Contract testing',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Database Decomposition'],
+        explanation: 'Inter-service communication and database decomposition are reported as the hardest parts of a ' +
+            'migration in practice, above identifying the service boundaries, while most published research concentrates ' +
+            'on decomposing the code. The tooling addresses the tractable half, and data consistency across services is ' +
+            'the challenge teams report outliving the migration itself.'
+    },
+    {
+        setup: 'You want a published baseline against which to judge your own decomposition.',
+        question: 'What does the field supply?',
+        a: 'Several baselines',
+        b: 'Accepted baselines',
+        c: 'Nothing yet',
+        e: 'Vendor baselines',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Decomposition Tooling'],
+        explanation: 'Monolith decomposition remains immature as a practice: standardised metrics, datasets and baselines ' +
+            'have not been established and tool support is thin. That is a statement about the research field rather than ' +
+            'about your team. It means any claim that one decomposition beats another is currently an argument rather ' +
+            'than a measurement, however carefully it is made.'
+    },
+    {
+        setup: 'You need a defensible worst case for the throughput strong consistency could cost.',
+        question: 'What must accompany it?',
+        a: 'The vendor name',
+        b: 'The cluster age',
+        c: 'Product and workload',
+        e: 'The support tier',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Worst-Case Cost'],
+        explanation: 'The extreme figures, throughput reductions up to 95 percent and execution times over twenty times ' +
+            'slower, come from specific products under specific workloads rather than from strong consistency in general. ' +
+            'Quoting the worst case without naming both is quoting a number that describes a situation the reader has no ' +
+            'way to check against their own.'
+    },
+    {
+        setup: 'Your latency rises sharply after replicas move to a second continent.',
+        question: 'What is the dominant term now?',
+        a: 'The consistency setting',
+        b: 'The disk latency',
+        c: 'The geographic spread',
+        e: 'The client count',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Geographic Distribution'],
+        explanation: 'Geographic distribution, not the consistency setting alone, is what makes strong consistency ' +
+            'expensive: the same three-replica cluster cost about 22 percent centralised and showed read and write ' +
+            'latency increases of several hundred percent once spread across regions. The setting is unchanged across ' +
+            'both measurements, so distance is what the difference isolates.'
+    },
+    {
+        setup: 'You have tuned read and write settings and the latency will not fall further.',
+        question: 'What have you reached?',
+        a: 'A tooling limit',
+        b: 'A network limit',
+        c: 'A guarantee floor',
+        e: 'A licensing limit',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Consistency Tuning'],
+        explanation: 'Coordinating read and write consistency settings can minimise latency while still guaranteeing ' +
+            'strong consistency, so the cost is a function of configuration rather than a fixed price. What tuning cannot ' +
+            'remove is the coordination the guarantee consists of. The floor is the guarantee itself, which is why the ' +
+            'result is a discount rather than an exemption.'
+    },
+    {
+        setup: 'You must choose a store and your workload is read-heavy with strict latency targets.',
+        question: 'What does the benchmark warn?',
+        a: 'They move together',
+        b: 'Latency leads throughput',
+        c: 'The two diverge',
+        e: 'Both track price',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Database Selection'],
+        explanation: 'Benchmarking three NoSQL products on the same workload and hardware changed throughput by an order ' +
+            'of magnitude, and the highest-throughput product was not the lowest-latency one. Choosing on the headline ' +
+            'figure therefore risks optimising the property you were not constrained by, which for a latency-bound ' +
+            'workload is the expensive mistake.'
+    },
+    {
+        setup: 'Your complexity metric and your bug-fixing share move together across three years.',
+        question: 'What does that license?',
+        a: 'A causal claim',
+        b: 'A predictive claim',
+        c: 'An associative claim',
+        e: 'A universal claim',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Complexity Cost'],
+        explanation: 'The relationship between architectural complexity and effort spent bug-fixing is correlational ' +
+            'across 1,252 projects, and the direction is not established. Movement over three years is the same evidence ' +
+            'observed longer rather than a stronger kind. A later study adds shape without adding direction: the effect is ' +
+            'amplified only where complexity is already high.'
+    },
+    {
+        setup: 'A handful of your files carry design flaws and are joined to each other by them.',
+        question: 'How should they be treated?',
+        a: 'As separate files',
+        b: 'As one unit',
+        c: 'As legacy code',
+        e: 'As dead code',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Hotspot Files'],
+        explanation: 'A small share of a project\'s files, when architecturally connected through design flaws, accounts ' +
+            'for a large share of maintenance effort. The connection is what makes them expensive, so fixing one in ' +
+            'isolation addresses a symptom of the group. Treating the connected set as a single remediation target is what ' +
+            'the finding actually recommends.'
+    },
+    {
+        setup: 'Your organisation plans one architectural remediation programme each financial year.',
+        question: 'What does the timing ignore?',
+        a: 'The budget cycle',
+        b: 'The audit cycle',
+        c: 'Continuous accumulation',
+        e: 'The release cycle',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
+        explanation: 'Architectural technical debt accumulates constantly and unavoidably, while refactoring is typically ' +
+            'triggered reactively by a delivery crisis. An annual programme is an improvement on reacting and still ' +
+            'assumes the debt arrives on the same schedule as the budget. Continuous accumulation against periodic ' +
+            'repayment is what leaves the interval unfunded.'
+    },
+    {
+        setup: 'Your smell pipeline reports the same modules every month and nobody acts on it.',
+        question: 'What is supported here?',
+        a: 'Pure noise',
+        b: 'Healthy modules',
+        c: 'Real cost',
+        e: 'Tool error',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Architectural Smells'],
+        explanation: 'Automatically detected architectural smells across 421 versions of eight open-source systems line ' +
+            'up with the issues reported in those systems and with commits requiring more maintenance effort. A repeated ' +
+            'report of the same modules is therefore a repeated statement about cost being paid. It is not a demonstrated ' +
+            'cause, which is a weaker claim than the report deserves to be dismissed with.'
+    },
+    {
+        setup: 'Your team measures debt with a tool and never records what it already knows.',
+        question: 'What is systematically missed?',
+        a: 'Rule violations',
+        b: 'Duplicate code',
+        c: 'Design-level debt',
+        e: 'Formatting debt',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'Tools demonstrate their strength in identifying low-level items that violate a set of predefined ' +
+            'rules and their weakness on the higher-level design decisions developers know about and write down. The ' +
+            'measured and self-admitted figures differed significantly across fourteen production products, and the ' +
+            'authors urge teams not to rely on measurement alone.'
+    },
+    {
+        setup: 'You must convince a finance committee that an aging system is a business problem.',
+        question: 'Which finding travels furthest?',
+        a: 'Developer morale',
+        b: 'Smell counts',
+        c: 'Integration and upkeep',
+        e: 'Review durations',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Atrophy in an existing system makes new systems harder to introduce alongside it, because they are ' +
+            'harder to integrate with and because the costlier upkeep of the old one cannibalises the resources left for ' +
+            'anything else. Morale and smell counts land inside engineering, which is where the argument usually stalls. ' +
+            'A system that taxes every other investment is a finance problem by construction.'
+    },
+    {
+        setup: 'A vendor cites a published autoscaling result to justify the price of their controller.',
+        question: 'What should you ask for?',
+        a: 'Newer citations',
+        b: 'Longer trials',
+        c: 'Your own traces',
+        e: 'Bigger discounts',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'A newly proposed autoscaling policy is seldom compared against the state of the art and relative ' +
+            'performance differs by workload, so a published advantage does not transfer to an operating condition the ' +
+            'paper did not test. Asking for the result on your own traces is the only version of the question the ' +
+            'evidence says is answerable.'
+    },
+    {
+        setup: 'You move to per-second billing and keep the policy that quarantines surplus instances.',
+        question: 'What follows for the bill?',
+        a: 'A larger saving',
+        b: 'An equal saving',
+        c: 'A vanished saving',
+        e: 'A higher bill',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Quarantining surplus instances until the billing period ends cut simulated rental cost by about 7 ' +
+            'percent, and the saving exists only because the remainder of the period had already been paid for. Per-second ' +
+            'billing leaves almost no remainder to recover. The technique is unchanged and the opportunity it exploits has ' +
+            'been removed by the pricing model.'
+    },
+    {
+        setup: 'Your application serves a few hundred users and a consultant proposes a scale-out architecture.',
+        question: 'What does the evidence favour?',
+        a: 'Scaling out now',
+        b: 'Splitting services',
+        c: 'Scaling up first',
+        e: 'Adding a cache',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Vertical scaling is more cost-effective than horizontal scaling for applications that do not have ' +
+            'very large concurrent user counts. At a few hundred concurrent users the finding applies directly and the ' +
+            'reflex answer is the expensive one. Above those counts the evidence goes quiet, which is a different ' +
+            'situation from the one this system is in.'
+    },
+    {
+        setup: 'You add instances steadily and response time improves, then flattens, then worsens.',
+        question: 'What have you crossed?',
+        a: 'A licensing limit',
+        b: 'A quota limit',
+        c: 'A scaling knee',
+        e: 'A network limit',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Scaling out beyond a certain number of instances degrades application performance rather than ' +
+            'improving it, as coordination and communication grow with the count until they exceed the capacity added. ' +
+            'The instance count where that happens is workload-specific rather than fixed, so the shape is the ' +
+            'transferable finding and the number is not.'
+    },
+    {
+        setup: 'Both architectures are replicated and you must justify the microservice bill to finance.',
+        question: 'Which figure helps you?',
+        a: 'Total instance count',
+        b: 'Total storage used',
+        c: 'Replicas to optimum',
+        e: 'Total request count',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Replication'],
+        explanation: 'Once replicated and scaled out, the microservice architecture is more efficient in memory and CPU ' +
+            'and reaches optimal performance with fewer replicas than the monolith. Replicas needed to reach optimum is ' +
+            'the form of that efficiency which appears directly on an invoice, which makes it the figure a finance ' +
+            'conversation can actually use.'
     }
 ];
 

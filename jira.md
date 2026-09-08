@@ -7995,8 +7995,32 @@ drafted topic.
 ---
 
 ### QUIZ-186 · Grow the architecture bank, round 4 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-185, QUIZ-189
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 256 to 328, tiers
+level at 82 each. The floor ratchets from 47 to 61. Domain 371, server 319,
+frontend 795 passing.
+
+**This is the round where the ceiling started to bite.** Consistency & Its Price
+now rests at 4.2 questions a claim against a warning threshold of five. Two
+claims went past it and they were handled differently, which is the useful part:
+
+- **`-27` declares a ceiling of 6.** It carries two separate findings — that
+  architectural debt accumulates constantly and unavoidably, and that refactoring
+  is triggered reactively by a delivery crisis. Two beliefs, six questions, and
+  the first entry in this ledger's `## Claim ceilings`.
+- **`-32` did not.** "Technical debt reduces reliability over a multi-year
+  lifecycle" is one belief, so a sixth question on it is the stacking defect the
+  warning exists to catch. The question was rewritten onto `-93`, asking which
+  finding about an aging system reaches a finance committee.
+
+**Eight duplicate stems and thirteen malformed option sets were caught.** At four
+questions a claim the generic stem is the path of least resistance, and "What
+should you expect?" appeared three times across two files. The option gate found
+the same leading-article trap as round 1 plus four options over the three-word
+limit, and two option pairs that were the same answer written twice — "Metrics
+override people" beside "People override metrics".
 
 The bank goes from about 256 to about 328. Acceptance criteria are QUIZ-183's,
 shared by all five rounds.
@@ -8258,7 +8282,7 @@ point of grouping the bank.
 | QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |

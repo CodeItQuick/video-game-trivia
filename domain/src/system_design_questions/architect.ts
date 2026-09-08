@@ -894,6 +894,258 @@ const architectQuestions = [
             'level agreements, and the difference comes from contract type, instance type and the autoscaling parameters ' +
             'chosen. The target is identical by construction, so comparing targets compares nothing. The price of an ' +
             'availability figure is a property of how it is bought.'
+    },
+    {
+        setup: 'Your board asks for published proof that microservice migrations deliver what they promise.',
+        question: 'What can you show them?',
+        a: 'Outcome studies',
+        b: 'Controlled trials',
+        c: 'Motivation surveys',
+        e: 'Vendor reports',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Migration Outcomes'],
+        explanation: 'Scalability and maintainability drive migration to microservices, yet few studies assess whether the ' +
+            'migration delivered either. What the literature can supply is what teams wanted and what they experienced ' +
+            'along the way. What it cannot yet supply is the before-and-after measurement a board is asking for, and ' +
+            'saying so is more defensible than substituting a motivation survey for one.'
+    },
+    {
+        setup: 'A DevOps consultant tells you microservices and DevOps always travel together in practice.',
+        question: 'How does observation compare?',
+        a: 'Stronger link',
+        b: 'Identical link',
+        c: 'Weaker link',
+        e: 'Reversed link',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'DevOps'],
+        explanation: 'A cross-company ethnographic study found the relationship between DevOps adoption and microservice ' +
+            'adoption weaker in observed teams than the literature describes. They do travel together often enough to ' +
+            'explain the belief. What the observation does not support is treating either one as a reliable indicator of ' +
+            'the other, or as a precondition for it.'
+    },
+    {
+        setup: 'A service pattern is proposed to make your system easier to change later.',
+        question: 'What does the experiment support?',
+        a: 'Clear gains',
+        b: 'Clear losses',
+        c: 'Weak conclusions',
+        e: 'Expert-only gains',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Service Patterns'],
+        explanation: 'A controlled experiment with 69 participants found no clear evidence of a decisive positive effect ' +
+            'from service-based patterns on evolvability, with efficiency 12 percent higher in the pattern group but not ' +
+            'statistically significant. The authors suggest the effect may need more experienced participants or a larger ' +
+            'system to appear, which is a hypothesis rather than a finding.'
+    },
+    {
+        setup: 'You keep two chatty services on one machine rather than splitting them across two.',
+        question: 'What have you protected?',
+        a: 'Deployment speed',
+        b: 'Storage cost',
+        c: 'Communication cost',
+        e: 'Build duration',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Granularity'],
+        explanation: 'Distributing services across machines can significantly enhance scalability under high workloads ' +
+            'and does so at the cost of increased communication overhead between processes and machines. Co-locating two ' +
+            'services that talk constantly keeps that cost down and gives up the independent scaling. Which trade is right ' +
+            'depends on whether the pair is the part under load.'
+    },
+    {
+        setup: 'You must pick a database whose isolation guarantee you can actually rely on.',
+        question: 'What should decide it?',
+        a: 'The documentation',
+        b: 'The vendor claim',
+        c: 'Independent checking',
+        e: 'The release notes',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'A black-box checker found 48 unique isolation anomalies across five widely used relational databases ' +
+            'and all their supported levels, and similar tools have found violations in cloud databases advertising ' +
+            'snapshot isolation. Documentation states an intent. Checking is what has repeatedly disagreed with it, which ' +
+            'makes it the only one of these that carries evidence.'
+    },
+    {
+        setup: 'Your anomaly count doubles after a release that changed no configuration at all.',
+        question: 'What most likely changed?',
+        a: 'The database version',
+        b: 'The network latency',
+        c: 'The transaction mix',
+        e: 'The client library',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Anomalies'],
+        explanation: 'The number of consistency anomalies an application experiences depends on its transaction mix, and ' +
+            'introducing a single new transaction type can change that number dramatically. A release that adds a ' +
+            'transaction changes the mix without touching any setting. That is why the count is measured at runtime rather ' +
+            'than predicted from configuration.'
+    },
+    {
+        setup: 'Your checker cannot handle predicate operations and you need a serializability result.',
+        question: 'What should you report?',
+        a: 'A clean result',
+        b: 'A failing result',
+        c: 'An incomplete result',
+        e: 'A provisional pass',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'Predicate operations are essential for distinguishing repeatable read from serializable and most ' +
+            'checkers cannot handle them, so a run without them has not tested the distinction it was asked about. ' +
+            'Reporting a pass would overstate what was checked. Reporting the gap is what lets somebody else decide ' +
+            'whether the untested boundary matters for the workload.'
+    },
+    {
+        setup: 'Practitioners report shared databases as their most common microservice debt.',
+        question: 'What makes it costly?',
+        a: 'Storage duplication',
+        b: 'Query complexity',
+        c: 'Coupling between teams',
+        e: 'Backup duration',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Shared Database'],
+        explanation: 'Shared databases and poor API design are the debts practitioners most often report in microservice ' +
+            'systems, and what both have in common is that they create coupling between teams. The technical costs are ' +
+            'real and secondary. The expensive part is that two teams must now coordinate to change something either ' +
+            'could otherwise change alone.'
+    },
+    {
+        setup: 'A colleague dismisses architecture research because so much of it is case studies.',
+        question: 'What does that miss?',
+        a: 'Case studies mislead',
+        b: 'Experiments dominate',
+        c: 'Evaluation is mature',
+        e: 'Proofs are common',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'Most empirical work in software architecture is case-study based rather than experimental, and ' +
+            'architecture evaluation is nonetheless among the more mature sub-areas of the field. The design limits what ' +
+            'generalises rather than what is true. Dismissing the whole field for its method throws away the sub-area that ' +
+            'has the most usable evidence in it.'
+    },
+    {
+        setup: 'You are asked whether adding a pattern here will improve the quality of the module.',
+        question: 'What is the honest answer?',
+        a: 'It will improve',
+        b: 'It stays flat',
+        c: 'It depends heavily',
+        e: 'It will worsen',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Patterns in practice have been shown to impact several quality attributes negatively, a systematic ' +
+            'mapping found no firm support for general claims about them, and a multi-site replication found the benefit ' +
+            'depends on the pattern and on whether the developer knows it. All three results point the same way: the ' +
+            'general question has no answer and the specific one does.'
+    },
+    {
+        setup: 'Two classes in your system use Observer and two use Factory, and defects cluster.',
+        question: 'Where would you expect them?',
+        a: 'Around Factory',
+        b: 'Around both equally',
+        c: 'Around Observer',
+        e: 'Around neither',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'In a 500,000-line commercial product tracked over three years, Observer and Singleton correlated ' +
+            'with larger code structures and higher defect rates while Factory produced more compact, less coupled code ' +
+            'with lower defect numbers. The authors read the high-defect patterns as indicators of code that needs ' +
+            'attention rather than as the cause of the defects.'
+    },
+    {
+        setup: 'Your pattern classes change constantly and a reviewer says the patterns caused it.',
+        question: 'What is the weaker reading?',
+        a: 'They mark volatility',
+        b: 'They attract change',
+        c: 'They cause change',
+        e: 'They follow churn',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Classes participating in design patterns were among the most change-prone in the system studied, ' +
+            'and the relationship survived accounting for class size, which had the strongest relationship with change on ' +
+            'its own. Patterns are applied where change is expected, so they sit on the volatile parts by construction. ' +
+            'The causal reading is the one the data does not support.'
+    },
+    {
+        setup: 'You want to slow the architectural degradation of a fast-moving open-source project.',
+        question: 'Which cause would you address?',
+        a: 'Language choice',
+        b: 'Repository layout',
+        c: 'Developer awareness',
+        e: 'Licence terms',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Degradation Causes'],
+        explanation: 'Rapid evolution, frequent change and a lack of developer awareness are the most commonly reported ' +
+            'causes of architectural degradation in open-source systems. The first two are what the project is for and ' +
+            'cannot be reduced without reducing the project. Awareness is the one of the three a maintainer can actually ' +
+            'move, which is why it is where the effort goes.'
+    },
+    {
+        setup: 'You survey a mixed-experience team about the causes of the debt they live with.',
+        question: 'What do you gain?',
+        a: 'A faster answer',
+        b: 'A shorter list',
+        c: 'A fuller picture',
+        e: 'A cheaper survey',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'Experienced developers focus on human factors as causes of debt and external quality attributes as ' +
+            'effects, while less experienced ones focus on technical issues and internal quality. Neither group is wrong ' +
+            'and neither is complete. A mixed team surveys both halves at once, which is the practical reason to keep the ' +
+            'experience range wide rather than an argument about fairness.'
+    },
+    {
+        setup: 'You extend a module that already carries many shortcuts, and you are careful about it.',
+        question: 'What still works against you?',
+        a: 'The review process',
+        b: 'The test suite',
+        c: 'The surrounding debt',
+        e: 'The build system',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Broken Windows'],
+        explanation: 'A controlled experiment with 29 developers found that high debt density made them significantly more ' +
+            'likely to reimplement rather than reuse, to choose non-descriptive variable names, and to introduce further ' +
+            'smells, with the effect confirmed qualitatively. Intending to be careful is not what the experiment ' +
+            'manipulated. The environment was, and it moved the behaviour anyway.'
+    },
+    {
+        setup: 'Your smell report names eight modules and you have budget to examine two.',
+        question: 'What should narrow the list?',
+        a: 'Alphabetical order',
+        b: 'Module size alone',
+        c: 'Reported issues',
+        e: 'Author seniority',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Architectural Smells'],
+        explanation: 'Architectural smell instances line up with the issues reported in a system\'s tracker and with ' +
+            'commits requiring more maintenance effort. Crossing the smell report with the issue history therefore ' +
+            'narrows to the smells that are already costing something. Size alone would work partly, because size is a ' +
+            'confound in the same finding rather than an independent signal.'
+    },
+    {
+        setup: 'Your fixed cluster is replaced by autoscaling and the monthly bill rises.',
+        question: 'What is the likely cause?',
+        a: 'Higher traffic',
+        b: 'Higher prices',
+        c: 'Systematic over-provision',
+        e: 'Longer retention',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Auto-scaling is easy to implement and tends to over-provision resources, and benchmarking found it ' +
+            'can leave a lower utilisation rate than a fixed scale-out or scale-up strategy. The extra capacity is bought ' +
+            'against demand that may not arrive. That can be a sound purchase and it is not the efficiency gain the switch ' +
+            'was usually sold as.'
+    },
+    {
+        setup: 'You cut warm capacity in your serverless deployment and watch the latency figures.',
+        question: 'What should you expect?',
+        a: 'Lower latency',
+        b: 'Unchanged latency',
+        c: 'Higher latency',
+        e: 'Unchanged cost',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Reducing the overheads of serverless autoscaling typically results in significant performance ' +
+            'degradation in current systems. The churn and the memory held above what is used are buying readiness, so ' +
+            'removing them returns the cost and takes the readiness with it. The authors read this as a call for better ' +
+            'policies rather than as a reason to accept the bill.'
     }
 ];
 
