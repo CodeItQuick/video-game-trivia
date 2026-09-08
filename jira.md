@@ -3646,6 +3646,29 @@ The server uses Fastify's built-in logger (`logger: true`) but there is no struc
 
 ---
 
+### QUIZ-191 · Check that the deployed bundle matches the frontend source
+**Type:** Bug | **Priority:** P2
+
+`frontend/vite.config.ts` builds to `server/public`, and `server/vercel.json`
+serves that directory as the static site. The bundle is committed, so the deploy
+ships whatever was last built rather than whatever `frontend/src` now says.
+Nothing compares the two.
+
+**Discovered by:** the E16 deploy check on 2026-09-08. QUIZ-187 set
+`topicsPickable: true` on the system-design definition and did not rebuild, so
+the committed bundle carried one `topicsPickable` flag where the source carried
+two. The architecture picker was absent in production and present in the tests.
+
+This is the same class of gap as the citation staleness check, which already
+fails the build when `practice-citations.ts` is behind its ledger.
+
+**Acceptance Criteria:**
+- A script rebuilds the frontend and reports whether `server/public` differs
+- The check runs where a stale bundle is cheap to fix, not after a deploy
+- A stale bundle fails, and names the file that differs
+
+---
+
 ## E11 — Replayability
 
 > **Why this epic exists.** A 2026-08-30 grilling session on the purpose of the
@@ -8320,3 +8343,4 @@ point of grouping the bank.
 | QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-191 | Check that the deployed bundle matches the frontend source | E10 Infrastructure | P2 | No        |
