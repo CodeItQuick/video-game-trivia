@@ -2,9 +2,9 @@
 
 - **Area:** `system_design`
 - **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
-- **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-08-30
+- **Maturity:** L3
+- **Passes:** 3
+- **Last researched:** 2026-09-08
 
 Opened by QUIZ-094, taking up the deferral that
 `evidence-based-practice-questions` recorded for this area. All four tiers are in
@@ -28,52 +28,52 @@ architect can be wrong about.
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| system_design-01 | On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application | moderate | — | [2] | `architect.ts#3:key` |
-| system_design-02 | Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts | moderate | — | [2] | `architect.ts#2:key` |
-| system_design-03 | Scaling out beyond a certain number of instances degrades application performance rather than improving it | moderate | — | [2] | `architect.ts#5:key` |
-| system_design-04 | The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically | moderate | — | [2][39][40] | — |
-| system_design-05 | Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance | strong | — | [3][44][45][46] | `architect.ts#6:key` |
-| system_design-06 | Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either | moderate | — | [1] | — |
-| system_design-07 | The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries | strong | — | [1][7][47] | `architect.ts#10:key` |
-| system_design-08 | Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services | moderate | — | [5] | — |
-| system_design-09 | A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point | moderate | — | [4] | `principal.ts#1:key` |
-| system_design-10 | A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck | moderate | — | [4] | `principal.ts#2:key` |
-| system_design-11 | Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated | moderate | — | [4] | `principal.ts#7:key` |
-| system_design-12 | Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin | strong | — | [6][9][1] | `principal.ts#10:key` |
-| system_design-13 | A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed | strong | — | [8][43][44] | `principal.ts#9:key` |
-| system_design-14 | Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments | moderate | — | [31][32] | `architect.ts#4:key` |
-| system_design-15 | Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower | moderate | — | [34] | `distinguished.ts#3:key` |
-| system_design-16 | Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent | moderate | — | [33][35] | `principal.ts#5:key` |
-| system_design-17 | The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe | strong | — | [36][37][48] | `principal.ts#3:key` |
-| system_design-18 | Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price | moderate | — | [32] | `distinguished.ts#4:key` |
-| system_design-19 | Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one | moderate | — | [31] | `architect.ts#8:key` |
-| system_design-20 | Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment | moderate | — | [38] | `principal.ts#4:key` |
-| system_design-21 | Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost | strong | — | [18][19][20] | `architect.ts#7:key` |
-| system_design-22 | The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs | moderate | — | [18] | `staff.ts#6:key` |
-| system_design-23 | Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features | moderate | — | [19] | `staff.ts#7:key` |
-| system_design-24 | Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone | moderate | — | [19] | — |
-| system_design-25 | A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort | strong | — | [20][21][18] | `staff.ts#1:key` |
-| system_design-26 | Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising | moderate | — | [21] | `staff.ts#2:key` |
-| system_design-27 | Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned | moderate | — | [22] | `staff.ts#4:key` |
-| system_design-28 | Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies | strong | — | [23][29][24] | `staff.ts#3:key` |
-| system_design-29 | Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment | moderate | — | [26][25] | `distinguished.ts#10:key` |
-| system_design-30 | Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams | moderate | — | [25] | `principal.ts#6:key` |
-| system_design-31 | Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems | moderate | — | [26] | `staff.ts#8:key` |
-| system_design-32 | Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle | moderate | — | [27] | `distinguished.ts#5:key` |
-| system_design-33 | Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform | moderate | — | [27] | `distinguished.ts#6:key` |
-| system_design-34 | Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger | moderate | — | [28] | `staff.ts#5:key` |
-| system_design-35 | Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment | moderate | — | [29] | `staff.ts#9:key` |
-| system_design-36 | Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems | strong | — | [11] | `staff.ts#10:key` |
-| system_design-37 | Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental | moderate | — | [13][17] | `distinguished.ts#9:key` |
-| system_design-38 | Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation | moderate | — | [12] | `distinguished.ts#8:key` |
-| system_design-39 | Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates | moderate | — | [39][42] | — |
-| system_design-40 | Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it | moderate | — | [40] | `architect.ts#9:key` |
-| system_design-41 | Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability | moderate | — | [41] | `principal.ts#8:key` |
-| system_design-42 | Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor | moderate | — | [41] | `distinguished.ts#7:key` |
-| system_design-43 | The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation | strong | — | [36][49] | `architect.ts#1:key` |
-| system_design-44 | By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright | strong | — | [49] | `distinguished.ts#1:key` |
-| system_design-45 | CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed | moderate | — | [48] | `distinguished.ts#2:key` |
-| system_design-46 | The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes | moderate | — | [43] | — |
+| system_design-01 | On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application | moderate | One machine, no replication. Reverses once both are replicated and scaled out, which is `-09` | [2] | `architect.ts#3:key` |
+| system_design-02 | Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts | moderate | Applications below very large concurrent user counts. Untested above them | [2] | `architect.ts#2:key` |
+| system_design-03 | Scaling out beyond a certain number of instances degrades application performance rather than improving it | moderate | One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number | [2] | `architect.ts#5:key` |
+| system_design-04 | The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically | moderate | Organisations that can still scale vertically. Says nothing about platforms that cannot | [2][39][40] | — |
+| system_design-05 | Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance | strong | What practitioners say motivated them, not what the migration delivered, which is `-06` | [3][44][45][46] | `architect.ts#6:key` |
+| system_design-06 | Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either | moderate | A gap in the literature, not a finding that the migrations failed | [1] | — |
+| system_design-07 | The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries | strong | Teams that completed a decomposition. Silent on teams that abandoned one | [1][7][47] | `architect.ts#10:key` |
+| system_design-08 | Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services | moderate | One case study of the modular monolith step | [5] | — |
+| system_design-09 | A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point | moderate | Replicated and scaled out. Reverses on a single machine, which is `-01` | [4] | `principal.ts#1:key` |
+| system_design-10 | A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck | moderate | Holds while the gateway is the one unreplicated component | [4] | `principal.ts#2:key` |
+| system_design-11 | Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated | moderate | Services not replicated, and workloads held equivalent | [4] | `principal.ts#7:key` |
+| system_design-12 | Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin | strong | The research practice and its tooling, not any one team's migration | [6][9][1] | `principal.ts#10:key` |
+| system_design-13 | A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed | strong | Large organisational migrations. Not a single service extraction | [8][43][44] | `principal.ts#9:key` |
+| system_design-14 | Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments | moderate | Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50] | [31][32][50] | `architect.ts#4:key` |
+| system_design-15 | Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower | moderate | Specific products and workloads: Cassandra reads and Redis writes. Not a general price | [34] | `distinguished.ts#3:key` |
+| system_design-16 | Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent | moderate | Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35] | [33][35] | `principal.ts#5:key` |
+| system_design-17 | The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe | strong | Normal operation with no partition. The partition case is `-43` | [36][37][48] | `principal.ts#3:key` |
+| system_design-18 | Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price | moderate | Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency | [32] | `distinguished.ts#4:key` |
+| system_design-19 | Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one | moderate | The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50] | [31][50] | `architect.ts#8:key` |
+| system_design-20 | Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment | moderate | Production applications on stores that offer tunable levels | [38] | `principal.ts#4:key` |
+| system_design-21 | Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost | strong | Component-level coupling in large codebases. Correlational | [18][19][20] | `architect.ts#7:key` |
+| system_design-22 | The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs | moderate | Hierarchical against core-periphery designs. The benefit is not architecture-independent | [18] | `staff.ts#6:key` |
+| system_design-23 | Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features | moderate | Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52] | [19][51][52] | `staff.ts#7:key` |
+| system_design-24 | Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone | moderate | Alignment in aggregate, not per developer | [19] | — |
+| system_design-25 | A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort | strong | Files connected through design flaws, not any small share of files | [20][21][18] | `staff.ts#1:key` |
+| system_design-26 | Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising | moderate | The minority accruing exponentially is what makes prioritising worth doing | [21] | `staff.ts#2:key` |
+| system_design-27 | Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned | moderate | Industrial multiple-case study. "Unavoidable" is observed rather than proven | [22] | `staff.ts#4:key` |
+| system_design-28 | Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies | strong | Against code-level debt. Detection and remediation cost, not remediation success | [23][29][24] | `staff.ts#3:key` |
+| system_design-29 | Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment | moderate | Microservice systems, observed in large industrial cases | [26][25] | `distinguished.ts#10:key` |
+| system_design-30 | Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams | moderate | What practitioners report most often, not what costs most | [25] | `principal.ts#6:key` |
+| system_design-31 | Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems | moderate | Microservice systems where structure and organisation were compared | [26] | `staff.ts#8:key` |
+| system_design-32 | Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle | moderate | Multi-year enterprise lifecycles | [27] | `distinguished.ts#5:key` |
+| system_design-33 | Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform | moderate | Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures | [27] | `distinguished.ts#6:key` |
+| system_design-34 | Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger | moderate | Files carrying smells. The effect strengthens with size, so size is a confound | [28] | `staff.ts#5:key` |
+| system_design-35 | Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment | moderate | A short-term quality gain. Centralisation is the longer-term cost | [29] | `staff.ts#9:key` |
+| system_design-36 | Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems | strong | Open-source systems | [11] | `staff.ts#10:key` |
+| system_design-37 | Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental | moderate | The research field, not any one evaluation | [13][17] | `distinguished.ts#9:key` |
+| system_design-38 | Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation | moderate | Studies reporting improvement. The empirical thinness is the boundary | [12] | `distinguished.ts#8:key` |
+| system_design-39 | Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates | moderate | Industry systems surveyed. The variation is itself the finding | [39][42] | — |
+| system_design-40 | Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it | moderate | Observed industrial systems, not what the style permits | [40] | `architect.ts#9:key` |
+| system_design-41 | Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability | moderate | Mature teams. Not advice for a first migration | [41] | `principal.ts#8:key` |
+| system_design-42 | Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor | moderate | Teams that succeeded, so survivorship applies | [41] | `distinguished.ts#7:key` |
+| system_design-43 | The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation | strong | While a partition is occurring, and nothing else | [36][49] | `architect.ts#1:key` |
+| system_design-44 | By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright | strong | Designers who handle partitions explicitly | [49] | `distinguished.ts#1:key` |
+| system_design-45 | CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed | moderate | A critique of the formalisation, not of the trade-off | [48] | `distinguished.ts#2:key` |
+| system_design-46 | The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes | moderate | Observed teams. Weaker than the literature describes, not absent | [43] | — |
 | system_design-47 | A distributed system must give up one of consistency, availability or partition tolerance | folklore | — |  | `architect.ts#1:distractor`, `principal.ts#3:distractor`, `distinguished.ts#1:distractor` |
 | system_design-48 | Migrating a system to microservices makes it faster | folklore | — |  | `architect.ts#3:distractor` |
 | system_design-49 | Microservices let each team choose its own language and database, and teams do | folklore | — |  | `architect.ts#9:distractor` |
@@ -87,6 +87,7 @@ architect can be wrong about.
 |---|---|---|---|---|
 | 1 | 2026-08-30 | L1 | 4 | 38 claims, ungraded |
 | 2 | 2026-08-30 | L2 | 2 | all 38 graded; 14 claims added, 8 findings and 6 folklore |
+| 3 | 2026-09-08 | L3 | 2 | all 46 keyable claims bounded; 3 sources added, no claims added |
 
 ### Queries already run
 
@@ -98,11 +99,19 @@ Verbatim, so a later pass can target what these did not reach.
 - `distributed database consistency model performance trade-off empirical evaluation`
 - `microservices expected benefits not realized practitioner perceptions evidence`
 - `CAP theorem misinterpretation distributed systems availability consistency`
+- `consistency level throughput cost moderating factors workload geographic distribution replication`
+- `architectural complexity maintenance effort moderating factors project size context`
 
 ## Open gaps
 
-**The L3 pass finds boundaries.** Every keyable claim still has `—` in its
-Boundary column, and the validator starts requiring those at L3.
+**The L4 mapping pass is next.** L3 landed on 2026-09-08 and all 46 keyable
+claims now carry a boundary. L4 is a mapping pass over the bank rather than a
+research pass: it reports the keyable claims no question keys, and the questions
+that key nothing, and it opens `## Uncited by design` for the definitional
+remainder described at the foot of this section. QUIZ-188 owns it.
+
+**Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
+`-46`. They are the freshest material for the first authoring round.
 
 **The 01-against-09 tension is resolved, not contested.** L1 flagged that a
 monolith beating microservices and microservices beating a monolith could not
@@ -205,3 +214,6 @@ treat that as the designed outcome rather than a coverage failure.
 47. [Data Management in Microservices: State of the Practice, Challenges, and Research Directions](https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop) (Rodrigo Laigner et al., 2021, DOI: 10.14778/3484224.3484232)
 48. [A Critique of the CAP Theorem](https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop) (Martin Kleppmann, 2015, ArXiv, DOI: 10.17863/cam.13083)
 49. [CAP twelve years later: How the "rules" have changed](https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop) (E. Brewer, 2012, Computer, DOI: 10.1109/mc.2012.37)
+50. [Dissecting the Performance of Strongly-Consistent Replication Protocols](https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop) (Ailidani Ailijiang et al., 2019, Proceedings of the 2019 International Conference on Management of Data, DOI: 10.1145/3299869.3319893)
+51. [How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity](https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop) (M. Benaroch et al., 2023, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3222119)
+52. [Revisiting the debate: Are code metrics useful for measuring maintenance effort?](https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop) (Reid Holmes et al., 2022, Empirical Software Engineering, DOI: 10.1007/s10664-022-10193-8)

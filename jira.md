@@ -7553,7 +7553,34 @@ that skews it fails loudly rather than quietly.
 ---
 
 ### QUIZ-180 · Take the architecture ledger to L3
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-08 as pass 3. Two queries, three sources, **no new claims**
+and 46 boundaries. Maturity reads L3 and `validate-ledger.mjs` passes at that
+rung, which it would not have done before the boundaries existed.
+
+**The two queries were aimed at the two groups the ledger named**, and both paid:
+
+- `consistency level throughput cost moderating factors workload geographic
+  distribution replication` returned the numbers that separate `-14` from `-16`.
+  The same Cassandra cluster costs about 22% centralised and up to 600% globally
+  distributed, so the boundary between them is deployment and not workload
+  alone. A third finding says which operation suffers differs by product:
+  Cassandra reads in one region, MongoDB writes across regions.
+- `architectural complexity maintenance effort moderating factors project size
+  context` bounded `-23` twice over. The adverse effect of complexity is
+  amplified **only where complexity is already high**, so it is non-linear rather
+  than proportional. And a 730,000-method study concludes that code-metric
+  results contradict one another unless the context and the granularity are
+  fixed, which is the strongest available reason not to let a question imply
+  causation.
+
+**The third named group needed no query.** `-43` and `-44` are claims about what
+the CAP theorem states, and the boundary is a scope statement rather than a
+moderator: while a partition is occurring, and nothing else.
+
+**Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
+`-46`. They are recorded in `## Open gaps` as the freshest material for round 1.
 
 **Discovered by:** the ledger's own `## Open gaps`, which names this as the next pass
 
@@ -8028,7 +8055,7 @@ point of grouping the bank.
 | QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |
 | QUIZ-178 | Group the architecture bank into five categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | No        |
+| QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | No        |
