@@ -390,6 +390,257 @@ const distinguishedQuestions = [
             'services are not replicated. The comparison holds the workload equivalent, so the extra is the cost of the ' +
             'architecture rather than of the traffic. Replication is what reverses it, which makes energy another figure ' +
             'that cannot be quoted without the deployment regime.'
+    },
+    {
+        setup: 'Practitioners rank maintainability and scalability above performance as migration motivations.',
+        question: 'What does that ranking omit?',
+        a: 'Their team sizes',
+        b: 'Their tooling choices',
+        c: 'Whether it worked',
+        e: 'Their migration costs',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'The ranking records what practitioners say motivated them, which is a separate question from what ' +
+            'the migration delivered. Few studies assess whether the scalability and maintainability sought were actually ' +
+            'achieved. A motivation survey is strong evidence about intent and no evidence at all about outcome, and the ' +
+            'two are routinely quoted as though they were one finding.'
+    },
+    {
+        setup: 'You look for studies that measured whether a migration delivered what it promised.',
+        question: 'What does the gap mean?',
+        a: 'Migrations failed',
+        b: 'Migrations succeeded',
+        c: 'Nobody checked',
+        e: 'Studies disagreed',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Migration Outcomes'],
+        explanation: 'Scalability and maintainability drive migration to microservices, yet few studies actually assess ' +
+            'whether the migration delivered either. That is an absence of evidence rather than evidence of absence, and ' +
+            'reading it as either a success or a failure story imports a conclusion the literature has not reached.'
+    },
+    {
+        setup: 'A cohort study finds no velocity difference between microservice and monolithic projects.',
+        question: 'Why does the design matter?',
+        a: 'It reduces cost',
+        b: 'It widens sampling',
+        c: 'It assesses causality',
+        e: 'It shortens duration',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Velocity'],
+        explanation: 'A retrospective cohort study is a design chosen specifically to assess causality, comparing projects ' +
+            'built with microservices from the start against similar monolithic ones. Statistical adjustment for ' +
+            'confounders did not produce an effect either. That is a stronger null than a correlational survey reporting no ' +
+            'association, which is why the design is worth naming.'
+    },
+    {
+        setup: 'You find one paper reporting a fifth of throughput lost and another reporting almost all.',
+        question: 'What separates the two?',
+        a: 'The publication year',
+        b: 'The replica count',
+        c: 'The product workload',
+        e: 'The client library',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Worst-Case Cost'],
+        explanation: 'The 10 to 25 percent figure describes single-region deployments of three-replica clusters. The ' +
+            'extreme figures, up to 95 percent fewer operations per second and execution times over twenty times slower, ' +
+            'come from specific products under specific workloads. Neither paper is wrong. They describe different regimes, ' +
+            'and a number quoted without its regime is not usable.'
+    },
+    {
+        setup: 'You coordinate read and write settings until the latency of strong consistency stops falling.',
+        question: 'What is the floor?',
+        a: 'Eventual consistency latency',
+        b: 'Zero added latency',
+        c: 'Above eventual consistency',
+        e: 'Below eventual consistency',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Consistency Tuning'],
+        explanation: 'Coordinating read and write consistency settings can minimise latency while still guaranteeing ' +
+            'strong consistency, so the cost is a function of configuration rather than a fixed price. What the tuning ' +
+            'cannot do is reach eventual consistency\'s latency, because the coordination it removes is the guarantee it ' +
+            'is preserving. The result is a discount rather than an exemption.'
+    },
+    {
+        setup: 'You want to run at read committed and still get serializable guarantees for your programs.',
+        question: 'What must first be established?',
+        a: 'A vendor promise',
+        b: 'A load test',
+        c: 'A robustness proof',
+        e: 'A retry policy',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'For a fixed set of transaction programs, read committed can provide the same guarantees as ' +
+            'serializability, a property called robustness against the weaker level. It holds because not every anomaly ' +
+            'the level permits can be realised by the programs the application actually runs. It is a property of your ' +
+            'specific programs and it has to be tested rather than assumed.'
+    },
+    {
+        setup: 'You measure maintenance cost per component and plot it across the whole codebase.',
+        question: 'What shape does it take?',
+        a: 'Flat',
+        b: 'Normal',
+        c: 'Heavily skewed',
+        e: 'Bimodal',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Maintenance Cost'],
+        explanation: 'Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small ' +
+            'number of components generate a large proportion of total maintenance cost. The distribution is what makes ' +
+            'targeting possible: under a flat cost, no allocation of a refactoring budget would beat any other, and the ' +
+            'question of where to spend it would not arise.'
+    },
+    {
+        setup: 'Your developers report feeling hindered by complexity and you have no measurement budget.',
+        question: 'What is their report worth?',
+        a: 'Nothing without metrics',
+        b: 'Everything alone',
+        c: 'Real corroborated signal',
+        e: 'Only for morale',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Developer Sentiment'],
+        explanation: 'Across 1,252 projects, developer sentiment about being hindered by complexity aligned with measured ' +
+            'architectural complexity, so the intuition is real and need not be relied on alone. Without a measurement ' +
+            'budget it is the signal you have, and it is a corroborated one. The alignment holds in aggregate rather than ' +
+            'for any single developer.'
+    },
+    {
+        setup: 'A mapping study of the catalogued patterns searched the literature to the end of 2009.',
+        question: 'How many formal experiments existed?',
+        a: 'Hundreds',
+        b: 'Dozens',
+        c: 'Eleven',
+        e: 'Thousands',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'The mapping study identified 611 candidate papers and, after inclusion criteria, ten papers ' +
+            'describing eleven formal experimental studies of object-oriented design patterns. That is the entire ' +
+            'experimental base behind a body of advice used everywhere. The finding of no firm support has to be read with ' +
+            'that in mind: it is thin evidence rather than strong contrary evidence.'
+    },
+    {
+        setup: 'Pattern classes in an industrial system turn out to be among the most change-prone.',
+        question: 'What explains that best?',
+        a: 'They cause change',
+        b: 'They resist change',
+        c: 'They mark volatility',
+        e: 'They delay change',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Classes participating in design patterns were among the most change-prone in the system studied, and ' +
+            'the relationship survived accounting for class size. Patterns are applied where change is expected, so they ' +
+            'sit on the volatile parts by construction. The observation is real and the causal reading of it, that the ' +
+            'pattern made the class churn, is not what the data supports.'
+    },
+    {
+        setup: 'Refactoring in your organisation only ever starts once delivery is already in trouble.',
+        question: 'What does that pattern cost?',
+        a: 'Nothing measurable',
+        b: 'Only morale',
+        c: 'Choice of target',
+        e: 'Only tooling',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
+        explanation: 'Architectural debt accumulates constantly and unavoidably, and refactoring is typically triggered ' +
+            'reactively by a delivery crisis rather than planned. A crisis chooses the target for you: whatever is blocking ' +
+            'delivery now, which is rarely the debt accruing at an exponential rate. The cost of reacting is losing the ' +
+            'prioritisation that made repayment worth doing.'
+    },
+    {
+        setup: 'Your architectural debt repayment lands and quality metrics improve in the next release.',
+        question: 'What should you check next?',
+        a: 'Test coverage',
+        b: 'Build duration',
+        c: 'Dependency structure',
+        e: 'Team velocity',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Repayment'],
+        explanation: 'Repaying architectural debt improves quality in the short term while increasing dependency ' +
+            'centralisation, so the architecture can become more complex after the repayment than before it. The quality ' +
+            'metrics that improved are not the ones that would show it. Consolidating scattered responsibilities is often ' +
+            'what the repayment consisted of, and the new shape is what the next one works against.'
+    },
+    {
+        setup: 'A paper reports 36 percent of development time wasted on technical debt.',
+        question: 'What kind of figure is that?',
+        a: 'A measured total',
+        b: 'A modelled total',
+        c: 'A self-estimate',
+        e: 'An audited total',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'The figure comes from 258 survey respondents and 32 interviewees estimating their own wasted time, ' +
+            'with the largest share going on understanding and measuring the debt rather than repaying it. It is a ' +
+            'practitioner estimate, which is worth knowing before it appears in a business case as a measurement. The ' +
+            'relative breakdown within it is the more useful part.'
+    },
+    {
+        setup: 'Your aging system is expensive to maintain and you plan to build a replacement beside it.',
+        question: 'What does the atrophy do?',
+        a: 'Leaves it unaffected',
+        b: 'Speeds it up',
+        c: 'Makes it harder',
+        e: 'Funds it faster',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Atrophy in existing systems makes it harder for organisations to implement new systems, because the ' +
+            'new ones are harder to integrate with them and because the costlier upkeep of the old system cannibalises the ' +
+            'resources left for anything else. The old system does not simply sit there being expensive. It taxes the ' +
+            'replacement you were hoping would escape it.'
+    },
+    {
+        setup: 'Your service now serves several hundred thousand concurrent users on one machine.',
+        question: 'What does the evidence say?',
+        a: 'Scale up still',
+        b: 'Scale out now',
+        c: 'It says nothing',
+        e: 'Shard the service',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Vertical scaling is more cost-effective than horizontal scaling for applications that do not have ' +
+            'very large concurrent user counts, and the evidence is silent above them. At that scale you are outside the ' +
+            'boundary the finding states, which is not the same as the finding reversing. It means the decision has to be ' +
+            'made on your own measurements rather than on this claim.'
+    },
+    {
+        setup: 'You are told scaling out has lower overhead, so you take it as the better choice.',
+        question: 'What does that skip?',
+        a: 'The overhead figure',
+        b: 'The instance limit',
+        c: 'The sustained workload',
+        e: 'The region choice',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Scaling out carries much lower overhead than scaling up, and scaling up is nonetheless the more ' +
+            'cost-effective way to sustain a heavier sustained workload. Both halves come from the same benchmarking work. ' +
+            'Taking the first as a recommendation drops the condition that decides which one applies, which is the shape ' +
+            'and weight of the load being served.'
+    },
+    {
+        setup: 'A control-theoretic autoscaler beats your provider default across synthetic and real workloads.',
+        question: 'On what was it better?',
+        a: 'Cost alone',
+        b: 'Latency alone',
+        c: 'Violations against resources',
+        e: 'Throughput alone',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Solutions built on control theory and queueing theory outperformed the autoscalers of Amazon Web ' +
+            'Services, Google Cloud Platform and Microsoft Azure in most cases, measured on the trade-off between service ' +
+            'level violations and optimal resource use. The comparison is a trade-off rather than a single metric, which is ' +
+            'what makes it hard to dismiss as tuning for one number.'
+    },
+    {
+        setup: 'Multi-objective scaling reports one to two more nines and lower cost than the baseline.',
+        question: 'What was that baseline?',
+        a: 'A tuned autoscaler',
+        b: 'A manual policy',
+        c: 'A default autoscaler',
+        e: 'A fixed cluster',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'The comparison was against the industry-standard CPU-based autoscaler on two open-source microservice ' +
+            'applications, yielding between one and two more nines of availability and 6 to 18 percent lower cost. Against ' +
+            'a carefully tuned policy the gap would be smaller and was not measured. The default is nonetheless what most ' +
+            'teams are actually running.'
     }
 ];
 

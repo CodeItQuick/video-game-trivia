@@ -389,6 +389,258 @@ const principalQuestions = [
             'current systems, so the overhead is a trade rather than pure waste. The authors read that as a call for new ' +
             'cost-efficient policies rather than as a fixed law. For a team today it means the churn is buying latency, and ' +
             'the saving has a price attached.'
+    },
+    {
+        setup: 'A benchmark runs a monolith and its service split on one machine with no replication.',
+        question: 'Which wins under that setup?',
+        a: 'The service split',
+        b: 'Neither clearly',
+        c: 'The monolith',
+        e: 'Both identically',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Monolith'],
+        explanation: 'On a single machine, a monolith outperforms an equivalent microservice-based implementation of the ' +
+            'same application. The qualifier is the whole finding: once both are replicated and scaled out, the service ' +
+            'version is more efficient in memory and CPU. A benchmark that omits the replication regime has not asked a ' +
+            'question the evidence can answer.'
+    },
+    {
+        setup: 'Your decomposition is done and the services now talk constantly across the network.',
+        question: 'What did reviews rank hardest?',
+        a: 'Naming the services',
+        b: 'Sizing the services',
+        c: 'Communication and data',
+        e: 'Deploying the services',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Inter-Service Communication'],
+        explanation: 'Reviews of migration cases put inter-service communication and database decomposition at the top of ' +
+            'the difficulty list, above identifying the boundaries. The published research concentrates on the split ' +
+            'itself, which is the part with tooling and diagrams. What teams report struggling with afterwards is the ' +
+            'traffic and the data those boundaries created.'
+    },
+    {
+        setup: 'You want to publish how well your decomposition went, measured against a standard baseline.',
+        question: 'What stops you?',
+        a: 'Missing tooling',
+        b: 'Missing budget',
+        c: 'Missing baselines',
+        e: 'Missing reviewers',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Decomposition Tooling'],
+        explanation: 'Monolith decomposition remains immature as a practice: standardised metrics, datasets and baselines ' +
+            'have not been established and tool support is thin. There is nothing to measure against, so a claim that one ' +
+            'decomposition is better than another has no agreed instrument behind it. That is a statement about the field ' +
+            'rather than about any one team.'
+    },
+    {
+        setup: 'Two companies adopt microservices and report very different benefits from doing so.',
+        question: 'How unusual is that?',
+        a: 'Highly unusual',
+        b: 'Mildly unusual',
+        c: 'Entirely typical',
+        e: 'Never reported',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Industry Practice'],
+        explanation: 'Microservice systems built in industry vary widely in the practices they adopt and in the benefits ' +
+            'they achieve, and differ markedly from what the literature advocates. The variation is the finding rather than ' +
+            'noise around one. It means a reported benefit is evidence that somebody achieved it, not evidence that the ' +
+            'style delivers it.'
+    },
+    {
+        setup: 'A benchmark reports strong consistency costing a fifth of throughput on your cluster shape.',
+        question: 'Against which setting?',
+        a: 'Against no replication',
+        b: 'Against read committed',
+        c: 'Against eventual consistency',
+        e: 'Against snapshot isolation',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Throughput'],
+        explanation: 'The 10 to 25 percent figure is measured against eventual consistency in single-region deployments of ' +
+            'three-replica NoSQL clusters. Every part of that sentence is load-bearing. Quoted against a different ' +
+            'baseline, a different cluster shape or a multi-region deployment, the number is not wrong so much as about ' +
+            'something else.'
+    },
+    {
+        setup: 'Your multi-region cluster shows latency several hundred percent above the single-region one.',
+        question: 'What would reduce it most?',
+        a: 'Weaker consistency alone',
+        b: 'More replicas',
+        c: 'Fewer regions',
+        e: 'Larger instances',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Geographic Distribution'],
+        explanation: 'Geographic distribution, not the consistency setting alone, is what makes strong consistency ' +
+            'expensive: the same three-replica cluster cost about 22 percent centralised and showed several hundred percent ' +
+            'higher read and write latency spread across regions. Weakening consistency helps and addresses the smaller ' +
+            'term. The distance between replicas is the larger one.'
+    },
+    {
+        setup: 'Your network has no partition and a reviewer asks which CAP property you gave up.',
+        question: 'What is the right answer?',
+        a: 'Availability',
+        b: 'Consistency',
+        c: 'Nothing yet',
+        e: 'Partition tolerance',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction ' +
+            'on its capabilities during normal operation. The question assumes a permanent surrender that the theorem does ' +
+            'not require. What does still apply outside a partition is the consistency and latency trade-off, which is the ' +
+            'part of the space CAP does not describe.'
+    },
+    {
+        setup: 'A checker runs against your database for a week and reports no isolation violations.',
+        question: 'What has that established?',
+        a: 'The level holds',
+        b: 'The level fails',
+        c: 'Very little',
+        e: 'The docs erred',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'Checkers have found isolation violations in production databases that advertise the level they ' +
+            'violate, which makes a found anomaly strong evidence. The absence of one is weak evidence in the other ' +
+            'direction: it depends on the workload generated, the faults injected, and whether the checker can handle ' +
+            'predicate operations at all. Most cannot.'
+    },
+    {
+        setup: 'Another team reports halving maintenance cost by refactoring, and you copy their estimate.',
+        question: 'What have you imported?',
+        a: 'Their team size',
+        b: 'Their tooling choice',
+        c: 'Their architecture shape',
+        e: 'Their release cadence',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
+        explanation: 'The maintenance benefit available from refactoring depends on the shape of the existing architecture ' +
+            'and differs sharply between hierarchical and core-periphery designs. Their number came with their ' +
+            'architecture attached. Borrowing the figure borrows the assumption that yours is shaped the same way, which is ' +
+            'the assumption nobody states out loud.'
+    },
+    {
+        setup: 'You want to find the files that actually drive your maintenance bill.',
+        question: 'What should you look at?',
+        a: 'The largest files',
+        b: 'The oldest files',
+        c: 'The connected files',
+        e: 'The newest files',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Hotspot Files'],
+        explanation: 'A small share of a project\'s files, when architecturally connected through design flaws, accounts ' +
+            'for a large share of its maintenance effort. Size, age and novelty are the properties that are easy to sort ' +
+            'by. The property that predicts the bill is how the files are joined to each other, which needs the dependency ' +
+            'structure rather than a directory listing.'
+    },
+    {
+        setup: 'A pattern would fit here, and you have no specific problem it solves.',
+        question: 'What does the evidence advise?',
+        a: 'Apply it anyway',
+        b: 'Apply it partially',
+        c: 'Leave it out',
+        e: 'Apply it later',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Design patterns in practice impact several quality attributes negatively during maintenance and ' +
+            'evolution, and a systematic mapping found no firm support for the general claims made for them. Applied to a ' +
+            'problem they solve, patterns earn the complexity they add. Applied because they would fit, they are ' +
+            'complexity with nothing on the other side of the ledger.'
+    },
+    {
+        setup: 'A linter finds your code debt in minutes and misses the architectural debt entirely.',
+        question: 'Why is the second harder?',
+        a: 'It is rarer',
+        b: 'It is newer',
+        c: 'It spans dependencies',
+        e: 'It is smaller',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
+        explanation: 'Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, ' +
+            'because it propagates through architectural dependencies rather than sitting inside a file. A rule that reads ' +
+            'one file at a time cannot see a problem whose whole nature is the relationship between several. That is the ' +
+            'mechanism, and it is why the two need different tools.'
+    },
+    {
+        setup: 'Your debt tool and your developers disagree about how much debt the system carries.',
+        question: 'Which should you trust?',
+        a: 'The tool alone',
+        b: 'The developers alone',
+        c: 'Neither alone',
+        e: 'The newer figure',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'Across fourteen production-grade products the measured debt and the self-admitted debt differed ' +
+            'significantly, and the authors urge teams not to rely on the measurement alone. Tools are strong on low-level ' +
+            'rule violations and weak on higher-level design decisions. Developers know the second kind and forget the ' +
+            'first. The disagreement is information rather than an error.'
+    },
+    {
+        setup: 'You must choose which of two modules gets the next feature, one clean and one debt-laden.',
+        question: 'What does the choice affect?',
+        a: 'Only the estimate',
+        b: 'Only the review',
+        c: 'The debt added',
+        e: 'Only the tests',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Broken Windows'],
+        explanation: 'A controlled experiment found that working in a high-debt system made developers significantly more ' +
+            'likely to reimplement rather than reuse, to choose non-descriptive names, and to introduce further smells. ' +
+            'The choice of where the work lands therefore changes how much new debt the work creates, which is a cost the ' +
+            'estimate never carries.'
+    },
+    {
+        setup: 'You want to predict which modules will decay before the decay is visible.',
+        question: 'What do the models use?',
+        a: 'Only issue counts',
+        b: 'Only commit counts',
+        c: 'Architectural views',
+        e: 'Only team size',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Forecasting Decay'],
+        explanation: 'Models built from multiple architectural views, both structural and semantic, together with ' +
+            'architectural metrics, predicted low architectural quality with high performance across 38 versions of five ' +
+            'systems. Activity counts alone are a weaker signal because they describe what changed rather than how the ' +
+            'parts are joined. What is forecast is a proxy for decay rather than decay itself.'
+    },
+    {
+        setup: 'A colleague asks at how many instances scaling out stops helping your service.',
+        question: 'What is the honest answer?',
+        a: 'Sixteen instances',
+        b: 'Thirty-two instances',
+        c: 'Workload-specific',
+        e: 'Sixty-four instances',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Scaling out beyond a certain number of instances degrades application performance rather than ' +
+            'improving it, and the count where that turns is workload-specific rather than a fixed number. The finding ' +
+            'tells you the knee exists and that it must be measured for. Quoting an instance count from another system is ' +
+            'quoting their workload.'
+    },
+    {
+        setup: 'You compare energy use between a monolith and its service split and want the test fair.',
+        question: 'What must be held equal?',
+        a: 'Language and tooling',
+        b: 'Team and process',
+        c: 'Workload and replication',
+        e: 'Hardware and region',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Energy Cost'],
+        explanation: 'Microservice deployments consume more CPU and more energy than the equivalent monolith when the ' +
+            'services are not replicated, and the comparison holds the workload equivalent so the extra is the cost of the ' +
+            'architecture. Replication is what reverses the result, so a test that varies it is measuring two things at ' +
+            'once and will report whichever regime it happened to choose.'
+    },
+    {
+        setup: 'A routing anomaly distorts the metrics your autoscaler reads for an hour.',
+        question: 'Which way does it err?',
+        a: 'Towards over-provisioning',
+        b: 'Towards no change',
+        c: 'Towards under-provisioning',
+        e: 'Towards oscillation',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Controlled fault injection found that routing anomalies consistently bias autoscalers towards ' +
+            'insufficient resource allocation, while storage faults generate the largest cost overhead in the other ' +
+            'direction. Horizontal scaling is the more susceptible of the two modes, particularly near threshold ' +
+            'boundaries. An autoscaler cannot distinguish a failure artefact from real demand unless it is built to.'
     }
 ];
 

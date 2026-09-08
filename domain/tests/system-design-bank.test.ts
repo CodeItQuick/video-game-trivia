@@ -76,8 +76,8 @@ describe('the floor under each System Design category', () => {
     // Ratcheted by each round of E17 to what that round achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-179 filed it at five, which
     // was the whole of Scaling's evidence; QUIZ-183 took the thinnest category
-    // to 21.
-    const QUESTIONS_PER_CATEGORY = 21;
+    // to 21 and QUIZ-184 to 34.
+    const QUESTIONS_PER_CATEGORY = 34;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

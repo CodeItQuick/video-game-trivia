@@ -390,6 +390,258 @@ const staffQuestions = [
             'quarantining surplus instances until the period ends rather than terminating them immediately cut simulated ' +
             'rental cost by about 7 percent while improving the achieved service level. The size of the gain depends ' +
             'entirely on the billing granularity, which per-second billing shrinks towards nothing.'
+    },
+    {
+        setup: 'The case studies your plan cites all come from platforms serving hundreds of millions.',
+        question: 'What are they evidence for?',
+        a: 'Any organisation',
+        b: 'Smaller organisations',
+        c: 'Similar platforms',
+        e: 'Newer platforms',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'The benefits smaller organisations expect from a microservice migration are extrapolated from ' +
+            'large-platform case studies, and the evidence does not support that extrapolation for systems that can still ' +
+            'be scaled vertically. The case studies are sound evidence about the platforms they describe. The step that ' +
+            'fails is the one nobody writes down, from those platforms to yours.'
+    },
+    {
+        setup: 'You sequence the migration as a cheap modular monolith step and an expensive services step.',
+        question: 'What is wrong with that split?',
+        a: 'The order',
+        b: 'The naming',
+        c: 'The cost estimate',
+        e: 'The tooling',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Modular Monolith'],
+        explanation: 'Migration effort and performance cost are already significant at the intermediate step of a modular ' +
+            'monolith, before any move to separate services. The order is defensible and the pricing is not: the first step ' +
+            'is a real architectural change with a real bill. Calling it the cheap half underestimates the work twice, ' +
+            'once now and again when the second step is planned against a wrong baseline.'
+    },
+    {
+        setup: 'Your migration plan assigns every task to the platform engineering team alone.',
+        question: 'What does that plan miss?',
+        a: 'The testing effort',
+        b: 'The tooling effort',
+        c: 'The organisational change',
+        e: 'The review effort',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
+        explanation: 'A microservice migration is a long-running organisational change rather than a technical one, and a ' +
+            'large share of the work is building supporting infrastructure and changing how software is developed. A plan ' +
+            'owned by one team can deliver the services. It cannot deliver the change in how everyone else works, which is ' +
+            'the part that decides whether the services help.'
+    },
+    {
+        setup: 'You need a model that describes the trade-off both during and outside a partition.',
+        question: 'Which one covers both?',
+        a: 'CAP',
+        b: 'ACID',
+        c: 'PACELC',
+        e: 'BASE',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The consistency and latency trade-off applies even when no partition is occurring, which is the part ' +
+            'of the design space CAP does not describe. PACELC names both halves: during a partition, availability against ' +
+            'consistency; else, latency against consistency. The second half is where a system spends nearly all of its ' +
+            'life, and it is the half CAP is most often stretched to cover.'
+    },
+    {
+        setup: 'You benchmark the same workload on three NoSQL products and compare their throughput.',
+        question: 'How large was the gap?',
+        a: 'Single-digit percent',
+        b: 'Twofold difference',
+        c: 'Tenfold difference',
+        e: 'Threefold difference',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Database Selection'],
+        explanation: 'Benchmarking on the same workload and the same hardware changed throughput by an order of magnitude ' +
+            'between products, and the highest-throughput product was not the lowest-latency one. Product choice is ' +
+            'therefore a larger lever than most of the tuning it usually competes with for attention, and it is two levers ' +
+            'rather than one.'
+    },
+    {
+        setup: 'You want to trade all three CAP properties rather than surrender one outright.',
+        question: 'What must the system do?',
+        a: 'Prevent partitions',
+        b: 'Mask partitions',
+        c: 'Detect partitions',
+        e: 'Record partitions',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'By handling partitions explicitly, a designer can trade off all three properties rather than ' +
+            'surrendering one of them. Handling explicitly starts with detection: a system that cannot tell it is ' +
+            'partitioned has no decision to make and takes whatever behaviour its defaults imply. Recording the event ' +
+            'afterwards is useful for recovery and is not what the trade-off needs.'
+    },
+    {
+        setup: 'You cannot assume a stronger isolation level always lowers your integrity violations.',
+        question: 'What follows from that?',
+        a: 'Serializable everywhere',
+        b: 'The weakest level',
+        c: 'Your own measurement',
+        e: 'The vendor default',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'In an identified region of the configuration space, set by multiprogramming level and contention ' +
+            'frequency, snapshot isolation produced more integrity violations than multi-version read committed despite ' +
+            'being the stronger level. The inversion holds in part of the space rather than everywhere, which is exactly ' +
+            'why the answer is to measure your own configuration rather than to reverse the rule.'
+    },
+    {
+        setup: 'Your complexity metric falls and your bug-fixing share falls in the same quarter.',
+        question: 'What may you conclude?',
+        a: 'The first caused',
+        b: 'The second caused',
+        c: 'Neither direction yet',
+        e: 'Both caused equally',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Complexity Cost'],
+        explanation: 'The association between architectural complexity and effort spent bug-fixing is correlational across ' +
+            '1,252 projects and the direction is not established. Two things moving together in one quarter is the weakest ' +
+            'form of the same evidence. A later study adds shape rather than direction: the adverse effect is amplified ' +
+            'only where complexity is already high.'
+    },
+    {
+        setup: 'Your largest files also carry the most architectural smells and co-change constantly.',
+        question: 'What confounds that measurement?',
+        a: 'The file age',
+        b: 'The commit count',
+        c: 'The file size',
+        e: 'The author count',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
+        explanation: 'Files carrying architectural smells co-change more frequently than clean files, and the effect ' +
+            'strengthens as the files grow larger. Size is therefore both an amplifier and a confound: the worst cases are ' +
+            'large and smelly, and a size metric alone would have flagged them. Separating the two needs the smell ' +
+            'detection and the size controlled for, not either on its own.'
+    },
+    {
+        setup: 'A pattern is already in your codebase and half the team has never met it.',
+        question: 'What is cheapest to change?',
+        a: 'Remove the pattern',
+        b: 'Simplify the pattern',
+        c: 'Teach the pattern',
+        e: 'Rename the pattern',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A multi-site replication found Decorator preferable to the simpler solution during maintenance, but ' +
+            'only for developers with prior knowledge of the pattern, and Abstract Factory needed more knowledge still. ' +
+            'The moderator is knowledge of the specific pattern. That makes teaching it the intervention that changes the ' +
+            'outcome without touching the code at all.'
+    },
+    {
+        setup: 'You want to find the organisational coupling your architecture diagram cannot show.',
+        question: 'Where should you look?',
+        a: 'In the diagram',
+        b: 'In the interfaces',
+        c: 'In the commits',
+        e: 'In the backlog',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Organisational Coupling'],
+        explanation: 'A study of 38 open-source microservice projects measured organisational coupling through microservice ' +
+            'ownership and cross-service contribution, finding it caused mainly by leaders and major contributors working ' +
+            'across several services. It lives in who committed what and where, which is why an architecture diagram ' +
+            'showing clean service boundaries can be accurate and still miss it.'
+    },
+    {
+        setup: 'You assume every architectural debt you carry grows more expensive at the same rate.',
+        question: 'What do most actually do?',
+        a: 'Grow exponentially',
+        b: 'Stop growing',
+        c: 'Grow linearly',
+        e: 'Shrink slowly',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an ' +
+            'exponential rate. Assuming a uniform rate is nearly right about most of them and wrong about the ones that ' +
+            'matter. The minority is the entire reason prioritising pays: under a uniform rate, any order of repayment ' +
+            'would cost the same in the end.'
+    },
+    {
+        setup: 'Your microservice system pays down debt quickly and accrues it again just as fast.',
+        question: 'How unusual is that cycle?',
+        a: 'Rarely reported',
+        b: 'Never reported',
+        c: 'Commonly reported',
+        e: 'Reported once',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Microservice Debt'],
+        explanation: 'Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to ' +
+            'technical debt, cycling rapidly through accumulation and repayment. The rapid cycle is what the case studies ' +
+            'describe rather than an anomaly in your team. Shared databases and poor API design are the debts practitioners ' +
+            'report most, and both are couplings the style was supposed to prevent.'
+    },
+    {
+        setup: 'You buy a debt tool to manage the architectural decisions your survey named as the source.',
+        question: 'What do practitioners report?',
+        a: 'Tools suffice',
+        b: 'Tools help mostly',
+        c: 'Tools miss details',
+        e: 'Tools mislead entirely',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'A survey of 1,831 practitioners put architectural decisions at the top as the source of technical ' +
+            'debt, and the same respondents reported that existing tools are not helpful in managing the details. They ' +
+            'valued the debt metaphor as a way to talk to non-technical audiences. What they did not have was an ' +
+            'instrument that reached the level where the debt was actually being created.'
+    },
+    {
+        setup: 'A reviewer flags a cyclic dependency in a change, and you wonder whether flagging helps.',
+        question: 'What usually follows?',
+        a: 'The symptom persists',
+        b: 'The symptom spreads',
+        c: 'The symptom goes',
+        e: 'The review stalls',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Erosion Symptoms'],
+        explanation: 'Across two OpenStack projects, most code reviews that identified an erosion symptom had a positive ' +
+            'impact on removing it, though a few symptoms remained and were ignored. The share of comments discussing ' +
+            'erosion was small but notable, and the declining trend over time suggests the architecture stabilises. Review ' +
+            'is a detector that is already running and already free.'
+    },
+    {
+        setup: 'Your monolith and its service split are both replicated across four machines under load.',
+        question: 'Which reaches optimum sooner?',
+        a: 'The monolith',
+        b: 'Neither clearly',
+        c: 'The service split',
+        e: 'Both together',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Replication'],
+        explanation: 'Once the workload is replicated and scaled out, the microservice architecture outperforms the ' +
+            'monolith, is more efficient in memory and CPU, and reaches optimal performance with fewer replicas. This is ' +
+            'the regime where the microservice case is genuinely supported, and it is the exact reverse of the ' +
+            'single-machine result, which is equally well supported.'
+    },
+    {
+        setup: 'You compare memory allocated to memory actually used in a serverless deployment.',
+        question: 'How far apart are they?',
+        a: 'Equal amounts',
+        b: 'Double the use',
+        c: 'Several times more',
+        e: 'Less than used',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Serverless scaling policies allocate two to ten times more memory than is actively used, alongside ' +
+            'instance churn worth 10 to 40 percent of request-handling CPU cycles. The gap is a property of the scaling ' +
+            'policy rather than of the application, and reducing it degrades performance in current systems, so it is a ' +
+            'trade the platform has made on your behalf.'
+    },
+    {
+        setup: 'You must choose between two published autoscaling policies for your workload.',
+        question: 'What do the papers lack?',
+        a: 'Cost models',
+        b: 'Source code',
+        c: 'Mutual comparison',
+        e: 'Workload traces',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'A newly proposed autoscaling policy is seldom compared against the state of the art, and is often ' +
+            'compared only to static provisioning against a predefined quality target. Relative performance differs by ' +
+            'workload, so two policies each beating a static baseline tell you nothing about which beats the other on ' +
+            'yours. The gap is in the evaluation practice rather than in the policies.'
     }
 ];
 

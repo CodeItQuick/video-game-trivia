@@ -390,6 +390,258 @@ const architectQuestions = [
             'configurations that satisfy equivalent service level agreements, and the difference comes from contract type, ' +
             'instance type and the autoscaling parameters chosen. The cost of an availability target is therefore a ' +
             'property of how you buy it, not of the target.'
+    },
+    {
+        setup: 'A colleague says domain-driven design is proven to improve microservice decomposition.',
+        question: 'How solid is that proof?',
+        a: 'Widely replicated',
+        b: 'Formally proven',
+        c: 'Often unmeasured',
+        e: 'Recently disproven',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Domain-Driven Design'],
+        explanation: 'Domain-driven design is reported to improve systems and is widely applied to microservice ' +
+            'decomposition, but a substantial share of the studies reporting that lack empirical evidence for it. The ' +
+            'practice may well work. What is missing is the measurement, and "widely reported" is being read as "shown" by ' +
+            'people who would not accept that substitution anywhere else.'
+    },
+    {
+        setup: 'You expect each team in a microservice system to have picked its own language.',
+        question: 'What is usually found instead?',
+        a: 'Wide diversity',
+        b: 'Diversity by domain',
+        c: 'Little diversity',
+        e: 'Diversity by team',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Polyglot Persistence'],
+        explanation: 'Most industrial microservice systems do not exhibit the technological diversity commonly expected of ' +
+            'the style, and very few teams strictly follow the principle that each service may pick its own stack. Mature ' +
+            'teams report declining it deliberately, because multiple languages destroy the chance to reuse anything across ' +
+            'services. The freedom is real and is mostly refused.'
+    },
+    {
+        setup: 'Your migration is starting and the team debates what to build before the first service.',
+        question: 'What did successful teams build?',
+        a: 'Service templates',
+        b: 'Schema registries',
+        c: 'Shared infrastructure',
+        e: 'Contract suites',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Shared Infrastructure'],
+        explanation: 'Teams that succeeded with microservices identified robust shared infrastructural support, established ' +
+            'early in the development process, as a main contributing factor. The specific pieces vary between ' +
+            'organisations. What does not vary is that the investment came before the services rather than after enough of ' +
+            'them existed to make it obviously necessary.'
+    },
+    {
+        setup: 'You are told your team must reach DevOps maturity before any microservice work begins.',
+        question: 'How well does evidence support that?',
+        a: 'Strongly',
+        b: 'Completely',
+        c: 'Weakly',
+        e: 'Conditionally',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'DevOps'],
+        explanation: 'A cross-company ethnographic study found the relationship between DevOps adoption and microservice ' +
+            'adoption weaker in observed teams than the literature describes. Weaker is not absent, and the two do travel ' +
+            'together often enough to explain the advice. Treating DevOps maturity as a prerequisite gate is stronger than ' +
+            'the observations support.'
+    },
+    {
+        setup: 'You use the CAP theorem as the framework for a design review discussion.',
+        question: 'What weakens it as a tool?',
+        a: 'Its age alone',
+        b: 'Its proof',
+        c: 'Its ambiguous definitions',
+        e: 'Its narrow scope',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'CAP Critique'],
+        explanation: 'CAP\'s definitions are ambiguous and its formalisation contested enough that its usefulness as a ' +
+            'practical reasoning tool is disputed. The critique is of the formalisation rather than of the underlying ' +
+            'trade-off, which is real and is better described by PACELC. Reaching for CAP in a design review usually ends ' +
+            'in an argument about what the words mean.'
+    },
+    {
+        setup: 'One report in your application can tolerate stale data and one payment cannot.',
+        question: 'What does that imply?',
+        a: 'Strong everywhere',
+        b: 'Weak everywhere',
+        c: 'Levels per operation',
+        e: 'Separate databases',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Tunable Consistency'],
+        explanation: 'Consistency requirements are per-operation rather than per-system in practice, and production ' +
+            'applications use several levels within one deployment. Choosing one level for the whole system either overpays ' +
+            'on the report or underserves the payment. Splitting the database is a much larger change that buys the same ' +
+            'thing a setting already offers on a tunable store.'
+    },
+    {
+        setup: 'Your team assumes strong consistency has one fixed price whatever the settings.',
+        question: 'What does the benchmark show?',
+        a: 'A fixed price',
+        b: 'A rising price',
+        c: 'A tunable price',
+        e: 'A falling price',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Consistency Tuning'],
+        explanation: 'Coordinating the read and write consistency settings together can minimise latency while still ' +
+            'guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price. The ' +
+            'tuning depends on the proportion of reads to writes in the workload, and the floor it reaches is still above ' +
+            'eventual consistency. It is a discount and not an exemption.'
+    },
+    {
+        setup: 'You quote the usual twenty percent figure to justify strong consistency everywhere.',
+        question: 'What can the worst case reach?',
+        a: 'Thirty percent',
+        b: 'Forty percent',
+        c: 'Ninety percent',
+        e: 'Fifty percent',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Worst-Case Cost'],
+        explanation: 'Under specific workloads the reported cost is far larger than the usual figure, with operations per ' +
+            'second falling by up to 95 percent in Cassandra and Redis execution times over twenty times slower. Those are ' +
+            'particular products under particular workloads rather than a general price, which is the reason a single ' +
+            'percentage should never travel without its deployment.'
+    },
+    {
+        setup: 'Two teams share one service and one team owns three, and nobody planned it that way.',
+        question: 'What does that misalignment cost?',
+        a: 'Nothing measurable',
+        b: 'Slower deploys only',
+        c: 'Faster debt growth',
+        e: 'Higher licence fees',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Conway Misalignment'],
+        explanation: 'Misalignment between architectural structure and organisational structure worsens technical debt ' +
+            'accumulation in microservice systems. Neither structure looks wrong when examined alone, which is why the ' +
+            'drift goes unnoticed. The debt gathers at the boundaries nobody clearly owns, and it is paid in coordination ' +
+            'before it is ever paid in code.'
+    },
+    {
+        setup: 'You choose modular maintenance over architectural maintenance for the next two quarters.',
+        question: 'What does that trade?',
+        a: 'Fewer failures overall',
+        b: 'More local failures',
+        c: 'Which failures occur',
+        e: 'Slower delivery only',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Modular Maintenance'],
+        explanation: 'Modular maintenance is markedly more effective than architectural maintenance at reducing failures ' +
+            'caused by local errors, while increasing failures that arise from the interactions it leaves untouched. The ' +
+            'total is not what moves. What moves is which kind of failure you get, and local errors are the kind a team ' +
+            'notices and fixes fastest.'
+    },
+    {
+        setup: 'You repay a large architectural debt and quality improves in the following release.',
+        question: 'What can also rise?',
+        a: 'Test coverage',
+        b: 'Build times',
+        c: 'Dependency centralisation',
+        e: 'Team velocity',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Debt Repayment'],
+        explanation: 'Repaying architectural debt improves quality in the short term while increasing dependency ' +
+            'centralisation, so the architecture can become more complex after the repayment than before it. Consolidating ' +
+            'scattered responsibilities is often what the repayment consists of. The short-term gain is real; the new shape ' +
+            'is what the next repayment will have to work against.'
+    },
+    {
+        setup: 'You look for experimental evidence rather than case studies in software architecture research.',
+        question: 'What will you mostly find?',
+        a: 'Controlled experiments',
+        b: 'Formal proofs',
+        c: 'Case studies',
+        e: 'Field surveys',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'Architecture evaluation is among the more mature sub-areas of software architecture research, and ' +
+            'most empirical work in the field is case-study based rather than experimental. That shapes what can be ' +
+            'concluded: case studies describe what happened somewhere, and generalising from them is the step that has to ' +
+            'be argued rather than assumed.'
+    },
+    {
+        setup: 'Your roadmap sets aside a quarter each year for planned architectural refactoring.',
+        question: 'How common is that?',
+        a: 'What most do',
+        b: 'What vendors advise',
+        c: 'What few do',
+        e: 'What auditors require',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
+        explanation: 'Architectural technical debt accumulates constantly and unavoidably, and a multiple-case study of ' +
+            'industrial teams found refactoring typically triggered reactively by a crisis in delivery rather than planned. ' +
+            'A planned quarter is therefore an unusual arrangement rather than the norm it sounds like, which is worth ' +
+            'knowing before proposing one to a team that has never worked that way.'
+    },
+    {
+        setup: 'You track enterprise systems and their accumulated debt across a multi-year lifecycle.',
+        question: 'What does the debt affect?',
+        a: 'Only delivery speed',
+        b: 'Only developer morale',
+        c: 'System reliability',
+        e: 'Only licence cost',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Reliability'],
+        explanation: 'A competing risks analysis of enterprise systems found that technical debt measurably reduces their ' +
+            'reliability over a multi-year lifecycle. Debt is usually argued about as a cost to the team building the ' +
+            'system. This is the finding that lets it be argued as a risk to the people running it, which is a different ' +
+            'conversation with a different audience.'
+    },
+    {
+        setup: 'You review why open-source architectures degrade over their lifetimes.',
+        question: 'Which causes recur most?',
+        a: 'Poor documentation',
+        b: 'Weak review',
+        c: 'Rapid change',
+        e: 'Team turnover',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Degradation Causes'],
+        explanation: 'Rapid evolution, frequent change and a lack of developer awareness are the most commonly reported ' +
+            'causes of architectural degradation in open-source systems, and code and architectural smells are its most ' +
+            'prominent symptoms. The finding is drawn from open-source projects, where the turnover and the review culture ' +
+            'both differ from a long-lived commercial team.'
+    },
+    {
+        setup: 'The advice to scale horizontally comes from organisations you do not resemble.',
+        question: 'What do they have that you lack?',
+        a: 'Better tooling',
+        b: 'Larger budgets',
+        c: 'Enormous concurrency',
+        e: 'Cloud contracts',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Vertical scaling is more cost-effective than horizontal scaling for applications that do not have ' +
+            'very large concurrent user counts. The advice to scale out comes from organisations operating past the point ' +
+            'where a single machine will genuinely do. Their reasoning is sound for them, and the concurrency figure is the ' +
+            'thing that decides whether it is sound for you.'
+    },
+    {
+        setup: 'Your replicated services scale linearly until one shared component saturates.',
+        question: 'What must be replicated too?',
+        a: 'The service mesh',
+        b: 'The log collector',
+        c: 'The API gateway',
+        e: 'The trace store',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'API Gateway'],
+        explanation: 'A replicated microservice deployment reaches a performance ceiling unless the API gateway is ' +
+            'replicated too, at which point the gateway becomes the bottleneck. Every request passes through it, so it is ' +
+            'the component whose replication cannot be deferred behind the services it fronts. The finding holds while it ' +
+            'is the single unreplicated element, which is what makes the symptom diagnosable.'
+    },
+    {
+        setup: 'Your scale-down policy terminates instances the moment demand falls.',
+        question: 'What would cost less?',
+        a: 'Immediate termination',
+        b: 'Delayed startup',
+        c: 'Period quarantine',
+        e: 'Smaller instances',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Under per-period billing the remainder of a released instance\'s period is already paid for, so ' +
+            'keeping surplus instances quarantined until their billing period ends rather than terminating them ' +
+            'immediately cut simulated rental cost by about 7 percent while improving the service level achieved. The size ' +
+            'of the gain depends entirely on the billing granularity.'
     }
 ];
 

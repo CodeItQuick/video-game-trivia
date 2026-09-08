@@ -7929,8 +7929,26 @@ serve the players currently rated into it.
 ---
 
 ### QUIZ-184 · Grow the architecture bank, round 2 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-183
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 112 to 184, tiers
+level at 46 each. The floor ratchets from 21 to 34. Domain 371, server 319,
+frontend 795 passing.
+
+**Every claim now carries a second question, and none carries more than four.**
+`claim-budget.mjs --target 80` reports no category short: Consistency 2.4
+questions a claim, the rest at 2.1 or 2.2.
+
+**The round was authored by facet rather than by claim.** A second question on a
+claim asks what the first did not: `-14` is asked once for its number and once
+for the baseline that number is measured against, and `-02` once for the
+recommendation and once for the boundary above which the evidence is silent.
+That is what keeps the near-duplicate report quiet at two questions a claim, and
+it is the discipline rounds 3 to 5 need most, because the facets get scarcer.
+
+**Five more folklore claims are placed as distractors.** None reaches a third
+reference.
 
 The bank goes from about 112 to about 184. Acceptance criteria are QUIZ-183's,
 shared by all five rounds.
@@ -8214,7 +8232,7 @@ point of grouping the bank.
 | QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | Yes       |
