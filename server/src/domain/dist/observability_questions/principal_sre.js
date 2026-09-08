@@ -49,8 +49,8 @@ const principalSreQuestions = [
         e: 'Move the whole telemetry pipeline to a cheaper vendor',
         mmr: 400,
         tags: ['Cardinality & Cost', 'Telemetry Spend'],
-        explanation: 'Telemetry value is wildly uneven — a few series answer most questions and a long tail answers ' +
-            'none — so usage data tells you where to cut without losing anything. Uniform reductions take the same ' +
+        explanation: 'Telemetry value is wildly uneven. A few series answer most questions and a long tail answers ' +
+            'none, so usage data tells you where to cut without losing anything. Uniform reductions take the same ' +
             'proportion from the signals you depend on during an incident, which is where the cost of being wrong is ' +
             'highest.'
     },
@@ -63,7 +63,7 @@ const principalSreQuestions = [
         mmr: 400,
         tags: ['Incident Response & Debugging', 'Chaos Engineering'],
         explanation: 'Tests verify the behaviour you designed, using mocks that behave as you believe dependencies ' +
-            'behave. The interesting failures live in that belief — the timeout nobody set, the retry that ' +
+            'behave. The interesting failures live in that belief: the timeout nobody set, the retry that ' +
             'amplifies, the fallback that was never exercised. Injecting real latency and failure is how the belief ' +
             'gets tested.'
     },

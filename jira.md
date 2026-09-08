@@ -8858,8 +8858,41 @@ nobody wrote a question for.
 ---
 
 ### QUIZ-208 · Rewrite the fourteen observability questions that key nothing
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-196
+
+**Shipped:** 2026-09-08. `validate-ledger.mjs` reports **no by-history
+warnings**, down from fourteen. 1020 questions cited. Domain 378 and server 319
+passing.
+
+**Not one of the fourteen needed replacing, and that is the finding.** Eight key
+a claim that the E18 research produced after they were written:
+`on_call_developer.ts#2` to `-01`, `service_owner.ts#3` to `-39`,
+`service_owner.ts#9` to `-79`, `service_owner.ts#10` to `-76`, `sre.ts#6` to
+`-98`, `principal_sre.ts#5` to `-55`, `principal_sre.ts#7` to `-77`, and
+`principal_sre.ts#9` to `-32`. The other six were definitional after all and
+moved to `## Uncited by design`, taking it from twelve entries to eighteen.
+
+**They were not wrong, they were early.** Every one of them asserted something a
+practitioner would recognise, and the ledger that could confirm it did not exist
+until this epic built it. That is worth separating from a question that is wrong,
+which is exactly why `## Uncited by history` was created rather than parking them
+in the design list.
+
+**The heading is kept although it is now empty.** The next area converted in this
+order, ledger before bank, will need it again.
+
+**The em dashes went at the same time.** Thirteen sat in the founding forty,
+which `evidence-based-practice-questions` forbids and which round 1 could not
+touch without folding an unrelated fix into an authoring diff. `grep -n "—"`
+across the bank is now empty.
+
+**One defect of my own, recorded because it nearly shipped.** The first attempt
+spliced the ledger on the literal text of a heading and matched an occurrence of
+that text inside a sentence, cutting the design list out and turning fourteen
+warnings into eighteen. The validator caught it, the file was restored from
+git, and the second attempt anchors on the newline-prefixed heading.
+
 
 **Discovered by:** QUIZ-196's mapping pass on 2026-09-08, which split the uncited forty into design and history
 
@@ -9589,5 +9622,5 @@ point of grouping the bank.
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
-| QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |

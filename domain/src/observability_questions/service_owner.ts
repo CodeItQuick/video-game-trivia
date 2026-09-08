@@ -21,7 +21,7 @@ const serviceOwnerQuestions = [
         e: 'An SLO is measured and an SLI is estimated',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'Definitions'],
-        explanation: 'The indicator is a number — the proportion of requests served under 300 ms — and the objective ' +
+        explanation: 'The indicator is a number, the proportion of requests served under 300 ms, and the objective ' +
             'is the line you draw on it, such as 99.9% over 30 days. An SLA is the third term: the contractual ' +
             'consequence, usually set looser than the internal objective so you notice before a customer does.'
     },
@@ -35,7 +35,7 @@ const serviceOwnerQuestions = [
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Symptom Alerting'],
         explanation: 'High CPU on a service meeting its latency objective is a machine doing its job, and paging for ' +
-            'it burns attention. Alerting on symptoms — error rate, latency, budget burn — pages when users are ' +
+            'it burns attention. Alerting on symptoms such as error rate, latency and budget burn pages when users are ' +
             'affected and stays quiet otherwise. Cause metrics belong on the dashboard you open after the page.'
     },
     {
@@ -86,8 +86,8 @@ const serviceOwnerQuestions = [
         mmr: 200,
         tags: ['Incident Response & Debugging', 'Mitigation'],
         explanation: 'A restart clears the symptom and leaves the mechanism intact, so the same page arrives next ' +
-            'week with the same investigation. Capturing state before the restart — a heap dump, the goroutine ' +
-            'profile, the current connections — is what makes the follow-up possible at all. Mitigate first, but ' +
+            'week with the same investigation. Capturing state before the restart, meaning a heap dump, the goroutine ' +
+            'profile and the current connections, is what makes the follow-up possible at all. Mitigate first, but ' +
             'collect while you do.'
     },
     {
@@ -112,7 +112,7 @@ const serviceOwnerQuestions = [
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Dashboards'],
         explanation: 'Under pressure the useful dashboard answers "is it broken and where" in a few seconds, which ' +
-            'means a small number of signals — traffic, errors, latency, saturation — with the detail a click away. ' +
+            'means a small number of signals such as traffic, errors, latency and saturation, with detail a click away. ' +
             'Forty panels is an archive, not an instrument, and the archive is worth keeping somewhere else.'
     },
     {

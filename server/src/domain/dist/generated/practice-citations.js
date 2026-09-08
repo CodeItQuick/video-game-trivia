@@ -10849,6 +10849,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What failure does chaos engineering address that testing does not?": [
+        {
+            "area": "observability",
+            "claimId": "observability-55",
+            "claim": "Failures cascade through a system into major outages, and engineers commonly do not learn the scaling limits of the systems they support until those limits are exceeded",
+            "grade": "moderate",
+            "boundary": "30 incidents, fifteen from interviews and fifteen from public reports",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Failures and Fixes: A Study of Software System Incident Response",
+                    "url": "https://consensus.app/papers/details/56c33e60d1f353298e80685634970bf8/",
+                    "authors": "Sillito et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What figure did it report?": [
         {
             "area": "system_design",
@@ -12664,33 +12683,19 @@ exports.citationsByStem = {
     ],
     "What is missing?": [
         {
-            "area": "software_testing",
-            "claimId": "software_testing-26",
-            "claim": "History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models",
-            "grade": "moderate",
-            "boundary": "Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics",
+            "area": "observability",
+            "claimId": "observability-01",
+            "claim": "Logging is pervasive in production codebases and developers do not get log messages right on the first attempt, spending significant later effort modifying them",
+            "grade": "strong",
+            "boundary": "Four C/C++ server projects, replicated across 21 Apache Java projects. Says logging is maintained, not that it is maintained well",
             "role": "key",
             "sources": [
                 {
-                    "n": 34,
-                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
-                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
-                    "authors": "Daniel Elsner et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 35,
-                    "title": "Test Prioritization in Continuous Integration Environments",
-                    "url": "https://consensus.app/papers/details/a4ffb770f51657fb8b51456006bd15fa/?utm_source=claude_desktop",
-                    "authors": "Alireza Haghighatkhah et al.",
-                    "year": 2018
-                },
-                {
-                    "n": 92,
-                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
-                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
-                    "authors": "Qi Luo et al.",
-                    "year": 2018
+                    "n": 7,
+                    "title": "Characterizing logging practices in open-source software",
+                    "url": "https://consensus.app/papers/details/6978b01bbc105e15af2e801e03670c1b/",
+                    "authors": "Yuan et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -13292,6 +13297,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is the danger in an always comfortably met SLO?": [
+        {
+            "area": "observability",
+            "claimId": "observability-32",
+            "claim": "Existing cloud SLOs are written to defend against corner cases rather than to describe normal behaviour, which is why they are hard to define and easy to misread",
+            "grade": "moderate",
+            "boundary": "An argued position at a workshop, not a measurement. Treat the reasoning as the evidence and do not key a number to it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Nines are Not Enough: Meaningful Metrics for Clouds",
+                    "url": "https://consensus.app/papers/details/bd0f9b94bd94536c828bd9b8504eb07c/",
+                    "authors": "Mogul et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What is the defensible reason?": [
         {
             "area": "software_testing",
@@ -13472,61 +13496,26 @@ exports.citationsByStem = {
     ],
     "What is the fix?": [
         {
-            "area": "software_testing",
-            "claimId": "software_testing-14",
-            "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
-            "grade": "strong",
-            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
+            "area": "observability",
+            "claimId": "observability-79",
+            "claim": "Observability design decisions are typically made on professional intuition rather than by any systematic method, although fault observability can be turned into a testable and quantifiable property",
+            "grade": "moderate",
+            "boundary": "Cloud-native microservice applications. The testable framing is demonstrated on one open-source application",
             "role": "key",
             "sources": [
                 {
-                    "n": 17,
-                    "title": "An empirical analysis of flaky tests",
-                    "url": "https://consensus.app/papers/details/2a95d4714d415879a9847a2c427a8d9a/?utm_source=claude_desktop",
-                    "authors": "Q. Luo et al.",
-                    "year": 2014
-                },
-                {
-                    "n": 18,
-                    "title": "A Survey of Flaky Tests",
-                    "url": "https://consensus.app/papers/details/3f5d5d111ba15665b4967ca396d0febd/?utm_source=claude_desktop",
-                    "authors": "Owain Parry et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 19,
-                    "title": "An Empirical Study of Flaky Tests in Python",
-                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
-                    "authors": "Martin Gruber et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 21,
-                    "title": "Test Flakiness Across Programming Languages",
-                    "url": "https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop",
-                    "authors": "Keila Costa et al.",
-                    "year": 2023
+                    "n": 61,
+                    "title": "Informed and Assessable Observability Design Decisions in Cloud-Native Microservice Applications",
+                    "url": "https://consensus.app/papers/details/885795bb084b5d30806d52e3b67df843/",
+                    "authors": "Borges et al.",
+                    "year": 2024
                 },
                 {
                     "n": 62,
-                    "title": "An Empirical Study of Flaky Tests in JavaScript",
-                    "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
-                    "authors": "Negar Hashemi et al.",
-                    "year": 2022
-                },
-                {
-                    "n": 63,
-                    "title": "Root causing flaky tests in a large-scale industrial setting",
-                    "url": "https://consensus.app/papers/details/1b74f9b231455c80821056fca1b93dd7/?utm_source=claude_desktop",
-                    "authors": "Wing Lam et al.",
-                    "year": 2019
-                },
-                {
-                    "n": 67,
-                    "title": "Test flakiness' causes, detection, impact and responses: A multivocal review",
-                    "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
-                    "authors": "Amjed Tahir et al.",
-                    "year": 2023
+                    "title": "OXN - Automated Observability Assessments for Cloud-Native Applications",
+                    "url": "https://consensus.app/papers/details/eea84c2528e053ecbe37cf00302d7e70/",
+                    "authors": "Borges et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -13667,6 +13656,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the likely cause worth checking first?": [
+        {
+            "area": "observability",
+            "claimId": "observability-98",
+            "claim": "Most logging overhead comes from a small number of log templates, so reducing a few hotspots cuts a large share of the cost: one industrial system fell from 19.7 PB a day to 12.0 PB, about 39 percent",
+            "grade": "moderate",
+            "boundary": "WeChat, over two months. The proportion is that system's; the hotspot shape is what generalises",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "LogReducer: Identify and Reduce Log Hotspots in Kernel on the Fly",
+                    "url": "https://consensus.app/papers/details/0dcf5d9d3be156a5942081b8ba91c6c6/",
+                    "authors": "Yu et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -14715,6 +14723,25 @@ exports.citationsByStem = {
                     "title": "Detecting Isolation Anomalies in Relational DBMSs",
                     "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
                     "authors": "Rui Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is wrong with that alert?": [
+        {
+            "area": "observability",
+            "claimId": "observability-39",
+            "claim": "Alert fatigue is not binary but a continuum, and it arises from alert design and organisational norms as much as from alert volume",
+            "grade": "strong",
+            "boundary": "A scoping review of 32 publications on clinical alarm fatigue. Healthcare settings only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Alarm fatigue in healthcare: a scoping review of definitions, influencing factors, and mitigation strategies",
+                    "url": "https://consensus.app/papers/details/6122c198df3c516cb974818bd01bae2b/",
+                    "authors": "Michels et al.",
                     "year": 2025
                 }
             ]
@@ -19649,6 +19676,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "When is a dashboard the wrong artefact for a concern?": [
+        {
+            "area": "observability",
+            "claimId": "observability-77",
+            "claim": "Incidents are commonly discovered by clients rather than by the owners of the application",
+            "grade": "moderate",
+            "boundary": "The same industrial survey. What practitioners report, not a measured detection rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Cloud applications monitoring: An industrial study",
+                    "url": "https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/",
+                    "authors": "Tamburri et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Where did it surface?": [
         {
             "area": "system_design",
@@ -23368,6 +23414,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Why instrument a service before it has a problem?": [
+        {
+            "area": "observability",
+            "claimId": "observability-76",
+            "claim": "Industrial decision-makers do not perceive monitoring as a key asset, even though application downtime correlates with the automation and responsiveness that monitoring enables",
+            "grade": "moderate",
+            "boundary": "Interviews and a survey of 140+ practitioners across 70+ organisations, as of 2020. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Cloud applications monitoring: An industrial study",
+                    "url": "https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/",
+                    "authors": "Tamburri et al.",
+                    "year": 2020
                 }
             ]
         }

@@ -46,7 +46,7 @@ const onCallDeveloperQuestions = [
         mmr: 100,
         tags: ['Debuggability & Unknown Unknowns', 'Percentiles'],
         explanation: 'An average is dominated by the common case and says nothing about the worst one, so a 5% tail at ' +
-            'ten seconds barely moves it. Percentiles — p95, p99 — are what expose the experience people actually ' +
+            'ten seconds barely moves it. Percentiles such as p95 and p99 expose the experience people actually ' +
             'complain about. Error rate matters too, but it is a different signal.'
     },
     {

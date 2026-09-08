@@ -8,8 +8,8 @@ const sreQuestions = [
         mmr: 300,
         tags: ['Instrumentation & Signal Design', 'Golden Signals'],
         explanation: 'Latency, traffic, errors and saturation are the Google SRE set, chosen because between them ' +
-            'they cover almost every user-visible failure of a request-serving system. The USE method — utilisation, ' +
-            'saturation, errors — is the resource-oriented counterpart, and RED is the request-oriented one.'
+            'they cover almost every user-visible failure of a request-serving system. The USE method, meaning ' +
+            'utilisation, saturation and errors, is the resource-oriented counterpart, and RED is request-oriented.'
     },
     {
         setup: 'Latency looks fine at p50 and terrible at p99, and the service fans out to ten backends per request.',
@@ -123,8 +123,8 @@ const sreQuestions = [
         mmr: 300,
         tags: ['Debuggability & Unknown Unknowns', 'Clock Skew'],
         explanation: 'Wall clocks on different machines drift and jump, so cross-host ordering by timestamp will ' +
-            'sometimes tell you the effect preceded the cause. Causal ordering comes from propagated context — parent ' +
-            'and child spans — and durations should come from a monotonic clock that no NTP correction can move ' +
+            'sometimes tell you the effect preceded the cause. Causal ordering comes from propagated context, meaning ' +
+            'parent and child spans, and durations should come from a monotonic clock that no NTP correction moves ' +
             'backwards.'
     },
     {
