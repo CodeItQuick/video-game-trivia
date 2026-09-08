@@ -8743,8 +8743,40 @@ between a claim the authoring can use and one it cannot.
 ---
 
 ### QUIZ-196 · Map the observability ledger to the bank at L4, and enable its citations
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-195
+
+**Shipped:** 2026-09-08 as pass 4. Maturity reads L4. `observability` is in
+`ENABLED_AREAS` and the regenerated `practice-citations.ts` carries 940 cited
+questions, 14 of them observability. Domain 377, server 319 passing.
+
+**The forty split three ways, and the split is the finding.**
+
+| | Count | What it means |
+|---|---|---|
+| Keyed to a claim | 14 | The evidence reaches the player today |
+| Uncited by design | 12 | Vocabulary and definitions, which have no empirical claim behind them |
+| **Uncited by history** | **14** | Debt: checkable assertions authored before the ledger existed |
+
+**`## Uncited by design` is not where the fourteen went.** They are listed under
+a separate `## Uncited by history` heading, because parking them in the
+design section would launder debt as intent. `validate-ledger.mjs` warns about
+each of the fourteen at L4, the warnings match that list exactly, and they clear
+as each question is rewritten against a claim. **QUIZ-208 owns that**, filed here
+rather than absorbed silently into five rounds.
+
+**The acceptance criterion about warnings was wrong and is corrected.** It was
+copied from QUIZ-188, where architecture had no uncited questions because its
+bank was authored from its ledger. Observability's bank was not, so "no uncited
+warnings" was unreachable without either fabricating keys or lying in the design
+section. The criterion is now that the only warnings are the by-history
+questions and the uncovered claims, and that both lists are recorded.
+
+**Fifty-four keyable claims carry no question.** That is the freshest material
+round 1 authors against, and it is a much larger uncovered list than E17's six,
+because this ledger was built before any question was written for it rather than
+after.
+
 
 **Discovered by:** a grilling session on 2026-09-08, which found this ticket and QUIZ-200 doing one pass under two numbers
 
@@ -8807,14 +8839,61 @@ QUIZ-199 — `claim-budget.mjs` sees category totals and cannot see a claim that
 nobody wrote a question for.
 
 **Acceptance Criteria:**
-- Every question is keyed, or listed under `## Uncited by design` with its reason
+- Every question is keyed, listed under `## Uncited by design` with its reason,
+  or listed under `## Uncited by history` as debt
 - The uncited are split into by-design and by-history, and both counts are
   recorded here
 - Every by-history question is named, so a round can find it and rewrite it
-- Every keyable claim carrying no question is listed
-- Maturity reads L4 and `validate-ledger.mjs` passes at that rung with no uncited warnings
+- Every keyable claim carrying no question is counted
+- Maturity reads L4 and `validate-ledger.mjs` passes at that rung. Its warnings
+  are exactly the by-history questions and the uncovered claims, and nothing else
 - `observability` is in `ENABLED_AREAS` and `npm run generate:citations` is clean
 - The regenerated `practice-citations.ts` is committed with the ledger change
+- Domain tests, build and lint pass
+
+---
+
+### QUIZ-208 · Rewrite the fourteen observability questions that key nothing
+**Type:** Tech Debt | **Priority:** P2
+**Depends on:** QUIZ-196
+
+**Discovered by:** QUIZ-196's mapping pass on 2026-09-08, which split the uncited forty into design and history
+
+Fourteen of the founding forty assert something checkable that no claim in
+`docs/research/practice/observability.md` supports. They were authored for
+QUIZ-127 at P3, from practitioner knowledge, before the ledger existed. They are
+named under `## Uncited by history` in the ledger and `validate-ledger.mjs` warns
+about each one at L4.
+
+**This is debt, not design.** `## Uncited by design` holds vocabulary and
+definitions, which have no empirical claim behind them and never will. A question
+that says a CPU threshold is the wrong thing to alert on, or that burn-rate
+alerting improves on a simple threshold, is making a claim about practice. Either
+the evidence supports it or the question should not assert it.
+
+**The fourteen are the oldest and most-drawn questions in the bank**, because
+they are in every tier at a bank size of forty. A licensing pitch that says
+evidence-graded should not rest on them being the exception.
+
+Rewrite each against a `strong` or `moderate` claim, or move it to
+`## Uncited by design` if it turns out to be a definition after all. A question
+that survives neither test is replaced. The rounds are the cheapest place to do
+this, because they already read every option by hand.
+
+**Do not absorb this silently into the rounds.** It is filed separately so the
+count is visible and so the diff that fixes it can be reviewed as a correction
+rather than as growth.
+
+**Value alone:** the founding forty stop being the part of the bank with no
+evidence behind it, and `validate-ledger.mjs` goes quiet at L4.
+
+**Acceptance Criteria:**
+- Each of the fourteen keys a `strong` or `moderate` claim, is moved to
+  `## Uncited by design` with a reason, or is replaced
+- `## Uncited by history` is empty or gone
+- `validate-ledger.mjs` reports no by-history warnings
+- The claim ceiling from QUIZ-165 is respected, so this does not stack questions
+  onto the few claims that already carry some
 - Domain tests, build and lint pass
 
 ---
@@ -9264,7 +9343,7 @@ point of grouping the bank.
 | QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | No        |
@@ -9276,3 +9355,4 @@ point of grouping the bank.
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
+| QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | No        |

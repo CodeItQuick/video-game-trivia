@@ -2,8 +2,8 @@
 
 - **Area:** `observability`
 - **Banks:** `domain/src/observability_questions/{on_call_developer,service_owner,sre,principal_sre}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-194, the first ticket of E18. All four tiers are in scope, on the
@@ -36,13 +36,13 @@ and any claim drawn from it has to say so.
 | observability-03 | Log-processing tools that depend on unstable logging statements break, so tool authors must select which statements they depend on | moderate | Tools that key on statement text. A tool keying on a stable event id is not exposed this way | [10] | — |
 | observability-04 | Files containing logging statements have higher post-release defect densities than files without them, in 7 of 8 studied releases | moderate | Hadoop and JBoss, 8 releases. Correlational, and the direction is not established. See `-06` | [9] | — |
 | observability-05 | Log-related product and process metrics correlate with post-release defects about as strongly as pre-release defect counts, and add up to 40 percent explanatory power over traditional metrics | moderate | The same two platform systems. Explanatory power over a defect model, not a causal contribution | [9] | — |
-| observability-06 | Removing logging is not a way to improve code quality: developers log where they are concerned, so heavily logged files deserve more inspection rather than fewer logs | moderate | The authors' own reading of `-04` and `-05`. It bounds the inference, it is not a separate measurement | [9] | — |
+| observability-06 | Removing logging is not a way to improve code quality: developers log where they are concerned, so heavily logged files deserve more inspection rather than fewer logs | moderate | The authors' own reading of `-04` and `-05`. It bounds the inference, it is not a separate measurement | [9] | `on_call_developer.ts#6:key` |
 | observability-07 | Logging practice is highly inconsistent in density and log level both across projects and within a single project, while the choice of what context to log is consistent to a fair degree | strong | 28 top open-source projects. Density and level vary; the choice of context does not | [12] | — |
 | observability-08 | Bug reports that contain log messages take longer to resolve than bug reports without them | contested | Apache Java projects. This reverses the original C/C++ finding, so the ecosystem is the boundary and neither direction is settled | [8] | — |
 | observability-09 | A higher proportion of logging-code changes are quality edits, meaning formatting, style and spelling, than are co-changes with the feature the log describes | moderate | Apache Java projects, measured on log-statement diffs | [8] | — |
 | observability-10 | Developers' stated intentions about what they log are frequently not realised in the source code, with code containing no log statements the same developers claimed to have inserted | moderate | One big-data company, interviews plus source analysis. A gap between stated intent and code, not a measure of log quality | [13] | — |
 | observability-11 | Developers weigh a wide range of logging benefits and costs and balance them with ad hoc strategies rather than a stated policy | moderate | 66 developers surveyed and 223 issue reports. What developers weigh, not what is optimal | [14] | — |
-| observability-12 | Exposing users' sensitive information is one of the costs developers name for logging | moderate | Named by developers as a cost. The frequency of actual leaks is not measured here | [14] | — |
+| observability-12 | Exposing users' sensitive information is one of the costs developers name for logging | moderate | Named by developers as a cost. The frequency of actual leaks is not measured here | [14] | `service_owner.ts#8:key` |
 | observability-13 | Defective logging statements stay unreported for a median of about 320 days and are then fixed in a median of about 5 days | moderate | Two large open-source systems. Median unreported time, so the tail is much longer | [11] | — |
 | observability-14 | The developer who fixes a log-related issue is often neither the author of the logging statement nor the owner of the method containing it | moderate | The same two systems. Ownership at the time of the fix, not authorship of the defect | [11] | — |
 | observability-15 | Duplicate logging statements are a code smell, and 83 percent of the problematic instances sit inside cloned code, 17 percent of them in micro-clones that clone detectors miss | moderate | Five large open-source systems, over 4K duplicate statements manually studied | [18] | — |
@@ -53,8 +53,8 @@ and any claim drawn from it has to say so.
 | observability-20 | Where to log is predictable from the surrounding code with high accuracy, which means log placement follows regularities developers do not state | moderate | Two Microsoft systems of 2.5M and 10.4M lines, validated with 54 developers. Predictability is not correctness | [19] | — |
 | observability-21 | Distributed tracing imposes measurable production overhead, with reported throughput reductions of 19 to 80 percent and latency increases up to 175 percent depending on configuration and environment | moderate | OpenTelemetry and Elastic APM on microservice and serverless workloads. The range is across configurations, so no single figure is the cost | [22] | — |
 | observability-22 | The largest single source of distributed tracing overhead is serialising trace data for export, not the act of recording spans | moderate | The same two frameworks. Holds where trace data is exported off-host | [22] | — |
-| observability-23 | Uniform trace sampling does not preserve observability, because traces follow a long-tail distribution and the rare traces that matter are the ones a uniform sample drops | moderate | Traces with a long-tail distribution, which is the common case rather than a guarantee | [25] | — |
-| observability-24 | Trace-level sampling that keeps only anomalous traces discards the normal traces needed for comparison, which span-level sampling avoids while still cutting stored volume by about 81 percent | moderate | Two open-source microservice benchmarks. The 81 percent is those systems, not a constant | [27] | — |
+| observability-23 | Uniform trace sampling does not preserve observability, because traces follow a long-tail distribution and the rare traces that matter are the ones a uniform sample drops | moderate | Traces with a long-tail distribution, which is the common case rather than a guarantee | [25] | `service_owner.ts#5:key` |
+| observability-24 | Trace-level sampling that keeps only anomalous traces discards the normal traces needed for comparison, which span-level sampling avoids while still cutting stored volume by about 81 percent | moderate | Two open-source microservice benchmarks. The 81 percent is those systems, not a constant | [27] | `principal_sre.ts#8:key` |
 | observability-25 | Requiring every component to be instrumented to propagate trace context has measurably slowed the adoption of distributed tracing | moderate | Offered as the motivation for instrumentation-free tracing. Adoption is observed, the causal share is not measured | [26] | — |
 | observability-26 | Large microservice organisations converge on a tracing and analysis pipeline, and the differences between their implementations are trade-offs rather than maturity levels | moderate | Ten companies running large microservice systems. Convergence on a pipeline, not on its contents | [21] | — |
 | observability-27 | Trace analysis in industry is done with visualisation and statistical metrics, while machine learning and data mining techniques are seldom used | moderate | The same ten companies, as of 2021 | [21] | — |
@@ -62,37 +62,37 @@ and any claim drawn from it has to say so.
 | observability-29 | Observability of a distributed system is limited by organisational factors as much as technical ones, and practitioners report needing a strategy with roles and responsibilities rather than more tooling | moderate | 28 semi-structured interviews with practitioners. What they report needing, not a measured effect | [24] | — |
 | observability-30 | There is a discrepancy in how important observability is judged to be between management and developers, which practitioners name as a barrier | moderate | The same interviews. A perception gap, reported by practitioners rather than measured on both sides | [24] | — |
 | observability-31 | Published real-world SLOs rarely promise response times under 10 milliseconds at the 90th percentile or above | moderate | 75 SLOs mined from published web documents. What is published, which need not be what is promised in a contract | [30] | — |
-| observability-32 | Existing cloud SLOs are written to defend against corner cases rather than to describe normal behaviour, which is why they are hard to define and easy to misread | moderate | An argued position at a workshop, not a measurement. Treat the reasoning as the evidence and do not key a number to it | [31] | — |
+| observability-32 | Existing cloud SLOs are written to defend against corner cases rather than to describe normal behaviour, which is why they are hard to define and easy to misread | moderate | An argued position at a workshop, not a measurement. Treat the reasoning as the evidence and do not key a number to it | [31] | `sre.ts#7:key`, `principal_sre.ts#10:key` |
 | observability-33 | Only about 10 percent of proposed cloud quality metrics have been empirically validated, and most evaluate performance efficiency rather than other qualities | strong | 84 studies and 470 metric operationalizations to 2018. A statement about the metrics literature | [32] | — |
 | observability-34 | Research on service level agreements is dominated by academic and controlled settings rather than industrial ones, and concrete metrics for assessing quality of service in them are scarce | strong | 328 primary studies. About where SLA research is done, not about whether SLAs work | [33] | — |
-| observability-35 | High-level user-facing services fail less often than the low-level infrastructure services beneath them, which is attributed to fault tolerance at the higher layer | moderate | Failure reports from users and operators across web, cloud and gaming services. Attribution to fault tolerance is the authors' reading | [34] | — |
+| observability-35 | High-level user-facing services fail less often than the low-level infrastructure services beneath them, which is attributed to fault tolerance at the higher layer | moderate | Failure reports from users and operators across web, cloud and gaming services. Attribution to fault tolerance is the authors' reading | [34] | `principal_sre.ts#2:key` |
 | observability-36 | Few published cloud performance studies follow established methodological principles for reproducible measurement | strong | Top cloud conferences and journals, 2012 to 2017, against eight named principles | [35] | — |
 | observability-37 | Clinician acceptance of a decision-support alert falls by about 30 percent for each additional alert received in the same encounter, and by about 10 percent for each five-percentage-point rise in repeated alerts | strong | 112 ambulatory primary care clinicians over 3.5 years, in clinical decision support. **Not measured on a software paging rota**, and `-66` says why that gap matters | [1] | — |
 | observability-38 | Repeated alerts for the same subject, rather than time-based desensitisation, are what measurably reduce alert acceptance | moderate | The same clinical cohort. Repetition rather than elapsed time is what the study isolates | [1] | — |
-| observability-39 | Alert fatigue is not binary but a continuum, and it arises from alert design and organisational norms as much as from alert volume | strong | A scoping review of 32 publications on clinical alarm fatigue. Healthcare settings only | [5] | — |
+| observability-39 | Alert fatigue is not binary but a continuum, and it arises from alert design and organisational norms as much as from alert volume | strong | A scoping review of 32 publications on clinical alarm fatigue. Healthcare settings only | [5] | `on_call_developer.ts#8:key` |
 | observability-40 | Alert fatigue is poorly operationalised as a measure: reviews find no consistent definition and most studies report only quantity, override rate and acceptance rate | strong | A systematic review of 22 systematic reviews in clinical decision support. About how alert fatigue is measured, not about its size | [6] | — |
 | observability-41 | Alert fatigue is documented as a cause of missed critical signals and of analyst burnout in security operations centres | strong | Security operations centres. A different alert economy from an application on-call rota, though closer to it than the clinical setting | [4] | — |
 | observability-42 | Troubleshooting guides are widely used by on-call engineers and measurably reduce mitigation effort, while being commonly incomplete and unstructured | moderate | Over 4K troubleshooting guides mapped to incidents at Microsoft, with feedback from 400 on-call engineers | [3] | — |
 | observability-43 | Prescriptive hours-of-work limits reduce on-call fatigue but can raise workload elsewhere, so a limit alone may not reduce overall risk | moderate | On-call work across occupations, from a systematic review of 17 studies. Hours limits, not paging volume | [2] | — |
 | observability-44 | Very little research exists on fatigue-management strategies for on-call workers beyond hours limits, with training, education and protected naps the practices that have any supporting evidence | strong | The same review. A statement about the evidence base, and the strongest reason to bound `-37` to `-41` | [2] | — |
-| observability-45 | Query time in a monitoring store rises with the cardinality of the data and the number of measurements, which forces teams to keep fewer metrics at lower frequency to hold access times acceptable | moderate | Large-scale network monitoring in 2012. The mechanism holds; the absolute limits are that era's hardware | [36] | — |
+| observability-45 | Query time in a monitoring store rises with the cardinality of the data and the number of measurements, which forces teams to keep fewer metrics at lower frequency to hold access times acceptable | moderate | Large-scale network monitoring in 2012. The mechanism holds; the absolute limits are that era's hardware | [36] | `service_owner.ts#1:key` |
 | observability-46 | Delta-of-delta timestamp encoding with XOR-compressed floats cuts monitoring time-series storage by about ten times, which is what makes holding the recent window in memory affordable | strong | Facebook's production monitoring workload. Ten times is that workload against its own prior encoding, not a general constant | [37][38] | — |
 | observability-47 | Users of monitoring systems place little weight on individual data points and much more on aggregate analysis, and recent points are worth far more than old ones for diagnosing an ongoing problem | moderate | Users of one production monitoring system. A statement about how monitoring data is read, not about all time series | [37] | — |
 | observability-48 | A monitoring store can deliberately trade the loss of small amounts of data on the write path for staying available to writes and reads during failures | moderate | A deliberate design choice in one system, which is available only where the recent window matters more than completeness | [37] | — |
 | observability-49 | Application monitoring data is far more repetitive than the finance and meteorology benchmarks that compression algorithms are evaluated on, so published compression results do not transfer to it unchanged | moderate | A large-scale application monitoring dataset against finance and meteorology benchmarks | [40] | — |
 | observability-50 | Selecting a compressor per block from the statistical profile of that block beats any single algorithm on monitoring data, at negligible overhead | moderate | The same dataset. Near-optimal within 2 percent there, not everywhere | [40] | — |
 | observability-51 | General-purpose compression would shrink time-series data effectively but imposes computational overhead that a time-series system cannot absorb at ingest rate | moderate | Time-series ingest paths. The overhead is a problem at ingest rate, not for archived data | [38][39] | — |
-| observability-52 | Monitoring signals can be treated as sampled time series, which means sampling theory bounds how much of a collection interval is wasted effort | moderate | Datacenter network measurement systems. Savings are shown to be possible, not realised in production | [41] | — |
+| observability-52 | Monitoring signals can be treated as sampled time series, which means sampling theory bounds how much of a collection interval is wasted effort | moderate | Datacenter network measurement systems. Savings are shown to be possible, not realised in production | [41] | `principal_sre.ts#4:key` |
 | observability-53 | Time-series databases degrade once the number of distinct metrics becomes massive, and again on queries that span many metrics at once | moderate | Massive active metric counts and multi-metric queries. Both systems are their authors' own, so the comparison is not independent | [42][44] | — |
 | observability-54 | Rule queries over telemetry are expensive because of raw ingestion, repeated computation and storage together, not because of any one of the three | moderate | Prometheus-style rule queries. A demonstration rather than a production evaluation | [43] | — |
 | observability-55 | Failures cascade through a system into major outages, and engineers commonly do not learn the scaling limits of the systems they support until those limits are exceeded | moderate | 30 incidents, fifteen from interviews and fifteen from public reports | [45] | — |
-| observability-56 | A production incident rarely has one root cause, and labelling it with a single one is error-prone and loses the contributing factors that actually produced it | strong | Over 2000 incidents across 450+ Azure services, with 30 incidents corroborating. About contributing factors, not about blame | [46][45] | — |
+| observability-56 | A production incident rarely has one root cause, and labelling it with a single one is error-prone and loses the contributing factors that actually produced it | strong | Over 2000 incidents across 450+ Azure services, with 30 incidents corroborating. About contributing factors, not about blame | [46][45] | `service_owner.ts#7:key`, `sre.ts#4:key` |
 | observability-57 | Ad hoc root-cause taxonomies do not reflect the range of contributing factors found in production incidents | moderate | The same Azure corpus. Ad hoc taxonomies specifically, not all taxonomies | [46] | — |
 | observability-58 | Action items proposed after a postmortem mostly aim at performance efficiency and reliability, and are scoped narrowly to the incident that produced them rather than to the class of failure | moderate | 359 action items from 75 public incident reports. What is proposed, not what is done: see `-59` | [47] | — |
 | observability-59 | Learning from failure is informal, ad hoc and inconsistently integrated into the development lifecycle even where failure is catastrophic, and recurring failures persist where no structured process exists | moderate | 10 interviews at a national space research centre plus 5 at other high-reliability organisations. Small, and deliberately at the reliable end | [48] | — |
-| observability-60 | Turning what was learned from a failure into an actual reliability improvement is not straightforward, and an established postmortem process does not by itself achieve it | moderate | Preliminary findings from 13 incident reports and 7 interviews. Directionally consistent with `-59`, and thinner | [49] | — |
+| observability-60 | Turning what was learned from a failure into an actual reliability improvement is not straightforward, and an established postmortem process does not by itself achieve it | moderate | Preliminary findings from 13 incident reports and 7 interviews. Directionally consistent with `-59`, and thinner | [49] | `principal_sre.ts#6:key` |
 | observability-61 | Root-cause analysis from logs and traces is laborious and error-prone for on-call engineers, which is why it is the incident-management step most targeted for automation | moderate | Cloud incidents at Microsoft. The motivation for automating RCA, so it is stated by people building the automation | [50] | — |
-| observability-62 | High-severity incidents in a large cloud service are prolonged by gaps in the detection and mitigation process rather than by the fault alone | moderate | Hundreds of high-severity incidents in Microsoft Teams. One service, one company | [51] | — |
+| observability-62 | High-severity incidents in a large cloud service are prolonged by gaps in the detection and mitigation process rather than by the fault alone | moderate | Hundreds of high-severity incidents in Microsoft Teams. One service, one company | [51] | `sre.ts#8:key` |
 | observability-63 | Real-world software misconfigurations fall into four root-cause classes: constraint violation, resource unavailability, component integration error, and misinterpretation of configuration semantics | moderate | 772 real-world misconfiguration issues. A classification, not a frequency ranking | [52] | — |
 | observability-64 | What a postmortem records about people, as designers, operators and responders, is a substantial part of what is learned about the reliability of a system | moderate | 89 failures documented in 70 incident reports, analysed qualitatively | [53] | — |
 | observability-65 | Manual labelling of only the most severe incidents gives a skewed picture of fault patterns, and labelling at full volume reveals trends the severe-only sample misses | moderate | Over 10,000 incidents across 30+ cloud services at one provider, deployed for six months | [54] | — |
@@ -106,6 +106,7 @@ and any claim drawn from it has to say so.
 | 1 | 2026-09-08 | L1 | 4 | 44 claims, ungraded; 35 sources |
 | 2 | 2026-09-08 | L2 | 2 | all 44 graded; 21 claims added for the two categories pass 1 left unqueried; 19 sources |
 | 3 | 2026-09-08 | L3 | 1 | all 66 keyable claims bounded; 2 claims added and 5 sources, both about the gap under `-37` to `-41` |
+| 4 | 2026-09-08 | L4 | 0 | mapping pass; 14 questions keyed, 12 uncited by design, 14 uncited by history |
 
 ### Queries already run
 
@@ -170,6 +171,53 @@ in a person. `-56` already contradicts the last of those.
 runs. Expect the definitional majority that `frontend`, `security` and
 `system_design` each recorded: what a span is, what a histogram is, what a health
 check returns.
+
+## Uncited by design
+
+Twelve of the forty. Each asks what a thing is, and a definition has no empirical
+claim behind it. Vocabulary is the honest exception the rung allows, and these
+are it.
+
+- `on_call_developer.ts#1` — monitoring against observability is the distinction the bank opens with, and it is a definition rather than a finding
+- `on_call_developer.ts#5` — what a trace is, which is vocabulary
+- `on_call_developer.ts#7` — what a counter measures, which is vocabulary
+- `on_call_developer.ts#9` — what a correlation id is for, which is vocabulary
+- `service_owner.ts#2` — the difference between an SLI and an SLO, which is vocabulary
+- `service_owner.ts#4` — what an error budget gives a team, which is vocabulary
+- `service_owner.ts#6` — what a histogram does that a gauge cannot, which is vocabulary
+- `sre.ts#1` — the four golden signals are a named list, not a finding
+- `sre.ts#2` — tail amplification under fan-out is arithmetic, not an empirical result
+- `sre.ts#5` — what an exemplar links a metric to, which is vocabulary
+- `sre.ts#10` — clock skew between two hosts is a distributed-systems fact, not a practice finding
+- `principal_sre.ts#1` — observability as a control-theory property of a system is the definition, not a finding
+
+## Uncited by history
+
+Fourteen of the forty, and these are **debt rather than design**. Each asserts
+something checkable that no claim in this ledger supports, and each was authored
+for QUIZ-127 before this ledger existed. They are listed here rather than above
+because `## Uncited by design` is not a parking space for questions that predate
+the evidence, and because the founding forty are the oldest and most-drawn in the
+bank.
+
+`validate-ledger.mjs` warns about each of them at L4, and those warnings are
+correct. They clear as the rounds rewrite each question against a claim, tracked
+by QUIZ-208.
+
+- `on_call_developer.ts#2` — what a bare "Error processing request" line is missing
+- `on_call_developer.ts#3` — why structured logs beat free-form strings
+- `on_call_developer.ts#4` — what an average response time hides
+- `on_call_developer.ts#10` — what a process-liveness health check cannot tell you
+- `service_owner.ts#3` — why a CPU threshold is the wrong thing to alert on
+- `service_owner.ts#9` — what to do with a forty-panel dashboard
+- `service_owner.ts#10` — the point of instrumenting before there is a problem
+- `sre.ts#3` — what burn-rate alerting improves on a simple threshold
+- `sre.ts#6` — why log volume outgrows traffic after a release
+- `sre.ts#9` — the argument for structured events over metrics plus logs
+- `principal_sre.ts#3` — how adding a health check can make an outage worse
+- `principal_sre.ts#5` — what chaos engineering addresses that testing does not
+- `principal_sre.ts#7` — when a dashboard is the wrong artefact
+- `principal_sre.ts#9` — the danger in an SLO that is always comfortably met
 
 ## Sources
 

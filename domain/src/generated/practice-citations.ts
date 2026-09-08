@@ -2,7 +2,7 @@
 // Produced by scripts/generate-citations.mjs from docs/research/practice/.
 // To change a claim, a grade or a source, edit the ledger and regenerate:
 //     npm run generate:citations
-// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, dsa
+// Areas included: software_testing, security, system_design, agile, devops, code_quality, frontend, dsa, observability
 
 export type EvidenceGrade =
     | 'strong'
@@ -7963,19 +7963,19 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
     ],
     "What does that tell you?": [
         {
-            "area": "system_design",
-            "claimId": "system_design-84",
-            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "area": "observability",
+            "claimId": "observability-60",
+            "claim": "Turning what was learned from a failure into an actual reliability improvement is not straightforward, and an established postmortem process does not by itself achieve it",
             "grade": "moderate",
-            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "boundary": "Preliminary findings from 13 incident reports and 7 interviews. Directionally consistent with `-59`, and thinner",
             "role": "key",
             "sources": [
                 {
-                    "n": 70,
-                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
-                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
-                    "authors": "A. Ilyushkin et al.",
-                    "year": 2018
+                    "n": 49,
+                    "title": "Learning From Lessons Learned: Preliminary Findings From a Study of Learning From Failure",
+                    "url": "https://consensus.app/papers/details/b9f2d0314c935446b651b182fee6e6b7/",
+                    "authors": "Sillito et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -8499,6 +8499,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does the disagreement usually reveal?": [
+        {
+            "area": "observability",
+            "claimId": "observability-32",
+            "claim": "Existing cloud SLOs are written to defend against corner cases rather than to describe normal behaviour, which is why they are hard to define and easy to misread",
+            "grade": "moderate",
+            "boundary": "An argued position at a workshop, not a measurement. Treat the reasoning as the evidence and do not key a number to it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Nines are Not Enough: Meaningful Metrics for Clouds",
+                    "url": "https://consensus.app/papers/details/bd0f9b94bd94536c828bd9b8504eb07c/",
+                    "authors": "Mogul et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -11616,6 +11635,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What have you done?": [
+        {
+            "area": "observability",
+            "claimId": "observability-45",
+            "claim": "Query time in a monitoring store rises with the cardinality of the data and the number of measurements, which forces teams to keep fewer metrics at lower frequency to hold access times acceptable",
+            "grade": "moderate",
+            "boundary": "Large-scale network monitoring in 2012. The mechanism holds; the absolute limits are that era's hardware",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "tsdb: A Compressed Database for Time Series",
+                    "url": "https://consensus.app/papers/details/5d5f5007bdc55c29a7e3b54f8d01050b/",
+                    "authors": "Deri et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What have you found?": [
         {
             "area": "system_design",
@@ -12661,6 +12699,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the disciplined way to cut it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-52",
+            "claim": "Monitoring signals can be treated as sampled time series, which means sampling theory bounds how much of a collection interval is wasted effort",
+            "grade": "moderate",
+            "boundary": "Datacenter network measurement systems. Savings are shown to be possible, not realised in production",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Towards a Cost vs. Quality Sweet Spot for Monitoring Networks",
+                    "url": "https://consensus.app/papers/details/9664ee6ba732508298d7289add93e4da/",
+                    "authors": "Yaseen et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What is the dominant term now?": [
         {
             "area": "system_design",
@@ -12778,6 +12835,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop",
                     "authors": "S. Di Meglio et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What is the first thing to establish?": [
+        {
+            "area": "observability",
+            "claimId": "observability-35",
+            "claim": "High-level user-facing services fail less often than the low-level infrastructure services beneath them, which is attributed to fault tolerance at the higher layer",
+            "grade": "moderate",
+            "boundary": "Failure reports from users and operators across web, cloud and gaming services. Attribution to fault tolerance is the authors' reading",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Cloud Uptime Archive: Open-Access Availability Data of Web, Cloud, and Gaming Services",
+                    "url": "https://consensus.app/papers/details/22545ac91a67509dadd18b39ef109ee2/",
+                    "authors": "Talluri et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -13153,6 +13229,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the most useful action item?": [
+        {
+            "area": "observability",
+            "claimId": "observability-62",
+            "claim": "High-severity incidents in a large cloud service are prolonged by gaps in the detection and mitigation process rather than by the fault alone",
+            "grade": "moderate",
+            "boundary": "Hundreds of high-severity incidents in Microsoft Teams. One service, one company",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "How to fight production incidents?: an empirical study on a large-scale cloud service",
+                    "url": "https://consensus.app/papers/details/d9ac79d221f35dd496e9990d7df5e25b/",
+                    "authors": "Ghosh et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What is the practical response?": [
         {
             "area": "system_design",
@@ -13181,6 +13276,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
                     "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
                     "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the problem with that finding?": [
+        {
+            "area": "observability",
+            "claimId": "observability-56",
+            "claim": "A production incident rarely has one root cause, and labelling it with a single one is error-prone and loses the contributing factors that actually produced it",
+            "grade": "strong",
+            "boundary": "Over 2000 incidents across 450+ Azure services, with 30 incidents corroborating. About contributing factors, not about blame",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
+                    "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
+                    "authors": "Dogga et al.",
+                    "year": null
+                },
+                {
+                    "n": 45,
+                    "title": "Failures and Fixes: A Study of Software System Incident Response",
+                    "url": "https://consensus.app/papers/details/56c33e60d1f353298e80685634970bf8/",
+                    "authors": "Sillito et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What is the problem, and the usual answer?": [
+        {
+            "area": "observability",
+            "claimId": "observability-23",
+            "claim": "Uniform trace sampling does not preserve observability, because traces follow a long-tail distribution and the rare traces that matter are the ones a uniform sample drops",
+            "grade": "moderate",
+            "boundary": "Traces with a long-tail distribution, which is the common case rather than a guarantee",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "STEAM: Observability-Preserving Trace Sampling",
+                    "url": "https://consensus.app/papers/details/717a3ddfe4095a16a9138879259fd6cb/",
+                    "authors": "He et al.",
                     "year": 2023
                 }
             ]
@@ -13354,33 +13494,45 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
     ],
     "What is the right response?": [
         {
-            "area": "software_testing",
-            "claimId": "software_testing-24",
-            "claim": "Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns",
+            "area": "observability",
+            "claimId": "observability-06",
+            "claim": "Removing logging is not a way to improve code quality: developers log where they are concerned, so heavily logged files deserve more inspection rather than fewer logs",
             "grade": "moderate",
-            "boundary": "Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact",
+            "boundary": "The authors' own reading of `-04` and `-05`. It bounds the inference, it is not a separate measurement",
             "role": "key",
             "sources": [
                 {
-                    "n": 30,
-                    "title": "Test smells 20 years later: detectability, validity, and reliability",
-                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
-                    "authors": "Annibale Panichella et al.",
-                    "year": 2022
+                    "n": 9,
+                    "title": "Studying the relationship between logging characteristics and the code quality of platform software",
+                    "url": "https://consensus.app/papers/details/4b6795ba0739522fbd7402fb7b7be832/",
+                    "authors": "Shang et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What is the risk of closing it there?": [
+        {
+            "area": "observability",
+            "claimId": "observability-56",
+            "claim": "A production incident rarely has one root cause, and labelling it with a single one is error-prone and loses the contributing factors that actually produced it",
+            "grade": "strong",
+            "boundary": "Over 2000 incidents across 450+ Azure services, with 30 incidents corroborating. About contributing factors, not about blame",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
+                    "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
+                    "authors": "Dogga et al.",
+                    "year": null
                 },
                 {
-                    "n": 31,
-                    "title": "The secret life of test smells - an empirical study on test smell evolution and maintenance",
-                    "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
-                    "authors": "Dong Jae Kim et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 101,
-                    "title": "Machine learning-based test smell detection",
-                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
-                    "authors": "Valeria Pontillo et al.",
-                    "year": 2022
+                    "n": 45,
+                    "title": "Failures and Fixes: A Study of Software System Incident Response",
+                    "url": "https://consensus.app/papers/details/56c33e60d1f353298e80685634970bf8/",
+                    "authors": "Sillito et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -13558,6 +13710,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
                     "authors": "Gregory Gay et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the structural answer?": [
+        {
+            "area": "observability",
+            "claimId": "observability-24",
+            "claim": "Trace-level sampling that keeps only anomalous traces discards the normal traces needed for comparison, which span-level sampling avoids while still cutting stored volume by about 81 percent",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice benchmarks. The 81 percent is those systems, not a constant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Trace Sampling 2.0: Code Knowledge Enhanced Span-level Sampling for Distributed Tracing",
+                    "url": "https://consensus.app/papers/details/327e401b6ff157ea8a3d14049ffecb57/",
+                    "authors": "Wu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -16107,6 +16278,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
                     "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
                     "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should happen to it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-39",
+            "claim": "Alert fatigue is not binary but a continuum, and it arises from alert design and organisational norms as much as from alert volume",
+            "grade": "strong",
+            "boundary": "A scoping review of 32 publications on clinical alarm fatigue. Healthcare settings only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Alarm fatigue in healthcare: a scoping review of definitions, influencing factors, and mitigation strategies",
+                    "url": "https://consensus.app/papers/details/6122c198df3c516cb974818bd01bae2b/",
+                    "authors": "Michels et al.",
                     "year": 2025
                 }
             ]
@@ -22035,6 +22225,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why is \"availability\" a poor SLI on its own for a modern service?": [
+        {
+            "area": "observability",
+            "claimId": "observability-32",
+            "claim": "Existing cloud SLOs are written to defend against corner cases rather than to describe normal behaviour, which is why they are hard to define and easy to misread",
+            "grade": "moderate",
+            "boundary": "An argued position at a workshop, not a measurement. Treat the reasoning as the evidence and do not key a number to it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Nines are Not Enough: Meaningful Metrics for Clouds",
+                    "url": "https://consensus.app/papers/details/bd0f9b94bd94536c828bd9b8504eb07c/",
+                    "authors": "Mogul et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Why is naming the person costly?": [
         {
             "area": "devops",
@@ -22159,6 +22368,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
                     "authors": "A. Fekete et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "Why should logs never contain credentials or tokens?": [
+        {
+            "area": "observability",
+            "claimId": "observability-12",
+            "claim": "Exposing users' sensitive information is one of the costs developers name for logging",
+            "grade": "moderate",
+            "boundary": "Named by developers as a cost. The frequency of actual leaks is not measured here",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "A Qualitative Study of the Benefits and Costs of Logging From Developers' Perspectives",
+                    "url": "https://consensus.app/papers/details/4b383dbaca3c5fa69f4863c1b067b43e/",
+                    "authors": "Li et al.",
+                    "year": 2020
                 }
             ]
         }
