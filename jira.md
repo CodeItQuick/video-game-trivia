@@ -36,6 +36,7 @@
 | E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between |
 | E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
+| E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400 |
 
 ---
 
@@ -1207,6 +1208,56 @@ legend.
 - Dashed borders carry one meaning across the track
 - The other state is distinguishable without relying on colour alone
 - The meaning is written next to the token or the rule that defines it
+
+---
+### QUIZ-207 · Write the bank-conversion skill before a third bank is converted
+**Type:** Tech Debt | **Priority:** P1
+
+**Discovered by:** a grilling session on 2026-09-08, which found E18 blocking on a skill that no ticket owned
+
+Converting a flat bank to categories has been done twice: Testing in E15 and E16,
+architecture in E17. E17 alone took six sittings. Neither run left a skill, and
+`.claude/skills/` holds nothing that covers it. `keying-a-bank-to-its-ledger` is
+the evidence half and stops short of the categories half.
+
+**The obligation exists in two places and neither is the backlog.** `NOW.md`
+carries it on the radar, and the E18 epic body asserts it as a rule. `NOW.md`'s
+own rule says a radar entry with a trigger belongs in `jira.md`, and this one has
+a trigger: the third conversion. A deliverable held only in prose is one that
+gets skipped under the pressure of a live epic, which is how it survived E17.
+
+**What the skill owes, taken from what the two runs actually needed:**
+
+- Drawing the lines. Both `CONTEXT.md` tests: name the entry rung and the top
+  rung, and reject a line named after a tool, a signal type or a product.
+- The order. Ledger first when the area has none, retag first when it has one,
+  because `claim-budget.mjs` needs both halves before it reports anything.
+- The guard rule. A guard ships before the growth when it is already true and
+  inside the change when it is not. QUIZ-166 sprang this trap on E16 and QUIZ-179
+  avoided it on E17.
+- The picker in two sittings. Declaring categories with `topicsPickable` off
+  fails the QUIZ-162 server test, which is why `UNDER_CONVERSION` exists in
+  `server/tests/drafted-topics.test.js`. An empty list is its resting state.
+- The round size. E16 measured about 70 questions over 24 cells in one sitting,
+  which is what sets a round rather than a target divided by a guess.
+
+Use `writing-process-skills`. This is the third repeat, which is the bar the
+project's stated goal sets for extracting one.
+
+**This is not the conversion.** The skill is the deliverable, and no bank is
+converted in this ticket.
+
+**Value alone:** the next conversion is executed rather than re-derived. This
+planning session had to read QUIZ-178 and QUIZ-187 back to recover the sequence,
+which is the cost the skill removes.
+
+**Acceptance Criteria:**
+- A skill exists in `.claude/skills/` covering the conversion end to end
+- It carries both line tests from `CONTEXT.md` and names the tool-decomposition trap
+- It states the two orders and which starting state chooses each
+- It carries the guard rule, the `UNDER_CONVERSION` two-sitting shape, and the measured round size
+- `NOW.md` cites this id instead of describing the obligation
+- No bank is converted by this ticket
 
 ---
 
@@ -8149,6 +8200,716 @@ point of grouping the bank.
 
 ---
 
+## E18 — Observability Bank Depth
+
+E16 took Software Testing from 121 questions to 400. E17 ran the same arc on
+architecture and finished on 2026-09-08. This epic runs it a third time, on
+`domain/src/observability_questions/`.
+
+Observability starts behind both of them, and every ticket here carries that
+difference:
+
+| | Testing at the start of E16 | Architecture at the start of E17 | Observability today |
+|---|---|---|---|
+| Questions | 121 | 40 | 40 |
+| Tiers | level | 10/10/10/10 | 10/10/10/10 |
+| Categories | six, picker on | none, picker off | none, picker off |
+| Ledger maturity | L4, ten passes | L2, two passes | **none** |
+| Keyable claims | 57 | 46 | **0** |
+| Citations enabled | yes | yes | **no** |
+
+The tier order is on-call developer, service owner, SRE, principal SRE, which is
+the order `ObservabilityQuestioner` passes to `TieredQuestioner` as easy, medium,
+hard, extreme. The file names are the rung names, so no correction of the kind
+QUIZ-179 needed applies here.
+
+**This epic is a third bank conversion, and `NOW.md` forbids starting one without
+a skill.** Converting a bank to categories has now been done twice, on Testing
+and on architecture, and the six sittings E17 took are undocumented. `NOW.md`
+also names Security as the next conversion, because Security has an L2 ledger and
+observability has none. **QUIZ-207 owns that skill**, and E18 does not start
+until it is written. E18 is the epic after Security rather than instead of it.
+
+**The tooling is generic and E18 owes none of it.** `validate-ledger.mjs`,
+`claim-budget.mjs --target` and `short-form-stats.mjs` all take an area and work
+on any of them. What E18 owes is the area work: a vocabulary, a ledger from
+nothing, folklore, and 360 questions.
+
+**400 is fixed. The number of categories is what gives.** Decided 2026-09-08, on
+the same reasoning E17 recorded: a shortfall in the evidence is answered with
+another research pass and never with a smaller bank.
+
+E17 could write that rule unconditionally, because its ledger already held 46
+keyable claims and the epic was buying 34 more at a rate it had measured. E18 has
+none, and it asserts that about 80 are out there without one pass having been
+run. Observability is worse placed than architecture for this: incident response,
+alert fatigue and on-call load are studied, and structured logging and span
+sampling are mostly vendor writing, which grades `folklore` and buys no budget.
+
+**So the epic carries an exit.** QUIZ-194 reports the measured claims-per-pass
+rate and its estimate of the total keyable supply. **The exit fires on the gate
+and never on the aim**, so a supply that reaches 84 and not 96 is a research
+problem rather than a scope one.
+
+**Three rungs, in order, and the fold is the last.**
+
+1. **Another research pass.** The default answer, and the only one E17 had.
+2. **Declare facets.** `validate-ledger.mjs:316` lets a claim past the ceiling of
+   five when it declares its facets in `## Claim ceilings`, so the ceiling is a
+   default with a written escape rather than a wall. A claim that genuinely holds
+   more than one finding may carry more than five questions, provided it says
+   which findings and where. This is not a licence to stack costumes on a single
+   claim, and QUIZ-165 exists because that is the failure it invites.
+3. **The fold.** Only if the estimate still falls short of 84, the bank drops to
+   **five categories**, where the gate is 80 claims and the aim is 96. The fold is named in advance so that it is a decision already taken
+rather than a fresh design under pressure: Cardinality & Cost merges into
+Instrumentation & Signal Design, because what a signal costs is a consequence of
+what somebody chose to emit. 400 does not move either way.
+
+---
+
+### The vocabulary
+
+Six categories, which is Testing's number and 24 cells. Each one passes the
+entry-rung and top-rung test in `CONTEXT.md`: a category is a good line when you
+can name its entry-tier question and its top-tier question.
+
+| Category | Entry rung | Top rung | Today |
+|---|---|---|---|
+| Instrumentation & Signal Design | what is missing from this log line? | observability is a property the code decides, not one the platform sells | ~10 |
+| Cardinality & Cost | which costs more to keep, a counter or a line per request? | what a retention and sampling budget decides you can still ask | ~5 |
+| Debuggability & Unknown Unknowns | one slow request and one trace: where do you look? | what a system must emit for a question nobody anticipated | ~8 |
+| SLOs & Error Budgets | what an objective states | four nines is capped by the dependencies | ~8 |
+| Alerting & On-Call Load | why the alert names the symptom | the page load a rota can carry | ~7 |
+| Incident Response & Debugging | the first move during an outage | a review that changes the system, not the person | ~4 |
+
+The counts are the bank's current first tags folded in. Logging, Instrumentation,
+Security and the two Fundamentals and Concepts questions go to Signal Design;
+Tracing, Latency and Dashboards to Debuggability; Health Checks to Alerting; the
+Cost and Cardinality questions to Cardinality & Cost; and the rest of Metrics
+splits between Signal Design and Debuggability by what each stem asks.
+
+**The three pillars were considered and rejected, which is the whole of this
+vocabulary's argument.** Logs, Metrics and Traces is the obvious cut, it is the
+vocabulary practitioners use, and it fails here for two reasons.
+
+The first is that the bank already disputes it. `on_call_developer.ts` opens by
+keying that monitoring watches known failure modes and observability asks new
+questions of the data, and `principal_sre.ts` opens by keying observability as a
+property of the system rather than of the tooling. Logs, metrics and traces is a
+decomposition by tool output. A picker built on it would offer a player the exact
+split the bank's own top rung teaches them to distrust.
+
+The second is the evidence supply. The studied material in this subject is
+incident response, alert fatigue, on-call load and SLO practice. The pillars
+would have concentrated all of that in two categories and left three built on
+vendor writing, so the three thinnest categories would have been the three most
+likely to force the fold. Cutting by the question asked spreads the thin material
+instead of stacking it.
+
+**"Tooling & Platforms" was also rejected.** It has no top rung that is not a
+vendor question, and the banks are licensed to vendors.
+
+Questions keep the two-tag convention: the category first, then one free
+descriptive tag. `claim-budget.mjs` reads the first tag, and the mastery map
+reads the array.
+
+### The grid
+
+The category-by-tier grid is what round 1 authors against, and it cannot be drawn
+until the retag lands. QUIZ-192 measures it and records it in that ticket.
+
+The shape to expect is E17's: the bank was authored one tier at a time, so a
+theme that only occurs to a principal SRE sits entirely in `principal_sre.ts`.
+Five of the seven SLO questions are in the top two tiers today, and three of the
+four Incident Response questions are above the entry rung.
+
+**An empty cell is a missing question and not a wrong boundary.** `poolToDrawFrom`
+skips an empty tier rather than failing, and a role-track sitting draws uniformly
+across the stocked tiers, so a category with two empty tiers quietly changes
+which rungs a player is rated on. `CONTEXT.md` forbids that: choosing a category
+narrows what a sitting is about and never how hard it is.
+
+### When a guard ships
+
+**A guard ships before the growth when it is already true, and inside the change
+when it is not.** The tiers are level at 10/10/10/10, so QUIZ-193 files the
+balance and floor guards ahead of the authoring. No-empty-cell is false today and
+stays false until round 1, so it ships inside QUIZ-201. QUIZ-171 records the four
+E16 authoring tickets that had to be re-sliced after QUIZ-166 shipped a guard
+three of them could not satisfy.
+
+### The claim budget, and why the research is four tickets
+
+400 over six categories is about 67 each. The flag is questions a category and
+not questions a bank, which is why E17 passed 80 for its five.
+
+**There are two numbers, and they do different jobs.**
+
+| | Flag | Claims a category | Bank total | Job |
+|---|---|---|---|---|
+| The gate | `--target 67` | 14 | 84 | QUIZ-199 cannot pass below it |
+| The aim | `--target 80` | 16 | 96 | what a pass is trying to reach |
+
+The gate is the floor and it has no headroom in it. `claim-budget.mjs` computes
+`ceil(target / 5)`, so 14 claims is 70 slots for 67 questions, and six categories
+at 14 is 400 questions over 84 claims at 4.76 each against a ceiling of five.
+That is Testing's margin with a little more room. E16 shipped 400 on 79 keyable
+claims at 5.06, and `software_testing-34` warns permanently because of it.
+
+The aim asks the script for a bank a fifth larger than the one being built. The
+extra twelve claims are what give the authoring a choice about *which* claim a
+question keys. At the gate alone, rounds 4 and 5 write to whichever claims still
+have a slot rather than to whichever claim the question is about.
+
+E18 has neither number today. There are no claims at all.
+
+The opening passes are the cheap ones and the late passes are not. The system
+design ledger reached 46 keyable claims in two passes; E16's passes 8, 9 and 10
+took it from 57 keyable to 79, which is about seven a pass. Eighty claims is
+therefore roughly two opening passes and five later ones, which is why the
+research is four tickets and not one.
+
+**Folklore buys no budget.** `folklore` and `contested` claims may never be keyed.
+QUIZ-197 buys distractors, which 360 new questions badly need, and buys nothing
+else.
+
+**The aim is 16 a category and the gate is 14.** Advice with no number attached
+loses to a criterion that has one, which is how Testing reached 400 on 79 keyable
+claims at 5.06 each and left `software_testing-34` warning on purpose. Both
+numbers are in the budget table above, and QUIZ-199 carries both.
+
+### The rounds
+
+Five rounds of about 72, over 24 cells. E16 measured about 70 questions in a
+sitting across 24 cells, which is 2.9 a cell, and this holds that rate at 3.0.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3.0 |
+| Round 2 | ~184 | ~46 | ~3.0 |
+| Round 3 | ~256 | ~64 | ~3.0 |
+| Round 4 | ~328 | ~82 | ~3.0 |
+| Round 5 | 400 | 100 | ~3.0 |
+
+Authoring is sliced by round, never by tier and never by category. A per-tier
+ticket leaves QUIZ-193 red until the last one lands. A per-category ticket writes
+67 questions onto fourteen claims in one sitting, which is the stacking defect
+QUIZ-165 exists to prevent.
+
+The defect that decides the round size is the one no gate catches. QUIZ-171
+shipped a keyed answer in the wrong option, and only a hand read of every option
+against its stem found it. That read scales with the round.
+
+**400 becomes three banks and not twelve.** QUIZ-155 ties the completion ceiling
+to the bank total, so Testing and architecture at 400 already fail to compare
+with Databases at 40. A third deep bank does not fix QUIZ-155, and it does remove
+the reading that depth is a Testing-shaped accident.
+
+**The tickets below are in dependency order, not id order.**
+
+---
+
+### QUIZ-194 · Open an observability evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1
+
+**Discovered by:** planning E18 on 2026-09-08, finding no `observability.md` in `docs/research/practice/`
+
+**This is the opening ticket, which is where E18 departs from E17.** E17 retagged
+first, because system design already had an L2 ledger and `claim-budget.mjs` had
+something to report on the day the retag landed. Observability has no ledger, so
+the budget script cannot run at all and a retag would aim nothing. The six
+candidate lines in the epic body are enough to aim these passes on their own,
+and they were drawn by the `CONTEXT.md` rung test rather than by any budget.
+
+There are nine ledgers in `docs/research/practice/` and observability is not one
+of them. Every question in the bank is an assertion nobody has checked, which is
+the state QUIZ-092 and QUIZ-094 found Security and system design in.
+
+Open `docs/research/practice/observability.md` and take it to L2, following
+`keying-a-bank-to-its-ledger` and the grading rungs in the practice README. Two
+passes are expected, aimed one per category pair rather than at the area as a
+whole, because "observability" as a query returns vendor material.
+
+The subject has more measured literature than architecture and less than testing.
+Incident response, alert fatigue and on-call load are studied; the signal
+definitions are largely definitional. **Expect the split the E17 ledger drew**:
+what a thing is has no literature, and what happens when teams adopt it does.
+
+**This ticket also reports the ceiling, which no other ledger ticket has had to
+do.** Two passes are enough to measure a rate, and the epic's exit condition
+depends on it. Record the claims each pass returned, the keyable share of them,
+and an honest estimate of the total keyable supply for the area. An estimate
+below 84 folds Cardinality & Cost into Instrumentation & Signal Design and
+takes the bank to five categories, per the epic body. That call is made here, on
+the measurement, and never later under the pressure of an authoring round.
+
+**Value alone:** the bank stops being uncheckable. Even at L2 with nothing keyed,
+the ledger says which of the forty questions rest on evidence and which rest on
+practice, and the epic knows whether its own budget is reachable.
+
+**Acceptance Criteria:**
+- `docs/research/practice/observability.md` exists in the shape the other nine use
+- Maturity reads L2 and `validate-ledger.mjs` passes at that rung
+- The measured claims-per-pass rate and the estimated total keyable supply are
+  recorded in this ticket
+- If the estimate is below 84 after the facet rung is considered, the
+  five-category fold is applied to the epic body here, so that QUIZ-192 retags
+  into a settled vocabulary
+- Every claim carries a grade, and `folklore` and `contested` claims cite nothing
+- `## Open gaps` names what the next pass should ask
+- The research log records each query and what it returned, including the queries
+  that returned nothing
+
+---
+
+### QUIZ-192 · Group the observability bank into six categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-194
+
+**Discovered by:** planning E18 on 2026-09-08, reading the bank's first tags
+
+The bank carries a free vocabulary rather than a chosen one. Its first tags today
+are Logging 5, Metrics 6, Tracing 6, SLO 7, Alerting 5, Incident Response 3, and
+eight singletons: Health Checks, Instrumentation, Dashboards, Latency, Security,
+Reliability, Operations and Concepts. A singleton is not a subject a player would
+draft between, and the eight of them are a fifth of the bank.
+
+**The vocabulary is settled before this ticket, not by it.** QUIZ-194 decides
+five categories or six on its measurement of the evidence supply. This ticket
+retags into whichever the epic body carries by then, which is why it depends on
+a ledger ticket rather than the reverse.
+
+Retag all 40 questions into the categories in the epic body, keeping the
+two-tag convention. The category comes first and the free tag second, because the
+script reads position. Declare the categories the way
+`domain/src/software_testing_questions/testing-categories.ts` and
+`domain/src/system_design_questions/system-design-categories.ts` do.
+
+**The picker stays off.** Six or seven questions a category cannot fill a sitting
+of ten, so `topicsPickable` stays absent until QUIZ-206. The categories exist
+here to aim the research, not yet to be chosen from.
+
+**`server/tests/drafted-topics.test.js` has to name this bank.** QUIZ-178 widened
+that test to take an `UNDER_CONVERSION` list, because it asserts that the
+pickable banks are exactly the categorised ones. Add `observability` to that list
+here and clear it in QUIZ-206. An empty list is the resting state.
+
+**Report the grid, not only the totals.** The per-category total cannot see an
+empty cell, and the empty cells are what round 1 authors against and what
+QUIZ-206 waits on.
+
+**Value alone:** `claim-budget.mjs --target 67` runs for the first time, because
+both halves it reads now exist. It reports which categories are short of claims
+and which claims are carrying too many questions, which is what aims QUIZ-198 and
+QUIZ-199.
+
+**Acceptance Criteria:**
+- Every question in all four tiers carries the category tag first and one free tag second
+- The categories are declared the way `software_testing` declares them, so the
+  server and the mastery map read them
+- `claim-budget.mjs --target 67` reports the epic's categories and no others
+- A category-by-tier count is recorded in this ticket
+- `topicsPickable` is not set, and `observability` is named in `UNDER_CONVERSION`
+- Any change to the vocabulary in the epic body is recorded here with its reason,
+  and re-tested against the entry-rung and top-rung rule in `CONTEXT.md`
+
+---
+
+### QUIZ-193 · Hold the observability tiers level and ratchet a per-category floor
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-192
+
+**Discovered by:** E16 re-slicing four authoring tickets after QUIZ-166 shipped
+
+`poolToDrawFrom` picks a tier uniformly and then a question inside it, so
+exposure is per tier and not per question. The observability tiers hold
+10/10/10/10 today. Grow one to 100 beside another at 30 and every question in the
+small tier becomes three times likelier to be drawn.
+
+Model the test on `domain/tests/system-design-bank.test.ts`, which holds the six
+E17 checks: two tags a question, a known category, the category in the first tag
+only, no empty category, a per-category floor, and the tiers within a tenth.
+
+**The floor starts at whatever the thinnest category measures** after QUIZ-192,
+and the opening number is not written here. It cannot be: QUIZ-194 decides five
+categories or six, and the fold merges the category expected to be thinnest into
+another. A number written today would be wrong in one of the two futures.
+
+**The ratchet is the guard, not the opening number.** No ticket in E18 deletes a
+question, so the floor as filed can only fire if somebody removes one, which is
+a guard against nothing. It bites from round 1 onward, when each round raises it
+to the new minimum: round 3 then cannot skip a category that rounds 1 and 2 fed,
+which is the failure the E16 rounds actually risked.
+
+**The no-empty-cell test is deliberately not here.** It is false today and stays
+false until round 1, so it ships inside QUIZ-201. A guard filed before the change
+that makes it pass leaves the suite red for several sittings, which is the trap
+QUIZ-166 sprang on E16.
+
+**Value alone:** the draw stays fair while the bank grows, and an authoring round
+that skews it fails loudly rather than quietly.
+
+**Acceptance Criteria:**
+- A domain test fails when the largest tier is more than a tenth larger than the smallest
+- The tolerance is a named constant with the draw named as its reason
+- A per-category floor test fails when any category drops below the count the
+  last round achieved
+- The floor constant is set from the measured bank and the measurement is
+  recorded here, so a later reader can tell a floor from a description
+- All of it passes against the bank as it stands after QUIZ-192
+
+---
+
+### QUIZ-195 · Take the observability ledger to L3
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-194
+
+**Discovered by:** QUIZ-180, which hit this wall on architecture
+
+A claim with no boundary cannot be keyed by a calibration question, because the
+question cannot say where the finding holds. `validate-ledger.mjs` requires
+boundaries at L3, and 360 new questions cannot be written against claims that do
+not have them. This is the wall in front of the authoring, and E16 never hit it
+only because Testing reached L3 before anything was keyed.
+
+Advance one rung and stop. The one-rung rule in the skill is what stops a pass
+leaving ungraded claims behind it.
+
+**Value alone:** every keyable claim says where it holds, which is the difference
+between a claim the authoring can use and one it cannot.
+
+**Acceptance Criteria:**
+- Every keyable claim carries a boundary, or a stated reason why it needs none
+- Maturity reads L3 and `validate-ledger.mjs` passes at that rung
+- Any claim whose direction is not established says so, so that no question may
+  imply causation from it
+
+---
+
+### QUIZ-196 · Map the observability ledger to the bank at L4, and enable its citations
+**Type:** Feature | **Priority:** P1
+**Depends on:** QUIZ-195
+
+**Discovered by:** a grilling session on 2026-09-08, which found this ticket and QUIZ-200 doing one pass under two numbers
+
+`ENABLED_AREAS` in `scripts/generate-citations.mjs` lists eight areas and
+observability is not one of them, so even a finished ledger reaches no player.
+E17 needed no equivalent, because system design was enabled by QUIZ-064 long
+before E17 opened.
+
+**Mapping and keying are the same pass, so they are one ticket.** L4 is every
+question keyed to a claim or listed under `## Uncited by design` with a reason.
+Filling the `Questions` column for the four bank files *is* that mapping. Filed
+apart, neither half was usable alone: keying without enabling reaches no player,
+and enabling without keying ships an empty citation file. QUIZ-200 was the
+second number and is skipped.
+
+Do the pass in both directions, as QUIZ-188 did for architecture. Report the
+keyable claims that carry no question, which is the freshest material round 1
+authors against, and the questions that key nothing, which QUIZ-164's invariant
+makes a decision rather than an oversight.
+
+**Declare `## Uncited by design`.** The validator warning is opt-in on the
+heading existing, so declaring it is what arms the check for every question E18
+writes from here.
+
+**Uncited by design and uncited by history are different, and this ticket
+separates them.** QUIZ-188 could record that no architecture question was
+uncited, because all forty were authored from the ledger. Observability's forty
+were authored for QUIZ-127 at P3, from practitioner knowledge, with no ledger in
+the repo then or now. A share of them will key nothing.
+
+- **By design** is a question whose subject has no literature: vocabulary, and a
+  definition the ledger's own scope statement excludes. It goes in the section
+  and it stays there.
+- **By history** is a question that asserts something checkable which no claim
+  supports. It is debt, not design. Record it as debt with its count, and let the
+  rounds rewrite it against a claim. Round 1 already reads every option by hand,
+  which is the cheapest place to absorb the work.
+
+`## Uncited by design` is not a parking space for questions that predate the
+ledger. The founding forty are the oldest and most-drawn in the bank, and a
+licensing pitch that says evidence-graded should not rest on them being the
+exception.
+
+**If the by-history count is large, file a ticket rather than absorbing it.**
+Spreading twenty rewrites silently across five rounds hides the work and the
+reason for it.
+
+Then follow the four steps in `docs/research/practice/README.md`: validate,
+preview with `--dry-run`, add `observability` to `ENABLED_AREAS`, and regenerate.
+
+**A reworded stem breaks the build.** `generate-citations.mjs` resolves a
+reference to a stem and exits non-zero when it cannot, so a round that reworks a
+near-duplicate stem has to regenerate rather than edit quietly. That is the
+intended behaviour and it is why this ships before the authoring.
+
+**Value alone, twice over:** a player sitting the observability quiz sees
+evidence under the questions that have it, on a bank of 40, without waiting for
+360 more. And the uncovered-claim list exists, which is what aims QUIZ-198 and
+QUIZ-199 — `claim-budget.mjs` sees category totals and cannot see a claim that
+nobody wrote a question for.
+
+**Acceptance Criteria:**
+- Every question is keyed, or listed under `## Uncited by design` with its reason
+- The uncited are split into by-design and by-history, and both counts are
+  recorded here
+- Every by-history question is named, so a round can find it and rewrite it
+- Every keyable claim carrying no question is listed
+- Maturity reads L4 and `validate-ledger.mjs` passes at that rung with no uncited warnings
+- `observability` is in `ENABLED_AREAS` and `npm run generate:citations` is clean
+- The regenerated `practice-citations.ts` is committed with the ledger change
+- Domain tests, build and lint pass
+
+---
+
+### QUIZ-197 · Harvest the folklore the observability distractors need
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-194
+
+**Discovered by:** QUIZ-168, which did the same job for Testing
+
+360 new questions need three wrong options each. A distractor invented at the
+desk tests nothing, and a distractor that encodes a belief practitioners actually
+hold tests calibration. The subject is rich in it: that more dashboards mean more
+observability, that tracing everything is the safe default, that an SLO is a
+target to hit rather than a budget to spend, and that a postmortem names a cause
+in a person.
+
+Record each as a `folklore` claim with no sources, per the practice README.
+
+**This buys no claim budget.** A `folklore` claim may never be keyed, so the
+whole 80-claim shortfall still falls on QUIZ-198 and QUIZ-199.
+
+**Value alone:** the authoring rounds draw distractors from a recorded list
+rather than inventing them, and the folklore hunt mode from QUIZ-080 has
+observability material.
+
+**Acceptance Criteria:**
+- Each harvested belief is a `folklore` claim with an empty Sources cell
+- Each names where the belief circulates, so a distractor writer can judge it
+- `validate-ledger.mjs` passes
+- No `folklore` claim is counted toward the keyable budget anywhere in this epic
+
+---
+
+### QUIZ-198 · Evidence for the three thinnest observability categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-196
+
+**Discovered by:** `claim-budget.mjs --target 67` after QUIZ-192
+
+Three categories will report furthest from fourteen keyable claims. Run research
+passes against those three until each clears the budget, one pass at a time, with
+the ledger's own `## Open gaps` aiming the next.
+
+**Which three is measured, not assumed.** The budget report after QUIZ-192 names
+them, and this ticket records which they were.
+
+**Value alone:** the three categories that would otherwise stall round 3 have the
+evidence they need before any round starts.
+
+**Acceptance Criteria:**
+- Each of the three categories clears the gate of fourteen keyable claims
+- Each is taken to the aim of sixteen where the evidence allows it, and a
+  category left at the gate says here why the aim was not reachable
+- The three are named in this ticket with the budget line that chose them
+- Maturity stays at L3 or better and `validate-ledger.mjs` passes
+- Each pass records its queries, including the ones that returned nothing
+
+---
+
+### QUIZ-199 · Evidence for the remaining three observability categories
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-198
+
+**Discovered by:** the same budget report, split from QUIZ-198 because seven passes is not one sitting
+
+Take the other three categories past fourteen keyable claims.
+
+**Aim past the number.** A category that lands exactly on fourteen has Testing's
+problem: 400 on 79 keyable claims is 5.06 a claim against a ceiling of five, and
+`software_testing-34` warns on purpose. Overshoot where the evidence allows it.
+
+**A shortfall is answered with another pass, and the exit was taken earlier or
+not at all.** The epic body fixes 400, so this ticket runs until the budget
+clears rather than reporting a smaller target. The one thing that could have
+moved — six categories or five — was settled by the measurement in QUIZ-194,
+before any retag or authoring rested on it. If the supply still disappoints here,
+that is a research problem and not a scope problem.
+
+**Value alone:** the bank has the full claim budget, and the five authoring
+rounds are unblocked end to end.
+
+**Acceptance Criteria:**
+- Every category clears the gate, and the bank total clears the gate the epic
+  settled in QUIZ-194 — 84 claims over six categories, or 80 over five
+- `claim-budget.mjs --target 67` reports no category short, which is the gate
+- `claim-budget.mjs --target 80` is run and its shortfall is recorded, which is
+  the aim and is reported rather than enforced
+- Maturity stays at L3 or better and `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-200 · Map the observability ledger to the bank at L4
+**Type:** Feature | **Priority:** P1 | **Status:** ⏭️ Skipped
+
+**Skipped 2026-09-08, before any work started.** This ticket and QUIZ-196 were
+one pass filed under two numbers, which is the split-by-activity mistake the
+backlog skill names. L4 *is* the mapping, and filling the `Questions` column *is*
+how the mapping is recorded, so neither half delivered anything alone. The work
+is merged into QUIZ-196, which also moved ahead of the research tickets so that
+its uncovered-claim list can aim them, the way QUIZ-188 aims QUIZ-182.
+
+**Found by:** a grilling session on 2026-09-08, reading QUIZ-188 back against E18's order.
+
+**Reopen if** an L4 pass is ever needed separately from the citation pipeline —
+for an area that is already in `ENABLED_AREAS` and whose bank was authored before
+its ledger existed. That is the shape E17 had and E18 does not.
+
+The id is kept rather than reused, per the backlog invariant.
+
+---
+
+### QUIZ-201 · Grow the observability bank, round 1 of five
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-193, QUIZ-198
+
+**Discovered by:** E16's measured round size, about 70 questions over 24 cells
+
+Take the bank from 40 to about 112, spread across all 24 cells, keying claims
+from the ledger. Aim about three a cell.
+
+**The no-empty-cell guard ships in this ticket**, not before it. Add a domain
+test that fails when any category-by-tier cell is empty, and satisfy it with the
+questions this round writes. QUIZ-193 explains why it is not filed earlier.
+
+**Read every option against its stem by hand.** QUIZ-171 shipped a keyed answer
+in the wrong option, and no gate caught it. `short-form-stats.mjs` reports
+near-duplicates and does not read for correctness.
+
+**Value alone:** the bank triples, the picker becomes possible for the first
+time, and the guard that keeps a sitting honest is true from here on.
+
+**Acceptance Criterion for this round:** the bank holds about 112 questions, and
+the no-empty-cell test is added here and passes.
+
+**Acceptance Criteria, shared by all five rounds:**
+- Every new question keys a `strong` or `moderate` claim, except one listed under
+  `## Uncited by design` per QUIZ-164 and QUIZ-196
+- Any by-history question from QUIZ-196 that this round touches is rewritten
+  against a claim rather than left uncited
+- A question that keys a claim whose boundary QUIZ-195 wrote states the regime it
+  is in, so that a claim which only holds in one deployment or at one scale is
+  never keyed as though it held everywhere
+- No claim exceeds the ceiling QUIZ-165 set, unless it declares its facets in
+  `## Claim ceilings`
+- The four tiers stay within a tenth of each other, per QUIZ-193
+- No category-by-tier cell is empty
+- The round ratchets the per-category floor to what it achieved
+- Every option is read by hand against its stem, because a keyed answer in the
+  wrong position is the defect no gate catches
+- `short-form-stats.mjs`, including its near-duplicate report, and
+  `question-friction.mjs` are clean
+- `validate-ledger.mjs` and `npm run check:citations` pass
+- Questions are appended, never reordered, because references are `file#index`
+- Domain tests, build and lint pass
+
+---
+
+### QUIZ-202 · Grow the observability bank, round 2 of five
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-201
+
+Take the bank from about 112 to about 184, on the same terms as QUIZ-201.
+
+**Value alone:** a player can sit observability twice without meeting a repeat.
+
+**Acceptance Criterion for this round:** the bank holds about 184 questions.
+
+Everything else is the list under QUIZ-201.
+
+---
+
+### QUIZ-203 · Grow the observability bank, round 3 of five
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-202, QUIZ-199
+
+Take the bank from about 184 to about 256. This is the round that needs the full
+claim budget, so it depends on QUIZ-199 as well as on the round before it.
+
+**Value alone:** every category can fill a sitting of ten from questions a player
+has not answered, twice over.
+
+**Acceptance Criterion for this round:** the bank holds about 256 questions.
+
+Everything else is the list under QUIZ-201.
+
+---
+
+### QUIZ-204 · Grow the observability bank, round 4 of five
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-203
+
+Take the bank from about 256 to about 328.
+
+**Value alone:** a player can sit observability five times without meeting a
+repeat.
+
+**Acceptance Criterion for this round:** the bank holds about 328 questions.
+
+Everything else is the list under QUIZ-201.
+
+---
+
+### QUIZ-205 · Grow the observability bank, round 5 of five
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-204
+
+Take the bank to 400, which is 100 a tier and about 67 a category.
+
+**Value alone:** observability is the third bank a player can sit ten times over,
+and the third the licensing pitch can quote a real number for.
+
+**Acceptance Criterion for this round:** the bank holds exactly 400 questions,
+and the per-category floor holds at the round-4 minimum or better.
+
+Everything else is the list under QUIZ-201.
+
+---
+
+### QUIZ-206 · Offer observability topics in the picker
+**Type:** Feature | **Priority:** P2
+**Depends on:** QUIZ-201
+
+**Discovered by:** the server test QUIZ-162 added, which fails when a categorised bank ships with the picker hidden
+
+Set `topicsPickable: true` in
+`frontend/src/quizzes/observability/observability-quiz.definition.ts` and remove
+`observability` from the `UNDER_CONVERSION` list in
+`server/tests/drafted-topics.test.js`. The picker component is shared by
+`GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, so no component work is
+expected. If any is needed, that is a finding worth recording here.
+
+**This waits on round 1 and not on round 5.** QUIZ-158 hides a category that
+cannot fill a sitting of ten, so the picker is honest as soon as every category
+clears ten unanswered questions. Round 1 is where that becomes true.
+
+**Value alone:** a player can draft an observability topic, which is the whole
+point of grouping the bank.
+
+**Acceptance Criteria:**
+- `topicsPickable` is true for `observability`
+- `UNDER_CONVERSION` is back to an empty list
+- Every category is offered as pickable for a player with no history
+- Every category holds questions in all four tiers
+- A player deep into one category still sees it struck through when it can no
+  longer fill a sitting, per QUIZ-158
+- The picker appears on both the lobby card and the branch card
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -8344,3 +9105,19 @@ point of grouping the bank.
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-191 | Check that the deployed bundle matches the frontend source | E10 Infrastructure | P2 | No        |
+| QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
+| QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | No        |
