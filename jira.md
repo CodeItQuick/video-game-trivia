@@ -8031,8 +8031,41 @@ drafted topic.
 ---
 
 ### QUIZ-190 · Grow the architecture bank, round 5 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-186
+
+**Shipped:** 2026-09-08. **The bank reaches 400**, 100 questions in each of the
+four tiers, every one of the twenty category-by-tier cells stocked at fifteen or
+more. The floor ratchets from 61 to 74. Domain 371, server 319, frontend 795
+passing.
+
+| Category | Questions | Claims | Per claim |
+|---|---|---|---|
+| Decomposition & Service Boundaries | 85 | 17 | 5.0 |
+| Coupling & Change Cost | 83 | 19 | 4.4 |
+| Architectural Debt Over Time | 81 | 17 | 4.8 |
+| Consistency & Its Price | 77 | 16 | 4.8 |
+| Scaling & Resource Cost | 74 | 16 | 4.6 |
+
+**Sixteen claims went past the ceiling on the first keying, and the split between
+them is the useful record.** Seven were genuinely compound and now declare six in
+`## Claim ceilings`, each naming its two findings — `-13` organisational change
+and where the work goes, `-21` coupling cost and its concentration, `-26` linear
+against exponential accrual, `-28` detection and remediation, `-55` one finding
+per pattern, `-67` what experience changes and what it costs, `-84` the missing
+comparison and the workload dependence.
+
+**Nine were not, and ten questions were rewritten onto claims with headroom.**
+`-62` had reached seven, which is the stacking defect at its worst: "measured and
+self-admitted debt differ" is one belief however many ways it is asked. The
+rewrites went to claims the round had under-used, and each was re-read against
+the near-duplicate report afterwards, which caught one option pair that had
+become the same answer twice.
+
+**The epic's arithmetic held.** 400 over 82 keyable claims is 4.88, and the epic
+body warned that leaves no headroom. It did not: the last round spent every slot
+the ceiling allowed and needed seven declared overrides to fit. A sixth round
+would have needed new evidence, not new questions.
 
 The bank reaches 400. Acceptance criteria are QUIZ-183's, shared by all five
 rounds.
@@ -8286,4 +8319,4 @@ point of grouping the bank.
 | QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |

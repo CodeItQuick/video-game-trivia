@@ -1145,6 +1145,258 @@ const principalQuestions = [
             'cost-effective way to sustain a heavier sustained workload. Both come from the same benchmarking work, and ' +
             'the second is the half a per-instance overhead argument drops. Which applies is set by the workload pattern ' +
             'and the utilisation rate.'
+    },
+    {
+        setup: 'A pattern-heavy service is proposed as the template every future service will copy.',
+        question: 'What does the experiment warn?',
+        a: 'Wide copying',
+        b: 'Partial copying',
+        c: 'Unproven gains',
+        e: 'Certain gains',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Service Patterns'],
+        explanation: 'A controlled experiment on two functionally equivalent service-based systems found no clear ' +
+            'evidence of a decisive positive effect from service-based patterns on evolvability, with the pattern version ' +
+            'measuring worse on size and granularity. Making an unproven gain the template multiplies whatever the trade ' +
+            'turns out to be across every service that follows.'
+    },
+    {
+        setup: 'You are asked whether splitting a component will cost anything beyond the work itself.',
+        question: 'What is the standing cost?',
+        a: 'Storage duplication',
+        b: 'Extra licences',
+        c: 'Communication overhead',
+        e: 'Longer builds',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Granularity'],
+        explanation: 'Service decoupling, while beneficial to modularity and maintenance, significantly increases ' +
+            'communication overhead between processes and between machines, which affects performance and scalability. ' +
+            'The build cost is one-off and the traffic is permanent. How large it is depends on how much the two halves ' +
+            'need to say to each other after the split.'
+    },
+    {
+        setup: 'Your plan treats the modular monolith as preparation and the service split as the project.',
+        question: 'What does that framing hide?',
+        a: 'The rollback path',
+        b: 'The testing effort',
+        c: 'The first bill',
+        e: 'The staffing need',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Modular Monolith'],
+        explanation: 'Migration effort and performance cost are already significant at the intermediate step of a modular ' +
+            'monolith, before any move to separate services. Framing it as preparation prices it at zero, which ' +
+            'understates the work when it is done and leaves the second stage measured against a baseline that never ' +
+            'existed.'
+    },
+    {
+        setup: 'A study reports domain-driven design improving decomposition and offers case descriptions only.',
+        question: 'What grade does that support?',
+        a: 'A strong claim',
+        b: 'A proven claim',
+        c: 'A moderate claim',
+        e: 'No claim',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Domain-Driven Design'],
+        explanation: 'Domain-driven design is widely applied to microservice decomposition and reported to improve ' +
+            'systems, while a substantial share of the studies reporting that lack empirical evidence. Case descriptions ' +
+            'are evidence and they are weak evidence, which is what the grading scale exists to record rather than to ' +
+            'round up or throw away.'
+    },
+    {
+        setup: 'You ask how widely isolation anomalies have been found across mainstream relational databases.',
+        question: 'What did checking five find?',
+        a: 'Clean results',
+        b: 'Isolated findings',
+        c: 'Dozens of anomalies',
+        e: 'Vendor disputes',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'A black-box checker built for relational data models and complex SQL found 48 unique isolation anomalies ' +
+            'across MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, spanning all of their supported levels. These are not ' +
+            'obscure systems. The workloads were generated rather than taken from production, so the count describes what ' +
+            'is reachable rather than what any deployment will meet.'
+    },
+    {
+        setup: 'A design review asks which properties your system trades while the network is healthy.',
+        question: 'What is the correct pairing?',
+        a: 'Consistency and availability',
+        b: 'Durability and cost',
+        c: 'Consistency and latency',
+        e: 'Availability and durability',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The consistency and latency trade-off applies even when no partition is occurring, which is the ' +
+            'part of the design space CAP does not describe. Consistency against availability is the partition-time ' +
+            'pairing and is not live on a healthy network. PACELC names both, and the healthy case is where a system ' +
+            'spends nearly all of its life.'
+    },
+    {
+        setup: 'You must explain why your anomaly rate cannot be quoted from the isolation level alone.',
+        question: 'What carries the explanation?',
+        a: 'The vendor docs',
+        b: 'The replica count',
+        c: 'The transaction mix',
+        e: 'The client library',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Anomalies'],
+        explanation: 'The number of consistency anomalies an application experiences depends on its transaction mix, and ' +
+            'adding one transaction type can change that number dramatically. The level determines which anomalies are ' +
+            'permitted and the mix determines which are reachable, which is why the count is detected at runtime rather ' +
+            'than derived from the settings.'
+    },
+    {
+        setup: 'Defect data shows one pattern in your codebase at half the average rate and another at double.',
+        question: 'How should you read that?',
+        a: 'Safe patterns',
+        b: 'Broken patterns',
+        c: 'Structural markers',
+        e: 'Statistical noise',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Defect rates in one industrial system ranged from 63 to 154 percent of the average depending on the ' +
+            'pattern, and the authors concluded that the high-defect patterns correlate with larger code structures and ' +
+            'so serve as indicators of code needing attention. The reading that survives is about what the patterns ' +
+            'mark rather than about which pattern is dangerous.'
+    },
+    {
+        setup: 'A reviewer proposes adding a pattern to make a stable module more flexible later.',
+        question: 'What is the measured risk?',
+        a: 'Slower builds',
+        b: 'Lower coverage',
+        c: 'Worse quality attributes',
+        e: 'Higher licence cost',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'Design patterns in practice were found to impact several quality attributes negatively during ' +
+            'maintenance and evolution, which the authors offered as concrete evidence against common lore. Applied to a ' +
+            'problem the pattern solves, the added complexity is paid for. Applied to buy flexibility that may never be ' +
+            'needed, it is complexity with nothing on the other side.'
+    },
+    {
+        setup: 'You must justify skipping a pattern that half your team already knows well.',
+        question: 'What weakens your case?',
+        a: 'The pattern age',
+        b: 'The module size',
+        c: 'Their existing knowledge',
+        e: 'The team size',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A multi-site replication found Decorator preferable to the simpler solution during maintenance for ' +
+            'developers with prior knowledge of the pattern, and the moderator identified was knowledge of that specific ' +
+            'pattern. Half the team already having it moves this case towards the favourable side of the only ' +
+            'distinction the replication was able to establish.'
+    },
+    {
+        setup: 'Your architectural debt is repaid and the next repayment looks harder than the last.',
+        question: 'What may explain that?',
+        a: 'Team turnover',
+        b: 'Tooling drift',
+        c: 'Increased centralisation',
+        e: 'Budget reduction',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Repayment'],
+        explanation: 'Repaying architectural debt improves quality in the short term while increasing dependency ' +
+            'centralisation, so the architecture can become more complex after the repayment than before it. Each ' +
+            'repayment therefore leaves a shape the next one has to work against, which is a cost that does not appear in ' +
+            'the quality metrics the first repayment improved.'
+    },
+    {
+        setup: 'Practitioners tell you the debt metaphor is useful even though their tools are not.',
+        question: 'What is it useful for?',
+        a: 'Estimating repair cost',
+        b: 'Ranking the backlog',
+        c: 'Explaining to outsiders',
+        e: 'Detecting new debt',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'In a survey of 1,831 practitioners on long-lived projects, respondents valued the technical debt metaphor for ' +
+            'communicating to both technical and non-technical audiences while reporting that existing tools were not ' +
+            'helpful in managing the details. The same survey put architectural decisions at the top as the most important ' +
+            'source of debt.'
+    },
+    {
+        setup: 'Your debt discussion is dominated by senior engineers naming process and culture.',
+        question: 'What is likely under-reported?',
+        a: 'Process debt',
+        b: 'Cultural debt',
+        c: 'Technical issues',
+        e: 'External quality',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'Experienced developers focus on human factors as causes of technical debt and external quality ' +
+            'attributes as its effects, while less experienced developers concentrate on technical issues as causes and ' +
+            'internal quality as effects. A discussion led by one group will be thorough about its half and quiet about ' +
+            'the other, which is why the mix in the room matters.'
+    },
+    {
+        setup: 'A microservice system pays down debt every quarter and its debt level never falls.',
+        question: 'What matches that pattern?',
+        a: 'Failed repayment',
+        b: 'Mismeasured debt',
+        c: 'Rapid re-accumulation',
+        e: 'Duplicated effort',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Microservice Debt'],
+        explanation: 'Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to ' +
+            'technical debt, cycling rapidly through accumulation and repayment. A flat level with real repayment ' +
+            'happening is the shape those case studies describe, and it is a statement about the rate of accrual rather ' +
+            'than about the quality of the repayment work.'
+    },
+    {
+        setup: 'You replace a CPU-threshold autoscaler with one optimising cost and availability together.',
+        question: 'What did that deliver?',
+        a: 'Cost savings only',
+        b: 'Availability only',
+        c: 'Both, together',
+        e: 'Neither, measurably',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Multi-objective optimisation of availability against cost found configurations with one to two more nines of ' +
+            'availability and 6 to 18 percent lower cost than the industry-standard CPU-based autoscaler, across two ' +
+            'open-source microservice applications. The two improved together rather than trading against each other, which ' +
+            'is what makes the result worth acting on.'
+    },
+    {
+        setup: 'A policy paper reports its autoscaler beating a static baseline on a workflow workload.',
+        question: 'What is missing before adoption?',
+        a: 'Licence checks',
+        b: 'Cost models',
+        c: 'Your own workload',
+        e: 'Vendor contracts',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'A newly proposed policy is seldom compared to the state of the art and is often compared only to ' +
+            'static provisioning against a predefined target, while relative performance differs by workload. The result ' +
+            'is real for the workload tested. Whether it transfers is the question the evaluation practice consistently ' +
+            'leaves open.'
+    },
+    {
+        setup: 'Your architecture spreads a service across regions and the energy figures rise with it.',
+        question: 'What has that regime changed?',
+        a: 'Only the latency',
+        b: 'Only the billing',
+        c: 'The comparison itself',
+        e: 'Only the throughput',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Energy Cost'],
+        explanation: 'Microservice deployments consume more CPU and energy than the equivalent monolith when services ' +
+            'are not replicated, and the comparison reverses once the workload is replicated and scaled out. Changing the ' +
+            'deployment regime changes which of the two findings the measurement belongs to, so a figure quoted across ' +
+            'the change is comparing two different claims.'
+    },
+    {
+        setup: 'Every service scales cleanly and the throughput ceiling has not moved for a month.',
+        question: 'Where is the ceiling set?',
+        a: 'In the services',
+        b: 'In the database',
+        c: 'At the gateway',
+        e: 'In the network',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'API Gateway'],
+        explanation: 'A replicated microservice deployment reaches a performance ceiling unless the API gateway is ' +
+            'replicated too, at which point the gateway itself becomes the bottleneck. Every request crosses it, so its ' +
+            'capacity caps the deployment regardless of what sits behind. The finding holds while it is the single ' +
+            'unreplicated component, which is what makes the symptom this recognisable.'
     }
 ];
 

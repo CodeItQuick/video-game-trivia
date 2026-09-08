@@ -1148,6 +1148,257 @@ const staffQuestions = [
             'no significant difference between them, and the trade-offs appeared instead in cost, efficiency and ' +
             'complexity. When the dimension you were comparing on cannot separate the candidates, the decision moves to ' +
             'the ones that can, and complexity is the one an operator lives with.'
+    },
+    {
+        setup: 'A board paper lists maintainability, scalability and delivery speed as guaranteed migration outcomes.',
+        question: 'Which word is unsupported?',
+        a: 'Maintainability',
+        b: 'Scalability',
+        c: 'Guaranteed',
+        e: 'Migration',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Outcomes'],
+        explanation: 'Maintainability and scalability are the motivations practitioners consistently report, and few ' +
+            'studies assess whether a migration delivered either. The subjects are the right ones and the certainty is ' +
+            'what the literature cannot supply. A cohort study also found no velocity difference, so delivery speed is ' +
+            'the item with a measured null against it.'
+    },
+    {
+        setup: 'Your DevOps programme is presented as the prerequisite for the microservice programme.',
+        question: 'What does the ethnography show?',
+        a: 'A necessary link',
+        b: 'A sufficient link',
+        c: 'A looser link',
+        e: 'A reversed link',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'DevOps'],
+        explanation: 'A cross-company ethnographic study found the relationship between DevOps adoption and microservice ' +
+            'adoption weaker in observed teams than the literature describes. Weaker is not absent and it is a long way ' +
+            'from necessary. Sequencing one programme behind the other on this basis buys a delay the evidence does not ' +
+            'justify.'
+    },
+    {
+        setup: 'You are told microservices let each team pick a stack and that this is their main benefit.',
+        question: 'What does industry data show?',
+        a: 'Diversity is common',
+        b: 'Diversity is universal',
+        c: 'Diversity is rare',
+        e: 'Diversity is growing',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Polyglot Persistence'],
+        explanation: 'Most industrial microservice systems do not exhibit the technological diversity commonly expected ' +
+            'of the style, and very few teams strictly follow the principle that each service may choose its own stack. ' +
+            'Mature teams decline it deliberately because multiple languages destroy reuse across services, so the ' +
+            'headline benefit is one the practitioners give back.'
+    },
+    {
+        setup: 'A migration proposal cites the size of the codebase as its estimate of the effort.',
+        question: 'What does that estimate omit?',
+        a: 'The test suite',
+        b: 'The documentation',
+        c: 'The organisational work',
+        e: 'The review load',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
+        explanation: 'A microservice migration is a long-running organisational change rather than a technical one, and a ' +
+            'large share of the work is building supporting infrastructure and changing how software is developed. Lines ' +
+            'of code price the part that is easiest to count and leave out the part the case studies describe as ' +
+            'dominating the timeline.'
+    },
+    {
+        setup: 'Two of your services are merged because their granularity looked too fine.',
+        question: 'What did the merge recover?',
+        a: 'Storage capacity',
+        b: 'Deployment slots',
+        c: 'Communication cost',
+        e: 'Licence seats',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Granularity'],
+        explanation: 'Service decoupling benefits modularity and maintenance while significantly increasing ' +
+            'communication overhead between processes and machines, which costs performance and scalability. Merging two ' +
+            'chatty services recovers that traffic and gives back the independent scaling. Which side of the trade is ' +
+            'right depends on whether the pair was the part under load.'
+    },
+    {
+        setup: 'A colleague argues CAP is settled mathematics and cannot be argued with in review.',
+        question: 'What is the fair reply?',
+        a: 'Wrong proof',
+        b: 'Unreal trade',
+        c: 'Contested terms',
+        e: 'Old result',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'CAP Critique'],
+        explanation: 'CAP is proven under its own definitions, and those definitions are ambiguous and contested enough ' +
+            'that its usefulness as a practical reasoning tool is disputed. The dispute is about whether the terms ' +
+            'describe the systems people apply them to, which is a different objection from claiming the theorem or the ' +
+            'underlying trade-off is not real.'
+    },
+    {
+        setup: 'Your workload is contended and you must choose between two weak isolation levels.',
+        question: 'What decides the safer one?',
+        a: 'The level ordering',
+        b: 'The vendor advice',
+        c: 'Your own measurement',
+        e: 'The documentation',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'In a region of the configuration space identified by multiprogramming level and contention ' +
+            'frequency, snapshot isolation produced more integrity violations than multi-version read committed despite ' +
+            'sitting higher in the ordering. Contention is exactly the condition that puts a system near that region, so ' +
+            'the ordering is the least reliable guide available here.'
+    },
+    {
+        setup: 'You must find the tightly coupled components before the refactoring budget is set.',
+        question: 'What will that map predict?',
+        a: 'Future defects',
+        b: 'Release cadence',
+        c: 'Maintenance spend',
+        e: 'Review latency',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Maintenance Cost'],
+        explanation: 'Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a ' +
+            'small number of components generate a large proportion of total maintenance cost. The quantity the studies ' +
+            'measured is maintenance effort, so that is what the map forecasts. It is correlational, which is enough to ' +
+            'aim a budget and not enough to promise a return.'
+    },
+    {
+        setup: 'A shared database sits behind three services and nobody owns its schema.',
+        question: 'Who pays for a change?',
+        a: 'The first team',
+        b: 'The database team',
+        c: 'The three teams',
+        e: 'The last team',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Shared Database'],
+        explanation: 'Shared databases and poor API design are the debts practitioners most often report in microservice ' +
+            'systems, and both create coupling between teams. The cost lands as coordination: every team behind the ' +
+            'schema has to agree before any of them can move. That is the coupling the split was supposed to remove, ' +
+            'reintroduced underneath it.'
+    },
+    {
+        setup: 'You look for the most mature sub-area of software architecture research.',
+        question: 'Which sub-area is that?',
+        a: 'Pattern effectiveness',
+        b: 'Decomposition tooling',
+        c: 'Architecture evaluation',
+        e: 'Debt measurement',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Developer Sentiment'],
+        explanation: 'Architecture evaluation is among the more mature sub-areas of software architecture research, while most ' +
+            'empirical work in the field is case-study based rather than experimental. Maturity here means the methods are ' +
+            'settled and repeatable, which is a narrower claim than saying the questions in that sub-area are answered.'
+    },
+    {
+        setup: 'Your codebase mixes patterns your team knows well with patterns nobody has used.',
+        question: 'Where will maintenance cost most?',
+        a: 'The familiar ones',
+        b: 'The oldest ones',
+        c: 'The unfamiliar ones',
+        e: 'The smallest ones',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A multi-site replication found the maintenance benefit of Decorator held only for developers with ' +
+            'prior knowledge of the pattern, and Abstract Factory required more knowledge still before it beat the ' +
+            'simpler solution. Knowledge of the specific pattern is the moderator, so the unfamiliar parts of a codebase ' +
+            'are where the pattern tax is actually paid.'
+    },
+    {
+        setup: 'You want the literature to tell you whether patterns will help your particular module.',
+        question: 'What can it settle?',
+        a: 'The general question',
+        b: 'The specific question',
+        c: 'Neither question',
+        e: 'Both questions',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'A systematic mapping of the 23 catalogued patterns found no firm support for any general claim ' +
+            'made for them, working from ten papers describing eleven formal experiments. Thin evidence cannot settle the ' +
+            'general question, and no literature was ever going to settle the specific one about a module it has never ' +
+            'seen.'
+    },
+    {
+        setup: 'Your degradation review names rapid change as the main cause and the pace is fixed.',
+        question: 'What is left to change?',
+        a: 'The release size',
+        b: 'The branch policy',
+        c: 'What developers notice',
+        e: 'The review count',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Degradation Causes'],
+        explanation: 'Rapid evolution, frequent change and a lack of developer awareness are the most commonly reported ' +
+            'causes of architectural degradation in open-source systems. With the first two fixed by what the project is ' +
+            'for, awareness is the remaining cause, and it is the one that responds to documentation, review focus and ' +
+            'making the structure visible.'
+    },
+    {
+        setup: 'Your debt register lists every item with the same assumed interest rate.',
+        question: 'What does that register lose?',
+        a: 'Its total',
+        b: 'Its ownership',
+        c: 'Its ordering',
+        e: 'Its dates',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Most architectural debts accrue interest at a stable linear rate while a minority accrue ' +
+            'exponentially, and the minority is what makes prioritising worthwhile. A uniform rate preserves the total ' +
+            'and destroys the ranking, because under it every repayment order costs the same and the register can no ' +
+            'longer say which item to take first.'
+    },
+    {
+        setup: 'You inherit a system whose architectural debt has never been catalogued.',
+        question: 'Which task is larger?',
+        a: 'Repaying it',
+        b: 'Reporting it',
+        c: 'Finding it',
+        e: 'Prioritising it',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
+        explanation: 'Architectural debt is much harder to detect and far more expensive to remediate than code-level ' +
+            'debt, because it propagates through architectural dependencies rather than sitting in one file. Detection is ' +
+            'the first difficulty and the one an uncatalogued system presents in full, before any question of what to ' +
+            'repay first can be asked.'
+    },
+    {
+        setup: 'Your autoscaler is tuned quarterly and the metrics feeding it are never audited.',
+        question: 'What has that left unguarded?',
+        a: 'The thresholds',
+        b: 'The instance types',
+        c: 'The input signal',
+        e: 'The billing alerts',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Autoscaling depends on accurate performance metrics, and infrastructure faults that corrupt them ' +
+            'cause systematic over- or under-provisioning, with horizontal scaling the more susceptible mode near ' +
+            'threshold boundaries. Tuning the response to a corrupted signal makes the system more confident about a ' +
+            'reading it should have distrusted.'
+    },
+    {
+        setup: 'You must cut serverless cost and the largest line is capacity held ready.',
+        question: 'What does cutting it return?',
+        a: 'Cost and latency',
+        b: 'Cost and throughput',
+        c: 'Cost, at latency',
+        e: 'Cost and reliability',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Reducing the overheads of serverless autoscaling typically results in significant performance ' +
+            'degradation in current systems. The churn and the memory held above what is used are buying readiness, so ' +
+            'removing them returns the money and takes the readiness with it. The authors read this as a call for better ' +
+            'policies rather than as a reason to accept the bill.'
+    },
+    {
+        setup: 'Your provider quotes a lower price for the same availability than a competitor.',
+        question: 'What is most likely different?',
+        a: 'The uptime record',
+        b: 'The hardware age',
+        c: 'The contract terms',
+        e: 'The support hours',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Cloud enterprises often offer different cloud service costs for equivalent service level agreements ' +
+            'depending on contract type, virtual machine type, autoscaling configuration and incoming workload. The ' +
+            'availability figure is identical by construction, so the difference sits in how the capacity is bought ' +
+            'rather than in what is being promised.'
     }
 ];
 exports.default = staffQuestions;

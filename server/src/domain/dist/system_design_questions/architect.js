@@ -1148,6 +1148,256 @@ const architectQuestions = [
             'degradation in current systems. The churn and the memory held above what is used are buying readiness, so ' +
             'removing them returns the cost and takes the readiness with it. The authors read this as a call for better ' +
             'policies rather than as a reason to accept the bill.'
+    },
+    {
+        setup: 'A conference talk reports that a migration made a system far more maintainable.',
+        question: 'Which kind of claim is that?',
+        a: 'A measured outcome',
+        b: 'A controlled result',
+        c: 'A reported experience',
+        e: 'A replicated finding',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Migration Outcomes'],
+        explanation: 'Scalability and maintainability are what drives migration, and few studies assess whether the ' +
+            'migration delivered either. A talk describing a team\'s experience is worth hearing and is not an outcome ' +
+            'measurement. The distinction matters because a business case built from a stack of such talks still contains ' +
+            'no measurement of the thing it promises.'
+    },
+    {
+        setup: 'Your organisation adopts DevOps practices and expects microservice adoption to follow.',
+        question: 'How reliable is that expectation?',
+        a: 'Highly reliable',
+        b: 'Perfectly reliable',
+        c: 'Not very reliable',
+        e: 'Reliable when funded',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'DevOps'],
+        explanation: 'The relationship between DevOps adoption and microservice adoption was found weaker in observed ' +
+            'teams than the literature describes. The two are associated and neither reliably predicts the other, so ' +
+            'planning one as a consequence of the other assumes a link the ethnographic evidence did not find at that ' +
+            'strength.'
+    },
+    {
+        setup: 'You run one benchmark of a monolith against its service split and publish the result.',
+        question: 'What must the write-up state?',
+        a: 'The language used',
+        b: 'The team involved',
+        c: 'The replication regime',
+        e: 'The test duration',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Monolith'],
+        explanation: 'A monolith outperforms the equivalent service split on a single machine, and the service split wins ' +
+            'once both are replicated and scaled out. Both results are supported and they point opposite ways, so a ' +
+            'benchmark that does not state which regime it ran in cannot be attached to either and cannot be argued with.'
+    },
+    {
+        setup: 'A small team quotes a large platform\'s migration as precedent for its own.',
+        question: 'What breaks the precedent?',
+        a: 'Different languages',
+        b: 'Different sectors',
+        c: 'Vertical headroom',
+        e: 'Different timezones',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'The benefits smaller organisations expect from microservice migration, extrapolated from ' +
+            'large-platform case studies, are not supported by the evidence for systems that can still be scaled ' +
+            'vertically. Headroom on a single machine is the condition that separates the two situations, and it is the ' +
+            'one nobody checks before quoting the precedent.'
+    },
+    {
+        setup: 'Your database advertises snapshot isolation and a subtle data error appears in production.',
+        question: 'What is worth ruling out?',
+        a: 'A network fault',
+        b: 'A clock skew',
+        c: 'An isolation violation',
+        e: 'A disk error',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'Snapshot isolation anomalies have been found in production cloud databases that claim to provide ' +
+            'the guarantee, and black-box checkers have reproduced thousands of known violations while finding new ones. ' +
+            'The advertised level is a claim by the vendor. Treating it as ruled out by definition removes a real ' +
+            'candidate from the list before it is examined.'
+    },
+    {
+        setup: 'You add a reporting transaction to a system whose anomaly rate has been stable for a year.',
+        question: 'What has changed underneath?',
+        a: 'The isolation level',
+        b: 'The replica count',
+        c: 'The transaction mix',
+        e: 'The network latency',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Anomalies'],
+        explanation: 'The number of consistency anomalies an application actually experiences depends on its transaction ' +
+            'mix, and the introduction of a new transaction type can have a dramatic effect on that number. Nothing in ' +
+            'the configuration moved. What moved is which of the anomalies the level permits are now reachable by the ' +
+            'transactions the application runs.'
+    },
+    {
+        setup: 'Your checker separates every isolation level except repeatable read from serializable.',
+        question: 'What is it missing?',
+        a: 'Nested transactions',
+        b: 'Longer timeouts',
+        c: 'Range predicates',
+        e: 'Larger batches',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'Predicate operations are what distinguishes repeatable read from serializable, they are common in real ' +
+            'workloads, and most isolation checkers cannot handle them. A checker that separates every other pair and stops ' +
+            'at this one has hit exactly that limit. The gap is in the tool rather than in the database it was pointed at.'
+    },
+    {
+        setup: 'Two teams must both change a table that sits behind both of their services.',
+        question: 'What have they inherited?',
+        a: 'A schema problem',
+        b: 'A backup problem',
+        c: 'A coordination cost',
+        e: 'A licensing cost',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Shared Database'],
+        explanation: 'Shared databases and poor API design are the architectural debts practitioners most often report in ' +
+            'microservice systems, and both create coupling between teams. The technical work of changing a schema is ' +
+            'ordinary. The cost that makes it debt is that two teams must now agree before either can move, which is what ' +
+            'the split was meant to remove.'
+    },
+    {
+        setup: 'You want experimental evidence for an architectural practice and find only case studies.',
+        question: 'What follows about the field?',
+        a: 'Practice fails',
+        b: 'Practice works',
+        c: 'Young field',
+        e: 'Weak studies',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
+        explanation: 'Most empirical work in software architecture is case-study based rather than experimental, and the ' +
+            'field has published lessons on the difficulty of doing otherwise. The absence of experiments is a property of ' +
+            'the discipline rather than a verdict on any practice, and it bounds what generalises rather than what is ' +
+            'true of the cases described.'
+    },
+    {
+        setup: 'Your developers report no difficulty and your complexity metrics are climbing steadily.',
+        question: 'Which reading fits the evidence?',
+        a: 'Sentiment errs',
+        b: 'Metrics err',
+        c: 'Unusual divergence',
+        e: 'Both meaningless',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Developer Sentiment'],
+        explanation: 'Developer sentiment about being hindered by complexity aligns with measured architectural ' +
+            'complexity across 1,252 projects, so the two agreeing is the expected case and a divergence is worth ' +
+            'investigating rather than resolving by picking a winner. The alignment holds in aggregate and not for any ' +
+            'individual developer, which is one explanation a small team should consider.'
+    },
+    {
+        setup: 'Your maintenance programme fixes modules one at a time and never touches the joins.',
+        question: 'What will the failure profile do?',
+        a: 'Fall overall',
+        b: 'Rise overall',
+        c: 'Shift in kind',
+        e: 'Stay identical',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Modular Maintenance'],
+        explanation: 'Modular maintenance is markedly more effective than architectural maintenance at reducing failures ' +
+            'caused by local errors, while increasing failures arising from the interactions it leaves alone. The ' +
+            'programme is not ineffective and it is not a net reduction either. It exchanges failures you understand for ' +
+            'failures that emerge from how the pieces meet.'
+    },
+    {
+        setup: 'A tool reports every module in your system as smelly and the team stops reading it.',
+        question: 'What restores its value?',
+        a: 'Stricter tools',
+        b: 'Different tools',
+        c: 'Issue cross-referencing',
+        e: 'Weekly schedules',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
+        explanation: 'Architectural smell instances line up with the issues reported in a system and with commits that ' +
+            'demand more maintenance effort. A report that flags everything carries no ordering, and the issue history ' +
+            'supplies one from evidence rather than from severity settings. That turns a list into the subset already ' +
+            'costing something.'
+    },
+    {
+        setup: 'You want to slow architectural degradation and cannot slow the rate of change.',
+        question: 'Which lever remains?',
+        a: 'Stricter reviews',
+        b: 'Longer releases',
+        c: 'Developer awareness',
+        e: 'Smaller commits',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Degradation Causes'],
+        explanation: 'Rapid evolution, frequent change and a lack of developer awareness are the most commonly reported ' +
+            'causes of architectural degradation in open-source systems. The first two are usually what the project is ' +
+            'for. Awareness is the cause a team can move without giving up the pace, which is why it is where the effort ' +
+            'goes when the pace is not negotiable.'
+    },
+    {
+        setup: 'You must estimate the interest your architectural debt will accrue over the next year.',
+        question: 'What shape should you assume?',
+        a: 'Uniformly exponential',
+        b: 'Uniformly flat',
+        c: 'Mostly linear',
+        e: 'Uniformly linear',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an ' +
+            'exponential rate and are the ones worth prioritising. A uniform assumption in either direction is wrong in ' +
+            'the way that matters: flat or linear everywhere hides the minority, and exponential everywhere makes ' +
+            'prioritisation meaningless because everything looks urgent.'
+    },
+    {
+        setup: 'You place a difficult feature in the cleanest module you have rather than the messiest.',
+        question: 'What does that buy?',
+        a: 'Faster estimates',
+        b: 'Simpler reviews',
+        c: 'Less new debt',
+        e: 'Smaller diffs',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Broken Windows'],
+        explanation: 'A controlled experiment with 29 developers found that high technical debt density made them ' +
+            'significantly more likely to reimplement rather than reuse, to choose non-descriptive names and to introduce ' +
+            'further smells. Where the work lands therefore changes how much new debt it creates, which is a cost no ' +
+            'estimate of the feature itself contains.'
+    },
+    {
+        setup: 'Your remediation plan targets the architectural debt because it is the expensive kind.',
+        question: 'What else does it need?',
+        a: 'A larger budget',
+        b: 'A longer timeline',
+        c: 'A detection method',
+        e: 'A smaller scope',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
+        explanation: 'Architectural debt is much harder to detect as well as far more expensive to remediate than ' +
+            'code-level debt, because it propagates through architectural dependencies. A plan that budgets for the ' +
+            'repair and not for finding the thing to repair has costed the second half of the work only. Detection is ' +
+            'where the difficulty starts rather than where it ends.'
+    },
+    {
+        setup: 'Your bill rises after enabling autoscaling and utilisation falls at the same time.',
+        question: 'Is that a contradiction?',
+        a: 'Always contradictory',
+        b: 'Usually contradictory',
+        c: 'Not contradictory',
+        e: 'Contradictory under load',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Autoscaling tends to over-provision resources and can leave a lower utilisation rate than a fixed ' +
+            'scale-out or scale-up strategy. Paying for more capacity and using a smaller fraction of it are the same ' +
+            'phenomenon rather than two conflicting measurements. Whether the spare capacity is worth its price is a ' +
+            'separate question the figures do not answer.'
+    },
+    {
+        setup: 'Your serverless bill is dominated by capacity that never handled a request.',
+        question: 'What is that capacity for?',
+        a: 'Billing minimums',
+        b: 'Logging buffers',
+        c: 'Readiness on demand',
+        e: 'Vendor margin',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Serverless systems allocate two to ten times more memory than is actively used and spend the ' +
+            'equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and reducing those ' +
+            'overheads degrades performance in current systems. The unused capacity is buying the ability to answer the ' +
+            'next request quickly, which is the product being sold.'
     }
 ];
 exports.default = architectQuestions;

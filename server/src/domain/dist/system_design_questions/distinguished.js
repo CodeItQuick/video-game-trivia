@@ -1147,6 +1147,258 @@ const distinguishedQuestions = [
             'and reaches optimal performance with fewer replicas than the monolith. Replicas needed to reach optimum is ' +
             'the form of that efficiency which appears directly on an invoice, which makes it the figure a finance ' +
             'conversation can actually use.'
+    },
+    {
+        setup: 'A service-pattern catalogue is proposed as the standard for every team in the organisation.',
+        question: 'What does standardising assume?',
+        a: 'A measured benefit',
+        b: 'A shared language',
+        c: 'A common toolchain',
+        e: 'A single deadline',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Service Patterns'],
+        explanation: 'A controlled experiment found no clear evidence of a decisive positive effect from service-based ' +
+            'patterns on evolvability, with the pattern version measuring worse on size and granularity while slightly ' +
+            'better on coupling. Standardising a practice across an organisation assumes the benefit is established, ' +
+            'which for these patterns is the part the evidence does not yet supply.'
+    },
+    {
+        setup: 'Your teams disagree about where a service boundary belongs and both cite good authority.',
+        question: 'What does maturity predict?',
+        a: 'Capability wins',
+        b: 'Context wins',
+        c: 'Resource shape wins',
+        e: 'Seniority wins',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Service Boundaries'],
+        explanation: 'Mature teams deliberately deviate from standard decomposition advice, splitting services by ' +
+            'resource consumption and intended deployment infrastructure rather than by business capability. The advice ' +
+            'is a reasonable starting position that experienced teams move off, which makes both sides of the argument ' +
+            'right about different stages of the same journey.'
+    },
+    {
+        setup: 'A colleague treats "no measured velocity gain" as proof that microservices were a mistake.',
+        question: 'What does that reading add?',
+        a: 'A larger sample',
+        b: 'A longer horizon',
+        c: 'An unstated conclusion',
+        e: 'A tighter method',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Velocity'],
+        explanation: 'A retrospective cohort study found no statistically significant velocity difference between ' +
+            'microservice-first and comparable monolithic projects, and statistical adjustment did not produce one. That ' +
+            'removes velocity from the list of supported benefits. It says nothing about maintainability or scalability, ' +
+            'which are the motivations teams actually report.'
+    },
+    {
+        setup: 'A survey shows practitioner beliefs about microservices differing sharply from published advice.',
+        question: 'Which one should a reviewer weigh?',
+        a: 'The advice alone',
+        b: 'The beliefs alone',
+        c: 'The gap itself',
+        e: 'Neither in review',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Industry Practice'],
+        explanation: 'Microservice systems built in industry vary widely in the practices they adopt and the benefits ' +
+            'they achieve, and differ markedly from what the literature advocates. The divergence is the finding. A ' +
+            'reviewer who takes only the advice is reviewing an idealisation, and one who takes only current practice has ' +
+            'no standard to review against.'
+    },
+    {
+        setup: 'You must state, in one sentence, what your isolation checker established last night.',
+        question: 'What is the accurate sentence?',
+        a: 'The level holds',
+        b: 'The guarantee proven',
+        c: 'These cases passed',
+        e: 'The vendor vindicated',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'A checker witnesses violations by generating workloads and injecting faults, which makes a found ' +
+            'anomaly conclusive and a clean run conditional on what was generated. Most checkers also cannot handle ' +
+            'predicate operations, the boundary between repeatable read and serializable. The honest sentence names the ' +
+            'cases rather than the guarantee.'
+    },
+    {
+        setup: 'Your review asks which consistency question CAP was never able to answer.',
+        question: 'Which one is it?',
+        a: 'Behaviour under partition',
+        b: 'Behaviour after failover',
+        c: 'Behaviour when healthy',
+        e: 'Behaviour under load',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The consistency and latency trade-off applies even when no network partition is occurring, which ' +
+            'is the part of the design space the CAP theorem does not describe. The theorem answers the partition case ' +
+            'precisely and imposes nothing outside it, so normal operation is the half that needed a separate result to ' +
+            'describe it at all.'
+    },
+    {
+        setup: 'You check whether your one-service-per-team rule actually holds in the commit history.',
+        question: 'What do such checks find?',
+        a: 'It holds',
+        b: 'It mostly holds',
+        c: 'It rarely holds',
+        e: 'It reverses',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
+        explanation: 'A study of 38 open-source microservice projects found it rare that the recommended one-service-per-team ' +
+            'arrangement exists, with organisational coupling caused mainly by the leaders and major contributors who ' +
+            'contribute across several services. The rule describes an intent, and the commit history records what the ' +
+            'teams actually did.'
+    },
+    {
+        setup: 'You expect the pattern-bearing classes in an industrial system to be its stable core.',
+        question: 'What did measurement show?',
+        a: 'They were stable',
+        b: 'They were average',
+        c: 'They changed most',
+        e: 'They were untouched',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Hotspot Files'],
+        explanation: 'Analysing 39 versions of an industrial system found that classes participating in design patterns are among ' +
+            'the most change-prone, and the relationship survived accounting for class size. Patterns are applied where ' +
+            'change is expected, so they sit on the volatile parts by construction rather than causing the churn they are ' +
+            'found beside.'
+    },
+    {
+        setup: 'A pattern class in your system is both the most changed and the largest.',
+        question: 'Which factor was stronger?',
+        a: 'The pattern',
+        b: 'Neither measurably',
+        c: 'The size',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'In the industrial case study, class size had the strongest relationship with the number of changes, ' +
+            'and the finding that pattern classes are among the most change-prone held after accounting for it. Both are ' +
+            'real and size is the larger term, which is why a pattern-based explanation offered without controlling for ' +
+            'size is claiming more than the data supports.'
+    },
+    {
+        setup: 'A practitioner survey estimates the share of development time lost to technical debt.',
+        question: 'What figure did it report?',
+        a: 'About ten percent',
+        b: 'About twenty percent',
+        c: 'About thirty-six percent',
+        e: 'About sixty percent',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'A survey of 258 practitioners with 32 follow-up interviews estimated that on average 36 percent of all ' +
+            'development time is wasted because of technical debt, with complex architectural design and requirements debt ' +
+            'generating the most negative effect. It is a self-estimate rather than a measurement, which is worth saying ' +
+            'whenever the number is quoted.'
+    },
+    {
+        setup: 'You study 1,300 systems and ask what ageing does beyond making change slower.',
+        question: 'What else does it do?',
+        a: 'Reduces licence cost',
+        b: 'Improves documentation',
+        c: 'Disengages developers',
+        e: 'Shortens releases',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reliability'],
+        explanation: 'An econometric study of 19 million changes over 25 years found that atrophy stunts the evolution of systems, ' +
+            'makes them more bug-prone, and disengages developers. The last of those is the one least often counted, and it ' +
+            'compounds the others: a disengaged team is the one least likely to make the small modularity increments that ' +
+            'slow the atrophy down.'
+    },
+    {
+        setup: 'You must forecast which of forty modules will decay next with no issue history to use.',
+        question: 'What can the model use?',
+        a: 'Commit counts',
+        b: 'Author counts',
+        c: 'Structure and semantics',
+        e: 'Release counts',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Forecasting Decay'],
+        explanation: 'Models built from multiple architectural views, both structural and semantic, together with ' +
+            'architectural metrics predicted low architectural quality with high performance across 38 versions of five ' +
+            'systems, including decay appearing suddenly in a module. Activity counts describe what changed; the views ' +
+            'describe how the parts relate, which is what decay is about.'
+    },
+    {
+        setup: 'Your aging system receives its fifteenth modularity improvement in as many years.',
+        question: 'What should the plan now include?',
+        a: 'A sixteenth improvement',
+        b: 'A larger budget',
+        c: 'A retirement date',
+        e: 'A freeze period',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Small increments in modularity are a powerful antidote to atrophy and the antidote gradually loses ' +
+            'potency as a system ages, so architectural improvements slow atrophy without stopping it. The authors\' ' +
+            'conclusion is that organisations must plan to phase such systems out rather than hope to maintain them, ' +
+            'which is a planning item rather than an instruction to stop maintaining.'
+    },
+    {
+        setup: 'A team of identical seniority reports its debt causes and the list looks complete.',
+        question: 'What is likely absent?',
+        a: 'Their own half',
+        b: 'The tooling half',
+        c: 'The other half',
+        e: 'The costed half',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'Experienced developers focus on human factors as causes and external quality attributes as effects, ' +
+            'while less experienced developers focus on technical issues and internal quality. A homogeneous team ' +
+            'produces a list that is thorough about one half and silent about the other, and silence is what makes it ' +
+            'look complete rather than partial.'
+    },
+    {
+        setup: 'You must set a scaling strategy for a workload whose peak is rare and sustained load high.',
+        question: 'Which strategy fits?',
+        a: 'Scale out only',
+        b: 'Scale out first',
+        c: 'Scale up mainly',
+        e: 'Scale on schedule',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Scaling out carries much lower overhead per instance, while scaling up is more cost-effective in ' +
+            'sustaining a heavier sustained workload. A high sustained load with rare peaks is the shape that favours the ' +
+            'larger machine for the base, and the finding is silent on the peaks, which is where the other half of the ' +
+            'strategy has to come from measurement.'
+    },
+    {
+        setup: 'You benchmark your provider autoscaler against a queueing-theoretic alternative.',
+        question: 'Which handled violations better?',
+        a: 'Provider defaults',
+        b: 'Neither clearly',
+        c: 'Queueing theory',
+        e: 'Equal results',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Solutions built on control theory and queueing theory outperformed the autoscalers offered by Amazon Web ' +
+            'Services, Google Cloud Platform and Microsoft Azure in most cases, measured on the trade-off between service ' +
+            'level violations and optimal resource use. Most cases rather than all is the honest boundary and is still ' +
+            'enough to stop treating the default as a ceiling.'
+    },
+    {
+        setup: 'Your autoscaling policy is compared only against the fixed cluster it replaced.',
+        question: 'What has not been tested?',
+        a: 'Its cost model',
+        b: 'Its stability',
+        c: 'Its relative standing',
+        e: 'Its documentation',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'A newly proposed policy is seldom compared against the state of the art and is often compared only ' +
+            'to static provisioning against a predefined target, which is the criticism the literature makes of itself. ' +
+            'Beating a fixed cluster establishes that autoscaling helps here. It leaves untested whether this policy is ' +
+            'the one to be running.'
+    },
+    {
+        setup: 'You must brief a finance team on why the same availability costs two different amounts.',
+        question: 'What should the briefing name?',
+        a: 'The uptime targets',
+        b: 'The provider brands',
+        c: 'Contract and configuration',
+        e: 'The support tiers',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Cloud enterprises charge different amounts for configurations that meet equivalent service level ' +
+            'agreements, driven by contract type, instance type and autoscaling parameters. The targets are equal by ' +
+            'construction, so naming them explains nothing. What the briefing has to reach is how the capacity is ' +
+            'contracted and how the scaling is configured.'
     }
 ];
 exports.default = distinguishedQuestions;
