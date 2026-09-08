@@ -23,6 +23,61 @@ sitting asks ten questions.
 **Question key** — the identity of a question, taken from its wording rather
 than its position, so it survives a bank growing.
 
+**Category** — a subject inside one bank, and the unit a player picks when they
+choose what a sitting covers. A bank has five or six, and a player may pick two.
+
+A category is a subject, never a difficulty band. Every category carries
+questions in all four tiers, so choosing one narrows what a sitting is about and
+never how hard it is. "Distributed systems" is not a category, because it only
+exists at the top of a bank; it is a staff-tier question inside a category that
+also has a junior one.
+
+**The test for a line, added 2026-09-08.** A category is a good line when you can
+name its entry-tier question and its top-tier question. If you cannot name the
+entry version, the line is a difficulty band and not a subject.
+
+Whether the questions span today is a different matter and is not the test. A
+bank authored one tier at a time carries holes in the grid no redraw can close,
+because the holes are missing questions rather than a wrong boundary. Drawing
+architecture's lines found this: every candidate cut of that bank had empty
+cells, and one candidate, "Evidence & Practice in Architecture", sat entirely in
+the top tier. The test caught it and the spread could not have.
+
+The interface calls a category a **topic** — "Choose topics" — and the two words
+mean the same thing to a player. Prefer "category" in code and "topic" on screen.
+
+**Tag** — a free descriptive label a question carries beside its category, such
+as "async waits". It sharpens the feedback on a results screen. Nothing selects
+on a tag, and a bank does not police its tag vocabulary.
+
+**Pickable** — a category the player can still be asked a full sitting from,
+counting only questions they have not already answered. A category that cannot
+fill a sitting is shown and not offered, because a choice that refuses after it
+is made is worse than a choice that was never there.
+
+A bank with no categories yet offers no picker at all. Falling back to its
+tags was tried and reverted: thirty labels, most of them on a single
+question, is a list to read rather than a choice to make. The banks are
+converted one at a time, and each one gains its picker on the day it is.
+
+**The Software Testing categories** — the first bank converted, and the shape
+the other thirteen follow:
+
+| Category | Covers |
+|---|---|
+| Test Design & Structure | Arrange-Act-Assert, fixtures, assertions, edge cases, test smells |
+| Test Isolation | mocks, stubs, test data, shared state, order dependency |
+| Coverage & Mutation | what a suite proves, coverage as a target, mutation score |
+| Flakiness & Reliability | async waits, determinism, quarantine, retries, trust in the suite |
+| Strategy & Levels | the pyramid, TDD, exploratory, integration against unit |
+| Testing in CI & Distributed Systems | test selection and prioritisation, contract testing, microservices |
+
+**Test Isolation** was called Test Doubles & Isolation until 2026-09-07. Order
+dependency sat under Flakiness, but a test that fails depending on what ran
+before it is a test that is not isolated, and the failure is the same one a
+missing double causes: something outside the test decided the result. The two
+halves are isolation from a dependency and isolation from another test.
+
 ## Role tracks
 
 **Role track** — a job title, described as the branches it is made of. Backend

@@ -19,6 +19,7 @@ const {
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    reportedTags,
     topTierMmrFor,
     MAX_DRAFTED_TAGS,
 } = require('./player-questioner');
@@ -293,7 +294,7 @@ fastify.get('/api/', async function (request, reply) {
         ? await answered.wrongKeysFor(playerId, questionerType)
         : new Set();
 
-    // QUIZ-078. Up to three topics, and anything past the third is dropped
+    // QUIZ-078. Up to two topics, and anything past the second is dropped
     // rather than refused: extra tags come from a URL, not from the picker.
     const drafted = String(request.query?.tags ?? '')
         .split(',')
@@ -317,6 +318,12 @@ fastify.get('/api/', async function (request, reply) {
     // Recycling grants nothing on its own: a question contributes once, by its
     // latest outcome, so meeting it again can only flip a sign. A drafted
     // selection is not a spent bank and still asks the player to pick again.
+    //
+    // QUIZ-163 re-asked this once a drafted topic became a category of twenty
+    // rather than a tag on one question, and confirmed it. QUIZ-158 shows a
+    // category that cannot fill a sitting as unpickable with its count, so the
+    // refusal now happens before the pick rather than after it, and a player
+    // who has spent every category recycles the whole bank by picking nothing.
     const recycled = exhausted && !roleTest && drafted.length === 0;
     if (recycled) {
         ({ questioner, remaining, exhausted } =
@@ -451,7 +458,12 @@ fastify.delete('/api/me', async function (request, reply) {
     reply.send({ deleted: true, auth0Deleted });
 });
 
-/** The topics a player can draft from, with how many questions each holds. */
+/**
+ * The topics a player can draft from, with how many questions each still holds
+ * for them. QUIZ-158: the count is what this player can be asked, so the picker
+ * can refuse a topic that cannot fill a sitting instead of offering it and
+ * letting the start endpoint answer `tooFewQuestions`.
+ */
 fastify.get('/api/tags', async function (request, reply) {
     const questionerType = request.query?.questioner_type || 'developer';
     if (HIDDEN_QUESTIONER_TYPES.has(questionerType)) {
@@ -459,7 +471,22 @@ fastify.get('/api/tags', async function (request, reply) {
         return;
     }
 
-    reply.send({ questionerType, maxTags: MAX_DRAFTED_TAGS, tags: bankTags(questionerType) ?? [] });
+    const identity = await resolvePlayer(request, tokens);
+    if (identity.refused) {
+        reply.code(401).send({ error: 'Invalid token' });
+        return;
+    }
+    const alreadyAnswered = identity.playerId
+        ? await answered.keysFor(identity.playerId, questionerType)
+        : new Set();
+
+    const bank = bankTags(questionerType, alreadyAnswered);
+    reply.send({
+        questionerType,
+        maxTags: MAX_DRAFTED_TAGS,
+        questionsNeeded: bank?.questionsNeeded ?? 0,
+        tags: bank?.tags ?? [],
+    });
 })
 
 /**
@@ -686,9 +713,11 @@ async function tagMasteryFor(session) {
         ? await answered.keysFor(session.playerId, session.questionerType)
         : new Set();
 
+    // QUIZ-159. The same tags the picker offers, so the map is a map of the
+    // subjects a player can choose rather than of every label a question wears.
     return masteryMap(
         bank.map(question => ({
-            tags: question.tags(),
+            tags: reportedTags(session.questionerType, question),
             covered: alreadyAnswered.has(questionKey(question))
         })),
         session.game.getStatistics().getTagPerformance()

@@ -190,11 +190,37 @@ function parseQuestions(src) {
 
 let flagged = 0;
 let total = 0;
+/** Every question seen, so the near-duplicate pass can compare across files. */
+const seen = [];
+
+/**
+ * How much two questions overlap, as shared meaningful words over all of them.
+ * QUIZ-167.
+ *
+ * Measured on `setup` plus stem together, never the stem alone. The friction
+ * budget caps a stem at ten words, so the distinguishing content lives in the
+ * setup and stems collide by construction: "What is the fix?" is not a
+ * duplicate of anything.
+ */
+function overlap(first, second) {
+    const shared = [...first].filter(word => second.has(word)).length;
+    const union = new Set([...first, ...second]).size;
+    return union === 0 ? 0 : shared / union;
+}
+
+function meaningfulWords(question) {
+    return new Set(
+        wordsIn(`${question.setup ?? ''} ${question.question}`)
+            .map(normalise)
+            .filter(word => word.length > 2 && !STOPWORDS.has(word)),
+    );
+}
 
 for (const file of filesUnder(target)) {
     const questions = parseQuestions(fs.readFileSync(file, 'utf8'));
     questions.forEach((q, i) => {
         total++;
+        seen.push({ file: path.basename(file), index: i + 1, q, words: meaningfulWords(q) });
         const reasons = [];
         const present = LETTERS.filter(l => q.options[l] !== undefined);
         const options = Object.fromEntries(present.map(l => [l, q.options[l]]));
@@ -227,4 +253,41 @@ for (const file of filesUnder(target)) {
 }
 
 console.log(`\n${flagged}/${total} questions flagged`);
+
+/**
+ * Questions that ask the same thing. QUIZ-167.
+ *
+ * `generate-citations.mjs` already fails the build on two cited questions
+ * sharing a byte-identical stem. That catches a copy-paste and nothing else. As
+ * a bank grows the likelier failure is two questions a player reads as the
+ * same, which are not textually identical anywhere.
+ *
+ * **Reported, never failed.** The measure is fuzzy, a legitimate pair will trip
+ * it, and a hard gate on a fuzzy measure blocks a good question at the worst
+ * moment. The exit code stays the flag count above.
+ */
+const NEAR_DUPLICATE = 0.55;
+const pairs = [];
+for (let first = 0; first < seen.length; first++) {
+    for (let second = first + 1; second < seen.length; second++) {
+        const score = overlap(seen[first].words, seen[second].words);
+        const sameOptions =
+            JSON.stringify(Object.values(seen[first].q.options).slice().sort())
+            === JSON.stringify(Object.values(seen[second].q.options).slice().sort());
+        if (score >= NEAR_DUPLICATE || sameOptions) {
+            pairs.push({ first: seen[first], second: seen[second], score, sameOptions });
+        }
+    }
+}
+
+if (pairs.length) {
+    console.log(`\n${pairs.length} pair(s) may ask the same thing:`);
+    for (const pair of pairs.sort((one, two) => two.score - one.score)) {
+        const why = pair.sameOptions ? 'identical options' : `${Math.round(pair.score * 100)}% shared wording`;
+        console.log(`  ${pair.first.file}#${pair.first.index} and ${pair.second.file}#${pair.second.index} — ${why}`);
+        console.log(`    ${pair.first.q.question}`);
+        console.log(`    ${pair.second.q.question}`);
+    }
+}
+
 process.exit(flagged ? 1 : 0);

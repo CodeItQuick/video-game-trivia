@@ -9,7 +9,14 @@ const junior_tester_js_1 = __importDefault(require("../software_testing_question
 const mid_tester_js_1 = __importDefault(require("../software_testing_questions/mid_tester.js"));
 const senior_tester_js_1 = __importDefault(require("../software_testing_questions/senior_tester.js"));
 const staff_tester_js_1 = __importDefault(require("../software_testing_questions/staff_tester.js"));
+const testing_categories_js_1 = require("../software_testing_questions/testing-categories.js");
 class SoftwareTestingQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    /**
+     * QUIZ-159. The subcategories a sitting can be drafted from. A bank that
+     * declares them offers these and not its descriptive tags, which is what
+     * makes the picker a choice between six things rather than thirty.
+     */
+    categories = testing_categories_js_1.TESTING_CATEGORIES;
     constructor() {
         super(junior_tester_js_1.default, mid_tester_js_1.default, senior_tester_js_1.default, staff_tester_js_1.default, {
             easy: 'The category is Software Testing (Junior Tester)',

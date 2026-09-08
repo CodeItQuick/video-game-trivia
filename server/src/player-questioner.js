@@ -1,4 +1,4 @@
-const { QuestionerFactory } = require('./domain/dist/questioners/questioner-factory');
+const { QuestionerFactory, REGISTERED_QUESTIONER_TYPES } = require('./domain/dist/questioners/questioner-factory');
 const { TieredQuestioner } = require('./domain/dist/questioners/tiered-questioner');
 const { RoleTrackQuestioner } = require('./domain/dist/questioners/role-track-questioner');
 const { Question } = require('./domain/dist/question');
@@ -110,8 +110,15 @@ function isRoleTrackType(questionerType) {
  */
 const REQUEUE_LIMIT = 3;
 
-/** How many topics a player may draft. QUIZ-078. */
-const MAX_DRAFTED_TAGS = 3;
+/**
+ * How many topics a player may draft. QUIZ-078.
+ *
+ * QUIZ-161 cut it from three to two. A bank carries five or six categories, so
+ * three of them is half the bank: that is a filter rather than a choice, and
+ * the narrower the pick the more the sitting measures what the player asked
+ * for. Two of six is forty questions once each category holds twenty.
+ */
+const MAX_DRAFTED_TAGS = 2;
 
 /**
  * The tier arrays a questioner holds, by field name. A tiered questioner keeps
@@ -134,17 +141,19 @@ function topTierMmrFor(questionerType) {
     if (topTierMmrCache.has(questionerType)) return topTierMmrCache.get(questionerType);
 
     let top = 0;
-    try {
+    // `QuestionerFactory.create` cannot report a miss: an unknown type falls
+    // back to a real quiz, so a typo would silently take the developer bank's
+    // top tier as this branch's threshold. The registry is what knows whether a
+    // type exists, which is what the factory's own comment says to ask.
+    if (REGISTERED_QUESTIONER_TYPES.includes(questionerType)) {
         const questioner = QuestionerFactory.create(questionerType);
         for (const [, questions] of bankFields(questioner)) {
             for (const question of questions) top = Math.max(top, question.mmr());
         }
-    } catch {
-        // A type the factory does not answer to has no bank and no threshold.
-        // Zero reads as "cannot be rated", which is what an unbuilt branch is.
-        top = 0;
     }
 
+    // Zero reads as "cannot be rated", which `branchRating` answers as
+    // not started rather than as the bottom rung.
     topTierMmrCache.set(questionerType, top);
     return top;
 }
@@ -158,22 +167,84 @@ function* bankFields(questioner) {
 }
 
 /**
- * The tags a quiz's bank carries, each with how many questions hold it, most
- * common first. QUIZ-078: a player drafts from this list, so it names what can
- * actually be asked rather than what a question happens to be tagged with once.
+ * The tags a quiz's bank carries, each with how many questions this player can
+ * still be asked, most answerable first. QUIZ-078: a player drafts from this
+ * list, so it names what can actually be asked rather than what a question
+ * happens to be tagged with once.
+ *
+ * QUIZ-158: the count is the bank count less what the player already answered,
+ * because `questionerForPlayer` narrows the bank before the seen-question
+ * filter. A tag counted across the whole bank offers a topic that then refuses
+ * the sitting it was picked for. An anonymous caller passes no keys and sees
+ * the whole-bank counts.
+ *
+ * QUIZ-159: a bank that declares categories offers those and nothing else, so
+ * the player chooses between six subjects rather than thirty labels. A bank
+ * with no categories yet falls back to its tags, because the banks are
+ * converted one at a time and the picker must keep working meanwhile.
+ *
+ * Returns `{ questionsNeeded, tags }`, or null when the quiz has no bank. The
+ * sitting size travels with the counts because a count alone does not say
+ * whether it is enough.
  */
-function bankTags(questionerType) {
+function bankTags(questionerType, answeredKeys = new Set()) {
     const bank = bankQuestions(questionerType);
     if (!bank) return null;
 
     const counts = new Map();
     for (const question of bank) {
-        for (const tag of question.tags()) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+        const answered = answeredKeys.has(questionKey(question));
+        // A tag every one of whose questions is answered still appears, at
+        // zero: the picker shows it as unpickable rather than hiding it.
+        for (const tag of reportedTags(questionerType, question)) {
+            counts.set(tag, (counts.get(tag) ?? 0) + (answered ? 0 : 1));
+        }
     }
 
-    return [...counts.entries()]
-        .map(([tag, questions]) => ({ tag, questions }))
-        .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag));
+    return {
+        questionsNeeded: questionsNeededFor(questionerType),
+        tags: [...counts.entries()]
+            .map(([tag, questions]) => ({ tag, questions }))
+            .sort((first, second) => second.questions - first.questions || first.tag.localeCompare(second.tag)),
+    };
+}
+
+/**
+ * The tags a bank reports about one of its questions. QUIZ-159.
+ *
+ * A bank that declares categories reports the category alone, because the
+ * category is what a player picks and what the mastery map is a map of. The
+ * second tag is descriptive, and a bank does not police its tag vocabulary, so
+ * reporting it would put a singleton beside a subject and call them peers.
+ */
+function reportedTags(questionerType, question) {
+    return bankCategories(questionerType) ? question.tags().slice(0, 1) : question.tags();
+}
+
+/**
+ * The categories a bank declares, or null when it has none yet. QUIZ-159.
+ *
+ * Memoised by QUIZ-176. `reportedTags` asks per question, and every miss built
+ * a whole questioner: `/api/tags` on a 121-question bank constructed the bank
+ * 121 times to read one static field off it, and the mastery map did the same.
+ * The field cannot change while the process lives, which is the same reasoning
+ * `topTierMmrCache` above already records.
+ */
+const categoriesCache = new Map();
+function bankCategories(questionerType) {
+    if (!categoriesCache.has(questionerType)) {
+        categoriesCache.set(questionerType, QuestionerFactory.create(questionerType).categories ?? null);
+    }
+    return categoriesCache.get(questionerType);
+}
+
+/** How many questions one sitting asks. Static per quiz, so memoised with it. */
+const questionsNeededCache = new Map();
+function questionsNeededFor(questionerType) {
+    if (!questionsNeededCache.has(questionerType)) {
+        questionsNeededCache.set(questionerType, QuestionerFactory.create(questionerType).totalQuestionsNeeded);
+    }
+    return questionsNeededCache.get(questionerType);
 }
 
 /**
@@ -195,6 +266,7 @@ module.exports = {
     isRoleTrackType,
     bankQuestions,
     bankTags,
+    reportedTags,
     REQUEUE_LIMIT,
     topTierMmrFor,
     MAX_DRAFTED_TAGS,

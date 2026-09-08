@@ -87,6 +87,18 @@
                  wants to see it at a glance. -->
             <span v-if="branch.progress?.complete" class="chip chip--complete">✓ Complete</span>
 
+            <!-- QUIZ-162. A branch is where the subjects actually live, so
+                 the picker the lobby card offers belongs here as well. -->
+            <TopicPicker
+              v-if="branch.questionerType && topicsPickable(branch)"
+              class="branch__topics"
+              :picker-id="`branch-${branch.id}`"
+              :host-address="hostAddress"
+              :questioner-type="branch.questionerType"
+              :model-value="picked[branch.id] ?? []"
+              @update:model-value="value => (picked = { ...picked, [branch.id]: value })"
+            />
+
             <!-- QUIZ-120. Without this the track is a page a player reads and
                  then leaves, and the tier it shows changes somewhere else. -->
             <button
@@ -110,6 +122,7 @@
 import { computed, onMounted, ref } from 'vue';
 import { playerId } from '../../player-identity';
 import { startQuiz } from '../../start-quiz';
+import TopicPicker from '../../components/TopicPicker.vue';
 import { useAuthSession } from '../../auth-session';
 import { quizRegistry } from '../../quiz-registry/quiz-registry';
 
@@ -194,9 +207,18 @@ onMounted(load);
 const labelFor = (id: string): string =>
   track.value?.branches.find(branch => branch.id === id)?.label ?? id;
 
+const definitionFor = (branch: TrackBranch) =>
+  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType);
+
 /** What this branch's quiz measures, from the registry. Empty on an unbuilt branch. */
-const measures = (branch: TrackBranch): string =>
-  quizRegistry.find(quiz => quiz.questionerType === branch.questionerType)?.description ?? '';
+const measures = (branch: TrackBranch): string => definitionFor(branch)?.description ?? '';
+
+/**
+ * QUIZ-159. Only a bank grouped into categories offers a picker, and the
+ * registry is where that is recorded, so a branch card and a lobby card agree
+ * without asking the server which banks are converted.
+ */
+const topicsPickable = (branch: TrackBranch): boolean => definitionFor(branch)?.topicsPickable === true;
 
 const starting = ref<string | null>(null);
 
@@ -204,21 +226,31 @@ const starting = ref<string | null>(null);
 const startLabel = (branch: TrackBranch): string =>
   (branch.rating?.level ?? 0) > 0 ? 'Climb this branch' : 'Start this branch';
 
+// QUIZ-162. One list per branch, held here rather than in the picker, because
+// this is what starts the sitting. A branch sitting goes through the ordinary
+// start endpoint, which already narrows a bank by tag.
+const picked = ref<Record<string, string[]>>({});
+
 const start = async (branch: TrackBranch) => {
   if (!branch.questionerType) return;
-  await startType(branch.id, branch.questionerType);
+  await startType(branch.id, branch.questionerType, picked.value[branch.id] ?? []);
 };
 
 /** The questioner behind the whole-role sitting. QUIZ-132. */
 const ROLE_TEST = 'backend-developer';
 
-const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST);
+/**
+ * QUIZ-162. The whole-role test offers no picker and is sent no tags. It draws
+ * across thirteen banks, and a tag from one of them would narrow it to that
+ * branch while still reporting itself as a sitting across the role.
+ */
+const startRoleTest = () => startType(ROLE_TEST, ROLE_TEST, []);
 
-const startType = async (startingId: string, questionerType: string) => {
+const startType = async (startingId: string, questionerType: string, tags: string[]) => {
   error.value = null;
   starting.value = startingId;
   try {
-    const started = await startQuiz(props.hostAddress, questionerType, [], await session.token());
+    const started = await startQuiz(props.hostAddress, questionerType, tags, await session.token());
     if (started.sessionId) emit('gameCreated', started.sessionId, questionerType, started.notice);
     else error.value = started.error;
   } finally {
@@ -512,6 +544,12 @@ const levels = computed<TrackBranch[][]>(() => {
    about whether it can be played. */
 .branch--complete {
   border-color: var(--color-sage);
+}
+
+/* QUIZ-162. Sits between the chips and the start button, so the choice is
+   read before the action it changes. */
+.branch__topics {
+  margin-top: 10px;
 }
 
 /* The accent lands on the node the player is pointing at, the way the lobby

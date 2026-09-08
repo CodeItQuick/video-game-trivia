@@ -18,6 +18,23 @@ export const KEYABLE = new Set(['strong', 'moderate']);
 const EMPTY_CELL = /^(—|-|)$/;
 
 /**
+ * How many questions one claim may key before the ledger is warned about it.
+ * QUIZ-165.
+ *
+ * A bank grows either by finding more claims or by asking the same claim more
+ * ways, and only the first is honest. The ledger caught itself doing the second
+ * once already, with flakiness root causes "asked three times in three
+ * costumes", and nothing measured it.
+ *
+ * Five rather than three, because a flat number misjudges a compound claim.
+ * `software_testing-14` names async wait, concurrency, order dependency and
+ * infrastructure, which is four beliefs and four honest questions, while a
+ * claim stating one measured proportion is one question. A claim that genuinely
+ * holds more facets says so in `## Claim ceilings` rather than being ignored.
+ */
+const DEFAULT_CLAIM_CEILING = 5;
+
+/**
  * Splits the document into `## Heading` sections, lower-cased. A `###`
  * subheading stays inside its parent section, which is how the query list
  * rides along with the research log.
@@ -103,6 +120,43 @@ function field(text, name) {
     return match ? match[1].replace(/`/g, '').trim() : '';
 }
 
+/**
+ * The per-claim overrides in `## Claim ceilings`, as `id — number — reason`.
+ * QUIZ-165. A claim may carry more questions than the default only by saying
+ * here how many facets it holds, so the exception is written down rather than
+ * argued each time.
+ */
+function parseCeilings(lines = []) {
+    const ceilings = {};
+    for (const line of lines) {
+        const match = line.match(/^-\s+`([\w-]+)`\s+—\s+(\d+)\s+—\s+(.+?)\s*$/);
+        if (match) ceilings[match[1]] = { limit: Number(match[2]), reason: match[3] };
+    }
+    return ceilings;
+}
+
+/**
+ * The questions a ledger declares it will never key, as `file#index — reason`.
+ * QUIZ-164.
+ *
+ * "Every question keys a claim" is the rule that makes this bank worth more
+ * than the other thirteen, and it has always had exceptions: a question asking
+ * what a fixture is tests vocabulary, and no finding speaks to vocabulary. The
+ * exceptions were prose in `## Open gaps`, which cannot tell a deliberate gap
+ * from a question somebody forgot to key.
+ *
+ * Declaring this section opts a ledger into the check. A ledger without one is
+ * unaffected, because most areas are mid-conversion and would drown in it.
+ */
+function parseUncited(lines = []) {
+    const uncited = {};
+    for (const line of lines) {
+        const match = line.match(/^-\s+`([\w.-]+#\d+)`\s+—\s+(.+?)\s*$/);
+        if (match) uncited[match[1]] = match[2];
+    }
+    return uncited;
+}
+
 /** True when a `## Open gaps` section has at least one non-blank line. */
 function hasOpenGaps(lines = []) {
     return lines.some(line => line.trim().length > 0);
@@ -117,6 +171,9 @@ export function parseLedger(text) {
         log: parseLog(found['research log'] ?? []),
         queries: parseQueries(found['research log'] ?? []),
         sources: parseSources(found['sources'] ?? []),
+        ceilings: parseCeilings(found['claim ceilings'] ?? []),
+        uncited: parseUncited(found['uncited by design'] ?? []),
+        declaresUncited: Boolean(found['uncited by design']),
         hasOpenGaps: hasOpenGaps(found['open gaps'] ?? []),
     };
 }
@@ -189,8 +246,12 @@ export function checkLedger(ledger, { questionCounts }) {
             failures.push(`${where}: grade '${claim.grade}' cites no sources — strong/moderate claims must cite at least one`);
         }
 
-        if (!new RegExp(`^${ledger.area}-\\d{2}$`).test(claim.id)) {
-            failures.push(`${where}: ID does not match '<${ledger.area}>-NN'`);
+        // QUIZ-175. Two digits capped a ledger at 99 claims, which
+        // `software_testing` reached during E16 and would have met as a
+        // malformed-id failure mid-pass. Ids stay zero-padded to two digits
+        // below 100, so `-07` and `-100` read and sort together.
+        if (!new RegExp(`^${ledger.area}-\\d{2,3}$`).test(claim.id)) {
+            failures.push(`${where}: ID does not match '<${ledger.area}>-NN' or '<${ledger.area}>-NNN'`);
         }
 
         if (claim.grade && !GRADES.has(claim.grade)) {
@@ -241,6 +302,39 @@ export function checkLedger(ledger, { questionCounts }) {
 
         if (level >= 4 && KEYABLE.has(claim.grade) && claim.questions.length === 0) {
             warnings.push(`${where}: graded '${claim.grade}' but no question covers it`);
+        }
+
+        // QUIZ-165. Counted on keyed questions only: a claim standing behind
+        // many distractors is reused, not restated.
+        const keyed = claim.questions.filter(ref => ref.role === 'key').length;
+        const override = ledger.ceilings?.[claim.id];
+        const ceiling = override?.limit ?? DEFAULT_CLAIM_CEILING;
+        if (keyed > ceiling) {
+            warnings.push(
+                override
+                    ? `${where}: ${keyed} questions key this, past its declared ceiling of ${ceiling} (${override.reason})`
+                    : `${where}: ${keyed} questions key this, past the ceiling of ${ceiling} — find another claim, or declare its facets in '## Claim ceilings'`,
+            );
+        }
+    }
+
+    // QUIZ-164. A question with no keyed claim is either a deliberate gap or an
+    // oversight, and only the ledger can tell them apart. Opt-in, because a
+    // ledger mid-conversion is uncited nearly everywhere by definition.
+    if (level >= 4 && ledger.declaresUncited) {
+        const keyed = new Set();
+        for (const claim of ledger.claims) {
+            for (const ref of claim.questions) if (ref.role === 'key') keyed.add(`${ref.file}#${ref.index}`);
+        }
+        for (const [file, count] of Object.entries(questionCounts)) {
+            for (let index = 1; index <= count; index++) {
+                const ref = `${file}#${index}`;
+                if (keyed.has(ref) || ledger.uncited[ref]) continue;
+                warnings.push(`${ref}: keys no claim and is not listed under '## Uncited by design'`);
+            }
+        }
+        for (const ref of Object.keys(ledger.uncited)) {
+            if (keyed.has(ref)) failures.push(`${ref}: listed as uncited by design but a claim keys it`);
         }
     }
 

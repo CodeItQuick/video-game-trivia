@@ -14,6 +14,8 @@ export const softwareTestingQuizDefinition: QuizDefinition = {
   questionerType: 'software-testing',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  // QUIZ-159. The first bank grouped into six categories.
+  topicsPickable: true,
   gameOverComponent: SoftwareTestingGameOver,
   statisticsComponent: SoftwareTestingStatistics,
 };

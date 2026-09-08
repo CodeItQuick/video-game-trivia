@@ -9,7 +9,14 @@ const architect_js_1 = __importDefault(require("../system_design_questions/archi
 const principal_js_1 = __importDefault(require("../system_design_questions/principal.js"));
 const staff_js_1 = __importDefault(require("../system_design_questions/staff.js"));
 const distinguished_js_1 = __importDefault(require("../system_design_questions/distinguished.js"));
+const system_design_categories_js_1 = require("../system_design_questions/system-design-categories.js");
 class SystemDesignQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    /**
+     * QUIZ-178. The subcategories a sitting can be drafted from. A bank that
+     * declares them offers these and not its descriptive tags, which is what
+     * makes the picker a choice between five things rather than six accidents.
+     */
+    categories = system_design_categories_js_1.SYSTEM_DESIGN_CATEGORIES;
     constructor() {
         super(architect_js_1.default, principal_js_1.default, staff_js_1.default, distinguished_js_1.default, {
             easy: 'The category is System Design (Architect)',

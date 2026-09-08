@@ -372,4 +372,81 @@ describe('RoleTrack – the 10-question role test', () => {
 
     expect(wrapper.find('#start-role-test').exists()).toBe(false);
   });
+  /**
+   * QUIZ-162. A branch is where the subjects live, so the picker the lobby card
+   * offers belongs on a branch card too. The whole-role test keeps offering
+   * none: it draws across thirteen banks, and one bank's tag would narrow it to
+   * that branch while still calling itself a sitting across the role.
+   */
+  describe('the topic picker on a branch', () => {
+    // QUIZ-159. Only a bank grouped into categories offers a picker, so this
+    // track carries the one converted bank beside an unconverted one.
+    const CONVERTED = 'software-testing';
+    const TOPIC_TRACK = {
+      ...TRACK,
+      branches: [
+        branch('fundamentals', 'Fundamentals', 'developer'),
+        branch(CONVERTED, 'Software Testing', CONVERTED, ['fundamentals']),
+        branch('dsa', 'Data Structures', 'dsa', ['fundamentals']),
+        branch('databases', 'Databases & SQL', null, ['fundamentals']),
+      ],
+    };
+
+    const withTopics = () => vi.stubGlobal('fetch', vi.fn((url: string) => Promise.resolve({
+      ok: true,
+      json: () => Promise.resolve(
+        url.includes('/api/track') ? TOPIC_TRACK
+          : url.includes('/api/tags') ? { tags: [{ tag: 'Flakiness & Reliability', questions: 20 }], maxTags: 2, questionsNeeded: 10 }
+            : { gameInstanceMade: true, sessionId: 'sitting-10' },
+      ),
+    })));
+
+    it('offers one on a branch whose bank has categories', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find(`#topics-toggle-branch-${CONVERTED}`).exists()).toBe(true);
+    });
+
+    it('offers none on a branch with no bank', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find('#topics-toggle-branch-databases').exists()).toBe(false);
+    });
+
+    it('offers none on a bank with no categories yet', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      expect(wrapper.find('#topics-toggle-branch-dsa').exists()).toBe(false);
+      expect(wrapper.find('#start-branch-dsa').exists()).toBe(true);
+    });
+
+    it('narrows the branch sitting to the topics picked', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await wrapper.find(`#topics-toggle-branch-${CONVERTED}`).trigger('click');
+      await flushPromises();
+      await wrapper.find(`#topic-branch-${CONVERTED}-flakiness-reliability`).trigger('click');
+      await wrapper.find(`#start-branch-${CONVERTED}`).trigger('click');
+      await flushPromises();
+
+      expect(vi.mocked(fetch)).toHaveBeenCalledWith(
+        expect.stringContaining(`tags=${encodeURIComponent('Flakiness & Reliability')}`),
+      );
+    });
+
+    it('sends the whole-role test no tags and offers it no picker', async () => {
+      withTopics();
+      const wrapper = await mountTrack();
+
+      await wrapper.find('#start-role-test').trigger('click');
+      await flushPromises();
+
+      expect(wrapper.find('#topics-toggle-backend-developer').exists()).toBe(false);
+      expect(vi.mocked(fetch)).not.toHaveBeenCalledWith(expect.stringContaining('tags='));
+    });
+  });
 });

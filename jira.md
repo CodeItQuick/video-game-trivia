@@ -33,6 +33,9 @@
 | E12 | Bank Licensing | Deliver the question banks to a paying vendor |
 | E13 | Role Tracks | Group the banks under a job title and rate each branch from the tier a player reached |
 | E14 | Accounts | Give a player an identity that survives a cleared browser, without taking the anonymous path away |
+| E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between |
+| E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
+| E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
 
 ---
 
@@ -6233,6 +6236,1896 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 
 ---
 
+## E15 — Topic Selection
+
+A player can already draft topics before a sitting (QUIZ-078), and the tag
+vocabulary makes it useless. The Testing bank carries about thirty distinct tags
+over forty questions: `Test Strategy` sits on eighteen of them and says nothing,
+while `Assertions`, `Determinism` and `Test Signal` appear once each. There is
+nothing a player can meaningfully choose between.
+
+This epic gives a bank five or six subcategories that are worth choosing between,
+of which a player may pick at most two. Testing under Backend Developer goes
+first; the other thirteen banks follow the same shape once it is proven.
+
+**The constraint the whole epic turns on.** A sitting asks ten questions, and
+`questionerForPlayer` narrows the bank before the seen-question filter, so
+`exhausted` fires when fewer than ten match. Forty questions split six ways is
+about seven each, so five of six categories would refuse to start. A drafted
+selection is deliberately excluded from QUIZ-155's recycling, so that refusal is
+permanent rather than temporary. Either a category holds enough questions or the
+player must never be offered it.
+
+**The vocabulary.** Six categories, each covering a theme
+`docs/research/practice/software_testing.md` already researches:
+
+| Category | Covers |
+|---|---|
+| Test Design & Structure | Arrange-Act-Assert, fixtures, assertions, edge cases, test smells |
+| Test Doubles & Isolation | mocks, stubs, coupling to implementation, test data |
+| Coverage & Mutation | what a suite proves, coverage as a target, mutation score |
+| Flakiness & Reliability | async waits, order dependency, determinism, quarantine, retries |
+| Strategy & Levels | the pyramid, TDD, exploratory, integration against unit |
+| Testing in CI & Distributed Systems | test selection and prioritisation, contract testing, microservices |
+
+Questions keep the existing convention of exactly two tags: one category, and one
+free descriptive tag. The category drives the picker. The second tag keeps the
+mastery map (QUIZ-076) and the strongest and weakest topic lists informative,
+since all three read the same array.
+
+---
+
+### QUIZ-158 · Offer only the topics that can fill a sitting
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+
+**Shipped:** 2026-09-07. `bankTags` takes the player's answered keys and returns
+`{ questionsNeeded, tags }`, counting each tag by what the player can still be
+asked. `/api/tags` resolves the player the way the start endpoint does, so an
+anonymous caller still gets the whole-bank counts, and the picker in
+`GameLobby.vue` sends `player_id` and the bearer token. A topic holding fewer
+than `questionsNeeded` renders struck through, disabled, and carries the reason.
+Four server tests and one frontend test cover it. Server 314 passing, frontend
+789 passing.
+
+`GET /api/tags` reports every tag with a count across the whole bank, and the
+picker offers all of them. Neither figure accounts for what this player has
+already answered, so a player can pick a topic that cannot fill a sitting and be
+refused after committing to it. `tooFewQuestions` tells them to pick again, which
+is a refusal the picker could have prevented.
+
+The count that matters is what the player can still be asked, which is the bank
+count less their answered keys. `answered.keysFor` already provides it, and
+`bankTags` already walks the bank.
+
+**This comes first because it makes the rest of the epic safe.** Every later
+ticket changes how many questions sit behind a topic, and this is what stops a
+half-finished vocabulary from offering a choice that fails.
+
+**Value alone:** a player is never offered a topic that will refuse them, which
+is true of the vocabulary as it stands today.
+
+**Acceptance Criteria:**
+- `/api/tags` reports, per tag, how many questions this player can still be asked
+- A topic that cannot fill a sitting is offered as unpickable, with the reason
+- An anonymous player sees the whole-bank counts, as today
+- `tooFewQuestions` stays as the server's answer, because a URL can still ask for one
+- The picker still lists the most-answerable topic first
+
+---
+
+### QUIZ-159 · Regroup the Testing tags into six categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-158
+
+**Shipped:** 2026-09-07. All forty questions retagged, category first and one
+descriptive tag second. The vocabulary lives in
+`domain/src/software_testing_questions/testing-categories.ts` and in
+`CONTEXT.md`, and `SoftwareTestingQuestioner` declares it as `categories`.
+
+A bank that declares categories reports the category alone through
+`reportedTags`, which both `/api/tags` and the mastery map now read, so the
+picker offers six rather than thirty-six. A bank that declares none still
+reports its tags, because the fourteen banks convert one at a time.
+
+**Decided against the ticket's wording on one point.** The results-screen
+strongest and weakest topic lists keep reading both tags, because the epic's own
+vocabulary section says the descriptive tag exists to keep them informative. The
+mastery map is a map of the bank, so it takes the categories.
+
+The four categories that hold fewer than ten are offered unpickable by QUIZ-158
+until QUIZ-160 fills them: Strategy & Levels 10, Testing in CI & Distributed
+Systems 8, Flakiness & Reliability 7, Test Design & Structure 7, Coverage &
+Mutation 4, Test Doubles & Isolation 4. Four domain tests and one server test
+cover the vocabulary. Domain 361 passing, server 315, frontend 789.
+
+Rewrite `tags:` across the four files in
+`domain/src/software_testing_questions/` so every question carries one of the six
+categories above first, and one descriptive tag second.
+
+Nothing is authored here, so the bank still holds forty and no single category
+reaches ten. QUIZ-158 is what keeps that honest: the categories are offered as
+unpickable until QUIZ-160 fills them, rather than offered and then refused.
+
+The immediate gain is elsewhere. The mastery map and the topic chips on every
+results screen read the same tags, and thirty tags over forty questions makes
+both unreadable: most tags carry one question, so they show as gaps by
+construction and never clear the two-attempt floor in `getStrongestTopics`.
+
+**Value alone:** the results screens become readable, and the vocabulary is
+decided and written down.
+
+**Acceptance Criteria:**
+- Every Testing question carries exactly two tags, the first one a category
+- The six categories are the only category values used
+- The categories are recorded in `CONTEXT.md` as domain vocabulary
+- A domain test fails if a Testing question carries an unknown category
+- The mastery map and topic chips render the six rather than thirty
+
+---
+
+### QUIZ-160 · Grow the Testing bank to twenty questions a category
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-159
+
+**Shipped:** 2026-09-07, one tier per commit as `keying-a-bank-to-its-ledger`
+requires. Eighty-one new questions take the bank from 40 to 121: thirty in each
+of the first three tiers and thirty-one in staff. Testing in CI & Distributed
+Systems holds 21 and the other five hold 20 each.
+
+Every question is a new one rather than a rewrite, so no ledger reference moved.
+All twenty-six unkeyed strong and moderate claims now carry a question, and the
+rest of the eighty-one key further questions to claims that already carried one.
+No contested or unsupported claim is keyed. Folklore-65, that flakiness is a
+property of the hardware, and folklore-41, the 80% coverage gate, are the
+distractors of `junior_tester.ts#23` and `mid_tester.ts#25`.
+
+Two tests hold the line: the per-category floor of twenty, and every category in
+at least three of the four tiers. Short-form and friction gates report 0/121,
+the ledger validates, and the bank goes from 40 cited questions to 113.
+
+**Uncovered by design:** the four folklore rows and the six contested or
+unsupported claims stay unkeyed, because only `strong` and `moderate` may key an
+answer.
+
+Forty questions cannot support six pickable categories. Twenty each is a hundred
+and twenty, so this authors about eighty new questions.
+
+Use `keying-a-bank-to-its-ledger`.
+`docs/research/practice/software_testing.md` is at maturity L4 after seven passes
+and holds **sixty-eight claims, thirty-three of them not yet keyed to a question,
+twenty-six of those graded strong or moderate**. Those are the first source. A
+claim already carries more than one question where the evidence supports it —
+claim 14 carries five — so the rest come from keying further questions to
+existing claims rather than from a new research pass.
+
+Do not key a `contested` or `unsupported` claim. Seven of the unkeyed ones are
+graded that way, and the ledger says why in its boundary column.
+
+Add questions tier by tier so the four arrays stay near thirty each. The tiers
+are drawn from independently, so an uneven bank is not fatal, but a category that
+lives only in one tier is a category the random draw meets rarely.
+
+**Value alone:** every category can fill a sitting, so the picker becomes usable.
+
+**Acceptance Criteria:**
+- Each of the six categories holds at least twenty questions
+- Every category is present in at least three of the four tiers
+- Every new question is keyed to a claim graded strong or moderate
+- `npm run check:citations` passes
+- A test asserts the per-category floor, so a later edit cannot quietly break it
+
+---
+
+### QUIZ-161 · Cut the topic pick limit from three to two
+**Type:** Feature | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `MAX_DRAFTED_TAGS` is 2. The picker reads it from
+`/api/tags` as `maxTags`, so nothing else needed changing to stay in step, and
+`GameLobby.vue`'s fallback moved with it. A third chip is disabled rather than
+one of the two being dropped, and a longer list from a URL is still truncated.
+`frontend/test/features/lobby/drafted-topics.test.ts` now fixtures `maxTags: 2`
+and asserts the third chip. Server 315 passing, frontend 789.
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-160
+
+`MAX_DRAFTED_TAGS` is 3. Three of six categories is half the bank, which is not a
+choice so much as a filter, and the narrower the pick the more the sitting
+measures what the player asked for.
+
+The constant is already served through `GET /api/tags` as `maxTags` and read by
+the picker, so the server and the interface stay in step by themselves.
+
+**Take it after QUIZ-160.** Two of six categories is forty questions once each
+holds twenty, and two of six is fourteen while they hold seven.
+
+**Value alone:** a pick names what the player wants to be tested on rather than
+what they want to avoid.
+
+**Acceptance Criteria:**
+- A player may pick at most two topics
+- A third is refused rather than silently dropping one of the two
+- `frontend/test/features/lobby/drafted-topics.test.ts` hardcodes `maxTags: 3`
+  in its fixture and asserts a fourth chip is disabled; update it to the new limit
+- The server still truncates a longer list from a URL rather than refusing it
+
+---
+
+### QUIZ-162 · Offer the topic picker on a track branch
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `frontend/src/components/TopicPicker.vue` holds the
+fetch, the pick cap and the unpickable rule, and both `GameLobby.vue` and
+`RoleTrack.vue` render it. The picks stay with the caller, because the caller is
+what starts the sitting.
+
+**No server change was needed, against what this ticket assumed.** A branch card
+starts its branch through the ordinary start endpoint, which
+`questionerForPlayer` already narrows by tag. `roleTrackForPlayer` is reached
+only by the whole-role type, and that test still offers no picker and is sent no
+tags. Nothing was threaded through it.
+
+QUIZ-145 was checked and does not want the same diff: it changes the branch card
+chips and this changes what sits between them and the start button.
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-159
+
+The picker is on the lobby only. `RoleTrack.vue` starts a branch with an empty
+tag list, and `roleTrackForPlayer` takes no tags at all, so "subcategories within
+a section" does not work where the sections actually live.
+
+A branch sitting is built through `questionerForPlayer`, which already accepts
+tags, so the server change is to thread a list through `roleTrackForPlayer` and
+pass it down.
+
+**The role test itself must keep taking no tags.** It draws across thirteen
+banks, and a tag from one of them would narrow it to that branch while still
+reporting itself as a sitting across the role.
+
+The lobby picker and a track picker would otherwise be two copies of the same
+fetch-and-cap logic, so the markup and the `togglePick` and `maxTags` handling
+come out of `GameLobby.vue` into a shared component.
+
+**Value alone:** a player choosing a branch off the roadmap can say what part of
+it they want.
+
+**Acceptance Criteria:**
+- A branch card on the track offers the same topic picker the lobby card does
+- Picking topics there narrows the branch sitting to them
+- The whole-role test offers no picker and is sent no tags
+- One component serves both callers, rather than the logic existing twice
+- QUIZ-145 also touches these cards, so check whether the two want one diff
+
+---
+
+### QUIZ-163 · Decide what a drafted pick does once it runs dry
+**Type:** Spike | **Priority:** P4 | **Status:** ✅ Done
+
+**Decided, 2026-09-07: a drafted pick still does not recycle. QUIZ-155's
+comment is confirmed in place, with the reasoning below added to it.**
+
+The ticket was right that the original reasoning was written about a tag on one
+question, and that a category of twenty is a different thing. It is still the
+same answer, because QUIZ-158 moved the refusal to before the pick. A category
+the player cannot fill is shown struck through with its remaining count and
+cannot be clicked, so nobody commits to a topic and is then refused. What was a
+dead end is now a closed door with a label on it.
+
+**What the player is told and where they go.** The chip reads how many
+questions are left for them against the ten a sitting needs. They pick another
+category, or pick nothing: an undrafted sitting on a spent bank recycles under
+QUIZ-155 already, so a player who has answered all 121 questions still has a way
+to start. `tooFewQuestions` stays as the server's answer, because a URL can
+still ask for a spent category.
+
+**Why not recycle a drafted pick.** Twenty questions is two sittings. Recycling
+one category would return the same twenty in the same narrow subject, and a
+question contributes once by its latest outcome, so a third sitting could only
+flip signs on questions the player has already met twice. That is a drill
+wearing the clothes of an assessment. Recycling the whole bank does not have
+that shape, because the draw crosses six categories and four tiers.
+
+**What would reopen this.** A deliberate drill mode, where repetition is the
+declared point and the sitting does not report an MMR. That is a different
+feature from a drafted sitting, and it would not change this rule.
+**Discovered by:** a survey of the Testing bank on 2026-09-06, which found ~30 tags over 40 questions
+**Depends on:** QUIZ-160
+
+Twenty questions behind a category is two sittings. After that the player meets
+`tooFewQuestions` on that pick for good, because QUIZ-155 deliberately excludes a
+drafted selection from recycling: a narrow pick that cannot fill a sitting is a
+bad pick rather than a spent bank.
+
+That reasoning was written when a tag was one of thirty. A category is a subject
+a player may want to drill repeatedly, which is a different thing, and the answer
+may still be the same.
+
+The output is the decision, recorded here. Do not build until it is made.
+
+**Value alone:** the boundary is decided deliberately rather than discovered by a
+player who cannot start the topic they want.
+
+**Acceptance Criteria:**
+- The decision is recorded in this ticket with its reasoning
+- If a drafted pick recycles, say what stops it becoming a drill of the same
+  twenty questions
+- If it does not, say what the player is told and where they are sent
+- Whichever way it lands, QUIZ-155's comment is corrected or confirmed in place
+
+---
+
+## E16 — Bank Depth
+
+The Software Testing bank holds 121 questions. E15 grouped them into six
+categories and put a floor of twenty under each, which is two sittings on any one
+topic before the picker stops offering it. This epic takes the bank to **400**:
+about 67 a category, 100 a tier, six sittings deep on a drafted topic and forty
+on the whole bank.
+
+**The obstacle is evidence, not authoring.** Every question here keys a `strong`
+or `moderate` claim in `docs/research/practice/software_testing.md`, which is the
+only thing separating this bank from the other thirteen. The ledger holds 57
+keyable claims carrying 120 references: 2.1 questions each on average and 7 on
+the densest. All 57 already carry a question. 400 against 57 is seven apiece, and
+the ledger already calls that a defect at three, having caught flakiness root
+causes "asked three times in three costumes".
+
+So the epic asks its first question of itself: how many questions may one claim
+carry, and therefore how many claims does 400 need? **The ceiling is five, as a
+warning rather than a rule, and a claim may exceed it by recording in the ledger
+why its facets support more.** A flat number misjudges a compound claim: `-14`
+names async wait, concurrency, order dependency and infrastructure, which is
+four beliefs and can honestly carry four questions, while `-21` says 86% of
+JUnit classes carry a smell, which is one belief and one question.
+
+At five apiece, 400 needs about 84 keyable claims against 57 today.
+
+**Who the depth is for: a stranger practising.** E11 already settled that
+replayability here is for a stranger, and the author of a bank cannot be taught
+by it. Done means forty sittings without a repeat and every drafted topic fresh
+for six. It deliberately does **not** mean a reserve of questions held back from
+practice, which is what certification integrity would want. QUIZ-086's expiring
+credential inherits the consequence: a practised learner will have met the
+questions a re-test draws. That is accepted here rather than designed around,
+and QUIZ-086 should be read with it in mind.
+
+**The measurement, taken 2026-09-07** rather than assumed, is why the categories
+are being redrawn before anything is authored:
+
+| Category | Claims | Questions | Per claim |
+|---|---|---|---|
+| Strategy & Levels | 15 | 19 | 1.3 |
+| Testing in CI & Distributed Systems | 12 | 26 | 2.2 |
+| Coverage & Mutation | 9 | 20 | 2.2 |
+| Flakiness & Reliability | 9 | 21 | 2.3 |
+| Test Design & Structure | 9 | 18 | 2.0 |
+| Test Doubles & Isolation | 5 | 24 | 4.8 |
+
+Test Doubles & Isolation rests on four claims about mocking plus one, already at
+4.8 questions each, and sixteen queries have found no more. It would need
+fourteen claims to hold 67 questions. **QUIZ-177 redraws it into Test
+Isolation**, taking order dependency and the smell-causes-flakiness claim from
+Flakiness, because a test that fails depending on what ran before it is a test
+that is not isolated. That fixes a boundary that is wrong today. It does not
+create claims and does not remove the shortfall: every category still needs
+about five more.
+
+**Growing the ledger is blocked by the shape of the skill.**
+`evidence-based-practice-questions` defines L1 to L4, says one rung per run, and
+says L4 runs no queries because it is a mapping pass. Testing has been at L4
+since 2026-08-24, so there is no defined way to research it further. QUIZ-168
+runs the first pass anyway and writes down what it did, which is the order
+QUIZ-160 proved: run it, then put the practice in the skill.
+
+**The grid.** The bank is a clean five per cell today, six categories by four
+tiers, plus one extra in staff. 400 lands as about 17 a cell. Even tiers are not
+cosmetic: `tiered-questioner.ts:174` picks a tier uniformly and then a question
+inside it, so exposure is per tier. A tier of 200 beside a tier of 30 makes each
+question in the small tier six times likelier to be drawn.
+
+**Authoring is sliced by tier, not by category.** A category ticket would spread
+47 questions across four files, leaving the tiers lopsided at every intermediate
+state, and 47 Test Doubles questions written in one sitting would key about five
+claims, which is the same defect at nine costumes. No duplicate detector catches
+that, because those questions are not textually similar. Holding six categories
+in mind at once is the point.
+
+**400 is a Testing-only number.** QUIZ-155 ties the completion ceiling to the
+bank total, so a 400-question Testing branch and a 40-question Databases branch
+stop being comparable on the track. E15 framed Testing as the pattern the others
+follow; depth is deliberately not part of that pattern yet.
+
+---
+
+### QUIZ-164 · Decide whether every question must key a claim
+**Type:** Spike | **Priority:** P1 | **Status:** ✅ Done
+
+**Decided, 2026-09-07. The invariant, in the form the authoring tickets quote:**
+
+> Every question keys a `strong` or `moderate` claim, except one whose subject
+> the ledger lists under `## Uncited by design`.
+
+The eight uncited questions are not one kind, which is what the ticket assumed.
+Six test something no finding speaks to and are now listed: the unit against
+integration boundary, the term "false positive", what a fixture is, that an
+unasserted test can fail by throwing, a missing regression test, and load
+testing, which was named as a gap at L1 and is unreached after sixteen queries.
+Vocabulary is the honest exception, because a candidate who cannot say what a
+fixture is will not follow a question about fixture smells.
+
+**The other two are not exceptions, they are unfinished.**
+`junior_tester.ts#7`, a test coupled to a renamed private helper with no mock in
+the scenario, and `staff_tester.ts#8`, which fails at midnight UTC. The ledger
+already says a claim for each is reachable, and QUIZ-169 goes after both.
+
+**The decision is enforced rather than recorded.** `validate-ledger.mjs` warns
+at L4 for any bank question that keys nothing and is not listed, and fails if a
+listed question turns out to be keyed after all. It is opt-in by declaring the
+section, because a ledger mid-conversion is uncited nearly everywhere. The two
+unfinished questions warn today, which is the check working rather than failing.
+Every other ledger still passes.
+**Discovered by:** planning E16 on 2026-09-07, counting 113 cited questions of 121
+
+Eight questions carry no ledger reference, and the ledger says none should be
+forced. They are definitional: what a fixture is, the unit against integration
+boundary, a test with no assertion, the test double taxonomy. "Vocabulary is the
+right thing to test here and no claim speaks to it."
+
+At 121 that is a rounding error. At 400, under a rule that reads "every question
+keys a strong or moderate claim", those eight are either grandfathered forever or
+deleted, and nobody has said which. Every authoring ticket in this epic quotes
+that invariant in its acceptance criteria, so the wording has to be true before
+279 questions are written against it.
+
+The output is the decision and the sentence, not a change to the bank.
+
+**Value alone:** the rule every later ticket cites is settled, and a reader can
+tell an uncited question from an oversight.
+
+**Acceptance Criteria:**
+- The decision is recorded here with its reasoning
+- The invariant is stated in one sentence, in `CONTEXT.md` or the ledger, in the
+  form the authoring tickets can quote verbatim
+- If the eight stay, say what marks them as deliberate rather than missed
+- If they go, say what replaces the vocabulary they test, or why nothing need
+
+---
+
+### QUIZ-165 · Measure the claim budget, and warn when one claim carries too many
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. `validate-ledger.mjs` warns when more than five
+questions key one claim, counting keyed roles only because a claim behind many
+distractors is reused rather than restated. A claim may declare a higher ceiling
+in a new `## Claim ceilings` section by naming the distinct beliefs it holds.
+
+`software_testing-14` declares 6: four named root causes plus the pervasiveness.
+**`software_testing-34` is left warning on purpose** — six questions on three
+beliefs is the stacking this exists to catch, and silencing it would have made
+the first use of the tool a lie. It is recorded as debt for a later pass to
+re-key.
+
+`claim-budget.mjs` in `keying-a-bank-to-its-ledger` reports the per-category
+figure, which is where the shortfall bites. Against a target of 67:
+
+| Category | Claims | Questions | Per claim | Short by |
+|---|---|---|---|---|
+| Strategy & Levels | 15 | 17 | 1.1 | 0 |
+| Testing in CI & Distributed Systems | 12 | 21 | 1.8 | 2 |
+| Coverage & Mutation | 9 | 20 | 2.2 | 5 |
+| Test Design & Structure | 9 | 18 | 2.0 | 5 |
+| Flakiness & Reliability | 8 | 15 | 1.9 | 6 |
+| Test Isolation | 7 | 22 | 3.1 | 7 |
+
+**25 more claims are needed for 400.** QUIZ-177's redraw is visible here: Test
+Isolation was 5 claims at 4.8 apiece and is now 7 at 3.1.
+**Discovered by:** planning E16 on 2026-09-07, when 400 over 57 keyable claims came to seven apiece
+
+`validate-ledger.mjs` caps nothing about how many questions one claim may carry.
+One claim carries seven today and the average is 2.1, and the ledger's own prose
+names three as a defect. Nothing measures it, so 400 questions is reachable by
+writing seven costumes per claim and nobody would notice until a player met the
+same finding three times in one sitting.
+
+Two outputs. A warning when a claim exceeds a stated ceiling, which makes the
+research passes necessary rather than optional. And a report of claims against
+questions **per category**, because the binding constraint is not the total: a
+category whose 67 questions rest on five claims is the case that fails.
+
+**The ceiling was decided on 2026-09-07: five, as a warning, and a claim may
+exceed it by recording in the ledger why its facets support more.** A flat
+number misjudges a compound claim, and the warning's job is to make somebody
+look rather than to be right. The one-off measurement is also already taken and
+is in the epic body above; what this ticket owes is the standing check, so the
+number is true next month as well.
+
+**Value alone:** stacking seven questions on one claim stops being invisible,
+which is what makes the research passes necessary rather than optional.
+
+**Acceptance Criteria:**
+- `validate-ledger.mjs` warns when a claim carries more than five keyed questions
+- A claim may declare an override in the ledger, with the reason, and the warning
+  respects it
+- A per-category report of claims, questions and questions per claim, so the
+  figure in the epic body can be re-run rather than re-derived
+- The warning does not fail the build, because the bank already exceeds it in
+  places and the run has to stay usable while that is true
+
+---
+
+### QUIZ-166 · Hold the four tiers level
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07. A domain test fails when the largest tier exceeds the
+smallest by more than a tenth, named as a constant with the draw as its reason.
+It passes against 30/30/30/31 today. The tier map was lifted to module scope so
+the floor test and this one read the same thing.
+**Discovered by:** reading the draw in `tiered-questioner.ts` while planning E16
+
+`poolToDrawFrom` picks a tier uniformly and then a question uniformly inside it,
+so exposure is per tier and not per question. The tiers hold 30/30/30/31 today
+and that is fine. Grow one to 100 while another sits at 30 and every question in
+the small tier becomes more than three times likelier to be drawn, which quietly
+turns the tier a player is rated into a different quiz.
+
+This is a leading guard rather than a trailing one. It is worth having against
+the bank as it stands, and it is what fails loudly if an authoring ticket skews
+the bank halfway through the epic.
+
+**Value alone:** the draw's fairness stops depending on nobody making a mistake.
+
+**Acceptance Criteria:**
+- A domain test fails when the largest tier is more than a tenth larger than the
+  smallest
+- The tolerance is a named constant with its reasoning beside it
+- It passes against 30/30/30/31 today
+- The test names the draw as the reason, so a later reader does not read it as
+  tidiness
+
+---
+
+### QUIZ-167 · Report the questions that ask the same thing twice
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, inside `short-form-stats.mjs` rather than as a sixth
+script. It compares every question against every other on `setup` plus stem,
+reporting a pair above 55% shared meaningful wording or with an identical option
+set. It prints after the flag count and does not touch the exit code, because a
+fuzzy measure must not block a good question.
+
+**It found a real pair on its first run, and it was mine.**
+`staff_tester.ts#31` and `mid_tester.ts#2` both keyed `-53` with the same four
+options and the same explanation, shipped in QUIZ-160 nine days after the ledger
+recorded the identical defect on `-14`. The staff question is rewritten onto a
+different facet of the claim, that the quality gain grows with task size, so the
+claim keeps two questions and they now ask two things. Nothing was reordered.
+**Discovered by:** planning E16 on 2026-09-07
+
+`generate-citations.mjs` throws on two cited questions sharing a byte-identical
+stem, and that is the whole of the duplicate protection. It cannot see two
+questions a player reads as the same, and at 400 that is the likelier failure.
+
+Key on `setup` plus stem rather than the stem alone. The friction gate caps a
+stem at ten words, so the distinguishing content lives in the setup and stems
+collide by construction: "What is the fix?" is not a duplicate of anything.
+
+Extend one of the scripts in `sharpening-quiz-questions` rather than adding a
+sixth. **Warn, never fail.** A hard gate on a fuzzy measure blocks a legitimate
+question at the worst moment, and the existing bank may already carry hits.
+
+**Value alone:** the 121 questions on disk are checked, and "is this already in
+the bank" stops being one person's memory.
+
+**Acceptance Criteria:**
+- The report flags near-duplicate `setup` plus stem pairs, and near-duplicate
+  option sets, within one area
+- It runs over `software_testing` and its findings are recorded here
+- It warns rather than exiting non-zero
+- A pair it flags can be marked as deliberate, so the same two are not re-read
+  every run
+
+---
+
+### QUIZ-168 · Harvest the folklore the distractors need
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-165
+
+**Shipped:** 2026-09-07 as pass 8. Two queries, eleven claims, twelve sources.
+The ledger goes from 68 claims to 79 and folklore from four to seven.
+
+**The method that made the yield high, and it is now in the skill.** Query the
+disconnect rather than the subject. A paper whose abstract says developers'
+perspectives do not match the evidence gives a `folklore` row and the graded row
+that corrects it in one hit. All three new folklore claims came paired that way:
+review is believed to be for finding defects while three quarters of what it
+finds is evolvability; larger files are believed defect-prone against the
+evidence on size; hard-to-test code is believed buggier while testability smells
+show no causal link to bugs.
+
+**`evidence-based-practice-questions` gains `## The deepening pass`**, written
+from what this pass did. L4 was the top rung with no defined way to research an
+area already there, which is a rule the practice had already drifted from:
+passes 5 to 7 ran at L4 with one query between them. The rung stops moving; the
+ledger does not stop growing. It is aimed by `claim-budget.mjs`, by `## Open
+gaps`, and by the ceiling warnings from QUIZ-165.
+
+**The two most useful claims are about belief itself.** `-69` and `-70` say
+developer beliefs come from personal experience rather than research and hold
+only sporadically, which is the subject this entire bank is about.
+**Discovered by:** the ledger's own note that a trap used three times would not be defensible
+
+Folklore stands at four claims and two are already spent twice. The ledger is
+explicit: "Reuse across tiers is defensible, but a third appearance of the same
+trap in one bank would not be." 279 new questions want wrong answers somebody
+actually believes, and four traps cannot carry them.
+
+Folklore comes from practitioner belief rather than from findings, so the query
+shapes of an L2 pass do not transfer and neither does its one-to-three claims a
+query. That uncertainty is why this pass goes first: it is the one whose method
+is least known.
+
+**It also writes down what a research pass on an L4 area is**, as its last step
+rather than its first. The skill says L4 runs no queries, and passes 5 to 7 ran
+at L4 with one query between them, so the practice already drifted from the
+written rule. Run the pass, then record the mode it needed.
+
+**Value alone:** the distractor vocabulary stops repeating, which is a quality
+gain against the bank as it stands, before a single new question exists.
+
+**Acceptance Criteria:**
+- New `folklore` claims, each with the practitioner source that states the belief
+- The queries are added verbatim to the research log, which the validator
+  requires to grow
+- No existing trap is left carrying a third question
+- `evidence-based-practice-questions` gains the mode this pass ran in, written
+  from what it did
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-169 · Evidence for what the bank already tests without a claim
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-168
+
+**Shipped:** 2026-09-07 as pass 9. Two queries, six claims, seven sources. The
+ledger is at 85 claims and **no question warns as uncited any more.**
+
+`staff_tester.ts#8`, the token expiring at midnight UTC, keys `-83`: ambient
+state is a flakiness cause in its own right, and controlling the clock and
+randomness APIs finds those tests far more cheaply than rerunning.
+
+`junior_tester.ts#7`, the renamed private helper, keys `-80` and takes the new
+folklore `-85` as its distractor, which is exactly the belief its scenario
+contradicts. About 28% of Java projects contain tests calling non-public methods
+directly, and renames are the refactoring most likely to break a suite. Both
+explanations were rewritten from the findings rather than left as craft advice.
+
+**The third target needed no query.** `mid_tester.ts#10` was already keyed to
+`-67` by pass 7; the Open gaps text describing it as outstanding was stale, as
+was the text describing `senior_tester.ts#2` as keying pyramid folklore. Both
+paragraphs are corrected in place.
+
+**What the budget looks like after two passes:** the shortfall for 400 is 23
+claims, down from 25, but the report counts only claims a question already keys.
+Fourteen of the seventeen new claims are unattached, and they land as Strategy &
+Levels 7, Test Design & Structure 4, Test Isolation 2, Flakiness 1. That
+re-aims QUIZ-170 away from Test Design, which this pass nearly covered, and
+towards Coverage & Mutation and Testing in CI, which neither pass touched.
+**Discovered by:** the ledger naming its own next targets under `## Open gaps`
+
+Three targets the ledger already wrote down. A clock- and randomness-driven
+flakiness claim, which is "missing and would cover a question already in the
+bank". The boundary-clustering belief behind `mid_tester.ts#10`, where "the
+honest next step is a claim to grade, not a rewrite". And tests coupled to
+implementation detail with no mock in the scenario, which `-34` does not cover
+because it is about mocks.
+
+**Refresh `## Open gaps` in the same pass.** It still describes
+`senior_tester.ts#2` as keying pyramid folklore and `senior_tester.ts#9` as
+keying an unsupported claim. Passes 5 to 7 fixed both, and the validator now
+reports zero warnings, so the ledger's prose contradicts its own table.
+
+**Value alone:** questions already on disk stop being uncited, and the ledger
+stops describing a bank that no longer exists.
+
+**Acceptance Criteria:**
+- The three named targets are searched and graded, whichever way they land
+- `mid_tester.ts#10` is re-keyed or confirmed against what the grading found
+- `## Open gaps` describes the bank as it is today
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-170 · Evidence for the categories the budget reports thinnest
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-165, QUIZ-168
+
+**Shipped:** 2026-09-07 as pass 10. Two queries, eleven claims, nine sources.
+The ledger reaches 96 claims, 79 of them keyable, with 20 keyable claims
+carrying no question yet, which is exactly the material the authoring needs.
+
+**Aimed by the measurement, not by this ticket's guess.** The ticket named Test
+Design & Structure and Test Isolation. QUIZ-169 had already nearly covered Test
+Design, so the pass went to Coverage & Mutation and Testing in CI, which neither
+earlier pass had touched.
+
+The two most surprising findings are both worth a question. Choosing which
+mutants to run barely beats choosing them at random: the ceiling over random
+sampling is about 13% and no strategy exceeded 5%. And a green build is not
+proof the work was done, with 11% of successful jobs rerun by developers who do
+not trust them. Both came with the folklore they correct, `-89` and `-95`.
+**Discovered by:** planning E16 on 2026-09-07
+
+One pass aimed where the budget runs out first. The measurement in the epic body
+says that is Test Isolation and Flakiness & Reliability once QUIZ-177 has moved
+the boundary between them, at six and seven claims against the fourteen each
+needs. Test Design & Structure and Coverage & Mutation follow at nine.
+
+**Strategy & Levels needs nothing.** Fifteen claims carrying nineteen questions
+is 1.3 apiece, so it can reach 67 on the evidence already graded, and the first
+authoring ticket can begin while this pass runs. Research is not a wall in front
+of the whole epic.
+
+**Value alone:** the two thinnest categories can be authored to their share
+without stacking seven questions on one claim.
+
+**Acceptance Criteria:**
+- The categories are chosen from QUIZ-165's report, not from this ticket's guess
+- Each targeted category ends with enough claims for its share at the ceiling
+- Where the evidence does not exist, say so here rather than grading thinly
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-171 · Grow the bank, round 1 of four
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-164, QUIZ-166, QUIZ-167, QUIZ-170, QUIZ-177
+
+**Shipped:** 2026-09-07. 71 new questions take the bank from 121 to 192, with
+all four tiers level at 48. Every category grew: Flakiness 29, Test Design 31,
+Coverage & Mutation 32, CI 32, Strategy 33, Test Isolation 35. The floor
+ratchets from 17 to 29.
+
+**All twenty uncovered claims are now keyed**, so the ledger warns about none.
+Ten folklore distractors are placed, including the four claims QUIZ-168 and
+QUIZ-170 harvested.
+
+**Two defects the gates could not catch, and what caught them.**
+`junior_tester.ts#34` shipped its correct answer in `a`: the claim says 22% of
+refactored methods carry a regression test, and `c` said "About four fifths".
+The hand read of every `c` against its stem found it, which is why that pass
+exists. And `generate-citations.mjs` refused the build because
+`staff_tester.ts#33` and `mid_tester.ts#37` both asked "What should you tell
+them?" byte for byte. QUIZ-167's report had correctly ignored that pair, because
+their setups differ and they test different claims; the two checks are
+complementary rather than redundant.
+
+**These four were re-sliced on 2026-09-07, before any of them started.** They
+were one ticket per tier file, taking junior to 100, then mid, and so on.
+QUIZ-166 shipped first and made that impossible: it fails when the largest tier
+exceeds the smallest by more than a tenth, so a ticket taking one tier from 30 to
+100 leaves the suite red until the fourth lands. Three of the four would have
+been unmergeable. The guard is right and the slicing was wrong. **QUIZ-160 ran at
+30/10/10/10 for three commits and had no test to notice.**
+
+Each ticket is now a **round**: about 70 questions spread evenly, roughly 17 to
+each of the four tiers and 3 to each of the six categories within a tier. Every
+round leaves the tiers level and every category deeper.
+
+| Round | Bank after | Per tier | Per category |
+|---|---|---|---|
+| Round 1 | 191 | ~48 | ~32 |
+| Round 2 | 261 | ~65 | ~44 |
+| Round 3 | 331 | ~83 | ~55 |
+| Round 4 | 400 | ~100 | ~67 |
+
+**Round 1 keys the twenty claims that carry no question**, because the ledger
+warns about them and they are the freshest evidence in it.
+
+**Value alone:** every tier and every topic gets deeper at once, so a player at
+any rating and on any drafted topic meets fresh questions after this round. A
+single tier would only serve the players currently rated into it.
+
+**Acceptance Criteria, shared by all four rounds:**
+- Every new question keys a `strong` or `moderate` claim, except one listed under
+  `## Uncited by design` per QUIZ-164
+- No claim exceeds the ceiling QUIZ-165 set, unless it declares its facets
+- The four tiers stay within a tenth of each other, per QUIZ-166
+- The round ratchets the per-category floor in
+  `domain/tests/software-testing-bank.test.ts` to what it achieved
+- `short-form-stats.mjs`, including its near-duplicate report, and
+  `question-friction.mjs` are clean
+- `validate-ledger.mjs` and `npm run check:citations` pass
+- Questions are appended, never reordered, because references are `file#index`
+- Every `c` is read against its own stem by hand, separately from the gates
+
+---
+
+### QUIZ-172 · Grow the bank, round 2 of four
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-171
+
+**Shipped:** 2026-09-07. 69 new questions take the bank to 261, tiers at
+65/65/65/66, thinnest category 41. The floor ratchets from 29 to 41.
+
+**A deepening pass came first, and it was needed.** At 106 claims the budget
+showed 211 free slots against 208 questions still to write, which is 400 reached
+only by putting every claim at exactly five. Two queries added eleven claims on
+test oracles and GUI fragility, which is subject matter the bank had none of and
+a working tester meets constantly.
+
+**Three ceiling warnings were relieved rather than declared away.**
+`mid_tester.ts#60`, a test asserting inside a callback, moved from `-14` to
+`-15`, which is where async wait actually lives. `staff_tester.ts#19` moved from
+`-34` to `-82`, clearing the debt QUIZ-165 recorded. `junior_tester.ts#59` moved
+from `-105` to `-47`. Only `-105` needed a declared ceiling, and it earned one by
+carrying four separately measured figures.
+
+**One key had no claim, so the claim was written rather than the key bent.**
+`-107` says oracle-gap analysis is the cheap substitute for mutation analysis;
+the two questions had been hung on `-07`, which does not say that.
+
+About 70 more questions on QUIZ-171's criteria, taking the bank to roughly 261
+and every category to about 44.
+
+**Value alone:** a second round of fresh questions at every tier and topic.
+
+---
+
+### QUIZ-173 · Grow the bank, round 3 of four
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-172
+
+**Shipped:** 2026-09-07. 70 new questions take the bank to 331, tiers at
+83/82/83/83, thinnest category 53. The floor ratchets from 41 to 52.
+
+A one-query deepening pass came first and added six claims on test environments,
+machine-learning testing and field testing, including one that cuts against the
+intuition it tests: distributed tests were measurably **less** flaky than
+non-distributed ones in the product studied.
+
+**QUIZ-167's duplicate report earned its place three times.** It caught
+`senior#79` against both `senior#6` and `staff#30`, all three asking what
+predicted TDD's quality gains, and `senior#73` against `staff#9` on the coverage
+dispute. Both were rewritten onto claims nothing had keyed. It also caught
+`junior#80` against `mid#9`, where two questions asked the same thing about
+developers over-estimating testing time; that one moved to the other half of the
+same claim, about running tests in the IDE.
+
+**The hand read caught what no gate could, again.** `junior_tester.ts#80` had
+its correct answer in `b`: the claim says half of developers do not run tests in
+the IDE, and `c` said "Almost none".
+
+**The claim budget is now the binding constraint.** Six claims went past the
+ceiling and each was given a declared facet count with its reasoning, rather
+than the questions being stacked silently. Round 4 needs another deepening pass
+or the bank stops short of 400.
+
+About 70 more on QUIZ-171's criteria, taking the bank to roughly 331 and every
+category to about 55.
+
+**Value alone:** a drafted topic reaches five sittings deep.
+
+---
+
+### QUIZ-174 · Grow the bank, round 4 of four
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-173
+
+**Shipped:** 2026-09-07. **The bank is 400 questions**, one hundred in each of
+the four tiers, and every category holds between 63 and 71. The floor ratchets
+from 52 to 63.
+
+A two-query deepening pass came first and added ten claims on test suite
+reduction and on test code readability and naming, including one `contested` row
+that cannot key anything: whether removing redundant tests preserves fault
+detection is genuinely disputed, with early studies, their replications and real
+JUnit studies disagreeing.
+
+**The claim budget finishes with room.** Every category needs fourteen claims for
+67 questions at the ceiling of five, and the thinnest holds seventeen. Average
+density is 3.1 questions a claim, against 2.1 when the epic started at 121
+questions, so the bank tripled without the evidence thinning much.
+
+**The mapping was wrong on its first attempt and the validator said so.** Thirteen
+claims went past their ceiling. Rather than declaring thirteen more facet
+overrides, two questions were rewritten onto claims with room and one key was
+moved, which brought it to zero warnings.
+
+**A third misplaced key, found by hand.** `senior_tester.ts#95` had its answer in
+`a`. That is one per round in three of the four rounds, and no gate has ever
+found one: they measure shape, length and friction, and nothing measures whether
+`c` is true.
+
+The last round, taking the bank to 400 and every category to about 67.
+
+**Value alone:** the epic's target. Forty sittings without a repeat, and six on
+any drafted topic.
+
+---
+
+### QUIZ-177 · Redraw Test Doubles & Isolation into Test Isolation
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** nothing, and QUIZ-171 to QUIZ-174 depend on it
+
+**Shipped:** 2026-09-07. `TESTING_CATEGORIES` renames the category and all 20 of
+its questions are retagged. Three moved in from Flakiness & Reliability: the two
+order-dependency questions, `junior_tester.ts#3` and `senior_tester.ts#20`, and
+`mid_tester.ts#18`, whose shared fixture is the same failure. Test Isolation
+holds 23 and Flakiness holds 17.
+
+**Unforeseen cost, and the decision taken.** The per-category floor was 20, so
+the move broke it. The floor is now 17 rather than the move being undone: what
+the guard exists to hold is that every category can still fill a ten-question
+sitting, and 17 holds it. QUIZ-171 onwards ratchets it back as each tier is
+authored, and the constant carries that note.
+
+No question changed file or index, so every ledger reference still resolves.
+Domain 363 passing, server 316, frontend 795.
+**Discovered by:** measuring claims per category on 2026-09-07 while grilling E16
+
+Test Doubles & Isolation rests on five claims carrying 24 questions, 4.8 apiece
+and already at the ceiling. It needs fourteen claims to hold its share of 400,
+and sixteen queries have found four claims about mocking. It is the one category
+that cannot be filled as drawn.
+
+The boundary is also wrong on its own terms, which is what makes this worth doing
+even if 400 never happens. Order dependency sits under Flakiness & Reliability,
+but a test that fails depending on what ran before it is a test that is not
+isolated, and the failure is the one a missing double causes: something outside
+the test decided the result. The category becomes **Test Isolation**, with two
+halves — isolation from a dependency, and isolation from another test.
+
+`-15` (order dependency dominates in Python) and `-48` (a smell capable of
+causing the flakiness) move with it.
+
+**This does not create claims.** Every category still needs about five more; the
+redraw stops one of them needing nine and fixes a boundary a player can feel.
+
+**Value alone:** the picker stops offering a topic whose questions are four
+findings in many costumes, and the vocabulary says what it means.
+
+**Acceptance Criteria:**
+- `TESTING_CATEGORIES` renames the category, and every question carrying it is
+  retagged
+- Order-dependency questions move from Flakiness & Reliability to Test Isolation
+- `CONTEXT.md` records the name, what it covers and why order dependency moved
+- The ledger's `Questions` column still resolves, because no question moved file
+  or index
+- The domain tests, the server test that asserts the six categories, and the
+  frontend fixtures that name a category all pass
+- No question is reordered, and `npm run check:citations` passes
+
+---
+
+### QUIZ-175 · Let a ledger hold more than ninety-nine claims
+**Type:** Bug | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, on its trigger rather than on a schedule. Pass 10 took
+`software_testing` to 96 claims, and the next pass would have met the ceiling as
+a malformed-id failure with no hint of what it meant. The pattern accepts two or
+three digits, ids stay zero-padded below 100 so `-07` and `-100` sort together,
+and the convention is now in the skill's invariants. All nine ledgers still
+validate.
+**Discovered by:** reading `validate-ledger.mjs:192` while planning E16
+
+Claim ids are matched against `^<area>-\d{2}$`, so a ledger cannot pass 99
+claims. `software_testing-100` fails validation as a malformed id rather than as
+anything a reader would recognise.
+
+Eighty keyable claims, plus today's eleven contested, folklore and unsupported
+rows, plus whatever QUIZ-168 harvests, lands near 101. So this is likely and not
+certain, which is why it is filed rather than taken now.
+
+**Take it when a pass first pushes a ledger past 95.** Filing it early is the
+point: it records the ceiling so nobody meets it as a mystery failure in the
+middle of a research pass.
+
+**Value alone:** a known ceiling stops being a trap.
+
+**Acceptance Criteria:**
+- The id pattern accepts three digits, and the existing two-digit ids still pass
+- The zero-padding convention for ids under 100 is stated somewhere a later pass
+  will read
+- Every ledger in `docs/research/practice/` still validates
+
+---
+
+### QUIZ-176 · Build a bank once per request, not three times
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-07, and the real defect was worse than this ticket
+described. `reportedTags` asked `bankCategories` **once per question**, and
+every one of those calls constructed a whole questioner to read one static
+field. `/api/tags` on a 121-question bank built the bank 121 times, and the
+mastery map did the same. QUIZ-159 introduced that and nothing measured it.
+
+`bankCategories` and the sitting size are now memoised the way `topTierMmrFor`
+already was, and for the reason its comment already gave. Twenty `/api/tags`
+calls go from 14ms to 6ms at 121 questions, and the saving grows with the bank
+because the waste was per question.
+
+**What is left, deliberately.** A start request still builds the bank once, and
+twice when an exhausted bank recycles, because `questionerForPlayer` filters by
+mutating the questioner it built and a shared instance would be emptied by the
+first caller. Removing that needs the filter rewritten to not mutate, which is a
+larger change than this ticket's value justifies. Three server tests cover the
+risk the caching does carry: that a filtered bank never leaks into another
+request.
+**Discovered by:** measuring the per-request cost while planning E16
+
+`GET /api/` constructs the whole bank up to twice, `/api/tags` twice, and the
+statistics endpoint once. Each construction allocates every `Question` in the
+bank, and the filtering then hashes a `questionKey` per question twice over. Only
+`topTierMmrCache` memoises anything, and its comment already gives the reason
+that applies to all of them: "building one means constructing every Question in
+it".
+
+**This is not a one-line module constant.** `player-questioner.js:37` assigns
+`questioner[field] = value.filter(...)`, so a request mutates the bank it built.
+A shared instance would be emptied by the first caller. The fix is either to
+cache the raw questions and build the filtered view without mutating, or to clone
+per request, and this ticket says which after reading it.
+
+It is worth doing at 121 and only more so at 400, and it is independent of every
+other ticket here.
+
+**Value alone:** every quiz gets cheaper to start, not only this one.
+
+**Acceptance Criteria:**
+- A start request builds the bank at most once
+- The mutation in `questionerForPlayer` cannot reach a shared instance, and a
+  test proves two sittings in a row are unaffected by each other
+- `/api/tags` stops constructing a second questioner to read its categories
+- The server suite passes unchanged
+
+---
+
+## E17 — Architecture Bank Depth
+
+E16 took Software Testing from 121 questions to 400. This epic runs the same arc
+on the architecture bank, `domain/src/system_design_questions/`. Architecture
+starts further back, and every ticket here carries that difference:
+
+| | Testing at the start of E16 | Architecture today |
+|---|---|---|
+| Questions | 121 | 40 |
+| Categories | six, picker on | none, picker off |
+| Ledger maturity | L4, ten passes | L2, two passes |
+| Keyable claims | 57 | 46 |
+| Folklore claims | 4 | 6 |
+
+**E16 left tooling behind, and the tooling is generic.** `validate-ledger.mjs`
+carries the ceiling warning and the `## Uncited by design` opt-in.
+`claim-budget.mjs` takes a ledger path and a `--target`, and groups by each
+question's first tag. `short-form-stats.mjs` carries the near-duplicate report.
+All three work on any area. E17 owes none of it again. What it owes is the area
+work: a vocabulary, boundaries, folklore, and 360 questions.
+
+**400 is fixed, and the research absorbs the variance.** The ledger draws a
+boundary Testing never drew: most of the architecture subject is definitional,
+and only what happens when teams adopt these designs has literature. That makes
+the evidence supply the uncertain quantity rather than the target. Decided
+2026-09-08: the number does not move, so a shortfall is answered with another
+research pass and never with a smaller bank.
+
+---
+
+### The vocabulary
+
+**A category is a good line when you can name its entry-tier question and its
+top-tier question.** If you cannot name the entry version, the line is a
+difficulty band and not a subject. The rule is in `CONTEXT.md` and it was written
+here, because drawing these five is what needed it.
+
+| Category | Entry rung | Top rung | Keyable claims |
+|---|---|---|---|
+| Decomposition & Service Boundaries | does splitting make it faster? | mature teams deviate from the standard advice | 14 |
+| Consistency & Its Price | what does strong consistency cost? | CAP's formalisation is contested enough to dispute its use | 10 |
+| Coupling & Change Cost | tightly coupled components cost more to maintain | modular maintenance shifts which failures you get | 10 |
+| Architectural Debt Over Time | debt accrues whether or not you plan for it | repayment raises dependency centralisation | 7 |
+| Scaling & Resource Cost | vertical or horizontal, which costs less? | replication reverses which architecture wins | 5 |
+
+**Three candidate lines failed the test and are recorded so nobody redraws
+them.** "CAP & Distributed Trade-offs" has no staff rung, because a theorem has
+no measurement rung; it is a subtopic of Consistency. "Evidence & Practice in
+Architecture" has no entry rung and sat entirely in the top tier. "Architectural
+Debt & Coupling" passed the test and failed on fat: 18 of 46 claims in one
+category, which is why it is now two.
+
+Questions keep the two-tag convention: one category first, then one free
+descriptive tag. `claim-budget.mjs` reads the first tag, and the mastery map
+reads the array.
+
+### The grid, and why it is the real constraint
+
+Measured by QUIZ-178 on 2026-09-08, after the retag. The rungs run architect,
+principal, staff, distinguished, which is the order
+`SystemDesignQuestioner` passes them to `TieredQuestioner`. Fourteen of the
+twenty category-by-tier cells are occupied and six are empty:
+
+| | architect | principal | staff | distinguished |
+|---|---|---|---|---|
+| Decomposition & Service Boundaries | 4 | 3 | **0** | 2 |
+| Consistency & Its Price | 3 | 3 | **0** | 4 |
+| Coupling & Change Cost | 1 | 1 | 5 | 2 |
+| Architectural Debt Over Time | **0** | **0** | 5 | 2 |
+| Scaling & Resource Cost | 2 | 3 | **0** | **0** |
+
+Three of the six holes are the staff tier, which is the measurable shape of
+`staff.ts` being the debt file: all ten of its questions are about coupling and
+debt. Architectural Debt Over Time is the mirror image, missing both of the two
+lower rungs. The bank was authored one tier at a time from a ledger whose themes sort by
+seniority, so the tiers became the subjects.
+
+**The holes are missing questions, not a wrong boundary.** Every candidate cut
+tried on 2026-09-08 had empty cells, so no redraw closes them and only authoring
+does. That matters because `poolToDrawFrom` skips an empty tier rather than
+failing, and a role-track sitting draws uniformly across stocked tiers. A drafted
+category with two empty tiers silently changes which rungs a player is rated on,
+which is exactly what `CONTEXT.md` forbids: choosing a category narrows what a
+sitting is about and never how hard it is.
+
+### When a guard ships
+
+**A guard ships before the growth when it is already true, and inside the change
+when it is not.** Tier balance is true today at 10/10/10/10, so QUIZ-179 files it
+ahead of the authoring. No-empty-cell is false today and stays false until round
+1, so it ships inside QUIZ-183 rather than as its own ticket. E16 learned this by
+breaking it: QUIZ-171 records four authoring tickets re-sliced after QUIZ-166
+shipped a guard three of them could not satisfy.
+
+### The claim budget, and what folklore does not buy
+
+400 over five categories is 80 each. At the ceiling of five questions a claim
+that QUIZ-165 set, each category needs about 16 keyable claims and the bank needs
+about 80. There are 46.
+
+**Folklore adds nothing to that number.** `folklore` and `contested` claims may
+never be keyed. QUIZ-181 buys distractors, which 360 new questions badly need,
+and buys no budget at all. The whole shortfall of 34 keyable claims falls on
+QUIZ-182 and QUIZ-189.
+
+E16's measured rate is about seven keyable claims a pass: its ledger went 68 to
+79 to 85 to 96 claims across passes 8, 9 and 10, taking keyable from 57 to 79.
+**34 is roughly five passes**, which is why the research is two tickets and not
+one.
+
+**Aim past 80.** Testing reached 400 on 79 keyable claims, which is 5.06 a claim
+against a ceiling of five, so it shipped with no headroom and left
+`software_testing-34` warning on purpose. A category that lands exactly on 16 has
+the same problem. Overshoot where the evidence allows it.
+
+### The rounds
+
+Five rounds of about 72, not four of 90. E16's round is the only measured
+evidence about how much authoring fits one sitting: about 70 questions over 24
+cells, which is 2.9 a cell. Architecture has 20 cells, so 90 a round is 4.5 a
+cell and 55% more work in the same shape.
+
+The defect that decides it is the one no gate catches. QUIZ-171 shipped a keyed
+answer in the wrong option and only a hand read of every option against its stem
+found it. That read scales with the round.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3.6 |
+| Round 2 | ~184 | ~46 | ~3.6 |
+| Round 3 | ~256 | ~64 | ~3.6 |
+| Round 4 | ~328 | ~82 | ~3.6 |
+| Round 5 | 400 | ~100 | ~3.6 |
+
+Authoring is sliced by round, never by tier and never by category. A per-tier
+ticket leaves QUIZ-179 red until the last one lands. A per-category ticket writes
+80 questions onto five claims in one sitting, which is the stacking defect at
+sixteen costumes.
+
+**400 is now two banks and not twelve.** QUIZ-155 ties the completion ceiling to
+the bank total, so Testing at 400 beside Databases at 40 already fails to
+compare. This epic makes it two deep banks against twelve shallow ones. That does
+not fix QUIZ-155, but it removes the reading that Testing is a one-off.
+
+**The tickets below are in dependency order, not id order.** QUIZ-188, QUIZ-189
+and QUIZ-190 were added by a grilling session on 2026-09-08 and carry the next
+free ids, which the backlog skill requires.
+
+---
+
+### QUIZ-178 · Group the architecture bank into five categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-08. `system-design-categories.ts` declares the five, the
+questioner exposes them, and all forty questions carry the category first and a
+free tag second. `claim-budget.mjs --target 80` now reports the five and no
+others. Domain 364, server 319, frontend 795 passing.
+
+**The bank holds 40 questions, not 41.** The earlier count matched the word
+`question:` inside an explanation string in `architect.ts`. The tiers are level
+at 10/10/10/10.
+
+**`system_design-30` moved from Architectural Debt Over Time to Coupling &
+Change Cost.** The claim says shared databases and poor API design are the
+debts practitioners report most, and that both create coupling between teams.
+Debt Over Time is specifically about accrual, interest and repayment, and this
+claim is about neither. The move takes Coupling to 10 keyable claims and Debt to
+7, and it filled the Coupling hole at the principal rung while opening one in
+Debt. The count of empty cells is unchanged at six.
+
+**The picker guard forbade the state this ticket ships, and was widened.**
+`server/tests/drafted-topics.test.js` asserted that the pickable banks are
+*exactly* the categorised banks, so declaring categories without
+`topicsPickable` failed it: `expected [ 'software-testing' ] to deeply equal
+[ 'software-testing', 'system-design' ]`. Conversion in two sittings is the shape
+E17 chose deliberately, so the test now takes an `UNDER_CONVERSION` list naming
+`system-design` until QUIZ-187. The accident the test was written for — a
+converted bank silently hidden — still fails. An empty list is the resting state.
+
+**Discovered by:** planning E17 on 2026-09-08, running `claim-budget.mjs` against the flat bank
+
+`claim-budget.mjs` already groups by each question's first tag, and on the
+architecture bank that is a free vocabulary rather than a chosen one. Run today it
+reports six groups: Microservices 14 claims, Architecture Decisions 14,
+Consistency 6, Distributed Systems 3, Scalability 2, and **Database Selection 1**.
+The last three are not subjects a player would draft between, and one of them
+rests on a single claim.
+
+That report aims every research ticket in this epic, so the vocabulary has to be
+the one the epic means before any pass is aimed by it.
+
+Retag all 40 questions into the five categories in the epic body, keeping the
+two-tag convention. The category comes first and the free tag second, because the
+script reads position.
+
+**The picker stays off.** Eight questions a category cannot fill a sitting of
+ten, so `topicsPickable` remains absent until QUIZ-187. The categories exist here
+to aim the research, not yet to be chosen from.
+
+**Report the grid, not only the totals.** Six of the twenty category-by-tier
+cells are empty and the per-category total cannot see them. The grid is what
+round 1 authors against and what QUIZ-187 waits on.
+
+**Value alone:** `claim-budget.mjs` reports per category against the vocabulary
+the epic means, which is what aims every research ticket after this one.
+
+**Acceptance Criteria:**
+- Every question in all four tiers carries the category tag first and one free tag second
+- The categories are declared the way `software_testing` declares them, so the
+  server and the mastery map read them
+- `claim-budget.mjs --target 80` reports the five categories and no others
+- A category-by-tier count is recorded here, so round 1 knows which cells are empty
+- `topicsPickable` is not set, and the server test from QUIZ-162 still passes
+- Any change to the vocabulary in the epic body is recorded here with its reason,
+  and re-tested against the entry-rung and top-rung rule in `CONTEXT.md`
+
+---
+
+### QUIZ-179 · Hold the architecture tiers level and ratchet a per-category floor
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-178
+
+**Shipped:** 2026-09-08. `domain/tests/system-design-bank.test.ts` holds six
+tests: two tags a question, a known category, the category in the first tag
+only, no empty category, a floor of five a category, and the tiers within a
+tenth. Domain 370 passing.
+
+**The floor starts at five**, which is Scaling & Resource Cost and is the whole
+of that category's keyable evidence. Each round ratchets it.
+
+**The tier names in the test are the rung order, not the file order.**
+`SystemDesignQuestioner` passes architect, principal, staff, distinguished as
+easy, medium, hard, extreme, so `staff.ts` is the third rung and not the second.
+The file order misled the first draft of the epic body, which has been corrected.
+
+**No `TIERS_PER_CATEGORY` test here.** Testing's equivalent requires three tiers
+of four; E17 requires all four, and that is stricter than the bank can pass
+today. It ships inside QUIZ-183 with the questions that satisfy it.
+
+**Discovered by:** E16 re-slicing four authoring tickets after QUIZ-166 shipped
+
+`poolToDrawFrom` picks a tier uniformly and then a question inside it, so
+exposure is per tier and not per question. The architecture tiers hold
+10/10/10/10 today, which is level. Grow one to 100 beside another at 30 and every
+question in the small tier becomes three times likelier to be drawn.
+
+This is a leading guard, and it holds only what is already true. **The
+no-empty-cell test is deliberately not here.** It is false today and stays false
+until round 1, so it ships inside QUIZ-183. A guard filed before the change that
+makes it pass leaves the suite red for three sittings, which is the trap QUIZ-166
+sprang on E16.
+
+Model the test on `domain/tests/software-testing-bank.test.ts`, which already
+holds both checks for Testing.
+
+**Value alone:** the draw stays fair while the bank grows, and an authoring round
+that skews it fails loudly rather than quietly.
+
+**Acceptance Criteria:**
+- A domain test fails when the largest tier is more than a tenth larger than the smallest
+- The tolerance is a named constant with the draw named as its reason
+- A per-category floor test fails when any category drops below the count the
+  last round achieved
+- Both pass against the bank as it stands after QUIZ-178
+
+---
+
+### QUIZ-180 · Take the architecture ledger to L3
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-08 as pass 3. Two queries, three sources, **no new claims**
+and 46 boundaries. Maturity reads L3 and `validate-ledger.mjs` passes at that
+rung, which it would not have done before the boundaries existed.
+
+**The two queries were aimed at the two groups the ledger named**, and both paid:
+
+- `consistency level throughput cost moderating factors workload geographic
+  distribution replication` returned the numbers that separate `-14` from `-16`.
+  The same Cassandra cluster costs about 22% centralised and up to 600% globally
+  distributed, so the boundary between them is deployment and not workload
+  alone. A third finding says which operation suffers differs by product:
+  Cassandra reads in one region, MongoDB writes across regions.
+- `architectural complexity maintenance effort moderating factors project size
+  context` bounded `-23` twice over. The adverse effect of complexity is
+  amplified **only where complexity is already high**, so it is non-linear rather
+  than proportional. And a 730,000-method study concludes that code-metric
+  results contradict one another unless the context and the granularity are
+  fixed, which is the strongest available reason not to let a question imply
+  causation.
+
+**The third named group needed no query.** `-43` and `-44` are claims about what
+the CAP theorem states, and the boundary is a scope statement rather than a
+moderator: while a partition is occurring, and nothing else.
+
+**Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
+`-46`. They are recorded in `## Open gaps` as the freshest material for round 1.
+
+**Discovered by:** the ledger's own `## Open gaps`, which names this as the next pass
+
+Every keyable claim in `docs/research/practice/system_design.md` has `—` in its
+Boundary column, and the validator requires boundaries at L3. Three groups want
+the pass most, and the ledger already says which:
+
+- `-14`, `-15` and `-16` are one finding at three magnitudes. The boundary is
+  workload shape and geographic spread. A calibration question that keys any one
+  of them without stating the deployment cannot be answered.
+- `-43` and `-44` describe what the CAP theorem constrains. Key them only where
+  the question asks about the theorem. A question that asks whether a system can
+  have all three tests the folklore instead.
+- `-23` correlates complexity with bug-fixing effort across 1,252 projects. The
+  direction is not established, so no question may imply that lower complexity
+  causes higher feature throughput.
+
+**The uncited questions are not settled here.** They belong to the L4 mapping
+pass in QUIZ-188, which is what L4 is for. This ticket advances one rung and
+stops, because the skill's one-rung rule is what stops a run leaving ungraded
+claims behind it.
+
+**Value alone:** 360 questions cannot be written against claims that do not say
+where they hold. This is the wall in front of the authoring, and it is the one
+Testing never hit because it reached L3 before anything was keyed.
+
+**Acceptance Criteria:**
+- Every keyable claim carries a boundary, or a stated reason why it needs none
+- The three groups above are handled explicitly, in the ledger rather than here
+- Maturity reads L3 and the pass is added to the research log
+- `validate-ledger.mjs` passes at L3
+
+---
+
+### QUIZ-188 · Map the architecture ledger to the bank at L4
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-180
+
+**Shipped:** 2026-09-08 as pass 4. No queries, because L4 is a mapping pass.
+Maturity reads L4.
+
+**The map in both directions.** Six keyable claims carry no question — `-04`,
+`-06`, `-08`, `-24`, `-39` and `-46` — and the validator now warns about each,
+which is the report round 1 authors against. **No question is uncited**: all
+forty key a claim, because all forty were authored from this ledger.
+
+**`## Uncited by design` is declared and empty, on purpose.** The warning is
+opt-in on the heading existing, so declaring it with nothing in it is what
+switches the check on for every question E17 writes from here. The section says
+what will belong in it: the definitional two thirds of the architecture subject
+that the ledger's own scope statement excludes, and vocabulary as the honest
+exception. An empty list that arms a check is worth more than a list written
+after the fact.
+
+**Discovered by:** a grilling session on 2026-09-08, which found E17 running a deepening pass on an L3 ledger
+
+`evidence-based-practice-questions` defines the deepening pass only for an area
+at L4, and L4 is a mapping pass over the bank rather than a research pass. E17 as
+first filed went from L3 straight to the folklore harvest, so the mapping never
+ran and nothing produced the list the authoring consumes.
+
+The pass maps claims to questions in both directions. It reports the keyable
+claims that carry no question, which is the freshest material round 1 keys, and
+the questions that key nothing, which QUIZ-164's invariant makes a decision
+rather than an oversight.
+
+**This ticket owns `## Uncited by design`.** The architecture bank is largely
+definitional by the ledger's own account, so the section is likely to be longer
+here than Testing's six entries. Each listed subject says what it tests and why
+no claim speaks to it. Vocabulary is the honest exception; an unfinished keying
+is not.
+
+**Value alone:** the uncovered-claim list and the uncited-question list exist,
+which is what aims QUIZ-182 and QUIZ-189 and what round 1 authors against.
+
+**Acceptance Criteria:**
+- Maturity reads L4 and the pass is recorded in the research log
+- Every keyable claim carrying no question is listed
+- Every bank question keying nothing is keyed, or listed under `## Uncited by design` with its reason
+- `validate-ledger.mjs` passes at L4 with no uncited warnings
+
+---
+
+### QUIZ-181 · Harvest the folklore the architecture distractors need
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-188
+
+**Shipped:** 2026-09-08 as pass 5. Two queries, **15 claims and 11 sources**.
+Folklore goes from six to ten and the ledger from 52 claims to 67.
+
+**The disconnect query paid twice over, which is QUIZ-168's method holding on a
+second area.** Neither query named a subject; both named a mismatch.
+
+- `design patterns architecture practitioner beliefs contradicted empirical
+  evidence maintainability` was the richer of the two. Patterns are believed to
+  improve quality and a 2008 study says the opposite in as many words: "contrary
+  to popular beliefs, design patterns in practice impact negatively several
+  quality attributes". A systematic mapping of all 23 catalogued patterns found
+  **no firm support for any general claim** made for them. A multi-site
+  replication then supplies the boundary that keeps this honest: Decorator does
+  beat the simpler solution, but only for a developer who already knows the
+  pattern. And pattern classes turn out to be among the *most* change-prone in a
+  system, after accounting for size, which is the second folklore pair.
+- `technical debt developer perception mismatch measured impact empirical
+  evidence` gave the debt-tooling trap. Measured debt and self-admitted debt
+  differ significantly across fourteen production products, so a tool reading is
+  not the amount owed. Beside it sits the broken-windows result, which is a
+  **causal** finding from a controlled experiment rather than a correlation:
+  working in a high-debt system makes a developer more likely to add debt.
+
+**No trap carries a third question**, which the ticket required. The eight
+distractor references are unchanged; this pass added claims and keyed nothing.
+
+**Twelve keyable claims now carry no question**, up from six. Eleven of the
+fifteen new claims are keyable and unattached, which is exactly the material the
+authoring rounds need.
+
+**Discovered by:** the ledger's own note that six folklore claims is thin for 46 keyable ones
+
+Six folklore claims carry eight distractor references today, and two of the six
+are already spent twice. 360 new questions need wrong answers that somebody
+actually believes, and six traps cannot carry them.
+
+Run the deepening pass QUIZ-168 wrote into `evidence-based-practice-questions`,
+with the query shape that made its yield high: **query the disconnect rather than
+the subject.** A paper whose abstract says practitioner belief does not match the
+evidence gives a `folklore` row and the graded row that corrects it in one hit.
+All three folklore claims QUIZ-168 found came paired that way.
+
+The architecture ledger already contains the pattern. `-39`, `-40` and `-41` all
+say industrial microservice practice differs from what the literature advocates,
+which is a disconnect with the folklore sitting beside it unstated.
+
+**This buys no budget.** A folklore claim may never be keyed, so the shortfall
+this epic has to close is untouched by this ticket and falls entirely on QUIZ-182
+and QUIZ-189.
+
+**Value alone:** the distractor vocabulary stops repeating, which improves the 40
+questions on disk before a single new one exists.
+
+**Acceptance Criteria:**
+- New `folklore` claims, each with the practitioner source that states the belief
+- No existing trap is left carrying a third question
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-182 · Evidence for the two thinnest architecture categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-178, QUIZ-188
+
+**Shipped:** 2026-09-08 as pass 6. Two queries, 20 claims, 16 sources. **Both
+targeted categories now clear 16 keyable claims**, which is their share of 400
+at the ceiling. The ledger holds 87 claims, 74 of them keyable.
+
+**The targets were re-aimed by the measurement, exactly as the ticket required.**
+This ticket was filed naming Scaling & Resource Cost and Architectural Debt Over
+Time. QUIZ-181's folklore pass then landed five keyable debt claims as a side
+effect of querying the debt-tooling disconnect, taking Debt from 7 to 12. So the
+pass went to **Scaling (5) and Consistency (10)** instead. QUIZ-170 was re-aimed
+the same way in E16, for the same reason.
+
+**Scaling was the harder half and needed eleven claims.** The two most useful
+are counter-intuitive. Autoscaling **tends to over-provision and can leave a
+lower utilisation rate than a fixed scale-out or scale-up strategy**, which is
+the folklore `-69` corrected. And serverless scaling spends the equivalent of 10
+to 40 percent of request-handling CPU on instance churn while allocating 2 to 10
+times the memory actually used — with the boundary that reducing the overhead
+degrades performance, so it is a trade rather than waste.
+
+**Consistency's six are about the gap between a documented level and a delivered
+one.** `-79` is graded `strong`: production databases do not always provide the
+isolation they claim, and every checker built to look has found violations. Its
+boundary is the honest part — the databases examined are the ones people
+suspected, so a clean check is not proof. Beside it sits an inversion worth a
+calibration question: in part of the configuration space, snapshot isolation
+produces *more* integrity violations than multi-version read committed.
+
+**Six claims remain owed** — one each in Decomposition and Coupling, four in
+Debt Over Time — and QUIZ-189 closes them.
+
+**Discovered by:** planning E17 on 2026-09-08, when 400 over 46 keyable claims came to 8.7 apiece
+
+Scaling & Resource Cost holds five keyable claims and Architectural Debt Over
+Time holds eight, against the sixteen each needs for its share of 400 at the
+ceiling. They are the two that stall the rounds soonest.
+
+**The targets are confirmed against QUIZ-178's report, not taken from this
+ticket.** QUIZ-170 named two categories and the measurement sent it to two
+others, because an earlier pass had already covered one of them.
+
+Where the evidence does not exist, say so here rather than grading thinly. The
+ledger's stated boundary is that most of the architecture subject is
+definitional, and a claim invented to fill a budget is worse than a short
+category. 400 does not move, so a shortfall is answered by another pass.
+
+**Aim past sixteen.** Testing reached 400 at 5.06 questions a claim against a
+ceiling of five and shipped with no headroom.
+
+**Value alone:** Scaling stops being the category that runs out first, so rounds
+2 onward have evidence for every cell they fill.
+
+**Acceptance Criteria:**
+- Scaling & Resource Cost and Architectural Debt Over Time each clear 16 keyable claims
+- The targets are re-checked against QUIZ-178's report before the pass runs
+- Where the evidence does not exist, the shortfall is recorded here
+- The queries are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-189 · Evidence for the remaining three architecture categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-182
+
+**Shipped:** 2026-09-08 as pass 7. Two queries, 9 claims, 7 sources. **The
+budget is closed**: 96 claims, 82 of them keyable against a target of 80, and
+every category clears its share of 16.
+
+| Category | Keyable claims |
+|---|---|
+| Decomposition & Service Boundaries | 17 |
+| Architectural Debt Over Time | 17 |
+| Consistency & Its Price | 16 |
+| Coupling & Change Cost | 16 |
+| Scaling & Resource Cost | 16 |
+
+**The best claim in the pass answers a question the bank never asked.** A
+retrospective cohort study — a design chosen specifically to assess causality —
+compared microservice-first GitHub projects against comparable monolithic ones
+and found **no statistically significant difference in velocity**. The bank
+already had `-48`, the folklore that migrating makes a system faster; this is the
+delivery-speed half of the same belief, and it is now gradable rather than
+folklore.
+
+**The aging-system pair is the other one worth naming.** 1,300 systems over 19
+million changes and 25 years: atrophy stunts evolution, raises bug-proneness and
+disengages developers, and small increments of modularity are a powerful antidote
+whose potency fades as the system ages. The authors' own conclusion becomes
+folklore `-95`: refactoring the architecture **slows** decay and does not stop
+it, so organisations must plan to retire systems rather than hope to maintain
+them.
+
+**42 keyable claims carry no question**, which is what the five authoring rounds
+now consume.
+
+**Discovered by:** a grilling session on 2026-09-08, costing the shortfall at E16's measured rate
+
+Decomposition & Service Boundaries holds 14 keyable claims, Consistency & Its
+Price 10, and Coupling & Change Cost 9. All three need 16.
+
+The shortfall for the whole bank is 34 keyable claims and E16 found about seven a
+pass, so the research is five passes and cannot be one ticket. QUIZ-182 takes the
+two that block soonest. This one clears the budget.
+
+**Done is a number, not a pass count.** This ticket ends when
+`claim-budget.mjs --target 80` reports no category short, however many passes
+that takes.
+
+**Value alone:** rounds 4 and 5 can be authored without stacking sixteen
+questions on one claim.
+
+**Acceptance Criteria:**
+- `claim-budget.mjs --target 80` reports no category short of its claims
+- Where the evidence does not exist, the shortfall is recorded here
+- The queries for every pass are added verbatim to the research log
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-183 · Grow the architecture bank, round 1 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-179, QUIZ-182
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 40 to 112, tiers
+level at 28 each. Domain 371, server 319, frontend 795 passing.
+
+**Every cell of the grid is now stocked**, at five or six questions each:
+
+| | architect | principal | staff | distinguished |
+|---|---|---|---|---|
+| Decomposition & Service Boundaries | 6 | 6 | 6 | 6 |
+| Consistency & Its Price | 6 | 6 | 6 | 6 |
+| Coupling & Change Cost | 5 | 6 | 5 | 6 |
+| Architectural Debt Over Time | 6 | 5 | 5 | 5 |
+| Scaling & Resource Cost | 5 | 5 | 6 | 5 |
+
+The six empty cells are filled and the floor ratchets from 5 to 21.
+
+**All 42 uncovered claims are keyed**, so the validator warns about none. Eleven
+folklore claims are placed as distractors, including seven of the eight harvested
+by QUIZ-181 and QUIZ-182. **`-47` and `-51` were deliberately passed over**: they
+already carry three and two references, and a trap on its third appearance in one
+bank is not defensible.
+
+**The near-duplicate report earned its place on the first run.** A staff question
+keying `-14` came back at 65% shared wording with `architect.ts#4`, which keys the
+same claim — "How much throughput does that cost?" against "Roughly what
+throughput does that cost?". It was rewritten onto the claim's boundary instead,
+asking which deployment the ten-to-twenty-five percent figure assumes. Two
+questions on one claim now ask two things.
+
+**The option gate caught six shapes and taught one rule worth writing down.**
+`short-form-stats.mjs` classifies any option opening with "a" or "an" as a
+quantity, because those are quantifiers, so an option set mixing "A bigger
+machine" with noun phrases reads as two shapes. Avoid the leading article unless
+every option carries one.
+
+**Discovered by:** planning E17 on 2026-09-08
+
+Each round adds about 72 questions spread evenly: roughly 18 to each of the four
+tiers and about 3.6 to each of the twenty category-by-tier cells. Every round
+leaves the tiers level and every category deeper.
+
+**Round 1 fills the six empty cells**, which is what makes the categories
+subjects rather than difficulty bands. Three of the six are the staff tier.
+
+**Round 1 also ships the no-empty-cell test**, in the same diff as the questions
+that make it pass, per the guard rule in the epic body. Rounds 2 to 5 inherit it.
+
+**Round 1 keys the claims that carry no question yet**, from QUIZ-188's list,
+because the validator warns about them and they are the freshest evidence in the
+ledger.
+
+**Value alone:** every tier and every category gets deeper at once, so a player
+at any rating meets fresh questions after this round. A single tier would only
+serve the players currently rated into it.
+
+**Acceptance Criteria, shared by all five rounds:**
+- Every new question keys a `strong` or `moderate` claim, except one listed under
+  `## Uncited by design` per QUIZ-164 and QUIZ-188
+- A question that keys `-01`, `-09`, `-14`, `-15` or `-16` states the regime it is
+  in, per the boundaries QUIZ-180 wrote
+- No claim exceeds the ceiling QUIZ-165 set, unless it declares its facets
+- The four tiers stay within a tenth of each other, per QUIZ-179
+- No category-by-tier cell is empty
+- The round ratchets the per-category floor to what it achieved
+- Every option is read by hand against its stem, because a keyed answer in the
+  wrong position is the defect no gate catches
+- `short-form-stats.mjs`, including its near-duplicate report, and
+  `question-friction.mjs` are clean
+- `validate-ledger.mjs` and `npm run check:citations` pass
+- Questions are appended, never reordered, because references are `file#index`
+
+---
+
+### QUIZ-184 · Grow the architecture bank, round 2 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-183
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 112 to 184, tiers
+level at 46 each. The floor ratchets from 21 to 34. Domain 371, server 319,
+frontend 795 passing.
+
+**Every claim now carries a second question, and none carries more than four.**
+`claim-budget.mjs --target 80` reports no category short: Consistency 2.4
+questions a claim, the rest at 2.1 or 2.2.
+
+**The round was authored by facet rather than by claim.** A second question on a
+claim asks what the first did not: `-14` is asked once for its number and once
+for the baseline that number is measured against, and `-02` once for the
+recommendation and once for the boundary above which the evidence is silent.
+That is what keeps the near-duplicate report quiet at two questions a claim, and
+it is the discipline rounds 3 to 5 need most, because the facets get scarcer.
+
+**Five more folklore claims are placed as distractors.** None reaches a third
+reference.
+
+The bank goes from about 112 to about 184. Acceptance criteria are QUIZ-183's,
+shared by all five rounds.
+
+**Value alone:** a second sitting on any drafted topic draws questions the first
+one could not.
+
+---
+
+### QUIZ-185 · Grow the architecture bank, round 3 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-184
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 184 to 256, tiers
+level at 64 each. The floor ratchets from 34 to 47. Domain 371, server 319,
+frontend 795 passing.
+
+**The round was aimed by the reference counts rather than by category.** Before
+it, fourteen keyable claims carried one question, 38 carried two, 26 carried
+three and four carried four. The round took the fourteen singletons up first,
+then the doubles, and left the four at four alone. Consistency & Its Price is now
+the densest category at 3.4 questions a claim.
+
+**Three duplicate stems were caught, two by `generate-citations.mjs` and one by
+the near-duplicate report.** `distinguished.ts#43` and `#51` both asked "What
+does the evidence say?", and two staff questions both asked "What does the
+evidence predict?" — a generic stem is the natural thing to reach for at this
+depth, and it is exactly what a byte-identical check catches. The report also
+found `architect.ts#53` and `principal.ts#16` carrying an identical option set
+for the same claim, which is the sharper failure: two questions that look
+different and answer the same.
+
+**Fixing a stem is not free.** Renaming one of the pair to "What does that budget
+assume?" left a stem that no longer matched its own options, which were about how
+realistic the budget was. It reads "How realistic is that budget?" now. A stem
+edit made to satisfy a gate has to be re-read against the options.
+
+The bank goes from about 184 to about 256. Acceptance criteria are QUIZ-183's,
+shared by all five rounds.
+
+**Value alone:** every category passes 50 questions, which is five sittings on a
+drafted topic.
+
+---
+
+### QUIZ-186 · Grow the architecture bank, round 4 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-185, QUIZ-189
+
+**Shipped:** 2026-09-08. 72 new questions take the bank from 256 to 328, tiers
+level at 82 each. The floor ratchets from 47 to 61. Domain 371, server 319,
+frontend 795 passing.
+
+**This is the round where the ceiling started to bite.** Consistency & Its Price
+now rests at 4.2 questions a claim against a warning threshold of five. Two
+claims went past it and they were handled differently, which is the useful part:
+
+- **`-27` declares a ceiling of 6.** It carries two separate findings — that
+  architectural debt accumulates constantly and unavoidably, and that refactoring
+  is triggered reactively by a delivery crisis. Two beliefs, six questions, and
+  the first entry in this ledger's `## Claim ceilings`.
+- **`-32` did not.** "Technical debt reduces reliability over a multi-year
+  lifecycle" is one belief, so a sixth question on it is the stacking defect the
+  warning exists to catch. The question was rewritten onto `-93`, asking which
+  finding about an aging system reaches a finance committee.
+
+**Eight duplicate stems and thirteen malformed option sets were caught.** At four
+questions a claim the generic stem is the path of least resistance, and "What
+should you expect?" appeared three times across two files. The option gate found
+the same leading-article trap as round 1 plus four options over the three-word
+limit, and two option pairs that were the same answer written twice — "Metrics
+override people" beside "People override metrics".
+
+The bank goes from about 256 to about 328. Acceptance criteria are QUIZ-183's,
+shared by all five rounds.
+
+**Value alone:** every category passes 65 questions, which is six sittings on a
+drafted topic.
+
+---
+
+### QUIZ-190 · Grow the architecture bank, round 5 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-186
+
+**Shipped:** 2026-09-08. **The bank reaches 400**, 100 questions in each of the
+four tiers, every one of the twenty category-by-tier cells stocked at fifteen or
+more. The floor ratchets from 61 to 74. Domain 371, server 319, frontend 795
+passing.
+
+| Category | Questions | Claims | Per claim |
+|---|---|---|---|
+| Decomposition & Service Boundaries | 85 | 17 | 5.0 |
+| Coupling & Change Cost | 83 | 19 | 4.4 |
+| Architectural Debt Over Time | 81 | 17 | 4.8 |
+| Consistency & Its Price | 77 | 16 | 4.8 |
+| Scaling & Resource Cost | 74 | 16 | 4.6 |
+
+**Sixteen claims went past the ceiling on the first keying, and the split between
+them is the useful record.** Seven were genuinely compound and now declare six in
+`## Claim ceilings`, each naming its two findings — `-13` organisational change
+and where the work goes, `-21` coupling cost and its concentration, `-26` linear
+against exponential accrual, `-28` detection and remediation, `-55` one finding
+per pattern, `-67` what experience changes and what it costs, `-84` the missing
+comparison and the workload dependence.
+
+**Nine were not, and ten questions were rewritten onto claims with headroom.**
+`-62` had reached seven, which is the stacking defect at its worst: "measured and
+self-admitted debt differ" is one belief however many ways it is asked. The
+rewrites went to claims the round had under-used, and each was re-read against
+the near-duplicate report afterwards, which caught one option pair that had
+become the same answer twice.
+
+**The epic's arithmetic held.** 400 over 82 keyable claims is 4.88, and the epic
+body warned that leaves no headroom. It did not: the last round spent every slot
+the ceiling allowed and needed seven declared overrides to fit. A sixth round
+would have needed new evidence, not new questions.
+
+The bank reaches 400. Acceptance criteria are QUIZ-183's, shared by all five
+rounds.
+
+**Value alone:** forty sittings on the whole bank without a repeat, which is what
+the epic promised.
+
+---
+
+### QUIZ-187 · Offer architecture topics in the picker
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-183
+
+**Shipped:** 2026-09-08. `topicsPickable: true` on the system-design definition
+and `system-design` removed from the `UNDER_CONVERSION` list QUIZ-178 added to
+`server/tests/drafted-topics.test.js`. That list is empty again, which is its
+resting state. Server 319 and frontend 795 passing.
+
+**No component work was needed**, as the ticket expected. The picker has been one
+component shared by `GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, and both
+read `topicsPickable` from the definition.
+
+**Both conditions the ticket set are met.** Every category holds 21 questions,
+which is two sittings before QUIZ-158's guard could strike it, and every category
+carries questions in all four tiers, so drafting one narrows what a sitting is
+about without changing which rungs it draws from.
+
+**Discovered by:** planning E17 on 2026-09-08, splitting the conversion from the picker
+
+QUIZ-178 groups the bank and deliberately leaves the picker off, because eight
+questions a category cannot fill a sitting. Round 1 takes every category past ten
+and fills every empty cell, so the picker becomes honest and this ticket turns it
+on.
+
+**Both conditions matter.** Ten questions makes a category pickable. Questions in
+all four tiers makes the choice a subject rather than a difficulty band, and
+without it a drafted category quietly changes which rungs the player is rated on.
+
+Set `topicsPickable: true` in
+`frontend/src/quizzes/system-design/system-design-quiz.definition.ts`. The picker
+component is shared by `GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, so no
+component work is expected. If any is needed, that is a finding worth recording
+here.
+
+**The server test QUIZ-162 added is what makes this owed rather than optional.**
+It fails when a bank that declares categories ships with the picker hidden.
+
+**Value alone:** a player can draft an architecture topic, which is the whole
+point of grouping the bank.
+
+**Acceptance Criteria:**
+- `topicsPickable` is true for `system-design`
+- Every category is offered as pickable for a player with no history
+- Every category holds questions in all four tiers
+- A player deep into one category still sees it struck through when it can no
+  longer fill a sitting, per QUIZ-158
+- The picker appears on both the lobby card and the branch card
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -6394,3 +8287,36 @@ result: E14 closes with three tables keyed on `player_id` and no fourth.
 | QUIZ-155 | Recycle an exhausted branch instead of stranding the player | E13 Role Tracks | P2 | Yes       |
 | QUIZ-156 | Stop comparing players to each other | E13 Role Tracks | P3 | Yes       |
 | QUIZ-157 | Drop the unused score_histogram table | E13 Role Tracks | P4 | No        |
+| QUIZ-158 | Offer only the topics that can fill a sitting | E15 Topic Selection | P2 | Yes       |
+| QUIZ-159 | Regroup the Testing tags into six categories | E15 Topic Selection | P2 | Yes       |
+| QUIZ-160 | Grow the Testing bank to twenty questions a category | E15 Topic Selection | P2 | Yes       |
+| QUIZ-161 | Cut the topic pick limit from three to two | E15 Topic Selection | P3 | Yes       |
+| QUIZ-162 | Offer the topic picker on a track branch | E15 Topic Selection | P2 | Yes       |
+| QUIZ-163 | Decide what a drafted pick does once it runs dry | E15 Topic Selection | P4 | Yes       |
+| QUIZ-164 | Decide whether every question must key a claim | E16 Bank Depth | P1 | Yes       |
+| QUIZ-165 | Measure the claim budget, and warn when one claim carries too many | E16 Bank Depth | P2 | Yes       |
+| QUIZ-166 | Hold the four tiers level | E16 Bank Depth | P2 | Yes       |
+| QUIZ-167 | Report the questions that ask the same thing twice | E16 Bank Depth | P2 | Yes       |
+| QUIZ-168 | Harvest the folklore the distractors need | E16 Bank Depth | P2 | Yes       |
+| QUIZ-169 | Evidence for what the bank already tests without a claim | E16 Bank Depth | P2 | Yes       |
+| QUIZ-170 | Evidence for the categories the budget reports thinnest | E16 Bank Depth | P2 | Yes       |
+| QUIZ-171 | Grow the bank, round 1 of four | E16 Bank Depth | P2 | Yes       |
+| QUIZ-172 | Grow the bank, round 2 of four | E16 Bank Depth | P2 | Yes       |
+| QUIZ-173 | Grow the bank, round 3 of four | E16 Bank Depth | P2 | Yes       |
+| QUIZ-174 | Grow the bank, round 4 of four | E16 Bank Depth | P2 | Yes       |
+| QUIZ-175 | Let a ledger hold more than ninety-nine claims | E16 Bank Depth | P3 | Yes       |
+| QUIZ-176 | Build a bank once per request, not three times | E16 Bank Depth | P3 | Yes       |
+| QUIZ-177 | Redraw Test Doubles & Isolation into Test Isolation | E16 Bank Depth | P1 | Yes       |
+| QUIZ-178 | Group the architecture bank into five categories | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | Yes       |
+| QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
+| QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
+| QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |

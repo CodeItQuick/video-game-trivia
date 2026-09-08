@@ -39,6 +39,17 @@ export interface QuizDefinition {
   answerCount: number;
   /** Overrides the derived estimate shown on the lobby card, in minutes. */
   estimatedMinutes?: number;
+  /**
+   * The bank is grouped into five or six categories worth choosing between, so
+   * it offers a topic picker. QUIZ-159 converted Software Testing first and the
+   * other thirteen follow one at a time.
+   *
+   * An unconverted bank carries about thirty tags over forty questions, most of
+   * them on a single question, which is a list rather than a choice. It offers
+   * no picker until its vocabulary lands. Set this in the same commit that
+   * gives the questioner its `categories`.
+   */
+  topicsPickable?: boolean;
   gameOverComponent: Component;
   statisticsComponent: Component;
 }

@@ -42,6 +42,39 @@ export type PracticeCitation = {
  * keeps this honest when a stem is reworded.
  */
 export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
+    "Against which setting?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "boundary": "Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How certain is the mirroring?": [
         {
             "area": "agile",
@@ -80,6 +113,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How common is that experience?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "How common is that outcome?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How common is that story?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How common is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "How did behaviour change compare?": [
         {
             "area": "security",
@@ -108,6 +217,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "How did belief compare with measurement?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-05",
+            "claim": "Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms",
+            "grade": "moderate",
+            "boundary": "Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "On (Mis)perceptions of testing effectiveness: an empirical study",
+                    "url": "https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop",
+                    "authors": "S. Vegas et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "How did measured reuse respond?": [
         {
             "area": "security",
@@ -125,6 +260,34 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "year": 2017
                 }
             ]
+        }
+    ],
+    "How did performance differ?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-74",
+            "claim": "Three scaling policies of different styles all improved performance with no significant difference between them; the trade-offs appeared in cost, efficiency and complexity instead",
+            "grade": "moderate",
+            "boundary": "One representative case study evaluated by simulation, not by deployment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Architecture-based Evaluation of Scaling Policies for Cloud Applications",
+                    "url": "https://consensus.app/papers/details/c5fd0bab36355d76b4c76551d6ad0f7d/?utm_source=claude_desktop",
+                    "authors": "Floriment Klinaku et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-73",
+            "claim": "The style of a scaling policy, centralised against decentralised, is what decides the performance it delivers",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "How did the two answers compare?": [
@@ -146,13 +309,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do defect rates compare?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-57",
+            "claim": "Defect rates differ sharply between patterns in industrial code, ranging from 63 to 154 percent of the average rate",
+            "grade": "moderate",
+            "boundary": "One 500,000-line commercial C++ product over three years. The ranking is per pattern, not per project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Defect frequency and design patterns: an empirical study of industrial code",
+                    "url": "https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop",
+                    "authors": "Marek Vokác",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
     "How do mature teams actually split?": [
         {
             "area": "system_design",
             "claimId": "system_design-41",
             "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Mature teams. Not advice for a first migration",
             "role": "key",
             "sources": [
                 {
@@ -193,13 +375,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do the benefits compare?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "boundary": "Hierarchical against core-periphery designs. The benefit is not architecture-independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How do their change patterns differ?": [
         {
             "area": "system_design",
             "claimId": "system_design-34",
             "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Files carrying smells. The effect strengthens with size, so size is a confound",
             "role": "key",
             "sources": [
                 {
@@ -212,13 +413,231 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How do they differ from novices?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-55",
+            "claim": "Results from subjects inexperienced in TDD do not generalise to practitioners of it: experts conform to the cycle more closely, run shorter cycles and write higher-coverage tests",
+            "grade": "moderate",
+            "boundary": "Quasi-experiments with small expert samples; experience is measured as exposure, not as demonstrated skill",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "The effect of experience on the test-driven development process",
+                    "url": "https://consensus.app/papers/details/2e6f6491c37651f8b2c33364fddc859d/?utm_source=claude_desktop",
+                    "authors": "Matthias M. Müller et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 111,
+                    "title": "Effects of Developer Experience on Learning and Applying Unit Test-Driven Development",
+                    "url": "https://consensus.app/papers/details/04f378fe355b59abadf18c3012565585/?utm_source=claude_desktop",
+                    "authors": "R. Latorre",
+                    "year": 2014
+                },
+                {
+                    "n": 114,
+                    "title": "On the effectiveness of unit tests in test-driven development",
+                    "url": "https://consensus.app/papers/details/9db4aa3f40115d2baa27e3f2cc428e14/?utm_source=claude_desktop",
+                    "authors": "Ayse Tosun Misirli et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "How does architectural debt compare?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How does observation compare?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-46",
+            "claim": "The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes",
+            "grade": "moderate",
+            "boundary": "Observed teams. Weaker than the literature describes, not absent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How does plain failure history compare?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-26",
+            "claim": "History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models",
+            "grade": "moderate",
+            "boundary": "Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Test Prioritization in Continuous Integration Environments",
+                    "url": "https://consensus.app/papers/details/a4ffb770f51657fb8b51456006bd15fa/?utm_source=claude_desktop",
+                    "authors": "Alireza Haghighatkhah et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 92,
+                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
+                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "How does sentiment compare to metrics?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-24",
+            "claim": "Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone",
+            "grade": "moderate",
+            "boundary": "Alignment in aggregate, not per developer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How does that compare with other test code?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "How does that compare with picking at random?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "How far apart are they?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-71",
+            "claim": "Serverless autoscaling spends the equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and allocates 2 to 10 times more memory than is actively used",
+            "grade": "moderate",
+            "boundary": "Replayed real workloads on a system approximating AWS Lambda and Google Cloud Run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How far apart was throughput?": [
         {
             "area": "system_design",
             "claimId": "system_design-19",
             "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50]",
             "role": "key",
             "sources": [
                 {
@@ -227,6 +646,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
                     "authors": "John Klein et al.",
                     "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How far can throughput fall?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "boundary": "Specific products and workloads: Cassandra reads and Redis writes. Not a general price",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -257,6 +702,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How large is that base?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-75",
+            "claim": "The evidence base for test automation's benefits is thinner and more biased than its adoption suggests: benefits are reported from experiments and case studies while limitations come from experience reports, which is publication bias for positive results",
+            "grade": "moderate",
+            "boundary": "A 2012 systematic review found only 25 papers offering evidence either way, so the imbalance is over a small base",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+                    "url": "https://consensus.app/papers/details/50de02d2d9e55424a3cd6c578ba30d6b/?utm_source=claude_desktop",
+                    "authors": "D. Rafi et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "How large was the gap?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "boundary": "The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How long does deciding take?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How long does one alarm take?": [
         {
             "area": "security",
@@ -278,6 +787,86 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Mitigating False Positive Static Analysis Warnings: Progress, Challenges, and Opportunities",
                     "url": "https://consensus.app/papers/details/1255de1af4575f33a42c1789e476740a/?utm_source=claude_desktop",
                     "authors": "Zhaoqiang Guo et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many actually do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-45",
+            "claim": "Developers substantially over-estimate how much they test: they believe they spend half their time testing and spend about a quarter, half do not run tests in the IDE at all, and TDD is not widely practised",
+            "grade": "strong",
+            "boundary": "Java and C# in four IDEs, measuring IDE activity — testing that happens in CI or outside the IDE is invisible to it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How many causes explain most of them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-14",
+            "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
+            "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "An empirical analysis of flaky tests",
+                    "url": "https://consensus.app/papers/details/2a95d4714d415879a9847a2c427a8d9a/?utm_source=claude_desktop",
+                    "authors": "Q. Luo et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 18,
+                    "title": "A Survey of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/3f5d5d111ba15665b4967ca396d0febd/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 21,
+                    "title": "Test Flakiness Across Programming Languages",
+                    "url": "https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop",
+                    "authors": "Keila Costa et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study of Flaky Tests in JavaScript",
+                    "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
+                    "authors": "Negar Hashemi et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 63,
+                    "title": "Root causing flaky tests in a large-scale industrial setting",
+                    "url": "https://consensus.app/papers/details/1b74f9b231455c80821056fca1b93dd7/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 67,
+                    "title": "Test flakiness' causes, detection, impact and responses: A multivocal review",
+                    "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
+                    "authors": "Amjed Tahir et al.",
                     "year": 2023
                 }
             ]
@@ -309,6 +898,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How many decisions is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "boundary": "The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How many failures are not defects?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-46",
+            "claim": "A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests",
+            "grade": "moderate",
+            "boundary": "61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Measuring the cost of regression testing in practice: a study of Java projects using continuous integration",
+                    "url": "https://consensus.app/papers/details/51edf4444f895966b33d543a9ae397e5/?utm_source=claude_desktop",
+                    "authors": "Adriaan Labuschagne et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 84,
+                    "title": "So much more than test cases - An industrial study on testing of software units and components",
+                    "url": "https://consensus.app/papers/details/45ccd00b3d235021bb393e631ee567c5/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How many formal experiments existed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-56",
+            "claim": "A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework",
+            "grade": "strong",
+            "boundary": "The literature up to 2009, and only eleven formal experiments existed to review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "How many green runs suffice?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
         }
     ],
     "How many JUnit test classes carry at least one smell?": [
@@ -347,6 +1026,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
                     "authors": "L. Martins et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How many of the reports are wrong?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many random cases match the groups?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-67",
+            "claim": "Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis",
+            "grade": "moderate",
+            "boundary": "One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "An empirical analysis of equivalence partitioning, boundary value analysis and random testing",
+                    "url": "https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop",
+                    "authors": "S. Reid",
+                    "year": 1997
                 }
             ]
         }
@@ -391,6 +1115,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How many reruns does that take?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How much do teams vary?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-39",
+            "claim": "Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates",
+            "grade": "moderate",
+            "boundary": "Industry systems surveyed. The variation is itself the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry",
+                    "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
+                    "authors": "Xiaoxia Zhou et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "How much does being watched cost?": [
@@ -452,13 +1221,58 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much is mocked?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much of the problem can that cover?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "How much throughput does that cost?": [
         {
             "area": "system_design",
             "claimId": "system_design-14",
             "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50]",
             "role": "key",
             "sources": [
                 {
@@ -474,6 +1288,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
                     "authors": "A. Gorbenko et al.",
                     "year": 2020
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How normal is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "boundary": "Production applications on stores that offer tunable levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How often do they match?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How often do two developers agree?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -493,6 +1371,152 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d2ace70aa3d507eb2c93d78e4904842/?utm_source=claude_desktop",
                     "authors": "Wachiraphan Charoenwet et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How realistic is that budget?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "boundary": "Large organisational migrations. Not a single service extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "How reliable is that expectation?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-46",
+            "claim": "The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes",
+            "grade": "moderate",
+            "boundary": "Observed teams. Weaker than the literature describes, not absent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How should they be treated?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "boundary": "Files connected through design flaws, not any small share of files",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "How should you choose them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-01",
+            "claim": "No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type",
+            "grade": "strong",
+            "boundary": "Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Comparing the Effectiveness of Software Testing Strategies",
+                    "url": "https://consensus.app/papers/details/1f823d200c275fbb9537af3e97ff7fed/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 4,
+                    "title": "A replicated empirical study to evaluate software testing methods",
+                    "url": "https://consensus.app/papers/details/8df4831581be5ca1b9f5bf5e8b52a5a8/?utm_source=claude_desktop",
+                    "authors": "Sheikh Umar Farooq et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 85,
+                    "title": "Effectiveness for detecting faults within and outside the scope of testing techniques: an independent replication",
+                    "url": "https://consensus.app/papers/details/44055cc4ca3c53c391dca0d35b0bac1a/?utm_source=claude_desktop",
+                    "authors": "Cecilia Apa et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 87,
+                    "title": "An Empirical Evaluation of Three Defect-Detection Techniques",
+                    "url": "https://consensus.app/papers/details/65dce98052175187a642875962f43553/?utm_source=claude_desktop",
+                    "authors": "Erik Kamsties et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 88,
+                    "title": "Functional Testing, Structural Testing, and Code Reading: What Fault Type Do They Each Detect?",
+                    "url": "https://consensus.app/papers/details/77e32c3e994453f9b6d233a8d46f9409/?utm_source=claude_desktop",
+                    "authors": "Natalia Juristo Juzgado et al.",
+                    "year": 2003
                 }
             ]
         }
@@ -532,6 +1556,534 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "How should you read that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-57",
+            "claim": "Defect rates differ sharply between patterns in industrial code, ranging from 63 to 154 percent of the average rate",
+            "grade": "moderate",
+            "boundary": "One 500,000-line commercial C++ product over three years. The ranking is per pattern, not per project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Defect frequency and design patterns: an empirical study of industrial code",
+                    "url": "https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop",
+                    "authors": "Marek Vokác",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
+    "How should you treat the claim?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "How should you use both?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-24",
+            "claim": "Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone",
+            "grade": "moderate",
+            "boundary": "Alignment in aggregate, not per developer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "How should you weigh it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "boundary": "Studies reporting improvement. The empirical thinness is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How should you weigh that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-79",
+            "claim": "Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level",
+            "grade": "strong",
+            "boundary": "Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+                    "url": "https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop",
+                    "authors": "Kyle Kingsbury et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
+                    "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
+                    "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How solid is that proof?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "boundary": "Studies reporting improvement. The empirical thinness is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How strong is that link observed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-46",
+            "claim": "The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes",
+            "grade": "moderate",
+            "boundary": "Observed teams. Weaker than the literature describes, not absent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How unusual is that cycle?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "boundary": "Microservice systems, observed in large industrial cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How unusual is that suite?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-21",
+            "claim": "Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code",
+            "grade": "strong",
+            "boundary": "A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Are test smells really harmful? An empirical study",
+                    "url": "https://consensus.app/papers/details/5d9e069a13375a28b7af1eaa739b6607/?utm_source=claude_desktop",
+                    "authors": "G. Bavota et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 27,
+                    "title": "An empirical analysis of the distribution of unit test smells and their impact on software maintenance",
+                    "url": "https://consensus.app/papers/details/a39b6d6e35d25a19ab2c4ad8c1412c06/?utm_source=claude_desktop",
+                    "authors": "G. Bavota et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 99,
+                    "title": "Assessing Diffusion and Perception of Test Smells in Scala Projects",
+                    "url": "https://consensus.app/papers/details/d459a6b43c2152309eee793ca2e7302b/?utm_source=claude_desktop",
+                    "authors": "Jonas De Bleser et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 100,
+                    "title": "On the diffusion of test smells and their relationship with test code quality of Java projects",
+                    "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
+                    "authors": "L. Martins et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "How unusual is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-39",
+            "claim": "Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates",
+            "grade": "moderate",
+            "boundary": "Industry systems surveyed. The variation is itself the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry",
+                    "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
+                    "authors": "Xiaoxia Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How usable is that figure?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "boundary": "Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How well do they apply now?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-04",
+            "claim": "The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically",
+            "grade": "moderate",
+            "boundary": "Organisations that can still scale vertically. Says nothing about platforms that cannot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "How well does evidence support that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-46",
+            "claim": "The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes",
+            "grade": "moderate",
+            "boundary": "Observed teams. Weaker than the literature describes, not absent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How would you detect that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "boundary": "Microservice systems where structure and organisation were compared",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Is it also lowest latency?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "boundary": "The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Is that a contradiction?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-70",
+            "claim": "Autoscaling tends to over-provision, and can leave a lower resource utilisation rate than a fixed scale-out or scale-up strategy",
+            "grade": "moderate",
+            "boundary": "Benchmarked autoscalers on IaaS. Says nothing about whether the over-provision was worth its availability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "On what was it better?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-76",
+            "claim": "The autoscalers offered by the three major cloud providers are outperformed in most cases by control-theoretic and queueing-theoretic alternatives on the trade-off between SLA violations and resource use",
+            "grade": "moderate",
+            "boundary": "Synthetic and real workloads, in simulation and in cloud deployments. \"Most cases\" rather than all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Autoscaling Solutions for Cloud Applications Under Dynamic Workloads",
+                    "url": "https://consensus.app/papers/details/1a8eb38314f95f0e9f01b53f34c70e71/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Over what horizon does that show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "boundary": "Multi-year enterprise lifecycles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Roughly how many are needed?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-67",
+            "claim": "Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis",
+            "grade": "moderate",
+            "boundary": "One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "An empirical analysis of equivalence partitioning, boundary value analysis and random testing",
+                    "url": "https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop",
+                    "authors": "S. Reid",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
+    "Roughly what share is covered?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Roughly what share?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What accumulates faster now?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "boundary": "Microservice systems where structure and organisation were compared",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What accuracy do the tools reach?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "What actually carries the benefit?": [
@@ -639,7 +2191,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-27",
             "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
             "role": "key",
             "sources": [
                 {
@@ -671,6 +2223,298 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What are they checking for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-95",
+            "claim": "A build that passes means the change is safe to ship",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What are they evidence for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-04",
+            "claim": "The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically",
+            "grade": "moderate",
+            "boundary": "Organisations that can still scale vertically. Says nothing about platforms that cannot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What are those other findings?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What are you looking for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What baseline do you demand?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What beats rerunning them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What breaks first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-110",
+            "claim": "Testing a machine-learning system moves the difficulty into test data collection, entanglement between components and regression in model performance, rather than into executing the tests",
+            "grade": "moderate",
+            "boundary": "A survey of 87 practitioners plus seven interviews at well-known IT companies; the concerns are reported rather than measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Testing Machine Learning Systems in Industry: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/53ffdf6351e158989431a9b21d08b1c4/?utm_source=claude_desktop",
+                    "authors": "Jiaqi Guo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What breaks the precedent?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-04",
+            "claim": "The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically",
+            "grade": "moderate",
+            "boundary": "Organisations that can still scale vertically. Says nothing about platforms that cannot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What can also rise?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "boundary": "A short-term quality gain. Centralisation is the longer-term cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What can an alternative library save?": [
         {
             "area": "dsa",
@@ -690,13 +2534,440 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can go wrong?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-15",
+            "claim": "The dominant causes of flakiness differ by language: order dependency dominates in Python while concurrency and async wait dominate in Java and JavaScript",
+            "grade": "strong",
+            "boundary": "Language is a proxy for what is built in it — Python's order dependency travels with its test frameworks and its workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 21,
+                    "title": "Test Flakiness Across Programming Languages",
+                    "url": "https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop",
+                    "authors": "Keila Costa et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study of Flaky Tests in JavaScript",
+                    "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
+                    "authors": "Negar Hashemi et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What can happen instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-81",
+            "claim": "A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed",
+            "grade": "moderate",
+            "boundary": "A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Quantifying Isolation Anomalies",
+                    "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
+                    "authors": "A. Fekete et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What can it settle?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-56",
+            "claim": "A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework",
+            "grade": "strong",
+            "boundary": "The literature up to 2009, and only eleven formal experiments existed to review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What can reduce that cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "boundary": "Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What can still forecast it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-92",
+            "claim": "Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module",
+            "grade": "moderate",
+            "boundary": "38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Forecasting Architectural Decay From Evolutionary History",
+                    "url": "https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop",
+                    "authors": "Joshua Garcia et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What can still order the tests?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-26",
+            "claim": "History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models",
+            "grade": "moderate",
+            "boundary": "Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Test Prioritization in Continuous Integration Environments",
+                    "url": "https://consensus.app/papers/details/a4ffb770f51657fb8b51456006bd15fa/?utm_source=claude_desktop",
+                    "authors": "Alireza Haghighatkhah et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 92,
+                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
+                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What can that cost you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What can that do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-83",
+            "claim": "The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically",
+            "grade": "moderate",
+            "boundary": "Multi-tier applications running at read committed or above, measured at runtime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Consistency anomalies in multi-tier architectures: automatic detection and prevention",
+                    "url": "https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop",
+                    "authors": "Kamal Zellag et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What can that suite still miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What can the evidence support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What can the model use?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-92",
+            "claim": "Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module",
+            "grade": "moderate",
+            "boundary": "38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Forecasting Architectural Decay From Evolutionary History",
+                    "url": "https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop",
+                    "authors": "Joshua Garcia et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What can the worst case reach?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "boundary": "Specific products and workloads: Cassandra reads and Redis writes. Not a general price",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What can you conclude?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-22",
+            "claim": "Test code containing smells is more change- and defect-prone, and the production code exercised by smelly tests is itself more defect-prone",
+            "grade": "moderate",
+            "boundary": "Correlational: smelly tests may be marking complex production code rather than making it defect-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "On the Relation of Test Smells to Software Code Quality",
+                    "url": "https://consensus.app/papers/details/3fa4b4d805b95d3c8d58239e50b439a8/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 100,
+                    "title": "On the diffusion of test smells and their relationship with test code quality of Java projects",
+                    "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
+                    "authors": "L. Martins et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What can you honestly say?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-61",
+            "claim": "The relationship between coverage and fault detection is non-linear and concentrated at the top of the range: detection likelihood rises sharply only as coverage approaches very high levels",
+            "grade": "strong",
+            "boundary": "Above roughly 90% coverage, and the magnitude of the rise was inconsistent across programs; those levels are hard to reach at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 90,
+                    "title": "Further empirical studies of test effectiveness",
+                    "url": "https://consensus.app/papers/details/6204cedf3e765a0799167c805f946535/?utm_source=claude_desktop",
+                    "authors": "P. Frankl et al.",
+                    "year": 1998
+                }
+            ]
+        }
+    ],
+    "What can you show them?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-06",
+            "claim": "Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either",
+            "grade": "moderate",
+            "boundary": "A gap in the literature, not a finding that the migrations failed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What carries that effect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-97",
+            "claim": "The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness",
+            "grade": "strong",
+            "boundary": "6,700 suites composed from 24,000 assertions across five Java projects; assertion count and suite size are correlated with each other, which the analysis separates rather than removes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Assertions are strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Zhang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What carries the explanation?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-83",
+            "claim": "The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically",
+            "grade": "moderate",
+            "boundary": "Multi-tier applications running at read committed or above, measured at runtime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Consistency anomalies in multi-tier architectures: automatic detection and prevention",
+                    "url": "https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop",
+                    "authors": "Kamal Zellag et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What catches a defect of that kind?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-03",
+            "claim": "Inspection is the better instrument for requirements and design defects while testing is the better instrument for code defects",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing review of prior work, not a controlled comparison of the two on the same artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What do we know about defect detection methods? [software testing]",
+                    "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
+                    "authors": "P. Runeson et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What category of problem is that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What causes appear most often?": [
         {
             "area": "system_design",
             "claimId": "system_design-36",
             "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Open-source systems",
             "role": "key",
             "sources": [
                 {
@@ -705,6 +2976,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
                     "authors": "Ahmed Baabad et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What causes most of the changes?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -751,6 +3048,91 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What changed in developer behaviour?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What changes about the cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "boundary": "Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What combination is supported?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-25",
+            "claim": "Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures",
+            "grade": "strong",
+            "boundary": "Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Regression testing minimization, selection and prioritization: a survey",
+                    "url": "https://consensus.app/papers/details/63602ac645d956da8f7c20695c2d957f/?utm_source=claude_desktop",
+                    "authors": "S. Yoo et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 76,
+                    "title": "Optimization of Automated and Manual Software Tests in Industrial Practice: A Survey and Historical Analysis",
+                    "url": "https://consensus.app/papers/details/4ebad6f867955de5a614be829a56203b/?utm_source=claude_desktop",
+                    "authors": "Roman Haas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 93,
+                    "title": "Effective Regression Test Case Selection",
+                    "url": "https://consensus.app/papers/details/57f21f749cd2542fb871f0f6043c94b2/?utm_source=claude_desktop",
+                    "authors": "Rafaqut Kazmi et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What combines with that?": [
         {
             "area": "software_testing",
@@ -770,13 +3152,110 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What confidence does that give?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What confounds that measurement?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "boundary": "Files carrying smells. The effect strengthens with size, so size is a confound",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What consumes a large share?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-71",
+            "claim": "Serverless autoscaling spends the equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and allocates 2 to 10 times more memory than is actively used",
+            "grade": "moderate",
+            "boundary": "Replayed real workloads on a system approximating AWS Lambda and Google Cloud Run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What cuts the wait without new hardware?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-25",
+            "claim": "Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures",
+            "grade": "strong",
+            "boundary": "Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Regression testing minimization, selection and prioritization: a survey",
+                    "url": "https://consensus.app/papers/details/63602ac645d956da8f7c20695c2d957f/?utm_source=claude_desktop",
+                    "authors": "S. Yoo et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 76,
+                    "title": "Optimization of Automated and Manual Software Tests in Industrial Practice: A Survey and Historical Analysis",
+                    "url": "https://consensus.app/papers/details/4ebad6f867955de5a614be829a56203b/?utm_source=claude_desktop",
+                    "authors": "Roman Haas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 93,
+                    "title": "Effective Regression Test Case Selection",
+                    "url": "https://consensus.app/papers/details/57f21f749cd2542fb871f0f6043c94b2/?utm_source=claude_desktop",
+                    "authors": "Rafaqut Kazmi et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What debt do practitioners report most?": [
         {
             "area": "system_design",
             "claimId": "system_design-30",
             "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "What practitioners report most often, not what costs most",
             "role": "key",
             "sources": [
                 {
@@ -798,13 +3277,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What decides between them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What decides that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What decides the payoff?": [
         {
             "area": "system_design",
             "claimId": "system_design-22",
             "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Hierarchical against core-periphery designs. The benefit is not architecture-independent",
             "role": "key",
             "sources": [
                 {
@@ -813,6 +3330,141 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What decides the price you pay?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-85",
+            "claim": "Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself",
+            "grade": "moderate",
+            "boundary": "Modelled and validated against a real testbed at 95 percent confidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing",
+                    "url": "https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop",
+                    "authors": "Iure Fé et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What decides the safer one?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-81",
+            "claim": "A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed",
+            "grade": "moderate",
+            "boundary": "A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Quantifying Isolation Anomalies",
+                    "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
+                    "authors": "A. Fekete et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What decides whether the pattern helps?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What decides which one wins?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-63",
+            "claim": "Prioritisation is governed by the constraints it runs under: the time budget, the faultiness level and the test granularity determine which technique wins, and static techniques do better than expected on time-aware metrics",
+            "grade": "strong",
+            "boundary": "Java programs under simulated time budgets; class-level and method-level granularity do not agree on the effectiveness metric",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "The Effects of Time Constraints on Test Case Prioritization: A Series of Controlled Experiments",
+                    "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 92,
+                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
+                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What deployment does that assume?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "boundary": "Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What deserves the closest reading?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-36",
+            "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
+            "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Use of Test Doubles in Android Testing: An In-Depth Investigation",
+                    "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
+                    "authors": "M. Fazzini et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -832,6 +3484,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cf3e7a4d4038578c82f328509eea1cb6/?utm_source=claude_desktop",
                     "authors": "Américo Rio et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did checking five find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-80",
+            "claim": "A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -898,6 +3569,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/402474bfff965e1c8e1af2eebaf31c39/?utm_source=claude_desktop",
                     "authors": "A. Edmundson et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What did deploying it change?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -973,6 +3663,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did it find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-80",
+            "claim": "A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did large-scale measurement find?": [
         {
             "area": "security",
@@ -1015,6 +3724,42 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did measurement find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did measurement of real developers show?": [
         {
             "area": "software_testing",
@@ -1030,6 +3775,108 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
                     "authors": "M. Beller et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did measurement of such projects find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-30",
+            "claim": "The perceived cost of unit testing is exaggerated relative to its defect-detection benefit in safety-related industrial projects",
+            "grade": "moderate",
+            "boundary": "Safety-related embedded projects, where an escaped defect is expensive; benefit is counted in defects, not money",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "The Economics of Unit Testing",
+                    "url": "https://consensus.app/papers/details/ad30875539dd51c583dfed8c733d8989/?utm_source=claude_desktop",
+                    "authors": "M. Ellims et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 74,
+                    "title": "On the Effectiveness of Unit Test Automation at Microsoft",
+                    "url": "https://consensus.app/papers/details/d70885edccd15a839baf024c0d02c88a/?utm_source=claude_desktop",
+                    "authors": "L. Williams et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What did measurement show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-59",
+            "claim": "Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size",
+            "grade": "moderate",
+            "boundary": "One industrial system over 39 versions. Change-proneness, not defect-proneness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "OO design patterns, design structure, and program changes: an industrial case study",
+                    "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
+                    "authors": "J. Bieman et al.",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
+    "What did one large product measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did one product actually measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did one product measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1053,13 +3900,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did reviews rank hardest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "boundary": "Teams that completed a decomposition. Silent on teams that abandoned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did successful teams build first?": [
         {
             "area": "system_design",
             "claimId": "system_design-42",
             "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Teams that succeeded, so survivorship applies",
             "role": "key",
             "sources": [
                 {
@@ -1068,6 +3948,183 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
                     "authors": "Yingying Wang et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did successful teams build?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-42",
+            "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
+            "grade": "moderate",
+            "boundary": "Teams that succeeded, so survivorship applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did that change deliver?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-77",
+            "claim": "Replacing a CPU-threshold autoscaler with multi-objective optimisation of cost against availability yielded one to two more nines of availability and 6 to 18 percent lower cost",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice applications. The gap is against the default CPU-based autoscaler, not against a tuned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Cost-Availability Aware Scaling: Towards Optimal Scaling of Cloud Services",
+                    "url": "https://consensus.app/papers/details/493984d1705450f88ad79ad64251bfaa/?utm_source=claude_desktop",
+                    "authors": "André Bento et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did that deliver?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-77",
+            "claim": "Replacing a CPU-threshold autoscaler with multi-objective optimisation of cost against availability yielded one to two more nines of availability and 6 to 18 percent lower cost",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice applications. The gap is against the default CPU-based autoscaler, not against a tuned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Cost-Availability Aware Scaling: Towards Optimal Scaling of Cloud Services",
+                    "url": "https://consensus.app/papers/details/493984d1705450f88ad79ad64251bfaa/?utm_source=claude_desktop",
+                    "authors": "André Bento et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did the authors conclude?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-72",
+            "claim": "Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste",
+            "grade": "moderate",
+            "boundary": "Current control-plane designs. The authors read it as a call for new policies rather than a fixed law",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did the case study find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-59",
+            "claim": "Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size",
+            "grade": "moderate",
+            "boundary": "One industrial system over 39 versions. Change-proneness, not defect-proneness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "OO design patterns, design structure, and program changes: an industrial case study",
+                    "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
+                    "authors": "J. Bieman et al.",
+                    "year": 2001
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-58",
+            "claim": "Classes that follow a design pattern are more stable and change less often",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did the check find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did the cohort study find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-88",
+            "claim": "Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones",
+            "grade": "moderate",
+            "boundary": "A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Does microservice adoption impact the velocity? A cohort study",
+                    "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
+                    "authors": "Nyyti Saarimäki et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-48",
+            "claim": "Migrating a system to microservices makes it faster",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What did the comparison find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-76",
+            "claim": "The autoscalers offered by the three major cloud providers are outperformed in most cases by control-theoretic and queueing-theoretic alternatives on the trade-off between SLA violations and resource use",
+            "grade": "moderate",
+            "boundary": "Synthetic and real workloads, in simulation and in cloud deployments. \"Most cases\" rather than all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Autoscaling Solutions for Cloud Applications Under Dynamic Workloads",
+                    "url": "https://consensus.app/papers/details/1a8eb38314f95f0e9f01b53f34c70e71/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1091,6 +4148,175 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the cost data support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-105",
+            "claim": "Flakiness cost one industrial project about 2.5% of productive developer time, and rerunning is the cheap part: an automatic rerun cost fractions of a cent against several dollars for a manual investigation of the same failure",
+            "grade": "moderate",
+            "boundary": "One commercial project of about a million lines over five years; the conclusion drawn there was to shift effort from investigation towards automatic reruns, which is context-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the data show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did the experiment measure?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-60",
+            "claim": "Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity",
+            "grade": "moderate",
+            "boundary": "Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis",
+                    "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did the high ones indicate?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-57",
+            "claim": "Defect rates differ sharply between patterns in industrial code, ranging from 63 to 154 percent of the average rate",
+            "grade": "moderate",
+            "boundary": "One 500,000-line commercial C++ product over three years. The ranking is per pattern, not per project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Defect frequency and design patterns: an empirical study of industrial code",
+                    "url": "https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop",
+                    "authors": "Marek Vokác",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
+    "What did the mapping conclude?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-56",
+            "claim": "A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework",
+            "grade": "strong",
+            "boundary": "The literature up to 2009, and only eleven formal experiments existed to review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What did the measurement show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did the merge recover?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-89",
+            "claim": "Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability",
+            "grade": "moderate",
+            "boundary": "One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework",
+                    "url": "https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop",
+                    "authors": "Ricardo César Mendonça Filho et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the models achieve?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-92",
+            "claim": "Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module",
+            "grade": "moderate",
+            "boundary": "38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Forecasting Architectural Decay From Evolutionary History",
+                    "url": "https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop",
+                    "authors": "Joshua Garcia et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What did the trial measure?": [
         {
             "area": "security",
@@ -1106,6 +4332,141 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/71d7799963cf568c9895010842cffd05/?utm_source=claude_desktop",
                     "authors": "Kai Florian Tschakert et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did they name most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-63",
+            "claim": "Architectural decisions are the most important source of technical debt, and practitioners report that existing tools do not help manage the details",
+            "grade": "strong",
+            "boundary": "Survey of 1,831 practitioners on long-lived software-intensive projects in three large organisations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Measure it? Manage it? Ignore it? software practitioners and technical debt",
+                    "url": "https://consensus.app/papers/details/3d73e375af385cdbb7b1a42245456e68/?utm_source=claude_desktop",
+                    "authors": "Neil A. Ernst et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did they name?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-42",
+            "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
+            "grade": "moderate",
+            "boundary": "Teams that succeeded, so survivorship applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did they report?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did those tests record?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What differs between them?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "boundary": "Hierarchical against core-periphery designs. The benefit is not architecture-independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What differs most likely?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-63",
+            "claim": "Prioritisation is governed by the constraints it runs under: the time budget, the faultiness level and the test granularity determine which technique wins, and static techniques do better than expected on time-aware metrics",
+            "grade": "strong",
+            "boundary": "Java programs under simulated time budgets; class-level and method-level granularity do not agree on the effectiveness metric",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 91,
+                    "title": "The Effects of Time Constraints on Test Case Prioritization: A Series of Controlled Experiments",
+                    "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2010
+                },
+                {
+                    "n": 92,
+                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
+                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -1168,7 +4529,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-29",
             "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Microservice systems, observed in large industrial cases",
             "role": "key",
             "sources": [
                 {
@@ -1194,7 +4555,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-45",
             "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "A critique of the formalisation, not of the trade-off",
             "role": "key",
             "sources": [
                 {
@@ -1232,7 +4593,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-40",
             "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Observed industrial systems, not what the style permits",
             "role": "key",
             "sources": [
                 {
@@ -1252,6 +4613,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What do many of them lack?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "boundary": "Studies reporting improvement. The empirical thinness is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do mature teams weigh?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "boundary": "Mature teams. Not advice for a first migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
         }
     ],
     "What do measured project suites show?": [
@@ -1360,13 +4759,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do most actually do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do observed systems show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "boundary": "Observed industrial systems, not what the style permits",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do open-source projects show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What do practitioners report instead?": [
         {
             "area": "system_design",
             "claimId": "system_design-07",
             "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Teams that completed a decomposition. Silent on teams that abandoned one",
             "role": "key",
             "sources": [
                 {
@@ -1393,13 +4849,65 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What do production systems do?": [
+    "What do practitioners report using?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-39",
+            "claim": "Practitioners report unit and end-to-end testing as the most-used microservice testing strategies while also reporting that no dedicated solutions exist for the design, monitoring and testing complexity microservices introduce",
+            "grade": "strong",
+            "boundary": "Self-reported surveys and a mapping study: this is the perceived state of the tool landscape, not a measured gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Design, Monitoring, and Testing of Microservices Systems: The Practitioners' Perspective",
+                    "url": "https://consensus.app/papers/details/0629ed5fb2f75284a49e11a08b052928/?utm_source=claude_desktop",
+                    "authors": "M. Waseem et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 49,
+                    "title": "Unveiling the microservices testing methods, challenges, solutions, and solutions gaps: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/3484dadcc0765d1f9d178ff3a2ff5cc2/?utm_source=claude_desktop",
+                    "authors": "Mingxuan Hui et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do practitioners report?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-63",
+            "claim": "Architectural decisions are the most important source of technical debt, and practitioners report that existing tools do not help manage the details",
+            "grade": "strong",
+            "boundary": "Survey of 1,831 practitioners on long-lived software-intensive projects in three large organisations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Measure it? Manage it? Ignore it? software practitioners and technical debt",
+                    "url": "https://consensus.app/papers/details/3d73e375af385cdbb7b1a42245456e68/?utm_source=claude_desktop",
+                    "authors": "Neil A. Ernst et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do production applications do?": [
         {
             "area": "system_design",
             "claimId": "system_design-20",
             "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Production applications on stores that offer tunable levels",
             "role": "key",
             "sources": [
                 {
@@ -1408,6 +4916,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
                     "authors": "William Schultz et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do production systems do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "boundary": "Production applications on stores that offer tunable levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do such checks find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-90",
+            "claim": "The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services",
+            "grade": "moderate",
+            "boundary": "38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Exploring microservice ownership and organizational coupling in open-source projects: an empirical study",
+                    "url": "https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop",
+                    "authors": "Xiaozhou Li et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -1434,6 +4980,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
                     "authors": "Wilson Bissi et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What do the case studies show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "boundary": "Microservice systems, observed in large industrial cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1483,6 +5055,273 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do the models use?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-92",
+            "claim": "Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module",
+            "grade": "moderate",
+            "boundary": "38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Forecasting Architectural Decay From Evolutionary History",
+                    "url": "https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop",
+                    "authors": "Joshua Garcia et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do the papers lack?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do the smells measurably cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-21",
+            "claim": "Test smells are highly prevalent — around 86% of JUnit test classes carry at least one — and their presence substantially degrades comprehension of both test and production code",
+            "grade": "strong",
+            "boundary": "A Java/JUnit figure produced by specific detection rules; in Scala with ScalaTest diffusion is low, because the framework removes the fixture smells",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Are test smells really harmful? An empirical study",
+                    "url": "https://consensus.app/papers/details/5d9e069a13375a28b7af1eaa739b6607/?utm_source=claude_desktop",
+                    "authors": "G. Bavota et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 27,
+                    "title": "An empirical analysis of the distribution of unit test smells and their impact on software maintenance",
+                    "url": "https://consensus.app/papers/details/a39b6d6e35d25a19ab2c4ad8c1412c06/?utm_source=claude_desktop",
+                    "authors": "G. Bavota et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 99,
+                    "title": "Assessing Diffusion and Perception of Test Smells in Scala Projects",
+                    "url": "https://consensus.app/papers/details/d459a6b43c2152309eee793ca2e7302b/?utm_source=claude_desktop",
+                    "authors": "Jonas De Bleser et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 100,
+                    "title": "On the diffusion of test smells and their relationship with test code quality of Java projects",
+                    "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
+                    "authors": "L. Martins et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do the smells track?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-91",
+            "claim": "Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort",
+            "grade": "moderate",
+            "boundary": "421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Architectural Decay in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop",
+                    "authors": "D. Le et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do the studies find about mocks?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-34",
+            "claim": "Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes",
+            "grade": "moderate",
+            "boundary": "Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do the studies find about that effort?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-24",
+            "claim": "Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns",
+            "grade": "moderate",
+            "boundary": "Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "The secret life of test smells - an empirical study on test smell evolution and maintenance",
+                    "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
+                    "authors": "Dong Jae Kim et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do the studies report?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-06",
+            "claim": "Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either",
+            "grade": "moderate",
+            "boundary": "A gap in the literature, not a finding that the migrations failed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do the two scores do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-11",
+            "claim": "Mutation score is not a stable measure: the same test suite and program yield very different mutation scores depending on which mutation operators are used",
+            "grade": "moderate",
+            "boundary": "Operator sets are researcher-chosen; for control and data-flow criteria mutants still predict real-fault detection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Mutation Coverage is Not Strongly Correlated with Mutation Coverage",
+                    "url": "https://consensus.app/papers/details/9c35d1b1fbb45f40b89de27fa83271b7/?utm_source=claude_desktop",
+                    "authors": "Samia Alblwi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What do they have that you lack?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-02",
+            "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
+            "grade": "moderate",
+            "boundary": "Applications below very large concurrent user counts. Untested above them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do they report using most?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-39",
+            "claim": "Practitioners report unit and end-to-end testing as the most-used microservice testing strategies while also reporting that no dedicated solutions exist for the design, monitoring and testing complexity microservices introduce",
+            "grade": "strong",
+            "boundary": "Self-reported surveys and a mapping study: this is the perceived state of the tool landscape, not a measured gap",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Design, Monitoring, and Testing of Microservices Systems: The Practitioners' Perspective",
+                    "url": "https://consensus.app/papers/details/0629ed5fb2f75284a49e11a08b052928/?utm_source=claude_desktop",
+                    "authors": "M. Waseem et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 49,
+                    "title": "Unveiling the microservices testing methods, challenges, solutions, and solutions gaps: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/3484dadcc0765d1f9d178ff3a2ff5cc2/?utm_source=claude_desktop",
+                    "authors": "Mingxuan Hui et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do they weigh most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "boundary": "Mature teams. Not advice for a first migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-50",
+            "claim": "Splitting a monolith along business capabilities is what successful teams do",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What do those predict about code smells?": [
         {
             "area": "code_quality",
@@ -1504,6 +5343,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Towards a taxonomy of code review smells",
                     "url": "https://consensus.app/papers/details/0e04af9fc639529eab9f917849ad5cfb/?utm_source=claude_desktop",
                     "authors": "Emre Dogan et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do those stand-ins add to the tests?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-36",
+            "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
+            "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Use of Test Doubles in Android Testing: An In-Depth Investigation",
+                    "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
+                    "authors": "M. Fazzini et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do those tests establish?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-37",
+            "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
+            "grade": "moderate",
+            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "An Empirical Analysis of Microservices Systems Using Consumer-Driven Contract Testing",
+                    "url": "https://consensus.app/papers/details/bc2c3fda4b5654da8685565c4a270c38/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 46,
+                    "title": "Ensuring Syntactic Interoperability Using Consumer-Driven Contract Testing",
+                    "url": "https://consensus.app/papers/details/dc373f1e3277552188deb9c4ee1b1043/?utm_source=claude_desktop",
+                    "authors": "Georg-Daniel Schwarz et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What do those two share?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "boundary": "What practitioners report most often, not what costs most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
                     "year": 2021
                 }
             ]
@@ -1569,6 +5472,129 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d38d5ae612e75616bf71d6155b751326/?utm_source=claude_desktop",
                     "authors": "Rezvan Mahdavi-Hezaveh et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What do unproductive mutants cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do you expect to change?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What do you gain?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-67",
+            "claim": "What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it",
+            "grade": "moderate",
+            "boundary": "Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt",
+                    "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
+                    "authors": "S. Freire et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What do you hand it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What do you mutate?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1671,7 +5697,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-32",
             "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Multi-year enterprise lifecycles",
             "role": "key",
             "sources": [
                 {
@@ -1741,6 +5767,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/edb39e9689ef54b8827aae7d0462405a/?utm_source=claude_desktop",
                     "authors": "M. Razzak et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does an automatic rerun cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-105",
+            "claim": "Flakiness cost one industrial project about 2.5% of productive developer time, and rerunning is the cheap part: an automatic rerun cost fractions of a cent against several dollars for a manual investigation of the same failure",
+            "grade": "moderate",
+            "boundary": "One commercial project of about a million lines over five years; the conclusion drawn there was to shift effort from investigation towards automatic reruns, which is context-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -1818,6 +5863,89 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does atrophy produce?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-93",
+            "claim": "System atrophy stunts a system's evolution, makes it more bug-prone and disengages its developers, and it also makes new systems harder to introduce alongside it",
+            "grade": "moderate",
+            "boundary": "1,300 systems over 19 million changes and 25 years. An econometric study of open-source code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does better test design buy here?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-104",
+            "claim": "GUI test maintenance is cheaper done continuously than in large batches, and writing a new GUI test script costs more than maintaining an existing one",
+            "grade": "moderate",
+            "boundary": "Two industrial companies using visual GUI testing; the return on investment arrives later the less a company currently spends on manual testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Maintenance of automated test suites in industry: An empirical study on Visual GUI Testing",
+                    "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does covering all pairs buy?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-64",
+            "claim": "Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low",
+            "grade": "strong",
+            "boundary": "Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "An Empirical Comparison of Combinatorial Testing, Random Testing and Adaptive Random Testing",
+                    "url": "https://consensus.app/papers/details/14768a1a408f58a4b9ec797755922cb2/?utm_source=claude_desktop",
+                    "authors": "Huayao Wu et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 96,
+                    "title": "How does combinatorial testing perform in the real world: an empirical study",
+                    "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
+                    "authors": "Linghuan Hu et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does cutting it return?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-72",
+            "claim": "Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste",
+            "grade": "moderate",
+            "boundary": "Current control-plane designs. The authors read it as a call for new policies rather than a fixed law",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does each consumer team do?": [
         {
             "area": "software_testing",
@@ -1850,7 +5978,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-44",
             "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Designers who handle partitions explicitly",
             "role": "key",
             "sources": [
                 {
@@ -1898,6 +6026,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does forecasting need?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-92",
+            "claim": "Architectural decay can be forecast: models built from structural and semantic architectural views predict which elements will decay before the decay occurs, including sudden decay in a module",
+            "grade": "moderate",
+            "boundary": "38 versions of five systems. Prediction of low architectural quality, which is a proxy for decay rather than decay itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Forecasting Architectural Decay From Evolutionary History",
+                    "url": "https://consensus.app/papers/details/5cbbc6ebb4b451be9bd3ca2273271e38/?utm_source=claude_desktop",
+                    "authors": "Joshua Garcia et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does fragility research warn about?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does holding them not guarantee?": [
         {
             "area": "agile",
@@ -1913,6 +6086,87 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d66b441a04e75c2389ca716ead806073/?utm_source=claude_desktop",
                     "authors": "Yanti Andriyani et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does industry data show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "boundary": "Observed industrial systems, not what the style permits",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does it actually prove?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does it prove?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -1936,13 +6190,103 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does maturity predict?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "boundary": "Mature teams. Not advice for a first migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does measured practice draw the line on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does measured practice leave you with?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does meeting it guarantee?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What does modular maintenance shift?": [
         {
             "area": "system_design",
             "claimId": "system_design-33",
             "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures",
             "role": "key",
             "sources": [
                 {
@@ -1951,6 +6295,136 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does move?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-40",
+            "claim": "Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection",
+            "grade": "moderate",
+            "boundary": "13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Measuring and Mitigating Gaps in Structural Testing",
+                    "url": "https://consensus.app/papers/details/4d085a937a8c5d5395c24c046b9c5631/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 58,
+                    "title": "A Brief Survey on Oracle-based Test Adequacy Metrics",
+                    "url": "https://consensus.app/papers/details/bbd58ae3cc0f516d82e1067d09e0d9fe/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does mutation add that branches do not?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-08",
+            "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
+            "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Assessing Effectiveness of Test Suites: What Do We Know and What Should We Do?",
+                    "url": "https://consensus.app/papers/details/f82aa85d22b15a7f8e89c6efbeec17c8/?utm_source=claude_desktop",
+                    "authors": "Peng Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Understanding the Potentially Confounding Effect of Test Suite Size in Test Effectiveness Evaluation",
+                    "url": "https://consensus.app/papers/details/1b507b9a4f9d58ccb2e5cc3a1476b67b/?utm_source=claude_desktop",
+                    "authors": "Zeyu Lu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does mutation reveal there?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does pairwise coverage miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-64",
+            "claim": "Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low",
+            "grade": "strong",
+            "boundary": "Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "An Empirical Comparison of Combinatorial Testing, Random Testing and Adaptive Random Testing",
+                    "url": "https://consensus.app/papers/details/14768a1a408f58a4b9ec797755922cb2/?utm_source=claude_desktop",
+                    "authors": "Huayao Wu et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 96,
+                    "title": "How does combinatorial testing perform in the real world: an empirical study",
+                    "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
+                    "authors": "Linghuan Hu et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does refactoring the smell do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-48",
+            "claim": "Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases",
+            "grade": "moderate",
+            "boundary": "Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Does Refactoring of Test Smells Induce Fixing Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/0d1e355516bb5f289ac0308d9cd1807e/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 102,
+                    "title": "On the use of test smells for prediction of flaky tests",
+                    "url": "https://consensus.app/papers/details/f6388b6b455d5901907d6480a16ff7cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Henrique Pachulski Camara et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -2085,6 +6559,68 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does size predict?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-74",
+            "claim": "Larger files are the defect-prone ones, so file size is where to aim quality effort",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Perceptions, Expectations, and Challenges in Defect Prediction",
+                    "url": "https://consensus.app/papers/details/2f08f7bd3e3f5d0d8dd68eae09bd39e0/?utm_source=claude_desktop",
+                    "authors": "Zhiyuan Wan et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does standardising assume?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-60",
+            "claim": "Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity",
+            "grade": "moderate",
+            "boundary": "Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis",
+                    "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What does sustained refactoring do?": [
         {
             "area": "code_quality",
@@ -2100,6 +6636,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/92a404a7008a516b94d124498e86c0ab/?utm_source=claude_desktop",
                     "authors": "Gábor Szoke et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that add?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-89",
+            "claim": "Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability",
+            "grade": "moderate",
+            "boundary": "One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework",
+                    "url": "https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop",
+                    "authors": "Ricardo César Mendonça Filho et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does that arrangement create?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-90",
+            "claim": "The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services",
+            "grade": "moderate",
+            "boundary": "38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Exploring microservice ownership and organizational coupling in open-source projects: an empirical study",
+                    "url": "https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop",
+                    "authors": "Xiaozhou Li et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -2143,7 +6717,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-13",
             "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Large organisational migrations. Not a single service extraction",
             "role": "key",
             "sources": [
                 {
@@ -2170,6 +6744,227 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that buy you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-44",
+            "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
+            "grade": "strong",
+            "boundary": "Designers who handle partitions explicitly",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What does that buy?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-65",
+            "claim": "Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells",
+            "grade": "moderate",
+            "boundary": "Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The broken windows theory applies to technical debt",
+                    "url": "https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop",
+                    "authors": "William Levén et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does that change?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that comparison prove?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "boundary": "The research practice and its tooling, not any one team's migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does that comparison reveal?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that comparison show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does that confidence rest on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-95",
+            "claim": "A build that passes means the change is safe to ship",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that cost compared with fixing continuously?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-104",
+            "claim": "GUI test maintenance is cheaper done continuously than in large batches, and writing a new GUI test script costs more than maintaining an existing one",
+            "grade": "moderate",
+            "boundary": "Two industrial companies using visual GUI testing; the return on investment arrives later the less a company currently spends on manual testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Maintenance of automated test suites in industry: An empirical study on Visual GUI Testing",
+                    "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What does that cost the team?": [
         {
             "area": "agile",
@@ -2185,6 +6980,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e4493a0cf78b5774b5b9fd2c05600fce/?utm_source=claude_desktop",
                     "authors": "Mohsin Malik et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does that cost you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "boundary": "Production applications on stores that offer tunable levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -2215,13 +7029,363 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What does that mismatch produce?": [
+    "What does that decision lose?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What does that dismissal miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "boundary": "Files carrying smells. The effect strengthens with size, so size is a confound",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does that do to the results?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-60",
+            "claim": "Student subjects are not automatically a threat to validity: given a carefully scoped task on an approach new to both groups, students and professionals produce comparable code quality",
+            "grade": "strong",
+            "boundary": "Holds when the approach is new to both groups; comparisons on established practice, where professionals have years of habit, are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Are Students Representatives of Professionals in Software Engineering Experiments?",
+                    "url": "https://consensus.app/papers/details/d55b639f74ae5f9d8e3cfd9be5b6ea69/?utm_source=claude_desktop",
+                    "authors": "Iflaah Salman et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What does that estimate omit?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "boundary": "Large organisational migrations. Not a single service extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that extra checking buy?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-99",
+            "claim": "A more elaborate oracle is not proportionally better: checking part of the output state reveals nearly as many failures as checking all of it, and checking state less often is about as effective as checking it more often",
+            "grade": "moderate",
+            "boundary": "Model-based testing with ten oracle strategies against two baselines; the finding is about where extra checking stops paying, not about whether checking pays",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Test Oracle Strategies for Model-Based Testing",
+                    "url": "https://consensus.app/papers/details/63ab370b461f5dd9a99a368988d9be28/?utm_source=claude_desktop",
+                    "authors": "Nan Li et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that failure rate mean?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does that framing hide?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-08",
+            "claim": "Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services",
+            "grade": "moderate",
+            "boundary": "One case study of the modular monolith step",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Stepwise Migration of a Monolith to a Microservices Architecture: Performance and Migration Effort Evaluation",
+                    "url": "https://consensus.app/papers/details/ad7335f16c1559b792c5a9486071d303/?utm_source=claude_desktop",
+                    "authors": "Diogo Faustino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does that gate guarantee?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-07",
+            "claim": "Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule",
+            "grade": "strong",
+            "boundary": "Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Coverage is not strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/df376df48f1851f489715142d8610d1b/?utm_source=claude_desktop",
+                    "authors": "L. Inozemtseva et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 9,
+                    "title": "Code coverage for suite evaluation by developers",
+                    "url": "https://consensus.app/papers/details/172ecd94961657678e4d9691b11ff821/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 56,
+                    "title": "The Risks of Coverage-Directed Test Case Generation",
+                    "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
+                    "authors": "Gregory Gay et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-41",
+            "claim": "Reaching a coverage threshold of around 80% is a meaningful quality gate",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does that habit cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that imply?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-20",
+            "claim": "Consistency requirements are per-operation rather than per-system in practice, and production applications use several levels within one deployment",
+            "grade": "moderate",
+            "boundary": "Production applications on stores that offer tunable levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Tunable Consistency in MongoDB",
+                    "url": "https://consensus.app/papers/details/b66dd6662a9a5a93a6ddb6af84fe3dda/?utm_source=claude_desktop",
+                    "authors": "William Schultz et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does that license?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "boundary": "Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity",
+                    "url": "https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop",
+                    "authors": "M. Benaroch et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "Revisiting the debate: Are code metrics useful for measuring maintenance effort?",
+                    "url": "https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop",
+                    "authors": "Reid Holmes et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does that make the tests using it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-36",
+            "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
+            "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Use of Test Doubles in Android Testing: An In-Depth Investigation",
+                    "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
+                    "authors": "M. Fazzini et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does that map predict?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "boundary": "Component-level coupling in large codebases. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does that misalignment cost?": [
         {
             "area": "system_design",
             "claimId": "system_design-31",
             "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Microservice systems where structure and organisation were compared",
             "role": "key",
             "sources": [
                 {
@@ -2230,6 +7394,89 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
                     "authors": "Klara Borowa et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does that mismatch produce?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "boundary": "Microservice systems where structure and organisation were compared",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does that miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "boundary": "The research field, not any one evaluation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What does that not establish?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that not tell you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "boundary": "Multi-year enterprise lifecycles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -2269,6 +7516,34 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What does that number miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-62",
+            "claim": "Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes",
+            "grade": "moderate",
+            "boundary": "Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "The Gap between the Admitted and the Measured Technical Debt: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop",
+                    "authors": "Luka Pavlič et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-61",
+            "claim": "A technical debt tool tells you how much debt the system actually has",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does that ordering miss?": [
         {
             "area": "security",
@@ -2284,6 +7559,148 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
                     "authors": "R. Almutairi et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that origin make it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does that outcome establish?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that pairing show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-22",
+            "claim": "Test code containing smells is more change- and defect-prone, and the production code exercised by smelly tests is itself more defect-prone",
+            "grade": "moderate",
+            "boundary": "Correlational: smelly tests may be marking complex production code rather than making it defect-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "On the Relation of Test Smells to Software Code Quality",
+                    "url": "https://consensus.app/papers/details/3fa4b4d805b95d3c8d58239e50b439a8/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 100,
+                    "title": "On the diffusion of test smells and their relationship with test code quality of Java projects",
+                    "url": "https://consensus.app/papers/details/388a931e6b9a5d6c8808b94e01aac680/?utm_source=claude_desktop",
+                    "authors": "L. Martins et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does that pattern cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What does that plan miss?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "boundary": "Large organisational migrations. Not a single service extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that policy cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -2307,6 +7724,65 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that ranking omit?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "boundary": "What practitioners say motivated them, not what the migration delivered, which is `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does that ranking predict?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-19",
+            "claim": "Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated",
+            "grade": "moderate",
+            "boundary": "One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does that rating fail to predict?": [
         {
             "area": "dsa",
@@ -2326,6 +7802,146 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that reading add?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-88",
+            "claim": "Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones",
+            "grade": "moderate",
+            "boundary": "A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Does microservice adoption impact the velocity? A cohort study",
+                    "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
+                    "authors": "Nyyti Saarimäki et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does that register lose?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does that reveal?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-75",
+            "claim": "Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning",
+            "grade": "moderate",
+            "boundary": "Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults",
+                    "url": "https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop",
+                    "authors": "Gijung Park",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does that rule out?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does that schedule miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does that selection method cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-05",
+            "claim": "Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms",
+            "grade": "moderate",
+            "boundary": "Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "On (Mis)perceptions of testing effectiveness: an empirical study",
+                    "url": "https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop",
+                    "authors": "S. Vegas et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does that skip?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-68",
+            "claim": "Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload",
+            "grade": "moderate",
+            "boundary": "Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What does that suite look like six months on?": [
         {
             "area": "software_testing",
@@ -2341,6 +7957,101 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that tell you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that trade?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "boundary": "Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does that waste?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-86",
+            "claim": "Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent",
+            "grade": "moderate",
+            "boundary": "Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Auto-scaling web applications in clouds: A cost-aware approach",
+                    "url": "https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop",
+                    "authors": "M. Aslanpour et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the alignment suggest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-24",
+            "claim": "Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone",
+            "grade": "moderate",
+            "boundary": "Alignment in aggregate, not per developer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the atrophy do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-93",
+            "claim": "System atrophy stunts a system's evolution, makes it more bug-prone and disengages its developers, and it also makes new systems harder to introduce alongside it",
+            "grade": "moderate",
+            "boundary": "1,300 systems over 19 million changes and 25 years. An econometric study of open-source code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -2479,6 +8190,184 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the benchmark show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "boundary": "Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does the benchmark warn?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-19",
+            "claim": "Which database product is chosen changes throughput by an order of magnitude for the same workload, and the highest-throughput product is not the lowest-latency one",
+            "grade": "moderate",
+            "boundary": "The same workload on the same hardware. The ranking is workload-specific and protocol-specific [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the breakdown suggest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-64",
+            "claim": "About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it",
+            "grade": "moderate",
+            "boundary": "Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "The Pricey Bill of Technical Debt: When and by Whom will it be Paid?",
+                    "url": "https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the case study show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-08",
+            "claim": "Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services",
+            "grade": "moderate",
+            "boundary": "One case study of the modular monolith step",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Stepwise Migration of a Monolith to a Microservices Architecture: Performance and Migration Effort Evaluation",
+                    "url": "https://consensus.app/papers/details/ad7335f16c1559b792c5a9486071d303/?utm_source=claude_desktop",
+                    "authors": "Diogo Faustino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the case study warn?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-08",
+            "claim": "Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services",
+            "grade": "moderate",
+            "boundary": "One case study of the modular monolith step",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Stepwise Migration of a Monolith to a Microservices Architecture: Performance and Migration Effort Evaluation",
+                    "url": "https://consensus.app/papers/details/ad7335f16c1559b792c5a9486071d303/?utm_source=claude_desktop",
+                    "authors": "Diogo Faustino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the change threaten?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-82",
+            "claim": "For a fixed set of transaction programs, read committed can give the same guarantees as serializability, so the level a workload needs is a property of the workload rather than of the database",
+            "grade": "moderate",
+            "boundary": "Transaction programs known in advance, as in TPC-C. Robustness must be tested, not assumed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Robustness Against Read Committed: A Free Transactional Lunch",
+                    "url": "https://consensus.app/papers/details/80021d739dce53a8877bac58c05b184c/?utm_source=claude_desktop",
+                    "authors": "Brecht Vandevoort et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the choice affect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-65",
+            "claim": "Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells",
+            "grade": "moderate",
+            "boundary": "Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The broken windows theory applies to technical debt",
+                    "url": "https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop",
+                    "authors": "William Levén et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the churn cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-71",
+            "claim": "Serverless autoscaling spends the equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and allocates 2 to 10 times more memory than is actively used",
+            "grade": "moderate",
+            "boundary": "Replayed real workloads on a system approximating AWS Lambda and Google Cloud Run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the comparison actually cover?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-04",
+            "claim": "Exploratory testing detects defects at least as efficiently as pre-designed test-case-based testing, and produces significantly fewer false defect reports",
+            "grade": "moderate",
+            "boundary": "One controlled experiment measured per session; says nothing about regression protection over a release",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Defect Detection Efficiency: Test Case Based vs. Exploratory Testing",
+                    "url": "https://consensus.app/papers/details/3491c3e7d3b5512cba40221f9a9d838e/?utm_source=claude_desktop",
+                    "authors": "Juha Itkonen et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What does the comparison evidence show?": [
         {
             "area": "agile",
@@ -2496,6 +8385,169 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "year": 2022
                 }
             ]
+        }
+    ],
+    "What does the comparison show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the comparison support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-02",
+            "claim": "Defect-detection techniques are consistently far more effective in combination than any one of them used alone",
+            "grade": "moderate",
+            "boundary": "Small C programs and student subjects, across the same replicated experiment family",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 3,
+                    "title": "What do we know about defect detection methods? [software testing]",
+                    "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
+                    "authors": "P. Runeson et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
+    "What does the cost data support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-104",
+            "claim": "GUI test maintenance is cheaper done continuously than in large batches, and writing a new GUI test script costs more than maintaining an existing one",
+            "grade": "moderate",
+            "boundary": "Two industrial companies using visual GUI testing; the return on investment arrives later the less a company currently spends on manual testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Maintenance of automated test suites in industry: An empirical study on Visual GUI Testing",
+                    "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does the coverage report call it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-40",
+            "claim": "Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection",
+            "grade": "moderate",
+            "boundary": "13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Measuring and Mitigating Gaps in Structural Testing",
+                    "url": "https://consensus.app/papers/details/4d085a937a8c5d5395c24c046b9c5631/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 58,
+                    "title": "A Brief Survey on Oracle-based Test Adequacy Metrics",
+                    "url": "https://consensus.app/papers/details/bbd58ae3cc0f516d82e1067d09e0d9fe/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the debt affect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "boundary": "Multi-year enterprise lifecycles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does the ethnography show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-46",
+            "claim": "The relationship between DevOps adoption and microservice adoption is weaker in observed teams than the literature describes",
+            "grade": "moderate",
+            "boundary": "Observed teams. Weaker than the literature describes, not absent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the evidence advise?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-54",
+            "claim": "Design patterns in practice impact several quality attributes negatively during maintenance and evolution, against the belief that they improve quality",
+            "grade": "moderate",
+            "boundary": "Measured on quality attributes in maintenance and evolution, not on the design problem the pattern solves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Do Design Patterns Impact Software Quality Positively?",
+                    "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2008
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-53",
+            "claim": "Applying a design pattern improves the quality of the code it touches",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What does the evidence base contain?": [
@@ -2597,6 +8649,124 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence let you assert?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the evidence offer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-88",
+            "claim": "Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones",
+            "grade": "moderate",
+            "boundary": "A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Does microservice adoption impact the velocity? A cohort study",
+                    "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
+                    "authors": "Nyyti Saarimäki et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the evidence permit?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-99",
+            "claim": "A more elaborate oracle is not proportionally better: checking part of the output state reveals nearly as many failures as checking all of it, and checking state less often is about as effective as checking it more often",
+            "grade": "moderate",
+            "boundary": "Model-based testing with ten oracle strategies against two baselines; the finding is about where extra checking stops paying, not about whether checking pays",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Test Oracle Strategies for Model-Based Testing",
+                    "url": "https://consensus.app/papers/details/63ab370b461f5dd9a99a368988d9be28/?utm_source=claude_desktop",
+                    "authors": "Nan Li et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the evidence predict?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "boundary": "Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity",
+                    "url": "https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop",
+                    "authors": "M. Benaroch et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "Revisiting the debate: Are code metrics useful for measuring maintenance effort?",
+                    "url": "https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop",
+                    "authors": "Reid Holmes et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the evidence recommend?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-94",
+            "claim": "Small increments of modularity as a system evolves are a powerful antidote to atrophy, but the antidote loses potency as the system ages, so architectural improvement slows atrophy without stopping it",
+            "grade": "moderate",
+            "boundary": "The same 25-year corpus. The authors' conclusion is that organisations must plan to retire systems rather than expect to maintain them indefinitely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-95",
+            "claim": "Refactoring the architecture of an aging system will arrest its decay",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does the evidence report?": [
         {
             "area": "devops",
@@ -2685,6 +8855,386 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
                     "authors": "Marko Pozenel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about that substitution?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-62",
+            "claim": "Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more",
+            "grade": "strong",
+            "boundary": "Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 94,
+                    "title": "On the Use of Mutation Faults in Empirical Assessments of Test Case Prioritization Techniques",
+                    "url": "https://consensus.app/papers/details/af1c91f662a756c2bcdad42cc3e022a8/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What does the evidence say about that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-24",
+            "claim": "Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns",
+            "grade": "moderate",
+            "boundary": "Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "The secret life of test smells - an empirical study on test smell evolution and maintenance",
+                    "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
+                    "authors": "Dong Jae Kim et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the evidence say?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-02",
+            "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
+            "grade": "moderate",
+            "boundary": "Applications below very large concurrent user counts. Untested above them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the evidence show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-54",
+            "claim": "Design patterns in practice impact several quality attributes negatively during maintenance and evolution, against the belief that they improve quality",
+            "grade": "moderate",
+            "boundary": "Measured on quality attributes in maintenance and evolution, not on the design problem the pattern solves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Do Design Patterns Impact Software Quality Positively?",
+                    "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2008
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-53",
+            "claim": "Applying a design pattern improves the quality of the code it touches",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does the evidence suggest doing?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-02",
+            "claim": "Defect-detection techniques are consistently far more effective in combination than any one of them used alone",
+            "grade": "moderate",
+            "boundary": "Small C programs and student subjects, across the same replicated experiment family",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 3,
+                    "title": "What do we know about defect detection methods? [software testing]",
+                    "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
+                    "authors": "P. Runeson et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
+    "What does the evidence suggest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-94",
+            "claim": "Small increments of modularity as a system evolves are a powerful antidote to atrophy, but the antidote loses potency as the system ages, so architectural improvement slows atrophy without stopping it",
+            "grade": "moderate",
+            "boundary": "The same 25-year corpus. The authors' conclusion is that organisations must plan to retire systems rather than expect to maintain them indefinitely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-95",
+            "claim": "Refactoring the architecture of an aging system will arrest its decay",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What does the evidence support keeping?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What does the evidence support?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-04",
+            "claim": "The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically",
+            "grade": "moderate",
+            "boundary": "Organisations that can still scale vertically. Says nothing about platforms that cannot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the experiment predict?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-65",
+            "claim": "Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells",
+            "grade": "moderate",
+            "boundary": "Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The broken windows theory applies to technical debt",
+                    "url": "https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop",
+                    "authors": "William Levén et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the experiment support?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-60",
+            "claim": "Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity",
+            "grade": "moderate",
+            "boundary": "Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis",
+                    "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the experiment warn?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-60",
+            "claim": "Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity",
+            "grade": "moderate",
+            "boundary": "Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis",
+                    "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does the field provide?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "boundary": "The research practice and its tooling, not any one team's migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the field supply?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "boundary": "The research practice and its tooling, not any one team's migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the gap mean?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-06",
+            "claim": "Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either",
+            "grade": "moderate",
+            "boundary": "A gap in the literature, not a finding that the migrations failed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the inversion require?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-81",
+            "claim": "A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed",
+            "grade": "moderate",
+            "boundary": "A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Quantifying Isolation Anomalies",
+                    "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
+                    "authors": "A. Fekete et al.",
+                    "year": 2009
                 }
             ]
         }
@@ -2786,13 +9336,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the last stretch consist of?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the literature give you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-79",
+            "claim": "Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test",
+            "grade": "moderate",
+            "boundary": "Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation",
+                    "url": "https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop",
+                    "authors": "S. Di Meglio et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the literature offer?": [
         {
             "area": "system_design",
             "claimId": "system_design-12",
             "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The research practice and its tooling, not any one team's migration",
             "role": "key",
             "sources": [
                 {
@@ -2815,6 +9403,160 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
                     "authors": "Ana C. Martínez Saucedo et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the long-term evidence show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the long-term evidence warn about?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the map buy you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "boundary": "Component-level coupling in large codebases. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does the mapping show?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-56",
+            "claim": "A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework",
+            "grade": "strong",
+            "boundary": "The literature up to 2009, and only eleven formal experiments existed to review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What does the measured practice suggest?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the mock cost you later?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-34",
+            "claim": "Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes",
+            "grade": "moderate",
+            "boundary": "Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the naming research suggest?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -2890,6 +9632,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the reduction strategy affect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What does the research call that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What does the research emphasise?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "boundary": "Teams that completed a decomposition. Silent on teams that abandoned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does the review report?": [
         {
             "area": "dsa",
@@ -2905,6 +9718,167 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f3e2e876b99e56e0853cdc84e6b37fa1/?utm_source=claude_desktop",
                     "authors": "S. Mackay",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the safety-critical evidence show?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-30",
+            "claim": "The perceived cost of unit testing is exaggerated relative to its defect-detection benefit in safety-related industrial projects",
+            "grade": "moderate",
+            "boundary": "Safety-related embedded projects, where an escaped defect is expensive; benefit is counted in defects, not money",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "The Economics of Unit Testing",
+                    "url": "https://consensus.app/papers/details/ad30875539dd51c583dfed8c733d8989/?utm_source=claude_desktop",
+                    "authors": "M. Ellims et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 74,
+                    "title": "On the Effectiveness of Unit Test Automation at Microsoft",
+                    "url": "https://consensus.app/papers/details/d70885edccd15a839baf024c0d02c88a/?utm_source=claude_desktop",
+                    "authors": "L. Williams et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What does the standard omit?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-07",
+            "claim": "Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule",
+            "grade": "strong",
+            "boundary": "Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Coverage is not strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/df376df48f1851f489715142d8610d1b/?utm_source=claude_desktop",
+                    "authors": "L. Inozemtseva et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 9,
+                    "title": "Code coverage for suite evaluation by developers",
+                    "url": "https://consensus.app/papers/details/172ecd94961657678e4d9691b11ff821/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 56,
+                    "title": "The Risks of Coverage-Directed Test Case Generation",
+                    "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
+                    "authors": "Gregory Gay et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the strategy choice govern?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What does the team do with it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-17",
+            "claim": "Flaky tests erode developer trust in the test suite, and developers who encounter them more often become more likely to ignore genuine test failures",
+            "grade": "strong",
+            "boundary": "Trust is self-reported in surveys and interviews; no study measures real defects actually missed as a result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "A Survey of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/3f5d5d111ba15665b4967ca396d0febd/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 22,
+                    "title": "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/5374864c0b5c5675a8e51a480ced77f3/?utm_source=claude_desktop",
+                    "authors": "Sarra Habchi et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 23,
+                    "title": "Surveying the Developer Experience of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/853fece02ac05ed3a5f25b53b805e1ca/?utm_source=claude_desktop",
+                    "authors": "Michael C Hilton",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the timing ignore?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -2963,13 +9937,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What dominates in Python?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-15",
+            "claim": "The dominant causes of flakiness differ by language: order dependency dominates in Python while concurrency and async wait dominate in Java and JavaScript",
+            "grade": "strong",
+            "boundary": "Language is a proxy for what is built in it — Python's order dependency travels with its test frameworks and its workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 21,
+                    "title": "Test Flakiness Across Programming Languages",
+                    "url": "https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop",
+                    "authors": "Keila Costa et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study of Flaky Tests in JavaScript",
+                    "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
+                    "authors": "Negar Hashemi et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What dominates the literature instead?": [
         {
             "area": "system_design",
             "claimId": "system_design-37",
             "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The research field, not any one evaluation",
             "role": "key",
             "sources": [
                 {
@@ -3022,6 +10029,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else did the reduction affect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What else does it do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-93",
+            "claim": "System atrophy stunts a system's evolution, makes it more bug-prone and disengages its developers, and it also makes new systems harder to introduce alongside it",
+            "grade": "moderate",
+            "boundary": "1,300 systems over 19 million changes and 25 years. An econometric study of open-source code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What else does it need?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What else does low review coverage predict?": [
         {
             "area": "code_quality",
@@ -3041,6 +10119,94 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else must be true?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-40",
+            "claim": "Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection",
+            "grade": "moderate",
+            "boundary": "13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Measuring and Mitigating Gaps in Structural Testing",
+                    "url": "https://consensus.app/papers/details/4d085a937a8c5d5395c24c046b9c5631/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 58,
+                    "title": "A Brief Survey on Oracle-based Test Adequacy Metrics",
+                    "url": "https://consensus.app/papers/details/bbd58ae3cc0f516d82e1067d09e0d9fe/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What eventually happens?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "boundary": "One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What evidence supports that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-32",
+            "claim": "Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle",
+            "grade": "moderate",
+            "boundary": "Multi-year enterprise lifecycles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What explained the difference best?": [
         {
             "area": "code_quality",
@@ -3056,6 +10222,72 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
                     "authors": "Adrián Santos et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What explains it best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What explains that best?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-59",
+            "claim": "Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size",
+            "grade": "moderate",
+            "boundary": "One industrial system over 39 versions. Change-proneness, not defect-proneness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "OO design patterns, design structure, and program changes: an industrial case study",
+                    "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
+                    "authors": "J. Bieman et al.",
+                    "year": 2001
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-58",
+            "claim": "Classes that follow a design pattern are more stable and change less often",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What explains the difference?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-85",
+            "claim": "Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself",
+            "grade": "moderate",
+            "boundary": "Modelled and validated against a real testbed at 95 percent confidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing",
+                    "url": "https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop",
+                    "authors": "Iure Fé et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -3089,6 +10321,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
                     "authors": "Negar Hashemi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What explains the larger cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "boundary": "Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What figure did it report?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-64",
+            "claim": "About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it",
+            "grade": "moderate",
+            "boundary": "Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "The Pricey Bill of Technical Debt: When and by Whom will it be Paid?",
+                    "url": "https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What figure should you assume?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What figures support that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-77",
+            "claim": "Replacing a CPU-threshold autoscaler with multi-objective optimisation of cost against availability yielded one to two more nines of availability and 6 to 18 percent lower cost",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice applications. The gap is against the default CPU-based autoscaler, not against a tuned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Cost-Availability Aware Scaling: Towards Optimal Scaling of Cloud Services",
+                    "url": "https://consensus.app/papers/details/493984d1705450f88ad79ad64251bfaa/?utm_source=claude_desktop",
+                    "authors": "André Bento et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -3185,13 +10507,198 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What follows about the field?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "boundary": "The research field, not any one evaluation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What follows for maintenance?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What follows for the bill?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-86",
+            "claim": "Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent",
+            "grade": "moderate",
+            "boundary": "Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Auto-scaling web applications in clouds: A cost-aware approach",
+                    "url": "https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop",
+                    "authors": "M. Aslanpour et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What follows from that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-81",
+            "claim": "A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed",
+            "grade": "moderate",
+            "boundary": "A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Quantifying Isolation Anomalies",
+                    "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
+                    "authors": "A. Fekete et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What grade does that support?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-38",
+            "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
+            "grade": "moderate",
+            "boundary": "Studies reporting improvement. The empirical thinness is the boundary",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "Domain-Driven Design in Software Development: A Systematic Literature Review on Implementation, Challenges, and Effectiveness",
+                    "url": "https://consensus.app/papers/details/cc6ff356d6ef50e8b4470e97b5e8f481/?utm_source=claude_desktop",
+                    "authors": "Ozan Özkan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What grows fastest?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What grows with that split?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-89",
+            "claim": "Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability",
+            "grade": "moderate",
+            "boundary": "One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework",
+                    "url": "https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop",
+                    "authors": "Ricardo César Mendonça Filho et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What halves the executions?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What happened when those smells were refactored?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-48",
+            "claim": "Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases",
+            "grade": "moderate",
+            "boundary": "Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Does Refactoring of Test Smells Induce Fixing Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/0d1e355516bb5f289ac0308d9cd1807e/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 102,
+                    "title": "On the use of test smells for prediction of flaky tests",
+                    "url": "https://consensus.app/papers/details/f6388b6b455d5901907d6480a16ff7cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Henrique Pachulski Camara et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What happens past a certain count?": [
         {
             "area": "system_design",
             "claimId": "system_design-03",
             "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number",
             "role": "key",
             "sources": [
                 {
@@ -3303,6 +10810,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to performance?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-72",
+            "claim": "Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste",
+            "grade": "moderate",
+            "boundary": "Current control-plane designs. The authors read it as a call for new policies rather than a fixed law",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What happens to refactored classes?": [
         {
             "area": "code_quality",
@@ -3322,13 +10848,65 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to the bugs testers find?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What happens to the concentration?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What happens to the cost?": [
         {
             "area": "system_design",
             "claimId": "system_design-16",
             "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35]",
             "role": "key",
             "sources": [
                 {
@@ -3348,6 +10926,101 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happens to the quarantine gain?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-86",
+            "claim": "Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent",
+            "grade": "moderate",
+            "boundary": "Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Auto-scaling web applications in clouds: A cost-aware approach",
+                    "url": "https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop",
+                    "authors": "M. Aslanpour et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What happens to the score?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-90",
+            "claim": "A test suite that already satisfies the structural coverage a safety standard requires can still leave faults undetected, and equivalent and duplicate mutants understate the gap until they are removed: a suite that scored 82% scored 92% once trivial compiler equivalence was applied",
+            "grade": "moderate",
+            "boundary": "One C codebase from the UK nuclear industry; killing the survivors grew the suite by 18%, and the software had no known real faults to validate against",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "Evaluation of Mutation Testing in a Nuclear Industry Case Study",
+                    "url": "https://consensus.app/papers/details/cf494286f26f5aa1a4433d70617831bf/?utm_source=claude_desktop",
+                    "authors": "Pedro Delgado-Pérez et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What happens to their effect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-94",
+            "claim": "Small increments of modularity as a system evolves are a powerful antidote to atrophy, but the antidote loses potency as the system ages, so architectural improvement slows atrophy without stopping it",
+            "grade": "moderate",
+            "boundary": "The same 25-year corpus. The authors' conclusion is that organisations must plan to retire systems rather than expect to maintain them indefinitely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What happens to those smells?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-58",
+            "claim": "The test-smell catalogue is partly an artefact of Java and JUnit: under a framework with better fixture reuse the fixture-related smells largely disappear",
+            "grade": "moderate",
+            "boundary": "One language and framework pair across 164 projects; the smells that survive the change are the ones the framework does not address",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "Assessing Diffusion and Perception of Test Smells in Scala Projects",
+                    "url": "https://consensus.app/papers/details/d459a6b43c2152309eee793ca2e7302b/?utm_source=claude_desktop",
+                    "authors": "Jonas De Bleser et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What happens to those tests?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-36",
+            "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
+            "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Use of Test Doubles in Android Testing: An In-Depth Investigation",
+                    "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
+                    "authors": "M. Fazzini et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What happens to total effort?": [
         {
             "area": "code_quality",
@@ -3363,6 +11036,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1b2f19124125581a961cd1977bf0bf58/?utm_source=claude_desktop",
                     "authors": "J. Hannay et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What has at least one industrial study found?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-31",
+            "claim": "In at least one industrial context the monetary cost of writing unit tests exceeded the savings from the defects they prevented",
+            "grade": "moderate",
+            "boundary": "One application in one financial institution, under that paper's own cost model and its stated limitations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Cost Effectiveness of Unit Testing: A Case Study in a Financial Institution",
+                    "url": "https://consensus.app/papers/details/6e5d6e1add6f59468872241cfc9e3706/?utm_source=claude_desktop",
+                    "authors": "Diego B. Delgado et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What has been established?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What has changed underneath?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-83",
+            "claim": "The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically",
+            "grade": "moderate",
+            "boundary": "Multi-tier applications running at read committed or above, measured at runtime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Consistency anomalies in multi-tier architectures: automatic detection and prevention",
+                    "url": "https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop",
+                    "authors": "Kamal Zellag et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -3427,6 +11157,816 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has not been generated?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What has not been tested?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What has one industrial study found?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-31",
+            "claim": "In at least one industrial context the monetary cost of writing unit tests exceeded the savings from the defects they prevented",
+            "grade": "moderate",
+            "boundary": "One application in one financial institution, under that paper's own cost model and its stated limitations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Cost Effectiveness of Unit Testing: A Case Study in a Financial Institution",
+                    "url": "https://consensus.app/papers/details/6e5d6e1add6f59468872241cfc9e3706/?utm_source=claude_desktop",
+                    "authors": "Diego B. Delgado et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What has that established?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-79",
+            "claim": "Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level",
+            "grade": "strong",
+            "boundary": "Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+                    "url": "https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop",
+                    "authors": "Kyle Kingsbury et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
+                    "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
+                    "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-78",
+            "claim": "A database that documents an isolation level provides it",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What has that left unguarded?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-75",
+            "claim": "Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning",
+            "grade": "moderate",
+            "boundary": "Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults",
+                    "url": "https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop",
+                    "authors": "Gijung Park",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What has that not shown?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-91",
+            "claim": "Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort",
+            "grade": "moderate",
+            "boundary": "421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Architectural Decay in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop",
+                    "authors": "D. Le et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What has that regime changed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "boundary": "Services not replicated, and workloads held equivalent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What has the analysis found in real suites?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What has the analysis of real suites found?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What has the crisis chosen?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-27",
+            "claim": "Architectural technical debt accumulates constantly and unavoidably, and refactoring is typically triggered reactively by a delivery crisis rather than planned",
+            "grade": "moderate",
+            "boundary": "Industrial multiple-case study. \"Unavoidable\" is observed rather than proven",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Architectural Technical Debt accumulation and refactoring over time: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/6d95b4440b2556dd9999c009fb0bb636/?utm_source=claude_desktop",
+                    "authors": "A. Martini et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What has the estimate omitted?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "boundary": "Large organisational migrations. Not a single service extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What has the pilot not measured?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What has to change too?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-34",
+            "claim": "Mocking increases coupling between test and production code; mocks introduced with a test persist for its whole lifetime and force test changes whenever production code changes",
+            "grade": "moderate",
+            "boundary": "Same Java/Mockito setting; coupling is measured by co-change, not by developer effort or defect escape",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What has your pipeline produced?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What have isolation checkers found?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-79",
+            "claim": "Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level",
+            "grade": "strong",
+            "boundary": "Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+                    "url": "https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop",
+                    "authors": "Kyle Kingsbury et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
+                    "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
+                    "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-78",
+            "claim": "A database that documents an isolation level provides it",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What have they established?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What have they inherited?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "boundary": "What practitioners report most often, not what costs most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What have you actually gained?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-44",
+            "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
+            "grade": "strong",
+            "boundary": "Designers who handle partitions explicitly",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What have you built in?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What have you coupled it to?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What have you crossed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "boundary": "One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What have you found?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-90",
+            "claim": "The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services",
+            "grade": "moderate",
+            "boundary": "38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Exploring microservice ownership and organizational coupling in open-source projects: an empirical study",
+                    "url": "https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop",
+                    "authors": "Xiaozhou Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What have you imported?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "boundary": "Hierarchical against core-periphery designs. The benefit is not architecture-independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What have you overstated?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-88",
+            "claim": "Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones",
+            "grade": "moderate",
+            "boundary": "A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Does microservice adoption impact the velocity? A cohort study",
+                    "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
+                    "authors": "Nyyti Saarimäki et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What have you protected?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-89",
+            "claim": "Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability",
+            "grade": "moderate",
+            "boundary": "One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework",
+                    "url": "https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop",
+                    "authors": "Ricardo César Mendonça Filho et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What have you reached?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "boundary": "Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What holds most of it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-71",
+            "claim": "Serverless autoscaling spends the equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and allocates 2 to 10 times more memory than is actively used",
+            "grade": "moderate",
+            "boundary": "Replayed real workloads on a system approximating AWS Lambda and Google Cloud Run",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What identifies them?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is cheapest to change?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What is consuming the gain?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "boundary": "One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is coverage good for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-07",
+            "claim": "Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule",
+            "grade": "strong",
+            "boundary": "Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Coverage is not strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/df376df48f1851f489715142d8610d1b/?utm_source=claude_desktop",
+                    "authors": "L. Inozemtseva et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 9,
+                    "title": "Code coverage for suite evaluation by developers",
+                    "url": "https://consensus.app/papers/details/172ecd94961657678e4d9691b11ff821/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 56,
+                    "title": "The Risks of Coverage-Directed Test Case Generation",
+                    "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
+                    "authors": "Gregory Gay et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is it likely to omit?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is it missing?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-87",
+            "claim": "Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary",
+            "grade": "moderate",
+            "boundary": "The state of checking tools rather than of databases. Predicate operations are common in real workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Validating Database System Isolation Level Implementations with Version Certificate Recovery",
+                    "url": "https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop",
+                    "authors": "Jack Clark et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is it useful for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-63",
+            "claim": "Architectural decisions are the most important source of technical debt, and practitioners report that existing tools do not help manage the details",
+            "grade": "strong",
+            "boundary": "Survey of 1,831 practitioners on long-lived software-intensive projects in three large organisations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Measure it? Manage it? Ignore it? software practitioners and technical debt",
+                    "url": "https://consensus.app/papers/details/3d73e375af385cdbb7b1a42245456e68/?utm_source=claude_desktop",
+                    "authors": "Neil A. Ernst et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is left to change?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "boundary": "Open-source systems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What is left unreplicated?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "boundary": "Holds while the gateway is the one unreplicated component",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is likely absent?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-67",
+            "claim": "What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it",
+            "grade": "moderate",
+            "boundary": "Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt",
+                    "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
+                    "authors": "S. Freire et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is likely under-reported?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-67",
+            "claim": "What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it",
+            "grade": "moderate",
+            "boundary": "Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt",
+                    "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
+                    "authors": "S. Freire et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What is measurably different about it?": [
         {
             "area": "code_quality",
@@ -3449,6 +11989,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a11f93389c3e5db498861f5206be1676/?utm_source=claude_desktop",
                     "authors": "F. Khomh et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What is missing before adoption?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -3482,6 +12041,743 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
                     "authors": "Qi Luo et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What is most likely different?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-85",
+            "claim": "Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself",
+            "grade": "moderate",
+            "boundary": "Modelled and validated against a real testbed at 95 percent confidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing",
+                    "url": "https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop",
+                    "authors": "Iure Fé et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is most likely to break?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is often measured instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-70",
+            "claim": "Autoscaling tends to over-provision, and can leave a lower resource utilisation rate than a fixed scale-out or scale-up strategy",
+            "grade": "moderate",
+            "boundary": "Benchmarked autoscalers on IaaS. Says nothing about whether the over-provision was worth its availability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-69",
+            "claim": "Turning on autoscaling raises how well a system uses the resources it pays for",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What is reported hardest next?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "boundary": "Teams that completed a decomposition. Silent on teams that abandoned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is supported here?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-91",
+            "claim": "Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort",
+            "grade": "moderate",
+            "boundary": "421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Architectural Decay in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop",
+                    "authors": "D. Le et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What is systematically missed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-62",
+            "claim": "Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes",
+            "grade": "moderate",
+            "boundary": "Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "The Gap between the Admitted and the Measured Technical Debt: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop",
+                    "authors": "Luka Pavlič et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is that assertion?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-101",
+            "claim": "An assertion that depends on a value the test does not control is brittle by construction, and both brittle assertions and inputs no assertion ever checks can be found automatically",
+            "grade": "moderate",
+            "boundary": "Over 4,000 real JUnit tests analysed by dynamic tainting, finding 164 brittle assertions and 1,618 tests with unused inputs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "Improving oracle quality by detecting brittle assertions and unused inputs in tests",
+                    "url": "https://consensus.app/papers/details/6dfe1a392d49507aaf06cfb9113800f3/?utm_source=claude_desktop",
+                    "authors": "Chen Huo et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What is that capacity for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-72",
+            "claim": "Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste",
+            "grade": "moderate",
+            "boundary": "Current control-plane designs. The authors read it as a call for new policies rather than a fixed law",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is that method?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is that share?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What is that statement called?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-40",
+            "claim": "Coverage counts lines executed, not lines checked: even in mature suites a mean of 34 percentage points of covered code is observed by no test oracle, and that gap correlates strongly and negatively with fault detection",
+            "grade": "moderate",
+            "boundary": "13 Java applications measured against assertion-based oracles; systems checking state by other means are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Measuring and Mitigating Gaps in Structural Testing",
+                    "url": "https://consensus.app/papers/details/4d085a937a8c5d5395c24c046b9c5631/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 58,
+                    "title": "A Brief Survey on Oracle-based Test Adequacy Metrics",
+                    "url": "https://consensus.app/papers/details/bbd58ae3cc0f516d82e1067d09e0d9fe/?utm_source=claude_desktop",
+                    "authors": "Soneya Binta Hossain et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-102",
+            "claim": "A test that executes the faulty line will catch the fault",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is that test bound to?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-85",
+            "claim": "Renaming a private helper cannot break a test, because tests exercise behaviour through the public API",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the accurate sentence?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-79",
+            "claim": "Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level",
+            "grade": "strong",
+            "boundary": "Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+                    "url": "https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop",
+                    "authors": "Kyle Kingsbury et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
+                    "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
+                    "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the alternative you are avoiding?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-62",
+            "claim": "Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more",
+            "grade": "strong",
+            "boundary": "Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 94,
+                    "title": "On the Use of Mutation Faults in Empirical Assessments of Test Case Prioritization Techniques",
+                    "url": "https://consensus.app/papers/details/af1c91f662a756c2bcdad42cc3e022a8/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What is the answer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "boundary": "While a partition is occurring, and nothing else",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What is the argument that holds?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-72",
+            "claim": "Roughly three quarters of the defects found in code review do not affect visible functionality: they are evolvability defects that make the code easier to understand and change, which is a benefit execution-based testing cannot deliver at all",
+            "grade": "strong",
+            "boundary": "Nine industrial C/C++ and 23 student Java reviews, classified by hand; the split is of defects found, not of defects present",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-71",
+            "claim": "Reviewers say finding defects is the point of code review, and most of what review actually produces is something else",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "What Types of Defects Are Really Discovered in Code Reviews?",
+                    "url": "https://consensus.app/papers/details/050d35cb22a15bd7a7e75721290f8d5d/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 123,
+                    "title": "Expectations, outcomes, and challenges of modern code review",
+                    "url": "https://consensus.app/papers/details/6fc7253ce1565f6b928f40b0b98cafe1/?utm_source=claude_desktop",
+                    "authors": "Alberto Bacchelli et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "What is the best available predictor?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What is the cheaper first move?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-26",
+            "claim": "History-based prioritisation using failure history alone is effective in CI and frequently matches or beats complex machine-learned models",
+            "grade": "moderate",
+            "boundary": "Requires a failure history that exists and is stable; new or restructured tests have none, and static techniques compete well on time-aware metrics",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Test Prioritization in Continuous Integration Environments",
+                    "url": "https://consensus.app/papers/details/a4ffb770f51657fb8b51456006bd15fa/?utm_source=claude_desktop",
+                    "authors": "Alireza Haghighatkhah et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 92,
+                    "title": "How Do Static and Dynamic Test Case Prioritization Techniques Perform on Modern Software Systems? An Extensive Study on GitHub Projects",
+                    "url": "https://consensus.app/papers/details/0df02c833c8758d0839050bf4977d000/?utm_source=claude_desktop",
+                    "authors": "Qi Luo et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What is the cheaper substitute?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is the cheapest first check?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the correct pairing?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "boundary": "Normal operation with no partition. The partition case is `-43`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the correct reply?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "boundary": "While a partition is occurring, and nothing else",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What is the defensible reason?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What is the dominant term now?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "boundary": "Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the established approach?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-111",
+            "claim": "Testing in the deployed field, to catch what in-house testing cannot, is an established family of techniques rather than an anomaly, with a body of approaches categorised by the environment and the system they run against",
+            "grade": "moderate",
+            "boundary": "A systematic survey of 80 studies; a catalogue of what exists rather than evidence that field testing outperforms in-house testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Survey of Field-based Testing Techniques",
+                    "url": "https://consensus.app/papers/details/9b5ab8cbbc1e528ea9b2d404df9e8dc6/?utm_source=claude_desktop",
+                    "authors": "A. Bertolino et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the expected outcome?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the fair objection?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "boundary": "A critique of the formalisation, not of the trade-off",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the fair reply?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "boundary": "A critique of the formalisation, not of the trade-off",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the first risk to manage?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-79",
+            "claim": "Performance testing carries its own catalogue of recurring mistakes, empirically grounded at 29 bad practices spanning the design, implementation and execution of a performance test",
+            "grade": "moderate",
+            "boundary": "Gray literature review of 415 practitioner sources plus a practitioner survey and interviews, so this is documented practice rather than measured outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 130,
+                    "title": "A Taxonomy of Bad Practices in Software Performance Testing: Insights from Gray Literature and Practitioner Validation",
+                    "url": "https://consensus.app/papers/details/3c1075c9b6625e87a28b73e2bfba4c54/?utm_source=claude_desktop",
+                    "authors": "S. Di Meglio et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -3547,13 +12843,134 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the floor?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-18",
+            "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
+            "grade": "moderate",
+            "boundary": "Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What is the honest answer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-54",
+            "claim": "Design patterns in practice impact several quality attributes negatively during maintenance and evolution, against the belief that they improve quality",
+            "grade": "moderate",
+            "boundary": "Measured on quality attributes in maintenance and evolution, not on the design problem the pattern solves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Do Design Patterns Impact Software Quality Positively?",
+                    "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
+    "What is the honest counter-argument?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-99",
+            "claim": "A more elaborate oracle is not proportionally better: checking part of the output state reveals nearly as many failures as checking all of it, and checking state less often is about as effective as checking it more often",
+            "grade": "moderate",
+            "boundary": "Model-based testing with ten oracle strategies against two baselines; the finding is about where extra checking stops paying, not about whether checking pays",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Test Oracle Strategies for Model-Based Testing",
+                    "url": "https://consensus.app/papers/details/63ab370b461f5dd9a99a368988d9be28/?utm_source=claude_desktop",
+                    "authors": "Nan Li et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What is the honest figure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-46",
+            "claim": "A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests",
+            "grade": "moderate",
+            "boundary": "61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Measuring the cost of regression testing in practice: a study of Java projects using continuous integration",
+                    "url": "https://consensus.app/papers/details/51edf4444f895966b33d543a9ae397e5/?utm_source=claude_desktop",
+                    "authors": "Adriaan Labuschagne et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 84,
+                    "title": "So much more than test cases - An industrial study on testing of software units and components",
+                    "url": "https://consensus.app/papers/details/45ccd00b3d235021bb393e631ee567c5/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is the known remedy?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What is the largest known category?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What is the likely bottleneck?": [
         {
             "area": "system_design",
             "claimId": "system_design-10",
             "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Holds while the gateway is the one unreplicated component",
             "role": "key",
             "sources": [
                 {
@@ -3562,6 +12979,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the likely cause?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-70",
+            "claim": "Autoscaling tends to over-provision, and can leave a lower resource utilisation rate than a fixed scale-out or scale-up strategy",
+            "grade": "moderate",
+            "boundary": "Benchmarked autoscalers on IaaS. Says nothing about whether the over-provision was worth its availability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the likely outcome?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-31",
+            "claim": "Misalignment between architectural structure and organisational structure worsens technical debt accumulation in microservice systems",
+            "grade": "moderate",
+            "boundary": "Microservice systems where structure and organisation were compared",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is the measured cost?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-17",
+            "claim": "Flaky tests erode developer trust in the test suite, and developers who encounter them more often become more likely to ignore genuine test failures",
+            "grade": "strong",
+            "boundary": "Trust is self-reported in surveys and interviews; no study measures real defects actually missed as a result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "A Survey of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/3f5d5d111ba15665b4967ca396d0febd/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 22,
+                    "title": "A Qualitative Study on the Sources, Impacts, and Mitigation Strategies of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/5374864c0b5c5675a8e51a480ced77f3/?utm_source=claude_desktop",
+                    "authors": "Sarra Habchi et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 23,
+                    "title": "Surveying the Developer Experience of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/853fece02ac05ed3a5f25b53b805e1ca/?utm_source=claude_desktop",
+                    "authors": "Michael C Hilton",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the measured risk?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-54",
+            "claim": "Design patterns in practice impact several quality attributes negatively during maintenance and evolution, against the belief that they improve quality",
+            "grade": "moderate",
+            "boundary": "Measured on quality attributes in maintenance and evolution, not on the design problem the pattern solves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Do Design Patterns Impact Software Quality Positively?",
+                    "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -3627,6 +13134,184 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the most likely gap?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-111",
+            "claim": "Testing in the deployed field, to catch what in-house testing cannot, is an established family of techniques rather than an anomaly, with a body of approaches categorised by the environment and the system they run against",
+            "grade": "moderate",
+            "boundary": "A systematic survey of 80 studies; a catalogue of what exists rather than evidence that field testing outperforms in-house testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Survey of Field-based Testing Techniques",
+                    "url": "https://consensus.app/papers/details/9b5ab8cbbc1e528ea9b2d404df9e8dc6/?utm_source=claude_desktop",
+                    "authors": "A. Bertolino et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the practical response?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-79",
+            "claim": "Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level",
+            "grade": "strong",
+            "boundary": "Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Elle: Inferring Isolation Anomalies from Experimental Observations",
+                    "url": "https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop",
+                    "authors": "Kyle Kingsbury et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 78,
+                    "title": "Efficient Black-box Checking of Snapshot Isolation in Databases",
+                    "url": "https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop",
+                    "authors": "Kaile Huang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the recognised response?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-111",
+            "claim": "Testing in the deployed field, to catch what in-house testing cannot, is an established family of techniques rather than an anomaly, with a body of approaches categorised by the environment and the system they run against",
+            "grade": "moderate",
+            "boundary": "A systematic survey of 80 studies; a catalogue of what exists rather than evidence that field testing outperforms in-house testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 161,
+                    "title": "A Survey of Field-based Testing Techniques",
+                    "url": "https://consensus.app/papers/details/9b5ab8cbbc1e528ea9b2d404df9e8dc6/?utm_source=claude_desktop",
+                    "authors": "A. Bertolino et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the report worth?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the result worth?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "boundary": "One machine, no replication. Reverses once both are replicated and scaled out, which is `-09`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the right answer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "boundary": "While a partition is occurring, and nothing else",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What is the right comparison?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-89",
+            "claim": "Choosing the right mutation operators is how a team makes mutation testing affordable",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What is the right next step?": [
         {
             "area": "frontend",
@@ -3662,6 +13347,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "The use of WCAG and automatic tools by computer science students: a case study evaluating MOOC accessibility",
                     "url": "https://consensus.app/papers/details/f0cce08484115e45b70dc248cf1cbc47/?utm_source=claude_desktop",
                     "authors": "Francisco Iniesto et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is the right response?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-24",
+            "claim": "Most individual test smell types have only a minimal effect on post-release defects, and current smell-detection rules are widely judged too strict and poorly matched to real maintainability concerns",
+            "grade": "moderate",
+            "boundary": "Measured through the same detection rules whose accuracy is disputed, so a minimal effect may be a measurement artefact",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 31,
+                    "title": "The secret life of test smells - an empirical study on test smell evolution and maintenance",
+                    "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
+                    "authors": "Dong Jae Kim et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the sharpest evidence?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is the standing cost?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-89",
+            "claim": "Decoupling services improves modularity and maintenance while significantly increasing inter-process and cross-machine communication overhead, which costs performance and scalability",
+            "grade": "moderate",
+            "boundary": "One application deployed at several granularities across one and two virtual machines. The overhead scales with how chatty the split is",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Performance Impact of Microservice Granularity Decisions: An Empirical Evaluation Using the Service Weaver Framework",
+                    "url": "https://consensus.app/papers/details/1ba40f2d7e9550e090987a3bb0e0759c/?utm_source=claude_desktop",
+                    "authors": "Ricardo César Mendonça Filho et al.",
                     "year": 2024
                 }
             ]
@@ -3747,13 +13503,188 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the strongest evidence?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-68",
+            "claim": "Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload",
+            "grade": "moderate",
+            "boundary": "Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the strongest objection?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-07",
+            "claim": "Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule",
+            "grade": "strong",
+            "boundary": "Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Coverage is not strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/df376df48f1851f489715142d8610d1b/?utm_source=claude_desktop",
+                    "authors": "L. Inozemtseva et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 9,
+                    "title": "Code coverage for suite evaluation by developers",
+                    "url": "https://consensus.app/papers/details/172ecd94961657678e4d9691b11ff821/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 56,
+                    "title": "The Risks of Coverage-Directed Test Case Generation",
+                    "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
+                    "authors": "Gregory Gay et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What is the suite proving?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-36",
+            "claim": "Test doubles can themselves introduce test smells and outright mistakes into test code",
+            "grade": "moderate",
+            "boundary": "Android applications; several of the mistakes catalogued are specific to that framework's lifecycle",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 44,
+                    "title": "Use of Test Doubles in Android Testing: An In-Depth Investigation",
+                    "url": "https://consensus.app/papers/details/fa9b3062f1ff5070a69c709d2d062390/?utm_source=claude_desktop",
+                    "authors": "M. Fazzini et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the technical answer?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What is the truthful answer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-03",
+            "claim": "Scaling out beyond a certain number of instances degrades application performance rather than improving it",
+            "grade": "moderate",
+            "boundary": "One scaled-out service. The instance count where it turns is workload-specific and is not a fixed number",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is the underlying issue?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What is the weaker reading?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-59",
+            "claim": "Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size",
+            "grade": "moderate",
+            "boundary": "One industrial system over 39 versions. Change-proneness, not defect-proneness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "OO design patterns, design structure, and program changes: an industrial case study",
+                    "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
+                    "authors": "J. Bieman et al.",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
     "What is the worst reported cost?": [
         {
             "area": "system_design",
             "claimId": "system_design-15",
             "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Specific products and workloads: Cassandra reads and Redis writes. Not a general price",
             "role": "key",
             "sources": [
                 {
@@ -3766,13 +13697,254 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is their report worth?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-24",
+            "claim": "Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone",
+            "grade": "moderate",
+            "boundary": "Alignment in aggregate, not per developer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is usually found instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "boundary": "Observed industrial systems, not what the style permits",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-49",
+            "claim": "Microservices let each team choose its own language and database, and teams do",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What is worth comparing?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-22",
+            "claim": "The maintenance benefit available from refactoring depends on the shape of the existing architecture, and differs sharply between hierarchical and core-periphery designs",
+            "grade": "moderate",
+            "boundary": "Hierarchical against core-periphery designs. The benefit is not architecture-independent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What is worth ruling out?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-80",
+            "claim": "A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is wrong with that split?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-08",
+            "claim": "Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services",
+            "grade": "moderate",
+            "boundary": "One case study of the modular monolith step",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Stepwise Migration of a Monolith to a Microservices Architecture: Performance and Migration Effort Evaluation",
+                    "url": "https://consensus.app/papers/details/ad7335f16c1559b792c5a9486071d303/?utm_source=claude_desktop",
+                    "authors": "Diogo Faustino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What is wrong with that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "boundary": "What practitioners say motivated them, not what the migration delivered, which is `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What joins them instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "boundary": "Files connected through design flaws, not any small share of files",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What justifies using mutants?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-62",
+            "claim": "Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more",
+            "grade": "strong",
+            "boundary": "Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 94,
+                    "title": "On the Use of Mutation Faults in Empirical Assessments of Test Case Prioritization Techniques",
+                    "url": "https://consensus.app/papers/details/af1c91f662a756c2bcdad42cc3e022a8/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What kind of failure follows?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-29",
+            "claim": "Parallelising test execution and prioritising tests are orthogonal optimisations that combine, with cost-aware prioritisation outperforming other techniques under parallel execution",
+            "grade": "moderate",
+            "boundary": "Cost-aware ordering needs per-test cost data that most projects do not collect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Parallel Test Prioritization",
+                    "url": "https://consensus.app/papers/details/f54731c50c345430bd1ca2be92a85f14/?utm_source=claude_desktop",
+                    "authors": "Jianyi Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What kind of figure is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-64",
+            "claim": "About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it",
+            "grade": "moderate",
+            "boundary": "Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "The Pricey Bill of Technical Debt: When and by Whom will it be Paid?",
+                    "url": "https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What limits that evidence?": [
         {
             "area": "system_design",
             "claimId": "system_design-38",
             "claim": "Domain-Driven Design is reported to improve systems and is widely applied to microservice decomposition, but a substantial share of the studies reporting this lack empirical evaluation",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Studies reporting improvement. The empirical thinness is the boundary",
             "role": "key",
             "sources": [
                 {
@@ -3800,6 +13972,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What makes it affordable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What makes it costly?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "boundary": "What practitioners report most often, not what costs most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -3832,6 +14042,103 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What makes that affordable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What makes that comparison unsafe?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-11",
+            "claim": "Mutation score is not a stable measure: the same test suite and program yield very different mutation scores depending on which mutation operators are used",
+            "grade": "moderate",
+            "boundary": "Operator sets are researcher-chosen; for control and data-flow criteria mutants still predict real-fault detection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Mutation Coverage is Not Strongly Correlated with Mutation Coverage",
+                    "url": "https://consensus.app/papers/details/9c35d1b1fbb45f40b89de27fa83271b7/?utm_source=claude_desktop",
+                    "authors": "Samia Alblwi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What makes the price move?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-14",
+            "claim": "Strong consistency in a replicated store costs roughly 10 to 25 percent of throughput compared with eventual consistency in single-region deployments",
+            "grade": "moderate",
+            "boundary": "Single-region deployments of three-replica NoSQL clusters. A centralised Cassandra cluster costs up to 22 percent [33]. The figure is per product and per workload [50]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Performance Evaluation of NoSQL Databases: A Case Study",
+                    "url": "https://consensus.app/papers/details/914ebf6e7d0a52db9b936fe94c43ef92/?utm_source=claude_desktop",
+                    "authors": "John Klein et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 32,
+                    "title": "Interplaying Cassandra NoSQL Consistency and Performance: A Benchmarking Approach",
+                    "url": "https://consensus.app/papers/details/efbb073bfbab58ae8f88180e007b6606/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 50,
+                    "title": "Dissecting the Performance of Strongly-Consistent Replication Protocols",
+                    "url": "https://consensus.app/papers/details/9715bd933d395f4681b4bba8029e8a35/?utm_source=claude_desktop",
+                    "authors": "Ailidani Ailijiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What makes the report actionable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-86",
+            "claim": "Mutation testing becomes tractable by changing what is mutated rather than by sampling: mutate only the changed code at review time, filter mutants unlikely to interest a developer, and cap mutants per line, which yields orders of magnitude fewer mutants",
+            "grade": "strong",
+            "boundary": "Deployed across a two-billion-line codebase, 1,000+ projects and 24,000 developers; the approach assumes a code-review workflow to hang the mutants on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Practical Mutation Testing at Scale: A view from Google",
+                    "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What makes them measurably work?": [
         {
             "area": "agile",
@@ -3856,6 +14163,209 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "year": 2015
                 }
             ]
+        }
+    ],
+    "What matches that pattern?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "boundary": "Microservice systems, observed in large industrial cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What may a question not claim?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "boundary": "Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity",
+                    "url": "https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop",
+                    "authors": "M. Benaroch et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "Revisiting the debate: Are code metrics useful for measuring maintenance effort?",
+                    "url": "https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop",
+                    "authors": "Reid Holmes et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What may explain that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "boundary": "A short-term quality gain. Centralisation is the longer-term cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What may have happened?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "boundary": "A short-term quality gain. Centralisation is the longer-term cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What may it justify?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What may it not have checked?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-87",
+            "claim": "Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary",
+            "grade": "moderate",
+            "boundary": "The state of checking tools rather than of databases. Predicate operations are common in real workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Validating Database System Isolation Level Implementations with Version Certificate Recovery",
+                    "url": "https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop",
+                    "authors": "Jack Clark et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What may you conclude?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-23",
+            "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
+            "grade": "moderate",
+            "boundary": "Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity",
+                    "url": "https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop",
+                    "authors": "M. Benaroch et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "Revisiting the debate: Are code metrics useful for measuring maintenance effort?",
+                    "url": "https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop",
+                    "authors": "Reid Holmes et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What might justify that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-70",
+            "claim": "Autoscaling tends to over-provision, and can leave a lower resource utilisation rate than a fixed scale-out or scale-up strategy",
+            "grade": "moderate",
+            "boundary": "Benchmarked autoscalers on IaaS. Says nothing about whether the over-provision was worth its availability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-69",
+            "claim": "Turning on autoscaling raises how well a system uses the resources it pays for",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What most commonly blocks adoption?": [
@@ -3939,6 +14449,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most likely changed?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-83",
+            "claim": "The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically",
+            "grade": "moderate",
+            "boundary": "Multi-tier applications running at read committed or above, measured at runtime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Consistency anomalies in multi-tier architectures: automatic detection and prevention",
+                    "url": "https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop",
+                    "authors": "Kamal Zellag et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What most likely differs?": [
         {
             "area": "dsa",
@@ -3954,6 +14483,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/85150846925559988ae1c0e80eecbadb/?utm_source=claude_desktop",
                     "authors": "Rosina F. Kharal et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What most likely ended it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-106",
+            "claim": "A technique can be adopted, shown to find defects, and still be abandoned: visual GUI testing was dropped after years of industrial use because its maintenance drawbacks outweighed the defects it found",
+            "grade": "moderate",
+            "boundary": "One company, replaced by a purpose-built test interface that does not exercise the GUI a user sees, so the replacement traded one limitation for another",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 157,
+                    "title": "On the long-term use of visual gui testing in industrial practice: a case study",
+                    "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -3977,6 +14525,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most likely happened to its failure rate?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What most predicts transformation success?": [
         {
             "area": "agile",
@@ -3996,13 +14563,414 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What most reduces your reading time?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What must accompany it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "boundary": "Specific products and workloads: Cassandra reads and Redis writes. Not a general price",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What must accompany that mock?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-37",
+            "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
+            "grade": "moderate",
+            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "An Empirical Analysis of Microservices Systems Using Consumer-Driven Contract Testing",
+                    "url": "https://consensus.app/papers/details/bc2c3fda4b5654da8685565c4a270c38/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 46,
+                    "title": "Ensuring Syntactic Interoperability Using Consumer-Driven Contract Testing",
+                    "url": "https://consensus.app/papers/details/dc373f1e3277552188deb9c4ee1b1043/?utm_source=claude_desktop",
+                    "authors": "Georg-Daniel Schwarz et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What must accompany that standard?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What must be added?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "boundary": "What practitioners say motivated them, not what the migration delivered, which is `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 46,
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What must be held equal?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "boundary": "Services not replicated, and workloads held equivalent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What must be replicated too?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "boundary": "Holds while the gateway is the one unreplicated component",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What must first be established?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-82",
+            "claim": "For a fixed set of transaction programs, read committed can give the same guarantees as serializability, so the level a workload needs is a property of the workload rather than of the database",
+            "grade": "moderate",
+            "boundary": "Transaction programs known in advance, as in TPC-C. Robustness must be tested, not assumed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Robustness Against Read Committed: A Free Transactional Lunch",
+                    "url": "https://consensus.app/papers/details/80021d739dce53a8877bac58c05b184c/?utm_source=claude_desktop",
+                    "authors": "Brecht Vandevoort et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What must the budget account for?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What must the checker handle?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-87",
+            "claim": "Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary",
+            "grade": "moderate",
+            "boundary": "The state of checking tools rather than of databases. Predicate operations are common in real workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Validating Database System Isolation Level Implementations with Version Certificate Recovery",
+                    "url": "https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop",
+                    "authors": "Jack Clark et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What must the plan add?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-110",
+            "claim": "Testing a machine-learning system moves the difficulty into test data collection, entanglement between components and regression in model performance, rather than into executing the tests",
+            "grade": "moderate",
+            "boundary": "A survey of 87 practitioners plus seven interviews at well-known IT companies; the concerns are reported rather than measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Testing Machine Learning Systems in Industry: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/53ffdf6351e158989431a9b21d08b1c4/?utm_source=claude_desktop",
+                    "authors": "Jiaqi Guo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What must the policy separate?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What must the proposal quantify?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-118",
+            "claim": "A test that covers nothing another test covers is redundant, so removing it costs nothing",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What must the system do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-44",
+            "claim": "By handling partitions explicitly, a designer can trade off all three CAP properties rather than surrendering one of them outright",
+            "grade": "strong",
+            "boundary": "Designers who handle partitions explicitly",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What must the write-up state?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "boundary": "One machine, no replication. Reverses once both are replicated and scaled out, which is `-09`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What must you control for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "boundary": "Files carrying smells. The effect strengthens with size, so size is a confound",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What must you supply for that to work?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-38",
+            "claim": "End-to-end regression test selection does not transfer to microservice systems, because the per-test execution traces those techniques depend on are confined to a single process",
+            "grade": "moderate",
+            "boundary": "One study of one technique family; it bounds trace-based selection, not selection for microservices in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Challenges in Regression Test Selection for End-to-End Testing of Microservice-based Software Systems",
+                    "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What number supports the case?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-121",
+            "claim": "Identifiers made of words let developers find defects about 19% faster than single letters or abbreviations, and letters and abbreviations do not differ from each other",
+            "grade": "moderate",
+            "boundary": "72 professional C# developers locating defects, within-subjects across all three naming styles; the task is defect location rather than general comprehension",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 171,
+                    "title": "Shorter identifier names take longer to comprehend",
+                    "url": "https://consensus.app/papers/details/416dc7be214358509fe68b044739aa09/?utm_source=claude_desktop",
+                    "authors": "Johannes C. Hofmeister et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What often happens to complexity?": [
         {
             "area": "system_design",
             "claimId": "system_design-35",
             "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "A short-term quality gain. Centralisation is the longer-term cost",
             "role": "key",
             "sources": [
                 {
@@ -4034,6 +15002,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What ought to decide it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-74",
+            "claim": "Three scaling policies of different styles all improved performance with no significant difference between them; the trade-offs appeared in cost, efficiency and complexity instead",
+            "grade": "moderate",
+            "boundary": "One representative case study evaluated by simulation, not by deployment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Architecture-based Evaluation of Scaling Policies for Cloud Applications",
+                    "url": "https://consensus.app/papers/details/c5fd0bab36355d76b4c76551d6ad0f7d/?utm_source=claude_desktop",
+                    "authors": "Floriment Klinaku et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What outcome do developers actually report?": [
         {
             "area": "code_quality",
@@ -4060,6 +15047,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What pattern should you expect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What position is defensible?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-114",
+            "claim": "Whether removing redundant tests preserves fault detection is disputed: early studies found little loss, replications on the same designs found detection severely compromised, and studies of real JUnit suites found no substantial loss",
+            "grade": "contested",
+            "boundary": "The disagreement tracks the subject programs and how the suites were built, so neither direction is keyable",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 164,
+                    "title": "Empirical studies of test-suite reduction",
+                    "url": "https://consensus.app/papers/details/a653e46c22ab53a5a1029a2e5d046175/?utm_source=claude_desktop",
+                    "authors": "Gregg Rothermel et al.",
+                    "year": 2002
+                },
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 168,
+                    "title": "An Empirical Study of JUnit Test-Suite Reduction",
+                    "url": "https://consensus.app/papers/details/e458638cf9d45e22be9d920671348547/?utm_source=claude_desktop",
+                    "authors": "Lingming Zhang et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "What predicts job performance best?": [
         {
             "area": "dsa",
@@ -4075,6 +15138,77 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/848d0ece674c59f69b43aacbc5284570/?utm_source=claude_desktop",
                     "authors": "J. Hunter et al.",
                     "year": 1984
+                }
+            ]
+        }
+    ],
+    "What predicts that best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What predicts the next result best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What predicts the quality difference?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-51",
+            "claim": "The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not",
+            "grade": "strong",
+            "boundary": "Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 106,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 112,
+                    "title": "Impact of test-driven development on productivity, code and tests: A controlled experiment",
+                    "url": "https://consensus.app/papers/details/37b8343c1f785b66932bfda8e3300afd/?utm_source=claude_desktop",
+                    "authors": "M. Pancur et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -4149,7 +15283,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-05",
             "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "What practitioners say motivated them, not what the migration delivered, which is `-06`",
             "role": "key",
             "sources": [
                 {
@@ -4183,13 +15317,89 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What reason do they give?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-40",
+            "claim": "Most industrial microservice systems do not exhibit the technological diversity commonly expected of the style, and very few teams strictly follow the principle that the team which builds a service also runs it",
+            "grade": "moderate",
+            "boundary": "Observed industrial systems, not what the style permits",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What reconciles the two results?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "boundary": "One machine, no replication. Reverses once both are replicated and scaled out, which is `-09`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What reconciles the two?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-56",
+            "claim": "A systematic mapping of the 23 catalogued patterns found no firm support for any of the claims made for patterns in general, with only qualitative support for their use as a maintenance framework",
+            "grade": "strong",
+            "boundary": "The literature up to 2009, and only eleven formal experiments existed to review",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "What Do We Know about the Effectiveness of Software Design Patterns?",
+                    "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
+                    "authors": "Cheng Zhang et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What recovers most of it?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
     "What reduces the cost most?": [
         {
             "area": "system_design",
             "claimId": "system_design-18",
             "claim": "Coordinating read and write consistency settings together can minimise latency while still guaranteeing strong consistency, so the cost is a function of configuration rather than a fixed price",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Per-workload tuning with read and write settings coordinated. The floor stays above eventual consistency",
             "role": "key",
             "sources": [
                 {
@@ -4263,6 +15473,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What restores its value?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-91",
+            "claim": "Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort",
+            "grade": "moderate",
+            "boundary": "421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Architectural Decay in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop",
+                    "authors": "D. Le et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What risk does that carry?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-41",
+            "claim": "Mature microservice teams deliberately deviate from standard decomposition advice, splitting services by resource consumption and intended deployment infrastructure rather than by business capability",
+            "grade": "moderate",
+            "boundary": "Mature teams. Not advice for a first migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What rose alongside the speed?": [
         {
             "area": "code_quality",
@@ -4285,6 +15533,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3902cb4af62d57c2b4293606f7628304/?utm_source=claude_desktop",
                     "authors": "Saki Imai",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What separates the two?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-15",
+            "claim": "Strong consistency costs far more than that under specific workloads, with reported throughput reductions up to 95 percent and execution times over 20 times slower",
+            "grade": "moderate",
+            "boundary": "Specific products and workloads: Cassandra reads and Redis writes. Not a general price",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Benchmarking Consistency Levels of Cloud-Distributed NoSQL Databases Using YCSB",
+                    "url": "https://consensus.app/papers/details/206599943aa6535ca1f3c8f60e802cca/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -4379,6 +15646,84 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What shape does it take?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "boundary": "Component-level coupling in large codebases. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What shape does the return take?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-61",
+            "claim": "The relationship between coverage and fault detection is non-linear and concentrated at the top of the range: detection likelihood rises sharply only as coverage approaches very high levels",
+            "grade": "strong",
+            "boundary": "Above roughly 90% coverage, and the magnitude of the rise was inconsistent across programs; those levels are hard to reach at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 90,
+                    "title": "Further empirical studies of test effectiveness",
+                    "url": "https://consensus.app/papers/details/6204cedf3e765a0799167c805f946535/?utm_source=claude_desktop",
+                    "authors": "P. Frankl et al.",
+                    "year": 1998
+                }
+            ]
+        }
+    ],
+    "What shape should you assume?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What share can automation actually check?": [
         {
             "area": "frontend",
@@ -4412,6 +15757,1106 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What share does that miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What share of effort do they take?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "boundary": "Files connected through design flaws, not any small share of files",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What share of failures still appear?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-25",
+            "claim": "Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures",
+            "grade": "strong",
+            "boundary": "Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Regression testing minimization, selection and prioritization: a survey",
+                    "url": "https://consensus.app/papers/details/63602ac645d956da8f7c20695c2d957f/?utm_source=claude_desktop",
+                    "authors": "S. Yoo et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 76,
+                    "title": "Optimization of Automated and Manual Software Tests in Industrial Practice: A Survey and Historical Analysis",
+                    "url": "https://consensus.app/papers/details/4ebad6f867955de5a614be829a56203b/?utm_source=claude_desktop",
+                    "authors": "Roman Haas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 93,
+                    "title": "Effective Regression Test Case Selection",
+                    "url": "https://consensus.app/papers/details/57f21f749cd2542fb871f0f6043c94b2/?utm_source=claude_desktop",
+                    "authors": "Rafaqut Kazmi et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What share of faults does that catch?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What share of productive time goes there?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-105",
+            "claim": "Flakiness cost one industrial project about 2.5% of productive developer time, and rerunning is the cheap part: an automatic rerun cost fractions of a cent against several dollars for a manual investigation of the same failure",
+            "grade": "moderate",
+            "boundary": "One commercial project of about a million lines over five years; the conclusion drawn there was to shift effort from investigation towards automatic reruns, which is context-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of projects do otherwise?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-85",
+            "claim": "Renaming a private helper cannot break a test, because tests exercise behaviour through the public API",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What share of the failures are flaky?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-46",
+            "claim": "A large share of CI test failures are not defects in the system under test: 18% of test suite executions fail, 13% of those failures are flaky, and 26% of the non-flaky failures come from broken or obsolete tests",
+            "grade": "moderate",
+            "boundary": "61 Travis CI Java projects; the proportions move with suite maturity and with how aggressively the team prunes tests",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Measuring the cost of regression testing in practice: a study of Java projects using continuous integration",
+                    "url": "https://consensus.app/papers/details/51edf4444f895966b33d543a9ae397e5/?utm_source=claude_desktop",
+                    "authors": "Adriaan Labuschagne et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 84,
+                    "title": "So much more than test cases - An industrial study on testing of software units and components",
+                    "url": "https://consensus.app/papers/details/45ccd00b3d235021bb393e631ee567c5/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of the tests can that reach?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What share of them actually do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What share of them do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-35",
+            "claim": "Mocking frameworks are used in roughly a quarter of open-source projects that have tests and two-thirds of Apache Java projects, but only a subset of any class's dependencies is ever mocked",
+            "grade": "strong",
+            "boundary": "Java ecosystems; framework adoption counts do not separate hand-rolled doubles from no doubles at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 42,
+                    "title": "An Empirical Study on the Usage of Mocking Frameworks in Software Testing",
+                    "url": "https://consensus.app/papers/details/6bf594df9f5e5094ba4556c4659fae0a/?utm_source=claude_desktop",
+                    "authors": "Shaikh Mostafa et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 43,
+                    "title": "An empirical study on the usage of mocking frameworks in Apache software foundation",
+                    "url": "https://consensus.app/papers/details/f2d2cc281bfe59b2b86077036ea228df/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should appear there?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What should be checked first?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-02",
+            "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
+            "grade": "moderate",
+            "boundary": "Applications below very large concurrent user counts. Untested above them",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-52",
+            "claim": "Horizontal scaling is the cost-effective way to add capacity",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What should decide it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-80",
+            "claim": "A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should each investigation target?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should it prescribe?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-123",
+            "claim": "Two developers asked to name the same thing pick the same name about 7% of the time, yet whichever name is chosen is usually understood by the majority, and naming quality improves measurably when the choice is made as an explicit three-step process",
+            "grade": "moderate",
+            "boundary": "334 subjects across a sequence of experiments; the quality improvement was judged by two independent judges rather than measured on a task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 173,
+                    "title": "How Developers Choose Names",
+                    "url": "https://consensus.app/papers/details/f5f8fef92d545326845b5d5aa7a5048b/?utm_source=claude_desktop",
+                    "authors": "D. Feitelson et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What should narrow the list?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-91",
+            "claim": "Architectural smells have measurable consequences rather than aesthetic ones: their instances line up with reported issues and with commits that demand more maintenance effort",
+            "grade": "moderate",
+            "boundary": "421 versions of eight open-source systems, using automatically detected smells. Association with issue reports, not proof of cause",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 83,
+                    "title": "An Empirical Study of Architectural Decay in Open-Source Software",
+                    "url": "https://consensus.app/papers/details/469d929a440d5d269450fc4287d661fa/?utm_source=claude_desktop",
+                    "authors": "D. Le et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should replace the target?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should the briefing name?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-85",
+            "claim": "Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself",
+            "grade": "moderate",
+            "boundary": "Modelled and validated against a real testbed at 95 percent confidence",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing",
+                    "url": "https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop",
+                    "authors": "Iure Fé et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should the budget assume?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-82",
+            "claim": "Refactoring is a small share of changes and a large share of test churn: refactorings were 8% of atomic changes yet touched 38% of affected tests and were involved in almost half of failing test cases, while only 22% of refactored methods and fields were covered by an existing regression test",
+            "grade": "moderate",
+            "boundary": "Three open-source Java projects, with refactorings reconstructed by a tool rather than declared by their authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An empirical investigation into the impact of refactoring on regression testing",
+                    "url": "https://consensus.app/papers/details/bb92e9e9dd6e5ca09e1bfdfe1d4fb006/?utm_source=claude_desktop",
+                    "authors": "Napol Rachatasumrit et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What should the control arm be?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-88",
+            "claim": "Strategies for choosing which mutants to run barely beat choosing them at random: the theoretical ceiling for improvement over random sampling is about 13%, and no evaluated strategy, including operator selection and stratified sampling, exceeded 5%",
+            "grade": "strong",
+            "boundary": "Real-world open-source subjects; the comparison is against random sampling of the same size, so it bounds selection strategies rather than mutation testing itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 140,
+                    "title": "Mutation Reduction Strategies Considered Harmful",
+                    "url": "https://consensus.app/papers/details/19b1385eeb3c5454bfbb60f2e3edcc20/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What should the dashboard rank?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should the detector do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should the disagreement tell you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-62",
+            "claim": "Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes",
+            "grade": "moderate",
+            "boundary": "Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "The Gap between the Admitted and the Measured Technical Debt: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop",
+                    "authors": "Luka Pavlič et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should the figure combine?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-62",
+            "claim": "Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes",
+            "grade": "moderate",
+            "boundary": "Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "The Gap between the Admitted and the Measured Technical Debt: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop",
+                    "authors": "Luka Pavlič et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should the guidance say?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-99",
+            "claim": "A more elaborate oracle is not proportionally better: checking part of the output state reveals nearly as many failures as checking all of it, and checking state less often is about as effective as checking it more often",
+            "grade": "moderate",
+            "boundary": "Model-based testing with ten oracle strategies against two baselines; the finding is about where extra checking stops paying, not about whether checking pays",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Test Oracle Strategies for Model-Based Testing",
+                    "url": "https://consensus.app/papers/details/63ab370b461f5dd9a99a368988d9be28/?utm_source=claude_desktop",
+                    "authors": "Nan Li et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What should the model use?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What should the organisation conclude?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should the plan now include?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-94",
+            "claim": "Small increments of modularity as a system evolves are a powerful antidote to atrophy, but the antidote loses potency as the system ages, so architectural improvement slows atrophy without stopping it",
+            "grade": "moderate",
+            "boundary": "The same 25-year corpus. The authors' conclusion is that organisations must plan to retire systems rather than expect to maintain them indefinitely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should the policy cap?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-73",
+            "claim": "Review effectiveness is governed by the rate at which code is read: at 200 lines an hour or slower a reviewer finds nearly two thirds of design defects and more than half of code defects",
+            "grade": "moderate",
+            "boundary": "Personal Software Process data, so individual review rather than a group inspection meeting; controlled for developer ability",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "The Impact of Design and Code Reviews on Software Quality: An Empirical Study Based on PSP Data",
+                    "url": "https://consensus.app/papers/details/1a456709afe9555191f76ae1dca7a75e/?utm_source=claude_desktop",
+                    "authors": "C. Kemerer et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "What should the policy forbid?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should the policy vary by?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should the policy weigh?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should the proposal state?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should the report contain?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should the second phase carry?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-28",
+            "claim": "Splitting testing into a pre-submit phase using test selection and a post-submit phase using prioritisation is more cost-effective than either alone, and can be done without coverage information",
+            "grade": "moderate",
+            "boundary": "One organisation at very large scale; unreplicated at a scale where a full suite still fits in the pre-submit budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Techniques for improving regression testing in continuous integration development environments",
+                    "url": "https://consensus.app/papers/details/20d38f2945345ac1afaf41b96713720b/?utm_source=claude_desktop",
+                    "authors": "Sebastian G. Elbaum et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should the second phase do?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-28",
+            "claim": "Splitting testing into a pre-submit phase using test selection and a post-submit phase using prioritisation is more cost-effective than either alone, and can be done without coverage information",
+            "grade": "moderate",
+            "boundary": "One organisation at very large scale; unreplicated at a scale where a full suite still fits in the pre-submit budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Techniques for improving regression testing in continuous integration development environments",
+                    "url": "https://consensus.app/papers/details/20d38f2945345ac1afaf41b96713720b/?utm_source=claude_desktop",
+                    "authors": "Sebastian G. Elbaum et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should the standard mandate instead?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-51",
+            "claim": "The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not",
+            "grade": "strong",
+            "boundary": "Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 106,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 112,
+                    "title": "Impact of test-driven development on productivity, code and tests: A controlled experiment",
+                    "url": "https://consensus.app/papers/details/37b8343c1f785b66932bfda8e3300afd/?utm_source=claude_desktop",
+                    "authors": "M. Pancur et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "What should the strategy accept?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-104",
+            "claim": "GUI test maintenance is cheaper done continuously than in large batches, and writing a new GUI test script costs more than maintaining an existing one",
+            "grade": "moderate",
+            "boundary": "Two industrial companies using visual GUI testing; the return on investment arrives later the less a company currently spends on manual testing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "Maintenance of automated test suites in industry: An empirical study on Visual GUI Testing",
+                    "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
+                    "authors": "Emil Alégroth et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What should they expect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-77",
+            "claim": "Testability smells do not correlate with test smells or with test suite size, and no causal relationship with reported bugs is found, so developers' perspective on them is not supported",
+            "grade": "moderate",
+            "boundary": "1,115 Java repositories and one detection tool, against a catalogue of four testability smells the authors curated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-76",
+            "claim": "Code that is hard to test is buggier, so testability smells predict defects",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Investigating developers' perception on software testability and its effects",
+                    "url": "https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should they use?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should you add?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-97",
+            "claim": "The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness",
+            "grade": "strong",
+            "boundary": "6,700 suites composed from 24,000 assertions across five Java projects; assertion count and suite size are correlated with each other, which the analysis separates rather than removes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Assertions are strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Zhang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What should you ask for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-84",
+            "claim": "A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer",
+            "grade": "moderate",
+            "boundary": "Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "An Experimental Performance Evaluation of Autoscalers for Complex Workflows",
+                    "url": "https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop",
+                    "authors": "A. Ilyushkin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you attack first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-103",
+            "claim": "End-to-end and GUI test fragility is driven by the interface rather than by the logic: around 70% of the modifications to GUI test methods are induced by GUI changes, and GUI-related causes appear in about 55% of modified test methods",
+            "grade": "strong",
+            "boundary": "Open-source Android projects across six GUI automation frameworks; the proportions are of modified test methods, and adoption of these frameworks is itself low",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 153,
+                    "title": "Mobile GUI Testing Fragility: A Study on Open-Source Android Applications",
+                    "url": "https://consensus.app/papers/details/b7f0f2fecd685443a332f15a21fdc482/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 154,
+                    "title": "Maintenance of Android Widget-Based GUI Testing: A Taxonomy of Test Case Modification Causes",
+                    "url": "https://consensus.app/papers/details/6016d122ef7c5c2f8b30834f463dc686/?utm_source=claude_desktop",
+                    "authors": "Riccardo Coppola et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you audit first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should you build first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should you check before debugging?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-94",
+            "claim": "A legitimate build failure is often unrelated to the change that triggered it, and deciding which it is costs a developer a median of four hours; unrelated test failures account for a fifth of those cases",
+            "grade": "moderate",
+            "boundary": "77,354 build failures across seven open-source projects; \"unrelated\" is as developers labelled it, which is the judgment being measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Is this build failure related to my patch? An empirical study of unrelated build failures in continuous integration",
+                    "url": "https://consensus.app/papers/details/aa3a52cd1f6f5343af257276e9549e57/?utm_source=claude_desktop",
+                    "authors": "Yonghui Huang et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should you check first?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-75",
+            "claim": "Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning",
+            "grade": "moderate",
+            "boundary": "Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults",
+                    "url": "https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop",
+                    "authors": "Gijung Park",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should you check next?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-35",
+            "claim": "Repaying architectural debt improves quality in the short term while increasing dependency centralisation, so the architecture can become more complex after the repayment",
+            "grade": "moderate",
+            "boundary": "A short-term quality gain. Centralisation is the longer-term cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you check?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-49",
+            "claim": "Changes developers describe as fixing a flaky test frequently do not reduce that test's failure frequency, so a claimed fix is not evidence of a fix",
+            "grade": "moderate",
+            "boundary": "Six proprietary projects; \"no reduction\" is measured within a bounded rerun budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "A Study on the Lifecycle of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/12ebdc71f91455d58249db6525d7b32c/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What should you compare instead?": [
         {
             "area": "code_quality",
@@ -4431,28 +16876,733 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "What should you reach for?": [
+    "What should you compare?": [
         {
-            "area": "software_testing",
-            "claimId": "software_testing-37",
-            "claim": "Consumer-driven contract testing establishes syntactic compatibility between independently deployed services and complements rather than replaces the other test levels",
+            "area": "system_design",
+            "claimId": "system_design-85",
+            "claim": "Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself",
             "grade": "moderate",
-            "boundary": "Case studies of teams already committed to the practice; no comparison against comparable teams without it",
+            "boundary": "Modelled and validated against a real testbed at 95 percent confidence",
             "role": "key",
             "sources": [
                 {
-                    "n": 45,
-                    "title": "An Empirical Analysis of Microservices Systems Using Consumer-Driven Contract Testing",
-                    "url": "https://consensus.app/papers/details/bc2c3fda4b5654da8685565c4a270c38/?utm_source=claude_desktop",
-                    "authors": "Hamdy Michael Ayas et al.",
+                    "n": 71,
+                    "title": "Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing",
+                    "url": "https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop",
+                    "authors": "Iure Fé et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should you conclude?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-39",
+            "claim": "Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates",
+            "grade": "moderate",
+            "boundary": "Industry systems surveyed. The variation is itself the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry",
+                    "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
+                    "authors": "Xiaoxia Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should you control first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-83",
+            "claim": "Ambient state is a flakiness cause in its own right, separate from async wait and order dependency: a test that reads the system clock, a randomness API or the environment is non-deterministic by construction, and controlling those APIs detects such tests more efficiently than rerunning does",
+            "grade": "strong",
+            "boundary": "Network and randomness APIs account for 13% of Python flakiness; the API-control result is a Java Standard Library technique, and generated tests skew far more to randomness than developer-written ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 134,
+                    "title": "Detecting Flaky Tests by Controlling Nondeterministic API Behavior",
+                    "url": "https://consensus.app/papers/details/9bccca2ce2255b51a975d2bb6cefc4b7/?utm_source=claude_desktop",
+                    "authors": "Hengchen Yuan et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 135,
+                    "title": "Detecting flaky tests in probabilistic and machine learning applications",
+                    "url": "https://consensus.app/papers/details/eb6b3602957f567d8b224a3c08bfc053/?utm_source=claude_desktop",
+                    "authors": "Saikat Dutta et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 136,
+                    "title": "Do Automatic Test Generation Tools Generate Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/b21e9aec1b6453e2863a8a865074ba39/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should you do about that?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-13",
+            "claim": "Studies using real bugs in large systems have found statistically significant coverage-to-bug-detection correlations, contradicting the mutation-based studies — whether coverage predicts effectiveness is disputed rather than settled",
+            "grade": "strong",
+            "boundary": "Documents a disagreement rather than resolving it; both sides are Java-dominated and use generated suites",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Code coverage and test suite effectiveness: Empirical study with real bugs in large systems",
+                    "url": "https://consensus.app/papers/details/57933170b0a95fb291ea35275fc9d11e/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 50,
+                    "title": "On factors that impact the relationship between code coverage and test suite effectiveness: a survey",
+                    "url": "https://consensus.app/papers/details/b9b54a478dd05a82873a2a7939a04cb7/?utm_source=claude_desktop",
+                    "authors": "Maryam Barani et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 52,
+                    "title": "The influence of size and coverage on test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/6315869ad630510da35ccad00b763cd6/?utm_source=claude_desktop",
+                    "authors": "A. Namin et al.",
+                    "year": 2009
+                },
+                {
+                    "n": 54,
+                    "title": "Effect of test set size and block coverage on the fault detection effectiveness",
+                    "url": "https://consensus.app/papers/details/df7f445e1bf75050b0b378f007d2c196/?utm_source=claude_desktop",
+                    "authors": "W. E. Wong et al.",
+                    "year": 1994
+                }
+            ]
+        }
+    ],
+    "What should you do instead?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you do with that figure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-70",
+            "claim": "Most widely held beliefs about what makes code bug-prone hold only sporadically: an effect appears in one project or release and is absent in the next, which is why a developer's experience of it was real and does not transfer",
+            "grade": "moderate",
+            "boundary": "300,000+ changes across dozens of open-source projects; two beliefs did hold throughout, that larger changes and files with less owner contribution are more bug-prone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Assessing Practitioner Beliefs about Software Defect Prediction",
+                    "url": "https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop",
+                    "authors": "Shrikanth N. C. et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you establish first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-05",
+            "claim": "Developers' perceptions of which testing technique is most effective do not match measured effectiveness, and the mismatch is costly in quality terms",
+            "grade": "moderate",
+            "boundary": "Perceptions measured in subjects with no prior experience of the techniques; the field evidence is Java and C# IDE users",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "On (Mis)perceptions of testing effectiveness: an empirical study",
+                    "url": "https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop",
+                    "authors": "S. Vegas et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 73,
+                    "title": "Developer Testing in the IDE: Patterns, Beliefs, and Behavior",
+                    "url": "https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop",
+                    "authors": "M. Beller et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you expect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-72",
+            "claim": "Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste",
+            "grade": "moderate",
+            "boundary": "Current control-plane designs. The authors read it as a call for new policies rather than a fixed law",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies",
+                    "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
+                    "authors": "Leonid Kondrashov et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you investigate first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-109",
+            "claim": "Whether a large-scale test environment succeeds depends first on things outside it, namely alignment with the business strategy, the test organisation and the testability of the product, and only then on its own capability, usability and stability",
+            "grade": "moderate",
+            "boundary": "Interviews and workshops across five large companies in different segments; the factors are practitioner-validated rather than measured against outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Test environments for large-scale software systems, an industrial study of intrinsic and extrinsic success factors",
+                    "url": "https://consensus.app/papers/details/3dba823d3244591db758afb095c332bc/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What should you investigate?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-82",
+            "claim": "For a fixed set of transaction programs, read committed can give the same guarantees as serializability, so the level a workload needs is a property of the workload rather than of the database",
+            "grade": "moderate",
+            "boundary": "Transaction programs known in advance, as in TPC-C. Robustness must be tested, not assumed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Robustness Against Read Committed: A Free Transactional Lunch",
+                    "url": "https://consensus.app/papers/details/80021d739dce53a8877bac58c05b184c/?utm_source=claude_desktop",
+                    "authors": "Brecht Vandevoort et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What should you keep?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-116",
+            "claim": "Deliberately keeping some tests that a coverage criterion calls redundant recovers much of the fault detection that minimisation loses, at a small cost in how much the suite shrinks",
+            "grade": "moderate",
+            "boundary": "Implemented by modifying an existing minimisation heuristic, so the gain is measured against that heuristic rather than against every reduction approach",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 166,
+                    "title": "Improving Fault Detection Capability by Selectively Retaining Test Cases during Test Suite Reduction",
+                    "url": "https://consensus.app/papers/details/7d644faaa6045ecbb927e2376404324b/?utm_source=claude_desktop",
+                    "authors": "D. Jeffrey et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "What should you look at?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-25",
+            "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
+            "grade": "strong",
+            "boundary": "Files connected through design flaws, not any small share of files",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What should you look for first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-10",
+            "claim": "Mutation testing deployed at scale changes developer behaviour — developers write more tests and leave fewer surviving mutants — and surviving mutants are coupled with real high-priority faults",
+            "grade": "moderate",
+            "boundary": "One organisation with a purpose-built mutation service and mutant filtering; no comparison against not deploying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Does Mutation Testing Improve Testing Practices?",
+                    "url": "https://consensus.app/papers/details/cb90a0681f0959c5b0c8de38e6c5f3c8/?utm_source=claude_desktop",
+                    "authors": "Goran R. Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What should you measure it against?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-115",
+            "claim": "Judged against real failing builds rather than seeded faults, a reduced suite missed every fault the original caught in up to 52% of failed builds, and the traditional reduction metrics were poor predictors of that loss",
+            "grade": "strong",
+            "boundary": "1,478 failed builds across 32 GitHub projects; a build can carry several faults, so the figure depends on how failures are mapped to faults",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 165,
+                    "title": "Evaluating test-suite reduction in real software evolution",
+                    "url": "https://consensus.app/papers/details/76ffc1c21ecb5be0be3172e1e446215e/?utm_source=claude_desktop",
+                    "authors": "A. Shi et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you measure next?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What should you measure?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-20",
+            "claim": "Flaky failures cluster rather than occurring independently — roughly 75% of flaky tests belong to a group sharing a root cause — so fixing causes is cheaper than fixing tests individually",
+            "grade": "moderate",
+            "boundary": "24 Java projects; clusters are found statistically and the shared cause is inferred from stack traces, not confirmed by fixes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Systemic Flakiness: An Empirical Analysis of Co-Occurring Flaky Test Failures",
+                    "url": "https://consensus.app/papers/details/b87a9c9412ad5719a987f0132e8eed13/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What should you put there instead?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you reach for?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "boundary": "A critique of the formalisation, not of the trade-off",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "What should you recommend?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-01",
+            "claim": "No single defect-detection technique dominates: code reading, functional testing and structural testing find broadly similar numbers of faults, and their relative effectiveness depends on the program and the fault type",
+            "grade": "strong",
+            "boundary": "Unit-sized programs with seeded faults; the professional/student split decides — code reading led only among professionals",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Comparing the Effectiveness of Software Testing Strategies",
+                    "url": "https://consensus.app/papers/details/1f823d200c275fbb9537af3e97ff7fed/?utm_source=claude_desktop",
+                    "authors": "V. Basili et al.",
+                    "year": 1987
+                },
+                {
+                    "n": 2,
+                    "title": "Comparing and combining software defect detection techniques: a replicated empirical study",
+                    "url": "https://consensus.app/papers/details/e931567b2dda55df8c77d189ab4e38d8/?utm_source=claude_desktop",
+                    "authors": "M. Wood et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 4,
+                    "title": "A replicated empirical study to evaluate software testing methods",
+                    "url": "https://consensus.app/papers/details/8df4831581be5ca1b9f5bf5e8b52a5a8/?utm_source=claude_desktop",
+                    "authors": "Sheikh Umar Farooq et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 85,
+                    "title": "Effectiveness for detecting faults within and outside the scope of testing techniques: an independent replication",
+                    "url": "https://consensus.app/papers/details/44055cc4ca3c53c391dca0d35b0bac1a/?utm_source=claude_desktop",
+                    "authors": "Cecilia Apa et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 86,
+                    "title": "An empirical evaluation of defect detection techniques",
+                    "url": "https://consensus.app/papers/details/a8a4863f663253fdaf43d72147a5d9a4/?utm_source=claude_desktop",
+                    "authors": "M. Roper et al.",
+                    "year": 1997
+                },
+                {
+                    "n": 87,
+                    "title": "An Empirical Evaluation of Three Defect-Detection Techniques",
+                    "url": "https://consensus.app/papers/details/65dce98052175187a642875962f43553/?utm_source=claude_desktop",
+                    "authors": "Erik Kamsties et al.",
+                    "year": 1995
+                },
+                {
+                    "n": 88,
+                    "title": "Functional Testing, Structural Testing, and Code Reading: What Fault Type Do They Each Detect?",
+                    "url": "https://consensus.app/papers/details/77e32c3e994453f9b6d233a8d46f9409/?utm_source=claude_desktop",
+                    "authors": "Natalia Juristo Juzgado et al.",
+                    "year": 2003
+                }
+            ]
+        }
+    ],
+    "What should you refuse to give?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-96",
+            "claim": "Developers are not sure what a CI job failure means: inadequate testing is the most common technical reason for build breakage, lack of time the most common social one, and CI creates a false sense of confidence when its results are trusted without asking what they cover",
+            "grade": "moderate",
+            "boundary": "A survey of 158 CI users, so this is self-reported perception rather than a measurement of the builds themselves",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Work practices and challenges in continuous integration: A survey with Travis CI users",
+                    "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
+                    "authors": "Gustavo Pinto et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you report?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-87",
+            "claim": "Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary",
+            "grade": "moderate",
+            "boundary": "The state of checking tools rather than of databases. Predicate operations are common in real workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Validating Database System Isolation Level Implementations with Version Certificate Recovery",
+                    "url": "https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop",
+                    "authors": "Jack Clark et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should you require first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-78",
+            "claim": "The characteristics practitioners believe make a good test case are largely unsupported by repository data: of eight belief-derived hypotheses investigated, none found support",
+            "grade": "moderate",
+            "boundary": "The hypotheses came from a survey of 261 practitioners and were then checked against open-source repositories, so the mismatch may be a measurement gap as much as a wrong belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Test case quality: an empirical study on belief and evidence",
+                    "url": "https://consensus.app/papers/details/d45ff9765afd5ab8a2ec39b43b9079a6/?utm_source=claude_desktop",
+                    "authors": "Daniel Lucrédio et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 129,
+                    "title": "Practitioners' Views on Good Software Testing Practices",
+                    "url": "https://consensus.app/papers/details/8d737d72e7a051b5b0682c9c92d05774/?utm_source=claude_desktop",
+                    "authors": "Pavneet Singh Kochhar et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What should you suspect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-108",
+            "claim": "Defining, setting up and maintaining the test environment is a major cost driver in test automation and a recurring source of pitfalls, spanning test management, evolution, configuration and the automation of the environment itself",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing analysis of challenges rather than a measurement of costs, so it names where the money goes without quantifying it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 158,
+                    "title": "Practical Challenges in Test Environment Management",
+                    "url": "https://consensus.app/papers/details/244f98b0a7b65e188356534960d7f00c/?utm_source=claude_desktop",
+                    "authors": "Rudolf Ramler et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "What should you tell them?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-87",
+            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
+            "grade": "strong",
+            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
+                    "authors": "Goran Petrović et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What should you try first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-19",
+            "claim": "Average test execution time is the test characteristic most strongly correlated with flakiness rate, and splitting long-running tests is an effective mitigation; infrastructure load was not correlated",
+            "grade": "moderate",
+            "boundary": "One product on one infrastructure; the null result on infrastructure load may hold only at that capacity headroom",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What should you write down?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-113",
+            "claim": "Complexity does not straightforwardly increase flakiness: distributed tests had a lower flaky failure rate than non-distributed ones, and the relationship between flakiness and the memory or CPU a test needs was inconclusive",
+            "grade": "moderate",
+            "boundary": "One product over twelve weeks, where average execution time was the strongest correlate at r = 0.79; the surprising results are single-context",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 163,
+                    "title": "Do Test and Environmental Complexity Increase Flakiness? An Empirical Study of SAP HANA",
+                    "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
+                    "authors": "Alexander Berndt et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What sinks the proposal?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What sits below the top two?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-05",
+            "claim": "Maintainability and scalability are consistently ranked by practitioners as the dominant motivations for migrating to microservices, ahead of performance",
+            "grade": "strong",
+            "boundary": "What practitioners say motivated them, not what the migration delivered, which is `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "Processes, Motivations, and Issues for Migrating to Microservices Architectures: An Empirical Investigation",
+                    "url": "https://consensus.app/papers/details/09ffec8f82ed5affa4c552e677e84374/?utm_source=claude_desktop",
+                    "authors": "D. Taibi et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 45,
+                    "title": "Insights on Microservice Architecture Through the Eyes of Industry Practitioners",
+                    "url": "https://consensus.app/papers/details/a722f92bbf0754978766ee9f1512b18f/?utm_source=claude_desktop",
+                    "authors": "Vinicius L. Nogueira et al.",
+                    "year": 2024
                 },
                 {
                     "n": 46,
-                    "title": "Ensuring Syntactic Interoperability Using Consumer-Driven Contract Testing",
-                    "url": "https://consensus.app/papers/details/dc373f1e3277552188deb9c4ee1b1043/?utm_source=claude_desktop",
-                    "authors": "Georg-Daniel Schwarz et al.",
-                    "year": 2025
+                    "title": "Are we speaking the industry language? The practice and literature of modernizing legacy systems with microservices",
+                    "url": "https://consensus.app/papers/details/d1578f4382be50e9a74c2d46ce359301/?utm_source=claude_desktop",
+                    "authors": "T. Colanzi et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What stacks with parallel execution?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-29",
+            "claim": "Parallelising test execution and prioritising tests are orthogonal optimisations that combine, with cost-aware prioritisation outperforming other techniques under parallel execution",
+            "grade": "moderate",
+            "boundary": "Cost-aware ordering needs per-test cost data that most projects do not collect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Parallel Test Prioritization",
+                    "url": "https://consensus.app/papers/details/f54731c50c345430bd1ca2be92a85f14/?utm_source=claude_desktop",
+                    "authors": "Jianyi Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What still constrains the design?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "boundary": "Normal operation with no partition. The partition case is `-43`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
                 }
             ]
         }
@@ -4463,7 +17613,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-17",
             "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Normal operation with no partition. The partition case is `-43`",
             "role": "key",
             "sources": [
                 {
@@ -4497,6 +17647,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What still works against you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-65",
+            "claim": "Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells",
+            "grade": "moderate",
+            "boundary": "Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The broken windows theory applies to technical debt",
+                    "url": "https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop",
+                    "authors": "William Levén et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What stops you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-12",
+            "claim": "Monolith decomposition into microservices remains immature as a practice: standardised metrics, datasets and baselines have not been established, and tool support is thin",
+            "grade": "strong",
+            "boundary": "The research practice and its tooling, not any one team's migration",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Decomposition of Monolith Applications Into Microservices Architectures: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/410066e0a3265e6a97b3945d724b2894/?utm_source=claude_desktop",
+                    "authors": "Yalemisew M. Abgaz et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 9,
+                    "title": "A Survey on Microservices Architecture: Principles, Patterns and Migration Challenges",
+                    "url": "https://consensus.app/papers/details/fb2ce3446d075152aa64f1d987e4c0c9/?utm_source=claude_desktop",
+                    "authors": "Victor Velepucha et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What strengthens the effect?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-34",
+            "claim": "Files carrying architectural smells co-change more frequently than clean files, and the effect strengthens as the files grow larger",
+            "grade": "moderate",
+            "boundary": "Files carrying smells. The effect strengthens with size, so size is a confound",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "An empirical study on architectural smells through a pipeline for continuous technical debt assessment",
+                    "url": "https://consensus.app/papers/details/5663cc896b355152b2268ca58f503e08/?utm_source=claude_desktop",
+                    "authors": "Matteo Bochicchio et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What tells them apart?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
         }
     ],
     "What transfers to your site?": [
@@ -4577,6 +17817,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What travels between teams?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-11",
+            "claim": "Mutation score is not a stable measure: the same test suite and program yield very different mutation scores depending on which mutation operators are used",
+            "grade": "moderate",
+            "boundary": "Operator sets are researcher-chosen; for control and data-flow criteria mutants still predict real-fault detection",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Mutation Coverage is Not Strongly Correlated with Mutation Coverage",
+                    "url": "https://consensus.app/papers/details/9c35d1b1fbb45f40b89de27fa83271b7/?utm_source=claude_desktop",
+                    "authors": "Samia Alblwi et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "What usually decides success?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-109",
+            "claim": "Whether a large-scale test environment succeeds depends first on things outside it, namely alignment with the business strategy, the test organisation and the testability of the product, and only then on its own capability, usability and stability",
+            "grade": "moderate",
+            "boundary": "Interviews and workshops across five large companies in different segments; the factors are practitioner-validated rather than measured against outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Test environments for large-scale software systems, an industrial study of intrinsic and extrinsic success factors",
+                    "url": "https://consensus.app/papers/details/3dba823d3244591db758afb095c332bc/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What usually follows?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-96",
+            "claim": "Erosion symptoms surface in code review discussions, and most reviews that identify one lead to its removal, though the share of review comments that discuss erosion is small",
+            "grade": "moderate",
+            "boundary": "Two OpenStack projects, 21,274 comments checked by hand. Architectural violation, duplicate functionality and cyclic dependency were the symptoms found most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Symptoms of Architecture Erosion in Code Reviews: A Study of Two OpenStack Projects",
+                    "url": "https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop",
+                    "authors": "Ruiyin Li et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What usually formed that belief?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-69",
+            "claim": "Developers hold strong beliefs about what drives software quality, form them from personal experience rather than from research, and those beliefs do not necessarily match the evidence in the very project they work on",
+            "grade": "strong",
+            "boundary": "Microsoft developers plus a tool-evaluation survey; belief is self-reported and the projects are the ones the believers worked on, which is the point rather than a limitation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Belief & Evidence in Empirical Software Engineering",
+                    "url": "https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop",
+                    "authors": "Premkumar T. Devanbu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 121,
+                    "title": "Practitioner Evaluations on Software Testing Tools",
+                    "url": "https://consensus.app/papers/details/e70364cb46d055a8ad041510560c270c/?utm_source=claude_desktop",
+                    "authors": "Päivi Raulamo-Jurvanen et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What varies most between the two?": [
         {
             "area": "code_quality",
@@ -4592,6 +17922,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5c782fd4c19a59cea50dd50bc502d224/?utm_source=claude_desktop",
                     "authors": "Adam Tornhill et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What was that baseline?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-77",
+            "claim": "Replacing a CPU-threshold autoscaler with multi-objective optimisation of cost against availability yielded one to two more nines of availability and 6 to 18 percent lower cost",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice applications. The gap is against the default CPU-based autoscaler, not against a tuned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Cost-Availability Aware Scaling: Towards Optimal Scaling of Cloud Services",
+                    "url": "https://consensus.app/papers/details/493984d1705450f88ad79ad64251bfaa/?utm_source=claude_desktop",
+                    "authors": "André Bento et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -4615,6 +17964,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What weakens it as a tool?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-45",
+            "claim": "CAP's definitions are ambiguous and its formalisation contested enough that its usefulness as a practical reasoning tool is disputed",
+            "grade": "moderate",
+            "boundary": "A critique of the formalisation, not of the trade-off",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What weakens that evidence base?": [
         {
             "area": "security",
@@ -4630,6 +17998,207 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6ab7bfea9d445e46a814c51dfd9e70e7/?utm_source=claude_desktop",
                     "authors": "Julia Prümmer et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What weakens your case?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What will batching buy you?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What will that map predict?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "boundary": "Component-level coupling in large codebases. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What will that standard miss?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-120",
+            "claim": "Academia and industry only partly agree on what makes test code readable: of fourteen influence factors identified, seven appear in both literatures, two only in academic sources and five only in practitioner ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of 19 primary studies plus 62 grey-literature sources, followed by a controlled experiment that confirmed an effect for half the test cases used",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 170,
+                    "title": "Investigating the readability of test code",
+                    "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
+                    "authors": "Dietmar Winkler et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What will the failure profile do?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "boundary": "Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "What will their list favour?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-67",
+            "claim": "What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it",
+            "grade": "moderate",
+            "boundary": "Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt",
+                    "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
+                    "authors": "S. Freire et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-66",
+            "claim": "Developers agree on what causes technical debt",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What will you mostly find?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "boundary": "The research field, not any one evaluation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "What would change that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "boundary": "Services not replicated, and workloads held equivalent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What would cost less?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-86",
+            "claim": "Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent",
+            "grade": "moderate",
+            "boundary": "Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Auto-scaling web applications in clouds: A cost-aware approach",
+                    "url": "https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop",
+                    "authors": "M. Aslanpour et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -4676,6 +18245,131 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What would have to be true?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-04",
+            "claim": "The benefits smaller organisations expect from microservice migration, extrapolated from large-platform case studies, are not supported by the evidence for systems that can still be scaled vertically",
+            "grade": "moderate",
+            "boundary": "Organisations that can still scale vertically. Says nothing about platforms that cannot",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 40,
+                    "title": "Microservices in Industry: Insights into Technologies, Characteristics, and Software Quality",
+                    "url": "https://consensus.app/papers/details/2c505837bdfa5642aa78dcd4293eca56/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What would help most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-67",
+            "claim": "What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it",
+            "grade": "moderate",
+            "boundary": "Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 63,
+                    "title": "How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt",
+                    "url": "https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop",
+                    "authors": "S. Freire et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-66",
+            "claim": "Developers agree on what causes technical debt",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What would reduce it most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-16",
+            "claim": "Geographic distribution, not the consistency setting alone, is what makes strong consistency expensive: the same cluster spread across regions showed read and write latency increases of several hundred percent",
+            "grade": "moderate",
+            "boundary": "Multi-region deployments. The same cluster centralised costs about 22 percent and globally distributed up to 600 percent [33], and which operation suffers differs by product [35]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Performance evaluation of various deployment scenarios of the 3-replicated Cassandra NoSQL cluster on AWS",
+                    "url": "https://consensus.app/papers/details/b376ec2db6195d7f9096ab5b769cef7f/?utm_source=claude_desktop",
+                    "authors": "A. Gorbenko et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Impacts of data consistency levels in cloud-based NoSQL for data-intensive applications",
+                    "url": "https://consensus.app/papers/details/0b5142664a7159afacc5f75c1e0c8955/?utm_source=claude_desktop",
+                    "authors": "Saulo Ferreira et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What would reduce that most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-64",
+            "claim": "About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it",
+            "grade": "moderate",
+            "boundary": "Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "The Pricey Bill of Technical Debt: When and by Whom will it be Paid?",
+                    "url": "https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "What would that improve?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
     "When are most smells introduced?": [
         {
             "area": "code_quality",
@@ -4691,6 +18385,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ce1ec644d1d954b19ad6fe105483c2b7/?utm_source=claude_desktop",
                     "authors": "Michele Tufano et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "When are smells introduced?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-23",
+            "claim": "Test smells are usually introduced when the test code is first committed and survive a long time; most removals are a by-product of other maintenance rather than deliberate refactoring",
+            "grade": "strong",
+            "boundary": "Open-source maintenance histories; the 17% of deliberate removals concentrate in Exception Catch/Throw and Sleepy Test",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "An empirical investigation into the nature of test smells",
+                    "url": "https://consensus.app/papers/details/85d4bdd891765aa6a8039bb862afabb5/?utm_source=claude_desktop",
+                    "authors": "Michele Tufano et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 31,
+                    "title": "The secret life of test smells - an empirical study on test smell evolution and maintenance",
+                    "url": "https://consensus.app/papers/details/8678a777a8415f6ab8b734aac2a6f2fa/?utm_source=claude_desktop",
+                    "authors": "Dong Jae Kim et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -4721,13 +18441,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When did successful teams build it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-42",
+            "claim": "Teams that succeeded with microservices identify robust shared infrastructure established early in development as a main contributing factor",
+            "grade": "moderate",
+            "boundary": "Teams that succeeded, so survivorship applies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Promises and challenges of microservices: an exploratory study",
+                    "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
+                    "authors": "Yingying Wang et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "When does CAP actually constrain you?": [
         {
             "area": "system_design",
             "claimId": "system_design-43",
             "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "While a partition is occurring, and nothing else",
             "role": "key",
             "sources": [
                 {
@@ -4756,6 +18495,247 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "When does that match serializability?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-82",
+            "claim": "For a fixed set of transaction programs, read committed can give the same guarantees as serializability, so the level a workload needs is a property of the workload rather than of the database",
+            "grade": "moderate",
+            "boundary": "Transaction programs known in advance, as in TPC-C. Robustness must be tested, not assumed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Robustness Against Read Committed: A Free Transactional Lunch",
+                    "url": "https://consensus.app/papers/details/80021d739dce53a8877bac58c05b184c/?utm_source=claude_desktop",
+                    "authors": "Brecht Vandevoort et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "When does that pay off?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-122",
+            "claim": "Longer descriptive identifier names help find semantic defects about 14% faster, the effect disappears when the defect is syntactic, and it appears for experienced developers rather than for less experienced ones",
+            "grade": "moderate",
+            "boundary": "88 Java developers in a web-based study; the benefit is specific to defects that require understanding the code rather than scanning it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 172,
+                    "title": "Descriptive Compound Identifier Names Improve Source Code Comprehension",
+                    "url": "https://consensus.app/papers/details/129014cd7a285020a92a9cefd846bb41/?utm_source=claude_desktop",
+                    "authors": "Andrea Schankin et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "When does that stop paying?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-92",
+            "claim": "Testing changes in batches rather than one at a time roughly halves CI test executions and shortens feedback: a batch of four cuts executions by about 48% with no bisection required, and any project failing fewer than 40% of its builds gains",
+            "grade": "moderate",
+            "boundary": "Open-source Travis CI projects; the saving is strongly inverse to the failure rate, so a project that fails often gains nothing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "Software Batch Testing to Save Build Test Resources and to Reduce Feedback Time",
+                    "url": "https://consensus.app/papers/details/672a098ca485580397631588384832c7/?utm_source=claude_desktop",
+                    "authors": "Mohammad Javad Beheshtian et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "When does that transfer?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-60",
+            "claim": "Student subjects are not automatically a threat to validity: given a carefully scoped task on an approach new to both groups, students and professionals produce comparable code quality",
+            "grade": "strong",
+            "boundary": "Holds when the approach is new to both groups; comparisons on established practice, where professionals have years of habit, are not covered",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "Are Students Representatives of Professionals in Software Engineering Experiments?",
+                    "url": "https://consensus.app/papers/details/d55b639f74ae5f9d8e3cfd9be5b6ea69/?utm_source=claude_desktop",
+                    "authors": "Iflaah Salman et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Where did it surface?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-96",
+            "claim": "Erosion symptoms surface in code review discussions, and most reviews that identify one lead to its removal, though the share of review comments that discuss erosion is small",
+            "grade": "moderate",
+            "boundary": "Two OpenStack projects, 21,274 comments checked by hand. Architectural violation, duplicate functionality and cyclic dependency were the symptoms found most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Symptoms of Architecture Erosion in Code Reviews: A Study of Two OpenStack Projects",
+                    "url": "https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop",
+                    "authors": "Ruiyin Li et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where did the failures go?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "boundary": "Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where do most flaky failures come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-14",
+            "claim": "Test flakiness is pervasive across ecosystems and is dominated by a small number of root causes — async wait and concurrency, test order dependency, and test infrastructure",
+            "grade": "strong",
+            "boundary": "Open-source-dominated samples mined from issues and commits, so proportions reflect what developers recorded",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "An empirical analysis of flaky tests",
+                    "url": "https://consensus.app/papers/details/2a95d4714d415879a9847a2c427a8d9a/?utm_source=claude_desktop",
+                    "authors": "Q. Luo et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 18,
+                    "title": "A Survey of Flaky Tests",
+                    "url": "https://consensus.app/papers/details/3f5d5d111ba15665b4967ca396d0febd/?utm_source=claude_desktop",
+                    "authors": "Owain Parry et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 21,
+                    "title": "Test Flakiness Across Programming Languages",
+                    "url": "https://consensus.app/papers/details/27e95cbeb3ec5118b63d3911e1124766/?utm_source=claude_desktop",
+                    "authors": "Keila Costa et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 62,
+                    "title": "An Empirical Study of Flaky Tests in JavaScript",
+                    "url": "https://consensus.app/papers/details/8d6e6067167d50a69b000dcb1402bded/?utm_source=claude_desktop",
+                    "authors": "Negar Hashemi et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 63,
+                    "title": "Root causing flaky tests in a large-scale industrial setting",
+                    "url": "https://consensus.app/papers/details/1b74f9b231455c80821056fca1b93dd7/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 67,
+                    "title": "Test flakiness' causes, detection, impact and responses: A multivocal review",
+                    "url": "https://consensus.app/papers/details/d071c6bceade51d889479161f3031de0/?utm_source=claude_desktop",
+                    "authors": "Amjed Tahir et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-65",
+            "claim": "Test flakiness is chiefly a property of CI hardware and infrastructure capacity rather than of how the tests themselves are written",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "Where do the limitations come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-75",
+            "claim": "The evidence base for test automation's benefits is thinner and more biased than its adoption suggests: benefits are reported from experiments and case studies while limitations come from experience reports, which is publication bias for positive results",
+            "grade": "moderate",
+            "boundary": "A 2012 systematic review found only 25 papers offering evidence either way, so the imbalance is over a small base",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Benefits and limitations of automated software testing: Systematic literature review and practitioner survey",
+                    "url": "https://consensus.app/papers/details/50de02d2d9e55424a3cd6c578ba30d6b/?utm_source=claude_desktop",
+                    "authors": "D. Rafi et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Where do those traces stop?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-38",
+            "claim": "End-to-end regression test selection does not transfer to microservice systems, because the per-test execution traces those techniques depend on are confined to a single process",
+            "grade": "moderate",
+            "boundary": "One study of one technique family; it bounds trace-based selection, not selection for microservices in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Challenges in Regression Test Selection for End-to-End Testing of Microservice-based Software Systems",
+                    "url": "https://consensus.app/papers/details/72fdf147ee6e587ca91db90cb6036dc9/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where does coupling reappear?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-90",
+            "claim": "The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services",
+            "grade": "moderate",
+            "boundary": "38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Exploring microservice ownership and organizational coupling in open-source projects: an empirical study",
+                    "url": "https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop",
+                    "authors": "Xiaozhou Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Where does detection actually concentrate?": [
         {
             "area": "security",
@@ -4771,6 +18751,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c71e0cba43d550239c801675f04c6b62/?utm_source=claude_desktop",
                     "authors": "R. Almutairi et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "Where does fault detection actually improve?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-61",
+            "claim": "The relationship between coverage and fault detection is non-linear and concentrated at the top of the range: detection likelihood rises sharply only as coverage approaches very high levels",
+            "grade": "strong",
+            "boundary": "Above roughly 90% coverage, and the magnitude of the rise was inconsistent across programs; those levels are hard to reach at all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 90,
+                    "title": "Further empirical studies of test effectiveness",
+                    "url": "https://consensus.app/papers/details/6204cedf3e765a0799167c805f946535/?utm_source=claude_desktop",
+                    "authors": "P. Frankl et al.",
+                    "year": 1998
                 }
             ]
         }
@@ -4820,6 +18826,70 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does most of it go?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-64",
+            "claim": "About 36 percent of development time is estimated to be wasted on technical debt interest, and the largest share of that goes on understanding and measuring the debt rather than repaying it",
+            "grade": "moderate",
+            "boundary": "Self-estimated by 258 survey respondents and 32 interviewees. The figure is a practitioner estimate, not a measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "The Pricey Bill of Technical Debt: When and by Whom will it be Paid?",
+                    "url": "https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Where does most of that time go?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-105",
+            "claim": "Flakiness cost one industrial project about 2.5% of productive developer time, and rerunning is the cheap part: an automatic rerun cost fractions of a cent against several dollars for a manual investigation of the same failure",
+            "grade": "moderate",
+            "boundary": "One commercial project of about a million lines over five years; the conclusion drawn there was to shift effort from investigation towards automatic reruns, which is context-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Where does that certainty come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-69",
+            "claim": "Developers hold strong beliefs about what drives software quality, form them from personal experience rather than from research, and those beliefs do not necessarily match the evidence in the very project they work on",
+            "grade": "strong",
+            "boundary": "Microsoft developers plus a tool-evaluation survey; belief is self-reported and the projects are the ones the believers worked on, which is the point rather than a limitation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Belief & Evidence in Empirical Software Engineering",
+                    "url": "https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop",
+                    "authors": "Premkumar T. Devanbu et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 121,
+                    "title": "Practitioner Evaluations on Software Testing Tools",
+                    "url": "https://consensus.app/papers/details/e70364cb46d055a8ad041510560c270c/?utm_source=claude_desktop",
+                    "authors": "Päivi Raulamo-Jurvanen et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Where does the bundle pay off most?": [
         {
             "area": "security",
@@ -4845,7 +18915,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-25",
             "claim": "A small share of a project's files, when architecturally connected through design flaws, accounts for a large share of its maintenance effort",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Files connected through design flaws, not any small share of files",
             "role": "key",
             "sources": [
                 {
@@ -4867,6 +18937,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
                     "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
                     "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where does the cost concentrate?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-21",
+            "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
+            "grade": "strong",
+            "boundary": "Component-level coupling in large codebases. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Technical debt and system architecture: The impact of coupling on defect-related activity",
+                    "url": "https://consensus.app/papers/details/3d768c420a615e4d839da568d32dc8a8/?utm_source=claude_desktop",
+                    "authors": "Alan MacCormack et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 20,
+                    "title": "Identifying and Quantifying Architectural Debt",
+                    "url": "https://consensus.app/papers/details/ca477bc13fbe5720954093d7eda2866e/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
                     "year": 2016
                 }
             ]
@@ -4910,6 +19013,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does the difficulty move?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-110",
+            "claim": "Testing a machine-learning system moves the difficulty into test data collection, entanglement between components and regression in model performance, rather than into executing the tests",
+            "grade": "moderate",
+            "boundary": "A survey of 87 practitioners plus seven interviews at well-known IT companies; the concerns are reported rather than measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 160,
+                    "title": "Testing Machine Learning Systems in Industry: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/53ffdf6351e158989431a9b21d08b1c4/?utm_source=claude_desktop",
+                    "authors": "Jiaqi Guo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Where does the effect run larger?": [
         {
             "area": "code_quality",
@@ -4939,6 +19061,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/30433e3a040754f48f012f1dc87f9bb7/?utm_source=claude_desktop",
                     "authors": "Hussan Munir et al.",
                     "year": 2014
+                }
+            ]
+        }
+    ],
+    "Where does the evidence point?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Where does the gain grow?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-53",
+            "claim": "Across the accumulated studies TDD has a small positive effect on external quality and little to no effect on productivity, with both effects larger in industry than in academia and the quality gain growing with task size",
+            "grade": "strong",
+            "boundary": "A meta-analysis of heterogeneous studies whose control approaches differ; productivity is measured per task, never over a maintenance lifetime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "The Effects of Test-Driven Development on External Quality and Productivity: A Meta-Analysis",
+                    "url": "https://consensus.app/papers/details/f0aed334e38b577aa13a8de6d0fc33ae/?utm_source=claude_desktop",
+                    "authors": "Yahya Rafique et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 105,
+                    "title": "The effects of test driven development on internal quality, external quality and productivity: A systematic review",
+                    "url": "https://consensus.app/papers/details/75cbf04a440c52a6ae981b6260306b14/?utm_source=claude_desktop",
+                    "authors": "Wilson Bissi et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -4975,7 +19142,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-23",
             "claim": "Higher architectural complexity is associated with more of a team's effort going to bug fixing rather than to adding features",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Correlational across 1,252 projects and the direction is not established. The effect is amplified only where complexity is already high [51], and code-metric studies contradict one another unless the context and the granularity are fixed [52]",
             "role": "key",
             "sources": [
                 {
@@ -4983,6 +19150,58 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
                     "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
                     "authors": "Yuanfang Cai et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "How Much Does Software Complexity Matter for Maintenance Productivity? The Link Between Team Instability and Diversity",
+                    "url": "https://consensus.app/papers/details/b71747c8b2a856a9b04d83c0d6dbc9de/?utm_source=claude_desktop",
+                    "authors": "M. Benaroch et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 52,
+                    "title": "Revisiting the debate: Are code metrics useful for measuring maintenance effort?",
+                    "url": "https://consensus.app/papers/details/48898fadfbed50d58538aff60353a74d/?utm_source=claude_desktop",
+                    "authors": "Reid Holmes et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Where is the ceiling set?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "boundary": "Holds while the gateway is the one unreplicated component",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Where should the money go?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
                     "year": 2025
                 }
             ]
@@ -5058,6 +19277,245 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Where should you look next?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-74",
+            "claim": "Three scaling policies of different styles all improved performance with no significant difference between them; the trade-offs appeared in cost, efficiency and complexity instead",
+            "grade": "moderate",
+            "boundary": "One representative case study evaluated by simulation, not by deployment",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Architecture-based Evaluation of Scaling Policies for Cloud Applications",
+                    "url": "https://consensus.app/papers/details/c5fd0bab36355d76b4c76551d6ad0f7d/?utm_source=claude_desktop",
+                    "authors": "Floriment Klinaku et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-73",
+            "claim": "The style of a scaling policy, centralised against decentralised, is what decides the performance it delivers",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "Where should you look?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-90",
+            "claim": "The recommended one-service-per-team arrangement is rare in practice, and the organisational coupling that results is caused mainly by the leaders and major contributors who work across several services",
+            "grade": "moderate",
+            "boundary": "38 open-source microservice projects. Contribution coupling, which is visible in commits rather than in the code structure",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Exploring microservice ownership and organizational coupling in open-source projects: an empirical study",
+                    "url": "https://consensus.app/papers/details/92d6e8db97c7560c81dc125976df9496/?utm_source=claude_desktop",
+                    "authors": "Xiaozhou Li et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where will maintenance cost most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-55",
+            "claim": "Whether a pattern helps depends on which pattern it is and on whether the developer already knows it: Decorator beats the simpler solution given prior knowledge, while Abstract Factory is mostly equivalent to it",
+            "grade": "moderate",
+            "boundary": "Two patterns, across five universities and twelve companies. Prior knowledge of the pattern is the moderator, not experience in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "A Multi-Site Joint Replication of a Design Patterns Experiment Using Moderator Variables to Generalize across Contexts",
+                    "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
+                    "authors": "Jonathan L. Krein et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where would you expect them?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-57",
+            "claim": "Defect rates differ sharply between patterns in industrial code, ranging from 63 to 154 percent of the average rate",
+            "grade": "moderate",
+            "boundary": "One 500,000-line commercial C++ product over three years. The ranking is per pattern, not per project",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "Defect frequency and design patterns: an empirical study of industrial code",
+                    "url": "https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop",
+                    "authors": "Marek Vokác",
+                    "year": 2004
+                }
+            ]
+        }
+    ],
+    "Which arrangement pays best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-28",
+            "claim": "Splitting testing into a pre-submit phase using test selection and a post-submit phase using prioritisation is more cost-effective than either alone, and can be done without coverage information",
+            "grade": "moderate",
+            "boundary": "One organisation at very large scale; unreplicated at a scale where a full suite still fits in the pre-submit budget",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Techniques for improving regression testing in continuous integration development environments",
+                    "url": "https://consensus.app/papers/details/20d38f2945345ac1afaf41b96713720b/?utm_source=claude_desktop",
+                    "authors": "Sebastian G. Elbaum et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which budget does it come from?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-105",
+            "claim": "Flakiness cost one industrial project about 2.5% of productive developer time, and rerunning is the cheap part: an automatic rerun cost fractions of a cent against several dollars for a manual investigation of the same failure",
+            "grade": "moderate",
+            "boundary": "One commercial project of about a million lines over five years; the conclusion drawn there was to shift effort from investigation towards automatic reruns, which is context-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which buys more detection?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-98",
+            "claim": "Letting the runtime be the oracle catches under 11% of faults, and embedded runtime assertions catch about 53% of what it misses",
+            "grade": "moderate",
+            "boundary": "Seven core Java classes and two sample programs against mutation-generated faults; the assertions were written by others, so this is not a best case constructed by the experimenters",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 148,
+                    "title": "An Empirical Evaluation of Assertions as Oracles",
+                    "url": "https://consensus.app/papers/details/c4a6f9d0396c5b77aadabf8a2775b6b4/?utm_source=claude_desktop",
+                    "authors": "Kavir Shrestha et al.",
+                    "year": 2011
+                }
+            ]
+        }
+    ],
+    "Which category leads?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-91",
+            "claim": "Build failure is dominated by test failures and by recent history: test failures are the largest category, reaching over 80% of failures in some projects, and for most projects more than half of failed builds directly follow another failed build",
+            "grade": "strong",
+            "boundary": "14 open-source Java projects on Travis CI; the history effect is the strongest factor across every project studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which cause would you address?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "boundary": "Open-source systems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which causes recur most?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "boundary": "Open-source systems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which change keeps the coverage?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-25",
+            "claim": "Regression test selection and prioritisation meaningfully reduce CI feedback time, with reported savings around 84% of test execution time while still triggering roughly 90% of failures",
+            "grade": "strong",
+            "boundary": "Savings assume a suite big enough that selection pays for itself; only about 39% of the underlying studies are reproducible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Regression testing minimization, selection and prioritization: a survey",
+                    "url": "https://consensus.app/papers/details/63602ac645d956da8f7c20695c2d957f/?utm_source=claude_desktop",
+                    "authors": "S. Yoo et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 76,
+                    "title": "Optimization of Automated and Manual Software Tests in Industrial Practice: A Survey and Historical Analysis",
+                    "url": "https://consensus.app/papers/details/4ebad6f867955de5a614be829a56203b/?utm_source=claude_desktop",
+                    "authors": "Roman Haas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 93,
+                    "title": "Effective Regression Test Case Selection",
+                    "url": "https://consensus.app/papers/details/57f21f749cd2542fb871f0f6043c94b2/?utm_source=claude_desktop",
+                    "authors": "Rafaqut Kazmi et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Which changes carry most risk?": [
         {
             "area": "security",
@@ -5128,7 +19586,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-21",
             "claim": "Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a small number of components generate a large proportion of total maintenance cost",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Component-level coupling in large codebases. Correlational",
             "role": "key",
             "sources": [
                 {
@@ -5155,13 +19613,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which condition decides it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-68",
+            "claim": "Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload",
+            "grade": "moderate",
+            "boundary": "Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which consumes more CPU and energy?": [
         {
             "area": "system_design",
             "claimId": "system_design-11",
             "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Services not replicated, and workloads held equivalent",
             "role": "key",
             "sources": [
                 {
@@ -5170,6 +19647,98 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which correlates with fault detection?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-07",
+            "claim": "Coverage remains useful for identifying under-tested parts of a program but is not a valid quality target or stopping rule",
+            "grade": "strong",
+            "boundary": "Holds for structural criteria; the claim is about coverage as a target, and says nothing about which parts deserve covering",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Coverage is not strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/df376df48f1851f489715142d8610d1b/?utm_source=claude_desktop",
+                    "authors": "L. Inozemtseva et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 9,
+                    "title": "Code coverage for suite evaluation by developers",
+                    "url": "https://consensus.app/papers/details/172ecd94961657678e4d9691b11ff821/?utm_source=claude_desktop",
+                    "authors": "Rahul Gopinath et al.",
+                    "year": 2014
+                },
+                {
+                    "n": 53,
+                    "title": "Experiments on the effectiveness of dataflow- and control-flow-based test adequacy criteria",
+                    "url": "https://consensus.app/papers/details/b6012d55daea5bba9efc7607c902befb/?utm_source=claude_desktop",
+                    "authors": "Monica Hutchins et al.",
+                    "year": 1994
+                },
+                {
+                    "n": 56,
+                    "title": "The Risks of Coverage-Directed Test Case Generation",
+                    "url": "https://consensus.app/papers/details/d109c2b646485830ab3de6ec1c81e7a6/?utm_source=claude_desktop",
+                    "authors": "Gregory Gay et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which debts dominate the reports?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-29",
+            "claim": "Microservice architectures are promised loose coupling and are nonetheless notably vulnerable to technical debt, cycling rapidly through accumulation and repayment",
+            "grade": "moderate",
+            "boundary": "Microservice systems, observed in large industrial cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "The Technical Debt Gamble: A Case Study on Technical Debt in a Large-Scale Industrial Microservice Architecture",
+                    "url": "https://consensus.app/papers/details/83ee158d57da5066ab931169f3835b74/?utm_source=claude_desktop",
+                    "authors": "Klara Borowa et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which describes reality better?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-39",
+            "claim": "Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates",
+            "grade": "moderate",
+            "boundary": "Industry systems surveyed. The variation is itself the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry",
+                    "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
+                    "authors": "Xiaoxia Zhou et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -5217,6 +19786,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which distorts the result more?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-62",
+            "claim": "Mutants are a defensible stand-in for real faults when comparing test criteria: generated mutants predict the detection of real faults, and hand-seeded faults distort results more",
+            "grade": "strong",
+            "boundary": "Established for control and data-flow criteria on middle-sized programs; which operators are used still moves the score",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Using Mutation Analysis for Assessing and Comparing Testing Coverage Criteria",
+                    "url": "https://consensus.app/papers/details/208447b09f6c5cb78a08c0db961fa3e7/?utm_source=claude_desktop",
+                    "authors": "J. Andrews et al.",
+                    "year": 2006
+                },
+                {
+                    "n": 94,
+                    "title": "On the Use of Mutation Faults in Empirical Assessments of Test Case Prioritization Techniques",
+                    "url": "https://consensus.app/papers/details/af1c91f662a756c2bcdad42cc3e022a8/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "Which draws more?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-11",
+            "claim": "Microservice deployments consume more CPU and more energy than the equivalent monolith when services are not replicated",
+            "grade": "moderate",
+            "boundary": "Services not replicated, and workloads held equivalent",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which effectiveness factor is missing?": [
         {
             "area": "agile",
@@ -5232,6 +19846,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/788f7fd5186f5903a4b30b38aea5372c/?utm_source=claude_desktop",
                     "authors": "Christiaan Verwijs et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which factor carries the effect?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-51",
+            "claim": "The benefits attributed to TDD do not come from the test-first ordering: granularity and uniformity of the development steps predict quality and productivity while sequencing does not",
+            "grade": "strong",
+            "boundary": "Established against an iterative test-last baseline; against a non-iterative or no-unit-test baseline the comparison is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "A Dissection of the Test-Driven Development Process: Does It Really Matter to Test-First or to Test-Last?",
+                    "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
+                    "authors": "D. Fucci et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 106,
+                    "title": "A family of experiments on test-driven development",
+                    "url": "https://consensus.app/papers/details/1faed84e2a5452a48ebeea31d9923a05/?utm_source=claude_desktop",
+                    "authors": "Adrián Santos et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 112,
+                    "title": "Impact of test-driven development on productivity, code and tests: A controlled experiment",
+                    "url": "https://consensus.app/papers/details/37b8343c1f785b66932bfda8e3300afd/?utm_source=claude_desktop",
+                    "authors": "M. Pancur et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -5274,6 +19921,229 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which factor was stronger?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-59",
+            "claim": "Classes participating in design patterns are among the most change-prone in a system, and the relationship holds after accounting for class size",
+            "grade": "moderate",
+            "boundary": "One industrial system over 39 versions. Change-proneness, not defect-proneness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "OO design patterns, design structure, and program changes: an industrial case study",
+                    "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
+                    "authors": "J. Bieman et al.",
+                    "year": 2001
+                }
+            ]
+        }
+    ],
+    "Which failures rise instead?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-33",
+            "claim": "Modular maintenance is markedly more effective than architectural maintenance at reducing failures caused by local errors, while increasing failures arising from the underlying platform",
+            "grade": "moderate",
+            "boundary": "Modular against architectural maintenance. The shift is in which failures occur, not in fewer failures",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Technical Debt and the Reliability of Enterprise Software Systems: A Competing Risks Analysis",
+                    "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
+                    "authors": "Narayan Ramasubbu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which figure helps you?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "boundary": "Replicated and scaled out. Reverses on a single machine, which is `-01`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which finding applies to extraction?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-13",
+            "claim": "A microservice migration is a long-running organisational change rather than a technical one, and a large share of the work is building supporting infrastructure and changing how software is developed",
+            "grade": "strong",
+            "boundary": "Large organisational migrations. Not a single service extraction",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "An empirical study of the systemic and technical migration towards microservices",
+                    "url": "https://consensus.app/papers/details/5ef048dcd8865c05bdc30ffc0dfaad4f/?utm_source=claude_desktop",
+                    "authors": "Hamdy Michael Ayas et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 43,
+                    "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
+                    "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
+                    "authors": "Xin Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 44,
+                    "title": "Migrating Towards Microservice Architectures: An Industrial Survey",
+                    "url": "https://consensus.app/papers/details/9b4e4529708f531697184a9e28ba4daf/?utm_source=claude_desktop",
+                    "authors": "Paolo Di Francesco et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which finding travels furthest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-93",
+            "claim": "System atrophy stunts a system's evolution, makes it more bug-prone and disengages its developers, and it also makes new systems harder to introduce alongside it",
+            "grade": "moderate",
+            "boundary": "1,300 systems over 19 million changes and 25 years. An econometric study of open-source code",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "Atrophy in Aging Systems: Evidence, Dynamics, and Antidote",
+                    "url": "https://consensus.app/papers/details/fa4aeb3d83b258a88827cf6397b64d8e/?utm_source=claude_desktop",
+                    "authors": "A. Tiwana et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which finds a wrong requirement?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-03",
+            "claim": "Inspection is the better instrument for requirements and design defects while testing is the better instrument for code defects",
+            "grade": "moderate",
+            "boundary": "A practitioner-facing review of prior work, not a controlled comparison of the two on the same artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 3,
+                    "title": "What do we know about defect detection methods? [software testing]",
+                    "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
+                    "authors": "P. Runeson et al.",
+                    "year": 2006
+                }
+            ]
+        }
+    ],
+    "Which half of that is wrong?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-08",
+            "claim": "Migration effort and performance cost are already significant at the intermediate step of a modular monolith, before any move to separate services",
+            "grade": "moderate",
+            "boundary": "One case study of the modular monolith step",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 5,
+                    "title": "Stepwise Migration of a Monolith to a Microservices Architecture: Performance and Migration Effort Evaluation",
+                    "url": "https://consensus.app/papers/details/ad7335f16c1559b792c5a9486071d303/?utm_source=claude_desktop",
+                    "authors": "Diogo Faustino et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which handled the trade-off better?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-76",
+            "claim": "The autoscalers offered by the three major cloud providers are outperformed in most cases by control-theoretic and queueing-theoretic alternatives on the trade-off between SLA violations and resource use",
+            "grade": "moderate",
+            "boundary": "Synthetic and real workloads, in simulation and in cloud deployments. \"Most cases\" rather than all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Autoscaling Solutions for Cloud Applications Under Dynamic Workloads",
+                    "url": "https://consensus.app/papers/details/1a8eb38314f95f0e9f01b53f34c70e71/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which handled violations better?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-76",
+            "claim": "The autoscalers offered by the three major cloud providers are outperformed in most cases by control-theoretic and queueing-theoretic alternatives on the trade-off between SLA violations and resource use",
+            "grade": "moderate",
+            "boundary": "Synthetic and real workloads, in simulation and in cloud deployments. \"Most cases\" rather than all",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Autoscaling Solutions for Cloud Applications Under Dynamic Workloads",
+                    "url": "https://consensus.app/papers/details/1a8eb38314f95f0e9f01b53f34c70e71/?utm_source=claude_desktop",
+                    "authors": "G. Quattrocchi et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which inputs earn the first cases?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-67",
+            "claim": "Boundary inputs find faults at a far higher rate per test case than either equivalence partitioning or random testing: random testing needed roughly 8 cases to match equivalence partitioning and roughly 50,000 to match boundary value analysis",
+            "grade": "moderate",
+            "boundary": "One 20 kLOC avionics system in Ada, measured exhaustively over each module's input space — tractable only for small numeric domains",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "An empirical analysis of equivalence partitioning, boundary value analysis and random testing",
+                    "url": "https://consensus.app/papers/details/c4b556d6429e5dd7bb1cfe43919263fe/?utm_source=claude_desktop",
+                    "authors": "S. Reid",
+                    "year": 1997
+                }
+            ]
+        }
+    ],
+    "Which is more cost-effective here?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-68",
+            "claim": "Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload",
+            "grade": "moderate",
+            "boundary": "Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which kind induces faults most often?": [
         {
             "area": "code_quality",
@@ -5289,6 +20159,146 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/aefa98066d475eacaec73d5524ec042f/?utm_source=claude_desktop",
                     "authors": "G. Bavota et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which kind is left alone?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which kind of claim is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-06",
+            "claim": "Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either",
+            "grade": "moderate",
+            "boundary": "A gap in the literature, not a finding that the migrations failed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which kind performs best there?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-29",
+            "claim": "Parallelising test execution and prioritising tests are orthogonal optimisations that combine, with cost-aware prioritisation outperforming other techniques under parallel execution",
+            "grade": "moderate",
+            "boundary": "Cost-aware ordering needs per-test cost data that most projects do not collect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Parallel Test Prioritization",
+                    "url": "https://consensus.app/papers/details/f54731c50c345430bd1ca2be92a85f14/?utm_source=claude_desktop",
+                    "authors": "Jianyi Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which levels were affected?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-80",
+            "claim": "A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Detecting Isolation Anomalies in Relational DBMSs",
+                    "url": "https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop",
+                    "authors": "Rui Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which lever comes first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-109",
+            "claim": "Whether a large-scale test environment succeeds depends first on things outside it, namely alignment with the business strategy, the test organisation and the testability of the product, and only then on its own capability, usability and stability",
+            "grade": "moderate",
+            "boundary": "Interviews and workshops across five large companies in different segments; the factors are practitioner-validated rather than measured against outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Test environments for large-scale software systems, an industrial study of intrinsic and extrinsic success factors",
+                    "url": "https://consensus.app/papers/details/3dba823d3244591db758afb095c332bc/?utm_source=claude_desktop",
+                    "authors": "Torvald Mårtensson et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which lever remains?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-36",
+            "claim": "Rapid evolution, frequent change, and lack of developer awareness are the most commonly reported causes of architectural degradation in open-source systems",
+            "grade": "strong",
+            "boundary": "Open-source systems",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Software Architecture Degradation in Open Source Software: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/c7ee0fd4546d5a239f7d8d28ef21c535/?utm_source=claude_desktop",
+                    "authors": "Ahmed Baabad et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which measurement makes the case?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-100",
+            "claim": "Human-written assertions systematically observe less of the program state than they could, and simple changes such as checking intermediate return values or extracting state more deeply improve regression detection by about 36% on average",
+            "grade": "moderate",
+            "boundary": "Twelve real-world projects under an experimental framework; richer observation also costs more to write and read, which the study treats as a trade-off rather than a free gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Revealing Regressions: A Comparative Study of State-Capture Strategies in Validating Program Behavior",
+                    "url": "https://consensus.app/papers/details/5595215b3f495790a918b724f144c2f3/?utm_source=claude_desktop",
+                    "authors": "Hang Du et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -5371,13 +20381,410 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which mechanism is most common?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-93",
+            "claim": "A green build is not proof the work was done: 11% of successful jobs are rerun by developers who do not trust them, and silent failures, where a job reports success having skipped part of its tasks, come from artifact operation errors, caching errors and ignored exit codes",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects; the silent-failure categories come from 92 public issues, so the taxonomy is documented rather than measured at scale",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 144,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which metric misleads least?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-08",
+            "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
+            "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Assessing Effectiveness of Test Suites: What Do We Know and What Should We Do?",
+                    "url": "https://consensus.app/papers/details/f82aa85d22b15a7f8e89c6efbeec17c8/?utm_source=claude_desktop",
+                    "authors": "Peng Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Understanding the Potentially Confounding Effect of Test Suite Size in Test Effectiveness Evaluation",
+                    "url": "https://consensus.app/papers/details/1b507b9a4f9d58ccb2e5cc3a1476b67b/?utm_source=claude_desktop",
+                    "authors": "Zeyu Lu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which metric predicts mutation kills?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-08",
+            "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
+            "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Assessing Effectiveness of Test Suites: What Do We Know and What Should We Do?",
+                    "url": "https://consensus.app/papers/details/f82aa85d22b15a7f8e89c6efbeec17c8/?utm_source=claude_desktop",
+                    "authors": "Peng Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Understanding the Potentially Confounding Effect of Test Suite Size in Test Effectiveness Evaluation",
+                    "url": "https://consensus.app/papers/details/1b507b9a4f9d58ccb2e5cc3a1476b67b/?utm_source=claude_desktop",
+                    "authors": "Zeyu Lu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which modules hold the next faults?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-68",
+            "claim": "Faults concentrate in a small minority of modules and that concentration persists across test phases and releases, while module size does not predict which modules they are",
+            "grade": "strong",
+            "boundary": "Telecommunications and industrial systems across two independent replications; the pattern establishes that concentration exists, not how to find it in advance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "A Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/9e8e0e4de96554bc8f9639ea431635dc/?utm_source=claude_desktop",
+                    "authors": "Carina Andersson et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 118,
+                    "title": "A Second Replicated Quantitative Analysis of Fault Distributions in Complex Software Systems",
+                    "url": "https://consensus.app/papers/details/d34a271719a45b9d97ec611e4ea6f3f7/?utm_source=claude_desktop",
+                    "authors": "Tihana Galinac Grbac et al.",
+                    "year": 2007
+                }
+            ]
+        }
+    ],
+    "Which needs fewer?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "boundary": "Replicated and scaled out. Reverses on a single machine, which is `-01`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which number actually moves?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-50",
+            "claim": "Automated unit test generation raises code coverage dramatically — up to a threefold increase — without increasing the number of bugs testers actually find",
+            "grade": "moderate",
+            "boundary": "Generated tests without maintained oracles, compared against manual testing under a time limit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Does Automated Unit Test Generation Really Help Software Testers? A Controlled Empirical Study",
+                    "url": "https://consensus.app/papers/details/9c104d42e79a5037b56b7f59544ae62e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 78,
+                    "title": "A Large-Scale Evaluation of Automated Unit Test Generation Using EvoSuite",
+                    "url": "https://consensus.app/papers/details/a2dc5ad2f71e52288a3937b54ea77a8e/?utm_source=claude_desktop",
+                    "authors": "Gordon Fraser et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
+    "Which number adds most?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-08",
+            "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
+            "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Assessing Effectiveness of Test Suites: What Do We Know and What Should We Do?",
+                    "url": "https://consensus.app/papers/details/f82aa85d22b15a7f8e89c6efbeec17c8/?utm_source=claude_desktop",
+                    "authors": "Peng Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Understanding the Potentially Confounding Effect of Test Suite Size in Test Effectiveness Evaluation",
+                    "url": "https://consensus.app/papers/details/1b507b9a4f9d58ccb2e5cc3a1476b67b/?utm_source=claude_desktop",
+                    "authors": "Zeyu Lu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which number predicts best?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-08",
+            "claim": "Mutation score predicts real fault-detection capability better than any code coverage metric, with statement coverage the weakest of the metrics compared",
+            "grade": "moderate",
+            "boundary": "The outcome variable decides: mutation score wins at predicting real-defect detection, statement coverage wins at predicting mutation kills",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Assessing Effectiveness of Test Suites: What Do We Know and What Should We Do?",
+                    "url": "https://consensus.app/papers/details/f82aa85d22b15a7f8e89c6efbeec17c8/?utm_source=claude_desktop",
+                    "authors": "Peng Zhang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 11,
+                    "title": "Understanding the Potentially Confounding Effect of Test Suite Size in Test Effectiveness Evaluation",
+                    "url": "https://consensus.app/papers/details/1b507b9a4f9d58ccb2e5cc3a1476b67b/?utm_source=claude_desktop",
+                    "authors": "Zeyu Lu et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 51,
+                    "title": "Revisiting the Relationship Between Fault Detection, Test Adequacy Criteria, and Test Set Size",
+                    "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
+                    "authors": "Yiqun Chen et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which one costs most to repair?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which one covers both?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "boundary": "Normal operation with no partition. The partition case is `-43`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which one do you replace with a stand-in?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which one gets the stand-in?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-33",
+            "claim": "Developers mock selectively and by architectural role: dependencies that make testing difficult (infrastructure, external services) are mocked, while classes encapsulating domain concepts are deliberately not",
+            "grade": "moderate",
+            "boundary": "Java open-source plus one industrial case, Mockito-centric; scope-derived bound, no moderator has been tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Mock objects for testing java systems",
+                    "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 41,
+                    "title": "To Mock or Not to Mock? An Empirical Study on Mocking Practices",
+                    "url": "https://consensus.app/papers/details/8dc0aceea0b755c8ad560a3c7cc02cad/?utm_source=claude_desktop",
+                    "authors": "D. Spadini et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which one is it?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-43",
+            "claim": "The CAP theorem constrains a system only while a partition is occurring, and imposes no restriction on its capabilities during normal operation",
+            "grade": "strong",
+            "boundary": "While a partition is occurring, and nothing else",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 49,
+                    "title": "CAP twelve years later: How the \"rules\" have changed",
+                    "url": "https://consensus.app/papers/details/fb140daceab451c69058083f02a495b8/?utm_source=claude_desktop",
+                    "authors": "E. Brewer",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "Which one moves detection?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-97",
+            "claim": "The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness",
+            "grade": "strong",
+            "boundary": "6,700 suites composed from 24,000 assertions across five Java projects; assertion count and suite size are correlated with each other, which the analysis separates rather than removes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Assertions are strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Zhang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which one should a reviewer weigh?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-39",
+            "claim": "Microservice systems built in industry vary widely in the practices they adopt and the benefits they achieve, differing markedly from what the literature advocates",
+            "grade": "moderate",
+            "boundary": "Industry systems surveyed. The variation is itself the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 39,
+                    "title": "No Free Lunch: Microservice Practices Reconsidered in Industry",
+                    "url": "https://consensus.app/papers/details/55b81d1c96785c67a97b2a6e2cf6465c/?utm_source=claude_desktop",
+                    "authors": "Qilin Xiang et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 42,
+                    "title": "Revisiting the practices and pains of microservice architecture in reality: An industrial inquiry",
+                    "url": "https://consensus.app/papers/details/fe44ac4c69fd532997652fe5459772f4/?utm_source=claude_desktop",
+                    "authors": "Xiaoxia Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which ones deserve priority?": [
         {
             "area": "system_design",
             "claimId": "system_design-26",
             "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
             "role": "key",
             "sources": [
                 {
@@ -5385,6 +20792,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which ones got worse?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-60",
+            "claim": "Service-based patterns showed no decisive positive effect on evolvability in a controlled experiment, improving coupling metrics while worsening size and granularity",
+            "grade": "moderate",
+            "boundary": "Inexperienced developers on a service-based web shop. The authors expect the effect to appear only with more experience or a larger system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "On the impact of service-oriented patterns on software evolvability: a controlled experiment and metric-based analysis",
+                    "url": "https://consensus.app/papers/details/afa9e5d187205b679052adaf5fff06d4/?utm_source=claude_desktop",
+                    "authors": "J. Bogner et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which ones repay the effort?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-26",
+            "claim": "Most architectural debts accrue interest at a stable linear rate, while a minority accrue at an exponential rate and are the ones worth prioritising",
+            "grade": "moderate",
+            "boundary": "The minority accruing exponentially is what makes prioritising worth doing",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
+                    "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
+                    "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which operation should you automate first?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-81",
+            "claim": "Most refactoring operations seldom break tests, and renames are the exception: renaming an attribute or a class has a markedly higher chance of breaking the suite, while adding a parameter or changing a return type takes the most lines to repair",
+            "grade": "moderate",
+            "boundary": "615,196 test cases; measured on IDE-supported Java refactorings, so a language without that tooling may differ",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Does Refactoring Break Tests and to What Extent?",
+                    "url": "https://consensus.app/papers/details/f341eb6f99695199842e77f4dfdee33c/?utm_source=claude_desktop",
+                    "authors": "Yutaro Kashiwa et al.",
                     "year": 2021
                 }
             ]
@@ -5415,7 +20879,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "system_design-01",
             "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "One machine, no replication. Reverses once both are replicated and scaled out, which is `-09`",
             "role": "key",
             "sources": [
                 {
@@ -5456,6 +20920,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which practice is already running?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-96",
+            "claim": "Erosion symptoms surface in code review discussions, and most reviews that identify one lead to its removal, though the share of review comments that discuss erosion is small",
+            "grade": "moderate",
+            "boundary": "Two OpenStack projects, 21,274 comments checked by hand. Architectural violation, duplicate functionality and cyclic dependency were the symptoms found most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Symptoms of Architecture Erosion in Code Reviews: A Study of Two OpenStack Projects",
+                    "url": "https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop",
+                    "authors": "Ruiyin Li et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which practice was most likely skipped?": [
         {
             "area": "agile",
@@ -5489,6 +20972,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Software security in practice: knowledge and motivation",
                     "url": "https://consensus.app/papers/details/3bc9080d1dc0549083eaf6f1ab3f8f0a/?utm_source=claude_desktop",
                     "authors": "Hala Assal et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which property should you sort on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which proxy is quickest?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-107",
+            "claim": "Finding the covered statements that no oracle observes is a cheap substitute for mutation analysis when locating where a suite falls short: identifying pseudo-tested statements ran in seconds against minutes for dynamic slicing and over an hour for observational slicing, and isolated the code with the lowest mutation scores",
+            "grade": "moderate",
+            "boundary": "Thirty Java classes from six open-source projects; the three approaches disagree about which statements count as unobserved, so the cheapest is not the most thorough",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 152,
+                    "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
+                    "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
+                    "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Which reaches optimum sooner?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "boundary": "Replicated and scaled out. Reverses on a single machine, which is `-01`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which reading fits the evidence?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-24",
+            "claim": "Developer sentiment about being hindered by complexity aligns with measured architectural complexity, so the intuition is real but need not be relied on alone",
+            "grade": "moderate",
+            "boundary": "Alignment in aggregate, not per developer",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding Architectural Complexity, Maintenance Burden, and Developer Sentiment: A Large-Scale Study",
+                    "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
+                    "authors": "Yuanfang Cai et al.",
                     "year": 2025
                 }
             ]
@@ -5539,13 +21098,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which rule has measured support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "Which scaling approach costs less?": [
         {
             "area": "system_design",
             "claimId": "system_design-02",
             "claim": "Vertical scaling is more cost-effective than horizontal scaling for applications that do not have very large concurrent user counts",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Applications below very large concurrent user counts. Untested above them",
             "role": "key",
             "sources": [
                 {
@@ -5567,6 +21145,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "Which scaling mode suffers more?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-75",
+            "claim": "Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning",
+            "grade": "moderate",
+            "boundary": "Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults",
+                    "url": "https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop",
+                    "authors": "Gijung Park",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which shape do novices find hardest?": [
         {
             "area": "dsa",
@@ -5582,6 +21179,124 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f4e880f54d445a179b7d994a8da1f08d/?utm_source=claude_desktop",
                     "authors": "Natalie Kiesler",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which should you trust?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-62",
+            "claim": "Measured technical debt and self-admitted technical debt differ significantly in amount, so a tool reading alone misstates what a system owes",
+            "grade": "moderate",
+            "boundary": "Fourteen production-grade products. Tools are strong on low-level rule violations and weak on higher-level design decisions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "The Gap between the Admitted and the Measured Technical Debt: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/3042e2f8c38551248f322e11ba2f374b/?utm_source=claude_desktop",
+                    "authors": "Luka Pavlič et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "system_design",
+            "claimId": "system_design-61",
+            "claim": "A technical debt tool tells you how much debt the system actually has",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "Which signal arrives earliest?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-96",
+            "claim": "Erosion symptoms surface in code review discussions, and most reviews that identify one lead to its removal, though the share of review comments that discuss erosion is small",
+            "grade": "moderate",
+            "boundary": "Two OpenStack projects, 21,274 comments checked by hand. Architectural violation, duplicate functionality and cyclic dependency were the symptoms found most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Symptoms of Architecture Erosion in Code Reviews: A Study of Two OpenStack Projects",
+                    "url": "https://consensus.app/papers/details/15def7a6ea685ecea36edf3846676a86/?utm_source=claude_desktop",
+                    "authors": "Ruiyin Li et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which signal is least reliable?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-59",
+            "claim": "Test smell detection is unreliable: heuristic tools misclassify over 70% of instances and machine-learned detectors do not exceed an average F-measure of 51%",
+            "grade": "moderate",
+            "boundary": "Four to six smell types on hand-annotated Java datasets; the tools may be accurate on smells nobody measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Test smells 20 years later: detectability, validity, and reliability",
+                    "url": "https://consensus.app/papers/details/d35bc8a91d2258cc99c0adae558f9e65/?utm_source=claude_desktop",
+                    "authors": "Annibale Panichella et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 101,
+                    "title": "Machine learning-based test smell detection",
+                    "url": "https://consensus.app/papers/details/a82e0370c2d95e96ba636b99fc3d4239/?utm_source=claude_desktop",
+                    "authors": "Valeria Pontillo et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which signal orders them worst?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-27",
+            "claim": "Coverage-based prioritisation performs poorly relative to failure-history heuristics under the resource constraints of industrial CI",
+            "grade": "moderate",
+            "boundary": "Measured under industrial CI time budgets; time constraints themselves change which technique wins",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Empirically evaluating readily available information for regression test optimization in continuous integration",
+                    "url": "https://consensus.app/papers/details/faaf70458fee58adb60a92387c18fd02/?utm_source=claude_desktop",
+                    "authors": "Daniel Elsner et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 91,
+                    "title": "The Effects of Time Constraints on Test Case Prioritization: A Series of Controlled Experiments",
+                    "url": "https://consensus.app/papers/details/b1b9ecb962a458fb8076262152b8cf38/?utm_source=claude_desktop",
+                    "authors": "Hyunsook Do et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which slice earns the budget?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -5619,6 +21334,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which standard has the evidence?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-48",
+            "claim": "Flakiness and test smells overlap causally: 54% of flaky tests contained a test smell capable of causing the flakiness, and refactoring the smell removed the flakiness in each of those cases",
+            "grade": "moderate",
+            "boundary": "Three specific smells across 18 Java systems; 54% is the co-occurrence rate, not a general cure rate",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Does Refactoring of Test Smells Induce Fixing Flaky Tests?",
+                    "url": "https://consensus.app/papers/details/0d1e355516bb5f289ac0308d9cd1807e/?utm_source=claude_desktop",
+                    "authors": "Fabio Palomba et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 102,
+                    "title": "On the use of test smells for prediction of flaky tests",
+                    "url": "https://consensus.app/papers/details/f6388b6b455d5901907d6480a16ff7cb/?utm_source=claude_desktop",
+                    "authors": "Bruno Henrique Pachulski Camara et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which standard has the strongest support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-97",
+            "claim": "The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness",
+            "grade": "strong",
+            "boundary": "6,700 suites composed from 24,000 assertions across five Java projects; assertion count and suite size are correlated with each other, which the analysis separates rather than removes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Assertions are strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Zhang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "Which strategy corrected the most defects?": [
         {
             "area": "software_testing",
@@ -5634,6 +21394,238 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e4be36b130035b67a206d7e9f3a7d02c/?utm_source=claude_desktop",
                     "authors": "Jeffery A. Solheim et al.",
                     "year": 1993
+                }
+            ]
+        }
+    ],
+    "Which strategy fits?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-68",
+            "claim": "Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload",
+            "grade": "moderate",
+            "boundary": "Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies",
+                    "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
+                    "authors": "K. Hwang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which sub-area is that?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-37",
+            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
+            "grade": "moderate",
+            "boundary": "The research field, not any one evaluation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Evidence in software architecture, a systematic literature review",
+                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
+                    "authors": "Nadia Qureshi et al.",
+                    "year": 2013
+                },
+                {
+                    "n": 17,
+                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
+                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
+                    "authors": "D. Falessi et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
+    "Which suite finds more faults?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-97",
+            "claim": "The number of assertions in a test suite correlates strongly with its fault-detection effectiveness, and that factor is what drives the apparent relationship between suite size and effectiveness",
+            "grade": "strong",
+            "boundary": "6,700 suites composed from 24,000 assertions across five Java projects; assertion count and suite size are correlated with each other, which the analysis separates rather than removes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "Assertions are strongly correlated with test suite effectiveness",
+                    "url": "https://consensus.app/papers/details/4c3c2418486c521c9e58ceff90fb735f/?utm_source=claude_desktop",
+                    "authors": "Yucheng Zhang et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which task is larger?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which technique finds them cheaply?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-64",
+            "claim": "Combinatorial testing detects real multi-factor faults in industrial systems and beats random testing where failure rates are low",
+            "grade": "strong",
+            "boundary": "Needs an input-space model of parameters and constraints; when that information is missing, a large random suite performs comparably at lower cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "An Empirical Comparison of Combinatorial Testing, Random Testing and Adaptive Random Testing",
+                    "url": "https://consensus.app/papers/details/14768a1a408f58a4b9ec797755922cb2/?utm_source=claude_desktop",
+                    "authors": "Huayao Wu et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 96,
+                    "title": "How does combinatorial testing perform in the real world: an empirical study",
+                    "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
+                    "authors": "Linghuan Hu et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which tests should the detector run on?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-16",
+            "claim": "Most flaky tests are flaky from the moment they are added, so running detectors on newly added and directly modified tests catches around 85% of them",
+            "grade": "moderate",
+            "boundary": "55 Java projects and two detectors; the other 15% turn flaky through unrelated changes and are missed entirely",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 20,
+                    "title": "A large-scale longitudinal study of flaky tests",
+                    "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
+                    "authors": "Wing Lam et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which theory did measurement support?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which tool should you pick?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-112",
+            "claim": "Automated test generation tools differ sharply from one another on coverage, mutation score, suite size, readability and real fault detection, so choosing one is a trade-off rather than picking the best",
+            "grade": "moderate",
+            "boundary": "Six Java tools on a common workflow; readability and usability were assessed by the experimenters, which is the softest part of the comparison",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 162,
+                    "title": "An Empirical Study on Automated Test Generation Tools for Java: Effectiveness and Challenges",
+                    "url": "https://consensus.app/papers/details/9ceaaa9709a95b0ebc6430901dd18ae4/?utm_source=claude_desktop",
+                    "authors": "X. Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which trade-off is live?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-17",
+            "claim": "The consistency and latency trade-off applies even when no network partition is occurring, which is the part of the design space the CAP theorem does not describe",
+            "grade": "strong",
+            "boundary": "Normal operation with no partition. The partition case is `-43`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "Consistency Tradeoffs in Modern Distributed Database System Design: CAP is Only Part of the Story",
+                    "url": "https://consensus.app/papers/details/d7a9524717475bfc8eb97005f5b453cd/?utm_source=claude_desktop",
+                    "authors": "D. Abadi",
+                    "year": 2012
+                },
+                {
+                    "n": 37,
+                    "title": "Consistency issue and related trade-offs in distributed replicated systems and databases: a review",
+                    "url": "https://consensus.app/papers/details/edb424a495165c61b1d93209d7f4d224/?utm_source=claude_desktop",
+                    "authors": "J. Ahmed et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 48,
+                    "title": "A Critique of the CAP Theorem",
+                    "url": "https://consensus.app/papers/details/b6624b9734555996bb3e041a27056e18/?utm_source=claude_desktop",
+                    "authors": "Martin Kleppmann",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which two survived?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-84",
+            "claim": "Among the flakiness factors practitioners name, test case size and test case simplicity are the two with a strong measured effect on the test artefacts",
+            "grade": "moderate",
+            "boundary": "A multiple-case study in closed-source development; 19 perceived factors were catalogued and only these two held against the artefacts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Empirical analysis of practitioners' perceptions of test flakiness factors",
+                    "url": "https://consensus.app/papers/details/2362516b1b0055b79decb179e711c493/?utm_source=claude_desktop",
+                    "authors": "Azeem Ahmad et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -5664,13 +21656,13 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
-    "Which uses resources more efficiently?": [
+    "Which uses memory and CPU better?": [
         {
             "area": "system_design",
             "claimId": "system_design-09",
             "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
             "grade": "moderate",
-            "boundary": "",
+            "boundary": "Replicated and scaled out. Reverses on a single machine, which is `-01`",
             "role": "key",
             "sources": [
                 {
@@ -5679,6 +21671,134 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
                     "authors": "Vincent Berry et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which uses resources more efficiently?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-09",
+            "claim": "A microservice architecture outperforms a monolith once the workload is replicated and scaled out, and is more efficient in memory and CPU use at that point",
+            "grade": "moderate",
+            "boundary": "Replicated and scaled out. Reverses on a single machine, which is `-01`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which view does experience track?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-80",
+            "claim": "Tests reach past the public API more often than the advice admits: about 28% of Java projects contain tests that call non-public methods directly, and developers are split on whether that is acceptable, with those favouring public-API-only testing tending to be the more experienced",
+            "grade": "moderate",
+            "boundary": "4,801 open-source Java projects, plus a survey of 73 developers and 60 StackOverflow posts; the experience split is self-reported",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Private-Keep Out? Understanding How Developers Account for Code Visibility in Unit Testing",
+                    "url": "https://consensus.app/papers/details/bf63e3c8bab652bbaa1450722a737954/?utm_source=claude_desktop",
+                    "authors": "Muhammad Firhard Roslan et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Which way does it err?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-75",
+            "claim": "Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning",
+            "grade": "moderate",
+            "boundary": "Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults",
+                    "url": "https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop",
+                    "authors": "Gijung Park",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "Which wins under that setup?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-01",
+            "claim": "On a single machine, a monolith outperforms an equivalent microservice-based implementation of the same application",
+            "grade": "moderate",
+            "boundary": "One machine, no replication. Reverses once both are replicated and scaled out, which is `-09`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Monolithic vs. Microservice Architecture: A Performance and Scalability Evaluation",
+                    "url": "https://consensus.app/papers/details/0ee46fad63a552bbb75d588b3b25938b/?utm_source=claude_desktop",
+                    "authors": "G. Blinowski et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which word is unsupported?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-06",
+            "claim": "Scalability and maintainability drive migration to microservices, yet few studies actually assess whether the migration delivered either",
+            "grade": "moderate",
+            "boundary": "A gap in the literature, not a finding that the migrations failed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "Who do the results describe?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-55",
+            "claim": "Results from subjects inexperienced in TDD do not generalise to practitioners of it: experts conform to the cycle more closely, run shorter cycles and write higher-coverage tests",
+            "grade": "moderate",
+            "boundary": "Quasi-experiments with small expert samples; experience is measured as exposure, not as demonstrated skill",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "The effect of experience on the test-driven development process",
+                    "url": "https://consensus.app/papers/details/2e6f6491c37651f8b2c33364fddc859d/?utm_source=claude_desktop",
+                    "authors": "Matthias M. Müller et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 111,
+                    "title": "Effects of Developer Experience on Learning and Applying Unit Test-Driven Development",
+                    "url": "https://consensus.app/papers/details/04f378fe355b59abadf18c3012565585/?utm_source=claude_desktop",
+                    "authors": "R. Latorre",
+                    "year": 2014
+                },
+                {
+                    "n": 114,
+                    "title": "On the effectiveness of unit tests in test-driven development",
+                    "url": "https://consensus.app/papers/details/9db4aa3f40115d2baa27e3f2cc428e14/?utm_source=claude_desktop",
+                    "authors": "Ayse Tosun Misirli et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -5702,6 +21822,82 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Who pays for a change?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-30",
+            "claim": "Shared databases and poor API design are the architectural debts practitioners most often report in microservice systems, and both create coupling between teams",
+            "grade": "moderate",
+            "boundary": "What practitioners report most often, not what costs most",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 25,
+                    "title": "Identifying architectural technical debt, principal, and interest in microservices: A multiple-case study",
+                    "url": "https://consensus.app/papers/details/b7eb7a883e3159f3af04bcb2f9585510/?utm_source=claude_desktop",
+                    "authors": "S. S. D. Toledo et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Who should not judge it alone?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Whose reading time tells you least?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-119",
+            "claim": "What makes test code comprehensible is not what makes production code comprehensible: prior knowledge of the project reduces reading time, experience with the language shifts how long is spent in the arrange section against the assert section, and experience with automated tests predicts the ability to extend a suite",
+            "grade": "moderate",
+            "boundary": "44 developers on Java test suites; the outcome measures are reading time, stating the purpose, and producing further test cases",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 169,
+                    "title": "Comprehending Test Code: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/0788658d1a6959e0bf374eb87e5958fc/?utm_source=claude_desktop",
+                    "authors": "C. S. Yu et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Why do teams rerun instead?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-47",
+            "claim": "Automatically rerunning a failed test costs orders of magnitude less than manually investigating that failure, so retrying can be the economically rational first response even though it fixes nothing",
+            "grade": "moderate",
+            "boundary": "One project's cost figures; the ratio inverts where reruns are slow or a masked failure is expensive, and reliable rerun-based detection needs far more runs than one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Cost of Flaky Tests in Continuous Integration: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
+                    "authors": "Fabian Leinen et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why do the edges earn that priority?": [
         {
             "area": "software_testing",
@@ -5721,13 +21917,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why does rerunning suit them badly?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-56",
+            "claim": "Rerunning is an expensive way to establish flakiness: reaching 95% confidence that a passing test is not flaky required an average of 170 reruns",
+            "grade": "moderate",
+            "boundary": "Python projects; an average across tests whose individual flip rates vary by orders of magnitude",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "An Empirical Study of Flaky Tests in Python",
+                    "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
+                    "authors": "Martin Gruber et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Why does that not follow?": [
         {
             "area": "system_design",
             "claimId": "system_design-28",
             "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
             "role": "key",
             "sources": [
                 {
@@ -5782,6 +21997,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Why does the design matter?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-88",
+            "claim": "Microservice adoption showed no statistically significant effect on velocity: projects built with microservices from the start delivered features and fixes no faster than comparable monolithic ones",
+            "grade": "moderate",
+            "boundary": "A retrospective cohort study of GitHub projects, which is a design chosen to assess causality. Velocity only, not the qualities migration is usually sold on",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Does microservice adoption impact the velocity? A cohort study",
+                    "url": "https://consensus.app/papers/details/eca4fbd995bd50da91f2ce7baabe9353/?utm_source=claude_desktop",
+                    "authors": "Nyyti Saarimäki et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Why does the gateway matter?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-10",
+            "claim": "A replicated microservice deployment reaches a performance ceiling unless the API gateway is replicated too, at which point it becomes the bottleneck",
+            "grade": "moderate",
+            "boundary": "Holds while the gateway is the one unreplicated component",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Is it Worth Migrating a Monolith to Microservices? An Experience Report on Performance, Availability and Energy Usage",
+                    "url": "https://consensus.app/papers/details/8f232e5c89b45f0ca3e0ba4bfbbd30dd/?utm_source=claude_desktop",
+                    "authors": "Vincent Berry et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Why is naming the person costly?": [
         {
             "area": "devops",
@@ -5821,6 +22074,162 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
                     "authors": "Adam Alami et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Why is that a problem?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-07",
+            "claim": "The hardest parts of a microservice migration in practice are inter-service communication and database decomposition, not identifying the service boundaries",
+            "grade": "strong",
+            "boundary": "Teams that completed a decomposition. Silent on teams that abandoned one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Migration of monolithic systems to microservices: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/16768cd06c615fb8a2bd0b8a166a091a/?utm_source=claude_desktop",
+                    "authors": "Ana C. Martínez Saucedo et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 7,
+                    "title": "Challenges and Solution Directions of Microservice Architectures: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/57c7e74b390b552caa41f88c78d58902/?utm_source=claude_desktop",
+                    "authors": "M. Söylemez et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 47,
+                    "title": "Data Management in Microservices: State of the Practice, Challenges, and Research Directions",
+                    "url": "https://consensus.app/papers/details/0766384e758255edaeae3248774e2f52/?utm_source=claude_desktop",
+                    "authors": "Rodrigo Laigner et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Why is the second harder?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Why measure rather than assume?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-81",
+            "claim": "A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed",
+            "grade": "moderate",
+            "boundary": "A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Quantifying Isolation Anomalies",
+                    "url": "https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop",
+                    "authors": "A. Fekete et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
+    "Why will that fail?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-83",
+            "claim": "The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically",
+            "grade": "moderate",
+            "boundary": "Multi-tier applications running at read committed or above, measured at runtime",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Consistency anomalies in multi-tier architectures: automatic detection and prevention",
+                    "url": "https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop",
+                    "authors": "Kamal Zellag et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
+    "Why will that fall short?": [
+        {
+            "area": "system_design",
+            "claimId": "system_design-28",
+            "claim": "Architectural debt is much harder to detect and far more expensive to remediate than code-level debt, because it propagates through architectural dependencies",
+            "grade": "strong",
+            "boundary": "Against code-level debt. Detection and remediation cost, not remediation success",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "Building and evaluating a theory of architectural technical debt in software-intensive systems",
+                    "url": "https://consensus.app/papers/details/098157b338fc5530acd4925e63e979a7/?utm_source=claude_desktop",
+                    "authors": "Roberto Verdecchia et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 29,
+                    "title": "Tracing the Lifecycle of Architecture Technical Debt in Software Systems: A Dependency Approach",
+                    "url": "https://consensus.app/papers/details/3d3be3cd3504559abce6379266372ff1/?utm_source=claude_desktop",
+                    "authors": "E. Sutoyo et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 24,
+                    "title": "Managing architectural technical debt: A unified model and systematic literature review",
+                    "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
+                    "authors": "Terese Besker et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
+    "Why would that be?": [
+        {
+            "area": "software_testing",
+            "claimId": "software_testing-117",
+            "claim": "Reducing a suite degrades fault localisation as well as fault detection, and by how much depends on which reduction strategy was used",
+            "grade": "moderate",
+            "boundary": "Ten reduction strategies against four localisation techniques on eight subject programs; localisation effectiveness is measured as ranked position, not as developer time",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 167,
+                    "title": "An empirical study of the effects of test-suite reduction on fault localization",
+                    "url": "https://consensus.app/papers/details/eb50e5172dee5c8eaee84d7518ec459d/?utm_source=claude_desktop",
+                    "authors": "Yanbing Yu et al.",
+                    "year": 2008
                 }
             ]
         }
