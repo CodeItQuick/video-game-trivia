@@ -8685,8 +8685,40 @@ that skews it fails loudly rather than quietly.
 ---
 
 ### QUIZ-195 · Take the observability ledger to L3
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-194
+
+**Shipped:** 2026-09-08 as pass 3. One query, five sources, **two new claims**
+and 66 boundaries. Maturity reads L3 and `validate-ledger.mjs` passes at that
+rung, which it would not have done before the boundaries existed.
+
+**The one query was aimed at the borrowed claims, and it paid by returning
+nothing.** `-37` through `-41` are alert-fatigue findings from clinical decision
+support and from security operations centres, and the L2 pass could not say
+whether a software equivalent existed. It does not.
+`software engineers on-call rotation paging burnout workload production support
+empirical study` returns a real burnout literature — a mapping study over 92
+articles, a systematic review over 44 studies and 16,086 participants — and
+**none of it isolates paging volume or alert load**. What it measures is
+workload, organisational culture and role clarity.
+
+That absence is now `-66`, and what the software literature does measure is
+`-67`. Both are the boundary those five claims needed: a question keying one of
+them must say where it was measured, and the honest calibration question the gap
+opens is not what alert fatigue does but that nobody has measured it where the
+player works.
+
+**Three claims are bounded to stay awkward.** `-08` keeps `contested` with the
+language ecosystem as its boundary, because the Apache replication reversed the
+original finding. `-32` records that its support is a workshop argument rather
+than a measurement, so no number may be keyed to it. `-04`, `-05` and `-06` are
+bounded as correlational, and `-06` exists to block the reading that deleting
+logs would reduce defects.
+
+**The budget is open by eighteen.** 66 keyable against a gate of 84 and an aim of
+96. The rate is falling as the epic assumed: 44 claims in pass 1, 21 in pass 2,
+2 in pass 3.
+
 
 **Discovered by:** QUIZ-180, which hit this wall on architecture
 
@@ -9231,7 +9263,7 @@ point of grouping the bank.
 | QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | No        |
 | QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | No        |
