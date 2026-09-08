@@ -8623,8 +8623,25 @@ QUIZ-199.
 ---
 
 ### QUIZ-193 · Hold the observability tiers level and ratchet a per-category floor
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-192
+
+**Shipped:** 2026-09-08. `domain/tests/observability-bank.test.ts` holds six
+tests: two tags a question, a known category, the category in the first tag
+only, no empty category, a floor of four a category, and the tiers within a
+tenth. Domain 377 passing.
+
+**The floor is four**, which is Incident Response & Debugging as QUIZ-192
+measured it. The number was not written until the retag produced it, because
+QUIZ-194 could still have folded the bank to five categories and the fold merges
+the category expected to be thinnest.
+
+**The rung order and the file order agree here, and the test says so is luck.**
+`ObservabilityQuestioner` passes on-call developer, service owner, SRE and
+principal SRE as easy, medium, hard and extreme, which is also alphabetical
+misfortune away from the file listing. Architecture's `staff.ts` is its third
+rung and its second file, and QUIZ-179's first draft was wrong because of it.
+
 
 **Discovered by:** E16 re-slicing four authoring tickets after QUIZ-166 shipped
 
@@ -9212,7 +9229,7 @@ point of grouping the bank.
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-191 | Check that the deployed bundle matches the frontend source | E10 Infrastructure | P2 | No        |
 | QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | No        |
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | No        |
