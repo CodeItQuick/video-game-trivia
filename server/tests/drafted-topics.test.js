@@ -212,12 +212,11 @@ describe('the banks that offer a topic picker', () => {
         .sort();
 
     /**
-     * Categorised on purpose and not yet pickable. `system-design` is listed
-     * until QUIZ-187, which turns its picker on once round 1 puts ten
-     * answerable questions behind every category. An empty list is the resting
-     * state.
+     * Categorised on purpose and not yet pickable. Empty is the resting state,
+     * and it is empty again: `system-design` was listed between QUIZ-178 and
+     * QUIZ-187 and left when round 1 made its picker honest.
      */
-    const UNDER_CONVERSION = ['system-design'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

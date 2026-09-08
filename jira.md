@@ -7977,8 +7977,22 @@ the epic promised.
 ---
 
 ### QUIZ-187 · Offer architecture topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-183
+
+**Shipped:** 2026-09-08. `topicsPickable: true` on the system-design definition
+and `system-design` removed from the `UNDER_CONVERSION` list QUIZ-178 added to
+`server/tests/drafted-topics.test.js`. That list is empty again, which is its
+resting state. Server 319 and frontend 795 passing.
+
+**No component work was needed**, as the ticket expected. The picker has been one
+component shared by `GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, and both
+read `topicsPickable` from the definition.
+
+**Both conditions the ticket set are met.** Every category holds 21 questions,
+which is two sittings before QUIZ-158's guard could strike it, and every category
+carries questions in all four tiers, so drafting one narrows what a sitting is
+about without changing which rungs it draws from.
 
 **Discovered by:** planning E17 on 2026-09-08, splitting the conversion from the picker
 
@@ -8203,7 +8217,7 @@ point of grouping the bank.
 | QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
-| QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | No        |

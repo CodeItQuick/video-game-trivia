@@ -12,6 +12,9 @@ export const systemDesignQuizDefinition: QuizDefinition = {
   // The day this bank first shipped. QUIZ-085.
   releasedOn: '2026-04-04',
   questionerType: 'system-design',
+  // QUIZ-187. Round 1 put every category past ten answerable questions and into
+  // all four tiers, so the picker is honest now and was not before.
+  topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: SystemDesignGameOver,
