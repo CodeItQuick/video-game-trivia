@@ -8527,8 +8527,45 @@ practice, and the epic knows whether its own budget is reachable.
 ---
 
 ### QUIZ-192 · Group the observability bank into six categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-194
+
+**Shipped:** 2026-09-08. `observability-categories.ts` declares the six, the
+questioner exposes them, and all forty questions carry the category first and a
+free tag second. `observability` is in `UNDER_CONVERSION`. Domain 371, server 319
+passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | on_call_developer | service_owner | sre | principal_sre | total |
+|---|---|---|---|---|---|
+| Instrumentation & Signal Design | 4 | 3 | 2 | **0** | 9 |
+| Cardinality & Cost | 1 | 1 | 1 | 2 | 5 |
+| Debuggability & Unknown Unknowns | 3 | 2 | 3 | 1 | 9 |
+| SLOs & Error Budgets | **0** | 2 | 2 | 3 | 7 |
+| Alerting & On-Call Load | 2 | 1 | 1 | 2 | 6 |
+| Incident Response & Debugging | **0** | 1 | 1 | 2 | 4 |
+
+**Three empty cells of twenty-four**, against architecture's six of twenty. The
+per-category floor is 4 and the tiers are level at 10/10/10/10.
+
+**The three holes are all at an end of the ladder, and they are the same hole
+twice.** Signal Design has no principal-tier question and SLOs and Incident
+Response have no entry-tier question. The bank was authored one tier at a time,
+so what an on-call developer is asked about and what a principal SRE is asked
+about became different subjects rather than different rungs of the same ones.
+Round 1 writes an entry-rung SLO question and an entry-rung incident question,
+and a principal-rung signal-design question. `CONTEXT.md` names the first two
+already: "what an objective states" and "the first move during an outage".
+
+**Nothing needed a redraw.** Every category holds questions in at least three
+tiers, which is better than the state QUIZ-178 shipped, and no candidate cut
+tried on this bank closed the three holes.
+
+**The vocabulary was settled by QUIZ-194, not here.** That ticket measured 64
+keyable claims against a gate of 84, so the five-category fold was not taken and
+this retag used the six the epic body carries.
+
 
 **Discovered by:** planning E18 on 2026-09-08, reading the bank's first tags
 
@@ -9174,7 +9211,7 @@ point of grouping the bank.
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-191 | Check that the deployed bundle matches the frontend source | E10 Infrastructure | P2 | No        |
-| QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | No        |
