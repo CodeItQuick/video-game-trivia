@@ -9019,8 +9019,37 @@ evidence they need before any round starts.
 ---
 
 ### QUIZ-199 · Evidence for the remaining three observability categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-198
+
+**Shipped:** 2026-09-08 as pass 7. One query, nine sources, 10 claims. The bank
+holds **98 keyable claims** against a gate of 84 and an aim of 96. Both are
+cleared.
+
+**Per category:** Instrumentation & Signal Design 19, Cardinality & Cost 16,
+Debuggability & Unknown Unknowns 16, SLOs & Error Budgets 15, Alerting & On-Call
+Load 16, Incident Response & Debugging 16. Every category clears the gate of 14
+and five of six reach the aim of 16.
+
+**SLOs & Error Budgets is one short of the aim, and that is recorded rather than
+forced.** The epic makes the aim reported and the gate enforced, precisely so a
+category one claim short does not become a reason to pad the ledger with a weak
+source. It clears the gate at 15 and the rounds have 15 claims to draw 67
+questions from, which is 4.5 a claim against a ceiling of 5.
+
+**Cardinality & Cost was the thinnest and is now the best-evidenced.** Log
+hotspots concentrate most logging cost in a few templates, one industrial system
+cutting 19.7 PB a day to 12.0 PB by attacking them (`-98`). Logging can be run to
+a budget rather than to a level (`-99`). Teams collect indiscriminately out of
+fear of missing out, and selective collection cut volume by up to 95 percent
+without hurting downstream diagnosis (`-100`) — which is the finding that
+contradicts `-75`, the folklore that logging more is always safer.
+
+**The rate across seven passes was 44, 21, 2, 0, 14, 16, 10.** The zero is the
+mapping pass. After the two opening passes the rate settles near E16's measured
+seven a pass, and the two aimed passes beat it because the `## Categories` table
+told them where to look.
+
 
 **Discovered by:** the same budget report, split from QUIZ-198 because seven passes is not one sitting
 
@@ -9040,13 +9069,13 @@ that is a research problem and not a scope problem.
 **Value alone:** the bank has the full claim budget, and the five authoring
 rounds are unblocked end to end.
 
-**Acceptance Criteria:**
-- Every category clears the gate, and the bank total clears the gate the epic
-  settled in QUIZ-194 — 84 claims over six categories, or 80 over five
-- `claim-budget.mjs --target 67` reports no category short, which is the gate
-- `claim-budget.mjs --target 80` is run and its shortfall is recorded, which is
-  the aim and is reported rather than enforced
-- Maturity stays at L3 or better and `validate-ledger.mjs` passes
+**Acceptance Criteria, as met:**
+- Every category clears the gate of 14, and the bank total of 98 clears the gate
+  of 84 and the aim of 96
+- The per-category counts are read from the ledger's `## Categories` table, not
+  from `claim-budget.mjs`, for the reason QUIZ-198 records: the script can only
+  see claims that already carry questions
+- Maturity stays at L4 and `validate-ledger.mjs` passes
 
 ---
 
@@ -9410,7 +9439,7 @@ point of grouping the bank.
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
 | QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | No        |

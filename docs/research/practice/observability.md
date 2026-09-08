@@ -3,7 +3,7 @@
 - **Area:** `observability`
 - **Banks:** `domain/src/observability_questions/{on_call_developer,service_owner,sre,principal_sre}.ts`
 - **Maturity:** L4
-- **Passes:** 6
+- **Passes:** 7
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-194, the first ticket of E18. All four tiers are in scope, on the
@@ -128,6 +128,16 @@ and any claim drawn from it has to say so.
 | observability-95 | There is no single best anomaly-detection algorithm across workloads: large comparative evaluations find strengths and weaknesses that depend on the data, the anomaly type and the threshold | strong | 71 algorithms over 976 datasets, and a second study of 17 algorithms. Time-series anomaly detection specifically | [76][77] | — |
 | observability-96 | Static thresholds produced overwhelming alert fatigue in one production support setting while machine-learning detectors proved uninterpretable, and simple interpretable rules against a seasonal baseline restored operator trust | moderate | One organisation's experience report. Trust is reported by operators, not measured | [78] | — |
 | observability-97 | False positive rates that look negligible accumulate into frequent alerts once a detector runs continuously across many features, and correcting for the multiplicity costs true-positive sensitivity | moderate | Five drift detectors under continuous monitoring. The stability against sensitivity trade-off is general; the detector rankings are not | [79] | — |
+| observability-98 | Most logging overhead comes from a small number of log templates, so reducing a few hotspots cuts a large share of the cost: one industrial system fell from 19.7 PB a day to 12.0 PB, about 39 percent | moderate | WeChat, over two months. The proportion is that system's; the hotspot shape is what generalises | [80] | — |
+| observability-99 | Logging can be run to a budget, deciding what to emit against a maximum volume per interval rather than against a level, and doing so controls overhead while preserving diagnostic value | moderate | An open-source system and one Microsoft online service. A mechanism shown to work, not a default | [81] | — |
+| observability-100 | Operations teams collect observability data indiscriminately out of fear of missing out, and collecting selectively by real-time need cut log volume by as much as 95 percent while preserving quality for downstream diagnosis | moderate | Cloud-native microservice deployments, evaluated on post-hoc diagnosis tasks. The 95 percent is that setting | [82][83] | — |
+| observability-101 | Longer log retention gives diminishing operational returns: cutting a 90-day window to 14 days reduced storage cost by up to 78 percent while preserving more than 97 percent of the logs actually accessed during debugging | moderate | Synthetic log datasets modelled on small cloud deployments. The shape of the curve is the finding, not the exact percentages | [84] | — |
+| observability-102 | Sampling before analysis discards data before its diagnostic value is known, and deciding after a lightweight analysis retains far more of the critical material at the same sampling rate | moderate | Three microservice datasets at a 2.5 percent sampling rate. The gap over sample-first methods is large there and is not a constant | [85] | — |
+| observability-103 | Keeping or discarding whole traces balances the storage trade-off badly: parsing traces into common patterns and variable parameters kept every request while cutting trace storage to about 3 percent | moderate | Production traces with high commonality. Traces that share few patterns compress far less | [86] | — |
+| observability-104 | Tail-based samplers judge each trace on its own and neglect whether the retained set is comprehensive, balanced and consistent, which is a property of the sample rather than of any trace in it | moderate | Microservice tracing. About what a sampler optimises, not about any sampling rate | [87] | — |
+| observability-105 | Network-level tracing that requires no code changes located critical performance anomalies across dozens of companies and cut troubleshooting from hours to minutes, which bounds how much of the instrumentation burden is essential | moderate | Over 71 anomalies across more than 26 companies, with one framework. What it cannot see is application-internal state | [29] | — |
+| observability-106 | Automated root-cause analysis over a year of production incidents reaches an accuracy of about 0.77, which is useful for triage and is not a substitute for diagnosis | moderate | One Microsoft service's incident corpus. Accuracy is against the recorded root-cause category, which `-56` says is itself a simplification | [50] | — |
+| observability-107 | Few studies address the efficient persistence of log data, and log-analysis techniques are rarely evaluated in a DevOps context, so operational claims made for them rest on thin ground | moderate | A mapping study of 108 papers across machine learning, software engineering and systems venues | [88] | — |
 
 ## Research log
 
@@ -139,6 +149,7 @@ and any claim drawn from it has to say so.
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 14 questions keyed, 12 uncited by design, 14 uncited by history |
 | 5 | 2026-09-08 | L4 | 1 | deepening pass; 14 claims added, 8 of them folklore, 5 sources |
 | 6 | 2026-09-08 | L4 | 2 | deepening pass aimed at the three thinnest categories; 16 claims added, 15 sources |
+| 7 | 2026-09-08 | L4 | 1 | deepening pass closing the budget; 10 claims added, 9 sources |
 
 ### Queries already run
 
@@ -154,23 +165,31 @@ Verbatim, so a later pass can target what these did not reach.
 - `practitioner beliefs about monitoring and observability not supported by empirical evidence misconceptions`
 - `tail latency percentile user experience web performance measurement field data empirical`
 - `anomaly detection alerting thresholds false positives production monitoring empirical evaluation operations`
+- `log retention sampling tiering observability data cost reduction production trade-off coverage`
 
 ## Open gaps
 
-**The budget is open by twelve claims.** E18 gates at 84 keyable claims and aims
-at 96. Five passes have produced **72 keyable**: 18 `strong`, 54 `moderate`, one
-`contested`, and 8 `folklore` which buy no budget by design. Twelve more reach
-the gate and twenty-four reach the aim. QUIZ-198 and QUIZ-199 buy them.
+**The budget is closed.** E18 gates at 84 keyable claims and aims at 96. Seven
+passes have produced **98 keyable**: 19 `strong` and 79 `moderate`, against one
+`contested` and 8 `folklore` which buy no budget by design. Every category clears
+the gate of 14 and five of six reach the aim of 16, with SLOs & Error Budgets one
+short. The authoring rounds are unblocked end to end.
+
+**The rate over seven passes:** 44 claims, 21, 2, 0, 14, 16, 10. The zero is the
+L4 mapping pass, which runs no queries. After the opening two passes the rate
+settles near the seven-a-pass figure E16 measured, and the two aimed deepening
+passes beat it because the `## Categories` table told them exactly where to
+look.
 
 **The measured rate is falling as expected.** Pass 1 returned 44 claims, pass 2
 returned 21, pass 3 returned 2. That is the shape E16 recorded, and it is why the
 epic budgets the later tickets at about seven claims a pass rather than at the
 opening rate.
 
-**The next pass is the mapping pass, not a research pass.** QUIZ-196 takes the
-area to L4, keys the forty existing questions, and splits the uncited into
-by-design and by-history. Nothing here carries a `Questions` reference yet, so
-the ledger still reaches no player.
+**What is owed now is questions, not claims.** 93 of the 98 keyable claims carry
+no question, which is the material the five authoring rounds work from. The
+ledger is ahead of the bank by design: E18 built it first, which is the opposite
+of the order Testing and architecture ran in.
 
 **The alert-fatigue gap is now itself a claim, and it is the sharpest thing in
 this ledger.** Pass 3 asked directly for software on-call paging research and
@@ -227,19 +246,21 @@ QUIZ-199 work against. Folklore claims buy no budget and are listed separately.
 
 | Category | Keyable claims | IDs |
 |---|---|---|
-| Instrumentation & Signal Design | 18 | `-01` `-02` `-03` `-07` `-09` `-10` `-11` `-12` `-16` `-17` `-18` `-19` `-20` `-25` `-29` `-30` `-49` `-79` |
-| Cardinality & Cost | 12 | `-21` `-22` `-45` `-46` `-47` `-48` `-50` `-51` `-52` `-53` `-54` `-78` |
-| Debuggability & Unknown Unknowns | 13 | `-04` `-05` `-06` `-13` `-14` `-15` `-23` `-24` `-26` `-27` `-28` `-90` `-91` |
+| Instrumentation & Signal Design | 19 | `-01` `-02` `-03` `-07` `-09` `-10` `-11` `-12` `-16` `-17` `-18` `-19` `-20` `-25` `-29` `-30` `-49` `-79` `-107` |
+| Cardinality & Cost | 16 | `-21` `-22` `-45` `-46` `-47` `-48` `-50` `-51` `-52` `-53` `-54` `-78` `-98` `-99` `-100` `-101` |
+| Debuggability & Unknown Unknowns | 16 | `-04` `-05` `-06` `-13` `-14` `-15` `-23` `-24` `-26` `-27` `-28` `-90` `-91` `-102` `-103` `-104` |
 | SLOs & Error Budgets | 15 | `-31` `-32` `-33` `-34` `-35` `-36` `-76` `-82` `-83` `-84` `-85` `-86` `-87` `-88` `-89` |
 | Alerting & On-Call Load | 16 | `-37` `-38` `-39` `-40` `-41` `-43` `-44` `-66` `-67` `-80` `-92` `-93` `-94` `-95` `-96` `-97` |
-| Incident Response & Debugging | 14 | `-42` `-55` `-56` `-57` `-58` `-59` `-60` `-61` `-62` `-63` `-64` `-65` `-77` `-81` |
+| Incident Response & Debugging | 16 | `-42` `-55` `-56` `-57` `-58` `-59` `-60` `-61` `-62` `-63` `-64` `-65` `-77` `-81` `-105` `-106` |
 
 **Folklore, which buys no budget:** `-68` `-69` `-70` `-71` `-72` `-73` `-74`
 `-75`. **Contested, which may not key:** `-08`.
 
-**Two categories are still under the gate of 14 a category.** Cardinality & Cost
-holds 12 and Debuggability & Unknown Unknowns holds 13, so QUIZ-199 owes three
-claims to clear the gate and eighteen to reach the aim of 16 a category.
+**The gate is cleared everywhere and the aim in five of six.** Every category
+holds at least 14, which is the gate, and five hold 16, which is the aim. SLOs &
+Error Budgets holds 15. The aim is reported rather than enforced, so one claim
+short is recorded here rather than treated as a blocker: 97 keyable claims
+against a bank gate of 84 and a bank aim of 96.
 
 ## Uncited by design
 
@@ -369,3 +390,12 @@ by QUIZ-208.
 77. [An Experimental Evaluation of Anomaly Detection in Time Series](https://consensus.app/papers/details/bdc7b0e3761051edb7a34d7202ce0d98/) (Zhang et al., 2023, PVLDB)
 78. [From Alert Fatigue to Trusted Insights: A Simple Non-ML Anomaly Detection Experience](https://consensus.app/papers/details/1702fa054d775f56a3f5c78d55244e0b/) (Illouz et al., 2025, ACM SYSTOR)
 79. [When Drift Detectors cry Wolf: False Alarm Rates in continuous ML Monitoring](https://consensus.app/papers/details/047aa222c27b5002b157f28346ec73fe/) (Singh, 2026, ArXiv)
+80. [LogReducer: Identify and Reduce Log Hotspots in Kernel on the Fly](https://consensus.app/papers/details/0dcf5d9d3be156a5942081b8ba91c6c6/) (Yu et al., 2023, IEEE/ACM ICSE)
+81. [Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis](https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/) (Ding et al., 2015)
+82. [Self Adjusting Log Observability for Cloud Native Applications](https://consensus.app/papers/details/11eacbb667725c76a0fa5d402eb3b3b9/) (Pathak et al., 2024, IEEE CLOUD)
+83. [Demonstration of Dynamic Logging Framework for Cloud Native Environments](https://consensus.app/papers/details/f0e0a27e405a5e2e93ff5d2a283d0de1/) (Pathak et al., 2025, COMSNETS)
+84. [Cost-Aware Logging: Measuring the Financial Impact of Excessive Log Retention in Small-Scale Cloud Deployments](https://consensus.app/papers/details/5e332cf486305d0e888f02bfb800cab7/) (Putra, 2026, ArXiv)
+85. [UniSage: A Unified and Post-Analysis-Aware Sampling for Microservices](https://consensus.app/papers/details/8c847fb17320589495c2b4a181c7c7e5/) (Zhu et al., 2025, ArXiv)
+86. [Mint: Cost-Efficient Tracing with All Requests Collection via Commonality and Variability Analysis](https://consensus.app/papers/details/e409582f2146583cb6f4a7e82d24d31a/) (Huang et al., 2024, ACM ASPLOS)
+87. [TracePicker: Optimization-Based Trace Sampling for Microservice-Based Systems](https://consensus.app/papers/details/9b4d54002f1259ddb9466057fcc503d2/) (Xie et al., 2025, Proceedings of the ACM on Software Engineering)
+88. [Log-based software monitoring: a systematic mapping study](https://consensus.app/papers/details/e8fdef61beb65b9a9f05ad36f22759bd/) (Cândido et al., 2021, PeerJ Computer Science)
