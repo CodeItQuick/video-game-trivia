@@ -73,17 +73,17 @@ describe('the Observability bank', () => {
  * a category that rounds 1 and 2 fed, which is the failure the E16 rounds
  * actually risked.
  *
- * **The no-empty-cell rule is not here.** Three of the twenty-four cells are
- * empty after QUIZ-192, so it ships inside QUIZ-201 with the questions that
- * make it pass. A guard ships before the growth when it is already true and
- * inside the change when it is not, which is the rule QUIZ-166 taught E16 by
- * breaking it.
+ * **The no-empty-cell rule arrived in QUIZ-201, not here.** Three of the
+ * twenty-four cells were empty after QUIZ-192, so it shipped inside round 1 with
+ * the questions that make it pass. A guard ships before the growth when it is
+ * already true and inside the change when it is not, which is the rule QUIZ-166
+ * taught E16 by breaking it.
  */
 describe('the floor under each Observability category', () => {
-    // Measured by bank-grid.mjs after QUIZ-192: Incident Response & Debugging
-    // is the thinnest category at four. Each round of E18 ratchets this to what
-    // that round achieved.
-    const QUESTIONS_PER_CATEGORY = 4;
+    // Ratcheted by each round of E18 to what that round achieved. QUIZ-193 filed
+    // it at four, which was Incident Response & Debugging as QUIZ-192 measured
+    // it; QUIZ-201 took the thinnest category to 16.
+    const QUESTIONS_PER_CATEGORY = 16;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -94,6 +94,21 @@ describe('the floor under each Observability category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // QUIZ-201. A category missing a tier is a difficulty band wearing a
+        // subject's name. `poolToDrawFrom` skips an empty tier rather than
+        // failing, and a role-track sitting draws uniformly across the stocked
+        // ones, so drafting such a category quietly changes which rungs the
+        // player is rated on. CONTEXT.md forbids exactly that.
+        const missing = OBSERVABILITY_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

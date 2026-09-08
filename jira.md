@@ -7134,8 +7134,12 @@ single tier would only serve the players currently rated into it.
 - The four tiers stay within a tenth of each other, per QUIZ-166
 - The round ratchets the per-category floor in
   `domain/tests/software-testing-bank.test.ts` to what it achieved
-- `short-form-stats.mjs`, including its near-duplicate report, and
-  `question-friction.mjs` are clean
+- `answer-length-stats.mjs` reports no systematic length tell, and
+  `question-friction.mjs` is clean. **Not `short-form-stats.mjs`**, which gates
+  banks whose answers are one to three words and says nothing useful about a
+  prose bank
+- No two questions in the bank share a stem, because question identity is the
+  stem text and a `setup` does not disambiguate it
 - `validate-ledger.mjs` and `npm run check:citations` pass
 - Questions are appended, never reordered, because references are `file#index`
 - Every `c` is read against its own stem by hand, separately from the gates
@@ -9116,6 +9120,45 @@ questions this round writes. QUIZ-193 explains why it is not filed earlier.
 in the wrong option, and no gate caught it. `short-form-stats.mjs` reports
 near-duplicates and does not read for correctness.
 
+#### Progress, 2026-09-08: content done, form not
+
+**The 72 questions are written, keyed and green.** The bank holds 112, the tiers
+are level at 28 each, **no cell is empty**, the per-category floor ratcheted from
+4 to 16, and the no-empty-cell test ships here as planned. 72 new questions key
+71 claims, no claim exceeds the ceiling of five, and the uncovered-claim list
+fell from 54 to 21. Domain 378 and server 319 passing, build and citations clean,
+1012 questions cited.
+
+**Two defects were caught by the gates and one is not fixed.**
+
+`generate-citations.mjs` refused the first attempt because two new questions
+shared a stem. Question identity is the stem text alone, so a `setup` does not
+disambiguate: `service_owner.ts#11` and `#15` both asked "What is the most likely
+cause?". Four such collisions existed once the whole bank was checked. All are
+reworded and `grep` reports no duplicate stems.
+
+**`answer-length-stats.mjs` reports a systematic length tell, and this ticket
+does not close until it is gone.** The correct answer is 50 to 117 percent longer
+than the average wrong answer against a 35 percent limit, in **93 of 112
+questions**, and all four files are past the threshold at which the script calls
+it systematic rather than noise. A player can beat chance by picking the longest
+option without knowing anything, which is exactly the failure
+`sharpening-quiz-questions` exists to prevent.
+
+**The shared criteria named the wrong gate, which is why nobody caught it
+earlier.** They were copied from E17 and require `short-form-stats.mjs`, whose
+own header says it is a gate for banks whose answers are one to three words.
+Testing and architecture are such banks and score 0/400 and 1/400. Observability
+answers are sentences, so that script flags 112 of 112 and tells you nothing. The
+gate for a prose bank is `answer-length-stats.mjs`, and the criteria below are
+corrected to say so.
+
+**The tell predates round 1.** All ten of the founding questions in each tier are
+flagged, so the bank was authored this way and round 1 followed the house style
+of the files it was extending. That does not excuse it: 72 of the 93 flagged
+questions are new. QUIZ-209 owns the fix across all 112, because a partial pass
+would leave the bank inconsistent with itself.
+
 **Value alone:** the bank triples, the picker becomes possible for the first
 time, and the guard that keeps a sitting honest is true from here on.
 
@@ -9141,6 +9184,53 @@ the no-empty-cell test is added here and passes.
   `question-friction.mjs` are clean
 - `validate-ledger.mjs` and `npm run check:citations` pass
 - Questions are appended, never reordered, because references are `file#index`
+- Domain tests, build and lint pass
+
+---
+
+### QUIZ-209 · The observability answers are guessable from their length
+**Type:** Bug Fix | **Priority:** P1
+**Depends on:** QUIZ-201
+
+**Discovered by:** running `answer-length-stats.mjs` during round 1 of E18, on 2026-09-08
+
+`answer-length-stats.mjs` reports the correct answer as 50 to 117 percent longer
+than the average wrong answer, against a 35 percent limit, in **93 of the 112
+observability questions**. All four tier files are past the threshold at which
+the script stops calling it noise.
+
+**A player can score above chance on this bank without knowing anything**, by
+picking the longest option. That is the whole failure mode
+`sharpening-quiz-questions` exists to remove, and it makes the bank's results
+misleading rather than merely imperfect.
+
+**It predates E18 and E18 made it bigger.** Every one of the founding forty is
+flagged, so the bank was authored this way for QUIZ-127. Round 1 wrote 72 more in
+the same shape, which is 72 of the 93.
+
+**Nobody caught it because the epic checked the wrong gate.**
+`short-form-stats.mjs` is for banks whose answers are one to three words, and it
+flags 112 of 112 here while reporting 0 of 400 for Testing and 1 of 400 for
+architecture. A gate that fires on everything is read as broken and ignored.
+QUIZ-201's criteria are corrected to name `answer-length-stats.mjs`.
+
+Fix by bringing the options to comparable length, which usually means giving the
+distractors the substance they are missing rather than truncating the key. A
+short correct answer beside three long wrong ones is the same tell inverted.
+
+**All 112 in one pass.** A partial fix leaves the bank inconsistent, and the
+rounds that follow will copy whatever shape the file already has, which is how
+this spread in the first place.
+
+**Value alone:** the bank stops being partly answerable by inspection, and the
+rounds after it inherit a shape worth copying.
+
+**Acceptance Criteria:**
+- `answer-length-stats.mjs` flags no file as systematic across all four tiers
+- No question is rewritten in a way that changes which option is correct
+- Every option still reads as a plausible answer to the stem
+- `stem-stats.mjs` and `question-friction.mjs` stay clean, and no duplicate stems appear
+- The citation references still resolve, so any reworded stem is regenerated
 - Domain tests, build and lint pass
 
 ---
@@ -9449,3 +9539,4 @@ point of grouping the bank.
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | No        |
