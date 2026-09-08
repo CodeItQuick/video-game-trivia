@@ -7,7 +7,7 @@ const distinguishedQuestions = [
         c: 'Partial trade-offs',
         e: 'Nothing additional',
         mmr: 400,
-        tags: ['Distributed Systems', 'Consistency'],
+        tags: ['Consistency & Its Price', 'CAP'],
         explanation: 'Brewer\'s own revisit of the theorem argues that a designer who detects partitions, enters an explicit ' +
             'partition mode, and runs a recovery process afterwards can optimise consistency and availability together, ' +
             'achieving some trade-off of all three rather than surrendering one. The binary reading treats a design ' +
@@ -21,7 +21,7 @@ const distinguishedQuestions = [
         c: 'Definitions are ambiguous',
         e: 'Hardware invalidates it',
         mmr: 400,
-        tags: ['Distributed Systems', 'Consistency'],
+        tags: ['Consistency & Its Price', 'CAP Critique'],
         explanation: 'The critique is not that the theorem is false within its model. It is that the definitions of ' +
             'consistency, availability and partition tolerance are used inconsistently, that the formalisation has ' +
             'problems, and that the common inference from CAP to "eventually consistent systems are more available" needs ' +
@@ -35,7 +35,7 @@ const distinguishedQuestions = [
         c: 'Nearly all throughput',
         e: 'About one tenth',
         mmr: 400,
-        tags: ['Consistency', 'Distributed Systems'],
+        tags: ['Consistency & Its Price', 'Worst-Case Cost'],
         explanation: 'Benchmarking consistency levels across cloud-distributed stores, the number of operations per second ' +
             'fell by as much as 95 percent for specific workloads, and enforcing strong consistency in one store produced ' +
             'execution times more than twenty times slower. The ten-to-twenty-five percent figure is the typical case, not ' +
@@ -49,7 +49,7 @@ const distinguishedQuestions = [
         c: 'Paired read-write settings',
         e: 'Fewer indexes',
         mmr: 400,
-        tags: ['Consistency', 'Database Selection'],
+        tags: ['Consistency & Its Price', 'Consistency Tuning'],
         explanation: 'Strong consistency is a property of the read and write quorums together, so tuning them as a pair ' +
             'rather than separately minimises delay while still guaranteeing it. The best setting depends on the ratio of ' +
             'reads to writes in the actual workload. The cost of strong consistency is therefore partly a configuration ' +
@@ -63,7 +63,7 @@ const distinguishedQuestions = [
         c: 'System reliability',
         e: 'Nothing measurable',
         mmr: 400,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Reliability'],
         explanation: 'A competing-risks analysis over a ten-year lifecycle established that technical debt decreases the ' +
             'reliability of enterprise systems, separating client-introduced errors from vendor platform errors to do it. ' +
             'Debt is usually argued as a velocity cost, which is the easier case to make internally. The reliability cost is ' +
@@ -77,7 +77,7 @@ const distinguishedQuestions = [
         c: 'Risk to platform',
         e: 'Work to vendors',
         mmr: 400,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Modular Maintenance'],
         explanation: 'Modular maintenance was about 53 percent more effective than architectural maintenance at reducing ' +
             'failures caused by client errors, and it increased the chance of failure from vendor platform errors by about ' +
             '83 percent more than architectural maintenance did. It does not remove risk; it moves it from the part you ' +
@@ -91,7 +91,7 @@ const distinguishedQuestions = [
         c: 'Shared infrastructure',
         e: 'Deployment scripts',
         mmr: 400,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Shared Infrastructure'],
         explanation: 'Teams running microservices commercially for at least two years named robust and shared ' +
             'infrastructural support, established early in development, as one of the main factors behind their success. ' +
             'Not a decomposition rule, not a boundary heuristic. The decomposition arguments get the attention because they ' +
@@ -105,7 +105,7 @@ const distinguishedQuestions = [
         c: 'Missing evaluations',
         e: 'Vendor funding',
         mmr: 400,
-        tags: ['Architecture Decisions', 'Microservices'],
+        tags: ['Decomposition & Service Boundaries', 'Domain-Driven Design'],
         explanation: 'The systematic review reports Domain-Driven Design as effective and widely applied to microservice ' +
             'decomposition, and also reports that a number of the studies making that claim carried no empirical evaluation ' +
             'at all. Reported effectiveness and demonstrated effectiveness are different quantities. The reviewers ' +
@@ -119,7 +119,7 @@ const distinguishedQuestions = [
         c: 'Case studies',
         e: 'Opinion surveys',
         mmr: 400,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Evidence Limits'],
         explanation: 'Across 247 primary studies, roughly three fifths of the empirical work in software architecture uses ' +
             'the case study method, with experiments at about a fifth and experience reports at about a seventh. ' +
             'Architecture evaluation is one of the more mature sub-areas by volume, and it is still mostly observational. ' +
@@ -133,7 +133,7 @@ const distinguishedQuestions = [
         c: 'Rapid debt cycles',
         e: 'Debt grows slowly',
         mmr: 400,
-        tags: ['Microservices', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Microservice Debt'],
         explanation: 'A study of a system with more than a hundred microservices found them cycling quickly through ' +
             'accumulating debt and resolving it, a pattern the authors call the microservice architecture technical debt ' +
             'gamble. Maintainability and evolvability are the qualities the style promises and also the ones most exposed ' +

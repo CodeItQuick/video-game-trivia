@@ -9,7 +9,7 @@ const staffQuestions = [
         c: 'Connected files',
         e: 'Untested files',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Hotspot Files'],
         explanation: 'Across seven large open-source projects, the top five architectural debts covered between 8 and 25 ' +
             'percent of each project\'s error-prone files and accounted for between 20 and 61 percent of its maintenance ' +
             'effort. Defective files are rarely isolated; they are architecturally connected, and the flawed structure ' +
@@ -23,7 +23,7 @@ const staffQuestions = [
         c: 'The accelerating ones',
         e: 'The cheapest ones',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
         explanation: 'Modelling maintenance cost over successive releases, most architectural debts fit a linear regression, ' +
             'meaning a stable interest rate. In five of eighteen projects, between 12 and 28 percent of debts fitted an ' +
             'exponential model instead. Those are the ones whose cost compounds, and they are the ones worth acting on ' +
@@ -37,7 +37,7 @@ const staffQuestions = [
         c: 'Architecture escapes analyzers',
         e: 'Coverage was low',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
         explanation: 'Code-level debt is readily detected by static analysers and often refactored incrementally. ' +
             'Architectural debt is the opposite on both counts: it is hard to identify, it propagates through architectural ' +
             'dependencies, and its remediation cost is wide-ranging enough that teams routinely avoid it. A clean analyser ' +
@@ -51,7 +51,7 @@ const staffQuestions = [
         c: 'Delivery crises',
         e: 'Tool upgrades',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
         explanation: 'A multiple-case study across seven sites at five large companies found architectural debt accumulating ' +
             'constantly and largely unavoidably, with refactoring overlooked during prioritisation and then triggered ' +
             'reactively once a development crisis arrived. Planning it is the right intention and it is not what the ' +
@@ -65,7 +65,7 @@ const staffQuestions = [
         c: 'Smelly co-change more',
         e: 'Both change equally',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
         explanation: 'Comparing pairs of files, the median co-change rate was higher when both files carried smells than ' +
             'when one did, and higher again than when neither did. The effect grew more pronounced as the files got larger. ' +
             'Co-change is the mechanism by which architectural debt turns into effort: a change that should be local ends up ' +
@@ -79,7 +79,7 @@ const staffQuestions = [
         c: 'The structure shape',
         e: 'The release cadence',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
         explanation: 'Two systems of similar size, one hierarchical and one core-periphery, both showed tightly coupled ' +
             'components costing more to maintain. The benefit available from refactoring differed sharply between them, ' +
             'because the shape determines how much of the coupling can actually be removed. The same intervention on the ' +
@@ -93,7 +93,7 @@ const staffQuestions = [
         c: 'Bug fixing',
         e: 'Deployment',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Complexity Cost'],
         explanation: 'Across 1,252 projects, higher propagation cost and more structural anti-patterns went with more lines ' +
             'of code spent on bug fixing rather than on features. This is a correlation and the direction is not ' +
             'established, so it does not license a promise that reducing complexity buys feature throughput. What it does ' +
@@ -107,7 +107,7 @@ const staffQuestions = [
         c: 'More debt',
         e: 'Clearer ownership',
         mmr: 350,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Coupling & Change Cost', 'Conway Misalignment'],
         explanation: 'A case study of a system with over a hundred microservices serving fifteen thousand locations found ' +
             'that misalignment between architectural and organisational structure worsened debt accumulation, and that ' +
             'inadequate communication contributed significantly to it. Service boundaries that cut across team boundaries ' +
@@ -121,7 +121,7 @@ const staffQuestions = [
         c: 'It centralises further',
         e: 'It disperses evenly',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Debt Repayment'],
         explanation: 'Tracing debt from introduction to repayment, incoming dependencies rose by around 57 percent on ' +
             'average after repayment and outgoing by around 27 percent, a shift toward centralisation. Quality improves in ' +
             'the short term and the architecture gets more concentrated in the process. Repayment is a real gain and not a ' +
@@ -135,7 +135,7 @@ const staffQuestions = [
         c: 'Change without awareness',
         e: 'Weak code review',
         mmr: 350,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Architectural Debt Over Time', 'Degradation Causes'],
         explanation: 'A review of 74 studies put rapid evolution, frequent change and a lack of developer awareness at the ' +
             'top of the reported causes of architectural degradation, with code smells and architectural smells as the ' +
             'clearest symptoms. The starting design is rarely the problem. Erosion is something a system accumulates while ' +

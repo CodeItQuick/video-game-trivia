@@ -9,7 +9,7 @@ const architectQuestions = [
         c: 'During a partition',
         e: 'Only when replicated',
         mmr: 250,
-        tags: ['Distributed Systems', 'Consistency'],
+        tags: ['Consistency & Its Price', 'CAP'],
         explanation: 'CAP describes what happens when the network splits. It says nothing about what a system may do while ' +
             'the network is healthy, and reading it as a permanent three-way choice is the misapplication its own authors ' +
             'have written about. Brewer\'s later work goes further: by detecting partitions and handling them explicitly, a ' +
@@ -23,7 +23,7 @@ const architectQuestions = [
         c: 'A bigger server',
         e: 'A service split',
         mmr: 250,
-        tags: ['Scalability', 'Architecture Decisions'],
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
         explanation: 'Controlled experiments across three cloud deployment environments found vertical scaling more ' +
             'cost-effective than horizontal scaling for applications without very large concurrent user counts. Scaling out ' +
             'is the reflex answer and it is the expensive one at this size. The advice to scale horizontally comes from ' +
@@ -37,7 +37,7 @@ const architectQuestions = [
         c: 'The monolith',
         e: 'Depends on framework',
         mmr: 250,
-        tags: ['Microservices', 'Scalability'],
+        tags: ['Decomposition & Service Boundaries', 'Monolith'],
         explanation: 'On a single machine with nothing replicated, the monolith outperformed its microservice counterpart, ' +
             'and the implementation language made no noticeable difference to that result. The replication state is the ' +
             'whole question: once both versions are replicated and scaled out, the microservice version uses memory and CPU ' +
@@ -51,7 +51,7 @@ const architectQuestions = [
         c: 'About one fifth',
         e: 'About one third',
         mmr: 250,
-        tags: ['Consistency', 'Database Selection'],
+        tags: ['Consistency & Its Price', 'Throughput'],
         explanation: 'Benchmarks of replicated stores in a single region put the cost of strong consistency at roughly ten to ' +
             'twenty-five percent of throughput. That is the cheap case. Specific workloads have shown reductions up to ' +
             'ninety-five percent, and spreading the same cluster across regions produced latency increases of several ' +
@@ -65,7 +65,7 @@ const architectQuestions = [
         c: 'Performance degrades',
         e: 'Latency halves again',
         mmr: 250,
-        tags: ['Scalability', 'Distributed Systems'],
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
         explanation: 'Beyond a certain number of instances the application got slower, not merely no faster. Coordination and ' +
             'communication overhead grows with the instance count and eventually outweighs the added capacity. Flattening ' +
             'returns would be the comfortable answer and it is not what the measurements show, which matters because it ' +
@@ -79,7 +79,7 @@ const architectQuestions = [
         c: 'Maintainability and scalability',
         e: 'Vendor support',
         mmr: 250,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
         explanation: 'Across several practitioner surveys, maintainability and scalability rank consistently at the top of ' +
             'the stated motivations, ahead of raw performance. Respondents expected the return on investment to take a long ' +
             'time and considered the reduced maintenance effort worth it anyway. Migrating for speed is arguing for a ' +
@@ -93,7 +93,7 @@ const architectQuestions = [
         c: 'The tightly coupled',
         e: 'The least tested',
         mmr: 250,
-        tags: ['Architecture Decisions', 'Maintainability'],
+        tags: ['Coupling & Change Cost', 'Maintenance Cost'],
         explanation: 'Measuring coupling across two systems of similar size but very different shape, the tightly coupled ' +
             'core components cost significantly more to maintain than the loosely coupled peripheral ones, and the effect ' +
             'held across both designs. A small number of components generate a large share of total cost. Size correlates ' +
@@ -107,7 +107,7 @@ const architectQuestions = [
         c: 'Over tenfold',
         e: 'About triple',
         mmr: 250,
-        tags: ['Database Selection', 'Distributed Systems'],
+        tags: ['Consistency & Its Price', 'Database Selection'],
         explanation: 'A comparison for a large healthcare organisation measured throughput from about 225 to about 3,200 ' +
             'operations per second across three products on one workload, with read latency varying by a factor of five. ' +
             'The highest-throughput product also had the highest latency, so there is no single best choice. Product ' +
@@ -121,7 +121,7 @@ const architectQuestions = [
         c: 'Little diversity',
         e: 'Diversity by domain',
         mmr: 250,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Polyglot Persistence'],
         explanation: 'Interviews covering fourteen service-based systems found companies relying on well-established, shared ' +
             'technologies, without the technological diversity the style is usually sold on. Very few teams strictly ran what ' +
             'they built. Mature teams reported avoiding multiple languages deliberately, because it destroys the chance to ' +
@@ -135,7 +135,7 @@ const architectQuestions = [
         c: 'Data and communication',
         e: 'Deployment scripting',
         mmr: 250,
-        tags: ['Microservices', 'Data Management'],
+        tags: ['Decomposition & Service Boundaries', 'Database Decomposition'],
         explanation: 'Reviews of migration cases put inter-service communication and database decomposition at the top of the ' +
             'difficulty list, while most of the published research concentrates on decomposing the monolith. Splitting the ' +
             'code is the part that gets the attention and the tooling; splitting the data is the part that hurts. Teams ' +

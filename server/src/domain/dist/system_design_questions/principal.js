@@ -9,7 +9,7 @@ const principalQuestions = [
         c: 'The microservices',
         e: 'Depends on cache',
         mmr: 300,
-        tags: ['Microservices', 'Scalability'],
+        tags: ['Scaling & Resource Cost', 'Replication'],
         explanation: 'Once the workload is replicated, the microservice version used memory more efficiently, exploited CPU ' +
             'better, and reached its optimal performance with fewer replicas than the monolith needed. This is the opposite ' +
             'of the unreplicated result, where the monolith wins outright. Replication state decides the answer, so any ' +
@@ -23,7 +23,7 @@ const principalQuestions = [
         c: 'The API gateway',
         e: 'The service mesh',
         mmr: 300,
-        tags: ['Microservices', 'API Design'],
+        tags: ['Scaling & Resource Cost', 'API Gateway'],
         explanation: 'A replicated microservice deployment hits a ceiling when the routing tier is left as a single ' +
             'instance, and its response times fall behind even a replicated monolith at that point. Replicating the gateway ' +
             'lifts the ceiling. It is an easy component to overlook precisely because it holds no business logic, which is ' +
@@ -37,7 +37,7 @@ const principalQuestions = [
         c: 'Request latency',
         e: 'Schema flexibility',
         mmr: 300,
-        tags: ['Consistency', 'Distributed Systems'],
+        tags: ['Consistency & Its Price', 'CAP'],
         explanation: 'Strong consistency requires replicas to coordinate, and coordination takes time whether or not anything ' +
             'is broken. This is the trade-off PACELC adds to CAP: else, when the system is running normally, the choice is ' +
             'between latency and consistency. Reading CAP as the whole story leads designers to assume normal operation is ' +
@@ -51,7 +51,7 @@ const principalQuestions = [
         c: 'Per-operation levels',
         e: 'Weakest levels',
         mmr: 300,
-        tags: ['Consistency', 'Database Selection'],
+        tags: ['Consistency & Its Price', 'Tunable Consistency'],
         explanation: 'Real applications select consistency per operation, because the requirement genuinely differs between ' +
             'writing a payment and rendering a feed. Databases expose this deliberately, and the documented case studies use ' +
             'several levels inside one deployment. Picking a single system-wide level means paying the strongest ' +
@@ -65,7 +65,7 @@ const principalQuestions = [
         c: 'Rises severalfold',
         e: 'Rises slightly',
         mmr: 300,
-        tags: ['Consistency', 'Distributed Systems'],
+        tags: ['Consistency & Its Price', 'Geographic Distribution'],
         explanation: 'The same cluster split across regions showed read and write latency rising by several hundred percent ' +
             'under strong consistency, against roughly a fifth of throughput when the replicas sat together. Coordination ' +
             'has to cross the physical distance between replicas, and no configuration removes that. Where the replicas are ' +
@@ -79,7 +79,7 @@ const principalQuestions = [
         c: 'Shared databases',
         e: 'Stale documentation',
         mmr: 300,
-        tags: ['Microservices', 'Data Management'],
+        tags: ['Coupling & Change Cost', 'Shared Database'],
         explanation: 'Interviews across seven large companies put shared databases and poor API design at the top of the ' +
             'architectural debts found in microservice systems. Both create coupling between the teams the architecture was ' +
             'meant to decouple: a schema change breaks services, and a badly shaped API forces every consumer to move ' +
@@ -93,7 +93,7 @@ const principalQuestions = [
         c: 'The microservices',
         e: 'Depends on language',
         mmr: 300,
-        tags: ['Microservices', 'Scalability'],
+        tags: ['Scaling & Resource Cost', 'Energy Cost'],
         explanation: 'Unreplicated, the microservice version consumed more CPU and more energy than the monolith, because the ' +
             'same work now crosses process and network boundaries. Scaled up, that reverses and the microservice version ' +
             'becomes the more efficient of the two. The direction of this answer flips with replication, exactly as the ' +
@@ -107,7 +107,7 @@ const principalQuestions = [
         c: 'By resource consumption',
         e: 'By release cadence',
         mmr: 300,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Service Boundaries'],
         explanation: 'Interviews with teams running microservices commercially for at least two years found them deviating ' +
             'from the standard advice on purpose, cutting services by resource consumption and intended deployment ' +
             'infrastructure instead. Business capability is where the boundary discussion starts and not always where it ' +
@@ -121,7 +121,7 @@ const principalQuestions = [
         c: 'Organisational change',
         e: 'Documentation work',
         mmr: 300,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
         explanation: 'Studies of real migrations describe a long-running change to how the organisation works, not a bounded ' +
             'refactoring. A large share of the effort goes into supporting infrastructure and into changing the paradigm the ' +
             'team develops under, and the architectural work itself is iterative across both business and technical ' +
@@ -135,7 +135,7 @@ const principalQuestions = [
         c: 'No agreed standard',
         e: 'An ISO standard',
         mmr: 300,
-        tags: ['Microservices', 'Architecture Decisions'],
+        tags: ['Decomposition & Service Boundaries', 'Decomposition Tooling'],
         explanation: 'Systematic reviews of decomposition research report that standardised metrics, datasets and baselines ' +
             'have not been established, and that tool support is thin. There is no accepted way to say one decomposition is ' +
             'better than another. That is worth knowing before quoting any tool\'s quality score, and it means the ' +

@@ -182,6 +182,12 @@ describe('the topics a returning player is offered', () => {
  *
  * The definitions are read as text rather than imported, because they are Vue
  * components' TypeScript and this suite is plain Node.
+ *
+ * QUIZ-178 added the exception. A bank is converted in two sittings: it
+ * declares its categories in one, and gains its picker in another once every
+ * category holds enough questions to fill a sitting. Between the two it is
+ * categorised and hidden on purpose. Naming it here keeps that state legal and
+ * keeps the accident this test was written for illegal.
  */
 describe('the banks that offer a topic picker', () => {
     const { readdirSync, readFileSync } = require('fs');
@@ -205,8 +211,17 @@ describe('the banks that offer a topic picker', () => {
         .filter(type => QuestionerFactory.create(type).categories)
         .sort();
 
-    it('are exactly the banks that declare categories', () => {
-        expect(pickableInTheInterface()).toEqual(categorisedBanks());
+    /**
+     * Categorised on purpose and not yet pickable. `system-design` is listed
+     * until QUIZ-187, which turns its picker on once round 1 puts ten
+     * answerable questions behind every category. An empty list is the resting
+     * state.
+     */
+    const UNDER_CONVERSION = ['system-design'];
+
+    it('are exactly the banks that declare categories, less any under conversion', () => {
+        expect(pickableInTheInterface())
+            .toEqual(categorisedBanks().filter(type => !UNDER_CONVERSION.includes(type)));
     });
 });
 
