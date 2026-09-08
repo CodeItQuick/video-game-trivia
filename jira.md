@@ -7730,8 +7730,38 @@ questions on disk before a single new one exists.
 ---
 
 ### QUIZ-182 · Evidence for the two thinnest architecture categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-178, QUIZ-188
+
+**Shipped:** 2026-09-08 as pass 6. Two queries, 20 claims, 16 sources. **Both
+targeted categories now clear 16 keyable claims**, which is their share of 400
+at the ceiling. The ledger holds 87 claims, 74 of them keyable.
+
+**The targets were re-aimed by the measurement, exactly as the ticket required.**
+This ticket was filed naming Scaling & Resource Cost and Architectural Debt Over
+Time. QUIZ-181's folklore pass then landed five keyable debt claims as a side
+effect of querying the debt-tooling disconnect, taking Debt from 7 to 12. So the
+pass went to **Scaling (5) and Consistency (10)** instead. QUIZ-170 was re-aimed
+the same way in E16, for the same reason.
+
+**Scaling was the harder half and needed eleven claims.** The two most useful
+are counter-intuitive. Autoscaling **tends to over-provision and can leave a
+lower utilisation rate than a fixed scale-out or scale-up strategy**, which is
+the folklore `-69` corrected. And serverless scaling spends the equivalent of 10
+to 40 percent of request-handling CPU on instance churn while allocating 2 to 10
+times the memory actually used — with the boundary that reducing the overhead
+degrades performance, so it is a trade rather than waste.
+
+**Consistency's six are about the gap between a documented level and a delivered
+one.** `-79` is graded `strong`: production databases do not always provide the
+isolation they claim, and every checker built to look has found violations. Its
+boundary is the honest part — the databases examined are the ones people
+suspected, so a clean check is not proof. Beside it sits an inversion worth a
+calibration question: in part of the configuration space, snapshot isolation
+produces *more* integrity violations than multi-version read committed.
+
+**Six claims remain owed** — one each in Decomposition and Coupling, four in
+Debt Over Time — and QUIZ-189 closes them.
 
 **Discovered by:** planning E17 on 2026-09-08, when 400 over 46 keyable claims came to 8.7 apiece
 
@@ -8103,7 +8133,7 @@ point of grouping the bank.
 | QUIZ-179 | Hold the architecture tiers level and ratchet a per-category floor | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-180 | Take the architecture ledger to L3 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-181 | Harvest the folklore the architecture distractors need | E17 Architecture Bank Depth | P2 | Yes       |
-| QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | No        |
+| QUIZ-182 | Evidence for the two thinnest architecture categories | E17 Architecture Bank Depth | P2 | Yes       |
 | QUIZ-183 | Grow the architecture bank, round 1 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-184 | Grow the architecture bank, round 2 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | No        |

@@ -3,7 +3,7 @@
 - **Area:** `system_design`
 - **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
 - **Maturity:** L4
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-094, taking up the deferral that
@@ -95,6 +95,26 @@ architect can be wrong about.
 | system_design-65 | Existing debt raises the propensity of developers to introduce new debt: working in a high-debt system makes them more likely to reimplement rather than reuse and to introduce new smells | moderate | Controlled experiment with 29 developers extending existing systems. Broken windows, demonstrated causally rather than correlationally | [62] | — |
 | system_design-66 | Developers agree on what causes technical debt | folklore | — |  | — |
 | system_design-67 | What a practitioner names as the causes and effects of technical debt depends on their experience level, and a team of uniform experience is worse at managing it | moderate | Survey of 227 practitioners. Experienced developers name human factors as causes, less experienced ones name technical issues | [63] | — |
+| system_design-68 | Scaling out carries much lower overhead than scaling up, while scaling up is the more cost-effective way to sustain a heavier sustained workload | moderate | Five benchmarks on one IaaS platform. The crossover is set by workload pattern and utilisation rate, not by instance count | [64] | — |
+| system_design-69 | Turning on autoscaling raises how well a system uses the resources it pays for | folklore | — |  | — |
+| system_design-70 | Autoscaling tends to over-provision, and can leave a lower resource utilisation rate than a fixed scale-out or scale-up strategy | moderate | Benchmarked autoscalers on IaaS. Says nothing about whether the over-provision was worth its availability | [64] | — |
+| system_design-71 | Serverless autoscaling spends the equivalent of 10 to 40 percent of request-handling CPU cycles on instance churn, and allocates 2 to 10 times more memory than is actively used | moderate | Replayed real workloads on a system approximating AWS Lambda and Google Cloud Run | [65] | — |
+| system_design-72 | Reducing that serverless scaling overhead degrades performance in current systems, so it is a trade rather than waste | moderate | Current control-plane designs. The authors read it as a call for new policies rather than a fixed law | [65] | — |
+| system_design-73 | The style of a scaling policy, centralised against decentralised, is what decides the performance it delivers | folklore | — |  | — |
+| system_design-74 | Three scaling policies of different styles all improved performance with no significant difference between them; the trade-offs appeared in cost, efficiency and complexity instead | moderate | One representative case study evaluated by simulation, not by deployment | [66] | — |
+| system_design-75 | Horizontal autoscaling is more susceptible than vertical to transient metric anomalies, and infrastructure faults bias autoscalers into systematic over- or under-provisioning | moderate | Controlled fault-injection simulation. Storage faults cost the most, routing anomalies bias towards under-provisioning | [67] | — |
+| system_design-76 | The autoscalers offered by the three major cloud providers are outperformed in most cases by control-theoretic and queueing-theoretic alternatives on the trade-off between SLA violations and resource use | moderate | Synthetic and real workloads, in simulation and in cloud deployments. "Most cases" rather than all | [68] | — |
+| system_design-77 | Replacing a CPU-threshold autoscaler with multi-objective optimisation of cost against availability yielded one to two more nines of availability and 6 to 18 percent lower cost | moderate | Two open-source microservice applications. The gap is against the default CPU-based autoscaler, not against a tuned one | [69] | — |
+| system_design-78 | A database that documents an isolation level provides it | folklore | — |  | — |
+| system_design-79 | Many production databases do not provide the isolation guarantees they claim, and every checker built to look has found violations in databases that advertise the level | strong | Databases examined by isolation checkers, which are the ones people suspected. Absence of a found anomaly is not proof of correctness | [73][74][78] | — |
+| system_design-80 | A black-box checker found 48 unique isolation anomalies across five widely used relational databases and all of their supported isolation levels | moderate | MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB, under generated workloads rather than production ones | [74] | — |
+| system_design-81 | A weaker isolation level does not always mean more integrity violations: in part of the configuration space snapshot isolation produces more of them than multi-version read committed | moderate | A microbenchmark, in an identified region of the configuration space set by multiprogramming level and contention. It is an inversion, not a reversal everywhere | [75] | — |
+| system_design-82 | For a fixed set of transaction programs, read committed can give the same guarantees as serializability, so the level a workload needs is a property of the workload rather than of the database | moderate | Transaction programs known in advance, as in TPC-C. Robustness must be tested, not assumed | [76] | — |
+| system_design-83 | The number of consistency anomalies an application actually experiences depends on its transaction mix, and introducing one new transaction type can change that number dramatically | moderate | Multi-tier applications running at read committed or above, measured at runtime | [77] | — |
+| system_design-84 | A newly published autoscaling policy is seldom compared against the state of the art, and relative performance differs by workload, so a policy's reported advantage does not transfer | moderate | Workflow workloads across seven policies. The criticism is of the evaluation practice as much as of the policies | [70] | — |
+| system_design-85 | Cloud providers charge materially different amounts for configurations that meet equivalent SLAs, so the cost of an SLA is a function of contract type, instance type and scaling parameters rather than of the SLA itself | moderate | Modelled and validated against a real testbed at 95 percent confidence | [71] | — |
+| system_design-86 | Releasing a surplus instance immediately wastes the rest of its billing period, and quarantining it until that period ends cut rental cost by about 7 percent | moderate | Simulation of web application autoscaling under per-period billing. The gain depends on the billing granularity | [72] | — |
+| system_design-87 | Distinguishing repeatable read from serializable requires checking predicate operations, which most isolation checkers cannot do, so a database can pass a check and still be wrong at that boundary | moderate | The state of checking tools rather than of databases. Predicate operations are common in real workloads | [79] | — |
 
 ## Research log
 
@@ -105,6 +125,7 @@ architect can be wrong about.
 | 3 | 2026-09-08 | L3 | 2 | all 46 keyable claims bounded; 3 sources added, no claims added |
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 6 uncovered claims named, 0 uncited questions, `## Uncited by design` opened |
 | 5 | 2026-09-08 | L4 | 2 | deepening pass; 15 claims added, 4 of them folklore, 11 sources |
+| 6 | 2026-09-08 | L4 | 2 | deepening pass aimed at Scaling and Consistency; 20 claims added, 3 of them folklore, 16 sources |
 
 ### Queries already run
 
@@ -120,6 +141,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `architectural complexity maintenance effort moderating factors project size context`
 - `technical debt developer perception mismatch measured impact empirical evidence`
 - `design patterns architecture practitioner beliefs contradicted empirical evidence maintainability`
+- `autoscaling elasticity resource cost empirical evaluation cloud application scaling policies`
+- `transaction isolation level performance empirical evaluation database anomalies`
 
 ## Open gaps
 
@@ -129,11 +152,23 @@ deepening passes, which is the mode `evidence-based-practice-questions` defines
 for an area already at L4. QUIZ-181 harvests folklore, QUIZ-182 and QUIZ-189 buy
 keyable claims.
 
-**The shortfall is the reason.** E17 takes this bank to 400 questions across
-five categories. At the ceiling of five questions a claim, that is 16 keyable
-claims a category and about 80 for the bank, against 46 today.
-`claim-budget.mjs --target 80` reports where it bites: Scaling & Resource Cost
-rests on five claims and Architectural Debt Over Time on seven.
+**The shortfall is the reason, and passes 5 and 6 have nearly closed it.** E17
+takes this bank to 400 questions across five categories. At the ceiling of five
+questions a claim, that is 16 keyable claims a category and 80 for the bank. The
+ledger held 46 keyable claims on 2026-09-08 and holds 74 after two deepening
+passes. Where each category stands:
+
+| Category | Keyable claims | Short by |
+|---|---|---|
+| Consistency & Its Price | 16 | 0 |
+| Scaling & Resource Cost | 16 | 0 |
+| Decomposition & Service Boundaries | 15 | 1 |
+| Coupling & Change Cost | 15 | 1 |
+| Architectural Debt Over Time | 12 | 4 |
+
+Six claims remain owed and QUIZ-189 owes them. Note that `claim-budget.mjs`
+counts only claims a question already keys, so it reports lower until the
+authoring catches up.
 
 **Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
 `-46`. The validator warns about each. They are the freshest material for the
@@ -284,3 +319,19 @@ whether the ledger could reach the subject with another query.
 61. [The Pricey Bill of Technical Debt: When and by Whom will it be Paid?](https://consensus.app/papers/details/5ec522cbeda85ffc92f2ca82f0ce26aa/?utm_source=claude_desktop) (Terese Besker et al., 2017, IEEE International Conference on Software Maintenance and Evolution, DOI: 10.1109/icsme.2017.42)
 62. [The broken windows theory applies to technical debt](https://consensus.app/papers/details/2debf3e378cf58a8a9c2e91fcac0bce8/?utm_source=claude_desktop) (William Levén et al., 2022, Empirical Software Engineering, DOI: 10.1007/s10664-024-10456-6)
 63. [How Experience Impacts Practitioners' Perception of Causes and Effects of Technical Debt](https://consensus.app/papers/details/cbb36b4a0e5852158dfefdcac8e95c2b/?utm_source=claude_desktop) (S. Freire et al., 2021, IEEE/ACM 13th International Workshop on Cooperative and Human Aspects of Software Engineering, DOI: 10.1109/chase52884.2021.00011)
+64. [Cloud Performance Modeling with Benchmark Evaluation of Elastic Scaling Strategies](https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop) (K. Hwang et al., 2015, IEEE Transactions on Parallel and Distributed Systems, DOI: 10.1109/tpds.2015.2398438)
+65. [The High Cost of Keeping Warm: Characterizing Overhead in Serverless Autoscaling Policies](https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop) (Leonid Kondrashov et al., 2025, ArXiv, DOI: 10.48550/arxiv.2509.03104)
+66. [Architecture-based Evaluation of Scaling Policies for Cloud Applications](https://consensus.app/papers/details/c5fd0bab36355d76b4c76551d6ad0f7d/?utm_source=claude_desktop) (Floriment Klinaku et al., 2021, IEEE International Conference on Autonomic Computing and Self-Organizing Systems, DOI: 10.1109/acsos52086.2021.00035)
+67. [Quantifying Autoscaler Vulnerabilities: An Empirical Study of Resource Misallocation Induced by Cloud Infrastructure Faults](https://consensus.app/papers/details/1a689b61687355a6b9d331d8e927d3b1/?utm_source=claude_desktop) (Gijung Park, 2026, ArXiv, DOI: 10.48550/arxiv.2601.04659)
+68. [Autoscaling Solutions for Cloud Applications Under Dynamic Workloads](https://consensus.app/papers/details/1a8eb38314f95f0e9f01b53f34c70e71/?utm_source=claude_desktop) (G. Quattrocchi et al., 2024, IEEE Transactions on Services Computing, DOI: 10.1109/tsc.2024.3354062)
+69. [Cost-Availability Aware Scaling: Towards Optimal Scaling of Cloud Services](https://consensus.app/papers/details/493984d1705450f88ad79ad64251bfaa/?utm_source=claude_desktop) (André Bento et al., 2023, Journal of Grid Computing, DOI: 10.1007/s10723-023-09718-2)
+70. [An Experimental Performance Evaluation of Autoscalers for Complex Workflows](https://consensus.app/papers/details/9c43458513bd5681960a97bac4d1907e/?utm_source=claude_desktop) (A. Ilyushkin et al., 2018, ACM Transactions on Modeling and Performance Evaluation of Computing Systems, DOI: 10.1145/3164537)
+71. [Performance-Cost Trade-Off in Auto-Scaling Mechanisms for Cloud Computing](https://consensus.app/papers/details/cab2eb02ca325369926a7cf164bdddfe/?utm_source=claude_desktop) (Iure Fé et al., 2022, Sensors, DOI: 10.3390/s22031221)
+72. [Auto-scaling web applications in clouds: A cost-aware approach](https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop) (M. Aslanpour et al., 2017, Journal of Network and Computer Applications, DOI: 10.1016/j.jnca.2017.07.012)
+73. [Elle: Inferring Isolation Anomalies from Experimental Observations](https://consensus.app/papers/details/5d1077ef1c86559391112912fc70a560/?utm_source=claude_desktop) (Kyle Kingsbury et al., 2020, ArXiv, DOI: 10.5555/3430915.3442427)
+74. [Detecting Isolation Anomalies in Relational DBMSs](https://consensus.app/papers/details/9eb32b1e594053cfaf03c18eed4c10c5/?utm_source=claude_desktop) (Rui Yang et al., 2025, Proceedings of the ACM on Software Engineering, DOI: 10.1145/3728953)
+75. [Quantifying Isolation Anomalies](https://consensus.app/papers/details/f5de29f31e685508878b090b0aaf92eb/?utm_source=claude_desktop) (A. Fekete et al., 2009, Proc. VLDB Endow., DOI: 10.14778/1687627.1687681)
+76. [Robustness Against Read Committed: A Free Transactional Lunch](https://consensus.app/papers/details/80021d739dce53a8877bac58c05b184c/?utm_source=claude_desktop) (Brecht Vandevoort et al., 2022, Proceedings of the 41st ACM SIGMOD-SIGACT-SIGAI Symposium on Principles of Database Systems, DOI: 10.1145/3517804.3524162)
+77. [Consistency anomalies in multi-tier architectures: automatic detection and prevention](https://consensus.app/papers/details/a91b5248027c5677b63bd4d9ad803997/?utm_source=claude_desktop) (Kamal Zellag et al., 2013, The VLDB Journal, DOI: 10.1007/s00778-013-0318-x)
+78. [Efficient Black-box Checking of Snapshot Isolation in Databases](https://consensus.app/papers/details/73126b6256d459558f5ffcaac07edec9/?utm_source=claude_desktop) (Kaile Huang et al., 2023, ArXiv, DOI: 10.48550/arxiv.2301.07313)
+79. [Validating Database System Isolation Level Implementations with Version Certificate Recovery](https://consensus.app/papers/details/d839bb744b285e51a7c8c7c2acb1ec11/?utm_source=claude_desktop) (Jack Clark et al., 2024, Proceedings of the Nineteenth European Conference on Computer Systems, DOI: 10.1145/3627703.3650080)
