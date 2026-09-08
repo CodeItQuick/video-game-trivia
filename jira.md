@@ -8263,11 +8263,19 @@ the same reasoning E17 recorded: a shortfall in the evidence is answered with
 another research pass and never with a smaller bank.
 
 E17 could write that rule unconditionally, because its ledger already held 46
-keyable claims and the epic was buying 34 more at a rate it had measured. E18 has
-none, and it asserts that about 80 are out there without one pass having been
-run. Observability is worse placed than architecture for this: incident response,
-alert fatigue and on-call load are studied, and structured logging and span
-sampling are mostly vendor writing, which grades `folklore` and buys no budget.
+keyable claims and the epic was buying 34 more at a rate it had measured. E18 had
+none when this was filed.
+
+**Corrected 2026-09-08 by QUIZ-194, which measured it.** This paragraph used to
+read that observability was worse placed than architecture, with logging and span
+sampling dismissed as vendor writing. That was wrong, and wrong in the
+instructive direction: logging carries a fifteen-year literature in
+*Empirical Software Engineering*, ICSE and TSE, and metrics storage a decade of
+PVLDB and SIGCOMM work. Two opening passes returned 64 keyable claims at about 32
+a pass. **The thin area is the one the epic assumed was strongest**: no
+software-specific on-call alert-fatigue literature was returned, so those claims
+are borrowed from clinical decision support and from security operations centres
+and have to say so.
 
 **So the epic carries an exit.** QUIZ-194 reports the measured claims-per-pass
 rate and its estimate of the total keyable supply. **The exit fires on the gate
@@ -8434,7 +8442,39 @@ the reading that depth is a Testing-shaped accident.
 ---
 
 ### QUIZ-194 · Open an observability evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-08. `docs/research/practice/observability.md` at L2 over two
+passes: 65 claims, of which **64 are keyable** — 16 `strong`, 48 `moderate` — and
+one is `contested`. Six queries, 54 sources. `validate-ledger.mjs` passes at L2.
+
+**The exit is not taken and the bank keeps six categories.** The ticket owed an
+estimate of the total keyable supply, because the epic folds to five categories
+below a gate of 84. Two opening passes produced 64, which is about **32 keyable
+claims an opening pass** rather than the 23 the epic extrapolated from
+`system_design`. Twenty more reach the gate and thirty-two reach the aim of 96,
+which QUIZ-197, QUIZ-198 and QUIZ-199 cover between them at E16's measured late
+rate of seven a pass.
+
+**The epic's supply pessimism was wrong, and it was wrong in an instructive
+direction.** E18 predicted that structured logging and span sampling would be
+"mostly vendor writing" and that incident response and alert fatigue would carry
+the evidence. The reverse holds. Logging has a fifteen-year literature in
+*Empirical Software Engineering*, ICSE and TSE; metrics storage has a decade of
+PVLDB and SIGCOMM work. **What does not exist is a software on-call alert-fatigue
+literature**: `-37` through `-41` are all clinical decision support or security
+operations centres, and L3 has to bound every one of them with its setting. The
+epic body is corrected.
+
+**Two claims are deliberately not clean.** `-08` is `contested` because Jiang's
+Apache replication reversed the original finding about logs and bug-resolution
+time, and `-32` rests on a workshop position paper rather than a measurement.
+Both are recorded in `## Open gaps` so that L3 bounds them rather than a later
+pass quietly promoting them.
+
+**No question keys anything yet.** The `Questions` column is empty by design:
+mapping is QUIZ-196.
+
 
 **Discovered by:** planning E18 on 2026-09-08, finding no `observability.md` in `docs/research/practice/`
 
@@ -9136,7 +9176,7 @@ point of grouping the bank.
 | QUIZ-191 | Check that the deployed bundle matches the frontend source | E10 Infrastructure | P2 | No        |
 | QUIZ-192 | Group the observability bank into six categories | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-193 | Hold the observability tiers level and ratchet a per-category floor | E18 Observability Bank Depth | P2 | No        |
-| QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-194 | Open an observability evidence ledger and take it to L2 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | No        |
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | No        |
 | QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | No        |
