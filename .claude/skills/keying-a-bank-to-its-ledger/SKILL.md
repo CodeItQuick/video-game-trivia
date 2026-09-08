@@ -51,6 +51,14 @@ into the app (that is `adding-a-quiz`).
 
 Use all three in order. This one is the checklist that spans them.
 
+**And the fourth, added 2026-09-08.** `converting-a-bank-to-categories` owns the
+vocabulary a bank is grouped by and the topic picker that reads it. It never
+opens a ledger and this skill never draws a category. They meet in one place: an
+area with no ledger must open one *before* its retag, because `claim-budget.mjs`
+reads a ledger and the first tags together and reports nothing without both. An
+area that already has a ledger retags first. That table lives in step 1 of the
+other skill.
+
 ## Scope
 
 Which areas this may run on is decided by

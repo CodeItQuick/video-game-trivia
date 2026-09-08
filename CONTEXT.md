@@ -36,6 +36,17 @@ also has a junior one.
 name its entry-tier question and its top-tier question. If you cannot name the
 entry version, the line is a difficulty band and not a subject.
 
+**The second test, added 2026-09-08.** A line named after a tool, a signal type
+or a product decomposes the tooling and not the subject. It is not a category,
+however cleanly it passes the rung test.
+
+The rung test alone lets these through. Observability's three pillars — logs,
+metrics and traces — each carry a real entry rung and a real top rung, and they
+are still the wrong lines, because they group questions by which tool emits the
+answer rather than by what the practitioner is asking. A bank cut that way offers
+a player a menu of tools when the subject is a set of problems. The same trap
+waits in any bank with recognisable products in it.
+
 Whether the questions span today is a different matter and is not the test. A
 bank authored one tier at a time carries holes in the grid no redraw can close,
 because the holes are missing questions rather than a wrong boundary. Drawing
