@@ -14,10 +14,10 @@ const sreQuestions = [
     {
         setup: 'Latency looks fine at p50 and terrible at p99, and the service fans out to ten backends per request.',
         question: 'What explains it?',
-        a: 'The p99 measurement is unreliable',
-        b: 'One backend is down',
-        c: 'Tail amplification: the request waits on the slowest of ten, so rare slowness becomes common',
-        e: 'Clock skew between backends',
+        a: 'The p99 measurement is unreliable at this rate of requests',
+        b: 'One of the ten backends behind it is down',
+        c: 'Tail amplification: waiting on the slowest of ten makes rare slowness common',
+        e: 'Clock skew between the ten backends handling the request',
         mmr: 300,
         tags: ['Debuggability & Unknown Unknowns', 'Tail Latency'],
         explanation: 'If each backend is slow 1% of the time, a request touching ten of them is slow about 10% of the ' +
@@ -26,10 +26,10 @@ const sreQuestions = [
     },
     {
         question: 'What does burn-rate alerting improve on a simple SLO threshold?',
-        a: 'It removes the need for an error budget',
-        b: 'It alerts sooner on every failure',
-        c: 'It pages fast for a budget being consumed quickly and slowly for a gradual leak',
-        e: 'It is easier to configure',
+        a: 'It removes the need to define an error budget first',
+        b: 'It alerts sooner on every kind of failure there is',
+        c: 'It pages fast for a budget burning quickly, slowly for a leak',
+        e: 'It is considerably easier to configure and to maintain',
         mmr: 300,
         tags: ['SLOs & Error Budgets', 'Burn Rate'],
         explanation: 'Alerting on the rate of budget consumption over multiple windows separates "we will be out in ' +
@@ -39,10 +39,10 @@ const sreQuestions = [
     {
         setup: 'A postmortem names an engineer who ran the wrong command.',
         question: 'What is the problem with that finding?',
-        a: 'It should be kept confidential',
-        b: 'It is not the root cause because there is always one deeper',
-        c: 'It stops the analysis at a person, when the useful question is why the system allowed it',
-        e: 'It should be in the timeline, not the findings',
+        a: 'It should be kept confidential within the responding team',
+        b: 'It is not the root cause, since there is always one deeper',
+        c: 'It stops at a person, when the question is what allowed it',
+        e: 'It belongs in the timeline rather than in the findings',
         mmr: 300,
         tags: ['Incident Response & Debugging', 'Blameless Review'],
         explanation: 'Blameless practice is not politeness, it is a search strategy: naming the person ends the ' +
@@ -52,10 +52,10 @@ const sreQuestions = [
     },
     {
         question: 'What is exemplar support in a metrics system for?',
-        a: 'Showing example dashboards',
-        b: 'Sampling metrics to reduce cost',
-        c: 'Attaching a trace id to a metric bucket, so a spike leads to a specific request',
-        e: 'Generating synthetic traffic',
+        a: 'Showing example dashboards alongside the metric being recorded',
+        b: 'Sampling the metrics in order to reduce the storage cost',
+        c: 'Attaching a trace id to a bucket, so a spike leads back',
+        e: 'Generating synthetic traffic so that the metric stays populated',
         mmr: 300,
         tags: ['Debuggability & Unknown Unknowns', 'Exemplars'],
         explanation: 'A latency histogram tells you the p99 got worse and nothing about which requests; an exemplar ' +
@@ -65,10 +65,10 @@ const sreQuestions = [
     {
         setup: 'Log volume grows faster than traffic after a new release.',
         question: 'What is the likely cause worth checking first?',
-        a: 'The log format changed',
-        b: 'Retention was extended',
-        c: 'A logged error on a path that is now retried, so one failure produces many lines',
-        e: 'The clock changed',
+        a: 'The log format was changed in the new release',
+        b: 'The retention window was extended at about the same time',
+        c: 'An error on a path that now retries, so failures log repeatedly',
+        e: 'The clock on the logging host changed without warning',
         mmr: 300,
         tags: ['Cardinality & Cost', 'Log Volume'],
         explanation: 'Volume growing superlinearly with traffic usually means an amplifier: a retry loop logging every ' +
@@ -76,11 +76,11 @@ const sreQuestions = [
             'because the same amplification is often the thing hurting the dependency.'
     },
     {
-        question: 'Why is "availability" a poor SLI on its own for a modern service?',
-        a: 'It cannot be measured',
-        b: 'It changes too slowly',
-        c: 'A service can answer every request and still be useless if it is slow or wrong',
-        e: 'It only applies to hardware',
+        question: 'Why is availability a poor SLI on its own?',
+        a: 'It cannot be measured accurately enough to alert on',
+        b: 'It changes too slowly to be a useful signal',
+        c: 'A service can answer everything and still be slow or wrong',
+        e: 'It only applies to hardware rather than to services',
         mmr: 300,
         tags: ['SLOs & Error Budgets', 'SLI Choice'],
         explanation: 'Up-or-down was a reasonable summary when failure meant a machine off, and it hides brownouts, ' +
@@ -90,10 +90,10 @@ const sreQuestions = [
     {
         setup: 'An outage was detected by a customer twenty minutes before any alert fired.',
         question: 'What is the most useful action item?',
-        a: 'Apologise to the customer',
-        b: 'Add more dashboards',
-        c: 'Find which signal moved first and turn it into an alert',
-        e: 'Reduce the alert threshold across the board',
+        a: 'Apologise to the customer who reported the outage',
+        b: 'Add more dashboards covering the affected service',
+        c: 'Find the signal that moved first and alert on it',
+        e: 'Reduce the alert thresholds across the board immediately',
         mmr: 300,
         tags: ['Alerting & On-Call Load', 'Detection'],
         explanation: 'Time to detect is a measurable property you can improve, and the data to improve it is already ' +
@@ -101,11 +101,11 @@ const sreQuestions = [
             'with noise, which costs you the next detection. Dashboards do not page.'
     },
     {
-        question: 'What is the argument for structured events over metrics plus logs?',
-        a: 'Events are cheaper to store',
-        b: 'Metrics cannot be aggregated',
-        c: 'One wide event per request preserves the correlations that pre-aggregation destroys',
-        e: 'Events replace tracing entirely',
+        question: 'Why prefer structured events over metrics plus logs?',
+        a: 'Events are cheaper to store than metrics and logs',
+        b: 'Metrics cannot be aggregated across service instances reliably',
+        c: 'One wide event per request keeps the correlations pre-aggregation destroys',
+        e: 'Events replace tracing entirely in a modern stack',
         mmr: 300,
         tags: ['Instrumentation & Signal Design', 'Wide Events'],
         explanation: 'A metric decides at write time which dimensions matter, so a question crossing two unplanned ' +
@@ -130,10 +130,10 @@ const sreQuestions = [
     {
         setup: 'Distributed tracing has been on the roadmap for three years and is still not adopted.',
         question: 'What is the most likely reason?',
-        a: 'The tooling was too expensive to license',
-        b: 'The team could not agree on a vendor',
-        c: 'Every component has to be changed to propagate context before any of it works',
-        e: 'The traces produced too much data to store',
+        a: 'The tooling has been too expensive to license so far',
+        b: 'The teams could never agree on a single vendor',
+        c: 'Every component must be changed to propagate context before anything works',
+        e: 'The traces produced far too much data to store',
         mmr: 300,
         tags: ['Instrumentation & Signal Design', 'Adoption'],
         explanation: 'Requiring every component to be instrumented to add and propagate trace headers is repeatedly ' +
@@ -144,10 +144,10 @@ const sreQuestions = [
     {
         setup: 'You have good tooling, good dashboards, and still cannot answer questions during incidents.',
         question: 'What is the likely missing piece?',
-        a: 'A more capable query language',
-        b: 'Higher retention on the metrics store',
-        c: 'An owner for the practice, since observability is organisational as much as technical',
-        e: 'More engineers on the on-call rota',
+        a: 'A more capable query language over the existing data',
+        b: 'Higher retention on the metrics store than today',
+        c: 'An owner for the practice, since observability is also organisational',
+        e: 'More engineers carrying the on-call rota each week',
         mmr: 300,
         tags: ['Instrumentation & Signal Design', 'Ownership'],
         explanation: 'Interviews with software professionals about observability of distributed systems surfaced a ' +
@@ -156,11 +156,12 @@ const sreQuestions = [
             'management and developers, which is how the ownership gap survives.'
     },
     {
-        question: 'What does it tell you that where developers log is predictable from the surrounding code?',
-        a: 'That logging decisions are essentially arbitrary',
+        setup: 'Where developers log turns out to be predictable from the surrounding code.',
+        question: 'What does that predictability tell you?',
+        a: 'That logging decisions are essentially arbitrary in practice',
         b: 'That log placement could be fully automated today',
         c: 'That there are shared conventions nobody has written down',
-        e: 'That most logging is redundant',
+        e: 'That most of the logging in the file is redundant',
         mmr: 300,
         tags: ['Instrumentation & Signal Design', 'Conventions'],
         explanation: 'Models trained on two large industrial systems predicted where a logging statement belongs ' +
@@ -169,11 +170,11 @@ const sreQuestions = [
             'about consistency rather than quality.'
     },
     {
-        question: 'Why can a monitoring store keep the recent window in memory at all?',
+        question: 'Why can a monitoring store hold recent data in memory?',
         a: 'Because monitoring data volumes are smaller than they appear',
-        b: 'Because it discards anything older than an hour',
-        c: 'Because timestamp and value encodings compress it by around an order of magnitude',
-        e: 'Because it stores only aggregates, never raw points',
+        b: 'Because it discards anything older than about an hour',
+        c: 'Because timestamp and value encodings compress it around tenfold',
+        e: 'Because it stores only aggregates rather than raw points',
         mmr: 300,
         tags: ['Cardinality & Cost', 'Compression'],
         explanation: 'Encoding timestamps as deltas of deltas and values as exclusive-or against the previous point ' +
@@ -182,8 +183,8 @@ const sreQuestions = [
             'compression being applied harder.'
     },
     {
-        question: 'Why do time-series systems not simply use a strong general-purpose compressor?',
-        a: 'General compressors cannot handle floating point',
+        question: 'Why avoid a strong general-purpose compressor for time series?',
+        a: 'General compressors cannot handle floating point values well',
         b: 'The compression ratios are worse than specialised ones',
         c: 'The computational cost cannot be absorbed at ingest rate',
         e: 'They break the ability to query compressed data',
@@ -209,11 +210,11 @@ const sreQuestions = [
     },
     {
         setup: 'You want every request traced and cannot afford to store every trace.',
-        question: 'What is the way out that does not involve dropping requests?',
-        a: 'Sampling harder and accepting the loss',
-        b: 'Compressing the traces after they are written',
-        c: 'Separating what traces have in common from what varies, and storing each once',
-        e: 'Keeping traces only for failed requests',
+        question: 'What is the way out without dropping any requests?',
+        a: 'Sampling harder and accepting the loss of detail',
+        b: 'Compressing the traces once they have been written',
+        c: 'Separating what traces share from what varies, storing each once',
+        e: 'Keeping traces only for the requests that failed',
         mmr: 300,
         tags: ['Debuggability & Unknown Unknowns', 'Trace Volume'],
         explanation: 'Treating traces as common patterns plus variable parameters lets a framework capture every ' +
@@ -222,10 +223,10 @@ const sreQuestions = [
     },
     {
         question: 'What do tail-based trace samplers typically fail to optimise?',
-        a: 'The latency of the sampling decision',
-        b: 'The storage cost of the retained traces',
+        a: 'The latency added by making the sampling decision',
+        b: 'The storage cost of the traces that are retained',
         c: 'Whether the retained set as a whole is balanced and comprehensive',
-        e: 'The accuracy of anomaly detection on each trace',
+        e: 'The accuracy of anomaly detection applied to each trace',
         mmr: 300,
         tags: ['Debuggability & Unknown Unknowns', 'Sample Quality'],
         explanation: 'Tail-based sampling judges each trace on its own content, which leaves the properties of the ' +
@@ -235,10 +236,10 @@ const sreQuestions = [
     {
         setup: 'You have removed every slow code path you can find and the tail is still bad.',
         question: 'Where else should you look?',
-        a: 'At the network between client and server',
-        b: 'At the garbage collector alone',
-        c: 'At the operating system and hardware, which contribute their own tail',
-        e: 'At the load balancer configuration',
+        a: 'At the network between the client and the server',
+        b: 'At the garbage collector and nothing else',
+        c: 'At the operating system and hardware, which add their own tail',
+        e: 'At the configuration of the load balancer in front',
         mmr: 300,
         tags: ['SLOs & Error Budgets', 'Tail Sources'],
         explanation: 'Fine-grained measurement of servers under Linux attributes tail latency to background process ' +
@@ -247,11 +248,11 @@ const sreQuestions = [
             'a microsecond-scale one.'
     },
     {
-        question: 'What are you giving up when you tighten a tail latency objective?',
-        a: 'Nothing, if the code is efficient enough',
-        b: 'Only engineering time',
+        question: 'What do you give up by tightening a tail objective?',
+        a: 'Nothing at all, if the code is efficient enough',
+        b: 'Only the engineering time spent getting there',
         c: 'Throughput or energy, since the three trade against each other',
-        e: 'Availability, which must be relaxed in exchange',
+        e: 'Availability, which has to be relaxed in exchange',
         mmr: 300,
         tags: ['SLOs & Error Budgets', 'Trade-offs'],
         explanation: 'Server measurements show explicit trade-offs between throughput, energy and tail latency. A ' +
@@ -259,10 +260,10 @@ const sreQuestions = [
             'An objective set without naming what pays for it is a target that someone else will have to fund.'
     },
     {
-        question: 'How can you tell whether a proposed objective is achievable before promising it?',
+        question: 'How do you check an objective is achievable beforehand?',
         a: 'By running the service at expected load for a week',
-        b: 'By checking what competitors publish',
-        c: 'By modelling the queueing behaviour, which bounds the achievable tail',
+        b: 'By checking what comparable competitors publish for theirs',
+        c: 'By modelling the queueing behaviour, which bounds what is achievable',
         e: 'By measuring the median and multiplying by a safety factor',
         mmr: 300,
         tags: ['SLOs & Error Budgets', 'Feasibility'],
@@ -276,7 +277,7 @@ const sreQuestions = [
         question: 'What should you check first?',
         a: 'Whether the score was computed on your data',
         b: 'Whether the model can run within your latency budget',
-        c: 'Whether the metric they used can be inflated by random scores',
+        c: 'Whether the metric they used can be inflated by randomness',
         e: 'Whether the model was trained on labelled anomalies',
         mmr: 300,
         tags: ['Alerting & On-Call Load', 'Metrics'],
@@ -290,7 +291,7 @@ const sreQuestions = [
         question: 'What explains the drop in trust?',
         a: 'The model was trained on too little data',
         b: 'Static thresholds were better suited to the workload',
-        c: 'The alerts stopped being explainable, so operators could not judge them',
+        c: 'The alerts stopped being explainable, so operators could not judge',
         e: 'The detector was tuned to too high a sensitivity',
         mmr: 300,
         tags: ['Alerting & On-Call Load', 'Interpretability'],
@@ -300,11 +301,11 @@ const sreQuestions = [
             'however accurate it is.'
     },
     {
-        question: 'What does the measured evidence say drives burnout in software teams?',
+        question: 'What does the evidence say drives burnout in software?',
         a: 'The number of pages received out of hours',
-        b: 'The size of the on-call rota',
-        c: 'Organisational factors such as culture, belonging and role clarity',
-        e: 'The complexity of the systems being supported',
+        b: 'The size of the on-call rota in each team',
+        c: 'Organisational factors like culture, belonging and role clarity',
+        e: 'The complexity of the systems the team is supporting',
         mmr: 300,
         tags: ['Alerting & On-Call Load', 'Burnout'],
         explanation: 'Large studies of developer burnout, one across 3,281 engineers and one across more than ' +
@@ -316,7 +317,7 @@ const sreQuestions = [
         question: 'What is known about which on-call fatigue strategies actually work?',
         a: 'Shorter rotations are established as the most effective',
         b: 'Follow-the-sun rotas are established as the most effective',
-        c: 'Very little, beyond limits on hours, which can shift load rather than reduce risk',
+        c: 'Very little beyond hours limits, which can shift load elsewhere',
         e: 'Compensating time off is established as the most effective',
         mmr: 300,
         tags: ['Alerting & On-Call Load', 'Evidence Gaps'],
@@ -329,9 +330,9 @@ const sreQuestions = [
         setup: 'Your incident taxonomy has eight categories, agreed by the team two years ago.',
         question: 'What is the likely problem with it?',
         a: 'Eight categories is too few to be useful',
-        b: 'It should be replaced annually regardless',
-        c: 'An ad hoc taxonomy will not span the factors that actually cause incidents',
-        e: 'Categories should be per-service rather than shared',
+        b: 'It should be replaced every year regardless of use',
+        c: 'An ad hoc taxonomy will not span the factors causing incidents',
+        e: 'Categories should be per-service rather than shared across teams',
         mmr: 300,
         tags: ['Incident Response & Debugging', 'Taxonomy'],
         explanation: 'Analysis of thousands of production incidents across hundreds of services found ad hoc ' +
@@ -340,10 +341,10 @@ const sreQuestions = [
             'meeting encodes what the room could think of.'
     },
     {
-        question: 'What does the research find about how teams learn from failure?',
+        question: 'What does research find about how teams learn from failure?',
         a: 'It is well structured wherever postmortems are mandatory',
-        b: 'It works well in high-reliability organisations specifically',
-        c: 'It is largely informal and ad hoc, even where failure is catastrophic',
+        b: 'It works well in high-reliability organisations at least',
+        c: 'It is largely informal, even where failure is catastrophic',
         e: 'It has been replaced by automated incident analysis',
         mmr: 300,
         tags: ['Incident Response & Debugging', 'Learning'],

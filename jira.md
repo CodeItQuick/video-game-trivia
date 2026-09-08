@@ -9104,8 +9104,15 @@ The id is kept rather than reused, per the backlog invariant.
 ---
 
 ### QUIZ-201 · Grow the observability bank, round 1 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-193, QUIZ-198
+
+**Shipped:** 2026-09-08, closed once QUIZ-209 cleared the form gate it opened.
+The bank holds 112 questions, tiers level at 28, **no empty cell**, per-category
+floor ratcheted 4 to 16. 72 new questions key 71 claims, no claim past the
+ceiling of five, uncovered claims down from 54 to 21. All four form gates clean.
+Domain 378 and server 319 passing, 1012 questions cited.
+
 
 **Discovered by:** E16's measured round size, about 70 questions over 24 cells
 
@@ -9189,8 +9196,33 @@ the no-empty-cell test is added here and passes.
 ---
 
 ### QUIZ-209 · The observability answers are guessable from their length
-**Type:** Bug Fix | **Priority:** P1
+**Type:** Bug Fix | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-201
+
+**Shipped:** 2026-09-08. All four tiers report **0 of 28** on
+`answer-length-stats.mjs`, down from 26, 27, 19 and 21. Domain 378 and server
+319 passing.
+
+**311 options were rewritten, and no keyed answer moved.** The fix was the one
+the ticket specified: give the distractors the substance they were missing
+rather than truncate the key. The slot averages now sit at roughly nine words
+for `a`, `b` and `e` against ten to eleven for `c`, inside the 35 percent band.
+Where a key was genuinely overlong it was trimmed, never gutted.
+
+**A second gate failed once the first passed, and it is fixed here too.**
+`question-friction.mjs` flagged 29 of 112 questions for stems over its ten-word
+limit, against 0 of 400 for both converted banks. Those stems are rewritten and
+the scenario words moved into `setup`, which is what `setup` is for. Three
+questions gained a `setup` they should have had from the start.
+
+**All four form gates are now clean**, which no version of this bank has managed
+before: `answer-length-stats.mjs` 0 in every file, `question-friction.mjs` 0/112,
+`stem-stats.mjs` 0/112, and no two questions sharing a stem.
+
+**Rewriting stems meant regenerating the citations.** A stem is a question's
+identity, so `generate-citations.mjs` had to re-resolve all 1012 references. It
+did so cleanly, which is the check that no reference was silently orphaned.
+
 
 **Discovered by:** running `answer-length-stats.mjs` during round 1 of E18, on 2026-09-08
 
@@ -9531,7 +9563,7 @@ point of grouping the bank.
 | QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
-| QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
@@ -9539,4 +9571,4 @@ point of grouping the bank.
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | No        |
-| QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | No        |
+| QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |

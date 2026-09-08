@@ -4,10 +4,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A metric is labelled with the customer id, and there are two million customers.',
         question: 'What have you done?',
-        a: 'Improved the granularity usefully',
-        b: 'Made the metric slower to query',
+        a: 'Improved the granularity of the metric in a useful way',
+        b: 'Made the metric a little slower to query than before',
         c: 'Created a cardinality explosion that can take down the metrics backend',
-        e: 'Nothing, labels are free',
+        e: 'Nothing, because labels are free to add to a metric',
         mmr: 200,
         tags: ['Cardinality & Cost', 'Labels'],
         explanation: 'Every distinct label combination is a separate time series stored and indexed forever, so an ' +
@@ -18,8 +18,8 @@ const serviceOwnerQuestions = [
     {
         question: 'What distinguishes an SLI from an SLO?',
         a: 'An SLI is internal and an SLO is contractual',
-        b: 'They are the same measurement',
-        c: 'The SLI is the measurement, the SLO is the target you hold it to',
+        b: 'They are the same measurement under two names',
+        c: 'The SLI is the measurement and the SLO is its target',
         e: 'An SLO is measured and an SLI is estimated',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'Definitions'],
@@ -30,10 +30,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'You are asked to alert when CPU exceeds 80%.',
         question: 'What is wrong with that alert?',
-        a: 'The threshold is too low',
-        b: 'CPU cannot be measured reliably',
-        c: 'It alerts on a cause that may harm nobody, instead of on user-visible harm',
-        e: 'It should be a gauge, not a counter',
+        a: 'The threshold is set far too low for this service',
+        b: 'CPU utilisation cannot be measured reliably enough to alert on',
+        c: 'It alerts on a cause that may harm nobody, not on harm',
+        e: 'It should be recorded as a gauge, not a counter',
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Symptom Alerting'],
         explanation: 'High CPU on a service meeting its latency objective is a machine doing its job, and paging for ' +
@@ -42,10 +42,10 @@ const serviceOwnerQuestions = [
     },
     {
         question: 'What does an error budget give a team?',
-        a: 'Permission to ignore incidents',
-        b: 'A cap on the number of deploys',
-        c: 'A quantified allowance of unreliability, and a rule for what to do when it runs out',
-        e: 'A way to charge for downtime',
+        a: 'Permission to ignore incidents for as long as budget lasts',
+        b: 'A cap on the number of deploys each week',
+        c: 'A quantified allowance of unreliability, and a rule when it runs out',
+        e: 'A way to charge customers for the downtime caused',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'Error Budgets'],
         explanation: 'A 99.9% objective is an explicit statement that 0.1% is acceptable, which converts arguments ' +
@@ -55,10 +55,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'Traces are sampled at 1% and you need the trace for a specific failed request.',
         question: 'What is the problem, and the usual answer?',
-        a: 'No problem, 1% is representative',
-        b: 'Raise sampling to 100%',
-        c: 'Head sampling decided before the outcome was known; tail sampling keeps the interesting ones',
-        e: 'Traces cannot be sampled',
+        a: 'No problem, because one percent is already a representative sample',
+        b: 'Raise the sampling rate to one hundred percent instead',
+        c: 'Head sampling decided before the outcome; tail sampling keeps the interesting ones',
+        e: 'Traces cannot be sampled without breaking their structure',
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Sampling'],
         explanation: 'Deciding at the start of the request throws away exactly the traces you later want, because ' +
@@ -66,11 +66,11 @@ const serviceOwnerQuestions = [
             'known, keeping every error and slow request plus a sample of the rest. It costs more to run.'
     },
     {
-        question: 'What is a histogram metric good for that a gauge is not?',
-        a: 'Recording the current value',
-        b: 'Counting events',
-        c: 'Answering percentile questions about a distribution',
-        e: 'Tracking values that decrease',
+        question: 'What can a histogram answer that a gauge cannot?',
+        a: 'Recording the current value of a changing quantity',
+        b: 'Counting how many events have occurred so far',
+        c: 'Answering percentile questions about a distribution of values',
+        e: 'Tracking values that decrease as well as increase',
         mmr: 200,
         tags: ['Instrumentation & Signal Design', 'Histograms'],
         explanation: 'A histogram accumulates counts into buckets, so p99 latency can be estimated from the buckets ' +
@@ -81,10 +81,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'An incident is resolved by restarting the service and nobody knows why it broke.',
         question: 'What is the risk of closing it there?',
-        a: 'The metrics will be wrong',
-        b: 'The restart may have corrupted state',
-        c: 'The cause is still present and will recur, with the same time spent again',
-        e: 'The SLO cannot be recalculated',
+        a: 'The metrics for the incident window will be wrong',
+        b: 'The restart may have corrupted state on the way down',
+        c: 'The cause is still there and will recur, costing the same again',
+        e: 'The SLO for the period cannot be recalculated afterwards',
         mmr: 200,
         tags: ['Incident Response & Debugging', 'Mitigation'],
         explanation: 'A restart clears the symptom and leaves the mechanism intact, so the same page arrives next ' +
@@ -94,10 +94,10 @@ const serviceOwnerQuestions = [
     },
     {
         question: 'Why should logs never contain credentials or tokens?',
-        a: 'They make the lines too long',
-        b: 'They break structured parsing',
+        a: 'They make the log lines too long to read comfortably',
+        b: 'They break structured parsing further down the logging pipeline',
         c: 'Logs are widely readable, retained for months and shipped to third parties',
-        e: 'They cannot be indexed',
+        e: 'They cannot be indexed by the log search backend',
         mmr: 200,
         tags: ['Instrumentation & Signal Design', 'Sensitive Data'],
         explanation: 'A log line is one of the least protected artefacts a system produces: broad read access, long ' +
@@ -107,10 +107,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A dashboard has forty panels and nobody can say which one matters during an incident.',
         question: 'What is the fix?',
-        a: 'Add a summary panel at the top',
-        b: 'Split it into forty dashboards',
-        c: 'Lead with the handful of signals that define the service being healthy',
-        e: 'Colour the panels by severity',
+        a: 'Add a summary panel at the top of the page',
+        b: 'Split it into forty smaller single-purpose dashboards',
+        c: 'Lead with the few signals that define the service being healthy',
+        e: 'Colour the panels by the severity of what they show',
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Dashboards'],
         explanation: 'Under pressure the useful dashboard answers "is it broken and where" in a few seconds, which ' +
@@ -118,11 +118,11 @@ const serviceOwnerQuestions = [
             'Forty panels is an archive, not an instrument, and the archive is worth keeping somewhere else.'
     },
     {
-        question: 'What is the point of instrumenting a service before it has a problem?',
-        a: 'It satisfies compliance',
-        b: 'It makes the code self-documenting',
+        question: 'Why instrument a service before it has a problem?',
+        a: 'It satisfies a compliance requirement for the service',
+        b: 'It makes the code self-documenting for the next reader',
         c: 'You cannot add instrumentation to an outage that is already happening',
-        e: 'It reduces the need for tests',
+        e: 'It reduces the number of tests the service needs',
         mmr: 200,
         tags: ['Instrumentation & Signal Design', 'Instrumentation'],
         explanation: 'During an incident the only data you have is the data you were already collecting, and shipping ' +
@@ -132,10 +132,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A dashboard you rely on breaks after a routine refactor that changed no behaviour.',
         question: 'What most likely broke it?',
-        a: 'The dashboard was querying a deprecated backend',
-        b: 'The refactor changed a metric name deliberately',
-        c: 'It was keyed on log text, and log statements are edited far more often than people expect',
-        e: 'The dashboard cache was not invalidated',
+        a: 'The dashboard was querying a backend that has been deprecated',
+        b: 'The refactor changed a metric name deliberately without warning',
+        c: 'It keys on log text, and log statements are edited often',
+        e: 'The dashboard query cache was never invalidated afterwards',
         mmr: 200,
         tags: ['Instrumentation & Signal Design', 'Coupling'],
         explanation: 'Between a fifth and nearly half of logging statements change during their lifetime, and the ' +
@@ -144,11 +144,11 @@ const serviceOwnerQuestions = [
             'interface.'
     },
     {
-        question: 'What should a log-processing tool key on if it wants to keep working?',
+        question: 'What should a log-processing tool key on to keep working?',
         a: 'The full message text, which is the most specific',
         b: 'The file and line number that emitted it',
         c: 'A stable identifier the emitting code commits to, rather than the prose',
-        e: 'The severity level, which rarely changes',
+        e: 'The severity level, which changes far less than the text',
         mmr: 200,
         tags: ['Instrumentation & Signal Design', 'Stability'],
         explanation: 'Log statements are edited without consulting whoever consumes them, which is why tools built ' +
@@ -159,10 +159,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'You are asked to turn on tracing for every request in a busy service.',
         question: 'What should you say about the cost?',
-        a: 'It is negligible with a modern agent',
-        b: 'It costs storage but not runtime',
-        c: 'It is measurable in throughput and latency, and depends heavily on configuration',
-        e: 'It only matters for serverless workloads',
+        a: 'It is negligible with any reasonably modern tracing agent',
+        b: 'It costs storage at the backend but not runtime',
+        c: 'It is measurable in throughput and latency, and configuration decides how much',
+        e: 'It only matters for serverless workloads that scale to zero',
         mmr: 200,
         tags: ['Cardinality & Cost', 'Tracing Overhead'],
         explanation: 'Measurements of common tracing frameworks report throughput reductions between roughly 19 and ' +
@@ -171,11 +171,11 @@ const serviceOwnerQuestions = [
             'recording a span.'
     },
     {
-        question: 'What does it mean to give logging a budget rather than a level?',
+        question: 'What is a logging budget, as against a log level?',
         a: 'Capping the money spent on the log vendor each month',
         b: 'Setting the log level per environment instead of globally',
         c: 'Bounding the volume emitted per interval and deciding what fits inside it',
-        e: 'Rotating log files on a fixed schedule',
+        e: 'Rotating log files on a fixed daily schedule',
         mmr: 200,
         tags: ['Cardinality & Cost', 'Budgets'],
         explanation: 'A level is a property of a statement and a budget is a property of the system. Cost-aware ' +
@@ -186,10 +186,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'Your metrics queries slow down as the service grows, though each query looks simple.',
         question: 'What is the most likely cause?',
-        a: 'The queries need better indexes',
-        b: 'The retention window has grown too long',
-        c: 'The number of distinct series has grown, and access time rises with it',
-        e: 'The dashboards are polling too frequently',
+        a: 'The queries need better indexes on the metric names',
+        b: 'The retention window has grown too long to scan',
+        c: 'The number of distinct series has grown, and access time follows',
+        e: 'The dashboards behind them are polling far too frequently',
         mmr: 200,
         tags: ['Cardinality & Cost', 'Series Count'],
         explanation: 'Time-series stores degrade as the count of distinct measurements rises and again on queries ' +
@@ -200,8 +200,8 @@ const serviceOwnerQuestions = [
         setup: 'Your sampler keeps 1% of traces, chosen before anything looks at them.',
         question: 'What is the structural weakness?',
         a: 'One percent is too low a rate for any system',
-        b: 'Random selection is biased toward long traces',
-        c: 'The decision is made before the diagnostic value of the trace is known',
+        b: 'Random selection is biased toward the longer traces',
+        c: 'The decision is made before the value of the trace is known',
         e: 'It cannot preserve the parent-child structure of a trace',
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Sampling'],
@@ -212,10 +212,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A log line has been printing a misleading message for about a year.',
         question: 'What does that suggest about log defects generally?',
-        a: 'They are rare, so this one is unusual',
-        b: 'They are caught quickly once they occur',
-        c: 'They sit unreported for a long time and are then fixed quickly',
-        e: 'They are usually introduced by library upgrades',
+        a: 'They are rare, so this one is genuinely unusual',
+        b: 'They are caught quickly once they start occurring',
+        c: 'They sit unreported for a long time, then get fixed quickly',
+        e: 'They are usually introduced by upgrades to logging libraries',
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Log Defects'],
         explanation: 'A study of log-related issues found a median of around 320 days between a defective logging ' +
@@ -227,7 +227,7 @@ const serviceOwnerQuestions = [
         a: 'Mostly by machine learning models over the trace stream',
         b: 'Mostly by automated root cause tools built into the platform',
         c: 'Mostly by looking at it, supported by statistics over the traces',
-        e: 'Mostly by replaying traces against a test environment',
+        e: 'Mostly by replaying traces against a separate test environment',
         mmr: 200,
         tags: ['Debuggability & Unknown Unknowns', 'Practice'],
         explanation: 'An industrial survey across ten companies running large microservice systems found ' +
@@ -239,9 +239,9 @@ const serviceOwnerQuestions = [
         setup: 'You can either remove three rare slow code paths or add capacity to shorten queues.',
         question: 'Which more often helps the tail?',
         a: 'Removing the slow paths, since they are the cause',
-        b: 'Neither, the tail is set by the network',
-        c: 'Shortening the queues, because most of the tail is waiting rather than executing',
-        e: 'Both equally, they address the same thing',
+        b: 'Neither, because the tail is set by the network',
+        c: 'Shortening the queues, because most of the tail is waiting',
+        e: 'Both equally, since they address the same underlying thing',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'Queueing'],
         explanation: 'Because slow requests block the ones behind them, the bulk of a measured tail is ordinary work ' +
@@ -249,11 +249,11 @@ const serviceOwnerQuestions = [
             'hiccup. The slow paths still deserve fixing, they are just not where the tail mostly comes from.'
     },
     {
-        question: 'Why should you distrust a tail latency number produced by a load test?',
-        a: 'Load tests cannot generate enough traffic',
+        question: 'Why distrust a tail latency number from a load test?',
+        a: 'Load tests cannot generate enough traffic to matter',
         b: 'Tail latency can only be measured in production',
-        c: 'Load tester design and how results are aggregated commonly bias the tail',
-        e: 'Percentiles cannot be computed from sampled data',
+        c: 'Load tester design and result aggregation commonly bias the tail',
+        e: 'Percentiles cannot be computed from sampled request data',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'Measurement'],
         explanation: 'Work on rigorous tail measurement identifies poor load-tester design, statistically inaccurate ' +
@@ -264,9 +264,9 @@ const serviceOwnerQuestions = [
         setup: 'Your objective covers the first page load of a single-page application.',
         question: 'What does it miss?',
         a: 'The time spent on the server rather than the client',
-        b: 'Requests from clients on slow networks',
+        b: 'Requests coming from clients on unusually slow networks',
         c: 'Every interaction after the first, which is most of the session',
-        e: 'Errors, which are counted separately',
+        e: 'Errors, which are always counted under a separate objective',
         mmr: 200,
         tags: ['SLOs & Error Budgets', 'User Experience'],
         explanation: 'A user experiences an interactive application as a series of waits, not one. Studies of ' +
@@ -276,10 +276,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'Two detectors are compared, and the better one is chosen on its detection score.',
         question: 'What has the comparison left out?',
-        a: 'How fast each one runs',
-        b: 'Whether the training data was representative',
+        a: 'How fast each one runs on your own hardware',
+        b: 'Whether the training data was representative of production',
         c: 'How many alerts each produces, which can reverse the ranking',
-        e: 'Whether either was tuned by the vendor',
+        e: 'Whether either was tuned by the vendor beforehand',
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Alert Budget'],
         explanation: 'When detectors are evaluated under a fixed alert budget, meaning the workload a team can ' +
@@ -288,10 +288,10 @@ const serviceOwnerQuestions = [
     },
     {
         question: 'Why can a detector score well and still alert badly?',
-        a: 'Because its threshold is set too low',
-        b: 'Because it was trained on synthetic data',
-        c: 'Because scoring counts individual points while an incident is a continuous event',
-        e: 'Because it cannot handle seasonality',
+        a: 'Because its threshold has been set far too low',
+        b: 'Because it was trained on synthetic rather than real data',
+        c: 'Because scoring counts points while an incident is a continuous event',
+        e: 'Because it cannot handle seasonality in the underlying signal',
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Evaluation'],
         explanation: 'Point-level accuracy does not imply event-level detection: a detector can score well on ' +
@@ -302,10 +302,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A check has a false positive rate of one in a thousand and runs on 500 series every minute.',
         question: 'How many false alerts should you expect?',
-        a: 'About one false alert a day, which is tolerable',
+        a: 'About one false alert a day, which is broadly tolerable',
         b: 'No false alerts, since the rate is negligible',
         c: 'Hundreds a day, because the rate multiplies by everything it runs on',
-        e: 'False alerts only during deploys',
+        e: 'False alerts only while a deploy happens to be running',
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Multiplicity'],
         explanation: 'A false positive rate that reads as negligible accumulates once a detector runs continuously ' +
@@ -316,9 +316,9 @@ const serviceOwnerQuestions = [
         setup: 'Research on clinical decision support finds acceptance of an alert drops sharply as repeats rise.',
         question: 'How much of that transfers to a software paging rota?',
         a: 'All of it, an alert is an alert',
-        b: 'None of it, the settings are unrelated',
+        b: 'None of it, because the two settings are unrelated',
         c: 'It is suggestive, and no equivalent measurement exists for software on-call',
-        e: 'Only the parts about night shifts',
+        e: 'Only the parts about working through the night shift',
         mmr: 200,
         tags: ['Alerting & On-Call Load', 'Evidence Transfer'],
         explanation: 'The measured alert-fatigue findings come from clinical decision support and from security ' +
@@ -329,10 +329,10 @@ const serviceOwnerQuestions = [
     {
         setup: 'A postmortem produces action items, all of them about the exact failure that occurred.',
         question: 'What is the weakness in that set?',
-        a: 'There are too few of them',
-        b: 'They should have been assigned owners',
-        c: 'They are scoped to this incident rather than to the class of failure',
-        e: 'They should have been prioritised by cost',
+        a: 'There are too few of them to prevent recurrence',
+        b: 'They should have been assigned owners and dates',
+        c: 'They are scoped to this incident, not the class of failure',
+        e: 'They should have been prioritised by their expected cost',
         mmr: 200,
         tags: ['Incident Response & Debugging', 'Action Items'],
         explanation: 'An analysis of 359 action items from 75 public incident reports found they mostly target ' +
@@ -340,11 +340,11 @@ const serviceOwnerQuestions = [
             'produced them. Fixing this outage is necessary. Fixing the shape of it is what stops the next one.'
     },
     {
-        question: 'What most often makes a severe incident last longer than it needs to?',
-        a: 'The difficulty of the underlying fault',
-        b: 'The number of engineers involved',
-        c: 'Gaps in how it is detected and mitigated rather than the fault itself',
-        e: 'Waiting for approval to deploy a fix',
+        question: 'What most often makes a severe incident last longer?',
+        a: 'The difficulty of the underlying fault that is being diagnosed',
+        b: 'The number of engineers who get pulled into the response',
+        c: 'Gaps in how it is detected and mitigated, not the fault',
+        e: 'Waiting for approval to deploy the eventual fix',
         mmr: 200,
         tags: ['Incident Response & Debugging', 'Duration'],
         explanation: 'A study of hundreds of high-severity incidents in a large cloud service found the delays sat ' +
@@ -352,11 +352,11 @@ const serviceOwnerQuestions = [
             'fault sets the floor on how long an incident lasts and the process usually sets the actual length.'
     },
     {
-        question: 'What can tracing that requires no code changes still tell you?',
+        question: 'What can tracing without code changes still tell you?',
         a: 'Nothing useful, since it cannot see the application',
-        b: 'Only network throughput and packet loss',
-        c: 'Where time is going between services, which locates many real anomalies',
-        e: 'Everything an instrumented tracer sees, at lower cost',
+        b: 'Only network throughput and the observed rate of packet loss',
+        c: 'Where time goes between services, which locates many real anomalies',
+        e: 'Everything an instrumented tracer sees, at a lower cost',
         mmr: 200,
         tags: ['Incident Response & Debugging', 'Instrumentation Cost'],
         explanation: 'A network-level tracing framework requiring no application changes located over seventy ' +

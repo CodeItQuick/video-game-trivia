@@ -1,10 +1,10 @@
 const onCallDeveloperQuestions = [
     {
         question: 'What is the difference between monitoring and observability?',
-        a: 'They are the same thing',
-        b: 'Observability is monitoring with dashboards',
+        a: 'They are two different names for the same practice',
+        b: 'Observability is monitoring with better dashboards attached to it',
         c: 'Monitoring watches known failure modes, observability asks new questions of the data',
-        e: 'Monitoring is for infrastructure, observability for applications',
+        e: 'Monitoring covers infrastructure while observability covers the application code',
         mmr: 100,
         tags: ['Debuggability & Unknown Unknowns', 'Concepts'],
         explanation: 'Monitoring answers questions you thought of in advance, which is why it is built as alerts on ' +
@@ -14,10 +14,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'A log line reads "Error processing request".',
         question: 'What is missing?',
-        a: 'A severity level',
-        b: 'A timestamp',
+        a: 'A severity level, which the framework should have added',
+        b: 'A timestamp, without which the line cannot be ordered',
         c: 'Which request, which error, and the context to find it again',
-        e: 'The service name',
+        e: 'The service name, so you know where it came from',
         mmr: 100,
         tags: ['Instrumentation & Signal Design', 'Logging'],
         explanation: 'The line tells you something failed and gives you nothing to act on: no identifier to correlate ' +
@@ -26,10 +26,10 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'Why prefer structured logs over free-form strings?',
-        a: 'They are smaller',
+        a: 'They are smaller on disk than free-form text is',
         b: 'They are easier to read on a terminal',
         c: 'Fields can be queried and aggregated without parsing prose',
-        e: 'They cannot contain secrets',
+        e: 'They cannot accidentally contain secrets or personal data',
         mmr: 100,
         tags: ['Instrumentation & Signal Design', 'Structured Logging'],
         explanation: 'A field is something you can filter, group and chart; a sentence is something you regex until ' +
@@ -39,10 +39,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'A dashboard shows average response time of 200 ms and users complain of slowness.',
         question: 'What are you not seeing?',
-        a: 'The error rate',
-        b: 'The request count',
-        c: 'The tail: a small fraction of very slow requests hidden by the mean',
-        e: 'The server\'s clock skew',
+        a: 'The error rate, which a latency chart never shows',
+        b: 'The request count, which explains the average away',
+        c: 'The tail: a few very slow requests hidden by the mean',
+        e: 'The clock skew on the server reporting the metric',
         mmr: 100,
         tags: ['Debuggability & Unknown Unknowns', 'Percentiles'],
         explanation: 'An average is dominated by the common case and says nothing about the worst one, so a 5% tail at ' +
@@ -51,10 +51,10 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'What is a trace?',
-        a: 'A stack trace from an exception',
-        b: 'A log file for one service',
-        c: 'The record of one request as it moves through the services that handled it',
-        e: 'A sampled CPU profile',
+        a: 'A stack trace captured from an exception in one process',
+        b: 'A log file covering one service over a time window',
+        c: 'The record of one request as it crosses several services',
+        e: 'A sampled CPU profile taken while the process ran',
         mmr: 100,
         tags: ['Debuggability & Unknown Unknowns', 'Tracing'],
         explanation: 'A trace follows a single request end to end, made of spans that each record one unit of work ' +
@@ -64,10 +64,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'Your service logs at DEBUG in production and the bill triples.',
         question: 'What is the right response?',
-        a: 'Buy more storage',
-        b: 'Turn off logging',
-        c: 'Log at INFO by default, with a way to raise the level when investigating',
-        e: 'Sample every log line at 1%',
+        a: 'Buy more storage, since the data has real value',
+        b: 'Turn logging off until the cost has been reviewed',
+        c: 'Log at INFO, with a way to raise the level when investigating',
+        e: 'Sample every log line at one percent of volume',
         mmr: 100,
         tags: ['Cardinality & Cost', 'Log Levels'],
         explanation: 'DEBUG exists for when you are looking, and leaving it on all the time pays for volume you never ' +
@@ -76,10 +76,10 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'What does a counter metric measure?',
-        a: 'A value that goes up and down',
-        b: 'The distribution of a value',
+        a: 'A value that goes up and down over time',
+        b: 'The distribution of a value across many samples',
         c: 'A cumulative total that only increases, or resets to zero',
-        e: 'The current number of active items',
+        e: 'The current number of items active right now',
         mmr: 100,
         tags: ['Instrumentation & Signal Design', 'Metrics'],
         explanation: 'A counter only climbs, so what you read off it is a rate: requests per second is the derivative ' +
@@ -89,10 +89,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'An alert fires every night at 02:00 and is always ignored.',
         question: 'What should happen to it?',
-        a: 'Route it to a different team',
-        b: 'Lower its severity',
-        c: 'Fix the cause or delete the alert, because an ignored alert trains people to ignore alerts',
-        e: 'Snooze it nightly',
+        a: 'Route it to a team that will act on it',
+        b: 'Lower its severity so it stops waking anyone up',
+        c: 'Fix the cause or delete it, because an ignored alert trains dismissal',
+        e: 'Snooze it nightly until someone has time to investigate',
         mmr: 100,
         tags: ['Alerting & On-Call Load', 'Alert Fatigue'],
         explanation: 'An alert nobody acts on has negative value: it consumes attention and teaches the on-call to ' +
@@ -102,10 +102,10 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'What is a correlation id for?',
-        a: 'Identifying the user',
-        b: 'Deduplicating log lines',
+        a: 'Identifying which user made the request that failed',
+        b: 'Deduplicating log lines that were written more than once',
         c: 'Joining every log, metric and span belonging to one request across services',
-        e: 'Ordering requests by arrival',
+        e: 'Ordering requests by the time they arrived at the edge',
         mmr: 100,
         tags: ['Instrumentation & Signal Design', 'Correlation'],
         explanation: 'One identifier, generated at the edge and propagated onward, is what lets you pull the whole ' +
@@ -115,10 +115,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'A health check endpoint returns 200 whenever the process is running.',
         question: 'What can it not tell you?',
-        a: 'Whether the process started',
-        b: 'Whether the port is open',
+        a: 'Whether the process started successfully at boot',
+        b: 'Whether the port is open and accepting connections',
         c: 'Whether the service can actually do its job',
-        e: 'Whether the deploy finished',
+        e: 'Whether the most recent deploy actually finished',
         mmr: 100,
         tags: ['Alerting & On-Call Load', 'Health Checks'],
         explanation: 'A liveness check that only proves the process is alive will happily report healthy while every ' +
@@ -129,10 +129,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'Your p99 latency is terrible, but every query you run by hand comes back fast.',
         question: 'What is the likely explanation?',
-        a: 'The p99 figure is being calculated wrongly',
-        b: 'A few rare requests are genuinely very slow',
-        c: 'Ordinary requests are waiting behind slow ones, so the queue makes the tail',
-        e: 'The clock on the metrics host is drifting',
+        a: 'The p99 figure is being calculated on the wrong window',
+        b: 'A few rare requests are genuinely very slow to execute',
+        c: 'Ordinary requests wait behind slow ones, so queueing makes the tail',
+        e: 'The clock on the host reporting the metric is drifting',
         mmr: 100,
         tags: ['SLOs & Error Budgets', 'Queueing'],
         explanation: 'Measured tails are dominated by head-of-line blocking rather than by the rare slow request ' +
@@ -141,11 +141,11 @@ const onCallDeveloperQuestions = [
             'hunting the individual slow request.'
     },
     {
-        question: 'Which usually fails more often, a user-facing service or the infrastructure under it?',
-        a: 'The user-facing service, because it changes more often',
-        b: 'They fail at about the same rate',
+        question: 'Which fails more often, a service or its infrastructure?',
+        a: 'The user-facing service, because it changes far more often',
+        b: 'They fail at about the same rate in practice',
         c: 'The infrastructure, because the service above it is built to tolerate faults',
-        e: 'Neither, failure rates are set by the provider',
+        e: 'Neither, because failure rates are set by the provider',
         mmr: 100,
         tags: ['SLOs & Error Budgets', 'Dependencies'],
         explanation: 'Failure reports collected across web, cloud and gaming services show high-level user-facing ' +
@@ -156,9 +156,9 @@ const onCallDeveloperQuestions = [
     {
         setup: 'A latency-critical service runs at 30% CPU while a batch job next to it runs at 90%.',
         question: 'Why is the first one not packed tighter?',
-        a: 'Its workload cannot be scheduled efficiently',
-        b: 'The batch job has a higher resource priority',
-        c: 'Utilisation and tail latency trade against each other, so headroom buys the tail',
+        a: 'Its workload cannot be scheduled efficiently across cores',
+        b: 'The batch job holds a higher resource priority setting',
+        c: 'Utilisation and tail latency trade off, so headroom buys the tail',
         e: 'It is a licensing constraint rather than a technical one',
         mmr: 100,
         tags: ['SLOs & Error Budgets', 'Utilisation'],
@@ -168,10 +168,11 @@ const onCallDeveloperQuestions = [
             'is bought with.'
     },
     {
-        question: 'Why is "the page finished loading" a weak measure of how fast a site feels?',
-        a: 'It is difficult to measure in a browser',
+        setup: 'A team measures site speed by when the page finishes loading.',
+        question: 'Why is that a weak measure of perceived speed?',
+        a: 'It is difficult to measure reliably in a browser',
         b: 'It varies too much between browsers to compare',
-        c: 'It is easy to collect and known to correlate poorly with what the user experiences',
+        c: 'It is easy to collect and correlates poorly with perceived speed',
         e: 'It cannot be collected without slowing the page down',
         mmr: 100,
         tags: ['SLOs & Error Budgets', 'User Experience'],
@@ -209,10 +210,10 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'What is a runbook for?',
-        a: 'Recording what happened after an incident is over',
-        b: 'Proving to auditors that a process exists',
-        c: 'Carrying the steps a responder would otherwise have to work out under pressure',
-        e: 'Replacing the need for an on-call rota',
+        a: 'Recording what happened once the incident is fully over',
+        b: 'Proving to auditors that a documented process exists',
+        c: 'Carrying the steps a responder would otherwise derive under pressure',
+        e: 'Replacing the need for an on-call rota entirely',
         mmr: 100,
         tags: ['Incident Response & Debugging', 'Runbooks'],
         explanation: 'A study of over four thousand troubleshooting guides found they are widely used and measurably ' +
@@ -222,9 +223,9 @@ const onCallDeveloperQuestions = [
     {
         setup: 'The incident template asks you to record the root cause.',
         question: 'What is wrong with the question as asked?',
-        a: 'Nothing, every incident has one cause',
+        a: 'Nothing, because every incident has one true cause',
         b: 'It should ask for the person responsible instead',
-        c: 'Incidents usually have several contributing factors, and picking one loses the rest',
+        c: 'Incidents have several contributing factors, and picking one loses the rest',
         e: 'Root cause can only be found by an external reviewer',
         mmr: 100,
         tags: ['Incident Response & Debugging', 'Contributing Factors'],
@@ -233,11 +234,12 @@ const onCallDeveloperQuestions = [
             'useful output is the set of contributing factors, because that is the set you can act on.'
     },
     {
-        question: 'Why is "read the logs" a weak plan for the first ten minutes of an outage?',
-        a: 'Logs are usually unavailable during an outage',
-        b: 'Logs are less trustworthy than metrics',
-        c: 'Reading logs and traces by hand is slow and error-prone under time pressure',
-        e: 'Logs only help after the incident is resolved',
+        setup: 'An outage starts and the plan is to go and read the logs.',
+        question: 'Why is that a weak first ten minutes?',
+        a: 'Logs are usually unavailable while the outage is ongoing',
+        b: 'Logs are less trustworthy than metrics during an incident',
+        c: 'Reading logs by hand is slow and error-prone under pressure',
+        e: 'Logs only help after the incident has been resolved',
         mmr: 100,
         tags: ['Incident Response & Debugging', 'Triage'],
         explanation: 'Manual investigation of logs and traces is repeatedly described in the incident-management ' +
@@ -249,9 +251,9 @@ const onCallDeveloperQuestions = [
         setup: 'A release broke production and the application code in it is provably correct.',
         question: 'Where should you look next?',
         a: 'At the previous release, which must have been faulty',
-        b: 'At hardware faults in the deployment target',
-        c: 'At configuration, which is a leading cause of failure in its own right',
-        e: 'At the tests, which must have been skipped',
+        b: 'At hardware faults in the deployment target itself',
+        c: 'At configuration, which is a leading cause of failure itself',
+        e: 'At the tests, which must have been skipped somehow',
         mmr: 100,
         tags: ['Incident Response & Debugging', 'Misconfiguration'],
         explanation: 'An empirical study of 772 real misconfiguration issues classifies their causes as constraint ' +
@@ -261,10 +263,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'An alert fires every Monday at 09:00 and is always dismissed.',
         question: 'What is the problem with the threshold?',
-        a: 'It is set too high for the weekend',
-        b: 'It is checking the wrong metric entirely',
-        c: 'It is static, so it cannot tell a normal weekly pattern from a problem',
-        e: 'It is evaluated too frequently',
+        a: 'It is set too high for the weekend traffic',
+        b: 'It is checking the wrong metric for this service',
+        c: 'It is static, so a normal weekly pattern looks like a problem',
+        e: 'It is evaluated far too frequently to be stable',
         mmr: 100,
         tags: ['Alerting & On-Call Load', 'Seasonality'],
         explanation: 'A production support team that replaced static thresholds with simple, interpretable rules ' +
@@ -275,10 +277,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'Your team routinely dismisses about half the pages it receives.',
         question: 'What does that dismissal rate tell you?',
-        a: 'The team needs training on the alerts',
-        b: 'The rota is understaffed for the volume',
-        c: 'The alerts are being tuned by being ignored, which is the failure mode itself',
-        e: 'Nothing, some noise is unavoidable',
+        a: 'The team needs more training on how alerts work',
+        b: 'The rota is understaffed for the volume it receives',
+        c: 'The alerts are being tuned by being ignored, which is the failure',
+        e: 'Nothing, because some amount of alert noise is unavoidable',
         mmr: 100,
         tags: ['Alerting & On-Call Load', 'Alert Fatigue'],
         explanation: 'Reviews of alert fatigue describe it as a continuum rather than a switch, driven by the design ' +
@@ -287,9 +289,9 @@ const onCallDeveloperQuestions = [
     },
     {
         question: 'Which anomaly detection algorithm should you reach for first?',
-        a: 'The most recently published one',
+        a: 'The most recently published one with a strong benchmark',
         b: 'A neural network, which handles any shape of data',
-        c: 'None by default, because which one wins depends on the data and the threshold',
+        c: 'None by default, because the winner depends on your data',
         e: 'A simple standard deviation rule, which is always sufficient',
         mmr: 100,
         tags: ['Alerting & On-Call Load', 'Detection'],
@@ -300,10 +302,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'Your logging bill doubled after a release and nothing obvious changed.',
         question: 'Where do you look first?',
-        a: 'At the total number of services emitting logs',
-        b: 'At the retention setting on the log store',
+        a: 'At the total number of services now emitting logs',
+        b: 'At the retention setting configured on the log store',
         c: 'At which few log statements are producing most of the volume',
-        e: 'At the compression settings of the log pipeline',
+        e: 'At the compression settings used by the log pipeline',
         mmr: 100,
         tags: ['Cardinality & Cost', 'Log Hotspots'],
         explanation: 'Logging cost concentrates in a small number of statements, called log hotspots. One industrial ' +
@@ -314,7 +316,7 @@ const onCallDeveloperQuestions = [
         question: 'How long should you keep application logs?',
         a: 'As long as storage allows, since you cannot know what you will need',
         b: 'Exactly as long as the compliance rule requires, and no longer',
-        c: 'About as long as they are actually read, which is far shorter than most defaults',
+        c: 'About as long as they are read, far shorter than most defaults',
         e: 'Long enough to cover a full release cycle, whatever that is',
         mmr: 100,
         tags: ['Cardinality & Cost', 'Retention'],
@@ -324,11 +326,11 @@ const onCallDeveloperQuestions = [
             'usually applies to a subset.'
     },
     {
-        question: 'Why do monitoring systems keep recent data at full resolution and thin out older data?',
-        a: 'Older data is less accurate',
-        b: 'Query engines cannot index old data efficiently',
+        question: 'Why is older monitoring data kept at lower resolution?',
+        a: 'Older data is measurably less accurate than recent data',
+        b: 'Query engines cannot index older data efficiently enough',
         c: 'Recent points are worth much more for diagnosing a live problem',
-        e: 'It is required for data protection compliance',
+        e: 'It is required by data protection compliance rules',
         mmr: 100,
         tags: ['Cardinality & Cost', 'Resolution'],
         explanation: 'The design of production monitoring stores rests on an observation about how they are used: ' +
@@ -339,8 +341,8 @@ const onCallDeveloperQuestions = [
     {
         setup: 'Two files in the same service log at completely different levels of detail.',
         question: 'What does that most likely reflect?',
-        a: 'One file is more important than the other',
-        b: 'A deliberate performance optimisation',
+        a: 'One file is simply more important than the other',
+        b: 'A deliberate performance optimisation in the hot path',
         c: 'Different authors applying different criteria, because there is no shared convention',
         e: 'A logging library upgrade applied to only one file',
         mmr: 100,
@@ -353,10 +355,10 @@ const onCallDeveloperQuestions = [
     {
         setup: 'You run the same benchmark twice and the slowest results differ by a factor of ten.',
         question: 'What should you conclude?',
-        a: 'One of the runs was invalid',
-        b: 'The benchmark is measuring the wrong thing',
+        a: 'One of the two runs must have been invalid',
+        b: 'The benchmark is measuring the wrong thing entirely here',
         c: 'Tail measurements are unstable, so one run cannot establish a tail',
-        e: 'The machine needs to be restarted between runs',
+        e: 'The machine needs to be restarted between the runs',
         mmr: 100,
         tags: ['Debuggability & Unknown Unknowns', 'Measurement'],
         explanation: 'A study of 586 Java microbenchmarks found that 38 percent had a 99th-percentile time more ' +

@@ -1,10 +1,11 @@
 const principalSreQuestions = [
     {
-        question: 'What does it mean to say observability is a property of the system, not of the tooling?',
-        a: 'Tools do not matter',
-        b: 'Only open-source tools qualify',
-        c: 'It is how much you can infer about internal state from output, which the code decides',
-        e: 'It is measured by dashboard count',
+        setup: 'Observability is often called a property of the system, not of the tooling.',
+        question: 'What does that claim actually mean?',
+        a: 'Tools do not matter to it in any way',
+        b: 'Only open-source tooling qualifies a system as observable',
+        c: 'It is what you can infer about internal state from output',
+        e: 'It is measured by the number of dashboards built',
         mmr: 400,
         tags: ['Debuggability & Unknown Unknowns', 'Concepts'],
         explanation: 'The term comes from control theory: a system is observable when its internal state can be ' +
@@ -14,10 +15,10 @@ const principalSreQuestions = [
     {
         setup: 'A team proposes a 99.99% availability objective for an internal service.',
         question: 'What is the first thing to establish?',
-        a: 'Whether the platform can measure it',
-        b: 'Whether competitors offer it',
-        c: 'What a lower number would actually cost anyone, and whether dependencies can support it',
-        e: 'How many nines the database offers',
+        a: 'Whether the observability platform can even measure it accurately',
+        b: 'Whether comparable competitors are offering the same number',
+        c: 'What a lower number would cost, and whether dependencies allow it',
+        e: 'How many nines the underlying database itself already offers',
         mmr: 400,
         tags: ['SLOs & Error Budgets', 'Objective Setting'],
         explanation: 'Four nines is 52 minutes a year and a large step up in architecture and on-call load, so it has ' +
@@ -26,10 +27,10 @@ const principalSreQuestions = [
     },
     {
         question: 'Why can adding a health check make an outage worse?',
-        a: 'It consumes bandwidth',
-        b: 'It cannot be authenticated',
+        a: 'It consumes bandwidth that the service itself actually needs',
+        b: 'It cannot be authenticated the way other endpoints are',
         c: 'A dependency check can mark every healthy instance unhealthy at once',
-        e: 'It duplicates the metrics endpoint',
+        e: 'It duplicates what the metrics endpoint is already reporting',
         mmr: 400,
         tags: ['Alerting & On-Call Load', 'Health Checks'],
         explanation: 'If readiness depends on a shared backend, a blip in that backend fails the check everywhere ' +
@@ -40,10 +41,10 @@ const principalSreQuestions = [
     {
         setup: 'Your telemetry bill is now a material fraction of infrastructure spend.',
         question: 'What is the disciplined way to cut it?',
-        a: 'Halve retention everywhere',
-        b: 'Sample everything uniformly',
-        c: 'Find what nobody queries, and cut by signal and by question rather than across the board',
-        e: 'Move to a cheaper vendor',
+        a: 'Halve the retention window on every signal you keep',
+        b: 'Sample everything uniformly at one single fixed rate',
+        c: 'Find what nobody queries, and cut by signal rather than uniformly',
+        e: 'Move the whole telemetry pipeline to a cheaper vendor',
         mmr: 400,
         tags: ['Cardinality & Cost', 'Telemetry Spend'],
         explanation: 'Telemetry value is wildly uneven — a few series answer most questions and a long tail answers ' +
@@ -53,10 +54,10 @@ const principalSreQuestions = [
     },
     {
         question: 'What failure does chaos engineering address that testing does not?',
-        a: 'Bugs in business logic',
-        b: 'Slow queries',
-        c: 'Assumptions about how the system behaves when a dependency degrades, which tests encode rather than check',
-        e: 'Regressions between releases',
+        a: 'Bugs in the business logic of the service itself',
+        b: 'Slow queries running against the primary datastore behind it',
+        c: 'Assumptions about a degrading dependency, which tests encode rather than check',
+        e: 'Regressions introduced between one release and the next one',
         mmr: 400,
         tags: ['Incident Response & Debugging', 'Chaos Engineering'],
         explanation: 'Tests verify the behaviour you designed, using mocks that behave as you believe dependencies ' +
@@ -67,10 +68,10 @@ const principalSreQuestions = [
     {
         setup: 'An incident review produces fifteen action items and three are done a year later.',
         question: 'What does that tell you?',
-        a: 'The incident was not serious',
-        b: 'The team is under-resourced',
-        c: 'The review is producing a wish list rather than prioritised, owned work',
-        e: 'Action items should not be tracked',
+        a: 'The incident was not serious enough to warrant them',
+        b: 'The team is under-resourced for the follow-up work',
+        c: 'The review produces a wish list rather than owned, prioritised work',
+        e: 'Action items should not be tracked after a review',
         mmr: 400,
         tags: ['Incident Response & Debugging', 'Action Items'],
         explanation: 'Fifteen unowned items is a way of feeling thorough without changing anything, and the pattern ' +
@@ -78,11 +79,11 @@ const principalSreQuestions = [
             'fifteen without, and the completion rate is itself a metric worth watching.'
     },
     {
-        question: 'When is a dashboard the wrong artefact for an operational concern?',
-        a: 'When the data is high cardinality',
-        b: 'When more than one team is involved',
-        c: 'When the condition is known and actionable, in which case it should page or self-heal',
-        e: 'When the metric is a histogram',
+        question: 'When is a dashboard the wrong artefact for a concern?',
+        a: 'When the data behind it is high cardinality',
+        b: 'When more than one team is involved in responding',
+        c: 'When the condition is known and actionable, so it should page',
+        e: 'When the metric behind it is a histogram',
         mmr: 400,
         tags: ['Alerting & On-Call Load', 'Dashboards'],
         explanation: 'A dashboard requires a human to be looking, so relying on one for a known, harmful, actionable ' +
@@ -92,10 +93,10 @@ const principalSreQuestions = [
     {
         setup: 'A service emits a trace span per database call and traces now cost more than the database.',
         question: 'What is the structural answer?',
-        a: 'Stop tracing the database',
-        b: 'Reduce the retention to one day',
-        c: 'Sample by trace with the interesting ones kept, and aggregate the routine calls into metrics',
-        e: 'Merge the spans into one',
+        a: 'Stop tracing calls made to the database altogether',
+        b: 'Reduce the trace retention window down to one day',
+        c: 'Keep the interesting traces, and aggregate the routine calls into metrics',
+        e: 'Merge all of the database spans into a single span',
         mmr: 400,
         tags: ['Cardinality & Cost', 'Trace Cost'],
         explanation: 'Most spans describe requests that were fine and will never be read, so keeping every one buys ' +
@@ -104,11 +105,11 @@ const principalSreQuestions = [
             'aggregate question better.'
     },
     {
-        question: 'What is the danger in an SLO that is always comfortably met?',
-        a: 'It wastes measurement effort',
-        b: 'Customers will demand more',
-        c: 'It exerts no pressure, so it neither guides trade-offs nor detects erosion',
-        e: 'It cannot be renegotiated',
+        question: 'What is the danger in an always comfortably met SLO?',
+        a: 'It wastes the effort spent measuring it at all',
+        b: 'Customers will notice and demand a tighter number',
+        c: 'It exerts no pressure, so it guides nothing and detects nothing',
+        e: 'It cannot be renegotiated once it has been published',
         mmr: 400,
         tags: ['SLOs & Error Budgets', 'Budget Slack'],
         explanation: 'An objective that never binds is a number on a page: it authorises nothing, blocks nothing, and ' +
@@ -119,10 +120,10 @@ const principalSreQuestions = [
     {
         setup: 'Two teams disagree on whether an incident counts against the SLO.',
         question: 'What does the disagreement usually reveal?',
-        a: 'One team is wrong about the data',
-        b: 'The measurement window is too short',
+        a: 'One of the two teams is wrong about the data',
+        b: 'The measurement window is too short to settle it',
         c: 'The SLI was never defined precisely enough to settle the question',
-        e: 'The objective is too strict',
+        e: 'The objective is too strict for the service involved',
         mmr: 400,
         tags: ['SLOs & Error Budgets', 'Organisation'],
         explanation: 'Arguments about whether something counts are almost always arguments about definitions that ' +
@@ -132,10 +133,10 @@ const principalSreQuestions = [
     },
     {
         question: 'Which logging question does the research base answer least well?',
-        a: 'Where in the code to place a statement',
-        b: 'What variables a statement should carry',
+        a: 'Where in the code to place a logging statement',
+        b: 'What variables a logging statement ought to carry with it',
         c: 'Why to log at all, and whether the logging is any good',
-        e: 'How to parse logs once they are collected',
+        e: 'How to parse the logs once they have been collected',
         mmr: 400,
         tags: ['Instrumentation & Signal Design', 'Evidence Gaps'],
         explanation: 'A mapping study of the logging literature organises it as why, where, what and how well, and ' +
@@ -146,10 +147,10 @@ const principalSreQuestions = [
     {
         setup: 'Practitioners ask questions about logging that the research literature does not address.',
         question: 'What does that gap consist of?',
-        a: 'Advanced statistical analysis of log data',
-        b: 'Techniques for generating log statements automatically',
+        a: 'Advanced statistical analysis of the collected log data',
+        b: 'Techniques for generating log statements automatically from code',
         c: 'Configuration, dependencies and handling log files in practice',
-        e: 'Formal semantics for log severity levels',
+        e: 'Formal semantics for what each severity level means',
         mmr: 400,
         tags: ['Instrumentation & Signal Design', 'Research Gap'],
         explanation: 'A review pairing 204 papers with more than twenty thousand practitioner questions found the ' +
@@ -161,9 +162,9 @@ const principalSreQuestions = [
         setup: 'Engineers say observability is urgent and leadership treats it as discretionary.',
         question: 'How should you read that disagreement?',
         a: 'As a communication failure to be fixed with a better pitch',
-        b: 'As evidence the engineers are overstating the need',
-        c: 'As a documented pattern, reported by practitioners as a barrier in its own right',
-        e: 'As a budgeting artefact with no operational consequence',
+        b: 'As evidence that the engineers are overstating the need',
+        c: 'As a documented pattern, reported by practitioners as a real barrier',
+        e: 'As a budgeting artefact with no real operational consequence',
         mmr: 400,
         tags: ['Instrumentation & Signal Design', 'Organisation'],
         explanation: 'Interview studies of observability in distributed systems record exactly this discrepancy in ' +
@@ -172,8 +173,8 @@ const principalSreQuestions = [
             'automated. It is a recurring condition rather than a local one.'
     },
     {
-        question: 'What is the alternative to deciding observability configuration on professional intuition?',
-        a: 'Adopting whatever the platform vendor recommends',
+        question: 'What replaces professional intuition in observability configuration?',
+        a: 'Adopting whatever the observability platform vendor recommends',
         b: 'Copying the configuration of a comparable service',
         c: 'Running experiments that inject faults and compare configurations',
         e: 'Deriving it formally from the service architecture',
@@ -185,11 +186,11 @@ const principalSreQuestions = [
             'choice an experiment rather than an opinion.'
     },
     {
-        question: 'Why should you be cautious about published claims for log analysis techniques?',
+        question: 'Why be cautious about published log analysis claims?',
         a: 'They are usually evaluated on proprietary data',
-        b: 'They rarely report runtime cost',
+        b: 'They rarely report the runtime cost of the technique',
         c: 'They are rarely evaluated in an operational context resembling yours',
-        e: 'They are usually superseded within a year',
+        e: 'They are usually superseded within a year or two',
         mmr: 400,
         tags: ['Instrumentation & Signal Design', 'Transfer'],
         explanation: 'A mapping study across machine learning, software engineering and systems venues found few ' +
@@ -199,10 +200,10 @@ const principalSreQuestions = [
     },
     {
         question: 'Why does no single compression algorithm win on monitoring data?',
-        a: 'Because monitoring data is effectively random',
-        b: 'Because ingest rates differ too much between systems',
-        c: 'Because the statistical shape varies per block, so per-block selection beats any fixed choice',
-        e: 'Because lossless compression has reached its theoretical limit',
+        a: 'Because monitoring data is effectively random at the byte level',
+        b: 'Because ingest rates differ too much between monitoring systems',
+        c: 'Because the shape varies per block, so per-block selection wins',
+        e: 'Because lossless compression has already reached its theoretical limit',
         mmr: 400,
         tags: ['Cardinality & Cost', 'Adaptive Encoding'],
         explanation: 'Application monitoring data is far more repetitive than the finance and meteorology datasets ' +
@@ -212,10 +213,10 @@ const principalSreQuestions = [
     },
     {
         question: 'What bounds how often it is worth sampling a metric?',
-        a: 'The resolution the dashboard renders at',
+        a: 'The resolution the dashboard is able to render at',
         b: 'The retention policy of the metrics store',
         c: 'The rate at which the underlying signal actually changes',
-        e: 'The scrape interval the agent supports',
+        e: 'The shortest scrape interval the collection agent supports',
         mmr: 400,
         tags: ['Cardinality & Cost', 'Sampling Rate'],
         explanation: 'Treating monitored signals as sampled time series lets sampling theory say when a collection ' +
@@ -226,9 +227,9 @@ const principalSreQuestions = [
     {
         setup: 'A duplicate log message appears in five places and each one is inside copied code.',
         question: 'What does that pattern indicate?',
-        a: 'A logging library that encourages duplication',
+        a: 'A logging library that quietly encourages this duplication',
         b: 'A team convention to log at every layer',
-        c: 'That log smells travel with code clones, including clones too small to detect',
+        c: 'That log smells travel with clones, including undetectably small ones',
         e: 'That the logging was added by automated tooling',
         mmr: 400,
         tags: ['Debuggability & Unknown Unknowns', 'Duplication'],
@@ -239,10 +240,10 @@ const principalSreQuestions = [
     },
     {
         question: 'What does span-level sampling buy over deciding per trace?',
-        a: 'Lower runtime overhead in the agent',
-        b: 'Simpler configuration for the operator',
-        c: 'Most of the storage saving while keeping the faulty spans and the trace structure',
-        e: 'The ability to sample without a central collector',
+        a: 'Lower runtime overhead inside the tracing agent itself',
+        b: 'Simpler configuration for the operator to have to reason about',
+        c: 'Most of the saving while keeping faulty spans and trace structure',
+        e: 'The ability to sample without running a central collector',
         mmr: 400,
         tags: ['Debuggability & Unknown Unknowns', 'Span Sampling'],
         explanation: 'Sampling at the span level while preserving trace structure cut stored volume by around 81 ' +
@@ -253,7 +254,7 @@ const principalSreQuestions = [
     {
         setup: 'You introduce tracing and visualisation into a team with established debugging habits.',
         question: 'What happens to the practices they already had?',
-        a: 'The old practices become obsolete',
+        a: 'The old debugging practices become obsolete straight away',
         b: 'Debugging time is unchanged until the habits change',
         c: 'The existing practice measurably improves rather than being replaced',
         e: 'Adoption fails unless the old tooling is removed',
@@ -265,11 +266,11 @@ const principalSreQuestions = [
             'rather than substituting for it.'
     },
     {
-        question: 'What follows from operators caring about aggregates rather than individual data points?',
-        a: 'Individual points can be discarded at collection',
-        b: 'Averages are sufficient for operational work',
+        question: 'What follows from operators caring about aggregates, not points?',
+        a: 'Individual points can be discarded at collection time',
+        b: 'Averages are sufficient for almost all operational work',
         c: 'A store can trade small write-path losses for staying available',
-        e: 'Percentiles cannot be computed reliably',
+        e: 'Percentiles cannot be computed reliably from the stored data',
         mmr: 400,
         tags: ['Debuggability & Unknown Unknowns', 'Design Consequences'],
         explanation: 'One production monitoring store was designed on the observation that users emphasise ' +
@@ -305,11 +306,11 @@ const principalSreQuestions = [
             'usually not recoverable.'
     },
     {
-        question: 'What is the state of alert fatigue as something you could measure?',
+        question: 'How well can alert fatigue actually be measured?',
         a: 'It has an agreed definition and a standard instrument',
         b: 'It is measured by acknowledgement latency in most tools',
         c: 'It is poorly operationalised, with reviews finding no consistent definition',
-        e: 'It can only be measured by self-report',
+        e: 'It can only be measured by asking people directly',
         mmr: 400,
         tags: ['Alerting & On-Call Load', 'Measurement'],
         explanation: 'A systematic review of systematic reviews found only one article giving an operational ' +
@@ -321,9 +322,9 @@ const principalSreQuestions = [
         setup: 'You want evidence that alert volume degrades human response, in a setting close to on-call.',
         question: 'Where does the closest evidence come from?',
         a: 'Studies of software engineers on paging rotas',
-        b: 'Studies of air traffic control',
+        b: 'Studies of air traffic control and similar rooms',
         c: 'Security operations centres, and clinical decision support',
-        e: 'No comparable setting has been studied',
+        e: 'No comparable setting has ever been studied properly',
         mmr: 400,
         tags: ['Alerting & On-Call Load', 'Evidence Base'],
         explanation: 'Alert fatigue is documented as a cause of missed critical signals and analyst burnout in ' +
@@ -334,9 +335,9 @@ const principalSreQuestions = [
     {
         setup: 'A proposal argues that a dashboard of individual engineer activity will raise delivery performance.',
         question: 'What does the evidence say?',
-        a: 'It supports the proposal for co-located teams',
+        a: 'It supports the proposal for co-located teams at least',
         b: 'It is silent, so the proposal is untestable',
-        c: 'A meta-analysis found no performance benefit and an association with higher stress',
+        c: 'A meta-analysis found no performance benefit and higher stress',
         e: 'It supports the proposal only where metrics are self-selected',
         mmr: 400,
         tags: ['Alerting & On-Call Load', 'Monitoring People'],
@@ -346,11 +347,11 @@ const principalSreQuestions = [
             'is about monitoring people, and it says nothing about monitoring a service.'
     },
     {
-        question: 'What does a postmortem teach you about reliability that a trace cannot?',
-        a: 'The precise sequence of the failure',
+        question: 'What does a postmortem teach that a trace cannot?',
+        a: 'The precise sequence in which the whole failure unfolded',
         b: 'The cost of the outage to the business',
-        c: 'What the people involved could see, decide and do at the time',
-        e: 'Which component was ultimately at fault',
+        c: 'What the people involved could see and decide at the time',
+        e: 'Which component was ultimately at fault for the outage',
         mmr: 400,
         tags: ['Incident Response & Debugging', 'Human Factors'],
         explanation: 'A qualitative analysis of 89 failures across 70 incident reports found that what is learned ' +
@@ -361,10 +362,10 @@ const principalSreQuestions = [
     {
         setup: 'A senior engineer justifies a practice by saying it has always worked on their teams.',
         question: 'What is the specific weakness in that reasoning?',
-        a: 'Individual experience is always unreliable',
+        a: 'Individual experience is always unreliable as evidence',
         b: 'The practice may have been superseded by tooling',
-        c: 'Effects that hold in one project often vanish in the next release',
-        e: 'They are likely misremembering the outcome',
+        c: 'Effects holding in one project often vanish in the next',
+        e: 'They are probably misremembering how it actually turned out',
         mmr: 400,
         tags: ['Incident Response & Debugging', 'Belief Formation'],
         explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
