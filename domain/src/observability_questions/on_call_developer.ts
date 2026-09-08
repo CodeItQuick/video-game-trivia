@@ -599,6 +599,241 @@ const onCallDeveloperQuestions = [
         explanation: 'An analysis of 89 failures across 70 incident reports found that what is recorded about the ' +
             'role of people, as designers, operators and responders, is a substantial part of what gets learned ' +
             'about reliability. Blameless means not assigning fault, not omitting the human half of the system.'
+    },
+    {
+        setup: 'Two developers on one team log at completely different levels of detail.',
+        question: 'How common is that?',
+        a: 'Rare, since most teams agree a logging standard',
+        b: 'Rare, because code review would normally catch it',
+        c: 'Common, both between projects and inside one',
+        e: 'Common only where the team has grown quickly',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Variation'],
+        explanation: 'Measurements across 28 open-source projects found logging density and level applied ' +
+            'inconsistently between projects and within a single one. What the same studies found consistent is ' +
+            'the choice of which context to log, so the disagreement is about volume rather than about what ' +
+            'matters.'
+    },
+    {
+        setup: 'A session token is found in a log line that shipped a month ago.',
+        question: 'What has to happen to that token?',
+        a: 'Nothing, if the log store is access controlled',
+        b: 'It should be redacted from the stored log lines',
+        c: 'It must be treated as disclosed and rotated',
+        e: 'It should be rotated only if the logs left the network',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Sensitive Data'],
+        explanation: 'Exposing sensitive information is one of the costs developers themselves name for logging. A ' +
+            'log line has broad read access, months of retention and usually an external aggregator, so a secret ' +
+            'written there has been distributed. Redacting the stored copy does not recall the copies already ' +
+            'shipped.'
+    },
+    {
+        question: 'Who should own observability for a service?',
+        a: 'The platform team, which provides the tooling',
+        b: 'Whoever is carrying the pager this week',
+        c: 'It needs a named owner, not just better tools',
+        e: 'Nobody, since every engineer contributes to it',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Ownership'],
+        explanation: 'Interviews with software professionals about observability of distributed systems surfaced a ' +
+            'strong need for an organisational concept, meaning strategy, roles and responsibilities, alongside the ' +
+            'technical challenges. Tooling without an owner is how a service ends up instrumented in three ' +
+            'incompatible ways.'
+    },
+    {
+        setup: 'Enabling tracing on a busy service drops its throughput noticeably.',
+        question: 'Is that expected?',
+        a: 'No, modern tracing agents are effectively free',
+        b: 'No, unless the sampling rate was set very high',
+        c: 'Yes, the reported range runs from modest to severe',
+        e: 'Yes, but only on serverless or short-lived workloads',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Tracing Overhead'],
+        explanation: 'Measurements of common tracing frameworks report throughput falling by anywhere from about 19 ' +
+            'to 80 percent, and latency rising up to about 175 percent, depending on the application and how it is ' +
+            'configured. The spread is wide enough that a number from someone else tells you very little.'
+    },
+    {
+        setup: 'A monitoring system keeps one-second data for a day and one-minute data for a year.',
+        question: 'What is that design assuming?',
+        a: 'That old data is less accurate than recent data',
+        b: 'That storage costs fall over time for older data',
+        c: 'That recent points matter far more when something breaks',
+        e: 'That queries over old data are always aggregated',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Resolution'],
+        explanation: 'Production monitoring stores are designed on the observation that operators care about ' +
+            'aggregate behaviour rather than individual points, and that recent points are worth far more when ' +
+            'diagnosing something happening now. Downsampling old data is a judgement about value, not about ' +
+            'accuracy.'
+    },
+    {
+        setup: 'A team adds hundreds of new metrics and their dashboards slow to a crawl.',
+        question: 'What is the likely cause of the slowdown?',
+        a: 'The dashboards are querying too long a window',
+        b: 'The storage backend has run out of disk space',
+        c: 'The count of distinct series has outgrown the store',
+        e: 'The scrape interval was set too aggressively',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Series Count'],
+        explanation: 'Time-series systems degrade as the number of distinct metrics becomes massive, and again on ' +
+            'queries that span many metrics at once. It is a read-path constraint rather than a storage one, which ' +
+            'is why adding capacity often fails to help.'
+    },
+    {
+        setup: 'A log message has been printing the wrong field name for months.',
+        question: 'Why did nobody report it sooner?',
+        a: 'Log defects are usually caught by automated checks',
+        b: 'The message was probably filtered out downstream',
+        c: 'Nobody reads a log line until something goes wrong',
+        e: 'Log defects are usually reported and left unfixed',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Log Defects'],
+        explanation: 'A study of log-related issues found a median of around 320 days between a defective statement ' +
+            'appearing and being reported, then about five days from report to fix. The delay is in noticing, not ' +
+            'in repairing, because nobody is looking at the logs while things are working.'
+    },
+    {
+        setup: 'Your tracing keeps one trace in a hundred, chosen at random.',
+        question: 'What will you struggle to find?',
+        a: 'The typical shape of a successful request',
+        b: 'The overall throughput of the service',
+        c: 'The rare traces that explain an unusual failure',
+        e: 'The average latency across the whole service',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Sampling'],
+        explanation: 'Traces follow a long-tailed distribution, so uniform sampling keeps plenty of the common case ' +
+            'and drops the minority that matter. That is why uniform sampling is described as failing to preserve ' +
+            'observability: it is representative of volume and unrepresentative of interest.'
+    },
+    {
+        question: 'How do engineers usually work through trace data?',
+        a: 'By running machine learning models across the traces',
+        b: 'By exporting them into a general purpose database',
+        c: 'By looking at them, helped by summary statistics',
+        e: 'By replaying them against a staging environment',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Practice'],
+        explanation: 'A survey of ten companies operating large microservice systems found visualisation and ' +
+            'statistic-based metrics to be the common means of trace analysis, with machine learning and data ' +
+            'mining seldom used. The advanced techniques exist in the literature more than in the operations room.'
+    },
+    {
+        setup: 'Someone proposes promising a two millisecond response time at the 99th percentile.',
+        question: 'What does published practice suggest?',
+        a: 'That the number is normal for a modern service',
+        b: 'That percentile promises are rarely published at all',
+        c: 'That almost nobody promises single-digit milliseconds',
+        e: 'That the promise is fine if the service is internal',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Objective Setting'],
+        explanation: 'A study mining 75 real published objectives found very few promising response times below ten ' +
+            'milliseconds at the 90th percentile or above. It is not impossible, and it is unusual enough that the ' +
+            'evidence has to come from your own system rather than from what sounds ambitious.'
+    },
+    {
+        question: 'Why do latency-sensitive services run with spare capacity?',
+        a: 'To absorb traffic spikes without adding instances',
+        b: 'To leave room for the monitoring agents to run',
+        c: 'Because queueing delay grows sharply near saturation',
+        e: 'Because autoscaling needs headroom to react in time',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Utilisation'],
+        explanation: 'Strict tail-latency requirements measurably limit how densely a fleet can be packed, which is ' +
+            'why latency-critical workloads are provisioned unlike throughput ones. The headroom is not slack, it ' +
+            'is what the tail objective is bought with.'
+    },
+    {
+        setup: 'A user loads your application once and then clicks through it for ten minutes.',
+        question: 'What does a page-load objective cover?',
+        a: 'The whole session, since load time predicts the rest',
+        b: 'The slowest interaction in the session',
+        c: 'The first moment, and nothing after it',
+        e: 'Everything except requests served from cache',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'User Experience'],
+        explanation: 'Studies of interactive applications find the experience is a series of waits rather than one, ' +
+            'and that perceived quality tracks that series rather than the first load. An objective on page load ' +
+            'can be comfortably met by an application that feels slow for the following ten minutes.'
+    },
+    {
+        setup: 'The same alert reaches you four times in an hour for one ongoing problem.',
+        question: 'What does the evidence predict about your response?',
+        a: 'You will respond faster each time through familiarity',
+        b: 'Your response will be unchanged across the four',
+        c: 'Your acceptance of it drops with each repeat',
+        e: 'You will escalate it after the second occurrence',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Repetition'],
+        explanation: 'In clinical decision support, acceptance fell by around 30 percent for each additional alert ' +
+            'within the same encounter, and repetition rather than elapsed time was what drove it. That is a ' +
+            'different setting from a paging rota, and the mechanism is worth knowing before designing one.'
+    },
+    {
+        setup: 'A manager proposes a leaderboard of engineer activity to raise output.',
+        question: 'What does the research on monitoring people say?',
+        a: 'It improves output where the metrics are chosen well',
+        b: 'It improves output only for co-located teams',
+        c: 'No performance benefit, and more stress',
+        e: 'It has not been studied outside factory settings',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Monitoring People'],
+        explanation: 'A meta-analysis of 94 samples covering over 23,000 workers found no evidence that electronic ' +
+            'performance monitoring improves performance, and found it associated with more stress regardless of how ' +
+            'it was done. Transparent and less invasive monitoring produced better attitudes, not better output.'
+    },
+    {
+        setup: 'A new check is accurate 999 times in a thousand and runs across every service.',
+        question: 'What should you plan for?',
+        a: 'An occasional false alert, at a tolerable rate',
+        b: 'No false alerts worth planning around',
+        c: 'A steady stream, because the rate multiplies',
+        e: 'False alerts clustered around deploy windows',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Multiplicity'],
+        explanation: 'A false positive rate that reads as negligible accumulates once a detector runs continuously ' +
+            'across many features or services. Corrections for the multiplicity reduce the noise and cost ' +
+            'true-positive sensitivity, which is a trade-off rather than a setting to be tuned away.'
+    },
+    {
+        question: 'Who usually notices an outage first?',
+        a: 'The on-call engineer, from an automated alert',
+        b: 'The platform team, from infrastructure metrics',
+        c: 'Customers, more often than the owning team',
+        e: 'The deployment system, from a failing health check',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Detection'],
+        explanation: 'A survey across more than 70 organisations found incidents commonly discovered by clients ' +
+            'rather than by the owners of the application. That is reported practice rather than a measured ' +
+            'detection rate, and it is a useful corrective to assuming your alerting is the thing that finds ' +
+            'problems.'
+    },
+    {
+        setup: 'A tool suggests a likely cause for each new incident as it opens.',
+        question: 'How should the on-call engineer use it?',
+        a: 'As the diagnosis, unless it looks obviously wrong',
+        b: 'As a second opinion after they finish investigating',
+        c: 'As a starting point that narrows where to look',
+        e: 'Not at all, since automated guesses mislead',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Automation'],
+        explanation: 'Automated root cause analysis over a year of real incidents reached about 0.77 accuracy ' +
+            'against the recorded category. That is useful for routing and for narrowing a search, and it is not a ' +
+            'diagnosis. The recorded category is itself a simplification of what produced the incident.'
+    },
+    {
+        setup: 'Your runbook for a common alert has three steps and none of them help tonight.',
+        question: 'What does that say about runbooks?',
+        a: 'That they are worth less than the effort of writing them',
+        b: 'That they should be replaced with automated remediation',
+        c: 'That they help on average and are often incomplete',
+        e: 'That they go out of date faster than anyone maintains',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Runbooks'],
+        explanation: 'A study of over four thousand troubleshooting guides with feedback from four hundred on-call ' +
+            'engineers found them widely used and measurably reducing mitigation effort, alongside a taxonomy of ' +
+            'quality gaps. Both are true, so the right expectation is help rather than an answer.'
     }
 ];
 

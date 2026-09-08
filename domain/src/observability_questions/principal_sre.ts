@@ -604,6 +604,249 @@ const principalSreQuestions = [
         explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
             'supported only sporadically, with large effects appearing in one project or release and disappearing ' +
             'in the next. The experience is real evidence about those projects and weak evidence about this one.'
+    },
+    {
+        setup: 'You are asked what would most improve observability across thirty teams.',
+        question: 'What does the interview evidence point to?',
+        a: 'Consolidating on one vendor across every team',
+        b: 'A shared instrumentation library all teams adopt',
+        c: 'Strategy, roles and responsibilities being defined',
+        e: 'A central team owning the collection pipeline',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Organisation'],
+        explanation: 'Interviews with 28 software professionals found increasing complexity and dynamics in ' +
+            'observability, and a strong need for an organisational concept including strategy, roles and ' +
+            'responsibilities, alongside the technical challenges. Tooling decisions without that produce ' +
+            'well-equipped teams that still cannot answer questions.'
+    },
+    {
+        setup: 'You plan to change the logging convention across a codebase of several million lines.',
+        question: 'How much of the code will that touch?',
+        a: 'A narrow slice, concentrated in error handling',
+        b: 'Roughly proportional to the logging line count',
+        c: 'Most files, because logging is thinly spread everywhere',
+        e: 'Only the modules that use the shared logging library',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Reach'],
+        explanation: 'In the Linux kernel, logging accounted for about 3.73 percent of source lines while appearing ' +
+            'in 72.36 percent of files. Small in volume and nearly everywhere is the usual shape, so a convention ' +
+            'change is a wide, shallow diff rather than a contained one.'
+    },
+    {
+        setup: 'A vendor benchmark shows their compressor beating yours on public time-series data.',
+        question: 'What should you check before believing it applies?',
+        a: 'Whether the benchmark data was recently collected',
+        b: 'Whether their hardware matched your deployment',
+        c: 'Whether the data resembles application monitoring data',
+        e: 'Whether the comparison used your compression settings',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Data Shape'],
+        explanation: 'Application monitoring data is far more repetitive than the finance and meteorology benchmarks ' +
+            'these algorithms are usually evaluated on, with long runs of unchanging values. A ratio measured on ' +
+            'those benchmarks is measured on a different distribution from the one you would run it against.'
+    },
+    {
+        setup: 'A single compressor is chosen for the whole metrics pipeline on benchmark results.',
+        question: 'What is being left on the table?',
+        a: 'The chance to tune its parameters per metric type',
+        b: 'The option of lossy compression for older data',
+        c: 'Per-block selection, which beats any single choice',
+        e: 'Hardware acceleration available on newer processors',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Adaptive Encoding'],
+        explanation: 'A lightweight heuristic selecting a compressor per block from that block\'s statistical profile ' +
+            'came within about two percent of optimal and improved on the best single algorithm by over 13 percent, ' +
+            'at negligible overhead. The unevenness of the data is what a single choice cannot exploit.'
+    },
+    {
+        setup: 'Every metric in your fleet is collected at the same fixed interval.',
+        question: 'What does sampling theory say about that?',
+        a: 'A fixed interval is optimal for comparability',
+        b: 'The interval should follow the storage budget',
+        c: 'Signals differ, so some intervals collect nothing new',
+        e: 'Fixed intervals introduce aliasing in fast signals',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Sampling Rate'],
+        explanation: 'Treating measured signals as sampled time series lets classical sampling results bound how ' +
+            'much collection is wasteful, and analysis of production datacenter measurement systems on that basis ' +
+            'found large savings available. A sample identical to the previous one carries no information and full ' +
+            'cost.'
+    },
+    {
+        setup: 'A proposal claims a tenfold reduction in monitoring storage from better encoding.',
+        question: 'Is that plausible?',
+        a: 'No, lossless compression rarely exceeds twofold',
+        b: 'No, unless the data is downsampled as well',
+        c: 'Yes, that order has been achieved in production',
+        e: 'Yes, but only for integer rather than float metrics',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Compression'],
+        explanation: 'Delta-of-delta timestamp encoding with exclusive-or compressed floating point values reduced ' +
+            'one production monitoring store by around ten times, which is what made an in-memory design viable. ' +
+            'The gain comes from the repetitiveness of monitoring data rather than from a stronger algorithm.'
+    },
+    {
+        setup: 'You want to move trace analysis from human inspection to automated detection.',
+        question: 'What does industrial practice suggest about that shift?',
+        a: 'It is well established across large organisations',
+        b: 'It has replaced visual analysis in most companies',
+        c: 'It is rare, with visualisation still dominant',
+        e: 'It works only where traces are fully sampled',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Practice'],
+        explanation: 'A survey of ten companies running large microservice systems found visualisation and ' +
+            'statistic-based metrics to be the common means of trace analysis, with machine learning and data ' +
+            'mining seldom used. The literature is far ahead of the operations room, which is worth knowing before ' +
+            'promising a step change.'
+    },
+    {
+        setup: 'A team argues that better tools would let them hire less experienced responders.',
+        question: 'What does the benchmark evidence suggest?',
+        a: 'Tools do reduce the experience needed for triage',
+        b: 'Tools help only responders who already know the system',
+        c: 'Tools improve existing practice rather than replacing it',
+        e: 'Tools help most where the incident is novel',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Adoption'],
+        explanation: 'An empirical study on a benchmark microservice system with replicated industrial faults found ' +
+            'current debugging practice improving when proper tracing and visualisation were introduced. The effect ' +
+            'measured is additive to skill, which is a different claim from substituting for it.'
+    },
+    {
+        setup: 'A clone detector reports your codebase as having little duplication.',
+        question: 'What might it still be missing about your logs?',
+        a: 'Duplicate statements in generated code it skips',
+        b: 'Statements duplicated across module boundaries',
+        c: 'Micro-clones too small for the detector to find',
+        e: 'Statements duplicated between test and production code',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Duplication'],
+        explanation: 'A manual study of thousands of duplicate logging statements found 83 percent of the ' +
+            'problematic instances inside cloned code, and 17 percent inside micro-clones that automated clone ' +
+            'detection tools miss. A clean clone report is compatible with log messages that cannot tell you which ' +
+            'path ran.'
+    },
+    {
+        setup: 'You must sign off a tail latency figure that will appear in a contract.',
+        question: 'What is the largest risk in the number itself?',
+        a: 'That the workload will change after signing',
+        b: 'That the percentile chosen is too aggressive',
+        c: 'That it was produced by a flawed measurement',
+        e: 'That the measurement window is too short',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Measurement Risk'],
+        explanation: 'Work on rigorous tail measurement identifies poor load-tester design, statistically inaccurate ' +
+            'aggregation and improper attribution as recurring faults producing misleading conclusions. The number ' +
+            'can be wrong for reasons that have nothing to do with the system, and those reasons are rarely ' +
+            'reported.'
+    },
+    {
+        setup: 'A team proposes replacing their complex experience metric with document completion time.',
+        question: 'What are they trading away?',
+        a: 'The ability to compare against historical data',
+        b: 'Coverage of clients on slower connections',
+        c: 'Correlation with what users actually perceive',
+        e: 'The ability to break the number down by page',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Proxy Metrics'],
+        explanation: 'The web performance literature is explicit that simple metrics like document completion are ' +
+            'knowingly inaccurate proxies for experience, while better-correlated metrics are complex enough to be ' +
+            'confined to lab conditions. Simplifying the measurement is a decision about fidelity, taken ' +
+            'deliberately or not.'
+    },
+    {
+        setup: 'Capacity planning assumes the tail will improve proportionally with added machines.',
+        question: 'What does queueing behaviour do to that assumption?',
+        a: 'It holds, since more machines shorten every queue',
+        b: 'It holds until the service saturates its network',
+        c: 'It breaks, because disparity magnifies rare slowness',
+        e: 'It breaks only where the load balancer is unfair',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Capacity'],
+        explanation: 'Under high service-time disparity, queueing effects magnify rare hiccups and produce a bad ' +
+            'tail even at modest load, because most of the tail is ordinary work waiting behind something slow. ' +
+            'Adding capacity shortens queues and does not remove the disparity that fills them.'
+    },
+    {
+        setup: 'Two detectors are trialled and the one with the better score pages three times as often.',
+        question: 'How should the trial be judged?',
+        a: 'On detection score, with alert volume tuned later',
+        b: 'On whichever the responders subjectively preferred',
+        c: 'Under a fixed alert budget, which can reverse it',
+        e: 'On the time each took to detect a seeded fault',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Alert Budget'],
+        explanation: 'Evaluating detectors under matched alert budgets found no detector dominating, with rankings ' +
+            'that appeared clear under unconstrained metrics reversing once the workload a team can absorb was ' +
+            'enforced. Some methods reached near-zero misses at more than ten times the intended alert load.'
+    },
+    {
+        setup: 'A platform team wants one anomaly detection approach mandated across the company.',
+        question: 'What should temper that ambition?',
+        a: 'The cost of retraining models per service',
+        b: 'The difficulty of explaining one model to everyone',
+        c: 'That the best method varies with the data',
+        e: 'That teams will bypass a mandate they dislike',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Standardisation'],
+        explanation: 'A comparison of 71 algorithms across 976 datasets, with a second study of 17 more, found no ' +
+            'method dominating, with effectiveness depending on anomaly type, data and threshold. A single mandated ' +
+            'choice buys consistency of process rather than consistency of outcome.'
+    },
+    {
+        setup: 'You are asked to report quarterly on whether alert fatigue is improving.',
+        question: 'What is the honest first step?',
+        a: 'Report override rate, which is the standard proxy',
+        b: 'Survey the on-call engineers each quarter',
+        c: 'Establish a baseline, since no standard measure exists',
+        e: 'Count alerts per engineer and track the trend',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Measurement'],
+        explanation: 'A systematic review of systematic reviews found only one article giving an operational ' +
+            'definition of alert fatigue, with most reporting quantity, override rate and acceptance rate instead. ' +
+            'The recommended measure is a sustained fall in appropriate response against an established baseline, ' +
+            'which almost nobody establishes first.'
+    },
+    {
+        setup: 'You inherit an incident taxonomy and want to know whether to keep it.',
+        question: 'What is the test worth applying?',
+        a: 'Whether the teams using it find it intuitive',
+        b: 'Whether it maps onto the industry standard set',
+        c: 'Whether it spans the factors real incidents show',
+        e: 'Whether it has been stable over several years',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Taxonomy'],
+        explanation: 'Analysis of over two thousand incidents across more than four hundred services found ad hoc ' +
+            'taxonomies failing to reflect the diversity of contributing factors, which is what motivated deriving ' +
+            'a hierarchy from the incidents themselves. Stability and intuitiveness are properties of a taxonomy ' +
+            'nobody has tested.'
+    },
+    {
+        setup: 'Your organisation has mandatory postmortems and no process for acting on them.',
+        question: 'What does the research predict?',
+        a: 'The mandate alone will drive most of the benefit',
+        b: 'Action items will be completed at a steady rate',
+        c: 'The same failures will recur despite the process',
+        e: 'Engineers will stop writing the reports honestly',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Follow-through'],
+        explanation: 'Interviews at high-reliability organisations found failure learning informal and inconsistently ' +
+            'integrated into the lifecycle, with recurring failures persisting where no structured process existed. ' +
+            'Writing the report is the part that gets mandated and the part that changes least on its own.'
+    },
+    {
+        setup: 'Instrumenting every service is a two-year programme and you need visibility now.',
+        question: 'What is available in the meantime?',
+        a: 'Nothing beyond host and container metrics',
+        b: 'Log-based correlation, if formats are standardised',
+        c: 'Network-level tracing, needing no code changes',
+        e: 'Synthetic probes against each service endpoint',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Instrumentation Cost'],
+        explanation: 'A network-centric tracing framework requiring no application changes located over seventy ' +
+            'critical performance anomalies across more than twenty-six companies and reduced troubleshooting from ' +
+            'hours to minutes. It cannot see application-internal state, and it reaches further than most teams ' +
+            'assume.'
     }
 ];
 

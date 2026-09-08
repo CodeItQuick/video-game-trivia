@@ -611,6 +611,241 @@ const sreQuestions = [
             'performance anomalies across more than twenty-six companies and cut troubleshooting from hours to ' +
             'minutes. It cannot see inside the application, which bounds it, and the boundary is further out than ' +
             'most teams assume.'
+    },
+    {
+        setup: 'A new logging convention is agreed and the first version of each line still needs editing.',
+        question: 'What does that suggest about logging?',
+        a: 'The convention was written without enough examples',
+        b: 'The reviewers are applying the convention inconsistently',
+        c: 'Getting a log line right first time is unusual',
+        e: 'The convention conflicts with the logging library',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Iteration'],
+        explanation: 'Studies of logging practice across large open-source projects find developers frequently not ' +
+            'getting log messages right in their first attempt and spending significant later effort modifying ' +
+            'them. A convention shapes the first draft. It does not remove the iteration, which is why review of ' +
+            'log text pays.'
+    },
+    {
+        setup: 'Most of the logging churn in your repository is rewording rather than new statements.',
+        question: 'How should you read that ratio?',
+        a: 'As churn that a linter could remove entirely',
+        b: 'As evidence the logging was written carelessly',
+        c: 'As the normal balance found in other projects',
+        e: 'As a sign the logging is being kept in sync with features',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Maintenance'],
+        explanation: 'A replication across 21 Apache projects found a higher share of logging changes were quality ' +
+            'edits, meaning formatting, style and spelling, than were co-changes with the features they describe. ' +
+            'That is the observed shape of maintaining logs rather than a symptom of a careless codebase.'
+    },
+    {
+        setup: 'You want to justify a log analysis tool by pointing at published results.',
+        question: 'What should you check about those results?',
+        a: 'Whether the tool is still actively maintained',
+        b: 'Whether the datasets are publicly available',
+        c: 'Whether anything like your setting was evaluated',
+        e: 'Whether the baseline it beat was a strong one',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Transfer'],
+        explanation: 'A mapping study across 108 papers found an open gap in evaluating log analysis techniques in a ' +
+            'DevOps context, and few studies addressing the efficient persistence of log data at all. Results can ' +
+            'be sound and still say nothing about the environment where you would deploy them.'
+    },
+    {
+        setup: 'You are designing what a monitoring store keeps at full fidelity.',
+        question: 'What should drive that decision?',
+        a: 'The retention required by the compliance policy',
+        b: 'The resolution the dashboards are configured to show',
+        c: 'That recent points carry far more diagnostic value',
+        e: 'The write throughput the storage layer can sustain',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Resolution'],
+        explanation: 'Production monitoring stores are built on the observation that users emphasise aggregate ' +
+            'analysis and that recent points are of much higher value for detecting and diagnosing an ongoing ' +
+            'problem. Fidelity is spent where questions are asked, which is close to now.'
+    },
+    {
+        setup: 'A team plans for ten times the metrics they have today.',
+        question: 'What should they check about their store first?',
+        a: 'Whether the write path can absorb the ingest rate',
+        b: 'Whether retention costs scale linearly with volume',
+        c: 'How it behaves as the count of distinct metrics grows',
+        e: 'Whether the query language supports the new labels',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Scaling'],
+        explanation: 'Existing time-series databases are reported to become inefficient once the number of metrics ' +
+            'is massive, and again on queries that hit many metrics at once. Ingest throughput is the obvious ' +
+            'worry and the read path under high metric counts is where these systems actually degrade.'
+    },
+    {
+        setup: 'You want to cap observability cost without anyone choosing which signals to lose.',
+        question: 'What does the research offer?',
+        a: 'Uniform sampling applied across every signal type',
+        b: 'Tiering by age, with old data moved to cold storage',
+        c: 'A per-interval volume budget the system filters against',
+        e: 'Deduplication of repeated messages before ingest',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Budgets'],
+        explanation: 'Cost-aware logging takes a maximum volume per interval and makes the decision to log against ' +
+            'it in two phases, discarding the clearly irrelevant and caching the useful within budget. It moves the ' +
+            'choice from a person picking signals to a mechanism enforcing a ceiling.'
+    },
+    {
+        setup: 'A defect model is improved by adding log-related metrics as features.',
+        question: 'What does that improvement tell you?',
+        a: 'That logging causes the defects it predicts',
+        b: 'That the model was previously underspecified',
+        c: 'That logging tracks where developers had doubts',
+        e: 'That log volume is a proxy for code complexity',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Prediction'],
+        explanation: 'Log-related product and process metrics correlated with post-release defects about as strongly ' +
+            'as pre-release defect counts and added up to 40 percent explanatory power. The authors read it as ' +
+            'developers relaying concern through logs, which makes it a signal about attention rather than a cause.'
+    },
+    {
+        setup: 'You want to know how healthy your logging is before an audit.',
+        question: 'What will the defect data not tell you?',
+        a: 'How many log statements the codebase contains',
+        b: 'Which files have changed their logging recently',
+        c: 'How many defective statements nobody has reported',
+        e: 'Which log levels are used most across the code',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Log Defects'],
+        explanation: 'Log-related defects sat unreported for a median of about 320 days before anyone raised them, ' +
+            'then were fixed in a median of five. The reported set is therefore a lagging and small sample of the ' +
+            'real one, and an audit that counts only reported issues will look reassuring.'
+    },
+    {
+        setup: 'Two companies describe their tracing setups and the designs sound similar.',
+        question: 'What should you expect the differences to be?',
+        a: 'Differences in maturity, with one further along',
+        b: 'Differences in the vendors each has selected',
+        c: 'Different trade-offs at the same pipeline stages',
+        e: 'Differences driven by their programming languages',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Convergence'],
+        explanation: 'An industrial survey of ten companies found large microservice systems commonly adopting a ' +
+            'tracing and analysis pipeline of the same shape, with implementations reflecting different trade-offs ' +
+            'among a variety of concerns. The architecture converges and the interesting decisions are inside it.'
+    },
+    {
+        setup: 'A service must hold a tight tail objective and the team wants higher utilisation.',
+        question: 'What is the honest framing of that request?',
+        a: 'Both are achievable with better autoscaling policy',
+        b: 'Utilisation is free until saturation is reached',
+        c: 'They pull against each other and one must give',
+        e: 'The objective should be restated as an average',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Utilisation'],
+        explanation: 'Strict tail-latency requirements measurably limit utilisation and efficiency in datacenters, ' +
+            'which is why latency-critical workloads are provisioned differently from throughput ones. Presenting ' +
+            'the trade-off is more useful than promising both and discovering the limit in production.'
+    },
+    {
+        setup: 'A product manager asks for an objective that matches the fastest competitor.',
+        question: 'What does published practice say about such numbers?',
+        a: 'Competitor numbers are usually understated in public',
+        b: 'Published objectives are broadly comparable across firms',
+        c: 'Very few published objectives promise tight percentiles',
+        e: 'Objectives are rarely published in a comparable form',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Benchmarking'],
+        explanation: 'Mining 75 real published objectives found few promising response times below ten milliseconds ' +
+            'at the 90th percentile or above. Matching a number nobody publishes is not a target, and the evidence ' +
+            'for what is achievable has to come from your own system.'
+    },
+    {
+        setup: 'Removing the slow code paths has not moved your tail latency.',
+        question: 'What layer is worth measuring next?',
+        a: 'The client library used by the callers',
+        b: 'The serialisation format between services',
+        c: 'Scheduling, interrupts and power management',
+        e: 'The connection pool configuration at the edge',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Tail Sources'],
+        explanation: 'Fine-grained server measurement attributes tail latency to background interference, request ' +
+            'reordering from scheduling, interrupt routing, CPU power saving and NUMA effects together. Eliminating ' +
+            'those moved one service from a millisecond-scale 99.9th percentile to a microsecond-scale one.'
+    },
+    {
+        setup: 'A proposal cites productivity dashboards as a way to improve delivery.',
+        question: 'What does the meta-analytic evidence say?',
+        a: 'It works where the metrics are agreed by the team',
+        b: 'It works for individuals but not for whole teams',
+        c: 'No performance benefit was found, and stress rose',
+        e: 'The evidence is mixed and depends on the industry',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Monitoring People'],
+        explanation: 'A meta-analysis of 94 samples and over 23,000 workers found no evidence that electronic ' +
+            'performance monitoring improves performance, with an association to increased stress regardless of how ' +
+            'the monitoring was done. Transparency and less invasiveness improved attitudes, not output.'
+    },
+    {
+        setup: 'You are writing a policy on maximum pages per rotation.',
+        question: 'What should the policy say about its own basis?',
+        a: 'That it follows established industry practice',
+        b: 'That it derives from clinical alert fatigue research',
+        c: 'That paging load is unmeasured and this is a trial',
+        e: 'That it matches the limits used by similar teams',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Evidence Gaps'],
+        explanation: 'No software study isolates paging volume as a factor in burnout, and the alert-fatigue ' +
+            'measurements come from clinical and security settings. A policy can still be sensible. Saying which ' +
+            'parts are evidence and which are judgement is what lets it be evaluated later.'
+    },
+    {
+        setup: 'A cap on on-call hours is introduced and daytime workload rises to compensate.',
+        question: 'How should you read the overall effect?',
+        a: 'Positive, since on-call fatigue is the greater harm',
+        b: 'Neutral, since the same work is being done',
+        c: 'Unclear, because the risk may have moved not fallen',
+        e: 'Negative, since interruptions are worse in daytime',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Rota Design'],
+        explanation: 'A systematic review found hours limits generally reducing fatigue while often increasing ' +
+            'workload elsewhere, which the authors note may inadvertently increase overall risk. A limit ' +
+            'redistributes load unless something also reduces what generates it.'
+    },
+    {
+        setup: 'Your incident reports capture timelines and actions but not what responders believed.',
+        question: 'What is that omission costing you?',
+        a: 'Nothing, since beliefs are not verifiable facts',
+        b: 'Accuracy, since recollection of belief is unreliable',
+        c: 'A substantial part of what the failure can teach',
+        e: 'Legal protection, if the reports are ever disclosed',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Human Factors'],
+        explanation: 'A qualitative analysis of 89 failures across 70 incident reports found that what is learned ' +
+            'about the role of people, as designers, operators and responders, forms a substantial part of what is ' +
+            'learned about reliability. Timelines record what happened, not why it looked reasonable at the time.'
+    },
+    {
+        setup: 'An engineer is surprised that a service fell over at three times normal load.',
+        question: 'What does the incident research say about that surprise?',
+        a: 'It suggests inadequate capacity planning practice',
+        b: 'It suggests the load test did not model reality',
+        c: 'It is common, because limits are learned by exceeding them',
+        e: 'It is rare among engineers who own the service',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Scaling Limits'],
+        explanation: 'A qualitative study of thirty incidents found that engineers frequently do not understand the ' +
+            'scaling limits of the systems they support until those limits are exceeded, and that failures cascade ' +
+            'from there. The surprise is the normal condition rather than a sign of a careless team.'
+    },
+    {
+        setup: 'Your team adopts a practice because a well-known company published that it worked.',
+        question: 'What is the specific weakness there?',
+        a: 'Published accounts omit the failures along the way',
+        b: 'That company had resources you do not have',
+        c: 'Effects often hold in one setting and not the next',
+        e: 'The account is written to recruit rather than inform',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Belief Formation'],
+        explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
+            'supported only sporadically, with large effects appearing in one project or release and vanishing in ' +
+            'the next. A published success is real evidence about that setting and weak evidence about yours.'
     }
 ];
 

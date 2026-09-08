@@ -9332,8 +9332,24 @@ Everything else is the list under QUIZ-201.
 ---
 
 ### QUIZ-203 · Grow the observability bank, round 3 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-202, QUIZ-199
+
+**Shipped:** 2026-09-08. The bank holds **256 questions**, tiers level at 64, no
+empty cell, per-category floor ratcheted 28 to 40. 72 new questions key 56
+claims. All four form gates clean. Domain 378 and server 319 passing, 1164
+questions cited.
+
+**This round drew from the claims with fewest questions first.** Before it, 37
+keyable claims carried one question or none while a handful carried three. The
+epic's ceiling protects against stacking questions on one claim, and it says
+nothing about leaving others untouched, so the aiming was done by hand from the
+ledger's own counts.
+
+**The round arrived almost clean.** Two duplicate stems and two length flags
+across 72 questions, against four in round 2 and a whole ticket in round 1.
+Writing to a shape that is already measured is what makes a round cheap.
+
 
 Take the bank from about 184 to about 256. This is the round that needs the full
 claim budget, so it depends on QUIZ-199 as well as on the round before it.
@@ -9634,7 +9650,7 @@ point of grouping the bank.
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
 | QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | Yes       |
