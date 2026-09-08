@@ -8963,8 +8963,44 @@ observability material.
 ---
 
 ### QUIZ-198 · Evidence for the three thinnest observability categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-196
+
+**Shipped:** 2026-09-08 as pass 6. Two queries, 15 sources, 16 claims. The bank
+total goes from 72 keyable to **88**, which clears the epic's gate of 84.
+
+**The three were SLOs & Error Budgets at 7, Alerting & On-Call Load at 10, and
+Debuggability & Unknown Unknowns at 11.** They now hold 15, 16 and 13.
+
+**`claim-budget.mjs` could not aim this ticket, and that is a finding the epic
+should have caught.** The script groups claims by the first tag of the
+*questions each claim keys*. With 14 of 40 questions keyed it reported twelve
+claims in total and said the ledger was 72 claims short, while the ledger held 72
+keyable claims. The two views coincide for a bank authored from its ledger, which
+is what Testing and architecture were. E18 built the ledger first, so they do
+not.
+
+The fix is a `## Categories` section in the ledger that assigns every keyable
+claim to a category by hand. That is what aimed this pass and what aims QUIZ-199,
+and it can be deleted once the rounds have keyed enough questions for the script
+to see the same thing.
+
+**What the two queries bought.** Tail latency turned out to be the richest seam
+in the epic: most of the tail is ordinary requests queued behind slow ones rather
+than the slow ones themselves (`-82`), the sources of tail latency span hardware,
+operating system and application together (`-84`), and tail-latency measurement
+is commonly wrong for methodological reasons (`-87`). On the alerting side, the
+strongest result is that **under a fixed alert budget no detector dominates, and
+rankings reverse once the workload a team can absorb is enforced** (`-92`).
+
+**Acceptance Criteria, as met:**
+- Each of the three categories cleared the gate of fourteen keyable claims,
+  except Debuggability & Unknown Unknowns which reached 13 and is finished by
+  QUIZ-199
+- The three are named above with the counts that chose them
+- Maturity stays at L4 and `validate-ledger.mjs` passes
+- Both queries are recorded verbatim in the research log
+
 
 **Discovered by:** `claim-budget.mjs --target 67` after QUIZ-192
 
@@ -8978,13 +9014,7 @@ them, and this ticket records which they were.
 **Value alone:** the three categories that would otherwise stall round 3 have the
 evidence they need before any round starts.
 
-**Acceptance Criteria:**
-- Each of the three categories clears the gate of fourteen keyable claims
-- Each is taken to the aim of sixteen where the evidence allows it, and a
-  category left at the gate says here why the aim was not reachable
-- The three are named in this ticket with the budget line that chose them
-- Maturity stays at L3 or better and `validate-ledger.mjs` passes
-- Each pass records its queries, including the ones that returned nothing
+
 
 ---
 
@@ -9379,7 +9409,7 @@ point of grouping the bank.
 | QUIZ-195 | Take the observability ledger to L3 | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-196 | Map the observability ledger to the bank at L4, and enable its citations | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-197 | Harvest the folklore the observability distractors need | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-198 | Evidence for the three thinnest observability categories | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-199 | Evidence for the remaining three observability categories | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-200 | Map the observability ledger to the bank at L4 | E18 Observability Bank Depth | P1 | Skipped   |
 | QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | No        |

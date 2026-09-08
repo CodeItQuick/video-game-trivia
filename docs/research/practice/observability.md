@@ -3,7 +3,7 @@
 - **Area:** `observability`
 - **Banks:** `domain/src/observability_questions/{on_call_developer,service_owner,sre,principal_sre}.ts`
 - **Maturity:** L4
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-194, the first ticket of E18. All four tiers are in scope, on the
@@ -112,6 +112,22 @@ and any claim drawn from it has to say so.
 | observability-79 | Observability design decisions are typically made on professional intuition rather than by any systematic method, although fault observability can be turned into a testable and quantifiable property | moderate | Cloud-native microservice applications. The testable framing is demonstrated on one open-source application | [61][62] | — |
 | observability-80 | Electronic monitoring of workers shows no evidence of improving performance and is associated with increased stress, while monitoring that is more transparent and less invasive produces more positive attitudes | strong | A meta-analysis of 94 samples and 23,461 workers, about monitoring **people** rather than systems. It bounds what a dashboard of engineer activity can be expected to achieve, and says nothing about monitoring a service | [63] | — |
 | observability-81 | Widely held developer beliefs are supported only sporadically in project data: a large effect can appear in one release and vanish in the next, which is why a belief formed on prior work need not hold on current work | moderate | Ten beliefs checked across 300,000+ changes in dozens of open-source projects. About belief formation, not about any one belief | [64] | — |
+| observability-82 | Most of the latency tail is not made of rare slow requests but of ordinary requests queued behind them, so head-of-line blocking magnifies rare hiccups even at modest load | moderate | Interactive services with high service-time disparity. The magnification depends on that disparity | [65] | — |
+| observability-83 | Improving a system's queueing behaviour often yields more tail-latency benefit than mitigating the individual hiccups that lengthen service time | moderate | The same class of interactive services. A comparison of where effort pays, not a claim that hiccups do not matter | [65] | — |
+| observability-84 | Tail latency has hardware, operating-system and application sources together — background interference, request reordering, interrupt routing, power saving and NUMA effects — and removing them moved one server's 99.9th percentile from about 5 ms to about 32 microseconds | moderate | Memcached, nginx and a null RPC service on Linux at 80 percent utilisation. The magnitudes are that setup | [66] | — |
+| observability-85 | Throughput, energy and tail latency trade against one another, so a tail objective is paid for with one of the other two | moderate | The same multi-core server measurements. A trade-off shown, not quantified for every workload | [66] | — |
+| observability-86 | Strict tail-latency requirements limit utilisation and efficiency in datacenters, which is why latency-critical workloads are provisioned differently from throughput ones | moderate | Latency-critical datacenter applications. The limit is on how hard the fleet can be packed | [67] | — |
+| observability-87 | Tail-latency measurements are commonly wrong for methodological reasons: poor load-tester design, statistically inaccurate aggregation and improper attribution together produce misleading conclusions | moderate | Server workload evaluation. About how the tail is measured, not about any system's actual tail | [68] | — |
+| observability-88 | The page-load metrics that are simple to collect are knowingly inaccurate as proxies for user experience, and the metrics that correlate better with it are complex enough to be confined to lab conditions | moderate | Web quality of experience on the Alexa top 100. The trade-off is between fidelity and cost of measurement | [69] | — |
+| observability-89 | A user's experience of an interactive application is a series of waiting times rather than one page load, and perceived quality follows a logarithmic relationship with interactive load time | moderate | Web map applications in a subjective study. The logarithmic shape is that use case | [70] | — |
+| observability-90 | Even in steady state, 38 percent of Java microbenchmarks show a 99th-percentile execution time more than 30 percent above their median, and the worst observed case is 659 times the median | moderate | 586 microbenchmarks from 30 Java systems. Microbenchmarks, not production services | [71] | — |
+| observability-91 | Queueing-theoretic models bound what a system targeting tail latency can achieve, so a proposed objective can be checked against the model before it is promised | moderate | Systems whose service-time distribution can be modelled. A bound, not a prediction | [72] | — |
+| observability-92 | Under a fixed alert budget no anomaly detector dominates, and rankings that look clear under unconstrained metrics can reverse once the alert workload a team can actually absorb is enforced | moderate | Two industrial control-system benchmarks, six detectors. The reversal is the finding, not any detector's ranking | [73] | — |
+| observability-93 | Point-level detection scores do not imply event-level detection, and threshold choice with minimum-duration filtering substantially changes what is alerted on | moderate | Seven methods on two industrial benchmarks. Event-level against point-level evaluation | [74] | — |
+| observability-94 | Several widely used anomaly-detection evaluation metrics resist random-score inflation poorly, so a strong reported score need not mean the detector found anything real | moderate | Over twenty metrics compared under genuine, random and oracle detection. About the metrics, not the detectors | [75] | — |
+| observability-95 | There is no single best anomaly-detection algorithm across workloads: large comparative evaluations find strengths and weaknesses that depend on the data, the anomaly type and the threshold | strong | 71 algorithms over 976 datasets, and a second study of 17 algorithms. Time-series anomaly detection specifically | [76][77] | — |
+| observability-96 | Static thresholds produced overwhelming alert fatigue in one production support setting while machine-learning detectors proved uninterpretable, and simple interpretable rules against a seasonal baseline restored operator trust | moderate | One organisation's experience report. Trust is reported by operators, not measured | [78] | — |
+| observability-97 | False positive rates that look negligible accumulate into frequent alerts once a detector runs continuously across many features, and correcting for the multiplicity costs true-positive sensitivity | moderate | Five drift detectors under continuous monitoring. The stability against sensitivity trade-off is general; the detector rankings are not | [79] | — |
 
 ## Research log
 
@@ -122,6 +138,7 @@ and any claim drawn from it has to say so.
 | 3 | 2026-09-08 | L3 | 1 | all 66 keyable claims bounded; 2 claims added and 5 sources, both about the gap under `-37` to `-41` |
 | 4 | 2026-09-08 | L4 | 0 | mapping pass; 14 questions keyed, 12 uncited by design, 14 uncited by history |
 | 5 | 2026-09-08 | L4 | 1 | deepening pass; 14 claims added, 8 of them folklore, 5 sources |
+| 6 | 2026-09-08 | L4 | 2 | deepening pass aimed at the three thinnest categories; 16 claims added, 15 sources |
 
 ### Queries already run
 
@@ -135,6 +152,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `postmortem blameless incident review root cause analysis software outages empirical study`
 - `software engineers on-call rotation paging burnout workload production support empirical study`
 - `practitioner beliefs about monitoring and observability not supported by empirical evidence misconceptions`
+- `tail latency percentile user experience web performance measurement field data empirical`
+- `anomaly detection alerting thresholds false positives production monitoring empirical evaluation operations`
 
 ## Open gaps
 
@@ -191,6 +210,36 @@ the wrong thing.
 runs. Expect the definitional majority that `frontend`, `security` and
 `system_design` each recorded: what a span is, what a histogram is, what a health
 check returns.
+
+## Categories
+
+**`claim-budget.mjs` cannot aim this epic yet, and this section is why.** The
+script groups claims by the first tag of the *questions each claim keys*. With 14
+of 40 questions keyed it reports twelve claims across six categories and says the
+ledger is 72 claims short, when the ledger in fact holds more claims than the
+report can see. That is not a defect in the script: for a bank authored from its
+ledger, as Testing and architecture were, the two views coincide. E18 built the
+ledger first, so they do not.
+
+Until the rounds key claims, the aiming comes from here. Each keyable claim is
+assigned to the category it belongs to, and the counts are what QUIZ-198 and
+QUIZ-199 work against. Folklore claims buy no budget and are listed separately.
+
+| Category | Keyable claims | IDs |
+|---|---|---|
+| Instrumentation & Signal Design | 18 | `-01` `-02` `-03` `-07` `-09` `-10` `-11` `-12` `-16` `-17` `-18` `-19` `-20` `-25` `-29` `-30` `-49` `-79` |
+| Cardinality & Cost | 12 | `-21` `-22` `-45` `-46` `-47` `-48` `-50` `-51` `-52` `-53` `-54` `-78` |
+| Debuggability & Unknown Unknowns | 13 | `-04` `-05` `-06` `-13` `-14` `-15` `-23` `-24` `-26` `-27` `-28` `-90` `-91` |
+| SLOs & Error Budgets | 15 | `-31` `-32` `-33` `-34` `-35` `-36` `-76` `-82` `-83` `-84` `-85` `-86` `-87` `-88` `-89` |
+| Alerting & On-Call Load | 16 | `-37` `-38` `-39` `-40` `-41` `-43` `-44` `-66` `-67` `-80` `-92` `-93` `-94` `-95` `-96` `-97` |
+| Incident Response & Debugging | 14 | `-42` `-55` `-56` `-57` `-58` `-59` `-60` `-61` `-62` `-63` `-64` `-65` `-77` `-81` |
+
+**Folklore, which buys no budget:** `-68` `-69` `-70` `-71` `-72` `-73` `-74`
+`-75`. **Contested, which may not key:** `-08`.
+
+**Two categories are still under the gate of 14 a category.** Cardinality & Cost
+holds 12 and Debuggability & Unknown Unknowns holds 13, so QUIZ-199 owes three
+claims to clear the gate and eighteen to reach the aim of 16 a category.
 
 ## Uncited by design
 
@@ -305,3 +354,18 @@ by QUIZ-208.
 62. [OXN - Automated Observability Assessments for Cloud-Native Applications](https://consensus.app/papers/details/eea84c2528e053ecbe37cf00302d7e70/) (Borges et al., 2024, IEEE ICSA-C)
 63. [A meta-analysis of the effects of electronic performance monitoring on work outcomes](https://consensus.app/papers/details/c7184ed13f8b5cc9abce0fc8c43f2601/) (Ravid et al., 2022, Personnel Psychology)
 64. [What disconnects Practitioner Belief and Empirical Evidence?](https://consensus.app/papers/details/0fff9119ebe05cc18b85ffbe21276125/) (Shrikanth et al., 2020, ICSE Companion)
+65. [The Queuing-First Approach for Tail Management of Interactive Services](https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/) (Mirhosseini et al., 2019, IEEE Micro)
+66. [Tales of the Tail: Hardware, OS, and Application-level Sources of Tail Latency](https://consensus.app/papers/details/73be95220b335fdc935bd6a862e24a52/) (Li et al., 2014, ACM SoCC)
+67. [Tailbench: a benchmark suite and evaluation methodology for latency-critical applications](https://consensus.app/papers/details/c574cf5763b8535f95c791b81465f08d/) (Kasture et al., 2016, IEEE IISWC)
+68. [Treadmill: Attributing the Source of Tail Latency through Precise Load Testing and Statistical Inference](https://consensus.app/papers/details/f5c202c289e4576a8b4e7cde48fb2757/) (Zhang et al., 2016, ACM/IEEE ISCA)
+69. [Measuring the Quality of Experience of Web users](https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/) (Bocchi et al., 2016)
+70. [Beyond First Impressions: Estimating Quality of Experience for Interactive Web Applications](https://consensus.app/papers/details/d1d8d5e60bb75dc89f7265aacd05fea0/) (Jahromi et al., 2020, IEEE Access)
+71. [A Study of Java Microbenchmark Tail Latencies](https://consensus.app/papers/details/1e44418b1ea95648abff04dfc1bb7f41/) (He et al., 2023, ICPE Companion)
+72. [Amdahl's law for tail latency](https://consensus.app/papers/details/b958fbe1a50c5094b81c95c2507080ed/) (Delimitrou et al., 2018, Communications of the ACM)
+73. [Alarm-Budgeted Event-Level Evaluation Of ICS Anomaly Detection: Lessons From SWaT And WADI](https://consensus.app/papers/details/f8ee040738bc5dacbc44b118f0462aef/) (Heydari et al., 2026, IEEE Access)
+74. [Unified Reproduction and Event-Level Evaluation of Industrial Multivariate Time-Series Anomaly Detection Methods](https://consensus.app/papers/details/7ee19796f1f450d48f385ed7ccf6c7cd/) (Yu et al., 2026, CNIOT)
+75. [A Problem-Oriented Taxonomy of Evaluation Metrics for Time Series Anomaly Detection](https://consensus.app/papers/details/9da9c90db8b655c6998012fcde37581f/) (Yang et al., 2025, ArXiv)
+76. [Anomaly Detection in Time Series: A Comprehensive Evaluation](https://consensus.app/papers/details/37fd4988ab1d514b96e42fbe1b56f93c/) (Schmidl et al., 2022, PVLDB)
+77. [An Experimental Evaluation of Anomaly Detection in Time Series](https://consensus.app/papers/details/bdc7b0e3761051edb7a34d7202ce0d98/) (Zhang et al., 2023, PVLDB)
+78. [From Alert Fatigue to Trusted Insights: A Simple Non-ML Anomaly Detection Experience](https://consensus.app/papers/details/1702fa054d775f56a3f5c78d55244e0b/) (Illouz et al., 2025, ACM SYSTOR)
+79. [When Drift Detectors cry Wolf: False Alarm Rates in continuous ML Monitoring](https://consensus.app/papers/details/047aa222c27b5002b157f28346ec73fe/) (Singh, 2026, ArXiv)
