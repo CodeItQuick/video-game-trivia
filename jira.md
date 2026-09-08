@@ -9364,8 +9364,19 @@ Everything else is the list under QUIZ-201.
 ---
 
 ### QUIZ-204 · Grow the observability bank, round 4 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-203
+
+**Shipped:** 2026-09-08. The bank holds **328 questions**, tiers level at 82, no
+empty cell, per-category floor ratcheted 40 to 52. 72 new questions key 67
+claims, and no claim has reached the ceiling of five. All four form gates clean.
+Domain 378 and server 319 passing.
+
+**Three defects across 72 questions**, all caught by the gates before commit: one
+duplicate stem in each of two rounds of checking, and two answer-length flags.
+The rate has fallen with each round as the shape settled: a whole ticket in round
+1, four in round 2, four in round 3, three here.
+
 
 Take the bank from about 256 to about 328.
 
@@ -9651,7 +9662,7 @@ point of grouping the bank.
 | QUIZ-201 | Grow the observability bank, round 1 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |

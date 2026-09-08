@@ -834,6 +834,238 @@ const onCallDeveloperQuestions = [
         explanation: 'A study of over four thousand troubleshooting guides with feedback from four hundred on-call ' +
             'engineers found them widely used and measurably reducing mitigation effort, alongside a taxonomy of ' +
             'quality gaps. Both are true, so the right expectation is help rather than an answer.'
+    },
+    {
+        setup: 'You write an alert that greps for a specific phrase in a log line.',
+        question: 'What is the risk you have taken on?',
+        a: 'The grep will be slow once log volume grows',
+        b: 'The alert cannot include structured context',
+        c: 'Someone will reword the line and break it',
+        e: 'The phrase may appear in unrelated services',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Coupling'],
+        explanation: 'Between a fifth and nearly half of logging statements change over their lifetime, often within ' +
+            'days of being written, and nobody consults the people matching on them. An alert keyed to prose is ' +
+            'coupled to a string that its author does not think of as an interface.'
+    },
+    {
+        question: 'What should an alert match on instead of log wording?',
+        a: 'The severity level and the name of the service',
+        b: 'A regular expression tolerant of small edits',
+        c: 'A stable event identifier the code promises to keep',
+        e: 'The file and line number where the log was written',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Stability'],
+        explanation: 'Research on log stability recommends that anything downstream choose deliberately which ' +
+            'statements to depend on, because the text changes without warning. An identifier the emitting code ' +
+            'commits to is a contract, and a sentence that happens to be stable this month is not.'
+    },
+    {
+        setup: 'A tool suggests where to add logging and its suggestions look reasonable.',
+        question: 'What does that tell you about your codebase?',
+        a: 'That the logging is already close to complete',
+        b: 'That the tool was trained on similar projects',
+        c: 'That log placement follows unwritten regularities',
+        e: 'That the code follows a very standard structure',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Conventions'],
+        explanation: 'Models trained on two large industrial systems predicted where a logging statement belongs ' +
+            'with up to 90 percent F-score, despite developers reporting no shared guideline. The regularity is ' +
+            'real and tacit, which means it can be learned and has never been agreed.'
+    },
+    {
+        setup: 'Adding one label to a metric multiplies the number of stored series.',
+        question: 'What does that do to your queries?',
+        a: 'Nothing, since queries filter on the label anyway',
+        b: 'It slows writes but leaves read time unchanged',
+        c: 'It slows them, because access time follows cardinality',
+        e: 'It slows only the queries that group by that label',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Cardinality'],
+        explanation: 'Access time in a time-series store rises with the cardinality of the data and the number of ' +
+            'measurements, which historically pushed teams to keep fewer metrics at lower frequency. The cost lands ' +
+            'on the read path, so buying more storage does not buy the query time back.'
+    },
+    {
+        question: 'What lets a monitoring system answer queries in milliseconds?',
+        a: 'Indexing every label combination in advance',
+        b: 'Precomputing the aggregates dashboards ask for',
+        c: 'Compressing the recent window enough to hold in memory',
+        e: 'Sharding the data by service across many nodes',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Compression'],
+        explanation: 'Delta-of-delta timestamps with exclusive-or compressed values shrank one production store by ' +
+            'around ten times, which is what made keeping the recent window in memory affordable. Query latency ' +
+            'fell dramatically as a result, so the compression bought speed rather than costing it.'
+    },
+    {
+        setup: 'Your organisation runs monitoring on a stack that is years behind the market.',
+        question: 'How unusual is that in industry?',
+        a: 'Unusual, most organisations run current tooling',
+        b: 'Unusual outside of heavily regulated industries',
+        c: 'Common, because better tooling costs real investment',
+        e: 'Common only where there is no dedicated ops team',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Practice'],
+        explanation: 'A survey across more than seventy organisations found industrial monitoring commonly done with ' +
+            'crude technology despite a capable market, with the investment required given as the reason. The gap ' +
+            'between what exists and what is running is the normal condition rather than a local failing.'
+    },
+    {
+        setup: 'A report ranks your services by how many log lines they emit per request.',
+        question: 'What should you not conclude from it?',
+        a: 'That the noisiest services are worth investigating',
+        b: 'That some services log more than they need to',
+        c: 'That the quietest services are the healthiest ones',
+        e: 'That log volume varies more than the team expected',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Correlation'],
+        explanation: 'Files carrying more logging show higher post-release defect densities, and the direction is ' +
+            'not established. The reading the authors give is that developers log where they are concerned, so ' +
+            'quiet code is not demonstrated to be safe code, it is code nobody worried about while writing it.'
+    },
+    {
+        setup: 'The same error message appears in your logs from three different code paths.',
+        question: 'What does that cost you during an incident?',
+        a: 'Storage, because the message is repeated three times',
+        b: 'Parsing accuracy in the log pipeline downstream',
+        c: 'The ability to tell which path actually ran',
+        e: 'Confidence that the error is genuinely occurring',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Duplication'],
+        explanation: 'Duplicate logging statements are a recognised smell, and a manual study found 83 percent of ' +
+            'the problematic instances inside cloned code. The practical harm arrives during an incident, when the ' +
+            'message you are reading cannot distinguish between the paths that could have produced it.'
+    },
+    {
+        setup: 'You want to keep the failing spans and drop most of the routine ones.',
+        question: 'What must survive that reduction?',
+        a: 'The absolute timestamps on every retained span',
+        b: 'At least one complete trace per service pair',
+        c: 'The structure linking the spans you kept',
+        e: 'The sampling decision recorded on each span',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Span Sampling'],
+        explanation: 'Span-level sampling that preserves trace structure cut stored volume by about 81 percent while ' +
+            'keeping around 98 percent of faulty spans, and improved downstream root cause analysis. A bag of spans ' +
+            'without their parent relationships is much harder to read than a smaller number of whole traces.'
+    },
+    {
+        setup: 'Your objective is written to be safe under the worst plausible conditions.',
+        question: 'What has that made harder?',
+        a: 'Comparing the objective against a competitor',
+        b: 'Measuring it accurately during normal operation',
+        c: 'Using it to describe what normal behaviour is',
+        e: 'Renegotiating it when the service improves',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Definition'],
+        explanation: 'Existing cloud objectives are argued to be written to defend against corner cases rather than ' +
+            'to define normal behaviour, which is part of why they are surprisingly hard to define and easy to ' +
+            'misread. An objective built for the worst case tells nobody what to expect on an ordinary day.'
+    },
+    {
+        setup: 'A dashboard scores your service against a named quality metric from the literature.',
+        question: 'What is worth knowing about that metric?',
+        a: 'Whether it is normalised for service size',
+        b: 'Whether it is comparable across cloud providers',
+        c: 'Whether it has ever been empirically validated',
+        e: 'Whether it can be computed from your existing data',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Metric Validity'],
+        explanation: 'A review of 470 metric operationalizations across 84 studies found only around ten percent ' +
+            'empirically validated, with most addressing performance efficiency. A metric can be named, published ' +
+            'and widely used without anyone having shown it measures the property it claims.'
+    },
+    {
+        setup: 'Your service depends on a managed queue and a managed database.',
+        question: 'What does that bound about your availability?',
+        a: 'Nothing, if you retry against both dependencies',
+        b: 'Only the latency, since availability is independent',
+        c: 'Your ceiling, unless you isolate yourself from them',
+        e: 'Only the periods when both are degraded at once',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Dependencies'],
+        explanation: 'Failure data across web, cloud and gaming services shows high-level user-facing services ' +
+            'failing less often than the low-level infrastructure beneath them, which is attributed to fault ' +
+            'tolerance at the higher layer. Without that isolation your objective inherits your dependencies.'
+    },
+    {
+        setup: 'An alert has fired daily for a month and the team still reads it each time.',
+        question: 'What does the evidence predict will happen?',
+        a: 'Nothing, since responders adapt to a steady rate',
+        b: 'Response will improve as the pattern becomes familiar',
+        c: 'Acceptance will fall as the repeats accumulate',
+        e: 'The alert will be muted before anyone stops reading',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Repetition'],
+        explanation: 'Studies of decision-support alerts found repeats for the same subject, rather than elapsed ' +
+            'time, driving down acceptance. Newly deployed alerts did not show a decline over time on their own, so ' +
+            'the mechanism is repetition rather than familiarity.'
+    },
+    {
+        question: 'What makes an alert more likely to be ignored?',
+        a: 'Arriving outside working hours rather than inside',
+        b: 'Being routed to a shared inbox instead of a person',
+        c: 'Being designed badly, and norms that permit dismissal',
+        e: 'Coming from a system the team did not choose',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Alert Design'],
+        explanation: 'Reviews of alert fatigue describe it as a continuum rather than a switch, arising from the ' +
+            'design and clinical relevance of the alerts and from institutional norms as much as from raw volume. ' +
+            'Volume is the visible half and design is the half you can change.'
+    },
+    {
+        setup: 'A security team says their analysts miss real threats among the alert volume.',
+        question: 'How well documented is that problem?',
+        a: 'Anecdotally, with little published research behind it',
+        b: 'Only in vendor material promoting triage products',
+        c: 'Well, including reviews of causes and consequences',
+        e: 'Only for very large operations centres',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Evidence Base'],
+        explanation: 'Alert fatigue in security operations centres is documented in surveys and reviews as a cause ' +
+            'of overlooked critical threats and of analyst burnout, with a literature on mitigation through ' +
+            'automation and triage. It is one of the two settings where the effect has actually been studied.'
+    },
+    {
+        setup: 'A review concludes that the cause was a deploy that went out at nine.',
+        question: 'What is likely to be missing from that conclusion?',
+        a: 'The name of the engineer who approved the deploy',
+        b: 'The exact minute the first error was recorded',
+        c: 'The other conditions that let the deploy break things',
+        e: 'A comparison with previous deploys that succeeded',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Contributing Factors'],
+        explanation: 'Analysis of over two thousand incidents found a single root-cause label inadequate for ' +
+            'capturing what produced an incident, and manual single-label practice error-prone. A deploy is usually ' +
+            'the trigger rather than the whole explanation of why the system was fragile enough to break.'
+    },
+    {
+        setup: 'Every action item from your last review names the specific service that failed.',
+        question: 'What has the review probably not addressed?',
+        a: 'Whether the service should exist in that form',
+        b: 'Whether the incident was severe enough to review',
+        c: 'Whether other services share the same weakness',
+        e: 'Whether the response itself could have been faster',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Action Items'],
+        explanation: 'An analysis of 359 action items across 75 public incident reports found them scoped narrowly ' +
+            'to the incident that produced them, and mostly aimed at performance efficiency and reliability. ' +
+            'Addressing the instance is necessary and it leaves every sibling with the same flaw untouched.'
+    },
+    {
+        setup: 'A setting was changed to a value that is valid but means something unexpected.',
+        question: 'What kind of misconfiguration is that?',
+        a: 'A constraint violation caught too late',
+        b: 'A resource that was not available at start-up',
+        c: 'A misreading of what the setting actually means',
+        e: 'An integration error between two components',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Misconfiguration'],
+        explanation: 'A study of 772 real misconfiguration issues classifies causes as constraint violation, ' +
+            'resource unavailability, component integration error, and misinterpretation of configuration ' +
+            'semantics. The last is the one validation cannot catch, because the value is legal and the meaning was ' +
+            'misunderstood.'
     }
 ];
 

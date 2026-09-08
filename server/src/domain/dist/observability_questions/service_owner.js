@@ -833,6 +833,241 @@ const serviceOwnerQuestions = [
         explanation: 'Automated root cause analysis over a year of production incidents reached about 0.77 accuracy ' +
             'against the recorded category, which is a useful triage signal. The recorded category is itself a ' +
             'simplification, and a single label is known to be inadequate for what actually produced an incident.'
+    },
+    {
+        setup: 'A team documents its logging policy and audits the code against it a year later.',
+        question: 'What does the evidence suggest they will find?',
+        a: 'Close compliance, since the policy was written down',
+        b: 'Compliance in new code and drift in old code',
+        c: 'Gaps where people believe they instrumented and did not',
+        e: 'Over-logging, since policies encourage caution',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Intent'],
+        explanation: 'An industrial study combining interviews with source analysis found major gaps between stated ' +
+            'logging intentions and what the code contained, including snippets with no logging that the same ' +
+            'developers believed they had instrumented. Policy shapes intent, and intent is not what ships.'
+    },
+    {
+        setup: 'You are estimating how long a logging migration will take.',
+        question: 'What drives the size of that job?',
+        a: 'The proportion of source lines that are logging',
+        b: 'The number of distinct logging libraries in use',
+        c: 'The share of files containing any logging at all',
+        e: 'The volume of logs the services currently emit',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Reach'],
+        explanation: 'In one large system logging was about 3.73 percent of source lines and present in 72.36 percent ' +
+            'of files. The work scales with how many files you have to open and re-review, not with the number of ' +
+            'lines being changed, which is why these migrations run longer than the diff suggests.'
+    },
+    {
+        setup: 'Observability improvements keep being proposed and nobody is accountable for them.',
+        question: 'What does the interview evidence recommend?',
+        a: 'Rotating the responsibility between service teams',
+        b: 'Making the platform team the single owner',
+        c: 'Defining strategy, roles and responsibilities explicitly',
+        e: 'Tying observability work to incident review outcomes',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Ownership'],
+        explanation: 'Interviews with 28 practitioners surfaced a strong need for an organisational concept, meaning ' +
+            'strategy, roles and responsibilities, alongside the technical challenges. Without one, improvements ' +
+            'are proposed by whoever was last on call and owned by nobody the following week.'
+    },
+    {
+        setup: 'A team turns tracing on for a subset of endpoints to limit the cost.',
+        question: 'What should they measure to know the cost?',
+        a: 'The size of the trace data in the backend store',
+        b: 'The count of spans emitted per request path',
+        c: 'Throughput and latency, which both move measurably',
+        e: 'The CPU used by the tracing agent process',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Tracing Overhead'],
+        explanation: 'Reported overheads for common tracing frameworks span roughly 19 to 80 percent of throughput ' +
+            'and up to about 175 percent of latency, depending on application and environment. Storage is the ' +
+            'visible cost and the runtime cost is the one that shows up in your objectives.'
+    },
+    {
+        setup: 'Your compression is configured once and applied to every metric stream identically.',
+        question: 'What is the likely consequence?',
+        a: 'Consistent ratios that are easy to plan capacity around',
+        b: 'Higher CPU usage than a per-stream configuration',
+        c: 'Ratios well short of what per-block selection reaches',
+        e: 'Slower queries, because decoding is uniform',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Adaptive Encoding'],
+        explanation: 'A heuristic choosing the compressor per block from that block\'s statistical profile came ' +
+            'within about two percent of optimal and improved on the best single algorithm by over 13 percent at ' +
+            'negligible overhead. The unevenness in monitoring data is exactly what one fixed choice cannot use.'
+    },
+    {
+        setup: 'Finance asks why log retention costs so much and what would break if it were cut.',
+        question: 'What can you say from the evidence?',
+        a: 'That any reduction risks losing incident evidence',
+        b: 'That retention cost scales with the number of services',
+        c: 'That most stored logs are never read at all',
+        e: 'That compliance sets the floor and there is no room',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Retention'],
+        explanation: 'A cost analysis of retention windows found cutting ninety days to fourteen reducing storage ' +
+            'cost by up to 78 percent while preserving more than 97 percent of the logs actually accessed during ' +
+            'debugging. Most of what is retained is paid for and never opened.'
+    },
+    {
+        setup: 'A team wants a single number for how well instrumented a service is.',
+        question: 'What does the defect research offer as a proxy?',
+        a: 'The ratio of log lines to lines of code',
+        b: 'The number of distinct metrics exported',
+        c: 'Log-related metrics, which track defects surprisingly well',
+        e: 'The share of endpoints covered by a trace',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Prediction'],
+        explanation: 'Log-related product and process metrics correlated with post-release defects about as strongly ' +
+            'as pre-release defect counts, adding up to 40 percent explanatory power to a defect model. It is a ' +
+            'proxy for where attention went, which is a different thing from a quality score.'
+    },
+    {
+        setup: 'You want to reduce the time log defects sit undetected in your codebase.',
+        question: 'What does the evidence suggest is the constraint?',
+        a: 'The time it takes to fix them once reported',
+        b: 'The number of engineers who understand logging',
+        c: 'That nobody reads logs while nothing is wrong',
+        e: 'The absence of tests covering log output',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Log Defects'],
+        explanation: 'A study of log-related issues found a median of about 320 days from a defective statement ' +
+            'appearing to being reported, then five days to a fix. The repair is fast and the detection is not, ' +
+            'which points at review and automated checks rather than at capacity to fix.'
+    },
+    {
+        setup: 'Your sampler runs a cheap anomaly pass over everything before deciding what to keep.',
+        question: 'What does that ordering buy?',
+        a: 'Lower agent overhead than sampling at the head',
+        b: 'A guaranteed sampling rate under any load',
+        c: 'Far more of the diagnostically valuable data kept',
+        e: 'Traces that are complete rather than fragmentary',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Sampling Order'],
+        explanation: 'A framework that runs lightweight anomaly detection and root cause analysis over the full ' +
+            'stream before sampling captured 71 percent of critical traces and 96 percent of relevant logs at a 2.5 ' +
+            'percent rate, against far lower figures for sample-first methods. The rate did not change, the order ' +
+            'did.'
+    },
+    {
+        setup: 'A regulator asks how you assure the quality of service you promise.',
+        question: 'What does the research base offer you?',
+        a: 'Mature industrial frameworks with proven metrics',
+        b: 'Standardised metrics agreed across cloud providers',
+        c: 'Mostly academic work, with concrete metrics scarce',
+        e: 'Vendor certifications that cover the common cases',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Evidence Base'],
+        explanation: 'A systematic mapping of 328 studies found approaches to managing service level agreements ' +
+            'applied mostly in academic or controlled settings, with a scarcity of concrete metrics for ' +
+            'quantitative assessment. The apparatus looks more settled from outside than it is.'
+    },
+    {
+        setup: 'A business case for reliability work is rejected as not commercially material.',
+        question: 'What does the survey evidence say about that judgement?',
+        a: 'It is usually correct below a certain revenue scale',
+        b: 'It reflects a real absence of measurable benefit',
+        c: 'It is common, and downtime tracks monitoring maturity',
+        e: 'It is rare once an organisation has had an outage',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Investment'],
+        explanation: 'An industrial survey found decision-makers commonly not perceiving monitoring as a key asset, ' +
+            'while downtime correlated heavily with the level of automation and responsiveness monitoring enables. ' +
+            'The judgement is widespread and the correlation in the same study argues against it.'
+    },
+    {
+        setup: 'You are handed a tail latency figure with no description of how it was produced.',
+        question: 'How much weight should it carry?',
+        a: 'Full weight, since tail figures are hard to fake',
+        b: 'Partial, pending confirmation of the workload',
+        c: 'Little, because measurement faults here are common',
+        e: 'None, since tails cannot be measured outside production',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Measurement'],
+        explanation: 'Work on rigorous tail measurement identifies poor load-tester design, statistically inaccurate ' +
+            'aggregation and improper attribution as recurring faults that produce misleading conclusions. Without ' +
+            'the method, the number carries about as much information as the claim that it is fast.'
+    },
+    {
+        setup: 'Your quarterly report claims alert fatigue has improved because override rate fell.',
+        question: 'What is weak about that claim?',
+        a: 'Override rate is affected by the number of alerts',
+        b: 'A quarter is too short a window to see the effect',
+        c: 'Override rate is a proxy, not an agreed measure',
+        e: 'The rate excludes alerts that were never delivered',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Measurement'],
+        explanation: 'A systematic review of systematic reviews found alert fatigue poorly operationalised, with ' +
+            'most studies reporting quantity, override rate and acceptance rate rather than a defined measure. The ' +
+            'recommended one is a sustained fall in appropriate response against a baseline you established first.'
+    },
+    {
+        setup: 'You propose protected rest during long on-call rotations.',
+        question: 'How well supported is that intervention?',
+        a: 'Unsupported, since it has not been studied',
+        b: 'Contradicted, because it fragments the response',
+        c: 'Among the few with any supporting evidence',
+        e: 'Well supported, with several trials behind it',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Interventions'],
+        explanation: 'A systematic review of on-call fatigue management found little research beyond prescriptive ' +
+            'hours limits, with training, education and call management such as protected naps carrying some ' +
+            'supporting evidence. It is one of the better-supported options in a thin field.'
+    },
+    {
+        setup: 'A trial ranks two detectors by score and ignores how many alerts each raised.',
+        question: 'What might that ranking be hiding?',
+        a: 'That one detector is far slower to run than the other',
+        b: 'That the scores were computed on different windows',
+        c: 'That the ranking flips once workload is constrained',
+        e: 'That one detector needs labelled training data',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Alert Budget'],
+        explanation: 'Evaluating detectors under matched alert budgets found no detector dominating and rankings ' +
+            'reversing once the alert workload a team can absorb was enforced. Some methods reached near-zero ' +
+            'misses while producing more than ten times the intended alert load.'
+    },
+    {
+        setup: 'A reliability programme delivers thorough reviews and reliability does not improve.',
+        question: 'Where should you look for the gap?',
+        a: 'At the depth of the reviews being written',
+        b: 'At whether the right incidents are being reviewed',
+        c: 'Between the lessons and the changes they imply',
+        e: 'At whether the reviewers have enough seniority',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Follow-through'],
+        explanation: 'Research into how teams learn from failure found that turning what was learned into a ' +
+            'reliability improvement is not straightforward, and that established postmortem processes do not by ' +
+            'themselves achieve it. The writing improves long before the system does.'
+    },
+    {
+        setup: 'You are deciding which incident-response step to fund tooling for.',
+        question: 'Which step do practitioners find most costly by hand?',
+        a: 'Deciding whether the incident warrants a page',
+        b: 'Communicating status to stakeholders during it',
+        c: 'Working out the cause from logs and traces',
+        e: 'Writing the review afterwards in enough detail',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Automation'],
+        explanation: 'Manual investigation across logs and traces is repeatedly described as laborious and ' +
+            'error-prone for on-call engineers, and it is the stated motivation behind the body of work on ' +
+            'automated root cause analysis. It is where the most human time goes for the least reliable result.'
+    },
+    {
+        setup: 'Your fault-pattern statistics come only from the incidents that got a written review.',
+        question: 'What kind of error does that introduce?',
+        a: 'Random noise that averages out over enough incidents',
+        b: 'An undercount that is proportional across categories',
+        c: 'A skew toward the patterns severe incidents show',
+        e: 'A lag, because reviews are written weeks afterwards',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Sampling Bias'],
+        explanation: 'Labelling only the most severe incidents gives a skewed picture of fault patterns, and ' +
+            'automated labelling across ten thousand incidents at one provider revealed trends the severe-only ' +
+            'sample had missed. The bias is directional rather than a uniform undercount.'
     }
 ];
 exports.default = serviceOwnerQuestions;

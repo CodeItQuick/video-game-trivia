@@ -82,8 +82,8 @@ describe('the Observability bank', () => {
 describe('the floor under each Observability category', () => {
     // Ratcheted by each round of E18 to what that round achieved. QUIZ-193 filed
     // it at four, which was Incident Response & Debugging as QUIZ-192 measured
-    // it; QUIZ-201 took the thinnest to 16, QUIZ-202 to 28 and QUIZ-203 to 40.
-    const QUESTIONS_PER_CATEGORY = 40;
+    // it; QUIZ-201 took the thinnest to 16, QUIZ-202 to 28, QUIZ-203 to 40 and QUIZ-204 to 52.
+    const QUESTIONS_PER_CATEGORY = 52;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

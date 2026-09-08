@@ -846,6 +846,243 @@ const sreQuestions = [
         explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
             'supported only sporadically, with large effects appearing in one project or release and vanishing in ' +
             'the next. A published success is real evidence about that setting and weak evidence about yours.'
+    },
+    {
+        setup: 'You want to write a logging guideline that developers will actually follow.',
+        question: 'What does the research say they weigh today?',
+        a: 'Mainly the performance cost of each statement',
+        b: 'Mainly the conventions in the surrounding file',
+        c: 'A wide set of benefits and costs, balanced informally',
+        e: 'Mainly what the logging library makes convenient',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Decisions'],
+        explanation: 'A survey of 66 developers with a study of 223 logging issues found a wide range of benefits ' +
+            'and costs being weighed, balanced with ad hoc strategies, and most of those considerations absent from ' +
+            'prior research. A guideline that names only performance addresses a fraction of the real reasoning.'
+    },
+    {
+        setup: 'A privacy review asks whether your logs could contain personal data.',
+        question: 'What is the realistic answer for most systems?',
+        a: 'No, because redaction is applied at the logger',
+        b: 'No, because developers are trained not to log it',
+        c: 'Probably, and developers name it as a known cost',
+        e: 'Only in debug builds, which never run in production',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Sensitive Data'],
+        explanation: 'Exposing users\' sensitive information appears in developers\' own accounts of what logging ' +
+            'costs them. It is a recognised risk rather than an unusual accident, which is why the durable control ' +
+            'is redaction at the logger rather than vigilance at the keyboard.'
+    },
+    {
+        setup: 'A tracing rollout stalls at 60 percent of services and the traces are thin.',
+        question: 'What is the structural reason?',
+        a: 'The unadopted services generate most of the traffic',
+        b: 'Sampling rates were set inconsistently across teams',
+        c: 'A path breaks wherever context is not propagated',
+        e: 'The collector cannot merge traces from mixed versions',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Propagation'],
+        explanation: 'Distributed tracing requires every component to add and propagate headers, which is repeatedly ' +
+            'named as what has slowed its adoption. Partial adoption yields fragments rather than a proportional ' +
+            'share of complete traces, so the value arrives late and all at once.'
+    },
+    {
+        setup: 'Your monitoring store loses a few seconds of data when a node restarts.',
+        question: 'How should you weigh that against its availability?',
+        a: 'Data loss is unacceptable in a system of record',
+        b: 'Backfill the gap from the agents after recovery',
+        c: 'It is a reasonable trade if reads stay available',
+        e: 'Interpolate the missing points at query time',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Availability'],
+        explanation: 'One production monitoring store deliberately accepts dropping small amounts of data on the ' +
+            'write path in exchange for remaining available for reads and writes through failures, because ' +
+            'operators need aggregate behaviour now. Monitoring is not a system of record, which is what permits ' +
+            'the trade.'
+    },
+    {
+        setup: 'Approximating one stage of your telemetry pipeline saves less than hoped.',
+        question: 'Why might that be?',
+        a: 'The approximation error grows through the pipeline',
+        b: 'The savings were offset by extra query complexity',
+        c: 'The cost is spread across ingestion, compute and storage',
+        e: 'The stage you approximated was not the busiest one',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Query Cost'],
+        explanation: 'Rule queries over telemetry are expensive because of raw ingestion, repeated computation and ' +
+            'costly storage together, which is why work in this area targets all three stages. Optimising one ' +
+            'usually moves the cost to another rather than removing it.'
+    },
+    {
+        setup: 'A platform team proposes collecting less by deciding what to collect at runtime.',
+        question: 'What has that approach achieved in practice?',
+        a: 'Modest savings, offset by the decision overhead',
+        b: 'Large savings, at a measurable cost to diagnosis',
+        c: 'Large savings while preserving diagnostic quality',
+        e: 'Savings only for metrics, not for logs or traces',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Selective Collection'],
+        explanation: 'A system collecting selectively by which component is unhealthy, where it sits and at what ' +
+            'granularity cut log volume by as much as 95 percent while maintaining quality for downstream ' +
+            'diagnosis, particularly post-hoc. The default of collecting everything is expensive and not obviously ' +
+            'safer.'
+    },
+    {
+        setup: 'Your sampling keeps a fixed fraction of traces chosen without regard to content.',
+        question: 'What property of traces makes that a poor fit?',
+        a: 'Traces vary widely in the number of spans',
+        b: 'Traces are correlated with each other in time',
+        c: 'Their distribution is long-tailed, so rare ones vanish',
+        e: 'Traces from different services are not comparable',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Sampling'],
+        explanation: 'Uniform sampling is described as insufficient for preserving observability precisely because ' +
+            'traces follow a long-tail distribution, so the minority that are critical become rare or absent after ' +
+            'sampling. It is representative of volume and unrepresentative of what you will want to look at.'
+    },
+    {
+        setup: 'Your tracing design differs from a peer company at almost every stage.',
+        question: 'What does the survey evidence suggest that means?',
+        a: 'One of the two designs is significantly less mature',
+        b: 'The companies are at different scales of traffic',
+        c: 'Different trade-offs, since the shape usually converges',
+        e: 'Different vendor relationships driving the choices',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Convergence'],
+        explanation: 'An industrial survey across ten companies found large microservice systems commonly adopting a ' +
+            'tracing and analysis pipeline of the same broad shape, with implementations reflecting different ' +
+            'trade-offs among a variety of concerns. Divergence inside a converged shape is the expected pattern.'
+    },
+    {
+        setup: 'Your retained traces are all anomalous and comparison across them is unhelpful.',
+        question: 'What is missing from the retained set?',
+        a: 'Traces taken from the services that rarely fail',
+        b: 'Traces long enough to show the whole request',
+        c: 'The balance and coverage the whole set needs',
+        e: 'Traces from periods well outside the incident window',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Sample Quality'],
+        explanation: 'Tail-based samplers evaluate traces individually and neglect the collective attributes of the ' +
+            'retained set, meaning comprehensiveness, balance and consistency. Those belong to the sample rather ' +
+            'than to any trace, and a set made only of anomalies has no normal to read them against.'
+    },
+    {
+        setup: 'You have budget for either faster hardware or work on how requests queue.',
+        question: 'Which more reliably improves the tail?',
+        a: 'Faster hardware, which shortens every service time',
+        b: 'Neither reliably, without profiling the workload first',
+        c: 'The queueing work, given how tails are actually formed',
+        e: 'Faster hardware, since queueing is a software concern',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Prioritisation'],
+        explanation: 'Because slow requests block those behind them, most of a measured tail is ordinary work that ' +
+            'waited, and improving queueing behaviour is argued to yield more than mitigating individual hiccups. ' +
+            'Faster hardware shortens service times and leaves the disparity that fills the queue.'
+    },
+    {
+        setup: 'A team proposes running latency-critical services at the same utilisation as batch.',
+        question: 'What will that cost them?',
+        a: 'Nothing, if autoscaling reacts quickly enough',
+        b: 'Throughput, which will fall under contention',
+        c: 'The tail, and possibly their energy budget too',
+        e: 'Availability, since instances will be evicted',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Trade-offs'],
+        explanation: 'Server measurements show explicit trade-offs between throughput, energy and tail latency, and ' +
+            'strict tail requirements measurably limit how densely a fleet can be packed. Running both workloads at ' +
+            'one utilisation means one of them is being quietly given a different objective.'
+    },
+    {
+        setup: 'Your team debates whether to invest in a better experience metric.',
+        question: 'What is the argument for doing so?',
+        a: 'The simple metrics are difficult to collect reliably',
+        b: 'The simple metrics vary too much between browsers',
+        c: 'The simple metrics correlate poorly with experience',
+        e: 'The simple metrics cannot be compared across releases',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Proxy Metrics'],
+        explanation: 'The web performance literature frames this as a trade-off: metrics like document completion ' +
+            'are simple to measure and knowingly inaccurate, while the ones that track perceived quality are ' +
+            'complex enough to be relegated to lab experiments. The investment buys fidelity, not convenience.'
+    },
+    {
+        setup: 'Half your alerts are dismissed and the team says the volume is manageable.',
+        question: 'What should worry you about that report?',
+        a: 'That volume is being measured over the wrong window',
+        b: 'That dismissals are not being recorded consistently',
+        c: 'That fatigue is a continuum and design drives it too',
+        e: 'That the team may be under-reporting the burden',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Alert Design'],
+        explanation: 'Reviews describe alert fatigue as experienced on a continuum rather than as a threshold, and ' +
+            'driven by alert design and institutional norms as much as by volume. A manageable count with routine ' +
+            'dismissal is the condition itself rather than evidence against it.'
+    },
+    {
+        setup: 'A detector is tuned until it catches every incident in a replay of last quarter.',
+        question: 'What has that tuning likely optimised for?',
+        a: 'Detection speed on the incidents in the replay',
+        b: 'Robustness to changes in the underlying workload',
+        c: 'Point-level scores, which need not mean usable alerts',
+        e: 'Coverage of the services that failed most often',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Event Level'],
+        explanation: 'Point-level accuracy does not imply event-level detection: a detector can score well per ' +
+            'timestamp while fragmenting an incident into many alerts or missing its onset, and threshold and ' +
+            'minimum-duration choices change that substantially without touching the model.'
+    },
+    {
+        setup: 'Your machine-learning alerting pilot is accurate and the responders distrust it.',
+        question: 'What does the reported experience suggest?',
+        a: 'The accuracy claims will not survive contact with production',
+        b: 'Trust will follow once the team has used it longer',
+        c: 'Uninterpretable alerts are dismissed regardless of accuracy',
+        e: 'The pilot needs a fallback to the previous thresholds',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Interpretability'],
+        explanation: 'One production support team reported machine-learning pilots proving uninterpretable and ' +
+            'static thresholds producing overwhelming fatigue, with trust restored by simple interpretable rules ' +
+            'against a seasonal baseline. A responder who cannot reason about an alert will learn to dismiss it.'
+    },
+    {
+        setup: 'You are asked whether writing more runbooks is worth the effort.',
+        question: 'What does the large-scale evidence support?',
+        a: 'They pay off only for the most frequent alerts',
+        b: 'They are used less than teams expect them to be',
+        c: 'They are widely used and reduce mitigation effort',
+        e: 'They are superseded by automated remediation quickly',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Runbooks'],
+        explanation: 'A study of over four thousand troubleshooting guides mapped to incidents, with feedback from ' +
+            'more than four hundred on-call engineers, found them widely used and significantly reducing mitigation ' +
+            'effort, alongside a taxonomy of quality gaps. Worth writing and worth reviewing.'
+    },
+    {
+        setup: 'A team wants incident categories that will still be useful in three years.',
+        question: 'What should those categories be derived from?',
+        a: 'The taxonomy their cloud provider publishes',
+        b: 'The structure of the services being operated',
+        c: 'The contributing factors their own incidents show',
+        e: 'An industry standard set agreed across companies',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Taxonomy'],
+        explanation: 'Analysis of over two thousand incidents across more than four hundred services found ad hoc ' +
+            'taxonomies failing to span the factors that actually contribute, which motivated deriving a ' +
+            'hierarchical scheme from the incident corpus itself. Categories invented in advance encode what was ' +
+            'imaginable then.'
+    },
+    {
+        setup: 'You want to cut the duration of your worst incidents by a third.',
+        question: 'Where does the evidence say the time goes?',
+        a: 'Into diagnosing genuinely difficult faults',
+        b: 'Into coordinating between the responding teams',
+        c: 'Into gaps in detection and mitigation processes',
+        e: 'Into waiting for approval to deploy the fix',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Duration'],
+        explanation: 'A study of hundreds of high-severity incidents in a large cloud service found delays sitting ' +
+            'in the process: how long detection took, how root-causing proceeded, how mitigation was reached. The ' +
+            'fault sets a floor on duration and the process usually sets the actual number.'
     }
 ];
 
