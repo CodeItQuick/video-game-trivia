@@ -641,6 +641,258 @@ const distinguishedQuestions = [
             'applications, yielding between one and two more nines of availability and 6 to 18 percent lower cost. Against ' +
             'a carefully tuned policy the gap would be smaller and was not measured. The default is nonetheless what most ' +
             'teams are actually running.'
+    },
+    {
+        setup: 'Industry practice and the published advice on microservices disagree in your review.',
+        question: 'Which describes reality better?',
+        a: 'The advice',
+        b: 'Neither usefully',
+        c: 'The practice',
+        e: 'Both equally',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Industry Practice'],
+        explanation: 'Microservice systems built in industry vary widely in the practices they adopt and the benefits they ' +
+            'achieve, and differ markedly from what the literature advocates. Surveys of what teams do are descriptions ' +
+            'of reality; the advice is a prescription that reality has not been shown to follow. Neither settles what your ' +
+            'team should do, and only one of them claims to.'
+    },
+    {
+        setup: 'You cite a study showing microservices had no effect on velocity as evidence against them.',
+        question: 'What have you overstated?',
+        a: 'The sample size',
+        b: 'The study design',
+        c: 'The null result',
+        e: 'The publication date',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Velocity'],
+        explanation: 'The cohort study found no statistically significant difference in velocity between microservice and ' +
+            'monolithic projects, and adjusting for confounders did not produce one. A null result is evidence that the ' +
+            'promised speed-up was not observed, not evidence of harm. Teams migrate for maintainability and scalability ' +
+            'far more often than for velocity, which this study does not address.'
+    },
+    {
+        setup: 'You need to price the intermediate modular monolith step in a two-stage migration plan.',
+        question: 'What does the case study warn?',
+        a: 'Price it low',
+        b: 'Price it free',
+        c: 'Price it seriously',
+        e: 'Remove it entirely',
+        mmr: 400,
+        tags: ['Decomposition & Service Boundaries', 'Modular Monolith'],
+        explanation: 'Migration effort and performance cost are already significant at the modular monolith step, before ' +
+            'any move to separate services. It is a real architectural change with a real bill, and pricing it as the ' +
+            'cheap preparation understates the work twice: once when it is done, and again when the second stage is ' +
+            'planned against a baseline that was never true.'
+    },
+    {
+        setup: 'A vendor quotes the throughput cost of strong consistency without naming a deployment.',
+        question: 'How usable is that figure?',
+        a: 'Fully usable',
+        b: 'Usable with care',
+        c: 'Not usable',
+        e: 'Usable for planning',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Throughput'],
+        explanation: 'The measured cost of strong consistency spans about 10 percent in a centralised cluster, up to 95 ' +
+            'percent of throughput on particular products and workloads, and several hundred percent of added latency ' +
+            'across regions. A figure without its deployment could be any of those, which makes it a number rather than ' +
+            'evidence. The regime is not a footnote on the claim; it is the claim.'
+    },
+    {
+        setup: 'Your application uses several consistency levels and a reviewer calls that inconsistent design.',
+        question: 'How normal is that?',
+        a: 'They are right',
+        b: 'It is unusual',
+        c: 'It is normal',
+        e: 'It is unsupported',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Tunable Consistency'],
+        explanation: 'Consistency requirements are per-operation rather than per-system in practice, and production ' +
+            'applications use several levels within one deployment. Mixing levels is what a store offering tunable ' +
+            'consistency exists for. A single level is the arrangement that needs defending, because it either overpays ' +
+            'on operations that did not need it or underserves ones that did.'
+    },
+    {
+        setup: 'You must decide whether a robustness result for read committed applies after a code change.',
+        question: 'What does the change threaten?',
+        a: 'The database version',
+        b: 'The isolation level',
+        c: 'The program set',
+        e: 'The retry policy',
+        mmr: 400,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'Robustness against read committed is a property of a specific set of transaction programs: the ' +
+            'anomalies the level permits cannot all be realised by those programs. Adding or altering a program changes ' +
+            'the set the proof was about. The guarantee therefore has to be re-established whenever the transactions ' +
+            'change, which is a maintenance obligation rather than a one-off result.'
+    },
+    {
+        setup: 'You have a fixed refactoring budget and a component-level map of maintenance cost.',
+        question: 'What does the map buy you?',
+        a: 'An even split',
+        b: 'A random split',
+        c: 'A targeted split',
+        e: 'A deferred split',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Maintenance Cost'],
+        explanation: 'Tightly coupled components cost significantly more to maintain than loosely coupled ones, and a ' +
+            'small number of components generate a large proportion of total maintenance cost. The skew is what makes ' +
+            'targeting worth the measurement: under an even distribution every allocation would return the same, and the ' +
+            'map would tell you nothing you could act on.'
+    },
+    {
+        setup: 'A study reports patterns harming quality and another reports them helping it.',
+        question: 'What reconciles the two?',
+        a: 'Publication bias',
+        b: 'Sample sizes',
+        c: 'Context and knowledge',
+        e: 'Language choice',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A systematic mapping found no firm support for general claims about patterns, a maintenance study ' +
+            'found several quality attributes worsened, and a multi-site replication found Decorator helpful for ' +
+            'developers who already knew it. The results are compatible once the moderators are named: which pattern, ' +
+            'which task, and whether the developer knows the pattern.'
+    },
+    {
+        setup: 'You want to know whether your architecture is drifting before anyone reports a problem.',
+        question: 'Which signal arrives earliest?',
+        a: 'Incident reports',
+        b: 'Velocity charts',
+        c: 'Review comments',
+        e: 'Support tickets',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Erosion Symptoms'],
+        explanation: 'Erosion symptoms appear in code review discussions, most often as architectural violation, duplicate ' +
+            'functionality and cyclic dependency, and most reviews that identify one lead to its removal. Reviews happen ' +
+            'before the change lands, which puts them ahead of every signal that depends on the change being in ' +
+            'production. The share of comments that discuss erosion is small but notable.'
+    },
+    {
+        setup: 'Your organisational structure changes and the service boundaries stay exactly where they were.',
+        question: 'What should you expect?',
+        a: 'Nothing changes',
+        b: 'Cleaner ownership',
+        c: 'Faster debt growth',
+        e: 'Fewer incidents',
+        mmr: 400,
+        tags: ['Coupling & Change Cost', 'Conway Misalignment'],
+        explanation: 'Misalignment between architectural structure and organisational structure worsens technical debt ' +
+            'accumulation in microservice systems. A reorganisation moves one of the two structures, so alignment that ' +
+            'held before it can stop holding without any code changing. The debt gathers where ownership became unclear, ' +
+            'and it is paid in coordination before it is paid anywhere visible.'
+    },
+    {
+        setup: 'A crisis forces a refactoring and you must choose what to fix under time pressure.',
+        question: 'What has the crisis chosen?',
+        a: 'The cheapest debt',
+        b: 'The oldest debt',
+        c: 'The blocking debt',
+        e: 'The exponential debt',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reactive Refactoring'],
+        explanation: 'Architectural debt accumulates constantly and refactoring is typically triggered reactively by a ' +
+            'delivery crisis rather than planned. The crisis selects whatever is blocking delivery now, which is rarely ' +
+            'the minority of debts accruing interest exponentially. Reacting therefore costs the prioritisation that made ' +
+            'repayment worth doing in the first place.'
+    },
+    {
+        setup: 'Your remediation plan treats architectural debt with the tools that handled your code debt.',
+        question: 'Why will that fall short?',
+        a: 'It is older',
+        b: 'It is larger',
+        c: 'It spans dependencies',
+        e: 'It is rarer',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Detection'],
+        explanation: 'Architectural debt is much harder to detect and far more expensive to remediate than code-level ' +
+            'debt, because it propagates through architectural dependencies rather than sitting inside a file. A tool that ' +
+            'examines one file at a time cannot represent a problem whose nature is the relationship between several. The ' +
+            'mechanism is what separates the two, not the size of either.'
+    },
+    {
+        setup: 'You compare a static analysis debt report against what your developers write in their comments.',
+        question: 'What should the disagreement tell you?',
+        a: 'The tool erred',
+        b: 'The team erred',
+        c: 'Both see partly',
+        e: 'Neither matters',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Debt Measurement'],
+        explanation: 'Measured technical debt and self-admitted technical debt differed significantly across fourteen ' +
+            'production-grade products. Tools demonstrate their strength on low-level items that violate predefined rules ' +
+            'and their weakness on higher-level design decisions, which is exactly where developer comments live. The ' +
+            'authors urge teams not to rely on the measurement alone.'
+    },
+    {
+        setup: 'A dashboard shows your debt density falling steadily over the last four releases.',
+        question: 'What does that not tell you?',
+        a: 'The trend',
+        b: 'The measurement',
+        c: 'The reliability effect',
+        e: 'The release count',
+        mmr: 400,
+        tags: ['Architectural Debt Over Time', 'Reliability'],
+        explanation: 'Technical debt measurably reduces the reliability of enterprise systems over a multi-year lifecycle, ' +
+            'which is a horizon no four-release trend reaches. A falling density is a real and welcome signal about the ' +
+            'code. What it cannot report is the accumulated effect on reliability, which is measured in years and shows up ' +
+            'as failures rather than as a metric on a dashboard.'
+    },
+    {
+        setup: 'You must argue for scaling up rather than out to a team that considers that outdated.',
+        question: 'What is the strongest evidence?',
+        a: 'Overhead figures',
+        b: 'Vendor pricing',
+        c: 'Sustained-workload cost',
+        e: 'Instance counts',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Vertical Scaling'],
+        explanation: 'Scaling out carries much lower overhead per instance, and scaling up is nonetheless found more ' +
+            'cost-effective in sustaining a heavier sustained workload. The overhead figure is the half that supports the ' +
+            'other side, so leading with it concedes the argument. The cost of sustaining the load is the measure on which ' +
+            'the case actually rests.'
+    },
+    {
+        setup: 'An autoscaler over-provisions during an incident and the metrics it read were corrupted.',
+        question: 'What does that reveal?',
+        a: 'A tuning error',
+        b: 'A capacity error',
+        c: 'A metric dependency',
+        e: 'A billing error',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Autoscaling depends on accurate performance metrics, and infrastructure faults that corrupt them ' +
+            'make autoscalers systematically over- or under-provision. Storage faults produced the largest cost overhead ' +
+            'and routing anomalies biased consistently towards under-provisioning. The failure is in the input rather than ' +
+            'in the policy, which is why retuning thresholds does not address it.'
+    },
+    {
+        setup: 'You must choose an autoscaling policy and both candidates beat static provisioning in their papers.',
+        question: 'What does that tell you?',
+        a: 'Either will do',
+        b: 'Both are strong',
+        c: 'Very little',
+        e: 'The newer wins',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'A newly proposed policy is seldom compared against the state of the art and is often compared only ' +
+            'to static provisioning against a predefined target, while relative performance differs by workload. Two ' +
+            'policies each beating the same weak baseline are not thereby comparable to each other, and neither result ' +
+            'transfers to an operating condition the papers did not test.'
+    },
+    {
+        setup: 'Your billing granularity moves from per-hour to per-second across your whole fleet.',
+        question: 'What happens to the quarantine gain?',
+        a: 'It grows',
+        b: 'It holds',
+        c: 'It shrinks',
+        e: 'It inverts',
+        mmr: 400,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Quarantining surplus instances until their billing period ends rather than terminating them ' +
+            'immediately cut simulated rental cost by about 7 percent, and the saving exists only because the remainder of ' +
+            'the period was already paid for. Per-second billing leaves almost no remainder, so the technique keeps ' +
+            'working and has almost nothing left to recover.'
     }
 ];
 

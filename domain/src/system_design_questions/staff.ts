@@ -642,6 +642,258 @@ const staffQuestions = [
             'compared only to static provisioning against a predefined quality target. Relative performance differs by ' +
             'workload, so two policies each beating a static baseline tell you nothing about which beats the other on ' +
             'yours. The gap is in the evaluation practice rather than in the policies.'
+    },
+    {
+        setup: 'Your organisation surveys teams on why they migrated and publishes the ranking as an outcome.',
+        question: 'What is wrong with that?',
+        a: 'The sample size',
+        b: 'The ranking method',
+        c: 'The word outcome',
+        e: 'The survey timing',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Outcomes'],
+        explanation: 'Maintainability and scalability are consistently ranked by practitioners as the dominant motivations ' +
+            'for migrating, and few studies assess whether the migration delivered either. A motivation survey answers ' +
+            'what teams wanted. Publishing it as an outcome answers a question nobody measured, and the substitution is ' +
+            'common enough that the ledger keeps the two claims separate on purpose.'
+    },
+    {
+        setup: 'You must decide whether to extract one service or to run a full migration programme.',
+        question: 'Which finding applies to extraction?',
+        a: 'The organisational one',
+        b: 'The infrastructure one',
+        c: 'Neither directly',
+        e: 'The tooling one',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
+        explanation: 'The finding that a migration is a long-running organisational change, with much of the work in ' +
+            'infrastructure and in how software is developed, is drawn from large organisational migrations rather than ' +
+            'from a single service extraction. Extracting one service is a smaller thing that the evidence does not ' +
+            'describe, and borrowing the caution wholesale would overstate what is known.'
+    },
+    {
+        setup: 'Your team splits services by business capability because that is the standard advice.',
+        question: 'What do mature teams weigh?',
+        a: 'Capability boundaries',
+        b: 'Bounded contexts',
+        c: 'Resource consumption',
+        e: 'Team preferences',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Service Boundaries'],
+        explanation: 'Teams with two or more years of microservice experience deliberately deviate from standard ' +
+            'decomposition advice, splitting services by resource consumption and intended deployment infrastructure ' +
+            'rather than by business capability. The advice is a reasonable first position. The evidence is that ' +
+            'experienced teams move off it, which is different from the advice being wrong to start with.'
+    },
+    {
+        setup: 'You compare a decomposition against another team\'s using the metrics each of you chose.',
+        question: 'What does that comparison prove?',
+        a: 'Yours is better',
+        b: 'Theirs is better',
+        c: 'Very little',
+        e: 'Both are equal',
+        mmr: 350,
+        tags: ['Decomposition & Service Boundaries', 'Decomposition Tooling'],
+        explanation: 'Monolith decomposition remains immature as a practice, with no standardised metrics, datasets or ' +
+            'baselines established and thin tool support. Two teams measuring with instruments they each picked are not ' +
+            'measuring the same thing. The absence is in the field rather than in either team, and it is why such ' +
+            'comparisons stay arguments rather than becoming findings.'
+    },
+    {
+        setup: 'Your single-region cluster is moved to three regions and the consistency setting stays the same.',
+        question: 'What changes about the cost?',
+        a: 'Nothing changes',
+        b: 'It falls slightly',
+        c: 'It rises sharply',
+        e: 'It rises slightly',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Geographic Distribution'],
+        explanation: 'Geographic distribution rather than the consistency setting alone is what makes strong consistency ' +
+            'expensive. The same three-replica cluster cost about 22 percent centralised and showed read and write latency ' +
+            'increases of several hundred percent once spread across regions. The setting is unchanged in both runs, which ' +
+            'is what isolates distance as the cause.'
+    },
+    {
+        setup: 'You are told strong consistency has one price and you should budget for it once.',
+        question: 'What makes the price move?',
+        a: 'The vendor contract',
+        b: 'The client library',
+        c: 'Workload and geography',
+        e: 'The schema design',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Throughput'],
+        explanation: 'The reported cost of strong consistency ranges from about 10 percent in a centralised cluster to ' +
+            'over 600 percent in latency when replicas and clients are globally distributed, and up to 95 percent of ' +
+            'throughput on particular products and workloads. Workload shape and geographic spread are what move it, ' +
+            'which is why a single budgeted figure is a guess wearing a decimal point.'
+    },
+    {
+        setup: 'A checker generates workloads for a week and finds one isolation anomaly in your database.',
+        question: 'How should you weigh that?',
+        a: 'Weak evidence',
+        b: 'Thin evidence',
+        c: 'Strong evidence',
+        e: 'Evidence of correctness',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'A found anomaly witnesses a violation of a stated guarantee, which is why checkers are built to ' +
+            'produce them: the finding is asymmetric. One anomaly shows the guarantee does not hold, while a week without ' +
+            'one shows only that this workload and these faults did not reach the failure. The absence is the weak half ' +
+            'of the evidence, not the presence.'
+    },
+    {
+        setup: 'You raise the isolation level of a contended workload and measure the violations afterwards.',
+        question: 'Why measure rather than assume?',
+        a: 'Levels are slow',
+        b: 'Levels are costly',
+        c: 'Inversions exist',
+        e: 'Levels are optional',
+        mmr: 350,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'In an identified region of the configuration space, set by multiprogramming level and contention ' +
+            'frequency, snapshot isolation produced more integrity violations than multi-version read committed despite ' +
+            'sitting higher in the ordering. The inversion is regional rather than general. The lesson is that the ' +
+            'ordering is a guide and your configuration is the fact.'
+    },
+    {
+        setup: 'Your complexity is already high and you reduce it slightly in one module.',
+        question: 'What does the evidence predict?',
+        a: 'No effect',
+        b: 'A small effect',
+        c: 'A larger effect',
+        e: 'A negative effect',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Complexity Cost'],
+        explanation: 'The adverse effects of team instability and knowledge diversity on maintenance productivity are ' +
+            'significantly amplified only when software complexity grows high, which makes the relationship non-linear ' +
+            'rather than proportional. Work at the high end of the range therefore has more available to it than the same ' +
+            'work lower down. The direction of causation is still not established.'
+    },
+    {
+        setup: 'A pipeline reports smells in files that are also your largest and most-changed.',
+        question: 'What must you control for?',
+        a: 'The commit authors',
+        b: 'The review times',
+        c: 'The file size',
+        e: 'The branch count',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Architectural Smells'],
+        explanation: 'Files carrying architectural smells co-change more frequently than clean files, and the effect ' +
+            'strengthens as files grow larger. Without controlling for size, a smell report and a size report point at the ' +
+            'same files and neither tells you which property is doing the work. The pipeline that measures both is more ' +
+            'informative than either on its own.'
+    },
+    {
+        setup: 'Your team has used one pattern for years and a new hire has never seen it.',
+        question: 'What follows for maintenance?',
+        a: 'Equal maintenance',
+        b: 'Faster maintenance',
+        c: 'Slower maintenance',
+        e: 'Fewer defects',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'A multi-site replication found the maintenance benefit of Decorator held only for developers with ' +
+            'prior knowledge of the pattern, and Abstract Factory required more knowledge still before it beat the simpler ' +
+            'solution. The moderator is knowledge of the specific pattern rather than experience in general, so a capable ' +
+            'engineer meeting an unfamiliar pattern is in the unfavourable case.'
+    },
+    {
+        setup: 'Your commit history shows two people touching most services and everyone else touching one.',
+        question: 'What have you found?',
+        a: 'Healthy ownership',
+        b: 'Staffing gaps',
+        c: 'Organisational coupling',
+        e: 'Review bottlenecks',
+        mmr: 350,
+        tags: ['Coupling & Change Cost', 'Organisational Coupling'],
+        explanation: 'Across 38 open-source microservice projects, organisational coupling was caused mainly by the ' +
+            'leaders and major contributors of the microservices working across service boundaries. The pattern looks like ' +
+            'seniority and behaves like coupling: it creates managerial cost and technical debt that the architecture ' +
+            'diagram, which is correct, cannot show.'
+    },
+    {
+        setup: 'You reduce your team to people of identical seniority to make debt discussions faster.',
+        question: 'What does that cost the team?',
+        a: 'Meeting time',
+        b: 'Review depth',
+        c: 'Debt coverage',
+        e: 'Tooling budget',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'Experienced developers concentrate on human factors as causes of technical debt and external quality ' +
+            'attributes as effects, while less experienced ones concentrate on technical issues and internal quality. ' +
+            'Homogeneous experience erodes the team\'s ability to manage debt, because the half nobody is looking at goes ' +
+            'unidentified rather than being judged unimportant.'
+    },
+    {
+        setup: 'You want to catch architectural decay early rather than after it has hardened.',
+        question: 'What does forecasting need?',
+        a: 'Issue history alone',
+        b: 'Release notes',
+        c: 'Architectural views',
+        e: 'Team surveys',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'Forecasting Decay'],
+        explanation: 'Models using multiple architectural views, structural and semantic, together with architectural ' +
+            'metrics predicted low architectural quality with high performance, including decay that appeared suddenly in ' +
+            'a module. Activity records describe what changed rather than how the parts relate, which is why they are the ' +
+            'weaker signal for a problem defined by relationships.'
+    },
+    {
+        setup: 'Your aging system is stable, well staffed and slowly becoming harder to change.',
+        question: 'What does the evidence recommend?',
+        a: 'Maintain indefinitely',
+        b: 'Rebuild immediately',
+        c: 'Plan its retirement',
+        e: 'Freeze all change',
+        mmr: 350,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Architectural improvements slow atrophy but do not stop it, and the modularity antidote loses ' +
+            'potency as a system ages. The authors\' conclusion is that organisations must plan to eventually phase these ' +
+            'systems out rather than just hoping to maintain them. That is a planning horizon rather than an instruction ' +
+            'to rewrite anything today.'
+    },
+    {
+        setup: 'A policy comparison shows three scaling styles performing indistinguishably on your workload.',
+        question: 'Where should you look next?',
+        a: 'Raw throughput',
+        b: 'Raw latency',
+        c: 'Cost and complexity',
+        e: 'Error rates',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Scaling Policies'],
+        explanation: 'Three scaling policies of different styles all improved performance in the evaluated scenario with ' +
+            'no significant difference between them, and the trade-offs appeared instead in cost, efficiency and ' +
+            'complexity. When the dimension you were comparing on cannot separate the candidates, the decision has to move ' +
+            'to the dimensions that can.'
+    },
+    {
+        setup: 'You run a serverless workload and want to know where your memory bill actually goes.',
+        question: 'What holds most of it?',
+        a: 'Active requests',
+        b: 'Cached responses',
+        c: 'The scaling policy',
+        e: 'Runtime libraries',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Serverless scaling policies allocate two to ten times more memory than is actively used, alongside ' +
+            'instance churn equivalent to 10 to 40 percent of request-handling CPU cycles. The allocation is a property of ' +
+            'how the platform keeps capacity warm rather than of what the application does, which is why tuning the ' +
+            'application will not reach it.'
+    },
+    {
+        setup: 'You must justify replacing a default CPU-threshold autoscaler with something else.',
+        question: 'What figures support that?',
+        a: 'Latency percentiles',
+        b: 'Utilisation averages',
+        c: 'Availability and cost',
+        e: 'Deployment counts',
+        mmr: 350,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Multi-objective optimisation of availability against cost found configurations with one to two more ' +
+            'nines of availability and 6 to 18 percent lower cost than the industry-standard CPU-based autoscaler on two ' +
+            'microservice applications. Those are the two figures a business case is made of, and they were improved ' +
+            'together rather than traded against each other.'
     }
 ];
 

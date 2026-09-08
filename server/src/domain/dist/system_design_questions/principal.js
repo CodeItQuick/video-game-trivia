@@ -643,6 +643,258 @@ const principalQuestions = [
             'insufficient resource allocation, while storage faults generate the largest cost overhead in the other ' +
             'direction. Horizontal scaling is the more susceptible of the two modes, particularly near threshold ' +
             'boundaries. An autoscaler cannot distinguish a failure artefact from real demand unless it is built to.'
+    },
+    {
+        setup: 'You want the large-platform case studies to apply to your own migration decision.',
+        question: 'What would have to be true?',
+        a: 'Similar tooling',
+        b: 'Similar team size',
+        c: 'Vertical scaling exhausted',
+        e: 'Similar language',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Migration Motivation'],
+        explanation: 'The evidence does not support extrapolating large-platform benefits to systems that can still be ' +
+            'scaled vertically. The condition that transfers the case study is therefore the one about capacity rather ' +
+            'than any resemblance in staffing or stack. Once a single machine genuinely will not do, you are inside the ' +
+            'regime those platforms were operating in.'
+    },
+    {
+        setup: 'The domain-driven design studies you cite all report improvements to the systems they describe.',
+        question: 'What do many of them lack?',
+        a: 'Peer review',
+        b: 'Named authors',
+        c: 'Empirical evidence',
+        e: 'Recent publication',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Domain-Driven Design'],
+        explanation: 'Domain-driven design is reported to improve systems and is widely applied to microservice ' +
+            'decomposition, but a substantial share of the studies reporting that improvement lack empirical evidence for ' +
+            'it. Reports are not measurements. The practice may be sound and the literature currently cannot tell you ' +
+            'whether it is, which is a different claim from saying it fails.'
+    },
+    {
+        setup: 'A mature team tells you it deliberately writes every service in one language.',
+        question: 'What reason do they give?',
+        a: 'Hiring is easier',
+        b: 'Tooling is cheaper',
+        c: 'Reuse survives',
+        e: 'Reviews are faster',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Polyglot Persistence'],
+        explanation: 'Most industrial microservice systems do not exhibit the technological diversity expected of the ' +
+            'style, and mature teams report refraining from multiple languages on purpose because that practice hinders ' +
+            'reuse opportunities across services. The freedom is real and is declined for a stated reason rather than ' +
+            'through inertia, which is what makes the refusal evidence rather than an anecdote.'
+    },
+    {
+        setup: 'You plan to build shared infrastructure once enough services exist to justify it.',
+        question: 'When did successful teams build it?',
+        a: 'After ten services',
+        b: 'After the migration',
+        c: 'Early in development',
+        e: 'After an incident',
+        mmr: 300,
+        tags: ['Decomposition & Service Boundaries', 'Shared Infrastructure'],
+        explanation: 'Teams that succeeded with microservices identified robust shared infrastructural support established ' +
+            'early in the development process as a main contributing factor. Waiting for the justification means every ' +
+            'service built before it carries its own arrangements, and those arrangements are what the shared layer then ' +
+            'has to replace. These are teams that succeeded, so survivorship applies.'
+    },
+    {
+        setup: 'You must pick a database and you care about both throughput and latency.',
+        question: 'How many decisions is that?',
+        a: 'One decision',
+        b: 'None, they align',
+        c: 'Two decisions',
+        e: 'Three decisions',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Database Selection'],
+        explanation: 'Benchmarking three NoSQL products on the same workload and hardware changed throughput by an order ' +
+            'of magnitude, and the highest-throughput product was not the lowest-latency one. The two properties do not ' +
+            'travel together, so choosing for one is choosing against the other unless the workload happens to be served ' +
+            'well by the same product on both.'
+    },
+    {
+        setup: 'You settle on one strong consistency level for every operation in the deployment.',
+        question: 'What does that cost you?',
+        a: 'Nothing measurable',
+        b: 'Only storage',
+        c: 'Throughput everywhere',
+        e: 'Only durability',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'Tunable Consistency'],
+        explanation: 'Consistency requirements are per-operation rather than per-system in practice, and production ' +
+            'applications use several levels within one deployment. A single strong setting pays the coordination cost on ' +
+            'every operation, including the ones that would have tolerated staleness. The bill lands as throughput, which ' +
+            'is the figure the benchmarks measure.'
+    },
+    {
+        setup: 'A reviewer asks what the CAP theorem permits your system to do outside a partition.',
+        question: 'What is the answer?',
+        a: 'Very little',
+        b: 'Only reads',
+        c: 'Anything',
+        e: 'Only writes',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP'],
+        explanation: 'The CAP theorem constrains a system only while a partition is occurring and imposes no restriction ' +
+            'on its capabilities during normal operation. What does still apply is the consistency and latency trade-off, ' +
+            'which is a different constraint from a different result. Treating CAP as a permanent budget of two properties ' +
+            'is the misreading its own authors have written about.'
+    },
+    {
+        setup: 'You want a framework for reasoning about consistency that survives a careful review.',
+        question: 'What should you reach for?',
+        a: 'CAP alone',
+        b: 'BASE alone',
+        c: 'PACELC and measurement',
+        e: 'Vendor guidance',
+        mmr: 300,
+        tags: ['Consistency & Its Price', 'CAP Critique'],
+        explanation: 'CAP\'s definitions are ambiguous and its formalisation contested enough that its usefulness as a ' +
+            'practical reasoning tool is disputed. PACELC describes both the partition case and normal operation, and the ' +
+            'measured costs of consistency settings vary so widely by product, workload and geography that a framework ' +
+            'alone was never going to be enough.'
+    },
+    {
+        setup: 'Two teams with different architectures each plan the same refactoring investment.',
+        question: 'What differs between them?',
+        a: 'The effort required',
+        b: 'The tooling needed',
+        c: 'The benefit available',
+        e: 'The review burden',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Refactoring Payoff'],
+        explanation: 'The maintenance benefit available from refactoring depends on the shape of the existing architecture ' +
+            'and differs sharply between hierarchical and core-periphery designs. The same investment buys different ' +
+            'amounts in the two shapes. That is why a payoff estimate borrowed from another team is really an assumption ' +
+            'about your architecture wearing the disguise of a number.'
+    },
+    {
+        setup: 'You look for the files driving maintenance cost and find they are not the biggest ones.',
+        question: 'What joins them instead?',
+        a: 'Shared authors',
+        b: 'Shared directories',
+        c: 'Design flaws',
+        e: 'Shared naming',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Hotspot Files'],
+        explanation: 'A small share of a project\'s files, when architecturally connected through design flaws, accounts ' +
+            'for a large share of its maintenance effort. The qualifier does the work: the files are expensive because of ' +
+            'how they are joined, not because of where they sit or who wrote them. Finding them needs the dependency ' +
+            'structure and the revision history together.'
+    },
+    {
+        setup: 'You suspect your service boundaries and team boundaries have drifted apart.',
+        question: 'How would you detect that?',
+        a: 'Read the diagram',
+        b: 'Survey the leads',
+        c: 'Compare both structures',
+        e: 'Count the services',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Conway Misalignment'],
+        explanation: 'Misalignment between architectural structure and organisational structure worsens technical debt ' +
+            'accumulation in microservice systems. Neither structure is wrong on its own, so neither can be inspected ' +
+            'alone to find the problem. The measurement is the comparison, and the evidence for it comes from contribution ' +
+            'data rather than from anyone\'s account of who owns what.'
+    },
+    {
+        setup: 'Modular maintenance cuts the failures your local errors were causing.',
+        question: 'Which failures rise instead?',
+        a: 'Configuration failures',
+        b: 'Deployment failures',
+        c: 'Interaction failures',
+        e: 'Hardware failures',
+        mmr: 300,
+        tags: ['Coupling & Change Cost', 'Modular Maintenance'],
+        explanation: 'Modular maintenance is markedly more effective than architectural maintenance at reducing failures ' +
+            'caused by local errors, while increasing failures arising from the interactions it does not address. Fixing ' +
+            'the parts leaves the joins, and the joins are where the remaining failures come from. The total does not ' +
+            'move so much as change character.'
+    },
+    {
+        setup: 'You need to find the minority of debts that accrue interest exponentially.',
+        question: 'What identifies them?',
+        a: 'Their age',
+        b: 'Their file count',
+        c: 'Their growth rate',
+        e: 'Their author count',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Most architectural debts accrue interest at a stable linear rate while a minority accrue ' +
+            'exponentially, and it is the minority that repays prioritisation. What separates them is how the cost has ' +
+            'moved over time rather than any static property, so identifying them needs history. Age and size are the ' +
+            'properties easiest to sort by and are not the ones that decide the bill.'
+    },
+    {
+        setup: 'Your microservice system accrues debt fast despite the loose coupling it was built for.',
+        question: 'Which debts dominate the reports?',
+        a: 'Duplicated logic',
+        b: 'Missing tests',
+        c: 'Databases and APIs',
+        e: 'Outdated libraries',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Microservice Debt'],
+        explanation: 'Shared databases and poor API design are the architectural debts practitioners most often report in ' +
+            'microservice systems, and both create coupling between teams. The style is promised loose coupling and is ' +
+            'nonetheless notably vulnerable to debt, cycling rapidly through accumulation and repayment. The debts that ' +
+            'dominate are the ones that reintroduce exactly what the split was meant to remove.'
+    },
+    {
+        setup: 'You want to argue that debt threatens the system rather than only the team building it.',
+        question: 'What evidence supports that?',
+        a: 'Morale surveys',
+        b: 'Velocity charts',
+        c: 'Reliability over years',
+        e: 'Review durations',
+        mmr: 300,
+        tags: ['Architectural Debt Over Time', 'Reliability'],
+        explanation: 'A competing risks analysis found that technical debt measurably reduces the reliability of ' +
+            'enterprise systems over a multi-year lifecycle. Morale and velocity are real costs and they land on the ' +
+            'people doing the work, which is an argument for the team. Reliability lands on the people depending on the ' +
+            'system, which is the argument that reaches a different audience.'
+    },
+    {
+        setup: 'You add instances past the knee and the response time rises rather than falls.',
+        question: 'What is consuming the gain?',
+        a: 'Instance startup',
+        b: 'Storage contention',
+        c: 'Coordination overhead',
+        e: 'Image pulling',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Horizontal Scaling'],
+        explanation: 'Scaling out beyond a certain number of instances degrades application performance rather than ' +
+            'improving it, as coordination and communication grow with the instance count until they dominate the capacity ' +
+            'added. The count where that turns is workload-specific rather than fixed, so the useful conclusion is to ' +
+            'watch for the knee rather than to expect it anywhere in particular.'
+    },
+    {
+        setup: 'Both architectures are replicated and you compare how many replicas each needs.',
+        question: 'Which needs fewer?',
+        a: 'The monolith',
+        b: 'Neither clearly',
+        c: 'The service version',
+        e: 'Both alike',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'Replication'],
+        explanation: 'Once replicated and scaled out, the microservice architecture is more efficient in memory and CPU ' +
+            'use and reaches optimal performance with fewer replicas than the monolith. Replica count is the practical ' +
+            'form of that efficiency, because it is what appears on the bill. Unreplicated, the comparison runs the other ' +
+            'way on every measure.'
+    },
+    {
+        setup: 'Every service in your deployment is replicated and throughput still will not rise.',
+        question: 'Why does the gateway matter?',
+        a: 'It holds state',
+        b: 'It logs everything',
+        c: 'Everything passes through',
+        e: 'It terminates TLS',
+        mmr: 300,
+        tags: ['Scaling & Resource Cost', 'API Gateway'],
+        explanation: 'A replicated microservice deployment reaches a performance ceiling unless the API gateway is ' +
+            'replicated too, at which point the gateway becomes the bottleneck. Every request crosses it, so its capacity ' +
+            'caps the whole deployment regardless of how many replicas sit behind it. The finding holds while it is the ' +
+            'single unreplicated component, which is what makes the symptom recognisable.'
     }
 ];
 exports.default = principalQuestions;

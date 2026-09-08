@@ -644,6 +644,258 @@ const architectQuestions = [
             'keeping surplus instances quarantined until their billing period ends rather than terminating them ' +
             'immediately cut simulated rental cost by about 7 percent while improving the service level achieved. The size ' +
             'of the gain depends entirely on the billing granularity.'
+    },
+    {
+        setup: 'Adding service patterns left your coupling metrics better and two other metrics worse.',
+        question: 'Which ones got worse?',
+        a: 'Cohesion and complexity',
+        b: 'Latency and throughput',
+        c: 'Size and granularity',
+        e: 'Coverage and duplication',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Service Patterns'],
+        explanation: 'In the metric half of a controlled experiment, the version using service-based patterns measured ' +
+            'worse for size and granularity and slightly better for coupling, while complexity and cohesion were not ' +
+            'affected. Patterns introduce additional volume into the system in exchange for looser joins. Whether that ' +
+            'trade is worth making is a judgement the metrics do not settle.'
+    },
+    {
+        setup: 'Your two new services run on separate virtual machines rather than one.',
+        question: 'What does that add?',
+        a: 'Build time',
+        b: 'Storage cost',
+        c: 'Cross-machine traffic',
+        e: 'Licence cost',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Granularity'],
+        explanation: 'Evaluating one application at several granularities across one and two virtual machines showed that ' +
+            'decoupling significantly increases communication between processes and between machines, which costs ' +
+            'performance and scalability. Crossing a machine boundary is the expensive version of the split. The overhead ' +
+            'scales with how much the two halves need to say to each other.'
+    },
+    {
+        setup: 'Most decomposition tooling you can find works on the code rather than the data.',
+        question: 'Why is that a problem?',
+        a: 'Code is harder',
+        b: 'Data is cheaper',
+        c: 'Data is harder',
+        e: 'Both are equal',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Database Decomposition'],
+        explanation: 'Inter-service communication and database decomposition are reported as the hardest parts of a ' +
+            'migration, above identifying the boundaries, while most published research and tooling concentrates on ' +
+            'decomposing the code. The tooling addresses the tractable half. Teams consistently report data consistency ' +
+            'across services as the challenge that outlives the migration itself.'
+    },
+    {
+        setup: 'You budget one quarter to move a large system onto microservices.',
+        question: 'How realistic is that budget?',
+        a: 'Broadly right',
+        b: 'Slightly optimistic',
+        c: 'Wildly optimistic',
+        e: 'Slightly pessimistic',
+        mmr: 250,
+        tags: ['Decomposition & Service Boundaries', 'Migration Effort'],
+        explanation: 'A microservice migration is a long-running organisational change rather than a technical one, and a ' +
+            'large share of the work is building supporting infrastructure and changing how software is developed. Those ' +
+            'are not quarter-sized activities. The finding is drawn from large organisational migrations rather than from ' +
+            'extracting one service, which a quarter might well cover.'
+    },
+    {
+        setup: 'A checker finds anomalies in five relational databases and you ask which levels failed.',
+        question: 'Which levels were affected?',
+        a: 'Weak levels only',
+        b: 'Serializable only',
+        c: 'Weak and strong',
+        e: 'Snapshot only',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Levels'],
+        explanation: 'The 48 unique anomalies found across MySQL, PostgreSQL, MariaDB, CockroachDB and TiDB spanned all ' +
+            'the isolation levels those systems support, not just the weak ones. Choosing a stronger level is therefore ' +
+            'not a way around the problem, because the strong levels are implemented by the same systems and were checked ' +
+            'by the same tool.'
+    },
+    {
+        setup: 'You want to predict your anomaly count from the isolation level alone.',
+        question: 'Why will that fail?',
+        a: 'Levels are undefined',
+        b: 'Levels are unstable',
+        c: 'Mix decides it',
+        e: 'Tools are missing',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Anomalies'],
+        explanation: 'The number of consistency anomalies an application experiences depends on its transaction mix, and ' +
+            'introducing one new transaction type can change that number dramatically. The level says which anomalies are ' +
+            'permitted; the mix decides which are actually reachable. That is why the count can be measured at runtime and ' +
+            'not derived from the configuration.'
+    },
+    {
+        setup: 'You must show your database separates repeatable read from serializable correctly.',
+        question: 'What must the checker handle?',
+        a: 'More clients',
+        b: 'Longer histories',
+        c: 'Predicate operations',
+        e: 'Bigger workloads',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'Predicate operations are what distinguishes repeatable read from serializable, they are common in ' +
+            'real workloads, and most isolation checkers cannot handle them. A database can therefore pass a check and be ' +
+            'wrong at exactly the boundary you were trying to verify. That is a limitation of the tools rather than of the ' +
+            'databases under test.'
+    },
+    {
+        setup: 'You cannot rely on the documented isolation level of the database you chose.',
+        question: 'What is the practical response?',
+        a: 'Change vendors',
+        b: 'Trust the docs',
+        c: 'Test the guarantee',
+        e: 'Lower the level',
+        mmr: 250,
+        tags: ['Consistency & Its Price', 'Isolation Checking'],
+        explanation: 'Violations have been found in production databases that advertise the level they violate, and they ' +
+            'were found by generating client workloads and injecting faults rather than by reading documentation. Changing ' +
+            'vendor moves to another system that has not been checked. Testing the guarantee against your own workload is ' +
+            'the response the evidence actually supports.'
+    },
+    {
+        setup: 'Practitioners name shared databases and poor API design as their commonest microservice debts.',
+        question: 'What do those two share?',
+        a: 'Both are cheap',
+        b: 'Both are rare',
+        c: 'Both couple teams',
+        e: 'Both are visible',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Shared Database'],
+        explanation: 'Shared databases and poor API design are the architectural debts practitioners most often report in ' +
+            'microservice systems, and both create coupling between teams. The style was adopted partly to remove that ' +
+            'coupling, which is why these two are the debts that matter here rather than the ones a linter would name. ' +
+            'This is what practitioners report most, not necessarily what costs most.'
+    },
+    {
+        setup: 'Defect rates across patterns in one industrial system ranged from 63 to 154 percent.',
+        question: 'What did the high ones indicate?',
+        a: 'Weak developers',
+        b: 'Small structures',
+        c: 'Large structures',
+        e: 'New structures',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Design Patterns'],
+        explanation: 'In a 500,000-line commercial product tracked over three years, Observer and Singleton correlated ' +
+            'with larger code structures and higher defect rates, while Factory produced more compact and less coupled ' +
+            'code with lower defect numbers. The authors read the high-defect patterns as indicators of code needing ' +
+            'attention rather than as causes of the defects.'
+    },
+    {
+        setup: 'Your measured complexity is low and your developers still say they are hindered.',
+        question: 'What does the alignment suggest?',
+        a: 'Dismiss the developers',
+        b: 'Dismiss the metric',
+        c: 'Investigate the gap',
+        e: 'Distrust both sources',
+        mmr: 250,
+        tags: ['Coupling & Change Cost', 'Developer Sentiment'],
+        explanation: 'Developer sentiment about being hindered by complexity aligns with measured architectural complexity ' +
+            'in aggregate, so a disagreement between the two is unusual enough to be worth understanding. It may be that ' +
+            'the metric misses the structure they are fighting, or that the hindrance is not architectural at all. Either ' +
+            'way the mismatch is information rather than an error to resolve by picking a side.'
+    },
+    {
+        setup: 'Your team is uniform in experience and you want a fuller picture of your debt.',
+        question: 'What would help most?',
+        a: 'A longer survey',
+        b: 'A better tool',
+        c: 'A mixed team',
+        e: 'A larger sample',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Debt Causes'],
+        explanation: 'Experienced developers name human factors as causes of technical debt and external quality ' +
+            'attributes as its effects, while less experienced ones name technical issues and internal quality. A team ' +
+            'homogeneous in experience is therefore measurably worse at identifying its own debt, because it sees one half ' +
+            'of the picture consistently and confidently.'
+    },
+    {
+        setup: 'Architectural smells in your system line up with issues and with costly commits.',
+        question: 'What has that not shown?',
+        a: 'The association',
+        b: 'The direction',
+        c: 'The causal link',
+        e: 'The measurement',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Architectural Smells'],
+        explanation: 'Automatically detected smell instances across 421 versions of eight systems line up with reported ' +
+            'issues and with commits requiring more maintenance effort. That is an association strong enough to stop ' +
+            'treating a smell report as a matter of taste, and it is not a demonstration that the smell caused the issue. ' +
+            'The distinction matters when the report is used to justify a rewrite.'
+    },
+    {
+        setup: 'You have added small increments of modularity to an aging system for a decade.',
+        question: 'What happens to their effect?',
+        a: 'It strengthens',
+        b: 'It stays constant',
+        c: 'It weakens',
+        e: 'It reverses',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'System Atrophy'],
+        explanation: 'Little increments in modularity as a system evolves are a powerful antidote to atrophy, and the ' +
+            'antidote gradually loses its potency as the system ages further. The practice keeps working and works less ' +
+            'well each year. The authors\' conclusion is that organisations should plan to phase such systems out rather ' +
+            'than expect maintenance to hold indefinitely.'
+    },
+    {
+        setup: 'Most of the time your team loses to debt goes on understanding and measuring it.',
+        question: 'What would reduce that most?',
+        a: 'Faster builds',
+        b: 'More reviewers',
+        c: 'Better visibility',
+        e: 'Smaller commits',
+        mmr: 250,
+        tags: ['Architectural Debt Over Time', 'Debt Interest'],
+        explanation: 'Practitioners estimate about 36 percent of development time is wasted on technical debt, and the ' +
+            'largest share of that goes on understanding and measuring the debt rather than repaying it. The implication ' +
+            'is uncomfortable for a repayment-first plan: the first saving available is in seeing the debt, not in fixing ' +
+            'it. The figure is a self-estimate rather than a measurement.'
+    },
+    {
+        setup: 'Autoscaling leaves your utilisation lower than a fixed cluster would.',
+        question: 'What might justify that?',
+        a: 'Lower cost',
+        b: 'Simpler tooling',
+        c: 'Protected availability',
+        e: 'Faster deploys',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Autoscaling'],
+        explanation: 'Autoscaling is easy to implement, tends to over-provision, and can produce a lower resource ' +
+            'utilisation rate than a fixed scale-out or scale-up strategy. The over-provision is not automatically waste: ' +
+            'it is capacity held against demand you did not predict. What it is not is the utilisation improvement it is ' +
+            'usually assumed to deliver, and the difference is worth naming when the bill arrives.'
+    },
+    {
+        setup: 'Cutting serverless scaling overhead degrades performance in the systems measured.',
+        question: 'What did the authors conclude?',
+        a: 'Accept the waste',
+        b: 'Abandon serverless',
+        c: 'Design better policies',
+        e: 'Absorb the overhead',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Serverless'],
+        explanation: 'Reducing instance churn and the memory it holds typically results in significant performance ' +
+            'degradation in current systems, which the authors read as underscoring the need for new, cost-efficient ' +
+            'autoscaling strategies. The overhead is a property of the control-plane designs measured rather than a law ' +
+            'about serverless, and that is what makes it a target rather than a fact to absorb.'
+    },
+    {
+        setup: 'Two providers meet your availability target and you must choose between them.',
+        question: 'What should you compare?',
+        a: 'The stated targets',
+        b: 'The brand reputation',
+        c: 'The contract terms',
+        e: 'The regions offered',
+        mmr: 250,
+        tags: ['Scaling & Resource Cost', 'Cloud Cost'],
+        explanation: 'Cloud enterprises charge materially different amounts for configurations meeting equivalent service ' +
+            'level agreements, and the difference comes from contract type, instance type and the autoscaling parameters ' +
+            'chosen. The target is identical by construction, so comparing targets compares nothing. The price of an ' +
+            'availability figure is a property of how it is bought.'
     }
 ];
 exports.default = architectQuestions;
