@@ -36,7 +36,7 @@
 | E15 | Topic Selection | Let a player choose what a sitting covers, from subcategories worth choosing between |
 | E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
-| E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400 |
+| E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
 
 ---
 
@@ -8262,6 +8262,16 @@ until it is written. E18 is the epic after Security rather than instead of it.
 on any of them. What E18 owes is the area work: a vocabulary, a ledger from
 nothing, folklore, and 360 questions.
 
+**E18 is complete, 2026-09-08.** The bank holds 400 questions across six
+categories, the ledger holds 107 claims at L4 with 98 keyable, and every form and
+structural gate is clean. Fifteen tickets shipped and QUIZ-200 was skipped as a
+duplicate. QUIZ-208 and QUIZ-209 were filed and closed inside the epic.
+
+**The exit was never taken.** QUIZ-194 measured the evidence supply at 64 keyable
+claims after two passes against a gate of 84, projected that the gate was
+reachable, and kept six categories. The final count was 98, which cleared the aim
+of 96 as well.
+
 **400 is fixed. The number of categories is what gives.** Decided 2026-09-08, on
 the same reasoning E17 recorded: a shortfall in the evidence is answered with
 another research pass and never with a smaller bank.
@@ -9390,8 +9400,27 @@ Everything else is the list under QUIZ-201.
 ---
 
 ### QUIZ-205 · Grow the observability bank, round 5 of five
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-204
+
+**Shipped:** 2026-09-08. The bank holds **exactly 400 questions**, 100 a tier and
+64 to 68 a category. No empty cell, per-category floor ratcheted 52 to 64. Domain
+378, server 319 and frontend 795 passing. 1308 questions cited.
+
+**Every keyable claim carries at least one question and none carries more than
+five.** 382 of the 400 key a claim and 18 are uncited by design. That spread is
+the return on QUIZ-199 aiming past the gate: no claim went unused and none had to
+be stretched to the ceiling to fill a round.
+
+**Two questions were re-keyed rather than declaring facets.** `-13` and `-24`
+each briefly carried six after this round's keying. The epic offers facets as a
+rung of its exit ladder, and moving a question to a claim that fits it better was
+available and cheaper, so that is what happened.
+
+**The round was clean on the first pass except for four items**: two answer-length
+flags and two duplicate stems, all caught by the gates. Across the five rounds
+the defect count went from a whole ticket, to four, four, three, four.
+
 
 Take the bank to 400, which is 100 a tier and about 67 a category.
 
@@ -9663,7 +9692,7 @@ point of grouping the bank.
 | QUIZ-202 | Grow the observability bank, round 2 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-203 | Grow the observability bank, round 3 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | Yes       |
-| QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
+| QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | Yes       |

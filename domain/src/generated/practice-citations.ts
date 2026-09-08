@@ -132,6 +132,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How common is that gap in knowledge?": [
+        {
+            "area": "observability",
+            "claimId": "observability-55",
+            "claim": "Failures cascade through a system into major outages, and engineers commonly do not learn the scaling limits of the systems they support until those limits are exceeded",
+            "grade": "moderate",
+            "boundary": "30 incidents, fifteen from interviews and fifteen from public reports",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "Failures and Fixes: A Study of Software System Incident Response",
+                    "url": "https://consensus.app/papers/details/56c33e60d1f353298e80685634970bf8/",
+                    "authors": "Sillito et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "How common is that outcome?": [
         {
             "area": "software_testing",
@@ -1655,6 +1674,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How should a reviewer treat it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-09",
+            "claim": "A higher proportion of logging-code changes are quality edits, meaning formatting, style and spelling, than are co-changes with the feature the log describes",
+            "grade": "moderate",
+            "boundary": "Apache Java projects, measured on log-statement diffs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Characterizing logging practices in Java-based open source software projects – a replication study in Apache Software Foundation",
+                    "url": "https://consensus.app/papers/details/ecbb27b352b75252901fc1a4c9cadd6e/",
+                    "authors": "Jiang",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How should that argument be weighted?": [
         {
             "area": "observability",
@@ -1674,6 +1712,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How should the comparison be run?": [
+        {
+            "area": "observability",
+            "claimId": "observability-92",
+            "claim": "Under a fixed alert budget no anomaly detector dominates, and rankings that look clear under unconstrained metrics can reverse once the alert workload a team can actually absorb is enforced",
+            "grade": "moderate",
+            "boundary": "Two industrial control-system benchmarks, six detectors. The reversal is the finding, not any detector's ranking",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "Alarm-Budgeted Event-Level Evaluation Of ICS Anomaly Detection: Lessons From SWaT And WADI",
+                    "url": "https://consensus.app/papers/details/f8ee040738bc5dacbc44b118f0462aef/",
+                    "authors": "Heydari et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "How should the on-call engineer use it?": [
         {
             "area": "observability",
@@ -1689,6 +1746,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/680bdbc5d6385f15a7d3c847c0e67c99/",
                     "authors": "Chen et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "How should the proposal describe its evidence?": [
+        {
+            "area": "observability",
+            "claimId": "observability-66",
+            "claim": "The software-engineering burnout literature measures workload, culture and role clarity, and does not isolate paging volume or alert load as a factor, so findings about alert fatigue in other settings have no software equivalent to be checked against",
+            "grade": "moderate",
+            "boundary": "Two systematic reviews of software-engineering burnout, one mapping 92 articles and one synthesising 44 studies over 16,086 participants. An absence in the literature, which is weaker than a measured null result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Burnout in software engineering: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/994231649900516c86020cd80bf9bcac/",
+                    "authors": "Tulili et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 56,
+                    "title": "The well-being of software engineers: a systematic literature review and a theory",
+                    "url": "https://consensus.app/papers/details/75ab081b54025f349177fb31907f0eae/",
+                    "authors": "Godliauskas et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 57,
+                    "title": "Occupational burnout in information technology workers",
+                    "url": "https://consensus.app/papers/details/41f351eae1035131b4a5bcb20d688bed/",
+                    "authors": "Garcia Colato et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -1802,6 +1892,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/77e32c3e994453f9b6d233a8d46f9409/?utm_source=claude_desktop",
                     "authors": "Natalia Juristo Juzgado et al.",
                     "year": 2003
+                }
+            ]
+        }
+    ],
+    "How should you interpret that gap?": [
+        {
+            "area": "observability",
+            "claimId": "observability-78",
+            "claim": "Industrial monitoring is commonly done with crude tooling rather than with the capable tools the market offers, and the investment required is the reported reason",
+            "grade": "moderate",
+            "boundary": "The same survey. Tool choice as of 2020, which moves faster than the finding",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Cloud applications monitoring: An industrial study",
+                    "url": "https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/",
+                    "authors": "Tamburri et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -2907,6 +3016,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What are they really asking for?": [
+        {
+            "area": "observability",
+            "claimId": "observability-02",
+            "claim": "Between 20 and 45 percent of logging statements change over their lifetime, and the median time from introduction to first change is 1 to 17 days",
+            "grade": "moderate",
+            "boundary": "Four open-source Java applications. The range is across projects, not a rate any one project shows",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Examining the stability of logging statements",
+                    "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
+                    "authors": "Kabinna et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What are they trading away?": [
         {
             "area": "observability",
@@ -3595,6 +3723,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can you honestly claim is evidence-based?": [
+        {
+            "area": "observability",
+            "claimId": "observability-43",
+            "claim": "Prescriptive hours-of-work limits reduce on-call fatigue but can raise workload elsewhere, so a limit alone may not reduce overall risk",
+            "grade": "moderate",
+            "boundary": "On-call work across occupations, from a systematic review of 17 studies. Hours limits, not paging volume",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "How should we manage fatigue in on-call workers? A review of guidance materials and a systematic review of the evidence-base",
+                    "url": "https://consensus.app/papers/details/e72ae96fae395a5e91d41b32c407e9bc/",
+                    "authors": "Bumpstead et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What can you honestly say?": [
         {
             "area": "software_testing",
@@ -3945,6 +4092,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What conclusion does that data not support?": [
+        {
+            "area": "observability",
+            "claimId": "observability-65",
+            "claim": "Manual labelling of only the most severe incidents gives a skewed picture of fault patterns, and labelling at full volume reveals trends the severe-only sample misses",
+            "grade": "moderate",
+            "boundary": "Over 10,000 incidents across 30+ cloud services at one provider, deployed for six months",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "FaultProfIT: Hierarchical Fault Profiling of Incident Tickets in Large-Scale Cloud Systems",
+                    "url": "https://consensus.app/papers/details/44c31564e21f59ae82167e74372c013a/",
+                    "authors": "Huang et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What confidence does that give?": [
         {
             "area": "software_testing",
@@ -3998,6 +4164,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9194e19300b8502a91780fecaf690f29/?utm_source=claude_desktop",
                     "authors": "Leonid Kondrashov et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What context explains their reaction?": [
+        {
+            "area": "observability",
+            "claimId": "observability-27",
+            "claim": "Trace analysis in industry is done with visualisation and statistical metrics, while machine learning and data mining techniques are seldom used",
+            "grade": "moderate",
+            "boundary": "The same ten companies, as of 2021",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Enjoy your observability: an industrial survey of microservice tracing and analysis",
+                    "url": "https://consensus.app/papers/details/b81cd0b3f00b5f7eb4fb3a437608ba9b/",
+                    "authors": "Li et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -5860,6 +6045,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do the comparative studies predict here?": [
+        {
+            "area": "observability",
+            "claimId": "observability-95",
+            "claim": "There is no single best anomaly-detection algorithm across workloads: large comparative evaluations find strengths and weaknesses that depend on the data, the anomaly type and the threshold",
+            "grade": "strong",
+            "boundary": "71 algorithms over 976 datasets, and a second study of 17 algorithms. Time-series anomaly detection specifically",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 76,
+                    "title": "Anomaly Detection in Time Series: A Comprehensive Evaluation",
+                    "url": "https://consensus.app/papers/details/37fd4988ab1d514b96e42fbe1b56f93c/",
+                    "authors": "Schmidl et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 77,
+                    "title": "An Experimental Evaluation of Anomaly Detection in Time Series",
+                    "url": "https://consensus.app/papers/details/bdc7b0e3761051edb7a34d7202ce0d98/",
+                    "authors": "Zhang et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What do the doubles bring with them?": [
         {
             "area": "software_testing",
@@ -6341,6 +6552,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
                     "authors": "Goran Petrović et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do you actually have?": [
+        {
+            "area": "observability",
+            "claimId": "observability-25",
+            "claim": "Requiring every component to be instrumented to propagate trace context has measurably slowed the adoption of distributed tracing",
+            "grade": "moderate",
+            "boundary": "Offered as the motivation for instrumentation-free tracing. Adoption is observed, the causal share is not measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "TraceWeaver: Distributed Request Tracing for Microservices Without Application Modification",
+                    "url": "https://consensus.app/papers/details/8900299321bc5cecbaecf70b11940d1d/",
+                    "authors": "Ashok et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -7054,6 +7284,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does industrial practice suggest as a starting point?": [
+        {
+            "area": "observability",
+            "claimId": "observability-26",
+            "claim": "Large microservice organisations converge on a tracing and analysis pipeline, and the differences between their implementations are trade-offs rather than maturity levels",
+            "grade": "moderate",
+            "boundary": "Ten companies running large microservice systems. Convergence on a pipeline, not on its contents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Enjoy your observability: an industrial survey of microservice tracing and analysis",
+                    "url": "https://consensus.app/papers/details/b81cd0b3f00b5f7eb4fb3a437608ba9b/",
+                    "authors": "Li et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What does industry data show?": [
         {
             "area": "system_design",
@@ -7150,6 +7399,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
                     "authors": "Gustavo Pinto et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does its accuracy rest on?": [
+        {
+            "area": "observability",
+            "claimId": "observability-20",
+            "claim": "Where to log is predictable from the surrounding code with high accuracy, which means log placement follows regularities developers do not state",
+            "grade": "moderate",
+            "boundary": "Two Microsoft systems of 2.5M and 10.4M lines, validated with 54 developers. Predictability is not correctness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Where do developers log? an empirical study on logging practices in industry",
+                    "url": "https://consensus.app/papers/details/20fdff3944695b5ca29453ff606c318a/",
+                    "authors": "Fu et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -7382,6 +7650,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/405db445212f5316a5b814ec171e6b1c/?utm_source=claude_desktop",
                     "authors": "Linghuan Hu et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What does published practice indicate?": [
+        {
+            "area": "observability",
+            "claimId": "observability-31",
+            "claim": "Published real-world SLOs rarely promise response times under 10 milliseconds at the 90th percentile or above",
+            "grade": "moderate",
+            "boundary": "75 SLOs mined from published web documents. What is published, which need not be what is promised in a contract",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Characterizing Service Level Objectives for Cloud Services: Realities and Myths",
+                    "url": "https://consensus.app/papers/details/a2b528cc3c3253e3968552300249a59b/",
+                    "authors": "Ding et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -7716,18 +8003,18 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
     "What does span-level sampling buy over deciding per trace?": [
         {
             "area": "observability",
-            "claimId": "observability-24",
-            "claim": "Trace-level sampling that keeps only anomalous traces discards the normal traces needed for comparison, which span-level sampling avoids while still cutting stored volume by about 81 percent",
+            "claimId": "observability-103",
+            "claim": "Keeping or discarding whole traces balances the storage trade-off badly: parsing traces into common patterns and variable parameters kept every request while cutting trace storage to about 3 percent",
             "grade": "moderate",
-            "boundary": "Two open-source microservice benchmarks. The 81 percent is those systems, not a constant",
+            "boundary": "Production traces with high commonality. Traces that share few patterns compress far less",
             "role": "key",
             "sources": [
                 {
-                    "n": 27,
-                    "title": "Trace Sampling 2.0: Code Knowledge Enhanced Span-level Sampling for Distributed Tracing",
-                    "url": "https://consensus.app/papers/details/327e401b6ff157ea8a3d14049ffecb57/",
-                    "authors": "Wu et al.",
-                    "year": 2025
+                    "n": 86,
+                    "title": "Mint: Cost-Efficient Tracing with All Requests Collection via Commonality and Variability Analysis",
+                    "url": "https://consensus.app/papers/details/e409582f2146583cb6f4a7e82d24d31a/",
+                    "authors": "Huang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -9049,6 +9336,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that pattern suggest trying?": [
+        {
+            "area": "observability",
+            "claimId": "observability-50",
+            "claim": "Selecting a compressor per block from the statistical profile of that block beats any single algorithm on monitoring data, at negligible overhead",
+            "grade": "moderate",
+            "boundary": "The same dataset. Near-optimal within 2 percent there, not everywhere",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Analyzing and Improving Floating-Point Compression for Application Monitoring Time Series",
+                    "url": "https://consensus.app/papers/details/aa576e801d0d5e1896a9c827e0c03de3/",
+                    "authors": "Urbanides et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does that pattern usually indicate?": [
         {
             "area": "observability",
@@ -9346,6 +9652,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
                     "authors": "Martin Gruber et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What does that say about logging in the codebase?": [
+        {
+            "area": "observability",
+            "claimId": "observability-14",
+            "claim": "The developer who fixes a log-related issue is often neither the author of the logging statement nor the owner of the method containing it",
+            "grade": "moderate",
+            "boundary": "The same two systems. Ownership at the time of the fix, not authorship of the defect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Studying and detecting log-related issues",
+                    "url": "https://consensus.app/papers/details/e9db73dccac355c18221e2acf39338ea/",
+                    "authors": "Hassani et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -10108,6 +10433,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the correlational evidence support?": [
+        {
+            "area": "observability",
+            "claimId": "observability-04",
+            "claim": "Files containing logging statements have higher post-release defect densities than files without them, in 7 of 8 studied releases",
+            "grade": "moderate",
+            "boundary": "Hadoop and JBoss, 8 releases. Correlational, and the direction is not established. See `-06`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Studying the relationship between logging characteristics and the code quality of platform software",
+                    "url": "https://consensus.app/papers/details/4b6795ba0739522fbd7402fb7b7be832/",
+                    "authors": "Shang et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What does the cost data support?": [
         {
             "area": "software_testing",
@@ -10123,6 +10467,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/eaad63d0039c5cddab58faa850e7db98/?utm_source=claude_desktop",
                     "authors": "Emil Alégroth et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What does the cost evidence suggest checking?": [
+        {
+            "area": "observability",
+            "claimId": "observability-101",
+            "claim": "Longer log retention gives diminishing operational returns: cutting a 90-day window to 14 days reduced storage cost by up to 78 percent while preserving more than 97 percent of the logs actually accessed during debugging",
+            "grade": "moderate",
+            "boundary": "Synthetic log datasets modelled on small cloud deployments. The shape of the curve is the finding, not the exact percentages",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "Cost-Aware Logging: Measuring the Financial Impact of Excessive Log Retention in Small-Scale Cloud Deployments",
+                    "url": "https://consensus.app/papers/details/5e332cf486305d0e888f02bfb800cab7/",
+                    "authors": "Putra",
+                    "year": 2026
                 }
             ]
         }
@@ -10718,6 +11081,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the evidence say developers currently balance?": [
+        {
+            "area": "observability",
+            "claimId": "observability-11",
+            "claim": "Developers weigh a wide range of logging benefits and costs and balance them with ad hoc strategies rather than a stated policy",
+            "grade": "moderate",
+            "boundary": "66 developers surveyed and 223 issue reports. What developers weigh, not what is optimal",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "A Qualitative Study of the Benefits and Costs of Logging From Developers' Perspectives",
+                    "url": "https://consensus.app/papers/details/4b383dbaca3c5fa69f4863c1b067b43e/",
+                    "authors": "Li et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does the evidence say drives burnout in software?": [
         {
             "area": "observability",
@@ -10740,6 +11122,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0ba3b555c78054b8a875c4dc5a87f398/",
                     "authors": "Trinkenreich et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the evidence say the proposal would do?": [
+        {
+            "area": "observability",
+            "claimId": "observability-06",
+            "claim": "Removing logging is not a way to improve code quality: developers log where they are concerned, so heavily logged files deserve more inspection rather than fewer logs",
+            "grade": "moderate",
+            "boundary": "The authors' own reading of `-04` and `-05`. It bounds the inference, it is not a separate measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Studying the relationship between logging characteristics and the code quality of platform software",
+                    "url": "https://consensus.app/papers/details/4b6795ba0739522fbd7402fb7b7be832/",
+                    "authors": "Shang et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -11103,6 +11504,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the industrial survey evidence offer?": [
+        {
+            "area": "observability",
+            "claimId": "observability-76",
+            "claim": "Industrial decision-makers do not perceive monitoring as a key asset, even though application downtime correlates with the automation and responsiveness that monitoring enables",
+            "grade": "moderate",
+            "boundary": "Interviews and a survey of 140+ practitioners across 70+ organisations, as of 2020. Correlational",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Cloud applications monitoring: An industrial study",
+                    "url": "https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/",
+                    "authors": "Tamburri et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does the interview evidence point to?": [
         {
             "area": "observability",
@@ -11392,6 +11812,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the logging data contribute?": [
+        {
+            "area": "observability",
+            "claimId": "observability-05",
+            "claim": "Log-related product and process metrics correlate with post-release defects about as strongly as pre-release defect counts, and add up to 40 percent explanatory power over traditional metrics",
+            "grade": "moderate",
+            "boundary": "The same two platform systems. Explanatory power over a defect model, not a causal contribution",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "Studying the relationship between logging characteristics and the code quality of platform software",
+                    "url": "https://consensus.app/papers/details/4b6795ba0739522fbd7402fb7b7be832/",
+                    "authors": "Shang et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What does the long-term evidence show?": [
         {
             "area": "software_testing",
@@ -11478,6 +11917,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b4685f3a31ed5b4ba6db7aa6dd08c56a/?utm_source=claude_desktop",
                     "authors": "Cheng Zhang et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What does the measured evidence show?": [
+        {
+            "area": "observability",
+            "claimId": "observability-38",
+            "claim": "Repeated alerts for the same subject, rather than time-based desensitisation, are what measurably reduce alert acceptance",
+            "grade": "moderate",
+            "boundary": "The same clinical cohort. Repetition rather than elapsed time is what the study isolates",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "Effects of workload, work complexity, and repeated alerts on alert fatigue in a clinical decision support system",
+                    "url": "https://consensus.app/papers/details/67df189d6bf25136a9ebc8dfa22dba5f/",
+                    "authors": "Ancker et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -11738,6 +12196,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the research base say about that split?": [
+        {
+            "area": "observability",
+            "claimId": "observability-18",
+            "claim": "Logging research concentrates on where to log and what to log, while why to log and how well the logging performs are comparatively unstudied",
+            "grade": "strong",
+            "boundary": "A mapping study of 56 primary studies. A statement about the research, not about any team",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "Logging Practices in Software Engineering: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/49552968ef9e5839bebddbef9a4111fd/",
+                    "authors": "Gu et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What does the research call that?": [
         {
             "area": "software_testing",
@@ -11790,6 +12267,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the research identify as the gap?": [
+        {
+            "area": "observability",
+            "claimId": "observability-58",
+            "claim": "Action items proposed after a postmortem mostly aim at performance efficiency and reliability, and are scoped narrowly to the incident that produced them rather than to the class of failure",
+            "grade": "moderate",
+            "boundary": "359 action items from 75 public incident reports. What is proposed, not what is done: see `-59`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "Characterizing the System Evolution That is Proposed After a Software Incident",
+                    "url": "https://consensus.app/papers/details/ae27e2542544570d98f62bdfed802776/",
+                    "authors": "Pope et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does the research offer?": [
         {
             "area": "observability",
@@ -11829,6 +12325,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "What does the research predict?": [
+        {
+            "area": "observability",
+            "claimId": "observability-59",
+            "claim": "Learning from failure is informal, ad hoc and inconsistently integrated into the development lifecycle even where failure is catastrophic, and recurring failures persist where no structured process exists",
+            "grade": "moderate",
+            "boundary": "10 interviews at a national space research centre plus 5 at other high-reliability organisations. Small, and deliberately at the reliable end",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Learning From Software Failures: A Case Study at a National Space Research Center",
+                    "url": "https://consensus.app/papers/details/b1dcd0888d4d5d96917e4a2c99cabeac/",
+                    "authors": "Anandayuvaraj et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What does the research say about that combination?": [
+        {
+            "area": "observability",
+            "claimId": "observability-60",
+            "claim": "Turning what was learned from a failure into an actual reliability improvement is not straightforward, and an established postmortem process does not by itself achieve it",
+            "grade": "moderate",
+            "boundary": "Preliminary findings from 13 incident reports and 7 interviews. Directionally consistent with `-59`, and thinner",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Learning From Lessons Learned: Preliminary Findings From a Study of Learning From Failure",
+                    "url": "https://consensus.app/papers/details/b9f2d0314c935446b651b182fee6e6b7/",
+                    "authors": "Sillito et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the research say that costs you?": [
         {
             "area": "observability",
             "claimId": "observability-59",
@@ -13526,6 +14060,63 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has been reported to restore trust?": [
+        {
+            "area": "observability",
+            "claimId": "observability-96",
+            "claim": "Static thresholds produced overwhelming alert fatigue in one production support setting while machine-learning detectors proved uninterpretable, and simple interpretable rules against a seasonal baseline restored operator trust",
+            "grade": "moderate",
+            "boundary": "One organisation's experience report. Trust is reported by operators, not measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "From Alert Fatigue to Trusted Insights: A Simple Non-ML Anomaly Detection Experience",
+                    "url": "https://consensus.app/papers/details/1702fa054d775f56a3f5c78d55244e0b/",
+                    "authors": "Illouz et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What has been shown to achieve that?": [
+        {
+            "area": "observability",
+            "claimId": "observability-24",
+            "claim": "Trace-level sampling that keeps only anomalous traces discards the normal traces needed for comparison, which span-level sampling avoids while still cutting stored volume by about 81 percent",
+            "grade": "moderate",
+            "boundary": "Two open-source microservice benchmarks. The 81 percent is those systems, not a constant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 27,
+                    "title": "Trace Sampling 2.0: Code Knowledge Enhanced Span-level Sampling for Distributed Tracing",
+                    "url": "https://consensus.app/papers/details/327e401b6ff157ea8a3d14049ffecb57/",
+                    "authors": "Wu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What has been shown to work without code changes?": [
+        {
+            "area": "observability",
+            "claimId": "observability-105",
+            "claim": "Network-level tracing that requires no code changes located critical performance anomalies across dozens of companies and cut troubleshooting from hours to minutes, which bounds how much of the instrumentation burden is essential",
+            "grade": "moderate",
+            "boundary": "Over 71 anomalies across more than 26 companies, with one framework. What it cannot see is application-internal state",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Network-Centric Distributed Tracing with DeepFlow: Troubleshooting Your Microservices in Zero Code",
+                    "url": "https://consensus.app/papers/details/f0e2180639375735bae338b9469f4207/",
+                    "authors": "Shen et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What has changed underneath?": [
         {
             "area": "system_design",
@@ -13844,6 +14435,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has that report lost?": [
+        {
+            "area": "observability",
+            "claimId": "observability-64",
+            "claim": "What a postmortem records about people, as designers, operators and responders, is a substantial part of what is learned about the reliability of a system",
+            "grade": "moderate",
+            "boundary": "89 failures documented in 70 incident reports, analysed qualitatively",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 53,
+                    "title": "Failing and Learning: A Study of What is Learned About Reliability From Software Incidents",
+                    "url": "https://consensus.app/papers/details/ab18f249c2975b40a41a0adb0ccb5f38/",
+                    "authors": "Sillito et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What has that tuning likely optimised for?": [
         {
             "area": "observability",
@@ -14010,6 +14620,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What has to be in that answer beyond storage?": [
+        {
+            "area": "observability",
+            "claimId": "observability-21",
+            "claim": "Distributed tracing imposes measurable production overhead, with reported throughput reductions of 19 to 80 percent and latency increases up to 175 percent depending on configuration and environment",
+            "grade": "moderate",
+            "boundary": "OpenTelemetry and Elastic APM on microservice and serverless workloads. The range is across configurations, so no single figure is the cost",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Performance Overhead of Distributed Tracing in Microservices and Serverless Systems",
+                    "url": "https://consensus.app/papers/details/1c7b6585234c5cfc97f30419c7f5522a/",
+                    "authors": "Nõu et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What has to be planned before it goes live?": [
+        {
+            "area": "observability",
+            "claimId": "observability-97",
+            "claim": "False positive rates that look negligible accumulate into frequent alerts once a detector runs continuously across many features, and correcting for the multiplicity costs true-positive sensitivity",
+            "grade": "moderate",
+            "boundary": "Five drift detectors under continuous monitoring. The stability against sensitivity trade-off is general; the detector rankings are not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "When Drift Detectors cry Wolf: False Alarm Rates in continuous ML Monitoring",
+                    "url": "https://consensus.app/papers/details/047aa222c27b5002b157f28346ec73fe/",
+                    "authors": "Singh",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What has to change too?": [
         {
             "area": "software_testing",
@@ -14025,6 +14673,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What has to exist before that report is meaningful?": [
+        {
+            "area": "observability",
+            "claimId": "observability-40",
+            "claim": "Alert fatigue is poorly operationalised as a measure: reviews find no consistent definition and most studies report only quantity, override rate and acceptance rate",
+            "grade": "strong",
+            "boundary": "A systematic review of 22 systematic reviews in clinical decision support. About how alert fatigue is measured, not about its size",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Alert fatigue measurement in clinical decision support: a systematic review",
+                    "url": "https://consensus.app/papers/details/3dc0983f4b2854b3a978281af7800c5d/",
+                    "authors": "Ray et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -14451,6 +15118,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is another way to frame the decision?": [
+        {
+            "area": "observability",
+            "claimId": "observability-99",
+            "claim": "Logging can be run to a budget, deciding what to emit against a maximum volume per interval rather than against a level, and doing so controls overhead while preserving diagnostic value",
+            "grade": "moderate",
+            "boundary": "An open-source system and one Microsoft online service. A mechanism shown to work, not a default",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Log2: A Cost-Aware Logging Mechanism for Performance Diagnosis",
+                    "url": "https://consensus.app/papers/details/548fa73105725e7789f11b8d1be0122d/",
+                    "authors": "Ding et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
     "What is available in the meantime?": [
         {
             "area": "observability",
@@ -14582,6 +15268,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6b7cb9d1e2825cb4b1ac24acfdfecefc/?utm_source=claude_desktop",
                     "authors": "Dietmar Winkler et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What is it likely trading for that?": [
+        {
+            "area": "observability",
+            "claimId": "observability-48",
+            "claim": "A monitoring store can deliberately trade the loss of small amounts of data on the write path for staying available to writes and reads during failures",
+            "grade": "moderate",
+            "boundary": "A deliberate design choice in one system, which is available only where the recent window matters more than completeness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
+                    "url": "https://consensus.app/papers/details/4a15c5025221548f9c567bd87d85bb95/",
+                    "authors": "Pelkonen et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -15890,6 +16595,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the honest weight of that evidence?": [
+        {
+            "area": "observability",
+            "claimId": "observability-81",
+            "claim": "Widely held developer beliefs are supported only sporadically in project data: a large effect can appear in one release and vanish in the next, which is why a belief formed on prior work need not hold on current work",
+            "grade": "moderate",
+            "boundary": "Ten beliefs checked across 300,000+ changes in dozens of open-source projects. About belief formation, not about any one belief",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "What disconnects Practitioner Belief and Empirical Evidence?",
+                    "url": "https://consensus.app/papers/details/0fff9119ebe05cc18b85ffbe21276125/",
+                    "authors": "Shrikanth et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What is the known remedy?": [
         {
             "area": "software_testing",
@@ -16144,6 +16868,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the likely reason?": [
+        {
+            "area": "observability",
+            "claimId": "observability-49",
+            "claim": "Application monitoring data is far more repetitive than the finance and meteorology benchmarks that compression algorithms are evaluated on, so published compression results do not transfer to it unchanged",
+            "grade": "moderate",
+            "boundary": "A large-scale application monitoring dataset against finance and meteorology benchmarks",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Analyzing and Improving Floating-Point Compression for Application Monitoring Time Series",
+                    "url": "https://consensus.app/papers/details/aa576e801d0d5e1896a9c827e0c03de3/",
+                    "authors": "Urbanides et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What is the measured alternative?": [
         {
             "area": "observability",
@@ -16203,6 +16946,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the measured effect of that approach?": [
+        {
+            "area": "observability",
+            "claimId": "observability-100",
+            "claim": "Operations teams collect observability data indiscriminately out of fear of missing out, and collecting selectively by real-time need cut log volume by as much as 95 percent while preserving quality for downstream diagnosis",
+            "grade": "moderate",
+            "boundary": "Cloud-native microservice deployments, evaluated on post-hoc diagnosis tasks. The 95 percent is that setting",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 82,
+                    "title": "Self Adjusting Log Observability for Cloud Native Applications",
+                    "url": "https://consensus.app/papers/details/11eacbb667725c76a0fa5d402eb3b3b9/",
+                    "authors": "Pathak et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 83,
+                    "title": "Demonstration of Dynamic Logging Framework for Cloud Native Environments",
+                    "url": "https://consensus.app/papers/details/f0e0a27e405a5e2e93ff5d2a283d0de1/",
+                    "authors": "Pathak et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What is the measured risk?": [
         {
             "area": "system_design",
@@ -16218,6 +16987,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
                     "authors": "F. Khomh et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "What is the mechanism most likely at work?": [
+        {
+            "area": "observability",
+            "claimId": "observability-82",
+            "claim": "Most of the latency tail is not made of rare slow requests but of ordinary requests queued behind them, so head-of-line blocking magnifies rare hiccups even at modest load",
+            "grade": "moderate",
+            "boundary": "Interactive services with high service-time disparity. The magnification depends on that disparity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The Queuing-First Approach for Tail Management of Interactive Services",
+                    "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
+                    "authors": "Mirhosseini et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -16286,6 +17074,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the most likely mismatch?": [
+        {
+            "area": "observability",
+            "claimId": "observability-93",
+            "claim": "Point-level detection scores do not imply event-level detection, and threshold choice with minimum-duration filtering substantially changes what is alerted on",
+            "grade": "moderate",
+            "boundary": "Seven methods on two industrial benchmarks. Event-level against point-level evaluation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 74,
+                    "title": "Unified Reproduction and Event-Level Evaluation of Industrial Multivariate Time-Series Anomaly Detection Methods",
+                    "url": "https://consensus.app/papers/details/7ee19796f1f450d48f385ed7ccf6c7cd/",
+                    "authors": "Yu et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
+    "What is the most likely obstacle?": [
+        {
+            "area": "observability",
+            "claimId": "observability-36",
+            "claim": "Few published cloud performance studies follow established methodological principles for reproducible measurement",
+            "grade": "strong",
+            "boundary": "Top cloud conferences and journals, 2012 to 2017, against eight named principles",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Methodological Principles for Reproducible Performance Evaluation in Cloud Computing",
+                    "url": "https://consensus.app/papers/details/67727baace0e5ccb8418c706de11de04/",
+                    "authors": "Papadopoulos et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
     "What is the most likely reason?": [
         {
             "area": "observability",
@@ -16339,6 +17165,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fdef8a7066c152f5b6d1409c2dfc7eae/",
                     "authors": "Niedermaier et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What is the objection from the ingest side?": [
+        {
+            "area": "observability",
+            "claimId": "observability-51",
+            "claim": "General-purpose compression would shrink time-series data effectively but imposes computational overhead that a time-series system cannot absorb at ingest rate",
+            "grade": "moderate",
+            "boundary": "Time-series ingest paths. The overhead is a problem at ingest rate, not for archived data",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Chimp: Efficient Lossless Floating Point Compression for Time Series Databases",
+                    "url": "https://consensus.app/papers/details/f1d837a22c5c54298c444dd06c12443e/",
+                    "authors": "Liakos et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 39,
+                    "title": "Time Series Compression Survey",
+                    "url": "https://consensus.app/papers/details/cc4a7f482ed55f168180fe84e953e3d6/",
+                    "authors": "Chiarot et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -16753,6 +17605,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the safest reading of that score?": [
+        {
+            "area": "observability",
+            "claimId": "observability-33",
+            "claim": "Only about 10 percent of proposed cloud quality metrics have been empirically validated, and most evaluate performance efficiency rather than other qualities",
+            "grade": "strong",
+            "boundary": "84 studies and 470 metric operationalizations to 2018. A statement about the metrics literature",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "A Taxonomy of Quality Metrics for Cloud Services",
+                    "url": "https://consensus.app/papers/details/5d28e529945b5db4939f4e764ec202f0/",
+                    "authors": "Guerron et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What is the sharpest evidence?": [
         {
             "area": "software_testing",
@@ -16872,6 +17743,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/df7f445e1bf75050b0b378f007d2c196/?utm_source=claude_desktop",
                     "authors": "W. E. Wong et al.",
                     "year": 1994
+                }
+            ]
+        }
+    ],
+    "What is the strongest argument?": [
+        {
+            "area": "observability",
+            "claimId": "observability-47",
+            "claim": "Users of monitoring systems place little weight on individual data points and much more on aggregate analysis, and recent points are worth far more than old ones for diagnosing an ongoing problem",
+            "grade": "moderate",
+            "boundary": "Users of one production monitoring system. A statement about how monitoring data is read, not about all time series",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
+                    "url": "https://consensus.app/papers/details/4a15c5025221548f9c567bd87d85bb95/",
+                    "authors": "Pelkonen et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -17153,6 +18043,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the trade-off you are making?": [
+        {
+            "area": "observability",
+            "claimId": "observability-88",
+            "claim": "The page-load metrics that are simple to collect are knowingly inaccurate as proxies for user experience, and the metrics that correlate better with it are complex enough to be confined to lab conditions",
+            "grade": "moderate",
+            "boundary": "Web quality of experience on the Alexa top 100. The trade-off is between fidelity and cost of measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Measuring the Quality of Experience of Web users",
+                    "url": "https://consensus.app/papers/details/e1c4363280af591b8d03082fc2620a9d/",
+                    "authors": "Bocchi et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
     "What is the truthful answer?": [
         {
             "area": "system_design",
@@ -17212,6 +18121,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the usual explanation?": [
+        {
+            "area": "observability",
+            "claimId": "observability-35",
+            "claim": "High-level user-facing services fail less often than the low-level infrastructure services beneath them, which is attributed to fault tolerance at the higher layer",
+            "grade": "moderate",
+            "boundary": "Failure reports from users and operators across web, cloud and gaming services. Attribution to fault tolerance is the authors' reading",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Cloud Uptime Archive: Open-Access Availability Data of Web, Cloud, and Gaming Services",
+                    "url": "https://consensus.app/papers/details/22545ac91a67509dadd18b39ef109ee2/",
+                    "authors": "Talluri et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What is the way out without dropping any requests?": [
         {
             "area": "observability",
@@ -17246,6 +18174,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9dbb0194092457bcb5f6b5f5bc682684/?utm_source=claude_desktop",
                     "authors": "J. Bieman et al.",
                     "year": 2001
+                }
+            ]
+        }
+    ],
+    "What is the weakest part of that claim?": [
+        {
+            "area": "observability",
+            "claimId": "observability-90",
+            "claim": "Even in steady state, 38 percent of Java microbenchmarks show a 99th-percentile execution time more than 30 percent above their median, and the worst observed case is 659 times the median",
+            "grade": "moderate",
+            "boundary": "586 microbenchmarks from 30 Java systems. Microbenchmarks, not production services",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "A Study of Java Microbenchmark Tail Latencies",
+                    "url": "https://consensus.app/papers/details/1e44418b1ea95648abff04dfc1bb7f41/",
+                    "authors": "He et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -17373,6 +18320,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is worth checking about that metric?": [
+        {
+            "area": "observability",
+            "claimId": "observability-94",
+            "claim": "Several widely used anomaly-detection evaluation metrics resist random-score inflation poorly, so a strong reported score need not mean the detector found anything real",
+            "grade": "moderate",
+            "boundary": "Over twenty metrics compared under genuine, random and oracle detection. About the metrics, not the detectors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "A Problem-Oriented Taxonomy of Evaluation Metrics for Time Series Anomaly Detection",
+                    "url": "https://consensus.app/papers/details/9da9c90db8b655c6998012fcde37581f/",
+                    "authors": "Yang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What is worth checking about the metric itself?": [
         {
             "area": "observability",
@@ -17483,6 +18449,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6122c198df3c516cb974818bd01bae2b/",
                     "authors": "Michels et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is wrong with that inference?": [
+        {
+            "area": "observability",
+            "claimId": "observability-14",
+            "claim": "The developer who fixes a log-related issue is often neither the author of the logging statement nor the owner of the method containing it",
+            "grade": "moderate",
+            "boundary": "The same two systems. Ownership at the time of the fix, not authorship of the defect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "Studying and detecting log-related issues",
+                    "url": "https://consensus.app/papers/details/e9db73dccac355c18221e2acf39338ea/",
+                    "authors": "Hassani et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -17809,6 +18794,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What likely explains the repetition?": [
+        {
+            "area": "observability",
+            "claimId": "observability-15",
+            "claim": "Duplicate logging statements are a code smell, and 83 percent of the problematic instances sit inside cloned code, 17 percent of them in micro-clones that clone detectors miss",
+            "grade": "moderate",
+            "boundary": "Five large open-source systems, over 4K duplicate statements manually studied",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "Studying Duplicate Logging Statements and Their Relationships With Code Clones",
+                    "url": "https://consensus.app/papers/details/7d8cf507a8935fd2b93ce1e02555c159/",
+                    "authors": "Li et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What limits that evidence?": [
         {
             "area": "system_design",
@@ -17843,6 +18847,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/840c621615cf5fab9d8d81b804cc15e6/?utm_source=claude_desktop",
                     "authors": "Jiaxin Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What made keeping recent monitoring data in memory practical?": [
+        {
+            "area": "observability",
+            "claimId": "observability-46",
+            "claim": "Delta-of-delta timestamp encoding with XOR-compressed floats cuts monitoring time-series storage by about ten times, which is what makes holding the recent window in memory affordable",
+            "grade": "strong",
+            "boundary": "Facebook's production monitoring workload. Ten times is that workload against its own prior encoding, not a general constant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
+                    "url": "https://consensus.app/papers/details/4a15c5025221548f9c567bd87d85bb95/",
+                    "authors": "Pelkonen et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 38,
+                    "title": "Chimp: Efficient Lossless Floating Point Compression for Time Series Databases",
+                    "url": "https://consensus.app/papers/details/f1d837a22c5c54298c444dd06c12443e/",
+                    "authors": "Liakos et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -18037,6 +19067,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
                     "authors": "Kabinna et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What makes that hard?": [
+        {
+            "area": "observability",
+            "claimId": "observability-45",
+            "claim": "Query time in a monitoring store rises with the cardinality of the data and the number of measurements, which forces teams to keep fewer metrics at lower frequency to hold access times acceptable",
+            "grade": "moderate",
+            "boundary": "Large-scale network monitoring in 2012. The mechanism holds; the absolute limits are that era's hardware",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "tsdb: A Compressed Database for Time Series",
+                    "url": "https://consensus.app/papers/details/5d5f5007bdc55c29a7e3b54f8d01050b/",
+                    "authors": "Deri et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
+    "What makes that possible?": [
+        {
+            "area": "observability",
+            "claimId": "observability-103",
+            "claim": "Keeping or discarding whole traces balances the storage trade-off badly: parsing traces into common patterns and variable parameters kept every request while cutting trace storage to about 3 percent",
+            "grade": "moderate",
+            "boundary": "Production traces with high commonality. Traces that share few patterns compress far less",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "Mint: Cost-Efficient Tracing with All Requests Collection via Commonality and Variability Analysis",
+                    "url": "https://consensus.app/papers/details/e409582f2146583cb6f4a7e82d24d31a/",
+                    "authors": "Huang et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -20517,6 +21585,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should the audit conclude?": [
+        {
+            "area": "observability",
+            "claimId": "observability-07",
+            "claim": "Logging practice is highly inconsistent in density and log level both across projects and within a single project, while the choice of what context to log is consistent to a fair degree",
+            "grade": "strong",
+            "boundary": "28 top open-source projects. Density and level vary; the choice of context does not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 12,
+                    "title": "How Is Logging Practice Implemented in Open Source Software Projects? A Preliminary Exploration",
+                    "url": "https://consensus.app/papers/details/7d5cd50fbc4d5c378e383a3285df33d6/",
+                    "authors": "Rong et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What should the briefing name?": [
         {
             "area": "system_design",
@@ -21174,6 +22261,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What should you ask for first?": [
+        {
+            "area": "observability",
+            "claimId": "observability-87",
+            "claim": "Tail-latency measurements are commonly wrong for methodological reasons: poor load-tester design, statistically inaccurate aggregation and improper attribution together produce misleading conclusions",
+            "grade": "moderate",
+            "boundary": "Server workload evaluation. About how the tail is measured, not about any system's actual tail",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "Treadmill: Attributing the Source of Tail Latency through Precise Load Testing and Statistical Inference",
+                    "url": "https://consensus.app/papers/details/f5c202c289e4576a8b4e7cde48fb2757/",
+                    "authors": "Zhang et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What should you ask for?": [
         {
             "area": "system_design",
@@ -21537,6 +22643,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/df7f445e1bf75050b0b378f007d2c196/?utm_source=claude_desktop",
                     "authors": "W. E. Wong et al.",
                     "year": 1994
+                }
+            ]
+        }
+    ],
+    "What should you do before believing it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-10",
+            "claim": "Developers' stated intentions about what they log are frequently not realised in the source code, with code containing no log statements the same developers claimed to have inserted",
+            "grade": "moderate",
+            "boundary": "One big-data company, interviews plus source analysis. A gap between stated intent and code, not a measure of log quality",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "Can You Capture Information As You Intend To? A Case Study on Logging Practice in Industry",
+                    "url": "https://consensus.app/papers/details/288b3fa7d4bd5988a8c3f4786dd89d65/",
+                    "authors": "Rong et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -22126,19 +23251,19 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
     ],
     "What should you tell them?": [
         {
-            "area": "software_testing",
-            "claimId": "software_testing-87",
-            "claim": "Mutation adequacy is neither practical nor desirable at scale: with unproductive mutants filtered out, mutation testing adds no significant overhead to development, and chasing a perfect mutation score spends effort on mutants that are redundant, equivalent or simply uninteresting",
-            "grade": "strong",
-            "boundary": "30,000+ developers and 1.9 million change sets across four languages; the cost figures are one organisation's and its tooling is purpose-built",
+            "area": "observability",
+            "claimId": "observability-85",
+            "claim": "Throughput, energy and tail latency trade against one another, so a tail objective is paid for with one of the other two",
+            "grade": "moderate",
+            "boundary": "The same multi-core server measurements. A trade-off shown, not quantified for every workload",
             "role": "key",
             "sources": [
                 {
-                    "n": 139,
-                    "title": "An Industrial Application of Mutation Testing: Lessons, Challenges, and Research Directions",
-                    "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
-                    "authors": "Goran Petrović et al.",
-                    "year": 2018
+                    "n": 66,
+                    "title": "Tales of the Tail: Hardware, OS, and Application-level Sources of Tail Latency",
+                    "url": "https://consensus.app/papers/details/73be95220b335fdc935bd6a862e24a52/",
+                    "authors": "Li et al.",
+                    "year": 2014
                 }
             ]
         }
@@ -22782,6 +23907,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What will eventually break it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-03",
+            "claim": "Log-processing tools that depend on unstable logging statements break, so tool authors must select which statements they depend on",
+            "grade": "moderate",
+            "boundary": "Tools that key on statement text. A tool keying on a stable event id is not exposed this way",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Examining the stability of logging statements",
+                    "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
+                    "authors": "Kabinna et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What will that cost them?": [
         {
             "area": "observability",
@@ -22940,26 +24084,19 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
     ],
     "What will you mostly find?": [
         {
-            "area": "system_design",
-            "claimId": "system_design-37",
-            "claim": "Architecture evaluation is among the more mature sub-areas of software architecture research, while most empirical work in the field is case-study based rather than experimental",
-            "grade": "moderate",
-            "boundary": "The research field, not any one evaluation",
+            "area": "observability",
+            "claimId": "observability-34",
+            "claim": "Research on service level agreements is dominated by academic and controlled settings rather than industrial ones, and concrete metrics for assessing quality of service in them are scarce",
+            "grade": "strong",
+            "boundary": "328 primary studies. About where SLA research is done, not about whether SLAs work",
             "role": "key",
             "sources": [
                 {
-                    "n": 13,
-                    "title": "Evidence in software architecture, a systematic literature review",
-                    "url": "https://consensus.app/papers/details/a750fb7c12f2568baedf48dde699a68c/?utm_source=claude_desktop",
-                    "authors": "Nadia Qureshi et al.",
-                    "year": 2013
-                },
-                {
-                    "n": 17,
-                    "title": "Applying empirical software engineering to software architecture: challenges and lessons learned",
-                    "url": "https://consensus.app/papers/details/cdf2aa383e295baeb47e8a643dc0e998/?utm_source=claude_desktop",
-                    "authors": "D. Falessi et al.",
-                    "year": 2010
+                    "n": 33,
+                    "title": "Management of Service Level Agreements for Cloud Services in IoT: A Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/db15aaa49eb85b62a2e3b5b9a93216b3/",
+                    "authors": "Mubeen et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -23017,6 +24154,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5f39cdab98f358b5a5f31b2277fd2a93/?utm_source=claude_desktop",
                     "authors": "M. Aslanpour et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What would deciding later buy you?": [
+        {
+            "area": "observability",
+            "claimId": "observability-102",
+            "claim": "Sampling before analysis discards data before its diagnostic value is known, and deciding after a lightweight analysis retains far more of the critical material at the same sampling rate",
+            "grade": "moderate",
+            "boundary": "Three microservice datasets at a 2.5 percent sampling rate. The gap over sample-first methods is large there and is not a constant",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 85,
+                    "title": "UniSage: A Unified and Post-Analysis-Aware Sampling for Microservices",
+                    "url": "https://consensus.app/papers/details/8c847fb17320589495c2b4a181c7c7e5/",
+                    "authors": "Zhu et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -23765,6 +24921,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does that extra time actually go?": [
+        {
+            "area": "observability",
+            "claimId": "observability-62",
+            "claim": "High-severity incidents in a large cloud service are prolonged by gaps in the detection and mitigation process rather than by the fault alone",
+            "grade": "moderate",
+            "boundary": "Hundreds of high-severity incidents in Microsoft Teams. One service, one company",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "How to fight production incidents?: an empirical study on a large-scale cloud service",
+                    "url": "https://consensus.app/papers/details/d9ac79d221f35dd496e9990d7df5e25b/",
+                    "authors": "Ghosh et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Where does the bundle pay off most?": [
         {
             "area": "security",
@@ -24087,6 +25262,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where in a codebase would you expect to find logging?": [
+        {
+            "area": "observability",
+            "claimId": "observability-16",
+            "claim": "In the Linux kernel, logging code is about 3.73 percent of source lines and appears in 72.36 percent of files, and its use declined by 9.27 percent between v4.3 and v5.3",
+            "grade": "moderate",
+            "boundary": "The Linux kernel between v4.3 and v5.3. A kernel is not an application, and the decline is that window only",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "The sense of logging in the Linux kernel",
+                    "url": "https://consensus.app/papers/details/f788071085f552c096a663a198b44566/",
+                    "authors": "Patel et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Where is alert fatigue documented as causing missed critical signals?": [
         {
             "area": "observability",
@@ -24191,6 +25385,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Where Tests Fall Short: Empirically Analyzing Oracle Gaps in Covered Code",
                     "url": "https://consensus.app/papers/details/e25514b5ff8f5597ac03a7205f630ce1/?utm_source=claude_desktop",
                     "authors": "Megan Maton et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where should the work go?": [
+        {
+            "area": "observability",
+            "claimId": "observability-22",
+            "claim": "The largest single source of distributed tracing overhead is serialising trace data for export, not the act of recording spans",
+            "grade": "moderate",
+            "boundary": "The same two frameworks. Holds where trace data is exported off-host",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "Investigating Performance Overhead of Distributed Tracing in Microservices and Serverless Systems",
+                    "url": "https://consensus.app/papers/details/1c7b6585234c5cfc97f30419c7f5522a/",
+                    "authors": "Nõu et al.",
                     "year": 2025
                 }
             ]
@@ -24402,6 +25615,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/bdc7b0e3761051edb7a34d7202ce0d98/",
                     "authors": "Zhang et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which area has the least existing work to build on?": [
+        {
+            "area": "observability",
+            "claimId": "observability-107",
+            "claim": "Few studies address the efficient persistence of log data, and log-analysis techniques are rarely evaluated in a DevOps context, so operational claims made for them rest on thin ground",
+            "grade": "moderate",
+            "boundary": "A mapping study of 108 papers across machine learning, software engineering and systems venues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Log-based software monitoring: a systematic mapping study",
+                    "url": "https://consensus.app/papers/details/e8fdef61beb65b9a9f05ad36f22759bd/",
+                    "authors": "Cândido et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -24624,6 +25856,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which class of misconfiguration is that?": [
+        {
+            "area": "observability",
+            "claimId": "observability-63",
+            "claim": "Real-world software misconfigurations fall into four root-cause classes: constraint violation, resource unavailability, component integration error, and misinterpretation of configuration semantics",
+            "grade": "moderate",
+            "boundary": "772 real-world misconfiguration issues. A classification, not a frequency ranking",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "Rethinking software misconfigurations in the real world: an empirical study and literature analysis",
+                    "url": "https://consensus.app/papers/details/656923afae0952678646e66dff6d7cda/",
+                    "authors": "Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which components cost most?": [
         {
             "area": "system_design",
@@ -24825,6 +26076,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Improving Source Code Readability: Theory and Practice",
                     "url": "https://consensus.app/papers/details/2cd491879e4a55d298b5f3fcd231c8ca/?utm_source=claude_desktop",
                     "authors": "Sarah Fakhoury et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which direction has the stronger general argument?": [
+        {
+            "area": "observability",
+            "claimId": "observability-83",
+            "claim": "Improving a system's queueing behaviour often yields more tail-latency benefit than mitigating the individual hiccups that lengthen service time",
+            "grade": "moderate",
+            "boundary": "The same class of interactive services. A comparison of where effort pays, not a claim that hiccups do not matter",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "The Queuing-First Approach for Tail Management of Interactive Services",
+                    "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
+                    "authors": "Mirhosseini et al.",
                     "year": 2019
                 }
             ]
@@ -25780,6 +27050,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which of the two is better supported by research?": [
+        {
+            "area": "observability",
+            "claimId": "observability-57",
+            "claim": "Ad hoc root-cause taxonomies do not reflect the range of contributing factors found in production incidents",
+            "grade": "moderate",
+            "boundary": "The same Azure corpus. Ad hoc taxonomies specifically, not all taxonomies",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 46,
+                    "title": "AutoARTS: Taxonomy, Insights and Tools for Root Cause Labelling of Incidents in Microsoft Azure",
+                    "url": "https://consensus.app/papers/details/064fac770e8a5e42875326d49f6d614b/",
+                    "authors": "Dogga et al.",
+                    "year": null
+                }
+            ]
+        }
+    ],
+    "Which on-call practice has some supporting evidence behind it?": [
+        {
+            "area": "observability",
+            "claimId": "observability-44",
+            "claim": "Very little research exists on fatigue-management strategies for on-call workers beyond hours limits, with training, education and protected naps the practices that have any supporting evidence",
+            "grade": "strong",
+            "boundary": "The same review. A statement about the evidence base, and the strongest reason to bound `-37` to `-41`",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "How should we manage fatigue in on-call workers? A review of guidance materials and a systematic review of the evidence-base",
+                    "url": "https://consensus.app/papers/details/e72ae96fae395a5e91d41b32c407e9bc/",
+                    "authors": "Bumpstead et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which one costs most to repair?": [
         {
             "area": "software_testing",
@@ -26379,6 +27687,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which setting has the closest documented case?": [
+        {
+            "area": "observability",
+            "claimId": "observability-41",
+            "claim": "Alert fatigue is documented as a cause of missed critical signals and of analyst burnout in security operations centres",
+            "grade": "strong",
+            "boundary": "Security operations centres. A different alert economy from an application on-call rota, though closer to it than the clinical setting",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Alert Fatigue in Security Operations Centres: Research Challenges and Opportunities",
+                    "url": "https://consensus.app/papers/details/06ddd59e15b15bc28aaab11d748c5d1c/",
+                    "authors": "Tariq et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "Which shape do novices find hardest?": [
         {
             "area": "dsa",
@@ -26394,6 +27721,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f4e880f54d445a179b7d994a8da1f08d/?utm_source=claude_desktop",
                     "authors": "Natalie Kiesler",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which should you believe about how the product feels?": [
+        {
+            "area": "observability",
+            "claimId": "observability-89",
+            "claim": "A user's experience of an interactive application is a series of waiting times rather than one page load, and perceived quality follows a logarithmic relationship with interactive load time",
+            "grade": "moderate",
+            "boundary": "Web map applications in a subjective study. The logarithmic shape is that use case",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "Beyond First Impressions: Estimating Quality of Experience for Interactive Web Applications",
+                    "url": "https://consensus.app/papers/details/d1d8d5e60bb75dc89f7265aacd05fea0/",
+                    "authors": "Jahromi et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -26545,6 +27891,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop",
                     "authors": "Ifeanyi G. Ndukwe et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "Which stage do practitioners report as most costly by hand?": [
+        {
+            "area": "observability",
+            "claimId": "observability-61",
+            "claim": "Root-cause analysis from logs and traces is laborious and error-prone for on-call engineers, which is why it is the incident-management step most targeted for automation",
+            "grade": "moderate",
+            "boundary": "Cloud incidents at Microsoft. The motivation for automating RCA, so it is stated by people building the automation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 50,
+                    "title": "Automatic Root Cause Analysis via Large Language Models for Cloud Incidents",
+                    "url": "https://consensus.app/papers/details/680bdbc5d6385f15a7d3c847c0e67c99/",
+                    "authors": "Chen et al.",
+                    "year": 2023
                 }
             ]
         }

@@ -1068,6 +1068,240 @@ const serviceOwnerQuestions = [
         explanation: 'Labelling only the most severe incidents gives a skewed picture of fault patterns, and ' +
             'automated labelling across ten thousand incidents at one provider revealed trends the severe-only ' +
             'sample had missed. The bias is directional rather than a uniform undercount.'
+    },
+    {
+        setup: 'Your incident tooling parses log text to decide which runbook to open.',
+        question: 'What will eventually break it?',
+        a: 'Log volume growing beyond what the parser handles',
+        b: 'Services adopting different logging libraries',
+        c: 'Somebody rewording a line without telling anyone',
+        e: 'Log levels being reconfigured for an environment',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Stability'],
+        explanation: 'Log statements are edited without consulting whoever consumes them, and a fifth to nearly half ' +
+            'change during their lifetime. Anything routing on the prose is coupled to a string its author does not ' +
+            'regard as an interface, which is why research recommends depending on stable identifiers instead.'
+    },
+    {
+        setup: 'A machine learning model suggests where your service is missing logging.',
+        question: 'What does its accuracy rest on?',
+        a: 'The quality of the logging already in the service',
+        b: 'The size of the training corpus it was built from',
+        c: 'Regularities in placement that nobody wrote down',
+        e: 'The consistency of the logging library being used',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Conventions'],
+        explanation: 'Models trained on two large industrial systems predicted where a logging statement belongs ' +
+            'with up to 90 percent F-score, despite developers reporting no shared guideline. The model has learned ' +
+            'a tacit convention, which is a statement about consistency rather than about correctness.'
+    },
+    {
+        setup: 'Half your services propagate trace context and half do not.',
+        question: 'What do you actually have?',
+        a: 'Traces covering half of your request volume',
+        b: 'Complete traces for the instrumented services only',
+        c: 'Fragments, since a path breaks at the first gap',
+        e: 'Traces missing only the uninstrumented spans',
+        mmr: 200,
+        tags: ['Instrumentation & Signal Design', 'Propagation'],
+        explanation: 'Trace context must be accepted and passed on by every component in the path, which is why the ' +
+            'instrumentation requirement is repeatedly named as what slowed adoption. Partial adoption yields ' +
+            'fragments rather than a proportional share of whole traces.'
+    },
+    {
+        setup: 'A monitoring store is designed to stay writable during a partial outage.',
+        question: 'What is it likely trading for that?',
+        a: 'Query performance for as long as the outage continues',
+        b: 'The ability to alert on the affected series',
+        c: 'A small amount of data on the write path',
+        e: 'Consistency between the replicas after recovery completes',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Availability'],
+        explanation: 'One production monitoring store deliberately accepts dropping small amounts of data on writes ' +
+            'in order to remain available for reads and writes through failures, on the reasoning that operators ' +
+            'need aggregate behaviour during the incident rather than a complete record afterwards.'
+    },
+    {
+        setup: 'Your compression ratio is good on average and poor on certain metric streams.',
+        question: 'What does that pattern suggest trying?',
+        a: 'Excluding the poorly compressing streams from storage',
+        b: 'Increasing the block size for those streams',
+        c: 'Choosing the compressor per block of data',
+        e: 'Normalising the values before they are encoded',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Adaptive Encoding'],
+        explanation: 'A lightweight heuristic selecting a compressor per block from that block\'s statistical profile ' +
+            'came within about two percent of optimal and beat the best single algorithm by over 13 percent at ' +
+            'negligible overhead. Uneven data is exactly what one fixed choice cannot exploit.'
+    },
+    {
+        setup: 'A platform team proposes collecting logs only from components that look unhealthy.',
+        question: 'What is the measured effect of that approach?',
+        a: 'Modest savings, with diagnosis noticeably harder',
+        b: 'Large savings, with diagnosis noticeably harder',
+        c: 'Large savings, with diagnosis quality maintained',
+        e: 'Savings that vary too much to plan around',
+        mmr: 200,
+        tags: ['Cardinality & Cost', 'Selective Collection'],
+        explanation: 'A system collecting selectively by health, location and granularity cut log volume by as much ' +
+            'as 95 percent while maintaining data quality for downstream diagnosis, particularly post-hoc tasks. ' +
+            'Collecting everything is the expensive default and not the safe one it appears to be.'
+    },
+    {
+        setup: 'A clone detector finds nothing and the same log message still appears five times.',
+        question: 'What likely explains the repetition?',
+        a: 'The message is emitted from a shared helper function',
+        b: 'The logging framework is retrying and re-emitting it',
+        c: 'The duplication sits in clones too small to detect',
+        e: 'The five copies were written independently by chance',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Duplication'],
+        explanation: 'A manual study of thousands of duplicate logging statements found 83 percent of problematic ' +
+            'instances inside cloned code and 17 percent inside micro-clones that automated detection misses. A ' +
+            'clean clone report is compatible with logs that cannot tell you which path ran.'
+    },
+    {
+        setup: 'You must cut trace storage by 80 percent and keep the ability to diagnose failures.',
+        question: 'What has been shown to achieve that?',
+        a: 'Sampling whole traces at a fifth of the current rate',
+        b: 'Retaining only traces that contain an error',
+        c: 'Sampling spans while keeping the trace structure',
+        e: 'Reducing the retention window by the same factor',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Span Sampling'],
+        explanation: 'Span-level sampling that preserves trace structure cut stored volume by about 81 percent while ' +
+            'retaining around 98 percent of faulty spans, and improved downstream root cause analysis by an average ' +
+            'of 8.3 percent. The unit of the decision moved, not the rate.'
+    },
+    {
+        setup: 'You want to keep every request represented without paying to store every trace.',
+        question: 'What makes that possible?',
+        a: 'Storing traces at reduced precision for older data',
+        b: 'Keeping one exemplar trace for each endpoint',
+        c: 'Storing the shared patterns once and the differences separately',
+        e: 'Compressing traces more aggressively at the collector',
+        mmr: 200,
+        tags: ['Debuggability & Unknown Unknowns', 'Trace Volume'],
+        explanation: 'Parsing traces into common patterns and variable parameters, then aggregating the patterns and ' +
+            'filtering the parameters, captured all requests while reducing trace storage to about 2.7 percent and ' +
+            'network overhead to about 4.2 percent. The keep-or-discard framing is what made the trade look forced.'
+    },
+    {
+        setup: 'You are comparing two published cloud performance results to pick a platform.',
+        question: 'What is the most likely obstacle?',
+        a: 'The results are from different years of hardware',
+        b: 'The workloads were drawn from different domains',
+        c: 'Neither reports conditions well enough to compare',
+        e: 'The vendors funded the studies that favour them',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Reproducibility'],
+        explanation: 'A systematic review of cloud performance work across six years of top venues found few ' +
+            'following established principles for reproducible measurement. The numbers are usually honest, and ' +
+            'what is missing is enough about the conditions to know whether two of them describe the same thing.'
+    },
+    {
+        setup: 'A service under moderate load has a tail far worse than its median suggests.',
+        question: 'What is the mechanism most likely at work?',
+        a: 'A dependency timing out on a fraction of calls',
+        b: 'Garbage collection pauses in the runtime',
+        c: 'Requests queueing behind occasional slow ones',
+        e: 'Uneven distribution of requests across instances',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Queueing'],
+        explanation: 'Under high service-time disparity, queueing magnifies rare hiccups dramatically and produces a ' +
+            'bad tail even at modest load, because most of the tail is ordinary work that waited. The rare slow ' +
+            'request is the trigger and the queue is what turns it into a percentile.'
+    },
+    {
+        setup: 'A team asks for both a tighter tail objective and a lower energy budget.',
+        question: 'What should you tell them?',
+        a: 'Both are reachable with newer hardware',
+        b: 'Energy and latency are largely independent',
+        c: 'The two pull against each other and against throughput',
+        e: 'Energy budgets do not apply to latency-critical work',
+        mmr: 200,
+        tags: ['SLOs & Error Budgets', 'Trade-offs'],
+        explanation: 'Server measurements demonstrate explicit trade-offs between throughput, energy and tail ' +
+            'latency. Keeping cores responsive is part of how a tight tail is bought, so a tighter tail and a lower ' +
+            'power budget are two requests that have to be reconciled rather than granted.'
+    },
+    {
+        setup: 'You need evidence that alert volume degrades human response, for a design review.',
+        question: 'Which setting has the closest documented case?',
+        a: 'Software teams operating large cloud services',
+        b: 'Manufacturing control rooms with alarm panels',
+        c: 'Security operations centres handling alert streams',
+        e: 'Aviation cockpits with prioritised warnings',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Evidence Base'],
+        explanation: 'Alert fatigue is documented in security operations centres as a cause of overlooked critical ' +
+            'threats and analyst burnout, with a literature on mitigating it through automation and triage. It is ' +
+            'the closest analogue in alert economy to a paging rota, and it is still not the same setting.'
+    },
+    {
+        setup: 'A detector reaches a high score and produces alerts your responders call unusable.',
+        question: 'What is the most likely mismatch?',
+        a: 'The detector was tuned on a different workload',
+        b: 'The responders lack context on what it detects',
+        c: 'It scores per point while an incident is an event',
+        e: 'The alerts arrive too long after the onset',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Event Level'],
+        explanation: 'Point-level performance does not imply event-level detection: a detector can score well per ' +
+            'timestamp while fragmenting one incident into many alerts or missing its start. Threshold choice and ' +
+            'minimum-duration filtering change that substantially without touching the model at all.'
+    },
+    {
+        setup: 'Your static thresholds are producing more noise than signal.',
+        question: 'What has been reported to restore trust?',
+        a: 'A machine-learning detector trained on past incidents',
+        b: 'Tightening the thresholds and reviewing them monthly',
+        c: 'Simple interpretable rules against a seasonal baseline',
+        e: 'Routing alerts through a triage rota before paging',
+        mmr: 200,
+        tags: ['Alerting & On-Call Load', 'Interpretability'],
+        explanation: 'One production support team reported static thresholds causing overwhelming fatigue and ' +
+            'machine-learning pilots proving uninterpretable, with operator trust restored by simple rules ' +
+            'co-designed with the team, focused on sustained deviations from a seasonal baseline.'
+    },
+    {
+        setup: 'An engineer says they would have caught the fault sooner if they had known the limits.',
+        question: 'How common is that gap in knowledge?',
+        a: 'Rare, since limits are usually documented at design time',
+        b: 'Rare among engineers who own the service directly',
+        c: 'Common, because limits tend to be learned by exceeding them',
+        e: 'Common only in systems assembled from many services',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Scaling Limits'],
+        explanation: 'A qualitative study of thirty incidents found engineers frequently not understanding the ' +
+            'scaling limits of the systems they support until those limits were exceeded, with failures cascading ' +
+            'from there. It is the normal condition rather than a sign of an unprepared team.'
+    },
+    {
+        setup: 'Your organisation relies on individuals remembering the lessons of past incidents.',
+        question: 'What does the research say that costs you?',
+        a: 'Slower onboarding for engineers joining the team',
+        b: 'Inconsistency in how incidents are categorised',
+        c: 'Recurring failures, especially as people move on',
+        e: 'Loss of the timeline detail needed for audits',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Learning'],
+        explanation: 'Interviews at high-reliability organisations found failure learning informal and ad hoc, with ' +
+            'recurring failures persisting where no structured process existed, and knowledge loss from turnover ' +
+            'named among the causes. Memory is a real mechanism and it leaves with the person.'
+    },
+    {
+        setup: 'A team justifies its monitoring approach by saying it has worked for years.',
+        question: 'What is the honest weight of that evidence?',
+        a: 'Strong, since years of operation is a long trial',
+        b: 'Strong if the system has changed substantially in that time',
+        c: 'Real for that system, and weak for a different one',
+        e: 'Weak, since success is more memorable than failure',
+        mmr: 200,
+        tags: ['Incident Response & Debugging', 'Belief Formation'],
+        explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
+            'supported only sporadically, with effects appearing in one project and disappearing in the next. ' +
+            'Experience is genuine evidence about where it was formed, which is the part that does not transfer.'
     }
 ];
 exports.default = serviceOwnerQuestions;

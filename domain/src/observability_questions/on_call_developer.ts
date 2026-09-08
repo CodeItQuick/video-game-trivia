@@ -1066,6 +1066,239 @@ const onCallDeveloperQuestions = [
             'resource unavailability, component integration error, and misinterpretation of configuration ' +
             'semantics. The last is the one validation cannot catch, because the value is legal and the meaning was ' +
             'misunderstood.'
+    },
+    {
+        setup: 'A pull request changes twenty log messages and no behaviour.',
+        question: 'How should a reviewer treat it?',
+        a: 'Approve it quickly, since no behaviour changed',
+        b: 'Reject it, because log churn adds risk for nothing',
+        c: 'Review it properly, since this is normal log maintenance',
+        e: 'Ask for it to be split from the feature work first',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Review'],
+        explanation: 'A study across Apache projects found a higher share of logging changes were quality edits than ' +
+            'were co-changes with features. Log wording is what a responder reads at three in the morning, so a ' +
+            'change to twenty of them is a change to twenty diagnostic tools.'
+    },
+    {
+        question: 'Where in a codebase would you expect to find logging?',
+        a: 'Concentrated in the error handling and start-up paths',
+        b: 'Concentrated in the modules that changed most recently',
+        c: 'Thinly spread across the large majority of files',
+        e: 'Concentrated in the services that face the internet',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Prevalence'],
+        explanation: 'In one large system logging accounted for about 3.73 percent of source lines while appearing ' +
+            'in 72.36 percent of files. It is thin and nearly universal, which is why logging conventions are hard ' +
+            'to change and easy to violate without anyone noticing.'
+    },
+    {
+        setup: 'Your metrics compress far better than a published benchmark predicted.',
+        question: 'What is the likely reason?',
+        a: 'Your compression settings are more aggressive',
+        b: 'Your metrics have lower precision than the benchmark',
+        c: 'Monitoring data repeats more than benchmark data does',
+        e: 'Your storage layer deduplicates before compressing',
+        mmr: 100,
+        tags: ['Instrumentation & Signal Design', 'Data Shape'],
+        explanation: 'Application monitoring data is far more repetitive than the finance and meteorology datasets ' +
+            'compressors are usually benchmarked on, with long runs of unchanging values. Published ratios from ' +
+            'those benchmarks under-predict what monitoring data achieves.'
+    },
+    {
+        question: 'What made keeping recent monitoring data in memory practical?',
+        a: 'Cheaper memory relative to disk over the last decade',
+        b: 'Storing only the aggregates that dashboards request',
+        c: 'Encodings that cut the footprint by around tenfold',
+        e: 'Discarding any series that nobody has queried',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Compression'],
+        explanation: 'Delta-of-delta timestamps with exclusive-or compressed values reduced one production store by ' +
+            'roughly ten times, which is what put the recent window in memory. Query latency then fell by a large ' +
+            'factor, so the encoding bought responsiveness rather than costing it.'
+    },
+    {
+        setup: 'You benchmark your monitoring against what the market offers and fall short.',
+        question: 'How should you interpret that gap?',
+        a: 'As a sign your team is behind its peers',
+        b: 'As a reason to switch vendors this quarter',
+        c: 'As the normal industrial position, not an outlier',
+        e: 'As evidence the tooling budget is too small',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Practice'],
+        explanation: 'A survey across more than seventy organisations found industrial monitoring commonly done with ' +
+            'crude technology despite a capable market, with the investment required given as the reason. The gap ' +
+            'is the normal condition and it is still worth closing where it costs you incidents.'
+    },
+    {
+        setup: 'Your log volume must fall by half and nobody will agree which levels to disable.',
+        question: 'What is another way to frame the decision?',
+        a: 'Disable the noisiest service and revisit it later',
+        b: 'Halve the retention window instead of the volume',
+        c: 'Set a volume budget and filter what fits inside it',
+        e: 'Sample uniformly until the volume target is reached',
+        mmr: 100,
+        tags: ['Cardinality & Cost', 'Budgets'],
+        explanation: 'Cost-aware logging takes a maximum volume per interval and decides what to emit against it in ' +
+            'two phases, discarding the clearly irrelevant and keeping the useful within budget. It moves the ' +
+            'argument from which level to disable to what fits, which is a question with an answer.'
+    },
+    {
+        setup: 'A log defect is fixed by an engineer from another team entirely.',
+        question: 'What does that say about logging in the codebase?',
+        a: 'That the other team has better logging expertise',
+        b: 'That the original author has left the company',
+        c: 'That logging has no clear owner, which is usual',
+        e: 'That the defect was trivial enough for anyone to fix',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Ownership'],
+        explanation: 'A study of log-related issues found the person fixing one is often neither the author of the ' +
+            'statement nor the owner of the method containing it. Maintaining logs is harder without clear experts, ' +
+            'which is part of why these defects go unreported for so long.'
+    },
+    {
+        setup: 'You are asked to design tracing from scratch for a large microservice estate.',
+        question: 'What does industrial practice suggest as a starting point?',
+        a: 'Whatever the incumbent cloud provider recommends',
+        b: 'A design tailored to your specific service topology',
+        c: 'The pipeline shape that most large organisations reach',
+        e: 'A minimal setup, expanded once teams ask for more',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Convergence'],
+        explanation: 'An industrial survey of ten companies found large microservice systems commonly adopting a ' +
+            'tracing and analysis pipeline of the same broad shape, with implementations differing in their ' +
+            'trade-offs. Starting from the converged shape and choosing your trade-offs is cheaper than inventing ' +
+            'the shape.'
+    },
+    {
+        setup: 'Your sampler decides which traces to keep as the first request arrives.',
+        question: 'What would deciding later buy you?',
+        a: 'A lower and far more predictable agent overhead',
+        b: 'Traces that are complete rather than merely partial',
+        c: 'Far more of the traces that turn out to matter',
+        e: 'The ability to guarantee an exact sampling rate',
+        mmr: 100,
+        tags: ['Debuggability & Unknown Unknowns', 'Sampling Order'],
+        explanation: 'Deciding before anything has analysed the data discards records whose diagnostic value is ' +
+            'unknown. A framework running a lightweight analysis over the full stream first captured 71 percent of ' +
+            'critical traces at a 2.5 percent sampling rate, against far lower figures for sample-first methods.'
+    },
+    {
+        setup: 'A dashboard scores your service against a metric nobody has validated.',
+        question: 'What is the safest reading of that score?',
+        a: 'It is directionally correct even if imprecise',
+        b: 'It is valid for comparison across your own services',
+        c: 'It measures something, and possibly not what it says',
+        e: 'It is useful as long as the trend is what you watch',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Metric Validity'],
+        explanation: 'A review of 470 cloud quality metric operationalizations found only around ten percent had ' +
+            'been empirically validated. An unvalidated metric is a number produced by a defined procedure, which ' +
+            'is not the same as a measurement of the property it is named after.'
+    },
+    {
+        setup: 'You want published guidance on running service level agreements in practice.',
+        question: 'What will you mostly find?',
+        a: 'Industrial case studies from large providers',
+        b: 'Standards defining a common set of metrics',
+        c: 'Academic work, with concrete metrics scarce',
+        e: 'Vendor documentation covering the common patterns',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Evidence Base'],
+        explanation: 'A systematic mapping of 328 studies found approaches to managing agreements applied mostly in ' +
+            'academic or controlled experiments rather than real industrial settings, with concrete metrics for ' +
+            'assessing quality of service scarce. The field is less settled than the vocabulary suggests.'
+    },
+    {
+        setup: 'A latency figure arrives with no description of how the load was generated.',
+        question: 'What should you ask for first?',
+        a: 'The hardware the measurement was taken on',
+        b: 'The percentile and the window it covers',
+        c: 'The load tester and how results were aggregated',
+        e: 'Whether the system was warmed before measuring',
+        mmr: 100,
+        tags: ['SLOs & Error Budgets', 'Measurement'],
+        explanation: 'Work on rigorous tail measurement identifies poor load-tester design, statistically inaccurate ' +
+            'aggregation and improper attribution as recurring faults producing misleading conclusions. Those ' +
+            'details decide whether the number means anything, and they are the ones usually omitted.'
+    },
+    {
+        setup: 'Your team wants to report whether alerting is getting better over time.',
+        question: 'What has to exist before that report is meaningful?',
+        a: 'A target for the number of alerts per week',
+        b: 'Agreement on which alerts count as actionable',
+        c: 'A baseline response rate to compare against',
+        e: 'A record of which alerts were escalated',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Measurement'],
+        explanation: 'Reviews found alert fatigue poorly operationalised, with most studies falling back on ' +
+            'quantity, override rate and acceptance rate. The recommended measure is a sustained decrease in ' +
+            'appropriate response against an established baseline, and establishing one is the step usually ' +
+            'skipped.'
+    },
+    {
+        question: 'Which on-call practice has some supporting evidence behind it?',
+        a: 'Shorter rotations with more frequent handovers',
+        b: 'Pairing an experienced engineer with a newer one',
+        c: 'Training, education and protected rest periods',
+        e: 'Rotating the pager between whole teams weekly',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Interventions'],
+        explanation: 'A systematic review of on-call fatigue management found very little research beyond ' +
+            'prescriptive hours limits, with training, education and call management such as protected naps ' +
+            'carrying some support. Most other common practices have simply not been evaluated.'
+    },
+    {
+        setup: 'A detector reports a near-perfect score under a well-known benchmark metric.',
+        question: 'What is worth checking about that metric?',
+        a: 'Whether it weights early detection appropriately',
+        b: 'Whether it accounts for the class imbalance',
+        c: 'Whether random scores would also do well under it',
+        e: 'Whether it was designed for this kind of data',
+        mmr: 100,
+        tags: ['Alerting & On-Call Load', 'Evaluation'],
+        explanation: 'A comparison of over twenty anomaly-detection evaluation metrics under genuine, random and ' +
+            'oracle detection found several widely used ones showing limited resistance to random-score inflation. ' +
+            'If randomness scores nearly as well, the number describes the metric rather than the detector.'
+    },
+    {
+        setup: 'Your review template asks for the root cause and a list of contributing factors.',
+        question: 'Which of the two is better supported by research?',
+        a: 'Root cause, since it drives the corrective action',
+        b: 'Both equally, as they capture different levels',
+        c: 'Contributing factors, since one cause is inadequate',
+        e: 'Neither, since categories should come from the incident',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Contributing Factors'],
+        explanation: 'Analysis of over two thousand incidents across more than four hundred services found a single ' +
+            'root-cause label error-prone and inadequate for capturing what produced an incident. The list of ' +
+            'contributing factors is the part you can actually act on.'
+    },
+    {
+        setup: 'Your organisation writes excellent reviews and the same failures keep happening.',
+        question: 'What does the research say about that combination?',
+        a: 'It suggests the reviews are not being read widely',
+        b: 'It suggests the wrong incidents are being reviewed',
+        c: 'It is expected, since learning rarely becomes change',
+        e: 'It suggests the failures are genuinely unavoidable',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Follow-through'],
+        explanation: 'Research into how teams learn from failure found that taking what was learned and turning it ' +
+            'into a reliability improvement is not straightforward, even with established processes and tool ' +
+            'support. Writing the lesson and changing the system are separate pieces of work with separate owners.'
+    },
+    {
+        setup: 'A review records what the system did and omits what the responders understood.',
+        question: 'What has that report lost?',
+        a: 'The evidence needed if the incident is disputed',
+        b: 'The timeline that other teams will want to read',
+        c: 'Much of what the failure could teach about reliability',
+        e: 'The basis for estimating how long recovery took',
+        mmr: 100,
+        tags: ['Incident Response & Debugging', 'Human Factors'],
+        explanation: 'A qualitative analysis of 89 failures across 70 incident reports found what is learned about ' +
+            'the role of people forming a substantial part of what is learned about reliability. A system includes ' +
+            'the people operating it, and only the written review can record that half.'
     }
 ];
 

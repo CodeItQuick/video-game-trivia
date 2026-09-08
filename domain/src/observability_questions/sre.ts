@@ -1083,6 +1083,241 @@ const sreQuestions = [
         explanation: 'A study of hundreds of high-severity incidents in a large cloud service found delays sitting ' +
             'in the process: how long detection took, how root-causing proceeded, how mitigation was reached. The ' +
             'fault sets a floor on duration and the process usually sets the actual number.'
+    },
+    {
+        setup: 'A downstream team asks you to freeze the wording of your log messages.',
+        question: 'What are they really asking for?',
+        a: 'A guarantee that log volume will not increase',
+        b: 'Consistent formatting across all your services',
+        c: 'An interface, from something never treated as one',
+        e: 'Advance notice before any logging library upgrade',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Contracts'],
+        explanation: 'Between a fifth and nearly half of logging statements change over their lifetime, often within ' +
+            'days of being written, and the people editing them do not consult downstream consumers. A freeze on ' +
+            'prose is a request to treat as a contract something the emitting team has never governed that way.'
+    },
+    {
+        setup: 'You audit two teams and find their logging densities differ by an order of magnitude.',
+        question: 'What should the audit conclude?',
+        a: 'That one team is under-instrumenting its services',
+        b: 'That the teams have different reliability requirements',
+        c: 'That variation this large is the documented norm',
+        e: 'That one team adopted the convention and one did not',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Variation'],
+        explanation: 'Studies across dozens of open-source projects and across kernel subsystems found logging ' +
+            'density and level varying sharply between projects and inside a single one, with no apparent reason. ' +
+            'An audit that reads variation as failure will find failure everywhere it looks.'
+    },
+    {
+        setup: 'You want to justify investment in logging quality rather than in log analysis tooling.',
+        question: 'What does the research base say about that split?',
+        a: 'Both are equally well covered by existing work',
+        b: 'Quality is well studied and analysis is not',
+        c: 'Analysis dominates, and quality is comparatively unstudied',
+        e: 'Neither has attracted much research attention',
+        mmr: 300,
+        tags: ['Instrumentation & Signal Design', 'Evidence Gaps'],
+        explanation: 'A mapping study organising the field as why, where, what and how well found the where and what ' +
+            'questions taking most attention, with why to log and how well the logging performs comparatively ' +
+            'unstudied. A separate review found the majority of work addressing preprocessing rather than authoring.'
+    },
+    {
+        setup: 'You are asked to halve tracing overhead without reducing the spans collected.',
+        question: 'Where should the work go?',
+        a: 'Into the sampling decision made per request',
+        b: 'Into the in-process buffering of spans',
+        c: 'Into how trace data is serialised for export',
+        e: 'Into the propagation of context between services',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Tracing Overhead'],
+        explanation: 'Analysis of common tracing frameworks identified serialising trace data for export as the ' +
+            'largest single contributor to overhead, ahead of recording the spans themselves. That directs the work ' +
+            'at encoding and batching rather than at what the code instruments.'
+    },
+    {
+        setup: 'A team is told to keep query latency flat while doubling the metrics they collect.',
+        question: 'What makes that hard?',
+        a: 'Ingest throughput scales worse than storage does',
+        b: 'Retention windows must shorten to compensate',
+        c: 'Access time rises with the number of series',
+        e: 'Dashboards will need to be rewritten to compensate',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Cardinality'],
+        explanation: 'Access time in a time-series store rises with data cardinality and the count of measurements, ' +
+            'which historically forced teams to keep fewer metrics at lower frequency in order to keep queries ' +
+            'answerable. The pressure lands on the read path, which is the one capacity planning models least.'
+    },
+    {
+        setup: 'You must justify downsampling metrics older than a week.',
+        question: 'What is the strongest argument?',
+        a: 'Storage cost grows without bound otherwise',
+        b: 'Old data is less accurate than recent data',
+        c: 'Recent points are worth far more during an incident',
+        e: 'Query engines cannot index old data efficiently',
+        mmr: 300,
+        tags: ['Cardinality & Cost', 'Resolution'],
+        explanation: 'Production monitoring stores rest on the observation that operators emphasise aggregate ' +
+            'analysis and that recent points are of much higher value for diagnosing an ongoing problem. ' +
+            'Downsampling is a judgement about where value sits, which is a better argument than cost alone.'
+    },
+    {
+        setup: 'A proposal is to delete logging from the twenty files with the most defects.',
+        question: 'What does the evidence say the proposal would do?',
+        a: 'Reduce defects by simplifying those files',
+        b: 'Leave defects unchanged and save some storage',
+        c: 'Remove diagnostics from where concern was highest',
+        e: 'Improve maintainability without affecting defects',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Correlation'],
+        explanation: 'Files with logging carry higher post-release defect densities and the authors are explicit ' +
+            'that removing logs is not the lever, because developers log where they are concerned. Acting on the ' +
+            'correlation backwards costs the diagnostics and keeps the defects.'
+    },
+    {
+        setup: 'A vendor demonstrates automated trace analysis and your engineers are unimpressed.',
+        question: 'What context explains their reaction?',
+        a: 'The demonstration used synthetic rather than real traces',
+        b: 'Automated analysis has repeatedly failed in production',
+        c: 'Practice is still visual, so the workflow is unfamiliar',
+        e: 'The tool duplicates what their dashboards already show',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Practice'],
+        explanation: 'An industrial survey of ten companies found visualisation and statistic-based metrics to be ' +
+            'the common means of trace analysis, with machine learning and data mining seldom used. The gap between ' +
+            'the literature and the operations room is what a demonstration has to bridge.'
+    },
+    {
+        setup: 'A performance regression is claimed on the basis of one benchmark run.',
+        question: 'What is the weakest part of that claim?',
+        a: 'The benchmark may not reflect production traffic',
+        b: 'The comparison baseline may be out of date',
+        c: 'A single run cannot establish a tail at all',
+        e: 'The machine may have been under other load',
+        mmr: 300,
+        tags: ['Debuggability & Unknown Unknowns', 'Measurement'],
+        explanation: 'A study of 586 Java microbenchmarks found 38 percent with a 99th percentile more than 30 ' +
+            'percent above the median even in steady state, with a worst case of 659 times. Tail variance is ' +
+            'intrinsic, so one run describes the middle and leaves the edge unmeasured.'
+    },
+    {
+        setup: 'A product team proposes publishing a single-digit millisecond latency promise.',
+        question: 'What does published practice indicate?',
+        a: 'Such promises are standard for modern services',
+        b: 'Such promises are common but rarely honoured',
+        c: 'Such promises are very rare in published objectives',
+        e: 'Such promises are only made for internal services',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Objective Setting'],
+        explanation: 'Mining 75 real published objectives found few promising response times below ten milliseconds ' +
+            'at the 90th percentile or above, which is offered as evidence that single-digit objectives face ' +
+            'genuine research challenges. Promising one means having your own measurement, not a benchmark.'
+    },
+    {
+        setup: 'You are asked why your user-facing service is more reliable than the database under it.',
+        question: 'What is the usual explanation?',
+        a: 'The database is under heavier load than the service',
+        b: 'The service is deployed more conservatively',
+        c: 'The layer above absorbs faults with retries and fallbacks',
+        e: 'The database reports failures the service does not',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'Dependencies'],
+        explanation: 'Failure data across web, cloud and gaming services shows high-level user-facing services ' +
+            'failing less often than low-level infrastructure, which the authors attribute to fault-tolerance ' +
+            'techniques at the higher layer. Remove that tolerance and your number becomes your dependency\'s.'
+    },
+    {
+        setup: 'Your session-level experience metric disagrees with your page-load objective.',
+        question: 'Which should you believe about how the product feels?',
+        a: 'The page-load figure, which is measured more reliably',
+        b: 'Neither, without a subjective user study to settle it',
+        c: 'The session figure, since experience is a series of waits',
+        e: 'The page-load figure, since it covers every session',
+        mmr: 300,
+        tags: ['SLOs & Error Budgets', 'User Experience'],
+        explanation: 'Studies of interactive applications find perceived quality following the series of waiting ' +
+            'times across a session, with a logarithmic relationship to interactive load time, and deviating from ' +
+            'the first-load curve. The session measure is the one aligned with what people report.'
+    },
+    {
+        setup: 'A wellbeing programme is proposed on the basis that pages cause burnout.',
+        question: 'How should the proposal describe its evidence?',
+        a: 'As established by studies of on-call engineers',
+        b: 'As inferred from clinical alert fatigue research',
+        c: 'As a hypothesis, since paging load is unmeasured',
+        e: 'As supported by industry surveys of on-call teams',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Evidence Gaps'],
+        explanation: 'The software burnout literature, including a mapping study of 92 articles and a review across ' +
+            '16,086 participants, measures workload, culture and role clarity and does not isolate paging volume. ' +
+            'The programme may be right and calling it established would not be.'
+    },
+    {
+        setup: 'Your team can absorb twenty alerts a day and two candidate detectors are being compared.',
+        question: 'How should the comparison be run?',
+        a: 'On detection score, then tune volume afterwards',
+        b: 'On time to detection for seeded faults',
+        c: 'With both constrained to twenty alerts a day',
+        e: 'On whichever the responders find easier to read',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Alert Budget'],
+        explanation: 'Evaluating detectors under matched alert budgets found no method dominating, and rankings ' +
+            'that looked clear under unconstrained metrics reversing once the workload a team can absorb was ' +
+            'enforced. The budget is part of the problem statement rather than a setting applied afterwards.'
+    },
+    {
+        setup: 'A check with a one-in-a-thousand error rate is deployed across two thousand series.',
+        question: 'What has to be planned before it goes live?',
+        a: 'Extra storage for the alert history it will generate',
+        b: 'A second detector to confirm each alert it raises',
+        c: 'What to do about the alerts multiplicity will produce',
+        e: 'A tuning period before the alerts reach the rota',
+        mmr: 300,
+        tags: ['Alerting & On-Call Load', 'Multiplicity'],
+        explanation: 'False positive rates that read as negligible accumulate into frequent alerts once a detector ' +
+            'runs continuously across many series, and correcting for the multiplicity costs true-positive ' +
+            'sensitivity. The arithmetic of scale turns an acceptable check into an unusable one.'
+    },
+    {
+        setup: 'Every action item from your reviews is completed and the same class of failure returns.',
+        question: 'What does the research identify as the gap?',
+        a: 'The items were completed too slowly to prevent it',
+        b: 'The reviews are examining the wrong incidents',
+        c: 'The items were scoped to incidents, not to classes',
+        e: 'The items lacked owners with enough authority',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Action Items'],
+        explanation: 'An analysis of 359 action items from 75 public incident reports found them mostly aimed at ' +
+            'performance efficiency and reliability, and mostly scoped to narrow scenarios tied to the incident ' +
+            'that produced them. Completing every one still leaves the siblings untouched.'
+    },
+    {
+        setup: 'A change passes schema validation and takes production down anyway.',
+        question: 'Which class of misconfiguration is that?',
+        a: 'A constraint violation the schema failed to encode',
+        b: 'A resource that was unavailable at start-up',
+        c: 'A legal value whose meaning was misunderstood',
+        e: 'An integration mismatch between two components',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Misconfiguration'],
+        explanation: 'A study of 772 real misconfiguration issues classified causes as constraint violation, ' +
+            'resource unavailability, component integration error, and misinterpretation of configuration ' +
+            'semantics. Schema validation reaches the first and part of the fourth is invisible to it by ' +
+            'construction.'
+    },
+    {
+        setup: 'Instrumentation work is unfunded and you need cross-service visibility this quarter.',
+        question: 'What has been shown to work without code changes?',
+        a: 'Correlating logs by timestamp across services',
+        b: 'Synthetic probes exercising each service endpoint',
+        c: 'Network-level tracing reconstructing the request path',
+        e: 'Sampling host metrics at a much higher frequency',
+        mmr: 300,
+        tags: ['Incident Response & Debugging', 'Instrumentation Cost'],
+        explanation: 'A network-centric tracing framework requiring no application changes located over seventy ' +
+            'critical performance anomalies across more than twenty-six companies and cut troubleshooting from ' +
+            'hours to minutes. It cannot see application-internal state, which is where its limit sits.'
     }
 ];
 

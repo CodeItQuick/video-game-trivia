@@ -1085,6 +1085,242 @@ const principalSreQuestions = [
         explanation: 'Checking ten widely held developer beliefs across more than 300,000 changes found most ' +
             'supported only sporadically, with large effects appearing in one project and vanishing in the next. ' +
             'That is why experience is genuine evidence about where it was formed and weak evidence about here.'
+    },
+    {
+        setup: 'A survey of your engineers reports strong compliance with the logging standard.',
+        question: 'What should you do before believing it?',
+        a: 'Repeat the survey with a larger sample of engineers',
+        b: 'Compare the results between teams for consistency',
+        c: 'Check the source, since intent and code diverge',
+        e: 'Weight the responses by how much each team ships',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Intent'],
+        explanation: 'An industrial study combining interviews with source analysis found major gaps between stated ' +
+            'logging intentions and what the code contained, including snippets with no logging that the same ' +
+            'developers believed they had instrumented. Self-report measures belief rather than behaviour.'
+    },
+    {
+        setup: 'You are drafting the logging section of an engineering handbook.',
+        question: 'What does the evidence say developers currently balance?',
+        a: 'Chiefly the runtime cost of each statement',
+        b: 'Chiefly the conventions of the file being edited',
+        c: 'A wide set of benefits and costs, weighed informally',
+        e: 'Chiefly what the logging framework makes easy',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Decisions'],
+        explanation: 'A survey of 66 developers alongside 223 logging issues found a wide range of benefits and ' +
+            'costs being weighed and balanced by ad hoc strategies, with most of those considerations never having ' +
+            'appeared in prior research. A handbook naming only performance addresses a fraction of the reasoning.'
+    },
+    {
+        setup: 'A research programme is proposed to improve how your organisation handles logs.',
+        question: 'Which area has the least existing work to build on?',
+        a: 'Parsing and clustering logs after collection',
+        b: 'Predicting where a statement should be placed',
+        c: 'Storing logs efficiently and evaluating this in operations',
+        e: 'Generating log statements automatically from code',
+        mmr: 400,
+        tags: ['Instrumentation & Signal Design', 'Research Gap'],
+        explanation: 'A mapping study across 108 papers found few studies addressing the efficient persistence of ' +
+            'log data, and an open gap in evaluating log analysis techniques in a DevOps context. Preprocessing and ' +
+            'generation are comparatively well served, and the operational end is not.'
+    },
+    {
+        setup: 'A budget review asks what tracing actually costs the business.',
+        question: 'What has to be in that answer beyond storage?',
+        a: 'The engineering time spent maintaining instrumentation',
+        b: 'The licence cost of the tracing backend',
+        c: 'Throughput and latency, which both move measurably',
+        e: 'The network egress from shipping trace data',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Tracing Overhead'],
+        explanation: 'Measurements of common tracing frameworks report throughput falling by roughly 19 to 80 ' +
+            'percent and latency rising up to about 175 percent depending on configuration and environment. That is ' +
+            'capacity you are buying back, and it rarely appears on the invoice being reviewed.'
+    },
+    {
+        setup: 'An architect proposes compressing telemetry with a strong general algorithm at the edge.',
+        question: 'What is the objection from the ingest side?',
+        a: 'Compressed data cannot be queried without decoding',
+        b: 'The ratios would be worse than specialised encodings',
+        c: 'The processing cost exceeds what ingest can absorb',
+        e: 'Floating point precision would be lost in the encoding',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Ingest'],
+        explanation: 'General-purpose algorithms shrink time-series data effectively while imposing computational ' +
+            'overhead these systems cannot absorb at their ingestion rates. That constraint produced a family of ' +
+            'streaming encodings that trade some ratio for speed on the write path.'
+    },
+    {
+        setup: 'A retention policy has been ninety days since the service launched and nobody set it.',
+        question: 'What does the cost evidence suggest checking?',
+        a: 'Whether the compliance rule requires ninety days',
+        b: 'Whether storage tiering would be cheaper than deletion',
+        c: 'How much of that data is ever actually read',
+        e: 'Whether the window should differ per service',
+        mmr: 400,
+        tags: ['Cardinality & Cost', 'Retention'],
+        explanation: 'A cost analysis of retention windows found cutting ninety days to fourteen reducing storage ' +
+            'cost by up to 78 percent while preserving more than 97 percent of the logs actually accessed during ' +
+            'debugging. Longer windows gave diminishing operational returns for disproportionate cost.'
+    },
+    {
+        setup: 'A quality programme wants to rank services by defect risk before an audit.',
+        question: 'What does the logging data contribute?',
+        a: 'A measure of how well each service is instrumented',
+        b: 'An estimate of how complex each service is',
+        c: 'A predictor comparable to prior defect counts',
+        e: 'A ranking of which services change most often',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Prediction'],
+        explanation: 'Log-related product and process metrics correlated with post-release defects about as strongly ' +
+            'as pre-release defect counts, and added up to 40 percent explanatory power to a defect model. It ' +
+            'measures where developers had doubts, which turns out to predict where problems land.'
+    },
+    {
+        setup: 'You are told the logging in a service is healthy because no defects have been reported.',
+        question: 'What is wrong with that inference?',
+        a: 'Defects are reported to a different tracker',
+        b: 'The service is too new for defects to appear',
+        c: 'Log defects sit unreported for around a year',
+        e: 'Reported defects are deduplicated before counting',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Log Defects'],
+        explanation: 'A study of log-related issues found a median of about 320 days between a defective statement ' +
+            'appearing and being reported, then five days to a fix. Absence of reports measures how recently anyone ' +
+            'read the logs under pressure, not whether the logs are correct.'
+    },
+    {
+        setup: 'A proposal is to stop logging in the services with the highest defect counts.',
+        question: 'What does the correlational evidence support?',
+        a: 'The proposal, since logging correlates with defects',
+        b: 'The proposal, provided tracing replaces the logs',
+        c: 'The opposite, since the logs mark developer concern',
+        e: 'Neither, since the correlation is too weak to act on',
+        mmr: 400,
+        tags: ['Debuggability & Unknown Unknowns', 'Causation'],
+        explanation: 'Files with logging show higher post-release defect densities in seven of eight studied ' +
+            'releases, and the authors are explicit that removing logs is not the answer. The correlation runs ' +
+            'through developer attention, so acting on it as though logging caused defects removes the diagnostics ' +
+            'and keeps the bugs.'
+    },
+    {
+        setup: 'A board asks whether reliability investment is commercially justified.',
+        question: 'What does the industrial survey evidence offer?',
+        a: 'A direct return on investment figure for monitoring',
+        b: 'Benchmarks of spend by company size and sector',
+        c: 'A correlation between downtime and monitoring maturity',
+        e: 'Case studies where investment failed to pay back',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Investment'],
+        explanation: 'An industrial survey found decision-makers commonly not perceiving monitoring as a key asset ' +
+            'while application downtime correlated heavily with the level of automation and responsiveness ' +
+            'monitoring enables. It is a correlation rather than a return figure, and it is the strongest thing ' +
+            'available.'
+    },
+    {
+        setup: 'You have funding to reduce tail latency and two credible proposals.',
+        question: 'Which direction has the stronger general argument?',
+        a: 'Eliminating the rare slow operations one by one',
+        b: 'Adding capacity until queues stop forming',
+        c: 'Improving how the system queues under disparity',
+        e: 'Reducing the fan-out of each incoming request',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Prioritisation'],
+        explanation: 'Because slow requests block those behind them, most of a measured tail is ordinary work that ' +
+            'waited, and improving queueing behaviour is argued to yield greater benefit than mitigating individual ' +
+            'hiccups. Server pooling and accelerating the common case are the two directions offered.'
+    },
+    {
+        setup: 'You must choose the metric that will define user experience for the next three years.',
+        question: 'What is the trade-off you are making?',
+        a: 'Between metrics that are stable and metrics that are sensitive',
+        b: 'Between metrics you can collect and metrics vendors support',
+        c: 'Between what is cheap to measure and what tracks experience',
+        e: 'Between metrics comparable to peers and metrics specific to you',
+        mmr: 400,
+        tags: ['SLOs & Error Budgets', 'Proxy Metrics'],
+        explanation: 'The web performance literature frames this explicitly: the simple metrics are knowingly ' +
+            'inaccurate proxies for experience, and the ones that correlate better are complex enough to be ' +
+            'relegated to lab experiments. Every choice here is a position on fidelity against cost.'
+    },
+    {
+        setup: 'A team argues that alert repeats are harmless because responders learn the pattern.',
+        question: 'What does the measured evidence show?',
+        a: 'Responses improve as the pattern becomes familiar',
+        b: 'Responses are unchanged by repetition over time',
+        c: 'Acceptance falls with each repeat in a period',
+        e: 'Responses degrade only after weeks of exposure',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Repetition'],
+        explanation: 'A study of 112 clinicians over three and a half years found acceptance dropping by around 30 ' +
+            'percent for each additional alert within the same encounter, with repeats rather than elapsed time ' +
+            'driving it. Newly deployed alerts showed no decline over time, which rules out simple desensitisation.'
+    },
+    {
+        setup: 'A regulator asks how your on-call arrangements manage fatigue risk.',
+        question: 'What can you honestly claim is evidence-based?',
+        a: 'The rotation length, which follows established practice',
+        b: 'The escalation policy, which limits individual exposure',
+        c: 'Hours limits, with the caveat that they shift load',
+        e: 'The handover process, which prevents context loss',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Rota Design'],
+        explanation: 'A systematic review of on-call fatigue management found seventeen studies, most about ' +
+            'prescriptive hours limits, which generally reduced fatigue while often increasing workload elsewhere. ' +
+            'Training and protected rest had some support. Most other practices have not been evaluated at all.'
+    },
+    {
+        setup: 'A platform decision commits every team to one anomaly detection method.',
+        question: 'What do the comparative studies predict here?',
+        a: 'Consistent detection quality across the services',
+        b: 'Better results than per-team choices, through expertise',
+        c: 'Uneven results, since the winner depends on the data',
+        e: 'Poor results, since general methods underperform everywhere',
+        mmr: 400,
+        tags: ['Alerting & On-Call Load', 'Standardisation'],
+        explanation: 'A comparison of 71 algorithms over 976 datasets, with a second study of 17 more, found no ' +
+            'method dominating, with effectiveness depending on anomaly type, data characteristics and threshold. ' +
+            'One mandated choice buys consistency of process rather than of outcome.'
+    },
+    {
+        setup: 'You are prioritising investment across the stages of incident response.',
+        question: 'Which stage do practitioners report as most costly by hand?',
+        a: 'Detecting that an incident is under way',
+        b: 'Deciding whether to page or to wait',
+        c: 'Working out the cause from logs and traces',
+        e: 'Coordinating the response across several teams',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Automation'],
+        explanation: 'Manual investigation across logs and traces is repeatedly described as laborious and ' +
+            'error-prone for on-call engineers, and is the stated motivation behind the body of work on automated ' +
+            'root cause analysis. It is where the most human time buys the least reliable answer.'
+    },
+    {
+        setup: 'Your severe incidents last far longer than the faults themselves would suggest.',
+        question: 'Where does that extra time actually go?',
+        a: 'Into diagnosis of genuinely novel failure modes',
+        b: 'Into waiting for the right people to be available',
+        c: 'Into gaps in the detection and mitigation process',
+        e: 'Into verifying that the fix has actually worked',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Duration'],
+        explanation: 'A study of hundreds of high-severity incidents in a large cloud service found the delays ' +
+            'sitting in the process: how detection happened, how root-causing proceeded, how mitigation was ' +
+            'reached. The fault sets a floor on duration and the process sets the number you actually observe.'
+    },
+    {
+        setup: 'Your fault-trend analysis is built only on the incidents that were written up.',
+        question: 'What conclusion does that data not support?',
+        a: 'That severe incidents have become less frequent',
+        b: 'That the reviewed incidents share common factors',
+        c: 'That you know which faults are most common overall',
+        e: 'That review quality has improved over the period',
+        mmr: 400,
+        tags: ['Incident Response & Debugging', 'Sampling Bias'],
+        explanation: 'Manual labelling of only the most severe incidents produces a skewed picture of fault ' +
+            'patterns, and automated labelling across ten thousand incidents at one provider revealed trends the ' +
+            'severe-only sample had missed. The sample supports claims about itself and not about the population.'
     }
 ];
 exports.default = principalSreQuestions;
