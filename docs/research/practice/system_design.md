@@ -2,8 +2,8 @@
 
 - **Area:** `system_design`
 - **Banks:** `domain/src/system_design_questions/{architect,staff,principal,distinguished}.ts`
-- **Maturity:** L3
-- **Passes:** 3
+- **Maturity:** L4
+- **Passes:** 4
 - **Last researched:** 2026-09-08
 
 Opened by QUIZ-094, taking up the deferral that
@@ -88,6 +88,7 @@ architect can be wrong about.
 | 1 | 2026-08-30 | L1 | 4 | 38 claims, ungraded |
 | 2 | 2026-08-30 | L2 | 2 | all 38 graded; 14 claims added, 8 findings and 6 folklore |
 | 3 | 2026-09-08 | L3 | 2 | all 46 keyable claims bounded; 3 sources added, no claims added |
+| 4 | 2026-09-08 | L4 | 0 | mapping pass; 6 uncovered claims named, 0 uncited questions, `## Uncited by design` opened |
 
 ### Queries already run
 
@@ -104,14 +105,24 @@ Verbatim, so a later pass can target what these did not reach.
 
 ## Open gaps
 
-**The L4 mapping pass is next.** L3 landed on 2026-09-08 and all 46 keyable
-claims now carry a boundary. L4 is a mapping pass over the bank rather than a
-research pass: it reports the keyable claims no question keys, and the questions
-that key nothing, and it opens `## Uncited by design` for the definitional
-remainder described at the foot of this section. QUIZ-188 owns it.
+**The rung is at the top and the ledger is thin.** L3 bounded all 46 keyable
+claims on 2026-09-08 and L4 mapped the bank the same day. What comes next are
+deepening passes, which is the mode `evidence-based-practice-questions` defines
+for an area already at L4. QUIZ-181 harvests folklore, QUIZ-182 and QUIZ-189 buy
+keyable claims.
+
+**The shortfall is the reason.** E17 takes this bank to 400 questions across
+five categories. At the ceiling of five questions a claim, that is 16 keyable
+claims a category and about 80 for the bank, against 46 today.
+`claim-budget.mjs --target 80` reports where it bites: Scaling & Resource Cost
+rests on five claims and Architectural Debt Over Time on seven.
 
 **Six keyable claims carry no question**: `-04`, `-06`, `-08`, `-24`, `-39` and
-`-46`. They are the freshest material for the first authoring round.
+`-46`. The validator warns about each. They are the freshest material for the
+first authoring round.
+
+**No question is uncited.** All forty key a claim, so `## Uncited by design` is
+declared and empty. See that section for why it exists before it is needed.
 
 **The 01-against-09 tension is resolved, not contested.** L1 flagged that a
 monolith beating microservices and microservices beating a monolith could not
@@ -162,6 +173,26 @@ what a thing is: CDNs, reverse proxies, sharding, normalisation, CQRS, event
 sourcing, vector clocks. Those are correct questions to ask a candidate and they
 will never key a claim. Expect this ledger to reach a minority of the bank, and
 treat that as the designed outcome rather than a coverage failure.
+
+## Uncited by design
+
+QUIZ-188. A question listed here tests something no finding speaks to, and that
+is a decision rather than an oversight. QUIZ-164 fixed the invariant every
+authoring ticket quotes: every question keys a `strong` or `moderate` claim,
+except one whose subject is listed here.
+
+**The list is empty today, and the section is declared anyway.** All forty
+questions in the bank key a claim, because all forty were authored from this
+ledger. Declaring the heading is what switches the validator's uncited warning
+on, so the first question in E17's authoring rounds that keys nothing is
+reported rather than absorbed.
+
+**Expect the list to grow, and to grow honestly.** This ledger states that
+roughly two thirds of the architecture subject is definitional: what a CDN is,
+what sharding is, what a reverse proxy does. Those are correct questions to ask
+an architect and they will never key a claim. Vocabulary is the honest
+exception. An unfinished keying is not, and the test of the difference is
+whether the ledger could reach the subject with another query.
 
 ## Sources
 

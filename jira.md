@@ -7616,8 +7616,24 @@ Testing never hit because it reached L3 before anything was keyed.
 ---
 
 ### QUIZ-188 · Map the architecture ledger to the bank at L4
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-180
+
+**Shipped:** 2026-09-08 as pass 4. No queries, because L4 is a mapping pass.
+Maturity reads L4.
+
+**The map in both directions.** Six keyable claims carry no question — `-04`,
+`-06`, `-08`, `-24`, `-39` and `-46` — and the validator now warns about each,
+which is the report round 1 authors against. **No question is uncited**: all
+forty key a claim, because all forty were authored from this ledger.
+
+**`## Uncited by design` is declared and empty, on purpose.** The warning is
+opt-in on the heading existing, so declaring it with nothing in it is what
+switches the check on for every question E17 writes from here. The section says
+what will belong in it: the definitional two thirds of the architecture subject
+that the ledger's own scope statement excludes, and vocabulary as the honest
+exception. An empty list that arms a check is worth more than a list written
+after the fact.
 
 **Discovered by:** a grilling session on 2026-09-08, which found E17 running a deepening pass on an L3 ledger
 
@@ -8063,6 +8079,6 @@ point of grouping the bank.
 | QUIZ-185 | Grow the architecture bank, round 3 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-186 | Grow the architecture bank, round 4 of five | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-187 | Offer architecture topics in the picker | E17 Architecture Bank Depth | P2 | No        |
-| QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | No        |
+| QUIZ-188 | Map the architecture ledger to the bank at L4 | E17 Architecture Bank Depth | P1 | Yes       |
 | QUIZ-189 | Evidence for the remaining three architecture categories | E17 Architecture Bank Depth | P2 | No        |
 | QUIZ-190 | Grow the architecture bank, round 5 of five | E17 Architecture Bank Depth | P2 | No        |
