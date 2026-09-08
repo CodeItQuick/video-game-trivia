@@ -32,6 +32,17 @@ never how hard it is. "Distributed systems" is not a category, because it only
 exists at the top of a bank; it is a staff-tier question inside a category that
 also has a junior one.
 
+**The test for a line, added 2026-09-08.** A category is a good line when you can
+name its entry-tier question and its top-tier question. If you cannot name the
+entry version, the line is a difficulty band and not a subject.
+
+Whether the questions span today is a different matter and is not the test. A
+bank authored one tier at a time carries holes in the grid no redraw can close,
+because the holes are missing questions rather than a wrong boundary. Drawing
+architecture's lines found this: every candidate cut of that bank had empty
+cells, and one candidate, "Evidence & Practice in Architecture", sat entirely in
+the top tier. The test caught it and the spread could not have.
+
 The interface calls a category a **topic** — "Choose topics" — and the two words
 mean the same thing to a player. Prefer "category" in code and "topic" on screen.
 
