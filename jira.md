@@ -1211,7 +1211,30 @@ legend.
 
 ---
 ### QUIZ-207 · Write the bank-conversion skill before a third bank is converted
-**Type:** Tech Debt | **Priority:** P1
+**Type:** Tech Debt | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-08. `.claude/skills/converting-a-bank-to-categories/`, with
+`scripts/bank-grid.mjs`. `validate-skill.mjs` reports PASS. The seam is written
+into `keying-a-bank-to-its-ledger` as well, per that skill's own house rule.
+
+**The skill rests on two runs, not three.** `writing-process-skills` step 1 wants
+three completed instances and there are two: QUIZ-159/160 for Testing and
+QUIZ-178 through QUIZ-187 for architecture. Written anyway, because the third run
+is E18 and the point of the ticket is that E18 be executed rather than
+re-derived. The evidence is the two diffs, `c128f72` and `2127a75`, plus the
+failures both runs recorded in their own tickets.
+
+**`bank-grid.mjs` is the script the house rules demanded**, and it paid for
+itself before it was committed. It reports the category-by-tier grid, the empty
+cells, the per-category floor and the tier spread. Run against observability it
+found that QUIZ-192's hand-counted tag figures were wrong in three places, and
+that the bank carries fifteen first tags over forty questions with thirty of
+sixty cells empty. Those numbers are now the ticket's.
+
+**The order rule is the skill's most valuable line.** An area with a ledger
+retags first; an area without one opens the ledger first, because
+`claim-budget.mjs` reads both halves and reports nothing with one. E18 was filed
+in the wrong order and re-planned, which is how the rule was found.
 
 **Discovered by:** a grilling session on 2026-09-08, which found E18 blocking on a skill that no ticket owned
 
@@ -8469,11 +8492,17 @@ practice, and the epic knows whether its own budget is reachable.
 
 **Discovered by:** planning E18 on 2026-09-08, reading the bank's first tags
 
-The bank carries a free vocabulary rather than a chosen one. Its first tags today
-are Logging 5, Metrics 6, Tracing 6, SLO 7, Alerting 5, Incident Response 3, and
-eight singletons: Health Checks, Instrumentation, Dashboards, Latency, Security,
-Reliability, Operations and Concepts. A singleton is not a subject a player would
-draft between, and the eight of them are a fifth of the bank.
+The bank carries a free vocabulary rather than a chosen one. Measured by
+`bank-grid.mjs` on 2026-09-08: fifteen first tags over forty questions, thirty
+of the sixty cells empty, and a per-category floor of one.
+
+Metrics 6 and SLO 6, then Tracing 5 and Alerting 5, Logging 4, Incident Response
+3, Health Checks 2 and Instrumentation 2, and **seven tags carrying a single
+question**: Concepts, Dashboards, Fundamentals, Latency, Operations, Reliability
+and Security. A singleton is not a subject a player would draft between.
+
+The counts in an earlier draft of this ticket were a hand read and were wrong by
+one in three places. They are the script's now.
 
 **The vocabulary is settled before this ticket, not by it.** QUIZ-194 decides
 five categories or six on its measurement of the evidence supply. This ticket
@@ -9120,4 +9149,4 @@ point of grouping the bank.
 | QUIZ-204 | Grow the observability bank, round 4 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-205 | Grow the observability bank, round 5 of five | E18 Observability Bank Depth | P2 | No        |
 | QUIZ-206 | Offer observability topics in the picker | E18 Observability Bank Depth | P2 | No        |
-| QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | No        |
+| QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
