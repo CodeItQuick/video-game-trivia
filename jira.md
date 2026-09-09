@@ -10236,8 +10236,35 @@ smell literature, is what has to carry it.
 ---
 
 ### QUIZ-216 · Evidence for the remaining two code quality categories
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-215
+
+**Shipped:** 2026-09-09. Two queries, 7 claims, 9 sources. The ledger holds 111
+claims: 12 strong, 77 moderate, 9 contested, 13 folklore, so 89 keyable against a
+gate of 80. `validate-ledger.mjs` clean.
+
+**It took one category, not two.** QUIZ-215 left only Structural Flaws & Design
+Rules short. It went from 12 keyable claims to 18, and every category now clears
+the per-category gate of 16.
+
+**The exit was never taken.** The epic carried three rungs after another research
+pass: declared facets, then a pre-authorised ratio of 5.3 questions a claim.
+Neither was needed. The measured rate across passes 3, 5 and 6 held between 6 and
+25 keyable claims a pass, and 47 claims were bought in three sittings.
+
+**`-105` is the single most useful row this epic found.** Developers call 17 of 23
+smells harmful or very harmful when they read the description, and judge few of
+the same smells harmful when shown an infected class. That is the gap between
+belief and practice measured inside one study, on the exact subject this bank
+tests.
+
+**`-106` bounds a large part of the ledger and must be respected in authoring.**
+Evaluators agree only fairly or poorly on whether a class carries a God Class or
+Feature Envy smell, between people and between tools alike. Every claim here that
+rests on tool-detected smells inherits that noise, `-10`, `-11` and `-13`
+included.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10594,7 +10621,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | No        |
 | QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | No        |

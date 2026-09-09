@@ -3,7 +3,7 @@
 - **Area:** `code_quality`
 - **Banks:** `domain/src/code_quality_questions/{code_reviewer,clean_coder,software_craftsperson,principal_engineer}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-09
 
 ## Claims ledger
@@ -114,6 +114,13 @@
 | code_quality-102 | Technical debt quantification measures cost far more often than benefit, and quantifies debt retrospectively rather than to decide whether taking it on is worthwhile | moderate | Systematic mapping of 39 quantification approaches. The benefit of taking debt, which is the half of the metaphor that justifies it, is the least examined concept | [146] | — |
 | code_quality-103 | Explicitly tracking technical debt costs a great deal to start and very little to continue: the start-up cost of tracking and monitoring is significant, and the ongoing cost declines quickly to a reasonable level | moderate | One ongoing software project tracked through its lifecycle, plus a follow-up study of the obstacles. Single project, so the numbers do not transfer | [147][148] | — |
 | code_quality-104 | Large language models applied to refactoring improve some internal quality attributes while degrading others and inserting new smells, and developers still outperform them on context-sensitive refactorings | moderate | 30 open-source Java projects across five models, plus 48 developers producing 535 refactorings across three models. The second source has no citations yet. Long Parameter List refactoring produced both the largest improvement and the largest degradation, and inserted 65 new smell instances | [149][150] | — |
+| code_quality-105 | Developers rate code smells as harmful when they read the description and not when they meet one in real code: 17 of 23 smells were called harmful or very harmful in the abstract, and few of the same smells were judged harmful when shown in an infected class | moderate | Replicated survey study with 63 and then 41 highly experienced developers, the largest of its kind. It measures perception in two settings rather than the harm itself | [151] | — |
+| code_quality-106 | Different evaluators do not agree on whether a class carries a design smell: inter-rater agreement on God Class and Feature Envy is fair or poor by the Kappa scale, both between people and between tools | moderate | Series of experiments using Kappa-Fleiss. The subjectivity it measures bounds every study in this ledger that rests on tool-detected smells, including -10, -11 and -13 | [152] | — |
+| code_quality-107 | Smells differ in the reading effort they impose: Data Class lowers cognitive effort while Long Method and Feature Envy raise it considerably, which matches which smells developers most often choose to refactor | moderate | Eye-tracking study. It links a measured cost to an observed refactoring preference, which most smell studies do not | [153] | — |
+| code_quality-108 | Some smells are defined by how code changes over time rather than by how it is structured, so snapshot analysis cannot find them: history-based detection finds Divergent Change, Shotgun Surgery, Parallel Inheritance, Blob and Feature Envy that code analysis misses, and developers recognised more than 75 percent of those instances as real problems | moderate | Two studies over 20 and 8 open-source projects, with precision of 72 to 86 percent, validated against 12 developers of four projects | [154] | — |
+| code_quality-109 | Deeper inheritance hierarchies make software harder to maintain and more defect-prone | contested | [155] found three levels of inheritance were maintained significantly faster than equivalent code with none, while five levels took longer than none. [157] found classes participating in inheritance structures about three times more defect-prone. [156] found no trend for deeper classes to carry more bugs across eleven Java systems, with the four commercial systems showing a negative relationship. Depth appears to have an optimum rather than a direction | [155][156][157] | — |
+| code_quality-110 | Polymorphism creates hidden class dependencies that predict fault-proneness independently of size, so it carries a design cost measurable separately from how much code there is | moderate | One study defining measures for compile-time and run-time polymorphism in C++ and validating them against class fault-proneness. Language-specific | [158] | — |
+| code_quality-111 | Inheritance and delegation are statistically significant factors in both defect-proneness and maintenance effort as a system evolves, and developers apply them in identifiable patterns over time rather than uniformly | moderate | Exploratory study over 12 Java projects and more than 44,900 commits. Exploratory by the authors' own description, so the direction is firmer than the size | [159] | — |
 
 ## Uncited by design
 
@@ -151,6 +158,7 @@ false. It now asks what a quoted migration statistic rests on, keying `-43` with
 | 3 | 2026-09-09 | L3 | 6 | 31 claims added, 25 of them keyable (2 folklore, 2 contested), 43 sources |
 | 4 | 2026-09-09 | L3 | 2 | Folklore harvest. 13 claims added, 9 of them keyable, 4 folklore, 14 sources |
 | 5 | 2026-09-09 | L3 | 6 | Aimed at the three thin categories. 18 claims added, 16 keyable, 2 contested, 25 sources |
+| 6 | 2026-09-09 | L3 | 2 | Structural Flaws only, the last category short of the gate. 7 claims added, 6 keyable, 1 contested, 9 sources |
 
 ### Queries already run
 
@@ -192,6 +200,12 @@ Legacy Change:
 - `indentation formatting syntax highlighting visual layout effect on code comprehension experiment`
 - `technical debt measurement interest repayment empirical study software maintenance cost`
 - `linguistic antipatterns identifier naming inconsistency comprehension empirical study`
+
+Pass 6, Structural Flaws & Design Rules only, which was the last category short
+of the per-category gate:
+
+- `feature envy shotgun surgery data class code smell developer perception severity empirical`
+- `inheritance depth polymorphism object oriented design defect proneness empirical evidence`
 
 ## Open gaps
 
@@ -433,3 +447,12 @@ describes is worse than no note, because a later pass reads it as a rule.
 148. [Costs and obstacles encountered in technical debt management - A case study](https://consensus.app/papers/details/fb920d22235655cea9ec07cbdc3f4ac1/?utm_source=claude_desktop) (Yuepu Guo et al., 2016, 19 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2016.07.008)
 149. [An Empirical Study on the Code Refactoring Capability of Large Language Models](https://consensus.app/papers/details/d89c2776f3f452cb81f3803c0a16fe4b/?utm_source=claude_desktop) (Jonathan Cordeiro et al., 2024, 46 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3801158)
 150. [Evaluating LLMs-Driven Java Code Refactoring from a Developer's Perspective](https://consensus.app/papers/details/ae4c335040a650d8a9acb8d6dd03e024/?utm_source=claude_desktop) (Javel Freitas et al., 2026, 0 citations, Proceedings of the 3rd International Workshop on Large Language Models For Code, DOI: 10.1145/3786181.3788720)
+151. [How developers perceive smells in source code: A replicated study](https://consensus.app/papers/details/35a1f414d53459388907e6b2be0376a4/?utm_source=claude_desktop) (D. Taibi et al., 2017, 103 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2017.08.008)
+152. [Analysing Agreement Among Different Evaluators in God Class and Feature Envy Detection](https://consensus.app/papers/details/6fa8912f026a53e381525304b424588f/?utm_source=claude_desktop) (Khalid Alkharabsheh et al., 2021, 7 citations, IEEE Access, DOI: 10.1109/access.2021.3123123)
+153. [Eyes on Code Smells: Analyzing Developers' Responses During Code Snippet Analysis](https://consensus.app/papers/details/dae00610d8375e19a6ad9327e71e84b4/?utm_source=claude_desktop) (Vinicius Martins et al., 2024, 4 citations, Unknown Journal, DOI: 10.5753/sbes.2024.3431)
+154. [Mining Version Histories for Detecting Code Smells](https://consensus.app/papers/details/12abdd8cd229563ab9b589f45b5e6b14/?utm_source=claude_desktop) (Fabio Palomba et al., 2015, 255 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2014.2372760)
+155. [Evaluating inheritance depth on the maintainability of object-oriented software](https://consensus.app/papers/details/94d5abb57e12578a86d9744b56f71d81/?utm_source=claude_desktop) (J. Daly et al., 1996, 140 citations, Empirical Software Engineering, DOI: 10.1007/bf00368701)
+156. [Where the Bugs are: A Quasi-replication Study of the Effect of Inheritance Depth and Width in Java Systems](https://consensus.app/papers/details/dcb8692a764e5ac9953d9be201bfd96b/?utm_source=claude_desktop) (S. Counsell et al., 2021, 0 citations, Unknown Journal, DOI: 10.1007/978-3-030-85347-1_33)
+157. [An Empirical Investigation of an Object-Oriented Software System](https://consensus.app/papers/details/86949e538c3658c0863bbc691bb04ca2/?utm_source=claude_desktop) (M. Cartwright et al., 2000, 298 citations, IEEE Trans. Software Eng., DOI: 10.1109/32.879814)
+158. [Polymorphism measures for early risk prediction](https://consensus.app/papers/details/74701ef0fc3357639e936abb01aba73b/?utm_source=claude_desktop) (S. Benlarbi et al., 1999, 69 citations, Proceedings of the 1999 International Conference on Software Engineering (IEEE Cat. No.99CB37002), DOI: 10.1145/302405.302652)
+159. [On the adoption and effects of source code reuse on defect proneness and maintenance effort](https://consensus.app/papers/details/a922af2e4b125d5fab151a3d1c0555cd/?utm_source=claude_desktop) (Giammaria Giordano et al., 2022, 10 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10408-6)
