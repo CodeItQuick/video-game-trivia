@@ -10437,7 +10437,7 @@ questions, 46 a tier, tier spread 1.00x, floor ratcheted from 19 to 36. Domain
 questions, except the five Working Practices cells which hold 10. That is the
 shape a per-round slice produces and a per-tier or per-category slice does not.
 
-**Zero new form flags.**  still flags 5 of 184, and all
+**Zero new form flags.** `answer-length-stats.mjs` still flags 5 of 184, and all
 five are the pre-existing ones QUIZ-227 owns. Three answers were caught and
 fixed during authoring, two of them keyed answers longer than their distractors
 and one shorter.
@@ -10446,13 +10446,12 @@ and one shorter.
 54 claims that had never been asked. No claim carries more than three questions
 against a ceiling of five, so the budget is still comfortable at 184 of 400.
 
-** is still the only uncovered claim**, that professional developers spend
-about 58 percent of their time on comprehension. Round 3 takes it.
+**`code_quality-73` is still the only uncovered claim**, that professional
+developers spend about 58 percent of their time on comprehension. Round 3 takes
+it.
 
 **Append, never insert.** Citations went from 1,381 to 1,453 with no existing
 entry changed.
-
-**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
