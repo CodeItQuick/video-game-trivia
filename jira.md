@@ -10013,8 +10013,47 @@ is where it actually bites, because nothing in a depth epic deletes a question.
 ---
 
 ### QUIZ-212 · Take the code quality ledger to L3
-**Type:** Feature | **Priority:** P1 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-210
+
+**Shipped:** 2026-09-09. Six queries, 31 new claims, 43 new sources. The ledger
+reads L3, three passes, 73 claims: 11 strong, 47 moderate, 6 contested, 9
+folklore. `validate-ledger.mjs` clean.
+
+**The measured rate is 25 keyable claims a pass, so nothing re-slices.** The epic
+authorised a re-slice of QUIZ-215 and QUIZ-216 below twelve a pass. This pass ran
+at more than twice that, closer to E18's opening rate of 32 than to E16's late
+rate of 7, which is what the epic body inferred from `## Open gaps` and could not
+prove until now.
+
+**Supply against the gate:** keyable claims went 33 to 58 against a gate of 80.
+Twenty-two remain, which is one more pass at the measured rate. QUIZ-215 and
+QUIZ-216 stay as two tickets.
+
+**`claim-budget.mjs` cannot see the new claims yet, and that is expected.** It
+counts claims a question keys, not claims the ledger holds, so it still reports
+47 short. The 25 new keyable claims become visible to it as QUIZ-217 maps them
+and the authoring rounds key them. This is the trap the conversion skill now
+names: aim the research from the ledger when the budget script cannot see it.
+
+**Three of the four named gaps closed, and the fourth closed halfway.**
+
+- **Duplication closed richest.** `-47` through `-52` from one query. The subject
+  is contested at the top level and supported underneath it, which is the most
+  useful shape this bank can get: the folk claim that duplication is a smell is
+  unsupported by `[75]`, while the mechanism it gestures at, inconsistent change,
+  is supported by `[74]`.
+- **Comment conventions closed.** `-56` and `-57`. `-55` records that comment
+  presence is contested on the same materials, because `[85]` replicated `[84]`
+  and reversed its result.
+- **The Law of Demeter closed as folklore**, `-63`. The only papers stating its
+  benefits are the two that propose it, and they assert rather than measure.
+- **Legacy practice closed halfway.** Strangler Fig is covered by `-43` to `-46`,
+  and `-44` grades its quantified claims folklore: the papers carrying "60 to 70
+  percent fewer incidents" are single-organisation case reports with no
+  controlled comparison. **Seams, characterisation testing and the Mikado Method
+  returned nothing at all.** That is a finding about the subject and not about
+  the search, and it constrains QUIZ-213.
 
 **Discovered by:** planning E19 on 2026-09-09, measuring 33 keyable claims against a gate of 84
 
@@ -10453,7 +10492,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |
 | QUIZ-210 | Group the code quality bank into five categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | No        |
+| QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | Yes       |
 | QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | No        |
