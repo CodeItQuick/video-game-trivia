@@ -144,8 +144,15 @@ askQuestion();
            and the fade is what says "this is a new question". -->
       <Transition name="question" mode="out-in">
       <div v-if="Array.isArray(currentQuestion) && currentQuestion[0] !== 'Default Question'" :key="String(currentQuestion[0])">
-        <p v-if="currentSetup" class="max-w-2xl mx-auto mb-2 text-base leading-relaxed text-center text-text-secondary">{{ currentSetup }}</p>
-        <h3 class="max-w-2xl mx-auto mb-8 text-2xl font-semibold text-center font-heading leading-snug">{{ currentQuestion[0] }}</h3>
+        <!-- The setup carries the emphasis and the stem follows it quietly. A
+             reader who meets the stem first answers before knowing the scenario,
+             which is the wrong order for every question that has a setup. When
+             there is no setup the stem takes the emphasis back. -->
+        <p v-if="currentSetup" class="max-w-2xl mx-auto mb-2 text-2xl font-semibold text-center font-heading leading-snug">{{ currentSetup }}</p>
+        <h3
+          class="max-w-2xl mx-auto mb-8 text-center"
+          :class="currentSetup ? 'text-base leading-relaxed text-text-secondary' : 'text-2xl font-semibold font-heading leading-snug'"
+        >{{ currentQuestion[0] }}</h3>
         <!-- A named group: the options carry only their answer text now, so
              this is what identifies the set, to a screen reader and to a test. -->
         <div class="flex justify-center" role="group" aria-label="Answer options">
