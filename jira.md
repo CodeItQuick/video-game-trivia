@@ -37,6 +37,7 @@
 | E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
 | E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
+| E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400 |
 
 ---
 
@@ -1281,6 +1282,100 @@ which is the cost the skill removes.
 - It carries the guard rule, the `UNDER_CONVERSION` two-sitting shape, and the measured round size
 - `NOW.md` cites this id instead of describing the obligation
 - No bank is converted by this ticket
+
+---
+
+### QUIZ-224 · The code quality ledger's validator note contradicts its own `Banks:` line
+**Type:** Documentation | **Priority:** P3 | **Status:** ⬜ Not started
+
+**Discovered by:** planning E19 on 2026-09-09, reading `docs/research/practice/code_quality.md`
+
+The `## Open gaps` section ends with a **Validator note** that states
+`code_reviewer.ts` "is deliberately absent from the `Banks:` line above and so
+cannot carry a reference".
+
+The `Banks:` line reads
+`domain/src/code_quality_questions/{code_reviewer,clean_coder,software_craftsperson,principal_engineer}.ts`,
+and eight claim rows carry a `code_reviewer.ts#n` reference. QUIZ-067 widened the
+line, the section above the note records that it did, and the note was never
+updated.
+
+A stale note that asserts the opposite of the file it describes is worse than no
+note, because a later pass reads it as a rule.
+
+**Fix:** rewrite the note to say what is true now, which is that `Banks:` is
+authoritative and `countQuestions` in `validate-ledger.mjs` hard-excludes
+`rookie.ts` only.
+
+**Acceptance Criteria:**
+- The note agrees with the `Banks:` line
+- `validate-ledger.mjs` stays clean
+
+---
+
+### QUIZ-225 · Pay the three Common Mistakes the bank-conversion skill owes
+**Type:** Documentation | **Priority:** P2 | **Status:** ⬜ Not started
+
+**Discovered by:** planning E19 on 2026-09-09, which needed all three and found them only in `NOW.md`
+
+E18 proved `.claude/skills/converting-a-bank-to-categories/` and left three
+lessons on the `NOW.md` radar instead of in the skill. `NOW.md` is ten lines and
+is not where a lesson lives.
+
+**The three entries:**
+
+- Check answer form with `answer-length-stats.mjs` and not `short-form-stats.mjs`
+  on a prose bank. QUIZ-209 found the observability answers guessable from their
+  length after the wrong script reported clean.
+- Keep every stem unique, because a `setup` does not disambiguate it and
+  `generate-citations.mjs` resolves a reference by stem text.
+- Aim the research from the ledger's `## Open gaps` when `claim-budget.mjs`
+  cannot see it yet.
+
+**Value alone:** E19 read all three out of `NOW.md` by hand. The fourth
+conversion must read them out of the skill.
+
+**Acceptance Criteria:**
+- The three entries are in the skill's `## Common Mistakes`
+- `NOW.md` drops the obligation and cites this id if anything remains
+
+---
+
+### QUIZ-226 · An inserted question silently reassigns every later citation in its file
+**Type:** Bug | **Priority:** P1 | **Status:** ⬜ Not started
+
+**Discovered by:** grilling E19 on 2026-09-09, tracing how 37 ledger references survive 360 new questions
+
+A ledger reference is a positional index. `generate-citations.mjs:125` resolves it
+as `stems[ref.index - 1]`, and `:128` fails **only** when the index runs off the
+end of the array.
+
+Insert one question above an existing reference and every later reference in that
+file slides onto the wrong stem. The citation still resolves, so nothing errors,
+no test goes red, and the generated file is rewritten with the wrong pairings. The
+player sees an Evidence panel belonging to a different question.
+
+`validate-citation-wiring.mjs` does not cover this. It checks only that an area
+carrying references is listed in `ENABLED_AREAS`.
+
+**Nothing has hit this yet, and that is discipline or luck rather than a guard.**
+E16, E17 and E18 each added hundreds of questions to banks carrying references.
+`docs/research/practice/README.md` states that the generator "fails if a reference
+no longer resolves", which is true for an index past the end and false for every
+index before it. That sentence is why the hazard was invisible.
+
+**Fix:** pin each reference to its stem, not only to its index. Either record a
+stem hash beside the reference in the ledger, or have the generator write a
+lockfile it checks on the next run. A shift then fails loudly.
+
+**Until it lands, E19 runs an append-only rule** and diffs the generated file each
+round. That rule is written into the epic body and into QUIZ-218 through QUIZ-222.
+The rule is a discipline and this ticket is the guard.
+
+**Acceptance Criteria:**
+- Moving an existing question within its tier file fails the generator or a test
+- `docs/research/practice/README.md` states the real failure condition
+- The four converted areas are checked once against their current references
 
 ---
 
@@ -9484,6 +9579,599 @@ point of grouping the bank.
 
 ---
 
+## E19 — Code Quality Bank Depth
+
+E16 took Software Testing from 121 questions to 400. E17 ran the same arc on
+architecture and E18 ran it on observability, which finished on 2026-09-08. This
+epic runs it a fourth time, on `domain/src/code_quality_questions/`.
+
+E19 follows `.claude/skills/converting-a-bank-to-categories/`, which QUIZ-207
+wrote and E18 proved. The skill owns the order, the guard timing and the round
+size. This epic owes the area work: a vocabulary, 51 more keyable claims, and 360
+questions.
+
+Measured on 2026-09-09, before any change:
+
+| | Testing at E16 | Architecture at E17 | Observability at E18 | Code Quality today |
+|---|---|---|---|---|
+| Questions | 121 | 40 | 40 | **40** |
+| Tiers | level | 10/10/10/10 | 10/10/10/10 | **10/10/10/10** |
+| Categories | six, picker on | none, picker off | none, picker off | **eleven free tags, picker off** |
+| Ledger maturity | L4, ten passes | L2, two passes | none | **L2, two passes** |
+| Keyable claims | 57 | 46 | 0 | **33** |
+| Citations enabled | yes | yes | no | **yes** |
+
+The tier order is code reviewer, clean coder, software craftsperson, principal
+engineer, which is the order `CodeQualityQuestioner` passes to `TieredQuestioner`
+as easy, medium, hard and extreme. The file names are the rung names, so no
+correction of the kind QUIZ-179 needed applies here.
+
+**Code Quality goes before Security.** `NOW.md` named Security as the next
+conversion, because Security holds an L2 ledger. Code quality holds an L2 ledger
+too, plus 33 keyable claims and citations already enabled, so it is ready on the
+same test and readier on two others. E19 is the epic before Security rather than
+instead of it.
+
+**This epic owes no tooling.** `bank-grid.mjs`, `claim-budget.mjs --target`,
+`validate-ledger.mjs` and `answer-length-stats.mjs` all take an area and work on
+any of them. `code_quality` is already in `ENABLED_AREAS` at
+`scripts/generate-citations.mjs:36`, so E19 owes no citation-enabling ticket. E18
+owed one.
+
+**400 is fixed, and so is five.** The three epics before this one answered an
+evidence shortfall by folding a category away. E19 cannot: it starts at five
+because the sixth candidate line had no measurable subject, and the fold turns out
+to be worth four claims anyway. A shortfall here is answered with another research
+pass, then with declared facets, then with the pre-authorised ratio below. Never
+with a smaller bank.
+
+---
+
+### The vocabulary
+
+The reasoning behind five rather than six is recorded in
+`docs/adr/0002-cut-a-bank-on-measurable-subjects.md`, together with the finding
+that the fold is not an evidence valve.
+
+**Five categories, which is System Design's number and 20 cells.** Each line
+passes all three tests in `CONTEXT.md`: an entry-tier question and a top-tier
+question can be named for it, none of them is named after a tool or a product,
+and none of them states a finding in its name.
+
+| Category | Entry rung | Top rung | Today |
+|---|---|---|---|
+| Readability & Comprehension | which name reads faster, `n` or `retryCount`? | perceived readability is a poor proxy for measured comprehension | ~6 |
+| Structural Flaws & Design Rules | what makes a method long? | smell counts confound with size and cannot compare systems | ~11 |
+| Refactoring & Legacy Change | what does rename-method change? | how a legacy migration is sequenced behind characterisation tests | ~9 |
+| Measuring Quality | what does cyclomatic complexity count? | there is no universal quality model, so calibrate it locally | ~5 |
+| Working Practices & Their Effect | what is a code review for? | where the pairing benefit concentrates, and what it costs | ~9 |
+
+The counts fold the bank's current first tags in. Naming and Readability go to
+Readability & Comprehension. Code Smells and Design Principles go to Structural
+Flaws & Design Rules. Refactoring and Legacy Code go to Refactoring & Legacy
+Change. Metrics goes to Measuring Quality, and so does the metric half of Code
+Smells. Code Review, Pair Programming, Testing and the AI-assistance question go
+to Working Practices & Their Effect. The Code Quality tag splits by what each
+stem asks.
+
+**Six categories were planned and rejected before anything shipped, and this is
+the decision the vocabulary turns on.** The sixth line was "Design Rules & Their
+Evidence", holding SOLID, DRY, GoF patterns and Clean Code.
+
+It lands on **one** keyable claim. `code_quality-36`, that object-oriented design
+guidelines improve maintainability, is the whole of its evidence. Its other four
+claims are `-37` SOLID, `-38` patterns and `-31` small functions, all graded
+**folklore**, and `-30` Clean Code, graded **contested**. None of those may ever
+be keyed.
+
+The shortfall is not a research gap that a pass buys out of. The ledger states
+the reason: this area's practitioner literature is assertion, and `## Open gaps`
+names DRY, YAGNI, Law of Demeter and connascence as unreached *because the SOLID
+query returned nothing on any of them*. A category whose subject is
+constitutionally unmeasured cannot reach a gate of 16 keyable claims.
+
+So the design rules live inside Structural Flaws & Design Rules. **A smell is a
+design rule that was violated**, and the smell literature is the measured half of
+what SOLID asserts unmeasured. `-36` sits beside `-11`, which says which smell
+types actually link to faults. The folklore rows serve as distractors, which is
+the only role they were ever allowed.
+
+**Five is a one-way door.** Five never grows back to six. Merging two lines later
+is a retag; splitting one after a hundred questions carry it is a re-authoring,
+because every question needs re-reading against the new boundary and the ledger's
+`Questions` column has to be rewritten. If QUIZ-212 returns an unexpectedly rich
+design-rules literature, that surplus is spent on depth inside Structural Flaws &
+Design Rules and never on a new line.
+
+**A cut by named practice was considered and rejected**, which is this
+vocabulary's second argument. SOLID, DRY, Clean Code and TDD are the obvious
+lines and they fail here for the same reason the three pillars failed
+observability.
+
+The first reason is that the bank disputes them. `clean_coder.ts#8` keys that
+controlled experiment supports design guidelines in general and not these five,
+and the ledger grades SOLID, GoF patterns and small-function decomposition as
+folklore. A picker built on branded practices offers a player the exact split the
+bank's own top rung teaches them to distrust.
+
+The second reason is that a brand is a ceremony and not a subject. `CONTEXT.md`
+rejects a line that decomposes the tooling rather than the question the
+practitioner is asking. A named method is that failure in its practice form.
+
+**Testing as its own line was also rejected.** It fails the same test, and
+`docs/research/practice/code_quality.md` already routes the coverage and mutation
+claims to the `software_testing` ledger. It lives inside Working Practices &
+Their Effect.
+
+**Evidence & Measurement as one line was rejected** for having no entry rung
+distinct from Measuring Quality.
+
+**"Practices That Buy Quality" was rejected as a name, and it added a third test
+to `CONTEXT.md`.** Four of the seven claims under that line contradict or reframe
+it: `-22` industrial pair programming did not deliver, `-04` review outcomes are
+knowledge transfer rather than defect finding, `-21` on simple tasks pairing buys
+speed at the cost of quality, and `-05` review process smells do not correlate
+with code smells. A player reads the category name before the question, so a name
+that states the answer spoils every question inside it. "Working Practices &
+Their Effect" names the same subject and settles nothing.
+
+---
+
+### The grid
+
+The category-by-tier grid is what round 1 authors against, and it cannot be drawn
+until the retag lands. QUIZ-210 measures it and records it in that ticket.
+
+The shape to expect is E17's and E18's. The bank was authored one tier at a time,
+so Legacy Code sits entirely in `principal_engineer.ts` today and Design
+Principles carries a single question. An empty cell is a missing question and not
+a wrong boundary. `poolToDrawFrom` skips an empty tier rather than failing, so a
+sparse category quietly changes which rungs a player is rated on.
+
+### When a guard ships
+
+**A guard ships before the growth when it is already true, and inside the change
+when it is not.** The tiers are level at 10/10/10/10, so QUIZ-211 files the
+balance and floor guards ahead of the authoring. No-empty-cell is false today and
+stays false until round 1, so it ships inside QUIZ-218. QUIZ-171 records the four
+E16 authoring tickets that had to be re-sliced after QUIZ-166 shipped a guard
+three of them could not satisfy.
+
+### The claim budget, and why the research is three tickets
+
+400 over five categories is 80 each. The flag is questions a category and not
+questions a bank.
+
+| | Flag | Claims a category | Bank total | Job |
+|---|---|---|---|---|
+| The gate | `--target 80` | 16 | **80** | QUIZ-216 cannot pass below it |
+| The aim | `--target 96` | 20 | **100** | what a pass is trying to reach |
+
+`claim-budget.mjs` computes `ceil(target / 5)`, so 16 claims is 80 slots for 80
+questions. That is exactly the ceiling with no headroom, which is why the aim
+asks the script for a bank a fifth larger. The extra twenty claims are what give
+the authoring a choice about *which* claim a question keys. At the gate alone,
+rounds 4 and 5 write to whichever claims still have a slot rather than to
+whichever claim the question is about.
+
+The ledger holds 33 keyable claims of 42 rows. The gate is 47 more and the aim is
+67 more. **Folklore buys no budget:** `folklore` and `contested` rows may never be
+keyed. QUIZ-214 buys distractors, which 360 new questions badly need, and buys
+nothing else.
+
+**The supply may be better than the L2 grade suggests, and the ledger says where.**
+`## Open gaps` names four subjects that eleven queries never reached: DRY, YAGNI,
+Law of Demeter and connascence; legacy-code practice, meaning seams,
+characterisation testing, Strangler Fig and the Mikado Method; comment
+*conventions* as distinct from comment presence; and the measured cost of
+duplication. That reads like opening-pass ground rather than late-pass ground.
+
+**That reading is an inference and not a measurement, so QUIZ-212 measures it.**
+E16's late passes ran about seven claims a pass and E18's opening passes ran
+about thirty-two. Forty-seven claims is seven passes at the first rate and two at
+the second, so the difference decides whether three research tickets is right or
+wrong by a factor of two. QUIZ-212 reports its measured rate and its estimate of
+the remaining supply before any authoring is sliced, as E18's QUIZ-194 did.
+**Below twelve claims a pass, QUIZ-215 and QUIZ-216 are re-sliced into more
+tickets.** That re-slice is authorised here, so it is bookkeeping rather than a
+replan.
+
+### The exit, and why there is no fold
+
+**The exit fires on the gate and never on the aim.** A supply that reaches 80 and
+not 100 is a research problem rather than a scope one.
+
+**E19 has no fold, and the fold was never worth much.** `ceil(target / 5)` per
+category means six categories gate at 84, five at 80, and four at 80 as well.
+Folding six to five buys four claims and folding five to four buys nothing,
+because the ceiling of five is per claim and 400 is fixed. The fold is a valve on
+cells and on questions a category, never on evidence. E18 carried one and never
+fired it, so this went unnoticed until E19 planning.
+
+E19 starts at five, so the third rung is spent before the epic begins. **Two rungs
+remain, and a third is authorised in advance.**
+
+1. **Another research pass.** The default answer.
+2. **Declare facets.** `validate-ledger.mjs:312` lets a claim past the ceiling of
+   five when it declares its facets under `## Claim ceilings`. A claim that
+   genuinely holds more than one finding may carry more than five questions,
+   provided it says which findings and where. This is not a licence to stack
+   costumes on a single claim, and QUIZ-165 exists because that is the failure it
+   invites.
+3. **A pre-authorised ratio of 5.3.** Only if the supply stalls short of 80, the
+   bank ships at up to 5.3 questions a keyable claim, which is 400 over 76. Every
+   claim past five declares its facets and the ledger carries a permanent warning,
+   because the ceiling is a warning and not an error. E16 shipped 400 on 79
+   keyable claims at 5.06 and left `software_testing-34` warning on purpose. The
+   number is named now so that it is a decision already taken rather than a fresh
+   argument in round 4. **400 does not move.**
+
+### The rounds
+
+Five rounds of about 72, over 20 cells.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3.6 |
+| Round 2 | ~184 | ~46 | ~3.6 |
+| Round 3 | ~256 | ~64 | ~3.6 |
+| Round 4 | ~328 | ~82 | ~3.6 |
+| Round 5 | 400 | 100 | ~3.6 |
+
+**A sitting is bounded by questions written and not by cells touched, so 3.6 a
+cell is a consequence and not a cost.** E16 measured about 70 questions across 24
+cells, which is 2.9 a cell, and the skill records that number per cell. Five
+categories is 20 cells, so holding 2.9 would mean six rounds of 60. It does not,
+because the defect that decides the round size is QUIZ-171: a keyed answer
+shipped in the wrong option, caught only by a hand read of every option against
+its stem. **That read scales with questions, not with cells.** E19 stays at five
+rounds, which also keeps it comparable to the three depth epics before it.
+
+Authoring is sliced by round, never by tier and never by category. A per-tier
+ticket leaves QUIZ-211 red until the last one lands. A per-category ticket writes
+80 questions onto sixteen claims in one sitting, which is the stacking defect
+QUIZ-165 exists to prevent.
+
+**Append, never insert.** A ledger reference is a positional index, and
+`generate-citations.mjs:125` resolves it as `stems[ref.index - 1]`. It fails only
+when the index runs off the end of the array, at `:128`. Insert one question above
+an existing reference and every later reference in that file slides silently onto
+the wrong stem, so a question displays the Evidence panel belonging to a different
+question. Nothing errors and no test goes red.
+
+Code quality carries 37 references across four files and E19 adds about 90
+questions to each of them. **Round 1 is the worst case**, because its stated job
+is filling empty cells, which is exactly the work that wants to insert a question
+beside its neighbours.
+
+So every round appends to the end of each tier array, and every round re-runs
+`node scripts/generate-citations.mjs --area code_quality --dry-run` and diffs the
+generated file against the previous run. A round that only appends changes
+nothing about an existing entry. Any change to an existing entry is a shift and
+the round stops. The underlying tooling defect is QUIZ-226, and this rule holds
+whether or not that ticket has landed.
+
+The defect that decides the round size is the one no gate catches. QUIZ-171
+shipped a keyed answer in the wrong option, and only a hand read of every option
+against its stem found it. That read scales with the round.
+
+**Every round keeps every stem unique.** A `setup` does not disambiguate a stem,
+and `generate-citations.mjs` resolves a reference by stem text. This bank's stems
+are short fragments such as "What do the measurements show?", so the collision
+risk here is higher than in a prose bank.
+
+**Check answer form with `answer-length-stats.mjs`.** QUIZ-209 found the
+observability answers guessable from their length, and `short-form-stats.mjs` is
+the wrong script for a bank that answers in prose.
+
+**The tickets below are in dependency order, not id order.**
+
+---
+
+### QUIZ-210 · Group the code quality bank into five categories
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+
+**Discovered by:** planning E19 on 2026-09-09, running `bank-grid.mjs` against the flat bank
+
+The bank carries a free vocabulary rather than a chosen one. Measured by
+`bank-grid.mjs` on 2026-09-09: eleven first tags over forty questions, seventeen
+of the forty-four cells empty, and a per-category floor of one.
+
+Refactoring 6, then Code Quality 5, Code Smells 5 and Testing 5, Code Review 4
+and Metrics 4, Naming 3, Pair Programming 3 and Legacy Code 3, and **two tags
+carrying a single question**: Design Principles and Readability. A singleton is
+not a subject a player would draft between.
+
+**The retag goes first, and the research follows it.** The skill's order rule
+decides this: the ledger is at L2, so `claim-budget.mjs` already runs, and it
+reports per category only once the first tags are categories. Retagging first is
+what aims QUIZ-212, QUIZ-215 and QUIZ-216. E18 had to be re-planned for filing
+this the other way round.
+
+**Files:**
+
+- `domain/src/code_quality_questions/code-quality-categories.ts` — the five
+  `as const`, a derived `type`, and the rejected candidates from the epic body in
+  the file comment. Model on `observability-categories.ts`. **The file comment
+  must carry the one-way door**, that five never grows back to six, and the
+  reason: the sixth candidate's subject is constitutionally unmeasured, and a
+  split after a hundred questions is a re-authoring rather than a retag.
+- `domain/src/questioners/code-quality-questioner.ts` — `readonly categories`
+  reading that list, as `ObservabilityQuestioner` does.
+- the four tier files, retagged to exactly two tags, **the category first**.
+  Position is the contract: `claim-budget.mjs` and the topic picker both read
+  `tags[0]`. A category in the second slot is a topic nobody can pick, and it goes
+  missing quietly.
+- `server/tests/drafted-topics.test.js` — add `'code-quality'` to
+  `UNDER_CONVERSION`, which is empty today.
+- `server/src/domain/dist/**` — by `npm run build` in `domain`, never by hand.
+
+**`topicsPickable` stays off here.** A category holding four questions cannot fill
+a sitting of ten. `UNDER_CONVERSION` is what makes that state legal.
+
+Do not commit `server/public/assets/*`. QUIZ-191 exists because that bundle
+drifts from its source unwatched.
+
+**Acceptance:**
+
+- `bank-grid.mjs` reports five declared categories and its grid is recorded here
+- Every question carries exactly two tags, the category first
+- `npm test` is green in `domain` and `server`
+
+---
+
+### QUIZ-211 · Hold the code quality tiers level and ratchet a per-category floor
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-210
+
+**Discovered by:** planning E19 on 2026-09-09
+
+`domain/tests/code-quality-bank.test.ts`, modelled on
+`domain/tests/system-design-bank.test.ts`, which is 115 lines and holds six tests.
+
+**File only the guards that already pass**: two tags a question, a known
+category, the category in the first tag only, a per-category floor, and the tiers
+within a tenth. The tiers are level at 10/10/10/10 today, so the balance guard is
+true the moment QUIZ-210 lands.
+
+**No-empty-cell ships inside QUIZ-218, not here.** It is false until round 1 and
+would leave the suite red for several sittings.
+
+The tolerance is a named constant with the draw named as its reason.
+`poolToDrawFrom` picks a tier uniformly and then a question inside it, so exposure
+is per tier and not per question.
+
+The floor is a ratchet. Each authoring round raises it to the new minimum, which
+is where it actually bites, because nothing in a depth epic deletes a question.
+
+---
+
+### QUIZ-212 · Take the code quality ledger to L3
+**Type:** Feature | **Priority:** P1 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-210
+
+**Discovered by:** planning E19 on 2026-09-09, measuring 33 keyable claims against a gate of 84
+
+Aim the pass at the four subjects `## Open gaps` names and eleven queries never
+reached. Record every query verbatim, so a later pass can target what this one
+did not reach.
+
+Copy pass 2's query shape rather than its topic. Pass 2 aimed two of four queries
+at practitioner *belief* rather than at findings, and returned five folklore rows
+in one pass. Code quality is the richest ground for that in the repo.
+
+**This ticket also measures the rate the rest of the epic is sliced on.** Nobody
+has measured this area. E16's late passes ran about seven claims a pass and E18's
+opening passes about thirty-two, and forty-seven claims is seven passes at the
+first rate and two at the second. Report the measured claims-per-pass rate and an
+estimate of the remaining keyable supply, as QUIZ-194 did for E18.
+
+**Below twelve claims a pass, re-slice QUIZ-215 and QUIZ-216 into more tickets
+before any authoring starts.** That re-slice is authorised by the epic body, so it
+is bookkeeping and not a replan.
+
+**Acceptance:** `validate-ledger.mjs` is clean, the maturity line reads L3,
+`claim-budget.mjs --target 80` reports a smaller shortfall in every category, and
+this ticket records the measured rate and the supply estimate.
+
+---
+
+### QUIZ-213 · Rewrite the four legacy-code questions that key nothing
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-212
+
+**Discovered by:** planning E19 on 2026-09-09, reading the ledger's `## Open gaps`
+
+`principal_engineer.ts#1`, `#3`, `#5` and `#8` cover seams, characterisation
+testing, Strangler Fig and the Mikado Method. No claim in the ledger backs any of
+them, and the gap is unchanged from pass 1. QUIZ-212 buys the evidence they need.
+
+This is E18's QUIZ-208 in miniature. Filing is not fixing, so the rewrite gets
+its own diff.
+
+**A contrived reference is worse than the gap.** If QUIZ-212 returns nothing on a
+subject, that question is rewritten onto a claim that exists or its explanation
+carries the reasoning without a citation.
+
+---
+
+### QUIZ-214 · Harvest the folklore the code quality distractors need
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-212
+
+**Discovered by:** planning E19 on 2026-09-09
+
+360 new questions need wrong answers worth writing. A `folklore` or `contested`
+row is what a distractor encodes, and the review panel shows it as "Common
+belief, not supported".
+
+The ledger already holds five folklore rows and four contested ones. This area
+supplies more of them than any other in the repo, because SOLID, design patterns
+and Clean Code are argued rather than measured, and the measurement that exists
+disagrees with them.
+
+**This ticket buys no budget.** Folklore may never be keyed.
+
+---
+
+### QUIZ-215 · Evidence for the three thinnest code quality categories
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-212
+
+**Discovered by:** planning E19 on 2026-09-09
+
+Aim from `claim-budget.mjs --target 80`, which names the shortfall per category
+once QUIZ-210 has retagged the bank. Take the three shortest first.
+
+The gate is 16 claims a category and the aim is 20. Both numbers are in the epic
+body. Advice with no number attached loses to a criterion that has one.
+
+**Structural Flaws & Design Rules is expected to be one of the three**, because it
+absorbed the design rules and their evidence is folklore. Its measured half, the
+smell literature, is what has to carry it.
+
+---
+
+### QUIZ-216 · Evidence for the remaining two code quality categories
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-215
+
+**Discovered by:** planning E19 on 2026-09-09
+
+Same gate and aim. **This ticket carries the epic's exit**, and the exit fires on
+the gate of 80 and never on the aim of 100.
+
+There is no fold to take. E19 starts at five categories, so the two rungs left are
+another research pass and declared facets, and the third is the pre-authorised
+ratio of 5.3 in the epic body.
+
+**Acceptance:** the ledger holds at least 80 keyable claims, or this ticket
+records which rung was taken and why.
+
+---
+
+### QUIZ-217 · Map the code quality ledger to the bank at L4
+**Type:** Feature | **Priority:** P1 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-216
+
+**Discovered by:** planning E19 on 2026-09-09
+
+L4 is a mapping pass over the bank rather than a research pass. Citations are
+already enabled for `code_quality`, so this ticket owes only the map.
+
+**Acceptance:** `validate-ledger.mjs` is clean at L4 and
+`node scripts/generate-citations.mjs --area code_quality --dry-run` resolves
+every reference.
+
+---
+
+### QUIZ-218 · Grow the code quality bank, round 1 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-211, QUIZ-217
+
+**Discovered by:** planning E19 on 2026-09-09
+
+About 72 questions, to a bank of ~112 and ~28 a tier. Fill the empty cells
+QUIZ-210 recorded before anything else, because every one of them is a rung a
+category is missing.
+
+**This round also ships the no-empty-cell guard** into
+`domain/tests/code-quality-bank.test.ts`, and raises the per-category floor to
+the new minimum.
+
+Hand-read every option against its stem. Keep every stem unique. Check answer
+form with `answer-length-stats.mjs`.
+
+**Append, never insert**, and diff the generated citations against the previous
+run. See the epic body: an inserted question slides every later ledger reference
+in that file onto the wrong stem, silently. This round is the worst case, because
+filling empty cells is exactly the work that wants to insert.
+
+---
+
+### QUIZ-223 · Offer code quality topics in the picker
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-218
+
+**Discovered by:** planning E19 on 2026-09-09
+
+**This runs immediately after round 1, not at the end of the epic.** Architecture
+turned its picker on at round 1 for the same reason: the two conditions are met
+there. Round 1 puts the bank at about 18 questions a category, past the ten that
+QUIZ-158 strikes a category out below, and it closes the last empty cell.
+
+**Three files:** `frontend/src/quizzes/code-quality/code-quality-quiz.definition.ts`
+gains `topicsPickable: true`, `'code-quality'` leaves `UNDER_CONVERSION` in
+`server/tests/drafted-topics.test.js`, and this ticket records it.
+
+**Both conditions are measured with `bank-grid.mjs` and not by eye.** Every
+category past ten answerable questions, and no empty cell.
+
+The picker is one component shared by `GameLobby.vue` and `RoleTrack.vue` since
+QUIZ-162, so component work here is a finding and not an expectation.
+
+---
+
+### QUIZ-219 · Grow the code quality bank, round 2 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-218
+
+**Discovered by:** planning E19 on 2026-09-09
+
+About 72 questions, to a bank of ~184 and ~46 a tier. Raise the floor.
+
+Hand-read every option against its stem, keep every stem unique, check answer form
+with `answer-length-stats.mjs`, and **append, never insert**, diffing the generated
+citations against the previous run.
+
+---
+
+### QUIZ-220 · Grow the code quality bank, round 3 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-219
+
+**Discovered by:** planning E19 on 2026-09-09
+
+About 72 questions, to a bank of ~256 and ~64 a tier. Raise the floor.
+
+Hand-read every option against its stem, keep every stem unique, check answer form
+with `answer-length-stats.mjs`, and **append, never insert**, diffing the generated
+citations against the previous run.
+
+---
+
+### QUIZ-221 · Grow the code quality bank, round 4 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-220
+
+**Discovered by:** planning E19 on 2026-09-09
+
+About 72 questions, to a bank of ~328 and ~82 a tier. Raise the floor.
+
+Hand-read every option against its stem, keep every stem unique, check answer form
+with `answer-length-stats.mjs`, and **append, never insert**, diffing the generated
+citations against the previous run.
+
+---
+
+### QUIZ-222 · Grow the code quality bank, round 5 of five
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-221
+
+**Discovered by:** planning E19 on 2026-09-09
+
+About 72 questions, to a bank of 400 and 100 a tier. Raise the floor.
+
+Hand-read every option against its stem, keep every stem unique, check answer form
+with `answer-length-stats.mjs`, and **append, never insert**, diffing the generated
+citations against the previous run.
+
+**This ticket closes E19.** The epic is done when `bank-grid.mjs` reports 400
+questions, five declared categories, 0 of 20 empty cells and a tier spread at or
+under 1.10x, and when `validate-ledger.mjs` is clean at L4.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -9697,3 +10385,20 @@ point of grouping the bank.
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |
+| QUIZ-210 | Group the code quality bank into five categories | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | No        |
+| QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | No        |
+| QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-223 | Offer code quality topics in the picker | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | No        |
+| QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | No        |
+| QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |

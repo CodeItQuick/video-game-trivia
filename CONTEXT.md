@@ -47,6 +47,20 @@ answer rather than by what the practitioner is asking. A bank cut that way offer
 a player a menu of tools when the subject is a set of problems. The same trap
 waits in any bank with recognisable products in it.
 
+**The third test, added 2026-09-09.** A category names a subject and never a
+finding. A player reads the name before the question, so a name that states the
+answer spoils every question inside it.
+
+Code quality found this. "Practices That Buy Quality" was a candidate line, and
+four of the seven claims under it contradict or reframe the name: pair
+programming did not deliver in industry, review outcomes are knowledge transfer
+rather than defect finding, and on simple tasks pairing buys speed at the cost of
+quality. The line is real and the name argued one side of it. "Working Practices
+& Their Effect" names the same subject and settles nothing.
+
+This test matters most in a bank that exists to correct belief, which is every
+bank keyed to a ledger with folklore rows in it.
+
 Whether the questions span today is a different matter and is not the test. A
 bank authored one tier at a time carries holes in the grid no redraw can close,
 because the holes are missing questions rather than a wrong boundary. Drawing
