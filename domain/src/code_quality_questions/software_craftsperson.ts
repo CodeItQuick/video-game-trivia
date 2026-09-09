@@ -874,6 +874,489 @@ const softwareCraftspersonQuestions = [
         explanation: 'The systematic mapping covered articles published between 1990 and 2016, identifying 65 that ' +
             'investigate 37 cognitive biases. Anything published since sits outside it. The mapping already reported a ' +
             'scarcity of mitigation research, so the most useful update would be on the mitigation side.'
+    },
+    {
+        setup: 'A study on nesting reports three outcomes and only two of them moved.',
+        question: 'Which one did not?',
+        a: 'Reading time',
+        b: 'Reader confidence',
+        c: 'Bug-finding accuracy',
+        e: 'Perceived difficulty',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Nesting'],
+        explanation: 'Minimising nesting reduced reading time and raised reader confidence, and the accuracy gain in ' +
+            'actually finding bugs was not statistically significant. Reporting all three is what makes the result ' +
+            'usable: you can promise a faster and more comfortable read, and you cannot promise more defects found.'
+    },
+    {
+        setup: 'You audit several language style guides for what their comment rules constrain.',
+        question: 'What is under-specified?',
+        a: 'The comment content',
+        b: 'The comment tone',
+        c: 'Syntax and structure',
+        e: 'The comment placement',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Analysis of Java and Python guides found the majority address content rather than syntax, ' +
+            'formatting or structure. Developers likewise follow the content and writing-style conventions more often ' +
+            'than the syntax and structure ones. Both halves of the gap point the same way, which is unusual and ' +
+            'convenient.'
+    },
+    {
+        setup: 'A regular function repeats a pattern and its cyclomatic complexity comes out high.',
+        question: 'What does the metric overstate?',
+        a: 'The file size',
+        b: 'The test count',
+        c: 'The reading cost',
+        e: 'The defect count',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Repetition'],
+        explanation: 'Eye tracking showed effort on repeated segments decays exponentially, so a regular function can be ' +
+            'just as easy to comprehend as a shorter non-regular one with the same functionality. The conclusion drawn is ' +
+            'that syntactic metrics such as lines of code and cyclomatic complexity need to become context-sensitive.'
+    },
+    {
+        setup: 'The casing result splits its participants into two groups.',
+        question: 'What splits them?',
+        a: 'Their language',
+        b: 'Their employer',
+        c: 'Their experience',
+        e: 'Their age',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Identifier casing style affects accuracy and effort for beginners while having little effect on ' +
+            'experienced developers, in a single large controlled experiment. Experience is the moderator throughout the ' +
+            'naming literature: the same intervention that helps a learner often does nothing measurable for somebody ' +
+            'fluent.'
+    },
+    {
+        setup: 'Two smells sit in one class and a third sits in a class it depends on.',
+        question: 'What are those two cases?',
+        a: 'Nested and flat',
+        b: 'Old and new',
+        c: 'Co-located and coupled',
+        e: 'Large and small',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The study distinguishes smells that are co-located, meaning in the same component, from smells that ' +
+            'are coupled, meaning in components that depend on each other. Interactions between both kinds degrade ' +
+            'maintainability beyond the effect of the individual smells. It is one industrial study, so the direction is ' +
+            'firmer than the size.'
+    },
+    {
+        setup: 'The design guideline experiments were run twice with the same design.',
+        question: 'What does that buy?',
+        a: 'A larger effect',
+        b: 'A wider population',
+        c: 'Confidence in the result',
+        e: 'A faster publication',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Two controlled experiments replicating each other found that applying object-oriented design ' +
+            'guidelines improved the maintainability of designs. Replication is what raises this above a single result. ' +
+            'The authors still bound it: the finding likely generalises only to programmers with little object-oriented ' +
+            'experience.'
+    },
+    {
+        setup: 'Documenting pattern instances improves maintenance, and somebody cites it for using patterns.',
+        question: 'Why is that wrong?',
+        a: 'The sample was small',
+        b: 'It measured speed only',
+        c: 'It documented, not used',
+        e: 'It used students only',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'The experiments compared code where patterns were documented against code where they were not, ' +
+            'holding the design constant. It supports documenting a pattern instance. Whether using patterns improves ' +
+            'quality is a separate claim, and a systematic review of 611 candidate papers found firm support for none of ' +
+            'the claims made for patterns generally.'
+    },
+    {
+        setup: 'Testability smells show no causal link to bugs across a very large sample.',
+        question: 'What else showed nothing?',
+        a: 'Only the bug link',
+        b: 'Only test coverage',
+        c: 'Test smells and size',
+        e: 'Only build times',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Testability'],
+        explanation: 'The study found testability smells did not correlate with test smells at class granularity, nor ' +
+            'with test suite size, alongside finding no causal relationship with bugs. Three separate nulls across 1,115 ' +
+            'repositories and 46 million lines. The developers surveyed about the same catalogue expected otherwise.'
+    },
+    {
+        setup: 'The claim that refactoring is not uniformly good needs to hold beyond one project.',
+        question: 'What is it built on?',
+        a: 'A single experiment',
+        b: 'Practitioner surveys',
+        c: 'Review and fieldwork',
+        e: 'Tool documentation',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'The finding rests on a systematic review plus independent empirical work, which is why it grades ' +
+            'strong. Individual refactoring scenarios have opposite effects on different internal and external quality ' +
+            'attributes. A review agreeing with primary studies is a firmer footing than either one alone.'
+    },
+    {
+        setup: 'A refactoring programme improves maintainability while its individual changes do not.',
+        question: 'What was the unit measured?',
+        a: 'One commit',
+        b: 'One class',
+        c: 'A whole period',
+        e: 'One release only',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'The industrial programme measured the aggregate effect over a sustained refactoring period rather ' +
+            'than any single change. Single refactorings made little difference and sometimes decreased maintainability. ' +
+            'Choosing the aggregate as the unit is the methodological decision that makes the result what it is.'
+    },
+    {
+        setup: 'Refactored classes are compared to unrefactored ones over two separate windows.',
+        question: 'Which windows were those?',
+        a: 'Before and during',
+        b: 'Before and after',
+        c: 'During and after',
+        e: 'Only afterwards',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Refactored classes were significantly less fault-prone during and after the refactoring period, and ' +
+            'less change-prone afterwards, than comparable non-refactored classes. Measuring during as well as after ' +
+            'matters, because it addresses the fear that refactoring destabilises code while it is happening.'
+    },
+    {
+        setup: 'A mapping study proposes six macro-activities for legacy modernization.',
+        question: 'What are they meant to be?',
+        a: 'A certification scheme',
+        b: 'A tool specification',
+        c: 'A transition process',
+        e: 'A cost model',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'The six macro-activities are designed to facilitate the transition from legacy systems to ' +
+            'microservice-based ones, drawn from a systematic mapping of 43 studies plus practitioner evaluation. They ' +
+            'are a scaffold rather than a validated method, because the initiatives themselves are evaluated mostly by ' +
+            'the groups proposing them.'
+    },
+    {
+        setup: 'A study on the business impact of code quality had to assess quality somehow.',
+        question: 'How was it assessed?',
+        a: 'By expert review',
+        b: 'By defect counts',
+        c: 'By the authors tool',
+        e: 'By developer survey',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Cost of Low Quality'],
+        explanation: 'Quality across the 39 proprietary codebases was assessed by the authors own tool. That is why the ' +
+            'claim grades moderate rather than strong: the direction is consistent with the metric literature and the ' +
+            'effect sizes are not independently replicated. Low-quality code still carried more defects and less ' +
+            'predictable resolution times.'
+    },
+    {
+        setup: 'A study establishes that perceived quality precedes reported productivity.',
+        question: 'What design showed that?',
+        a: 'A controlled trial',
+        b: 'A cross-sectional survey',
+        c: 'A lagged panel',
+        e: 'A case study',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Perceived Quality'],
+        explanation: 'A lagged panel analysis follows the same units across time and tests whether one measure at an ' +
+            'earlier point predicts another later, which is what allows a directional claim without an experiment. At ' +
+            'Google, perceived quality rose before self-reported productivity and not the reverse. Both sides are ' +
+            'self-reported.'
+    },
+    {
+        setup: 'The clone stability study implements each methodology with more than one detector.',
+        question: 'What does that separate?',
+        a: 'Language from size',
+        b: 'Age from churn',
+        c: 'Tool from method',
+        e: 'Team from project',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Duplication'],
+        explanation: 'Each of the seven methodologies was implemented with two clone detection tools across twelve ' +
+            'systems, so a difference in result could be attributed to the method rather than to the detector. That ' +
+            'separation is how the contradictions in the earlier literature were traced to methodology rather than to the ' +
+            'systems studied.'
+    },
+    {
+        setup: 'Reviewer expertise predicts post-release defect density alongside coverage.',
+        question: 'What kind of claim is that?',
+        a: 'A causal claim',
+        b: 'An experimental result',
+        c: 'An observational association',
+        e: 'A simulation output',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The relationship between review coverage, participation and expertise and post-release defect ' +
+            'density is observational, drawn from Qt, VTK and ITK. Association is not causation here, so raising reviewer ' +
+            'expertise is not shown to lower defects. It does mean the three properties are worth measuring together.'
+    },
+    {
+        setup: 'Review process smells are found not to correlate with something specific.',
+        question: 'What was the outcome measured?',
+        a: 'Post-release defects',
+        b: 'Delivery lead time',
+        c: 'Code smell levels',
+        e: 'Reviewer satisfaction',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The study measured the level of code smells in the reviewed code, not defects. LGTM reviews, review ' +
+            'buddies, sleeping reviews and large changesets showed little to no correlation with it. Whether those ' +
+            'process smells track defects is a different question that this work does not answer.'
+    },
+    {
+        setup: 'The benefit of test-driven development is traced to a property of its cycles.',
+        question: 'Which two properties?',
+        a: 'Short and automated',
+        b: 'Automated and repeated',
+        c: 'Fine-grained and uniform',
+        e: 'Repeated and short',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'A dissection study and an experiment family found the benefits come from fine-grained, uniform ' +
+            'development cycles rather than from the test-first ordering itself. Both properties matter: small steps that ' +
+            'vary wildly in size are not the same treatment. It is one research group, so treat it as the best available ' +
+            'account.'
+    },
+    {
+        setup: 'The nesting result was produced twice by the same research group.',
+        question: 'How did the second differ?',
+        a: 'A larger sample',
+        b: 'A different language',
+        c: 'It used eye tracking',
+        e: 'It used professionals',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Nesting'],
+        explanation: 'The finding that minimising nesting reduces reading time and raises confidence was replicated once, ' +
+            'online first and then by eye tracking. Same authors and same materials both times, which is the bound on it. ' +
+            'The accuracy gain in actually finding bugs was not statistically significant in either run.'
+    },
+    {
+        setup: 'A comment study reports a range rather than a single effect size.',
+        question: 'What does the range say?',
+        a: 'The study was noisy',
+        b: 'The effect is small',
+        c: 'Context decides it',
+        e: 'The sample was tiny',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'The effect of comments on comprehension varied from a 30 percent decrease to a 34 percent increase ' +
+            'across snippets. A range spanning zero in both directions is a finding about context dependence rather than ' +
+            'a failure to measure. It is why a blanket rule about commenting has nothing to stand on.'
+    },
+    {
+        setup: 'Comment conventions are judged inadequate against a specific benchmark.',
+        question: 'What was the benchmark?',
+        a: 'Other languages guides',
+        b: 'Automated tool rules',
+        c: 'What developers ask',
+        e: 'Academic standards',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'The guides were assessed against the kinds of information developers actually embed in comments and ' +
+            'the concerns they raise on online platforms. Judged that way, existing conventions are not specified clearly ' +
+            'enough and do not adequately cover important concerns. The benchmark is practice rather than theory.'
+    },
+    {
+        setup: 'Source code reuse metrics have a long history in one particular application.',
+        question: 'What were they used for?',
+        a: 'Licensing checks',
+        b: 'Build optimisation',
+        c: 'Defect prediction',
+        e: 'Team allocation',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Reuse metrics such as those for inheritance and delegation have traditionally been employed for ' +
+            'prediction purposes, notably defect prediction. What was missing was knowledge of how much developers ' +
+            'actually use these mechanisms over time and how they contribute to defect-proneness and maintenance effort.'
+    },
+    {
+        setup: 'A smell is described as highly diffused across a large set of projects.',
+        question: 'What does that describe?',
+        a: 'Its fault impact',
+        b: 'Its detection cost',
+        c: 'How widespread it is',
+        e: 'Its refactoring cost',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Diffuseness is how widely a smell occurs across a codebase and across projects, measured here over ' +
+            '395 releases of 30 projects and 17,350 validated instances. Smells characterised by long or complex code are ' +
+            'both the most diffused and the most strongly linked to faults, which is convenient for prioritisation.'
+    },
+    {
+        setup: 'The claim that smells arrive at file creation is measured against something.',
+        question: 'What was it measured against?',
+        a: 'Developer intent',
+        b: 'Design documents',
+        c: 'Commit history',
+        e: 'Code review notes',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Introduction at creation is measured against commit history rather than against intent. That ' +
+            'distinction matters: the study shows when a smell first appears in the repository, not whether anybody meant ' +
+            'to introduce it. It still contradicts the belief that smells accumulate through evolutionary maintenance.'
+    },
+    {
+        setup: 'Hierarchy refactorings are found to induce faults more often than other kinds.',
+        question: 'What qualifies the rates?',
+        a: 'The team sizes',
+        b: 'The languages used',
+        c: 'The detector used',
+        e: 'The release cadence',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
+        explanation: 'The result comes from a single mining study and is detector-dependent, meaning the tool that ' +
+            'identified which refactorings occurred shapes the population measured. The ranking, that hierarchy-involving ' +
+            'refactorings such as pull up method are the risky end, is firmer than the specific rates attached to it.'
+    },
+    {
+        setup: 'Refactored classes are compared against something to show they are less fault-prone.',
+        question: 'Against what?',
+        a: 'Their own past',
+        b: 'The system average',
+        c: 'Comparable classes',
+        e: 'A rewritten version',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'The study compared refactored classes against comparable non-refactored classes in the same ' +
+            'commercial C# system, during and after the refactoring period. Using a comparison group rather than a ' +
+            'before-and-after on the same classes is what makes the result more than a trend. Selection is still not ' +
+            'ruled out.'
+    },
+    {
+        setup: 'A mapping study on modernization builds a taxonomy of what it found.',
+        question: 'What does the taxonomy classify?',
+        a: 'Tools and languages',
+        b: 'Costs and benefits',
+        c: 'Initiatives and domains',
+        e: 'Teams and roles',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'The taxonomy covers the initiatives identified in the literature and the application domains they ' +
+            'were designed for, alongside the evaluation methods used, the quality attributes involved and the main ' +
+            'design activities. It describes a research landscape. Whether any initiative works is a separate question it ' +
+            'does not answer.'
+    },
+    {
+        setup: 'Dynamic coupling measures are validated against an outcome in a real system.',
+        question: 'Which outcome was that?',
+        a: 'Defect severity',
+        b: 'Build duration',
+        c: 'Class change-proneness',
+        e: 'Review latency',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'The proposed dynamic coupling measures were evaluated against the change-proneness of classes, ' +
+            'using data from maintenance releases of a large Java system. Some were significant indicators and they ' +
+            'complement existing static coupling measures. The authors describe the results as preliminary.'
+    },
+    {
+        setup: 'Quality models are said to need adapting rather than applying as one size.',
+        question: 'What drives the adaptation?',
+        a: 'The team seniority',
+        b: 'The budget available',
+        c: 'The application domain',
+        e: 'The company size',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Quality Models'],
+        explanation: 'The emphasis on particular quality characteristics shifts with the domain: mobile against web ' +
+            'against standalone applications, regular against machine learning applications, and open against closed ' +
+            'source. Practitioners also rely heavily on code snippets from online resources, which is part of why the ' +
+            'domain shapes what matters.'
+    },
+    {
+        setup: 'A study of proprietary codebases reports three consequences of low quality.',
+        question: 'What was the third?',
+        a: 'Higher staff turnover',
+        b: 'Larger binaries',
+        c: 'Less predictable timing',
+        e: 'Slower builds',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Cost of Low Quality'],
+        explanation: 'Low-quality code carried substantially more defects, took markedly longer to change, and had far ' +
+            'less predictable issue-resolution times. The third is the one most often left out of a summary and the one ' +
+            'that most damages a forecast. Quality was assessed by the authors own tool across 39 codebases.'
+    },
+    {
+        setup: 'An understandability prediction study needs tasks for its participants to do.',
+        question: 'What kind of tasks?',
+        a: 'Synthetic puzzles',
+        b: 'Multiple choice tests',
+        c: 'Real maintenance work',
+        e: 'Code reading only',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Understandability'],
+        explanation: 'The study used students carrying out real maintenance tasks rather than artificial exercises, and ' +
+            'structural measures alone still reached an average prediction error around 30 percent. Realistic tasks make ' +
+            'the null result harder to dismiss, and the student population remains the limit nobody has checked past.'
+    },
+    {
+        setup: 'Industrial pair programming results are drawn from a specific study design.',
+        question: 'Which design was it?',
+        a: 'A controlled experiment',
+        b: 'A longitudinal survey',
+        c: 'A multiple case study',
+        e: 'A field experiment',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The finding that pair programming did not consistently deliver the experimental benefits in real ' +
+            'projects comes from a multiple case study with a small sample in one organisation. A case study can show ' +
+            'that something did not happen somewhere. It cannot show that it does not happen.'
+    },
+    {
+        setup: 'The AI defect density claim rests partly on a small participant study.',
+        question: 'What did that study use?',
+        a: 'Static analysis tool output',
+        b: 'Expert reviewer judgements',
+        c: 'Lines added and deleted',
+        e: 'Full runtime profiling data',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'AI-Assisted Development'],
+        explanation: 'One of the two sources is a 21-participant study using lines added and deleted as a proxy, and the ' +
+            'other is a recent paper with no citations. That is the weakest sourcing in this evidence base, and the claim ' +
+            'is explicitly bounded not to be graded higher without corroboration.'
+    },
+    {
+        setup: 'A study of understandability improvements in review publishes its dataset.',
+        question: 'What is it offered for?',
+        a: 'Replication work only',
+        b: 'Teaching material only',
+        c: 'Training new tools',
+        e: 'Benchmarking existing linters',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'Because understandability improvements are rarely reverted, under 1 percent of the time, the ' +
+            'authors propose them as reliable training data for specialised machine learning tools, and release the ' +
+            'dataset for that purpose. The stability of the change is what makes it a usable label.'
+    },
+    {
+        setup: 'A field study sorts developer activity into a small number of categories.',
+        question: 'Which four were they?',
+        a: 'Coding and meetings',
+        b: 'Writing and reading',
+        c: 'Navigation and editing',
+        e: 'Planning and building',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Comprehension Time'],
+        explanation: 'Activity was assigned to navigation, editing, comprehension and other, following an earlier ' +
+            'framework. Comprehension took about 58 percent of the time across 78 professionals, and the study counted ' +
+            'browser and document editor use rather than IDE activity alone, which is why the figure is higher than ' +
+            'earlier estimates.'
+    },
+    {
+        setup: 'Developer beliefs are found to form from experience rather than from findings.',
+        question: 'What did the authors urge?',
+        a: 'Ignoring practitioners',
+        b: 'More belief surveys',
+        c: 'Disseminating findings',
+        e: 'Stricter code review',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Belief and Evidence'],
+        explanation: 'The conclusion drawn is that more effort should go into disseminating empirical findings to ' +
+            'developers, as evidence-based medicine does, and that the interplay of belief and evidence needs more study. ' +
+            'Programmers hold strong beliefs, form them from personal experience, and those beliefs do not always match ' +
+            'their own project data.'
     }
 ];
 

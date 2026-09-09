@@ -871,6 +871,482 @@ const codeReviewerQuestions = [
             'project extrapolates well past what was measured. The separate industrial case study found pair programming ' +
             'did not consistently deliver those benefits in real projects, which is the shape you would expect if the ' +
             'transfer is imperfect.'
+    },
+    {
+        setup: 'A file collects a lot of static-analysis warnings and its names are also poor.',
+        question: 'Are those two related?',
+        a: 'No relationship',
+        b: 'Only in tests',
+        c: 'They go together',
+        e: 'They are opposites',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Identifier naming flaws are statistically associated with static-analysis-detected quality issues, ' +
+            'at both class and method level. It is an association and both sides are tool-measured, so neither causes the ' +
+            'other on this evidence. It does mean a file with bad names is worth a closer look.'
+    },
+    {
+        setup: 'Your editor offers a plainer code display than the one your colleague uses.',
+        question: 'What did richer displays do?',
+        a: 'Slowed people down',
+        b: 'Changed nothing',
+        c: 'Sped people up',
+        e: 'Caused eye strain',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Formatting'],
+        explanation: 'A controlled comparison found richer code presentations reduced the time needed to answer questions ' +
+            'about code features. Developers expect richer displays to overload them visually, and that expectation was ' +
+            'measured and not borne out. Syntax highlighting is the main visual lens most people use and it had not been ' +
+            'compared systematically against alternatives.'
+    },
+    {
+        setup: 'A function called saveUser sends an email and does not save anything.',
+        question: 'What is that called?',
+        a: 'A code smell',
+        b: 'A design pattern',
+        c: 'A linguistic antipattern',
+        e: 'A refactoring',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'A linguistic antipattern is an inconsistency between a name, its documentation and what the code ' +
+            'actually does. Measured with brain imaging and eye tracking, their presence significantly raises a developer ' +
+            'cognitive load, so the cost is real rather than aesthetic.'
+    },
+    {
+        setup: 'You show a maintainer that one of their method names contradicts its behaviour.',
+        question: 'How do they usually respond?',
+        a: 'They deny it',
+        b: 'They always fix it',
+        c: 'They agree, rarely fix',
+        e: 'They rename everything',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Most developers shown linguistic antipatterns call them poor practice, at 69 percent of those ' +
+            'unfamiliar with the code and 51 percent of those maintaining it, and code actually changed in about 10 ' +
+            'percent of the cases they were told about. Agreement is easy and acting on it is not.'
+    },
+    {
+        setup: 'Two copies of a function have sat unchanged in your codebase for two years.',
+        question: 'What have they cost so far?',
+        a: 'Extra defects',
+        b: 'Slower builds',
+        c: 'Very little',
+        e: 'More review time',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'The cost of duplication is carried by inconsistent change rather than by duplication itself. Copies ' +
+            'nobody edits are copies nobody has diverged. The moment somebody changes one and not the others, the group ' +
+            'starts producing the faults the large case study attributed to inconsistent change.'
+    },
+    {
+        setup: 'A God Class also contains a Long Method, and you plan to fix both.',
+        question: 'How hard is that pair?',
+        a: 'The easiest pair',
+        b: 'An average pair',
+        c: 'The hardest pair',
+        e: 'It cannot be done',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Developers rated God Class together with Long Method as one of the two hardest co-occurrences to ' +
+            'refactor. Removing co-occurring smells reduced complexity significantly across the systems studied and made ' +
+            'cohesion and coupling worse, so the difficulty is matched by a genuine trade-off in what you get for it.'
+    },
+    {
+        setup: 'You read a class that is mostly fields and getters with almost no behaviour.',
+        question: 'What does that cost readers?',
+        a: 'More than average',
+        b: 'About average',
+        c: 'Less than average',
+        e: 'It cannot be read',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Eye tracking found the data class smell actually lowers cognitive effort, while long methods and ' +
+            'feature envy raise it considerably. Not every smell in a catalogue costs a reader something. That is part of ' +
+            'why developers refactor long methods far more often than they refactor data classes.'
+    },
+    {
+        setup: 'Two classes are the same size and one of them uses virtual functions heavily.',
+        question: 'Which is more fault-prone?',
+        a: 'The simpler one',
+        b: 'They are equal',
+        c: 'The polymorphic one',
+        e: 'It depends on tests',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Polymorphism creates hidden class dependencies, and measures of it predicted class fault-proneness ' +
+            'while capturing a different dimension from size. The measures were defined for C++, so treat the size of the ' +
+            'effect as language-bound. The direction is that dispatch you cannot see statically carries a cost.'
+    },
+    {
+        setup: 'A modernization programme has excellent engineers and no executive sponsor.',
+        question: 'What does that predict?',
+        a: 'A faster delivery',
+        b: 'No real difference',
+        c: 'A likely stall',
+        e: 'Lower defect counts',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'A qualitative study of public sector modernization found outcomes turn on human, process and ' +
+            'organisational factors alongside technical ones, and that a purely technical programme is the common failure ' +
+            'shape. It is nineteen informants in one sector, so read it as a caution rather than a law.'
+    },
+    {
+        setup: 'You search your commit log for the word refactor to see how much the team does.',
+        question: 'What will you find?',
+        a: 'Roughly all of it',
+        b: 'More than happened',
+        c: 'A small fraction',
+        e: 'Only tool-assisted ones',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Programmers frequently do not indicate refactoring activity in commit logs, so counting it that way ' +
+            'undercounts it badly. Data covering 13,000 developers and 240,000 tool-assisted refactorings established ' +
+            'this. What did survive the check is that developers do intersperse refactoring with other changes.'
+    },
+    {
+        setup: 'Your lead worries that tracking technical debt will become a permanent overhead.',
+        question: 'What does the cost do?',
+        a: 'Grows each month',
+        b: 'Stays high throughout',
+        c: 'Drops after setup',
+        e: 'Doubles each quarter',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'Tracking debt in a live project showed a significant start-up cost and then an ongoing cost that ' +
+            'declined quickly to a very reasonable level. The obstacle found later was integrating the practice into the ' +
+            'existing process rather than the effort of doing it. The overhead worry is real for the first month.'
+    },
+    {
+        setup: 'You borrow a fault-prediction model from a paper and run it on your own code.',
+        question: 'What should you expect?',
+        a: 'It transfers cleanly',
+        b: 'It fails completely',
+        c: 'It needs recalibrating',
+        e: 'It needs more metrics',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Quality Models'],
+        explanation: 'Replicated case studies found the relationship between design measures and fault-proneness holds in ' +
+            'broad shape across systems while the specific model does not transfer. There is no universal quality model, ' +
+            'and models must be developed locally wherever they are needed. Borrowing the idea works better than ' +
+            'borrowing the coefficients.'
+    },
+    {
+        setup: 'You ask what makes a comment high quality according to the research.',
+        question: 'How settled is that?',
+        a: 'Fully settled already',
+        b: 'Settled for Java',
+        c: 'Not settled yet',
+        e: 'Settled since 2010',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Comments'],
+        explanation: 'There is no unique definition of quality when it comes to code comments. A decade of research ' +
+            'concentrates on four of twenty-one identified quality attributes, mostly whether the comment still agrees ' +
+            'with its code, and most assessment is manual or heuristic. There is no standard to encode in a rule yet.'
+    },
+    {
+        setup: 'You reduce coupling in a module and leave its cohesion exactly as it was.',
+        question: 'What did the experiment predict?',
+        a: 'A clear improvement',
+        b: 'A clear worsening',
+        c: 'Little on its own',
+        e: 'A doubled effort',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'A controlled experiment with professionals found no main effect on maintenance effort for coupling ' +
+            'alone or cohesion alone, and a significant interaction between them. The implication drawn is that both must ' +
+            'be considered jointly. Turning one dial and leaving the other is the case the experiment says does least.'
+    },
+    {
+        setup: 'Your coupling report is generated by reading the source without running it.',
+        question: 'What can it not see?',
+        a: 'The import statements',
+        b: 'The class inheritance',
+        c: 'Which method runs',
+        e: 'The file sizes',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'When a method is overridden in subclasses it can be difficult or impossible to determine statically ' +
+            'which one a call will actually reach. Polymorphism, dynamic binding and unused code all make static coupling ' +
+            'measures imprecise. Coupling measured from a running system complements what static analysis gives you.'
+    },
+    {
+        setup: 'A reviewer suggests a change purely to make the code easier to follow.',
+        question: 'How often is that accepted?',
+        a: 'About half the time',
+        b: 'About a third',
+        c: 'Over four fifths',
+        e: 'Almost never',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'Understandability suggestions in code review were accepted and integrated 83.9 percent of the time ' +
+            'across 2,401 comments in Java open-source projects, and fewer than 1 percent were later reverted. Reviewers ' +
+            'asking for clarity are not being ignored, and their suggestions tend to stick once made.'
+    },
+    {
+        setup: 'A junior and a senior developer are both instrumented for a full week.',
+        question: 'Who spends more time reading?',
+        a: 'They match closely',
+        b: 'The senior does',
+        c: 'The junior does',
+        e: 'Neither reads much',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Comprehension Time'],
+        explanation: 'In a field study of 78 professionals, senior developers spent a significantly smaller share of ' +
+            'their time on program comprehension than juniors did, against an average of about 58 percent across ' +
+            'everyone. Comprehension is the largest single activity for both, and experience buys a real reduction in it.'
+    },
+    {
+        setup: 'You let a model refactor a class and the smell count goes down.',
+        question: 'What else should you check?',
+        a: 'The commit message',
+        b: 'The file size',
+        c: 'New smells added',
+        e: 'The build time',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'AI-Assisted Development'],
+        explanation: 'Across 535 refactorings by 48 developers using three models, the work improved some internal ' +
+            'quality attributes while degrading others and inserted 65 new smell instances. A net reduction in one count ' +
+            'can hide additions elsewhere, and developers still outperform models on context-sensitive refactorings.'
+    },
+    {
+        setup: 'You want a cheap signal for which files deserve a careful review.',
+        question: 'What is one such signal?',
+        a: 'File creation date',
+        b: 'Number of authors',
+        c: 'Poor identifier names',
+        e: 'Total line count',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Identifier naming flaws are statistically associated with static-analysis quality issues at both ' +
+            'class and method level, and the authors evaluated which particular flaws work as a lightweight diagnostic ' +
+            'for problematic source. Both sides are tool-measured and the link is association, so treat it as a place to ' +
+            'look rather than a verdict.'
+    },
+    {
+        setup: 'A calculation depends on a regulation that the code itself cannot express.',
+        question: 'What should carry that?',
+        a: 'A longer name',
+        b: 'A unit test',
+        c: 'A comment',
+        e: 'A type alias',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Developers rate identifiers as more helpful than comments for small tasks and still emphasise that ' +
+            'comments are necessary in certain situations. Context that lives outside the code, such as why a rule ' +
+            'exists, is exactly that situation. The default is the name, and the exception is real.'
+    },
+    {
+        setup: 'You send the team a list of every misleading method name you found.',
+        question: 'How much actually changes?',
+        a: 'Most get fixed',
+        b: 'All get fixed',
+        c: 'Few get fixed',
+        e: 'They get worse',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Open-source developers made code changes in about 10 percent of the cases they were told about, ' +
+            'even though most called the practice poor when shown it. Awareness is cheap and change is not. A list ' +
+            'without owners and time attached is mostly a list.'
+    },
+    {
+        setup: 'You are estimating the cost of a feature that touches several smelly classes.',
+        question: 'What should you assume?',
+        a: 'The usual cost',
+        b: 'A lower cost',
+        c: 'More change ahead',
+        e: 'No change at all',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Classes containing code smells are both more change-prone and more fault-prone than smell-free ' +
+            'classes, replicated across two large studies. Touching them is more likely to be the first of several ' +
+            'visits. Smell detection is tool-dependent, so treat the label as a prompt rather than a measurement.'
+    },
+    {
+        setup: 'You clear a cluster of co-occurring smells and check the internal metrics.',
+        question: 'What is the trade?',
+        a: 'Size for speed',
+        b: 'Speed for clarity',
+        c: 'Complexity for coupling',
+        e: 'Coupling for size',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Removing code smell co-occurrences significantly reduced the complexity of the systems studied, ' +
+            'while cohesion and coupling tended to get worse. That is a real trade rather than a free win, and knowing ' +
+            'which side you are buying lets you decide whether it is the side you needed.'
+    },
+    {
+        setup: 'You want to spend a refactoring hour where it saves the most reading.',
+        question: 'Which smell should you pick?',
+        a: 'A data class',
+        b: 'A long parameter list',
+        c: 'A long method',
+        e: 'A large constant',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Eye tracking found long methods and feature envy impose considerably higher cognitive effort while ' +
+            'data class actually lowers it. That matches what developers refactor most often across projects. Picking by ' +
+            'measured reading cost rather than by catalogue order is what the study makes possible.'
+    },
+    {
+        setup: 'You want an honest count of how much refactoring your team really does.',
+        question: 'What should you count?',
+        a: 'Commit messages',
+        b: 'Pull request titles',
+        c: 'Actual code changes',
+        e: 'Ticket labels',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Programmers frequently do not indicate refactoring in commit logs, so message-based counts ' +
+            'undercount badly. The studies that got this right analysed the changes themselves, across four data sets ' +
+            'covering 13,000 developers and 240,000 tool-assisted refactorings. What people write about their work is not ' +
+            'what they did.'
+    },
+    {
+        setup: 'Your code smell count drops sharply between two releases.',
+        question: 'What most likely happened?',
+        a: 'A refactoring sprint',
+        b: 'A detector upgrade',
+        c: 'Ordinary code changes',
+        e: 'A test rewrite',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Code Smells'],
+        explanation: 'About 82 percent of removed code smells are dangling, meaning they disappear with no matching ' +
+            'refactoring technique behind them, usually because the surrounding code was rewritten or deleted for other ' +
+            'reasons. A falling count is weak evidence that anybody set out to clean anything.'
+    },
+    {
+        setup: 'Your team keeps postponing debt tracking because of the setup effort.',
+        question: 'What does that postpone?',
+        a: 'A permanent cost',
+        b: 'A growing cost',
+        c: 'A one-off cost',
+        e: 'A yearly cost',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'Tracking debt in a live project showed a significant start-up cost and an ongoing cost that ' +
+            'declined quickly to a very reasonable level. The expensive part is beginning. Postponing it postpones a cost ' +
+            'that does not get cheaper for waiting, and delays the benefit that follows it.'
+    },
+    {
+        setup: 'A tool claims that its automated refactoring improves code quality.',
+        question: 'What should you ask?',
+        a: 'How fast is it?',
+        b: 'Which language?',
+        c: 'Which attribute?',
+        e: 'How many files?',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Refactoring does not uniformly improve quality: individual scenarios have opposite effects on ' +
+            'different internal and external quality attributes. Quality is not one number, so a claim that does not name ' +
+            'the attribute it improves has not said anything checkable. The finding rests on a systematic review plus ' +
+            'independent work.'
+    },
+    {
+        setup: 'A published quality model predicts faults well on the systems it was built on.',
+        question: 'What do you owe it?',
+        a: 'Nothing further',
+        b: 'A citation',
+        c: 'Local recalibration',
+        e: 'A larger dataset',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Quality Models'],
+        explanation: 'Replicated case studies found the design-measure-to-fault-proneness relationship holds in broad ' +
+            'shape across systems while the specific model does not transfer. Quality models must be developed locally ' +
+            'wherever they are needed. Recalibrating is the work, and skipping it is why borrowed models disappoint.'
+    },
+    {
+        setup: 'You propose adopting a single team definition of code quality.',
+        question: 'What is the starting point?',
+        a: 'An existing standard',
+        b: 'A tool default',
+        c: 'No shared definition',
+        e: 'The team charter',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Defining Quality'],
+        explanation: 'Interviews with students, educators and professional developers produced no common definition of ' +
+            'code quality, within any group or across them. Quality was described through indicators instead, with ' +
+            'readability named most often by all three. Any team standard starts from disagreement rather than from a ' +
+            'default everyone holds.'
+    },
+    {
+        setup: 'You want an automated check for whether a comment is any good.',
+        question: 'What blocks that?',
+        a: 'The parsing difficulty',
+        b: 'The language support',
+        c: 'No agreed definition',
+        e: 'The runtime cost',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Comments'],
+        explanation: 'There is no unique definition of quality when it comes to code comments. A decade of research ' +
+            'concentrates on four of twenty-one identified attributes, mostly consistency between comment and code, and ' +
+            'relies on manual assessment and specific heuristics rather than automation. The obstacle is the definition ' +
+            'rather than the engineering.'
+    },
+    {
+        setup: 'A design review wants one structural change with the biggest effect on effort.',
+        question: 'What does that request miss?',
+        a: 'The team size',
+        b: 'The language',
+        c: 'The interaction',
+        e: 'The file count',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'A controlled experiment with professionals found a significant interaction between coupling and ' +
+            'cohesion on maintenance effort, and no main effect for either alone. Asking for the single most effective ' +
+            'change assumes the dials are independent, and this result is the direct evidence that they are not.'
+    },
+    {
+        setup: 'A tool shows your modules could be 25 percent better on cohesion and coupling.',
+        question: 'Why has nobody done it?',
+        a: 'Nobody measured it',
+        b: 'The tools are new',
+        c: 'The disruption is huge',
+        e: 'It is not real',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'Across 233 releases of ten systems, developers left about 25 percent improvement available, and ' +
+            'capturing it required changing more than 57 percent of the structure. Developers avoid disruption on that ' +
+            'scale. The improvement is real and so is the reason it stays on the table.'
+    },
+    {
+        setup: 'A component is merged with a single quick approval every time.',
+        question: 'What builds up there?',
+        a: 'Only slow reviews',
+        b: 'Only large commits',
+        c: 'Design anti-patterns',
+        e: 'Only new features',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'Components with low review coverage or low review participation are more prone to design ' +
+            'anti-patterns, alongside post-release defects. It is one case study over three open-source projects, so it ' +
+            'shares its evidence base with the defect finding rather than widening it.'
+    },
+    {
+        setup: 'Your team writes tests immediately after each small piece rather than before it.',
+        question: 'What does that cost?',
+        a: 'Most of the benefit',
+        b: 'Half the benefit',
+        c: 'Nothing that was measured',
+        e: 'All of the benefit',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'Test-first and iterative test-last produce indistinguishable external quality once cycle ' +
+            'granularity is held constant. The ordering is not what carries the benefit; the fine-grained uniform cycles ' +
+            'are. This rests on one research group, so it is the best available account rather than a settled one.'
+    },
+    {
+        setup: 'A study compares two development approaches on a single programming task.',
+        question: 'What does it mostly measure?',
+        a: 'The approaches',
+        b: 'The subjects',
+        c: 'The task',
+        e: 'The tooling',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'Across an experiment family with student and professional subjects, the task being developed ' +
+            'determined external quality more than the development approach did. If the task dominates, a comparison run ' +
+            'on one task is largely measuring that task. It is one of the better reasons the effects in this area are ' +
+            'small.'
     }
 ];
 

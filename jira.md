@@ -37,7 +37,7 @@
 | E16 | Bank Depth | Grow a converted bank until a player can sit it many times without meeting the same question |
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
 | E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
-| E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400 |
+| E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
 
 ---
 
@@ -10502,8 +10502,22 @@ citations against the previous run.
 ---
 
 ### QUIZ-221 · Grow the code quality bank, round 4 of five
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-220
+
+**Shipped:** 2026-09-09. 72 questions, 18 to each tier. The bank holds 328
+questions, 82 a tier, tier spread 1.00x, floor ratcheted from 48 to 62.
+
+**This round was aimed by the headroom rather than by the subject.** QUIZ-220
+recorded that 89 keyable claims at a ceiling of five leaves 445 slots for 400
+questions, so the choice of claim stopped being free. Every question here draws
+on a claim carrying three or fewer, and the six claims already at five were
+avoided entirely.
+
+**Zero new form flags.** Five of 328 flagged, all pre-existing. Seven answers
+were fixed during authoring and two duplicate stems were caught and reworded.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10516,8 +10530,47 @@ citations against the previous run.
 ---
 
 ### QUIZ-222 · Grow the code quality bank, round 5 of five
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-221
+
+**Shipped:** 2026-09-09. 72 questions, 18 to each tier. **The bank holds 400
+questions.** Domain 385, server 319, frontend 795 passing.
+
+**The final grid, measured by `bank-grid.mjs`:**
+
+| | code_reviewer | clean_coder | software_craftsperson | principal_engineer | total |
+|---|---|---|---|---|---|
+| Readability & Comprehension | 20 | 20 | 20 | 20 | 80 |
+| Structural Flaws & Design Rules | 20 | 20 | 20 | 20 | 80 |
+| Refactoring & Legacy Change | 20 | 20 | 20 | 20 | 80 |
+| Measuring Quality | 21 | 21 | 19 | 19 | 80 |
+| Working Practices & Their Effect | 19 | 19 | 21 | 21 | 80 |
+
+**Every category holds exactly 80**, a fifth of the bank each, with 100 questions
+a tier and a tier spread of 1.00x. Zero empty cells of twenty. The floor ratchets
+to 80, where it can go no higher.
+
+**The ledger is clean at L4 with no warnings.** 397 keyed references across 89
+keyable claims, at 4.46 questions a claim against a ceiling of five. No claim
+exceeds the ceiling and no keyable claim is uncovered. E16 shipped Testing at
+5.06 and left a permanent warning; this bank has margin.
+
+**Three questions remain deliberately uncited**, `principal_engineer.ts#8`, `#9`
+and `#10`, on seams, characterisation testing and refactoring step size. Pass 3
+queried all three directly and found no measurement. They are declared under
+`## Uncited by design` rather than keyed to a claim they do not rest on.
+
+**All 400 stems are unique**, checked by sort and uniq, and no tier file contains
+an em dash. `answer-length-stats.mjs` flags 5 of 400, every one of them
+pre-existing and owned by QUIZ-227.
+
+**Append, never insert, held for all five rounds.** Citations went 1,309 to 1,669
+and no existing entry ever changed, so QUIZ-226's latent defect was never
+triggered.
+
+**This ticket closes E19.**
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10757,8 +10810,8 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | Yes       |
+| QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-223 | Offer code quality topics in the picker | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | Yes       |
 | QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
