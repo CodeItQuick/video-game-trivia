@@ -223,3 +223,29 @@ its picker came on at round 1 and not at round 5.
 - **Committing the built frontend bundle with the conversion.** `c128f72` carries
   `server/public/assets/*` and `2127a75` does not. QUIZ-191 exists because that
   bundle drifts from its source unwatched.
+
+The four below came out of E18 and E19. QUIZ-225 paid the first three, which
+`NOW.md` carried for a sitting before they reached here.
+
+- **Checking answer form with the wrong script.** Use
+  `sharpening-quiz-questions/scripts/answer-length-stats.mjs` on a prose bank, not
+  `short-form-stats.mjs`. QUIZ-209 found the observability answers guessable from
+  their length *after* the short-form script reported clean, because that script
+  measures a shape those answers do not have.
+- **Letting two questions share a stem.** `generate-citations.mjs` resolves a
+  ledger reference to a stem and keys the generated file by stem text, so a
+  duplicate stem makes a citation ambiguous. A `setup` does not disambiguate it,
+  because the generator never reads the setup. Short interrogative stems collide
+  most: code quality carries "What do the measurements show?" and eight others of
+  that shape.
+- **Aiming a research pass with a budget the script cannot compute yet.** When
+  `claim-budget.mjs` has no categories to report against, aim the pass from the
+  ledger's own `## Open gaps` instead. It names the unqueried subjects, and it is
+  the only aim available before the retag lands.
+- **Inserting a question rather than appending one.** A ledger reference is a
+  positional index and `generate-citations.mjs` resolves it as
+  `stems[ref.index - 1]`, failing only past the end of the array. Insert one
+  question above an existing reference and every later reference in that file
+  slides silently onto the wrong stem, so a question shows the Evidence panel of
+  a different question. Nothing errors. Append to the end of each tier array, and
+  diff the generated file between rounds. QUIZ-226 is the guard.

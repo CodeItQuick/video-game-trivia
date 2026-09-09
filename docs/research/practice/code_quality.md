@@ -124,10 +124,17 @@ and `principal_engineer.ts#10` rest on `software_testing-06` through `-13`. The
 authoring pass here must assess those three against that ledger, not this one.
 
 **Validator note:** `countQuestions` in `validate-ledger.mjs` hard-excludes
-`rookie.ts` only. This area's entry tier is `code_reviewer.ts` (mmr 250), which
-is deliberately absent from the `Banks:` line above and so cannot carry a
-reference; the exclusion does not need generalising as long as `Banks:` stays
-authoritative.
+`rookie.ts` only. The `Banks:` line above is what decides which files may carry a
+reference, and it is authoritative. This area's entry tier, `code_reviewer.ts`
+(mmr 250), **is** on that line and carries eight references. QUIZ-067 widened it,
+for the reason `software_testing` widened `junior_tester.ts`: every candidate
+starts at the entry tier, and the beliefs this area corrects are the ones a
+junior holds. The exclusion does not need generalising.
+
+An earlier version of this note said the opposite, that `code_reviewer.ts` was
+deliberately absent and could carry no reference. That was stale from before
+QUIZ-067 and is corrected by QUIZ-224. A note that contradicts the file it
+describes is worse than no note, because a later pass reads it as a rule.
 
 ## Sources
 

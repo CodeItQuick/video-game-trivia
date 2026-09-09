@@ -1286,7 +1286,13 @@ which is the cost the skill removes.
 ---
 
 ### QUIZ-224 · The code quality ledger's validator note contradicts its own `Banks:` line
-**Type:** Documentation | **Priority:** P3 | **Status:** ⬜ Not started
+**Type:** Documentation | **Priority:** P3 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-09. The note now states what is true: `Banks:` is
+authoritative, `code_reviewer.ts` is on it, and it carries eight references.
+QUIZ-067 widened the line and the note was never updated. The correction says so,
+so a reader who remembers the old text can see it was replaced rather than
+disputed. `validate-ledger.mjs` clean at L2, 42 claims.
 
 **Discovered by:** planning E19 on 2026-09-09, reading `docs/research/practice/code_quality.md`
 
@@ -1314,7 +1320,12 @@ authoritative and `countQuestions` in `validate-ledger.mjs` hard-excludes
 ---
 
 ### QUIZ-225 · Pay the three Common Mistakes the bank-conversion skill owes
-**Type:** Documentation | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Documentation | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-09. Four entries, not three. The fourth is the
+append-never-insert rule that QUIZ-226 guards, which was found while grilling E19
+and belongs beside the other three rather than only in an epic body. `NOW.md`
+drops all of it.
 
 **Discovered by:** planning E19 on 2026-09-09, which needed all three and found them only in `NOW.md`
 
@@ -10454,6 +10465,6 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-223 | Offer code quality topics in the picker | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | No        |
-| QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | No        |
+| QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | Yes       |
+| QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
