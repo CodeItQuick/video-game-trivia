@@ -12,6 +12,9 @@ export const codeQualityQuizDefinition: QuizDefinition = {
   // The day this bank first shipped. QUIZ-085.
   releasedOn: '2026-05-03',
   questionerType: 'code-quality',
+  // QUIZ-223. Turned on after round 1 of E19, when every category cleared ten
+  // answerable questions and no category-by-tier cell was left empty.
+  topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: CodeQualityGameOver,

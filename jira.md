@@ -10384,8 +10384,27 @@ filling empty cells is exactly the work that wants to insert.
 ---
 
 ### QUIZ-223 · Offer code quality topics in the picker
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-218
+
+**Shipped:** 2026-09-09. `topicsPickable: true` on the code quality definition and
+`code-quality` removed from the `UNDER_CONVERSION` list QUIZ-210 added. That list
+is empty again, which is its resting state. Server 319 and frontend 795 passing.
+
+**No component work was needed**, as the ticket expected. The picker has been one
+component shared by `GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, and both
+read `topicsPickable` from the definition.
+
+**Both conditions the ticket set are met.** Every category holds at least 19
+questions, which is nearly two sittings before QUIZ-158's guard could strike it
+out, and every category carries questions in all four tiers. Drafting one narrows
+what a sitting is about without changing which rungs it draws from.
+
+**It waited on round 1 and not on round 5**, as filed and as E17 and E18 both did.
+At 40 questions the thinnest category held four and the picker would have offered
+a topic that could not fill a sitting.
+
+**Discovered by:** the server test QUIZ-162 added, which fails when a categorised bank ships with the picker hidden
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10692,7 +10711,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-223 | Offer code quality topics in the picker | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-223 | Offer code quality topics in the picker | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | Yes       |
 | QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
