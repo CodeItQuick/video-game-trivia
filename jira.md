@@ -10187,8 +10187,39 @@ disagrees with them.
 ---
 
 ### QUIZ-215 · Evidence for the three thinnest code quality categories
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-212
+
+**Shipped:** 2026-09-09. Six queries, 18 claims, 25 sources. The ledger holds 104
+claims: 12 strong, 71 moderate, 8 contested, 13 folklore. Keyable went 67 to 83,
+past the total gate of 80. `validate-ledger.mjs` clean.
+
+**Two of the three thin categories reached the per-category gate of 16.**
+Readability & Comprehension went 10 to 16. Refactoring & Legacy Change went 9 to
+16. Structural Flaws & Design Rules went 10 to 12 and is the one category still
+short, by four.
+
+**The total gate is met and the per-category gate is not, which is the case
+QUIZ-165 exists for.** 83 keyable claims against a bank total of 80 says the
+epic is done researching. It is not: a category resting on twelve claims for
+eighty questions is 6.7 questions a claim, past the ceiling of five. QUIZ-216
+takes Structural Flaws alone rather than the two categories the epic body
+predicted, because the other four are already clear.
+
+**Technical debt turned out to be the richest seam for Refactoring & Legacy
+Change**, and it is a subject the bank does not currently ask about at all.
+`-99` through `-103` cover interest proportional to debt, the finding that only
+42 to 44 percent of self-admitted debt charges any interest, the linear against
+exponential split in architectural debt, that quantification measures cost and
+not benefit, and that tracking debt is expensive to start and cheap to continue.
+
+**The indentation and syntax highlighting rows are the best belief-correction
+material this pass found.** `-87` is a large replicated effect for indentation
+being present. `-88` and `-89` are contested: whether indentation *depth* matters
+and whether syntax highlighting helps comprehension are both unsettled, and every
+style guide asserts them.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10562,7 +10593,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | Yes       |
 | QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | No        |
 | QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | No        |
