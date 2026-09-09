@@ -141,6 +141,252 @@ const principalEngineerQuestions = [
             'broken build for three days is that bet being called. Note where the measured evidence sits: sustained ' +
             'refactoring improves maintainability, and hierarchy refactorings induce faults often, so step size is not ' +
             'only about comfort.'
+    },
+    {
+        setup: 'You are writing a commenting standard and look at what existing style guides actually specify.',
+        question: 'What do they mostly cover?',
+        a: 'Syntax and format',
+        b: 'Placement rules',
+        c: 'What to say',
+        e: 'Length limits',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Analysis of Java and Python guides found the majority address the content of comments rather than ' +
+            'their syntax, formatting or structure. Developers also follow the content and writing-style conventions more ' +
+            'often than the syntax and structure ones. The mismatch the authors flag is that existing conventions are ' +
+            'still not specified clearly enough for the concerns developers actually raise.'
+    },
+    {
+        setup: 'You flag every name-behaviour inconsistency in a codebase and tell the maintainers about them.',
+        question: 'How many will they fix?',
+        a: 'Almost all of them',
+        b: 'About one half',
+        c: 'About one tenth',
+        e: 'Almost none of them',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Told about linguistic antipatterns, open-source developers changed the code in about 10 percent of ' +
+            'cases, even though 69 percent of developers unfamiliar with the code and 51 percent of those maintaining it ' +
+            'called the practice poor. Agreement that something is bad is cheap. The gap between recognising and acting is ' +
+            'what a quality programme has to plan around.'
+    },
+    {
+        setup: 'You want to explain why indentation helps, not merely to establish that it does.',
+        question: 'What predicts the size of the gain?',
+        a: 'Total file length',
+        b: 'Nesting depth',
+        c: 'Skippable block size',
+        e: 'Number of branches',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Indentation'],
+        explanation: 'The experiments went past indented against non-indented and identified a mechanism: the larger the ' +
+            'block of code that indentation lets a reader skip, the larger the difference in reading time. That is a ' +
+            'factor controlling the effect rather than a restatement of it. It held for the sample as a whole while not ' +
+            'appearing for every individual participant.'
+    },
+    {
+        setup: 'Two classes have identical size and complexity, and one uses heavy polymorphic dispatch.',
+        question: 'What does that add?',
+        a: 'Nothing measurable',
+        b: 'Only compile cost',
+        c: 'Fault risk',
+        e: 'Only test cost',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Polymorphism creates hidden class dependencies, and measures of compile-time and run-time ' +
+            'polymorphic behaviour predicted class fault-proneness while capturing a different dimension from size. It is ' +
+            'a design cost measurable separately from how much code there is. The measures were defined for C++, so treat ' +
+            'the size of the effect as language-bound.'
+    },
+    {
+        setup: 'Developers shown infected code call a few classes harmful, and you ask them what bothered them.',
+        question: 'What did they blame?',
+        a: 'The smell itself',
+        b: 'Poor test coverage',
+        c: 'Something else',
+        e: 'The class size',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'In the replicated survey, developers judged only a few of the infected classes harmful, and fewer ' +
+            'still harmful because of the smell that was actually present. They found other reasons to dislike the code. ' +
+            'That is sharper than a simple gap in concern: the smell is not what they are reacting to even when they do ' +
+            'react.'
+    },
+    {
+        setup: 'A study finds God Classes carry fewer defects per line than ordinary classes do.',
+        question: 'What assumption carries that?',
+        a: 'Equal test coverage',
+        b: 'Equal team size',
+        c: 'Equal functionality density',
+        e: 'Equal change frequency',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The conclusion holds under the assumption that God Classes contain on average as much functionality ' +
+            'per line as other classes. The study states that assumption rather than proving it, and everything downstream ' +
+            'depends on it. If a God Class is verbose as well as large, the normalisation flatters it.'
+    },
+    {
+        setup: 'You plan a programme to stop code smells accumulating during maintenance.',
+        question: 'When did they mostly arrive?',
+        a: 'During bug fixes',
+        b: 'During feature work',
+        c: 'At file creation',
+        e: 'During refactoring',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'A large mining study found most code smells are introduced when the affected file is first ' +
+            'committed, which contradicts the common belief that they accumulate gradually through evolutionary ' +
+            'maintenance. A programme aimed at maintenance is aimed at the wrong moment. The measurement is against commit ' +
+            'history rather than against intent.'
+    },
+    {
+        setup: 'You measure what a refactoring campaign at a large company actually changed.',
+        question: 'What moved in both directions?',
+        a: 'Only complexity',
+        b: 'Only dependencies',
+        c: 'Size and coupling',
+        e: 'Only defect counts',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Cost'],
+        explanation: 'The measured benefit was multi-dimensional: inter-module dependencies and complexity fell while size ' +
+            'rose. Developers separately reported that refactoring carries substantial cost and risk. Quoting the ' +
+            'dependency reduction without the size increase is how a campaign gets sold on half a result.'
+    },
+    {
+        setup: 'You are ranking refactorings by how likely each is to introduce a fault.',
+        question: 'Which kind tops that list?',
+        a: 'Rename operations',
+        b: 'Extract method',
+        c: 'Hierarchy changes',
+        e: 'Inline variable',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
+        explanation: 'A mining study found refactorings involving the class hierarchy, such as pull up method, induce ' +
+            'faults frequently, while other kinds rarely do. Refactoring safety is not uniform, and the unsafe end of it ' +
+            'is the end that moves behaviour between types. The finding is detector-dependent and rests on a single study.'
+    },
+    {
+        setup: 'You are asked what the modernization literature has actually settled after ten years of work.',
+        question: 'What is still unsettled?',
+        a: 'Which strategies exist',
+        b: 'What drives it',
+        c: 'How to evaluate it',
+        e: 'Which domains it applies to',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'A rapid review of 126 studies enumerated eight modernization strategies and fourteen driving forces, ' +
+            'so the what and the why are well described. The three main open challenges are tooling support, an agreed ' +
+            'process, and better evaluation metrics. The field can name your options and cannot tell you whether the one ' +
+            'you picked worked.'
+    },
+    {
+        setup: 'A published fault-prediction model works well on its own systems and poorly on yours.',
+        question: 'What must you do instead?',
+        a: 'A larger sample',
+        b: 'Different metrics',
+        c: 'Local calibration',
+        e: 'A newer model',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Quality Models'],
+        explanation: 'Replicated case studies found the relationship between design measures and fault-proneness holds in ' +
+            'broad shape across systems while the specific model does not transfer. There is no universal quality model, ' +
+            'and quality models must be developed locally wherever they are needed. That is a maintenance commitment ' +
+            'rather than a one-off.'
+    },
+    {
+        setup: 'You must rank four systems of very different sizes by their maintainability.',
+        question: 'What was more accurate?',
+        a: 'Smell counts',
+        b: 'Coupling metrics',
+        c: 'Expert judgement',
+        e: 'Defect density',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Code Smells'],
+        explanation: 'Code smell counts are strongly confounded by system size and are unsuitable for comparing ' +
+            'maintainability across systems that differ in size. In the study that established this, expert judgement was ' +
+            'the more accurate system-level assessment. Metrics that work within a system can mislead badly the moment you ' +
+            'use them to compare systems.'
+    },
+    {
+        setup: 'A model predicts how understandable a class will be from its structure alone.',
+        question: 'What error should you expect?',
+        a: 'Around five percent',
+        b: 'Around fifteen percent',
+        c: 'Around thirty percent',
+        e: 'Around sixty percent',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Understandability'],
+        explanation: 'Structural measures alone predicted understandability with an average error around 30 percent, in a ' +
+            'study of students on real maintenance tasks. The authors argue process measures are needed to close the gap, ' +
+            'which is itself untested. A prediction that wrong is not something you can put in a pipeline as a gate.'
+    },
+    {
+        setup: 'Perceived quality and self-reported productivity both rise on a team over two quarters.',
+        question: 'Which came first?',
+        a: 'Productivity first',
+        b: 'Simultaneously',
+        c: 'Quality first',
+        e: 'No causal order',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Perceived Quality'],
+        explanation: 'A lagged panel analysis at Google found increases in perceived code quality were followed by ' +
+            'increases in self-reported developer productivity, and not the reverse. That is the strongest directional ' +
+            'evidence available on this pairing, and it is still one company with self-report on both sides of the ' +
+            'relationship.'
+    },
+    {
+        setup: 'A reviewer who found no defects still says the review was worth the hour it took.',
+        question: 'What else does review produce?',
+        a: 'Style consistency',
+        b: 'Faster merges',
+        c: 'Alternative solutions',
+        e: 'Lower rework',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The outcomes developers actually realise from review are dominated by knowledge transfer, team ' +
+            'awareness and the generation of alternative solutions, replicated across Microsoft and open source by survey ' +
+            'and by observation. A review that produced a better approach and no defect list did its main job.'
+    },
+    {
+        setup: 'You put a pair on a task that both of them find straightforward.',
+        question: 'What does that trade?',
+        a: 'Speed for effort',
+        b: 'Nothing measurable',
+        c: 'Quality for speed',
+        e: 'Effort for quality',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The quality benefit of pair programming concentrates on complex tasks and on less experienced ' +
+            'developers. On simple tasks the pair buys speed at the cost of quality. Pairing everyone on everything spends ' +
+            'the benefit where it does not apply and pays the effort cost everywhere regardless.'
+    },
+    {
+        setup: 'Two test-driven development experiments on different tasks report different quality results.',
+        question: 'What drove the difference?',
+        a: 'The subjects experience',
+        b: 'The test tooling',
+        c: 'The task itself',
+        e: 'The session length',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'Across an experiment family with student and professional subjects, the task being developed ' +
+            'determined external quality more than the development approach did. That bounds every comparison of this ' +
+            'kind: if the task dominates, an experiment run on one task is measuring the task. It is also part of why the ' +
+            'meta-analytic effect for the practice is small rather than absent.'
+    },
+    {
+        setup: 'You can improve one of review coverage, reviewer participation or reviewer expertise.',
+        question: 'Which of the three predicts defects?',
+        a: 'Only the coverage',
+        b: 'Only the participation',
+        c: 'All three do',
+        e: 'Only the expertise',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'Code review coverage, reviewer participation and reviewer expertise are each significantly ' +
+            'associated with post-release defect density. The association is observational and drawn from three ' +
+            'open-source projects, so it does not establish that raising one causes the improvement. It does mean picking ' +
+            'only one of the three to measure leaves information on the table.'
     }
 ];
 

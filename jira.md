@@ -10316,8 +10316,52 @@ every reference.
 ---
 
 ### QUIZ-218 · Grow the code quality bank, round 1 of five
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-211, QUIZ-217
+
+**Shipped:** 2026-09-09. 72 questions, 18 to each tier. The bank holds 112
+questions, 28 a tier, tier spread 1.00x. Domain 385, server 319 passing.
+`validate-ledger.mjs` clean.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | code_reviewer | clean_coder | software_craftsperson | principal_engineer | total |
+|---|---|---|---|---|---|
+| Readability & Comprehension | 6 | 5 | 5 | 3 | 19 |
+| Structural Flaws & Design Rules | 6 | 6 | 5 | 4 | 21 |
+| Refactoring & Legacy Change | 4 | 6 | 6 | 7 | 23 |
+| Measuring Quality | 5 | 4 | 7 | 7 | 23 |
+| Working Practices & Their Effect | 7 | 7 | 5 | 7 | 26 |
+
+**Zero empty cells of twenty**, so the no-empty-cell guard shipped in this diff as
+planned, and the per-category floor ratchets from 4 to 19.
+
+**The three holes QUIZ-210 recorded are closed.** Refactoring & Legacy Change
+gained four entry-tier questions where it had none. Readability & Comprehension
+and Structural Flaws & Design Rules each gained principal-tier questions where
+they had none, on the skippable-block mechanism behind indentation and on the
+assumption underneath the God Class size normalisation.
+
+**73 references keyed, and the ledger is now down to one uncovered claim.** It
+went from 55 claims with no question to `-73` alone, which round 2 takes. Fifty
+four of the 72 questions key a claim that had never been asked before; the other
+eighteen sit at the principal tier and key a second facet of a claim already
+used, which is what an extreme rung is for: the boundary condition rather than
+the finding.
+
+**Every stem is unique across all 112 questions**, checked by sort and uniq, and
+no file contains an em dash.
+
+**Answer form held.** `answer-length-stats.mjs` flags 7 of 112, and 5 of those are
+the pre-existing ones QUIZ-227 owns. The two this round introduced were found and
+fixed before commit, both of them keyed answers that were shorter than their
+distractors rather than longer.
+
+**Append, never insert, was followed.** All 72 questions went to the end of their
+tier array, so every existing ledger index still resolves to the stem it named.
+The generated citations went from 1,309 to 1,381 with no existing entry changed.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10643,7 +10687,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | Yes       |
-| QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |

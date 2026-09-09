@@ -140,6 +140,250 @@ const codeReviewerQuestions = [
             'primary studies. Most cohesion and inheritance measures add little once class size is controlled for. ' +
             'Cognitive complexity is the modern candidate and was introduced specifically to beat the traditional ' +
             'measures; tested twice, models using it perform about the same as models without it.'
+    },
+    {
+        setup: 'A teammate strips the indentation out of a file to win a bet about whether it matters.',
+        question: 'What happens to reading time?',
+        a: 'No change',
+        b: 'Slightly slower',
+        c: 'Roughly doubles',
+        e: 'Slightly faster',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Indentation'],
+        explanation: 'Randomized trials on generated code found reading times about double without indentation, and worse ' +
+            'again on data structures. The larger the block that indentation lets you skip, the larger the gap. This is one ' +
+            'of very few formatting rules with a large replicated effect behind it, which is worth knowing before you argue ' +
+            'about the rest of the style guide.'
+    },
+    {
+        setup: 'You are asked whether adding comments to a tricky function will help the next reader.',
+        question: 'What did measured comprehension do?',
+        a: 'Improved in all',
+        b: 'Stayed flat throughout',
+        c: 'Varied by snippet',
+        e: 'Fell in all',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'An eye-tracking study found the effect of comments ranged from a 30 percent decrease to a 34 percent ' +
+            'increase in performance, depending on the snippet. Comments reliably pull the eye, taking up to 23 percent of ' +
+            'fixations and making reading more linear. What they do to your actual understanding is the part that is not ' +
+            'reliable, and readers rated them positively either way.'
+    },
+    {
+        setup: 'On a small task, a reviewer asks whether to spend the time on better names or on more comments.',
+        question: 'Which do developers rate higher?',
+        a: 'Comments',
+        b: 'Neither',
+        c: 'Identifiers',
+        e: 'Both equally',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Across 277 mostly professional participants working on small tasks, proper identifiers were rated ' +
+            'more helpful than comments, with comments considered necessary in particular situations rather than generally. ' +
+            'An ethnographic study found the same split by experience: professionals work from names, and novices lean on ' +
+            'comments.'
+    },
+    {
+        setup: 'A method named isValid returns the list of validation errors it found.',
+        question: 'What does that mismatch cost?',
+        a: 'Nothing measurable',
+        b: 'Compile time',
+        c: 'Cognitive load',
+        e: 'Runtime speed',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'An inconsistency between a name, its documentation and what the code actually does is called a ' +
+            'linguistic antipattern. Measured with brain imaging and eye tracking, their presence significantly raises a ' +
+            'developer cognitive load. That is physiological measurement rather than opinion, which is what makes it a ' +
+            'firmer basis than most naming advice.'
+    },
+    {
+        setup: 'A survey rates code smells from their descriptions, then shows the same developers real code containing them.',
+        question: 'How do the two ratings compare?',
+        a: 'Both rate high',
+        b: 'Both rate low',
+        c: 'Theory rates higher',
+        e: 'Practice rates higher',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Reading the descriptions, experienced developers called 17 of 23 smells harmful or very harmful. ' +
+            'Shown actual infected classes, they judged only a few of them harmful, and fewer still harmful because of the ' +
+            'smell. The concern is real in the abstract and mostly evaporates on contact with code, which is worth knowing ' +
+            'before you cite a survey about how much developers care.'
+    },
+    {
+        setup: 'You must clean up duplicated code and can start with exact copies or with copies somebody edited slightly.',
+        question: 'Which carries more fault risk?',
+        a: 'Exact copies',
+        b: 'Neither differs',
+        c: 'Edited copies',
+        e: 'Only large copies',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'Near-miss duplicates, where somebody copied and then changed something, are more fault-prone and more ' +
+            'expensive to maintain than exact duplicates. The mechanism is that a change meant to reach every copy quietly ' +
+            'does not. An exact copy at least announces itself to a search.'
+    },
+    {
+        setup: 'A colleague argues copy-and-paste is harmless because both copies were correct when written.',
+        question: 'What share of clone bugs were copied?',
+        a: 'About a tenth',
+        b: 'About a quarter',
+        c: 'About a half',
+        e: 'Almost none',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'About 55 percent of the bugs found in cloned code were replicated through the cloning itself, and up ' +
+            'to 10 percent of clones carry a replicated bug. Both copies being correct at birth is exactly the situation ' +
+            'described: the bug arrives later, in one copy, and rides along to the others.'
+    },
+    {
+        setup: 'Two reviewers disagree about whether a class is a God Class, and a tool disagrees with both.',
+        question: 'How much do evaluators agree?',
+        a: 'Almost always agree',
+        b: 'Usually they agree',
+        c: 'Fairly or poorly',
+        e: 'Only the tools',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Measured with a standard inter-rater statistic, agreement on God Class and Feature Envy is fair or ' +
+            'poor, between people and between tools alike. Keep that in mind whenever a study reports that smelly classes ' +
+            'behave differently: somebody, or some tool, applied the label, and a peer would have labelled it differently.'
+    },
+    {
+        setup: 'A teammate says any refactoring leaves the code cleaner than it found it.',
+        question: 'How often did one add a smell?',
+        a: 'Almost never',
+        b: 'About one in ten',
+        c: 'About one in three',
+        e: 'About one in two',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Across 16,566 refactorings in 23 projects, 9.7 percent removed a code smell and 33.3 percent ' +
+            'introduced one. More than 95 percent of the smells introduced that way were never removed afterwards. ' +
+            'Refactoring is a tool rather than a direction, and around 30 percent of Move Method and Pull Up Method ' +
+            'refactorings induced a God Class.'
+    },
+    {
+        setup: 'A smell disappears from a file between two releases and nobody recorded a refactoring.',
+        question: 'How common is that?',
+        a: 'It is rare',
+        b: 'About one third',
+        c: 'About four fifths',
+        e: 'About one half',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Code Smells'],
+        explanation: 'Roughly 82 percent of removed code smells are dangling: they vanish with no matching refactoring ' +
+            'technique, usually because the surrounding code was rewritten or deleted for unrelated reasons. Extract method ' +
+            'is the technique that actually fixes the most smell types, and design smells outlive implementation smells.'
+    },
+    {
+        setup: 'A manager asks whether the modules with the worst static-analysis scores actually cost more to own.',
+        question: 'What did measurement find?',
+        a: 'No relationship',
+        b: 'Cheaper to fix',
+        c: 'More bug fixing',
+        e: 'Only slower builds',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'Modules carrying more technical debt showed both a higher frequency of corrective maintenance and a ' +
+            'higher effort per fix. The cornerstone assumption of the debt metaphor holds here: the interest is real and it ' +
+            'is paid in bug fixing rather than in some abstract quality score.'
+    },
+    {
+        setup: 'A study plans to count how much refactoring a team does by searching commit messages for the word.',
+        question: 'What will that count do?',
+        a: 'Overcount badly',
+        b: 'Be about right',
+        c: 'Undercount badly',
+        e: 'Count only tools',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Programmers frequently do not mention refactoring in commit logs, so identifying it from commit ' +
+            'messages undercounts it. Data covering 13,000 developers and 240,000 tool-assisted refactorings established ' +
+            'this, and it invalidates the method of several earlier studies. What did survive that check is that developers ' +
+            'do mix refactoring in with other changes.'
+    },
+    {
+        setup: 'A design review argues about whether to fix coupling first or cohesion first.',
+        question: 'What did the experiment find?',
+        a: 'Coupling dominates',
+        b: 'Cohesion dominates',
+        c: 'Only together',
+        e: 'Neither matters',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'In a controlled experiment with professional engineers, neither coupling nor cohesion had a main ' +
+            'effect on maintenance effort by itself. What was statistically significant was the interaction between them. ' +
+            'Treating them as two independent dials to turn is the specific mistake this result rules out.'
+    },
+    {
+        setup: 'Your team wants a linter rule for comment quality and asks what it should measure.',
+        question: 'What does the research measure?',
+        a: 'Comment length',
+        b: 'Reading grade',
+        c: 'Code agreement',
+        e: 'Comment count',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Comments'],
+        explanation: 'A decade of comment-quality research settles on very few of the twenty-one quality attributes people ' +
+            'have proposed, and the one it keeps returning to is whether a comment still agrees with the code beside it. ' +
+            'Most assessment is manual or heuristic and nearly all of it is on Java, so there is no agreed definition to ' +
+            'encode in a rule.'
+    },
+    {
+        setup: 'You ask fifty practitioners how they decide whether a snippet of code is any good.',
+        question: 'What do they name most?',
+        a: 'Test coverage',
+        b: 'Design patterns',
+        c: 'Its readability',
+        e: 'Line count',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Defining Quality'],
+        explanation: 'Practitioners judged snippet quality mainly on functionality, readability, efficiency, security and ' +
+            'reliability, and that list differs from the dimensions researchers use. The paper concludes that a quality ' +
+            'model has to be adapted to its domain rather than applied as one size everywhere.'
+    },
+    {
+        setup: 'A developer estimates they spend about half their day writing and running tests.',
+        question: 'What did measurement show?',
+        a: 'About half',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        e: 'Almost none',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Testing'],
+        explanation: 'Monitoring 2,443 engineers over two and a half years found they spend about a quarter of their time ' +
+            'on testing while believing it is half. Half the developers did not test in the IDE at all, most sessions ended ' +
+            'with no test run, and test-driven development was not widely practised. The study only sees the IDE, so ' +
+            'testing elsewhere is invisible to it.'
+    },
+    {
+        setup: 'Two developers hold opposite strong opinions about what causes defects on your project.',
+        question: 'Where do such beliefs come from?',
+        a: 'Research findings',
+        b: 'Team standards',
+        c: 'Personal experience',
+        e: 'Tool defaults',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Belief and Evidence'],
+        explanation: 'Developers hold strong prior beliefs about what affects quality, and those beliefs form primarily ' +
+            'from personal experience rather than from empirical findings. They vary by project and do not necessarily ' +
+            'match the evidence in the very project the developer is working on. That gap is the reason this quiz exists.'
+    },
+    {
+        setup: 'You are told that code review is mostly about catching defects before release.',
+        question: 'What are most comments about?',
+        a: 'Defects',
+        b: 'Style rules',
+        c: 'Understandability',
+        e: 'Performance',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'Over 42 percent of review comments in a large study of Java projects concerned code ' +
+            'understandability, and 83.9 percent of those suggestions were accepted with fewer than 1 percent later ' +
+            'reverted. Four well-known linters flagged under 30 percent of the issues raised, so this is work that review ' +
+            'does and tooling does not.'
     }
 ];
 exports.default = codeReviewerQuestions;

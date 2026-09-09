@@ -66,19 +66,19 @@ describe('the Code Quality bank', () => {
  * rather than left to the picker, because QUIZ-158 would hide the breakage by
  * offering the category as unpickable instead of failing.
  *
- * **The no-empty-cell rule is deliberately absent from this file.** Three of the
- * twenty cells are empty after QUIZ-210: Readability & Comprehension and
- * Structural Flaws & Design Rules have no principal-tier question, and
- * Refactoring & Legacy Change has no entry-tier one. QUIZ-218 fills them and
- * ships the rule in the same diff. A guard ships before the growth when it is
- * already true, and inside the change when it is not. QUIZ-166 sprang that trap
- * on E16 and cost four re-sliced tickets.
+ * **QUIZ-218 added the no-empty-cell rule below**, in the same diff as the
+ * questions that make it pass. It was deliberately left out of QUIZ-211,
+ * because three of the twenty cells were empty then and a guard filed ahead of
+ * the change would have left the suite red for several sittings. A guard ships
+ * before the growth when it is already true, and inside the change when it is
+ * not. QUIZ-166 sprang that trap on E16 and cost four re-sliced tickets.
  */
 describe('the floor under each Code Quality category', () => {
     // Ratcheted by each round of E19 to what that round achieved, so the depth
-    // bought cannot be quietly spent later. QUIZ-210 left the thinnest category,
-    // Readability & Comprehension, holding four.
-    const QUESTIONS_PER_CATEGORY = 4;
+    // bought cannot be quietly spent later. QUIZ-211 filed it at 4, which was
+    // the whole of Readability & Comprehension; QUIZ-218 took the thinnest
+    // category to 19.
+    const QUESTIONS_PER_CATEGORY = 19;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -89,6 +89,21 @@ describe('the floor under each Code Quality category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        const missing = CODE_QUALITY_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 
