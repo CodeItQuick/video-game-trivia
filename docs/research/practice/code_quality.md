@@ -2,8 +2,8 @@
 
 - **Area:** `code_quality`
 - **Banks:** `domain/src/code_quality_questions/{code_reviewer,clean_coder,software_craftsperson,principal_engineer}.ts`
-- **Maturity:** L3
-- **Passes:** 6
+- **Maturity:** L4
+- **Passes:** 7
 - **Last researched:** 2026-09-09
 
 ## Claims ledger
@@ -159,6 +159,7 @@ false. It now asks what a quoted migration statistic rests on, keying `-43` with
 | 4 | 2026-09-09 | L3 | 2 | Folklore harvest. 13 claims added, 9 of them keyable, 4 folklore, 14 sources |
 | 5 | 2026-09-09 | L3 | 6 | Aimed at the three thin categories. 18 claims added, 16 keyable, 2 contested, 25 sources |
 | 6 | 2026-09-09 | L3 | 2 | Structural Flaws only, the last category short of the gate. 7 claims added, 6 keyable, 1 contested, 9 sources |
+| 7 | 2026-09-09 | L4 | 0 | Mapping pass. Every keyed reference checked against the category its question now carries. No queries, no claims added |
 
 ### Queries already run
 

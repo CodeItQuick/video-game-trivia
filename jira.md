@@ -10281,8 +10281,28 @@ records which rung was taken and why.
 ---
 
 ### QUIZ-217 · Map the code quality ledger to the bank at L4
-**Type:** Feature | **Priority:** P1 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-216
+
+**Shipped:** 2026-09-09. The ledger reads L4, seven passes, 111 claims. No
+queries were run and no claims were added, which is what a mapping pass is.
+
+**Every keyed reference was checked against the category its question now
+carries**, question by question across all four tier files. All 37 match: no
+question keys a claim from a different subject. The retag in QUIZ-210 and the
+references from QUIZ-067 agree without a single correction, which is the outcome
+this pass exists to confirm rather than to assume.
+
+**55 warnings, and every one is a claim with no question yet.** That is the
+correct state for a depth epic at this point and not a defect. Those 55 keyable
+claims are the supply the five authoring rounds spend. A depth epic that reached
+L4 with no unkeyed claims would have nothing to write against.
+
+**Citations needed no enabling.** `code_quality` has been in `ENABLED_AREAS`
+since before this epic, so the generator resolves all 37 references and writes
+1,309 citations across the repo.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10622,7 +10642,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | No        |
+| QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | Yes       |
 | QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | No        |
