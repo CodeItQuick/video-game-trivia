@@ -629,6 +629,248 @@ const codeReviewerQuestions = [
             'with the actual evidence in that project. Developers form them primarily from personal experience rather ' +
             'than from research findings. Carrying a belief between teams is carrying a sample of one, taken somewhere ' +
             'else.'
+    },
+    {
+        setup: 'Before 2023, somebody asks for the experimental evidence that indentation helps.',
+        question: 'What was there to cite?',
+        a: 'Dozens of trials',
+        b: 'A large meta-analysis',
+        c: 'Almost nothing at all',
+        e: 'A single null result',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Indentation'],
+        explanation: 'Up to 2022 the authors of the later trials were aware of only one experiment showing an effect of ' +
+            'indentation and reporting an effect size, and even there the effect was weak. The strong result arrived in ' +
+            '2023 and was then replicated on generated code and on JSON. A practice can be universal and unevidenced for ' +
+            'decades.'
+    },
+    {
+        setup: 'You want to know how much of code formatting has actually been studied.',
+        question: 'How many elements?',
+        a: 'Around three',
+        b: 'Around fifty',
+        c: 'Around thirteen',
+        e: 'Over one hundred',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Formatting'],
+        explanation: 'A systematic review identified 13 formatting elements and 33 levels of those elements across 15 ' +
+            'human-centric studies, covering formatting styles, spacing, block delimiters, long or complex lines, and ' +
+            'word boundary styles. That is the whole evidence base for a subject every team argues about.'
+    },
+    {
+        setup: 'You want a number for what full-word names buy in defect finding.',
+        question: 'How much faster is it?',
+        a: 'About half again',
+        b: 'About twice',
+        c: 'About a fifth',
+        e: 'About tenfold',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Professional C# developers located defects about 19 percent faster with word identifiers than with ' +
+            'meaningless single letters or abbreviations, and there was no measurable difference between letters and ' +
+            'abbreviations. It is a real effect and a modest one, which is worth saying out loud in a naming argument.'
+    },
+    {
+        setup: 'You watch how readers approach a function that carries a leading comment.',
+        question: 'What do they read first?',
+        a: 'The comment',
+        b: 'The signature',
+        c: 'The code',
+        e: 'The call sites',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Participants predominantly adhered to a code-first strategy, reading the code and consulting the ' +
+            'comments rather than the reverse, even though comments took up to 23 percent of their fixations and made ' +
+            'reading more linear. Writing a comment as though it will be read first is writing for a reader who does not ' +
+            'exist.'
+    },
+    {
+        setup: 'You want to know which smell types you will meet most often in a codebase.',
+        question: 'Which are most widespread?',
+        a: 'Inheritance related smells',
+        b: 'Naming related smells',
+        c: 'Long complex code',
+        e: 'Data related smells',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Across 395 releases of 30 projects and 17,350 manually validated instances, smells characterised by ' +
+            'long or complex code were both the most diffused and the most strongly linked to faults. Other smell types ' +
+            'showed weak or opposite effects on different quality attributes, so the common ones are also the ones worth ' +
+            'acting on.'
+    },
+    {
+        setup: 'The common view is that smells creep into a file as it is maintained over the years.',
+        question: 'What did mining find?',
+        a: 'It creeps in slowly',
+        b: 'It arrives at review',
+        c: 'It arrives at birth',
+        e: 'It arrives at release',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'A large mining study found most code smells are introduced when the affected file is first ' +
+            'committed, which directly contradicts the common belief that they accumulate through evolutionary ' +
+            'maintenance. Smell prevention belongs at the moment a file is written rather than in a periodic cleanup.'
+    },
+    {
+        setup: 'Somebody edits one of four near-identical blocks and forgets about the others.',
+        question: 'What kind of clone is that?',
+        a: 'A Type 1 clone',
+        b: 'Not a clone at all',
+        c: 'A near-miss clone',
+        e: 'A generated clone',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'A copy that has been edited is a Type 2 or Type 3 clone, and those are more fault-prone and more ' +
+            'expensive to maintain than exact Type 1 copies. The edit is what created the divergence, and it is also what ' +
+            'makes the group harder to find with a search for identical text.'
+    },
+    {
+        setup: 'Experienced developers rate 23 code smells from their descriptions alone.',
+        question: 'How many alarmed them?',
+        a: 'About five',
+        b: 'About ten',
+        c: 'About seventeen',
+        e: 'All twenty-three',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Developers considered 17 of the 23 smells harmful or very harmful when reading their descriptions. ' +
+            'Shown real code containing the same smells, only a few of the infected classes were judged harmful, and ' +
+            'fewer still harmful because of the smell. Concern in the abstract is not concern in the code.'
+    },
+    {
+        setup: 'A refactoring scenario improves an internal metric and you check the external effect.',
+        question: 'What can happen there?',
+        a: 'It always improves',
+        b: 'It stays neutral',
+        c: 'It can worsen',
+        e: 'It cannot be seen',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Individual refactoring scenarios have opposite effects on different internal and external quality ' +
+            'attributes, according to a systematic review plus independent empirical work. An internal metric moving the ' +
+            'right way is not evidence that anything a user or a maintainer experiences moved with it.'
+    },
+    {
+        setup: 'You are writing the business case for modernising a legacy system.',
+        question: 'What drives most programmes?',
+        a: 'Security and compliance',
+        b: 'Vendor support deadlines',
+        c: 'Cost and scalability',
+        e: 'Developer preference alone',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'A rapid review of 126 studies found the most common driving forces are reducing operational costs, ' +
+            'improving performance and scalability, and reducing complexity, out of fourteen identified in total. Those ' +
+            'are the reasons that appear in the literature, and they are a reasonable place to start a business case.'
+    },
+    {
+        setup: 'A refactoring introduces a new smell and nobody notices at the time.',
+        question: 'What usually happens next?',
+        a: 'It is fixed quickly',
+        b: 'It is fixed eventually',
+        c: 'It stays forever',
+        e: 'It is reverted',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
+        explanation: 'More than 95 percent of the smells introduced by refactoring were never removed in successive ' +
+            'commits, so refactoring tends to introduce long-living smells rather than eliminate existing ones. A smell ' +
+            'created by a cleanup is as permanent as any other, and it arrives with a commit message saying the code got ' +
+            'better.'
+    },
+    {
+        setup: 'You need to find which modules will need the most bug fixing next quarter.',
+        question: 'What discriminates them?',
+        a: 'Their age',
+        b: 'Their author count',
+        c: 'Their debt amount',
+        e: 'Their test count',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'In ten open-source PHP projects the amount of accumulated technical debt discriminated the modules ' +
+            'in need of heavy corrective maintenance, and it related positively both to how often fixes were needed and ' +
+            'to how much effort each took. Debt measured by static analysis has real forecasting value here.'
+    },
+    {
+        setup: 'You track smell count over time within a single service.',
+        question: 'Is that use valid?',
+        a: 'Never valid',
+        b: 'Valid across systems',
+        c: 'Valid within one',
+        e: 'Valid only for Java',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Code Smells'],
+        explanation: 'Smell counts are confounded by system size, which makes them unsuitable for comparing ' +
+            'maintainability across systems of differing size. Within one system, where size changes slowly and the ' +
+            'detector is fixed, a trend still carries information. The failure is in the comparison rather than in the ' +
+            'count.'
+    },
+    {
+        setup: 'Somebody dismisses a metric finding on the grounds that it rests on one study.',
+        question: 'What is behind this one?',
+        a: 'A single case study',
+        b: 'Two experiments',
+        c: 'Ninety-nine studies',
+        e: 'Expert consensus',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'The finding that complexity, cohesion, size and coupling measures link better to reliability and ' +
+            'maintainability than inheritance measures do was confirmed by vote-counting across 99 primary studies. ' +
+            'Inheritance measures may be context-dependent rather than useless, which is a different claim from being ' +
+            'disproven.'
+    },
+    {
+        setup: 'A study predicts understandability from structure and reports about thirty percent error.',
+        question: 'Who performed the tasks?',
+        a: 'Automated analysis agents',
+        b: 'Senior professional developers',
+        c: 'Students on real code',
+        e: 'Nobody, it was modelled',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Understandability'],
+        explanation: 'The study used students carrying out real maintenance tasks, and structural measures alone reached ' +
+            'an average prediction error around 30 percent. The population is a limit worth naming: a measure that ' +
+            'struggles to predict for students may do better or worse for professionals, and nobody has checked.'
+    },
+    {
+        setup: 'You instrument what professional developers actually do across all their applications.',
+        question: 'What takes most of the time?',
+        a: 'Writing new code',
+        b: 'Running the tests',
+        c: 'Understanding code',
+        e: 'Attending meetings',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Comprehension Time'],
+        explanation: 'A field study of 78 professionals across seven projects and 3,148 working hours found about 58 ' +
+            'percent of time spent on program comprehension activities, including reading documentation in a browser ' +
+            'rather than only working in the IDE. Senior developers spent a significantly smaller share of their time on ' +
+            'it than juniors did.'
+    },
+    {
+        setup: 'Somebody says the code review outcome finding is just a Microsoft result.',
+        question: 'Where else was it found?',
+        a: 'Only in academia',
+        b: 'Only in one company',
+        c: 'In open source',
+        e: 'Nowhere else yet',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The finding that review outcomes are dominated by knowledge transfer, team awareness and the ' +
+            'generation of alternative solutions is replicated across Microsoft and open source, by survey and by ' +
+            'observation. Two settings and two methods is a stronger base than most results in this area have.'
+    },
+    {
+        setup: 'You want to apply the pair programming meta-analysis to a six-month project.',
+        question: 'What bounds that transfer?',
+        a: 'The team sizes',
+        b: 'The languages used',
+        c: 'The task lengths',
+        e: 'The tooling used',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The meta-analysis rests mostly on short experimental tasks, so applying its effect sizes to a long ' +
+            'project extrapolates well past what was measured. The separate industrial case study found pair programming ' +
+            'did not consistently deliver those benefits in real projects, which is the shape you would expect if the ' +
+            'transfer is imperfect.'
     }
 ];
 

@@ -631,6 +631,251 @@ const principalEngineerQuestions = [
         explanation: 'The replication extended the survey and suggested participants perceptions were based not on their ' +
             'opinions about complexity or their preferences among techniques, but on how well they thought they had ' +
             'applied each one. Feeling competent at a technique is being mistaken for the technique working.'
+    },
+    {
+        setup: 'Flattened code is read faster and you check what else the readers reported.',
+        question: 'What else rose?',
+        a: 'Their accuracy',
+        b: 'Their fatigue',
+        c: 'Their confidence',
+        e: 'Their reading time',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Nesting'],
+        explanation: 'Minimising nesting reduced reading time and raised reader confidence in their own understanding, ' +
+            'while the accuracy gain in finding bugs was not statistically significant. Faster and more sure is a real ' +
+            'result. Feeling sure and being right came apart in the measurement, which is the part worth remembering.'
+    },
+    {
+        setup: 'You compare what comment conventions specify against what developers argue about online.',
+        question: 'What did that comparison show?',
+        a: 'Guides cover it all',
+        b: 'Developers ignore guides',
+        c: 'Guides leave gaps',
+        e: 'The concerns match',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Considering the kinds of information developers embed in comments and the concerns they raise on ' +
+            'online platforms, existing comment conventions are not specified clearly enough and do not adequately cover ' +
+            'important concerns. That mismatch between practice and style guides is offered as focal points for better ' +
+            'comment quality tooling.'
+    },
+    {
+        setup: 'The indentation trials show a strong effect across the whole sample.',
+        question: 'Did it hold per person?',
+        a: 'Yes, for everyone',
+        b: 'Yes, for the seniors',
+        c: 'No, for a subset',
+        e: 'It was never checked',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Indentation'],
+        explanation: 'The effect held for the whole sample and could only be shown for a subset of individual ' +
+            'participants, and the follow-up on JSON similarly found the indentation effect varies between participants. ' +
+            'A strong average effect with individual variation is not the same thing as a rule that binds every reader.'
+    },
+    {
+        setup: 'You want to know how finely formatting research has actually been sliced.',
+        question: 'How many levels are studied?',
+        a: 'About five',
+        b: 'About thirteen',
+        c: 'About thirty-three',
+        e: 'Over five hundred',
+        mmr: 2000,
+        tags: ['Readability & Comprehension', 'Formatting'],
+        explanation: 'The review identified 13 formatting elements and 33 levels of those elements, such as two-space ' +
+            'indentation as one level of the indentation element. Some levels were statistically better than their ' +
+            'alternatives, such as appropriate indentation with blocks, and others such as overall formatting layout were ' +
+            'not.'
+    },
+    {
+        setup: 'The claim that smell impact is uneven needs more than a single source.',
+        question: 'What supports it?',
+        a: 'One case study',
+        b: 'Expert opinion',
+        c: 'Review and study',
+        e: 'A single survey',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The finding holds across a large empirical investigation covering 395 releases of 30 projects and a ' +
+            'systematic review. Smells built from long or complex code are the most diffused and most fault-linked, while ' +
+            'other types show weak or opposite effects on different attributes. Two evidence types agreeing is why this ' +
+            'one grades strong.'
+    },
+    {
+        setup: 'A clone group changes type as the system evolves around it.',
+        question: 'What does that do to risk?',
+        a: 'Lowers it',
+        b: 'Leaves it flat',
+        c: 'Raises it',
+        e: 'Removes the clone',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'Mutation of a clone group into Type 2 or Type 3 increases the risk of faults, and increasing the ' +
+            'physical distance between the code segments in a group raises it further. Clone genealogies show both ' +
+            'mutation and migration happening frequently, so a clone population is not static enough to assess once.'
+    },
+    {
+        setup: 'The God Class normalisation result covered a second smell as well.',
+        question: 'Which one was that?',
+        a: 'Feature envy',
+        b: 'Data class',
+        c: 'Brain class',
+        e: 'Long method',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The study analysed God Classes and Brain Classes across seven to ten years of three open-source ' +
+            'systems. Both were changed more frequently and contained more defects in absolute terms, and both were less ' +
+            'change-prone and less defect-prone once normalised for size. The conclusion drawn is that their presence is ' +
+            'not necessarily harmful.'
+    },
+    {
+        setup: 'You replace human smell reviewers with two detection tools to remove the subjectivity.',
+        question: 'What happens to agreement?',
+        a: 'It becomes perfect',
+        b: 'It rises sharply',
+        c: 'It stays poor',
+        e: 'It cannot be measured',
+        mmr: 2000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The concordance analysis compared people with people, tools with tools, and people with tools, and ' +
+            'found no agreement in general on God Class and Feature Envy, with fair or poor agreement wherever any ' +
+            'appeared. Swapping humans for tools does not remove the subjectivity, because the tools encode somebody ' +
+            'judgement too.'
+    },
+    {
+        setup: 'You name the specific refactoring most associated with induced faults.',
+        question: 'Which one is named?',
+        a: 'Extract local variable',
+        b: 'Rename a method',
+        c: 'Pull up method',
+        e: 'Inline a method',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
+        explanation: 'Pull up method is the example the mining study names for hierarchy-involving refactorings that ' +
+            'induce faults frequently, while other kinds rarely do. A separate longitudinal study found around 30 percent ' +
+            'of Move Method and Pull Up Method refactorings induced a God Class. The hierarchy is where refactoring risk ' +
+            'concentrates.'
+    },
+    {
+        setup: 'A rapid review of software modernization reports its screening funnel.',
+        question: 'How many were screened?',
+        a: 'About one hundred',
+        b: 'About five hundred',
+        c: 'Over three thousand',
+        e: 'Exactly one hundred',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'The review identified 3,460 potential studies across five digital libraries and narrowed them to a ' +
+            'final set of 126. From those it drew eight modernization strategies, fourteen driving forces, and three main ' +
+            'challenges: tooling support, a defined process, and better evaluation metrics.'
+    },
+    {
+        setup: 'The study on refactoring and smells has to bound which refactorings it covers.',
+        question: 'How many types?',
+        a: 'Three types',
+        b: 'Fifty types',
+        c: 'Ten types',
+        e: 'Every known type',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'The longitudinal study analysed 16,566 refactorings distributed across ten different types, over the ' +
+            'version histories of 23 projects, against 13 types of code smell. Within that scope, 9.7 percent of ' +
+            'refactorings removed a smell and 33.3 percent introduced one.'
+    },
+    {
+        setup: 'Architectural debts are located and their maintenance cost tracked across releases.',
+        question: 'How much cost do they carry?',
+        a: 'Under a tenth',
+        b: 'About a third',
+        c: 'Nearly all of it',
+        e: 'None at all measurable',
+        mmr: 2000,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'The approach identified architectural debts that persistently incurred up to 95 percent of ' +
+            'maintenance costs in most of the eighteen projects studied. Aggregating related debts into compound debts ' +
+            'let architects focus on a small number of them, containing relatively few files, that account for a large ' +
+            'portion of the total.'
+    },
+    {
+        setup: 'Inheritance measures add little to fault prediction once class size is controlled.',
+        question: 'What follows from that?',
+        a: 'They are useless',
+        b: 'They should be banned',
+        c: 'They may be contextual',
+        e: 'They predict best',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'The vote-counting result says inheritance measures should not be overlooked during quality ' +
+            'assessment, because their link to reliability and maintainability could be context-dependent rather than ' +
+            'absent. Adding little on average across 99 studies is compatible with mattering a great deal in one ' +
+            'particular system.'
+    },
+    {
+        setup: 'Individual internal quality measures each predict class maintainability only weakly.',
+        question: 'What improves the prediction?',
+        a: 'A longer history',
+        b: 'A larger sample',
+        c: 'Combining the measures',
+        e: 'Nothing improves it',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'The abilities of individual internal quality measures to predict class maintainability improved when ' +
+            'they were combined in optimised multivariate models. Classes with higher cohesion and lower size and ' +
+            'coupling were more likely to be easily modified. The practical use offered is locating low-maintainability ' +
+            'classes to test and document more carefully.'
+    },
+    {
+        setup: 'A study controls for size to see whether its metrics carry independent information.',
+        question: 'How was that done?',
+        a: 'By excluding large files',
+        b: 'By sampling evenly',
+        c: 'By linear transformation',
+        e: 'By manual review',
+        mmr: 2000,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'Two methods for controlling for size were considered, both by linear transformations, and metrics ' +
+            'controlled that way tended to lose their predictive capabilities entirely. The authors reached this after ' +
+            'failing in a quest to find a metric that was both valid and free of the size confound.'
+    },
+    {
+        setup: 'The test-driven development effect size is challenged as coming from one analysis.',
+        question: 'What else supports it?',
+        a: 'Two more meta-analyses',
+        b: 'A single replication',
+        c: 'Two systematic reviews',
+        e: 'Practitioner surveys',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'The finding rests on a meta-analysis plus two independent systematic reviews. Together they support ' +
+            'a small positive effect on external quality with little to no effect on productivity, both the quality gain ' +
+            'and the productivity cost being larger in industry than in academia. Three independent syntheses is ' +
+            'unusually firm ground here.'
+    },
+    {
+        setup: 'The result that the task dominates development approach names its subjects.',
+        question: 'Who took part?',
+        a: 'Only the students',
+        b: 'Only the professionals',
+        c: 'Both of those',
+        e: 'Only the researchers',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'The experiment family used both student and professional subjects and found the task being ' +
+            'developed determined external quality more than the development approach did. Having both populations ' +
+            'matters here: a task effect appearing only among students would be much easier to dismiss as inexperience.'
+    },
+    {
+        setup: 'The field study on how developers really test has to rule out a tooling artefact.',
+        question: 'How did it do that?',
+        a: 'By using one IDE',
+        b: 'By surveying afterwards',
+        c: 'By using four IDEs',
+        e: 'By ignoring tooling',
+        mmr: 2000,
+        tags: ['Working Practices & Their Effect', 'Testing'],
+        explanation: 'The study monitored 2,443 engineers across four integrated development environments and two ' +
+            'languages, Java and C#, and reported that the findings largely generalised across them. Half the developers ' +
+            'did not test in the IDE, most sessions ended with no test run, and test-driven development was not widely ' +
+            'practised.'
     }
 ];
 

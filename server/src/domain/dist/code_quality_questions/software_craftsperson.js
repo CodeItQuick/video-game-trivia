@@ -636,6 +636,246 @@ const softwareCraftspersonQuestions = [
         explanation: 'Test-first and iterative test-last produce indistinguishable external quality once cycle ' +
             'granularity is held constant. That is the natural companion to the finding that granularity is what carries ' +
             'the benefit, and it rests on the same evidence base, which is one research group.'
+    },
+    {
+        setup: 'A naming experiment gives each developer all three naming styles rather than one.',
+        question: 'What does that design control?',
+        a: 'The code language',
+        b: 'The defect types',
+        c: 'The individual differences',
+        e: 'The time of day',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'A within-subjects design has each participant work with every treatment, so differences in ' +
+            'individual skill cannot be confounded with the treatment itself. Seventy-two professional C# developers each ' +
+            'saw single letters, abbreviations and words, and found defects about a fifth faster with words.'
+    },
+    {
+        setup: 'A model is built specifically to detect readability improvements inside commits.',
+        question: 'How well does it do?',
+        a: 'Near perfect recall',
+        b: 'Below random chance',
+        c: 'Around eighty precision',
+        e: 'It cannot be measured',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Readability Models'],
+        explanation: 'The commit-level model reached an average precision around 79 percent and recall around 67 percent ' +
+            'on an unseen test set, outperforming state-of-the-art snippet models by at least 23 percent in precision. ' +
+            'The task those older models fail at is not readability itself but incremental improvement.'
+    },
+    {
+        setup: 'You want the catalogue of readability improvements to generalise beyond one team.',
+        question: 'How many repositories?',
+        a: 'Around ten of them',
+        b: 'Around thirty of them',
+        c: 'Over one hundred',
+        e: 'Just a single one',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Static Analysis'],
+        explanation: 'The 370 improvements came from 284 merged pull requests across 109 GitHub repositories, producing 26 ' +
+            'distinct improvement types. A leading static analyser detected 26 of the 370. The breadth is what makes the ' +
+            'gap between tooling and practice worth taking seriously.'
+    },
+    {
+        setup: 'Interviews about code quality are run with students, teachers and professionals.',
+        question: 'How wide was the sample?',
+        a: 'One company only',
+        b: 'One university only',
+        c: 'Two continents',
+        e: 'One team only',
+        mmr: 1000,
+        tags: ['Readability & Comprehension', 'Defining Quality'],
+        explanation: 'Thirty-four participants from Europe and the United States were asked to bring code examples they ' +
+            'considered good and bad. Readability and structure were named most often as defining properties, with ' +
+            'comprehensibility as the target, and the properties named most were the ones lacking clear definitions.'
+    },
+    {
+        setup: 'The finding on smell interactions comes from one kind of system.',
+        question: 'What kind was it?',
+        a: 'Open source only',
+        b: 'Student projects',
+        c: 'An industrial setting',
+        e: 'Synthetic benchmarks',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The result that interactions between co-located and coupled smells degrade maintainability beyond ' +
+            'the individual smells comes from a single study in an industrial setting. One setting is a real limit. It is ' +
+            'also the setting the finding most needs to hold in, which is worth weighing both ways.'
+    },
+    {
+        setup: 'You must pick which clone fragments to refactor from a very long list.',
+        question: 'Which shape carries most risk?',
+        a: 'Short simple blocks',
+        b: 'Comment-heavy blocks',
+        c: 'Calls and conditionals',
+        e: 'Generated blocks',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'Clone fragments containing method calls and if-conditions should be considered for refactoring with ' +
+            'high priority, because they have a high possibility of containing replicated bugs. Around 55 percent of the ' +
+            'bugs experienced by clones were replicated through cloning, so targeting those shapes targets the mechanism.'
+    },
+    {
+        setup: 'The testability smell result needs to rule out being a small-sample artefact.',
+        question: 'How large was the study?',
+        a: 'Four repositories only',
+        b: 'Forty repositories only',
+        c: 'Over a thousand',
+        e: 'Two repositories only',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Testability'],
+        explanation: 'The study covered 1,115 Java repositories containing approximately 46 million lines of code. At that ' +
+            'size, the absence of correlation between testability smells and test smells, suite size or bugs is not a ' +
+            'statistical power problem. It contradicts the developers surveyed about the same catalogue.'
+    },
+    {
+        setup: 'A history-based smell detector reports instances your static analysis missed.',
+        question: 'Who confirmed they were real?',
+        a: 'Only the authors',
+        b: 'An automated oracle',
+        c: 'Project developers',
+        e: 'Nobody confirmed them',
+        mmr: 1000,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Twelve developers of four open-source projects recognised more than 75 percent of the smell ' +
+            'instances identified by the history-based approach as actual design or implementation problems. Getting the ' +
+            'people who own the code to agree is a stronger validation than agreement with another detector.'
+    },
+    {
+        setup: 'The finding about refactoring cost and multi-dimensional benefit has one setting.',
+        question: 'Where was it measured?',
+        a: 'Across open source',
+        b: 'Across many firms',
+        c: 'At one company',
+        e: 'In a laboratory',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Cost'],
+        explanation: 'The study was carried out at Microsoft only. Developers there reported refactoring as carrying ' +
+            'substantial cost and risk, and the measured benefit was reduced inter-module dependencies and complexity ' +
+            'alongside increased size. A single large company is a real limit on how far the numbers travel.'
+    },
+    {
+        setup: 'A systematic mapping on microservice modernization adds a second method.',
+        question: 'What was that method?',
+        a: 'A controlled trial',
+        b: 'A simulation study',
+        c: 'Practitioner evaluation',
+        e: 'A tool benchmark',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'The mixed-method investigation combined a systematic mapping of 43 studies with an empirical ' +
+            'evaluation by industry practitioners. That is what turns a taxonomy of what researchers proposed into a ' +
+            'statement about what practitioners recognise. The initiatives themselves are still evaluated mostly by the ' +
+            'groups proposing them.'
+    },
+    {
+        setup: 'The figure for how much self-admitted debt charges interest comes from somewhere specific.',
+        question: 'How broad is that base?',
+        a: 'A thousand projects',
+        b: 'Fifty projects',
+        c: 'A single project',
+        e: 'Ten companies',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'The 42 to 44 percent figure comes from a case study on one Apache project, with interest measured ' +
+            'using lines of code and fan-in as proxies. One project and two proxies. The useful part is the shape of the ' +
+            'finding, that a substantial minority of admitted debt charges nothing measurable.'
+    },
+    {
+        setup: 'A mapping study organises technical debt quantification into abstract concepts.',
+        question: 'What are those themes?',
+        a: 'Tools and languages',
+        b: 'Teams and processes',
+        c: 'Cost, benefit, priority',
+        e: 'Design and code',
+        mmr: 1000,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'The 39 approaches were classified against abstract concepts grouped under process and time, cost, ' +
+            'benefit, probability and priority. Debt item, remediation cost, interest and benefit of remediating were the ' +
+            'most discussed, while the benefit of taking debt was poorly examined. The gap is on the benefit side ' +
+            'throughout.'
+    },
+    {
+        setup: 'A comprehensive clone study has to define what stability even means.',
+        question: 'How many measures did it use?',
+        a: 'A single measure',
+        b: 'Three measures',
+        c: 'Eight measures',
+        e: 'Fifty measures',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Duplication'],
+        explanation: 'The study assessed stability with a list of eight metrics, implementing seven existing ' +
+            'methodologies with two detection tools across twelve systems in three languages. Using one framework for all ' +
+            'of them is what allowed the earlier contradictions to be attributed to methodology rather than to the ' +
+            'systems.'
+    },
+    {
+        setup: 'A cohesion review does more than list the measures it found.',
+        question: 'What else did it contribute?',
+        a: 'A detection tool',
+        b: 'A defect dataset',
+        c: 'A shared notation',
+        e: 'A ranking of measures',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'The review provided a standardized terminology and formalism for expressing cohesion measures, so ' +
+            'that measures using it are stated consistently and operationally, then classified the existing measures ' +
+            'against a unified framework. The reason that was needed is the finding: many measures were not defined in ' +
+            'fully operational form.'
+    },
+    {
+        setup: 'A readability model is trained on human judgements and you check how many.',
+        question: 'How many people rated?',
+        a: 'About ten',
+        b: 'About one hundred',
+        c: 'Several thousand',
+        e: 'Nobody, it was synthetic',
+        mmr: 1000,
+        tags: ['Measuring Quality', 'Readability Models'],
+        explanation: 'The readability models were reassessed on more than 600 code snippets manually evaluated by over ' +
+            'five thousand people, and the combined textual and structural model was significantly more accurate than ' +
+            'earlier ones. That volume is why readability models rest on firmer ground than understandability models, ' +
+            'where 121 metrics captured nothing.'
+    },
+    {
+        setup: 'The review coverage and defect density finding names the projects it used.',
+        question: 'What were they?',
+        a: 'Three commercial products',
+        b: 'Three Microsoft teams',
+        c: 'Three open projects',
+        e: 'Three student projects',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The association between review coverage, participation and expertise and post-release defect ' +
+            'density was measured on Qt, VTK and ITK. It is observational, so it does not establish that raising coverage ' +
+            'causes fewer defects, and the design anti-pattern finding rests on the same three projects rather than ' +
+            'extending the base.'
+    },
+    {
+        setup: 'Industrial pair programming did not reproduce the experimental benefits.',
+        question: 'How strong is that result?',
+        a: 'A large controlled trial',
+        b: 'A full meta-analysis',
+        c: 'A small case study',
+        e: 'A national practitioner survey',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The finding comes from a multiple case study with a small sample in a single organisation. It is a ' +
+            'caution about transferring meta-analytic effect sizes into a real project rather than a refutation of them. ' +
+            'Both results can hold: the effect is real on short tasks and does not reliably survive the journey.'
+    },
+    {
+        setup: 'You check whether the cognitive bias mapping covers recent work.',
+        question: 'What period does it span?',
+        a: 'The last five years',
+        b: 'The last decade',
+        c: 'Over twenty-five years',
+        e: 'A single year',
+        mmr: 1000,
+        tags: ['Working Practices & Their Effect', 'Cognitive Bias'],
+        explanation: 'The systematic mapping covered articles published between 1990 and 2016, identifying 65 that ' +
+            'investigate 37 cognitive biases. Anything published since sits outside it. The mapping already reported a ' +
+            'scarcity of mitigation research, so the most useful update would be on the mitigation side.'
     }
 ];
 exports.default = softwareCraftspersonQuestions;

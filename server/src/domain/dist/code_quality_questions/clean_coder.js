@@ -630,6 +630,253 @@ const cleanCoderQuestions = [
         explanation: 'The systematic mapping identified 37 biases across 65 articles and found a scarcity of research on ' +
             'mitigation techniques, alongside poor theoretical foundations for understanding and interpreting the biases ' +
             'themselves. Knowing the name of the bias is where the literature currently stops.'
+    },
+    {
+        setup: 'The indentation result came from control flow, and you ask whether it holds elsewhere.',
+        question: 'Where else was it tested?',
+        a: 'On comments only',
+        b: 'On class headers',
+        c: 'On data structures',
+        e: 'Nowhere else yet',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Indentation'],
+        explanation: 'A follow-up study ran the same design on JSON objects with 40 professional developers and found a ' +
+            'strong and large effect there too, with a ratio of means over six. Testing it on generated data rather than ' +
+            'hand-chosen control flow was deliberate, because the earlier result could have come from the examples ' +
+            'chosen.'
+    },
+    {
+        setup: 'Developers rate identifiers above comments and you ask whether comments are useless.',
+        question: 'What did they add?',
+        a: 'Comments never help',
+        b: 'Comments always help',
+        c: 'Sometimes they are needed',
+        e: 'Only tools need them',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'While participants considered proper identifiers more helpful for small programming tasks, they also ' +
+            'emphasised the necessity of comments in certain situations. The finding is about the default rather than ' +
+            'about abolition: reach for the name first, and write the comment when the name genuinely cannot carry it.'
+    },
+    {
+        setup: 'You model how effort falls across the repeated segments of a regular function.',
+        question: 'What shape does it take?',
+        a: 'A linear decline',
+        b: 'A step function',
+        c: 'An exponential decay',
+        e: 'A flat line',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Repetition'],
+        explanation: 'The decay in effort across repeated segments was modelled as exponential: time and effort invested ' +
+            'in the initial segments are much larger than those spent on later ones. The implication drawn is that ' +
+            'syntactic complexity metrics need to become context-sensitive, giving reduced weight to repeated segments by ' +
+            'position.'
+    },
+    {
+        setup: 'A study finds richer code visualisations help, and you look for what to do with that.',
+        question: 'What did it produce?',
+        a: 'A new IDE',
+        b: 'A formal standard',
+        c: 'Tool design advice',
+        e: 'A null result',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Formatting'],
+        explanation: 'The study concluded with practical recommendations for tool designers, having found that richer ' +
+            'presentations reduce the time to answer questions about code features without producing the visual overload ' +
+            'developers expect. Syntax highlighting is the main visual lens developers look through and it had not been ' +
+            'evaluated systematically against richer options.'
+    },
+    {
+        setup: 'Two large studies agree that classes carrying smells are more fault-prone.',
+        question: 'What still qualifies that?',
+        a: 'The sample sizes',
+        b: 'The languages used',
+        c: 'Smell detection tooling',
+        e: 'The release cadence',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'The finding is replicated across two large independent studies, and smell detection is ' +
+            'tool-dependent throughout. What the studies compared was classes a particular detector labelled against ' +
+            'classes it did not. Inter-rater agreement on smells is separately known to be fair or poor, so the label ' +
+            'carries real noise.'
+    },
+    {
+        setup: 'The design guidelines shown to improve maintainability came from a specific source.',
+        question: 'What kind of guidance was it?',
+        a: 'The SOLID principles',
+        b: 'The GoF patterns',
+        c: 'Object-oriented guidelines',
+        e: 'Clean Code rules',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Two controlled experiments, replicating each other, tested Coad and Yourdon object-oriented design ' +
+            'guidelines and found they improved the maintainability of designs. That supports design guidance in general ' +
+            'and those guidelines in particular. It does not transfer to SOLID, to patterns or to Clean Code, each of ' +
+            'which is graded separately.'
+    },
+    {
+        setup: 'You document pattern instances and must choose between a diagram and a comment.',
+        question: 'Which one was tested?',
+        a: 'Only diagrams',
+        b: 'Only comments',
+        c: 'Both were tested',
+        e: 'Neither was tested',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'The family of experiments documented pattern instances graphically with UML class diagrams and ' +
+            'textually as source comments, comparing both against no documentation. Comprehension correctness improved ' +
+            'for participants with adequate experience. A separate pair of experiments found pattern comment lines helped ' +
+            'even where the code was already well commented.'
+    },
+    {
+        setup: 'You want to know which smells actually turn up together in real code.',
+        question: 'How many pairs dominate?',
+        a: 'Almost all pairs',
+        b: 'About ten pairs',
+        c: 'Two main pairs',
+        e: 'No pairs at all',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Investigating eleven releases of three closed-source systems found two types of code smell ' +
+            'co-occurrence that generally tend to appear together, with God Class alongside Long Method and Disperse ' +
+            'Coupling alongside Long Method rated hardest to refactor. Removing co-occurrences reduced complexity while ' +
+            'making cohesion and coupling worse.'
+    },
+    {
+        setup: 'You track maintainability across a long refactoring programme, change by change.',
+        question: 'What do single changes do?',
+        a: 'Always improve it',
+        b: 'Always worsen it',
+        c: 'Sometimes worsen it',
+        e: 'Never move it',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Across an industrial refactoring programme, single refactorings made little difference to ' +
+            'maintainability and sometimes decreased it, while the sustained period significantly improved it. What was ' +
+            'measured was the aggregate rather than any individual change, so a per-commit quality gate would have ' +
+            'blocked work that was collectively worth doing.'
+    },
+    {
+        setup: 'Refactored classes turn out less fault-prone than comparable unrefactored ones.',
+        question: 'What cannot be ruled out?',
+        a: 'Simple measurement error',
+        b: 'A tool bias',
+        c: 'A selection effect',
+        e: 'A reporting bias',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Developers choose what to refactor, so the classes that got attention may have been different ' +
+            'before anybody touched them. The study covers one commercial C# system and states this limit explicitly. The ' +
+            'association between refactoring and lower fault-proneness is real, and the direction of cause is not ' +
+            'established by it.'
+    },
+    {
+        setup: 'A modernization study concludes that organisational factors decide the outcome.',
+        question: 'How wide is its base?',
+        a: 'Hundreds of projects',
+        b: 'Fifty organisations',
+        c: 'Nineteen informants',
+        e: 'Two full surveys',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'The study is qualitative, built from individual and focus group interviews with 19 informants in ' +
+            'public sector agencies, using phenomenology and grounded theory. It produces a guideline rather than a ' +
+            'measured effect. Treat it as a well-grounded caution about what a purely technical programme misses.'
+    },
+    {
+        setup: 'You track how long different kinds of smell survive in a codebase.',
+        question: 'Which kind lasts longer?',
+        a: 'Implementation smells',
+        b: 'They last equally',
+        c: 'Design smells',
+        e: 'Neither survives long',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Code Smells'],
+        explanation: 'Analysis of 212,664 commits across 87 Java projects found design smells typically last longer in ' +
+            'codebases than implementation smells. Most applied refactorings do not remove smells at all, and about 82 ' +
+            'percent of the smells that do disappear go with no matching refactoring technique behind them.'
+    },
+    {
+        setup: 'A study quantifies the business impact of code quality and you check its base.',
+        question: 'What did it measure?',
+        a: 'Ten open projects',
+        b: 'One large product',
+        c: 'Proprietary codebases',
+        e: 'Student projects',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Cost of Low Quality'],
+        explanation: 'The study covered 39 proprietary production codebases, with quality assessed by the authors own ' +
+            'tool. Low-quality code carried substantially more defects, took markedly longer to change, and had far less ' +
+            'predictable issue-resolution times. The direction is consistent with the wider metric literature and the ' +
+            'effect sizes are not replicated.'
+    },
+    {
+        setup: 'Perceived quality is found to lead self-reported productivity at a large company.',
+        question: 'What weakens that result?',
+        a: 'The sample size',
+        b: 'The time window',
+        c: 'Self-report throughout',
+        e: 'The statistical method',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Perceived Quality'],
+        explanation: 'The lagged panel analysis is the strongest directional evidence available on this pairing, and both ' +
+            'the quality measure and the productivity measure are self-reported, at a single company. Perception moving ' +
+            'before perception is a weaker claim than quality moving before output, and it is what was actually measured.'
+    },
+    {
+        setup: 'Your static coupling analysis includes methods that nobody ever calls.',
+        question: 'What does that do?',
+        a: 'Nothing at all',
+        b: 'Understates coupling',
+        c: 'Overstates coupling',
+        e: 'Breaks the parser',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'Static coupling measures are imprecise partly because commercial software commonly contains unused ' +
+            'code, alongside polymorphism and dynamic binding hiding what actually runs. Coupling measured from a running ' +
+            'system indicates change-proneness and complements the static measures. Neither replaces the other, and ' +
+            'knowing which distortion you have matters.'
+    },
+    {
+        setup: 'A study finds review process smells barely correlate with code smells.',
+        question: 'How well cited is it?',
+        a: 'Heavily cited',
+        b: 'Moderately cited',
+        c: 'Thinly cited',
+        e: 'Never cited',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Code Review'],
+        explanation: 'The work is recent and thinly cited, and it measures code smells specifically rather than defects. ' +
+            'Both of those bound how far the null result travels. It is the best available evidence that LGTM reviews, ' +
+            'review buddies, sleeping reviews and large changesets do not track code smell levels, and it is not much ' +
+            'evidence.'
+    },
+    {
+        setup: 'A study takes test-driven development apart to find which part does the work.',
+        question: 'What is that design called?',
+        a: 'A field study',
+        b: 'A survey replication',
+        c: 'A dissection study',
+        e: 'A cohort study',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'One dissection study and one experiment family, from the same research group, found the benefits ' +
+            'attributed to test-driven development come from fine-grained uniform development cycles rather than from the ' +
+            'test-first ordering. Taking a practice apart into its components and testing them separately is how you find ' +
+            'out which part is load-bearing.'
+    },
+    {
+        setup: 'The meta-analysis says pairing helps most on complex tasks, and you ask where that came from.',
+        question: 'What produced the moderator?',
+        a: 'A practitioner survey',
+        b: 'Author judgement',
+        c: 'A large experiment',
+        e: 'A literature review',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The moderator rests on the meta-analysis plus the large controlled experiment underlying it, which ' +
+            'is what lets the claim distinguish complex from simple tasks rather than reporting a single average. On ' +
+            'simple tasks the pair buys speed at the cost of quality, which is the other half of the same moderator.'
     }
 ];
 exports.default = cleanCoderQuestions;
