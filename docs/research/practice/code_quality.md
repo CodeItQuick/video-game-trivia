@@ -3,7 +3,7 @@
 - **Area:** `code_quality`
 - **Banks:** `domain/src/code_quality_questions/{code_reviewer,clean_coder,software_craftsperson,principal_engineer}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-09-09
 
 ## Claims ledger
@@ -83,6 +83,19 @@
 | code_quality-71 | Developers' real readability improvements fall into 26 distinct types, most of them making code more intuitive, more modular and less verbose, and a leading static analyser detected 26 of 370 of them | moderate | 370 improvements from 284 merged pull requests across 109 repositories; one analyser | [108] | — |
 | code_quality-72 | Regular code, which repeats the same basic pattern, is read with sharply decaying effort: initial segments draw far more fixations and later ones are skimmed, so size and control-flow metrics overstate what repetition costs a reader | moderate | Eye tracking, 20 subjects. The decay fits an exponential model | [110] | — |
 | code_quality-73 | Professional developers spend about 58 percent of their working time on program comprehension, and senior developers spend a significantly smaller share of their time on it than juniors | moderate | Field study instrumenting activity across all applications rather than the IDE alone: 78 professionals, seven projects, 3,148 working hours | [111] | — |
+| code_quality-74 | Developers hold strong prior beliefs about what affects quality, form them primarily from personal experience rather than from research findings, and those beliefs do not necessarily match the evidence in the very project they are working on | strong | Replicated across a Microsoft case study and two later studies over 300,000 changes in dozens of open-source projects | [112][113][114] | — |
+| code_quality-75 | Most widely-held software engineering beliefs are only sporadically supported by project data: a large effect appears in one release and vanishes in the next, which is why a developer's belief was true of their previous project and not their current one | moderate | Ten beliefs checked against 300,000 changes; the finding is about volatility of support, not about any one belief | [113] | — |
+| code_quality-76 | Years of programming experience predict code quality and productivity | folklore | [119] analysed ten quasi-experiments in academia and industry and found experience gained in industry has no effect whatsoever on quality or productivity, while academic experience has a small positive one. [114] found no clear support for four of five long-standing beliefs relating experience to quality. Specialised knowledge of the task predicts performance; years do not | [119][114] | — |
+| code_quality-77 | The best programmers are roughly ten times more productive than the worst | folklore | [118] argues the statements behind the tenfold range are misleading and miss numerous important effects, and that some programmers are not inherently exceedingly better than others. This is an argument from the studies rather than a new measurement, which is why it is folklore rather than a contested finding | [118] | — |
+| code_quality-78 | Developers test far less than they believe: half do not test in the IDE at all, most programming sessions end with no test run, test-driven development is not widely practised, and developers estimate they spend half their time testing when the measured share is a quarter | moderate | 2,443 engineers monitored over 2.5 years across four IDEs in Java and C#. It counts IDE activity, so testing outside the IDE is invisible to it | [115] | — |
+| code_quality-79 | Testability smells do not correlate with test smells at class granularity or with test-suite size, and no causal relationship to bugs was found, which contradicts what the developers surveyed about the same catalogue believed | moderate | 1,115 Java repositories and about 46 million lines, all smells tool-detected | [116] | — |
+| code_quality-80 | Practitioners' perceptions of which defect-detection technique is most effective do not match measured effectiveness, and the mismatch is costly in quality | moderate | Controlled experiment plus a replication, with students rather than professionals. The perception appears to track how well participants thought they had applied a technique | [117] | — |
+| code_quality-81 | Programmers frequently do not record refactoring in commit messages, so any study identifying refactoring from commit logs undercounts it; they do intersperse refactoring with other changes, which is the assumption that survives | moderate | Four data sets spanning 13,000 developers, 240,000 tool-assisted refactorings and 3,400 commits. It bounds the method of several other refactoring studies | [120] | — |
+| code_quality-82 | Asked to bring examples of good and bad code, developers name readability and structure most often as the defining properties and comprehensibility as the property they are ultimately after; the properties they rely on most are the ones that lack clear definitions and measures | moderate | 34 semi-structured interviews with professionals, teachers and students in Europe and the US. Extends -35 from what quality is to which properties developers reach for | [121] | — |
+| code_quality-83 | Practitioners judge code quality on functionality, readability, efficiency, security and reliability, which differs from the dimensions researchers use, so a quality model must be adapted to its domain rather than applied as one size | moderate | Two systematic reviews plus 50 practitioner interviews | [122] | — |
+| code_quality-84 | Lines of code added or changed measure the impact of AI-assisted development | folklore | [123] states the measure is neither statistically valid nor meaningfully connected to software quality or delivery speed, and that developers spend roughly 14 percent of their time writing code, so code generation touches a small slice of the job. Weak sourcing: a practitioner-facing article with no citations yet, written from studies it does not fully report. Do not grade higher without corroboration. Complements -29 | [123] | — |
+| code_quality-85 | Cognitive biases are a documented source of software project failure, with 37 biases identified across 65 studies, and research on mitigating them is scarce | moderate | Systematic mapping from 1990 to 2016. It documents which biases have been studied rather than measuring what they cost | [124] | — |
+| code_quality-86 | Claims that a named software engineering method improves quality and productivity are backed by evidence | folklore | [125] shows such claims are rarely if ever backed by hard evidence, and that where real empirical evidence exists the results often run counter to the views of the acknowledged experts. From 1993, so the named methods have changed; the shape of the claim has not, which is what -37, -38 and -63 each show again in their own subject | [125] | — |
 
 ## Uncited by design
 
@@ -118,6 +131,7 @@ false. It now asks what a quoted migration statistic rests on, keying `-43` with
 | 1 | 2026-08-22 | L1 | 7 | 29 claims, ungraded |
 | 2 | 2026-08-30 | L2 | 4 | 29 claims graded, 13 claims added (5 folklore), 27 sources |
 | 3 | 2026-09-09 | L3 | 6 | 31 claims added, 25 of them keyable (2 folklore, 2 contested), 43 sources |
+| 4 | 2026-09-09 | L3 | 2 | Folklore harvest. 13 claims added, 9 of them keyable, 4 folklore, 14 sources |
 
 ### Queries already run
 
@@ -143,6 +157,13 @@ Pass 3, aimed at the four subjects the eleven queries above never reached:
 - `coupling cohesion law of demeter don't repeat yourself principle empirical evaluation maintainability`
 - `method length function size decomposition program comprehension controlled experiment`
 - `code readability models automated prediction agreement with developer judgement`
+
+Pass 4, a folklore harvest. Both queries aim at the disconnect rather than at the
+subject, which is what returns a source documenting a belief and contradicting
+it:
+
+- `developer beliefs about software quality practices contradicted by empirical evidence`
+- `programmer misconceptions widely held software engineering claims lacking empirical support`
 
 ## Open gaps
 
@@ -345,3 +366,17 @@ describes is worse than no note, because a later pass reads it as a rule.
 109. [A Model to Detect Readability Improvements in Incremental Changes](https://consensus.app/papers/details/94916f7a06cd50cbbc7cc1bb94dc684e/?utm_source=claude_desktop) (Devjeet Roy et al., 2020, 10 citations, 2020 IEEE/ACM 28th International Conference on Program Comprehension (ICPC), DOI: 10.1145/3387904.3389255)
 110. [How programmers read regular code: a controlled experiment using eye tracking](https://consensus.app/papers/details/c23b745397e95d9c85210c2e219492cb/?utm_source=claude_desktop) (Ahmad Jbara et al., 2015, 83 citations, Empirical Software Engineering, DOI: 10.1007/s10664-016-9477-x)
 111. [Measuring Program Comprehension: A Large-Scale Field Study with Professionals](https://consensus.app/papers/details/2c25e0b2725c5270bd8a7b4254902fe7/?utm_source=claude_desktop) (Xin Xia et al., 2018, 352 citations, IEEE Transactions on Software Engineering, DOI: 10.1145/3180155.3182538)
+112. [Belief & Evidence in Empirical Software Engineering](https://consensus.app/papers/details/104791c922f6565db95cf8c38803ecf8/?utm_source=claude_desktop) (Premkumar T. Devanbu et al., 2016, 175 citations, 2016 IEEE/ACM 38th International Conference on Software Engineering (ICSE), DOI: 10.1145/2884781.2884812)
+113. [Assessing Practitioner Beliefs about Software Defect Prediction](https://consensus.app/papers/details/bdae7100aa4351a18e8cb614882f5201/?utm_source=claude_desktop) (Shrikanth N. C. et al., 2019, 29 citations, 2020 IEEE/ACM 42nd International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP), DOI: 10.1145/3377813.3381367)
+114. [Assessing practitioner beliefs about software engineering](https://consensus.app/papers/details/818eaa5ba0a2583cb43c06fa46e1ef1b/?utm_source=claude_desktop) (Shrikanth N. C. et al., 2020, 13 citations, Empirical Software Engineering, DOI: 10.1007/s10664-021-09957-5)
+115. [Developer Testing in the IDE: Patterns, Beliefs, and Behavior](https://consensus.app/papers/details/29c1a8a802c8549387e729b839896bb3/?utm_source=claude_desktop) (M. Beller et al., 2019, 114 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2017.2776152)
+116. [Investigating developers' perception on software testability and its effects](https://consensus.app/papers/details/1c2e1f00f40c52d2a254b87d0bfa46e4/?utm_source=claude_desktop) (Tushar Sharma et al., 2023, 9 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10373-0)
+117. [On (Mis)perceptions of testing effectiveness: an empirical study](https://consensus.app/papers/details/2471233ffcaa5ef780127ef27133fd83/?utm_source=claude_desktop) (S. Vegas et al., 2020, 4 citations, Empirical Software Engineering, DOI: 10.1007/s10664-020-09805-y)
+118. [The End to the Myth of Individual Programmer Productivity](https://consensus.app/papers/details/ead503b88c3c5a1794dea6e77c328e36/?utm_source=claude_desktop) (William R. Nichols, 2019, 15 citations, IEEE Software, DOI: 10.1109/ms.2019.2908576)
+119. [Empirical evaluation of the effects of experience on code quality and programmer productivity: an exploratory study](https://consensus.app/papers/details/89d5b22ce63050308194a7c4c66a2394/?utm_source=claude_desktop) (Óscar Dieste Tubío et al., 2017, 61 citations, Empirical Software Engineering, DOI: 10.1007/s10664-016-9471-3)
+120. [How we refactor, and how we know it](https://consensus.app/papers/details/02eaafe8301d57568187340e7d9e7b9c/?utm_source=claude_desktop) (E. Murphy-Hill et al., 2009, 714 citations, 2009 IEEE 31st International Conference on Software Engineering, DOI: 10.1109/icse.2009.5070529)
+121. [Developers talking about code quality](https://consensus.app/papers/details/6662043848015e4fac97d65b1fdd2a43/?utm_source=claude_desktop) (J. Börstler et al., 2023, 29 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10381-0)
+122. [How have views on Software Quality differed over time? Research and practice viewpoints](https://consensus.app/papers/details/b1544411770355e4a38c5494be3a33fc/?utm_source=claude_desktop) (Ifeanyi G. Ndukwe et al., 2022, 11 citations, Journal of Systems and Software, DOI: 10.1016/j.jss.2022.111524)
+123. [Eight Myths on Software Engineering and GenAI](https://consensus.app/papers/details/ae7114f41a3c5f1ab32ff9bc6ba4f3be/?utm_source=claude_desktop) (Jenna L. Butler et al., 2026, 0 citations, Queue, DOI: 10.1145/3807963)
+124. [Cognitive Biases in Software Engineering: A Systematic Mapping Study](https://consensus.app/papers/details/32d9c1788a1d5c08ab7f03ed811a8099/?utm_source=claude_desktop) (Rahul Mohanani et al., 2017, 139 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2018.2877759)
+125. [How effective are software engineering methods?](https://consensus.app/papers/details/0b4715712fd05a50ad9a61a61412af96/?utm_source=claude_desktop) (N. Fenton, 1993, 70 citations, J. Syst. Softw., DOI: 10.1016/0164-1212(93)90092-c)

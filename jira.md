@@ -10140,8 +10140,36 @@ outlier. Never shorten the keyed answer at the cost of its accuracy.
 ---
 
 ### QUIZ-214 · Harvest the folklore the code quality distractors need
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-212
+
+**Shipped:** 2026-09-09. Two queries, 13 claims, 14 sources. The ledger holds 86
+claims: 12 strong, 55 moderate, 6 contested, 13 folklore. Folklore went from 9 to
+13. `validate-ledger.mjs` clean.
+
+**Both queries aimed at the disconnect and not at the subject**, which is what
+returns a source that documents a belief and then contradicts it. That shape
+produced four folklore rows and nine keyable ones in a single pass, so the
+harvest paid for itself twice.
+
+**The four folklore rows are the ones a candidate holds hardest.** `-76`, that
+years of experience predict quality and productivity, against ten
+quasi-experiments finding industry experience has no effect at all. `-77`, the
+tenfold programmer. `-84`, that lines of code measure the impact of AI-assisted
+development. `-86`, Fenton in 1993, that claims made for a named method are
+backed by evidence, which is the general form of `-37`, `-38` and `-63`.
+
+**`-74` is the claim this whole bank rests on**, and it is graded strong:
+developers hold strong beliefs about quality, form them from personal experience
+rather than from research, and those beliefs do not match the evidence in the
+project they are working on. The quiz exists because that is true.
+
+**The gate now binds per category and not in total.** 67 keyable claims against a
+total gate of 80, but the shortfall is uneven: Measuring Quality and Working
+Practices hold about 19 each and are already past the 16 a category needs.
+Readability & Comprehension and Structural Flaws & Design Rules hold about 10,
+and Refactoring & Legacy Change about 9. QUIZ-215 takes all three thin
+categories, and QUIZ-216 becomes a verification rather than a research pass.
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10533,7 +10561,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | Yes       |
 | QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | No        |
