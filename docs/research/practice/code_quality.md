@@ -52,8 +52,8 @@
 | code_quality-40 | Cognitive Complexity measures code understandability better than traditional size and control-flow metrics | folklore | Introduced in 2018 for exactly this purpose and tested twice by the same group: models using it perform extremely close to models without it. [56] separately found the SonarSource measure deviates considerably from measured programmer cognitive load | [56][66][67] | `code_reviewer.ts#10:d`istractor |
 | code_quality-41 | Structural code measures alone cannot predict code understandability to a useful accuracy | moderate | One study with students on real maintenance tasks; average prediction error around 30 percent. Argues process measures are needed, which is untested here | [67] | `clean_coder.ts#9:key` |
 | code_quality-42 | Increases in perceived code quality are followed by increases in self-reported developer productivity, and not the reverse | moderate | Lagged panel analysis at Google, self-reported on both sides; the strongest directional evidence available and still one company | [55] | `software_craftsperson.ts#10:key` |
-| code_quality-43 | Ten years of software modernization research identifies eight strategies and fourteen driving forces, with reduced operating cost, better performance and scalability, and reduced complexity the most common drivers; the field's three main open challenges are tooling support, an agreed modernization process, and better evaluation metrics | moderate | One rapid review of 126 studies drawn from 3,460 candidates. It describes the field rather than measuring an effect | [69] | — |
-| code_quality-44 | The Strangler Fig pattern delivers specific quantified risk reductions, such as 60 to 70 percent fewer post-migration incidents than a big-bang replacement | folklore | The papers carrying these numbers are single-organisation case reports, most with zero citations, and none reports a controlled comparison against the big-bang baseline it beats. Read from the research side, [69] names better evaluation metrics as one of the field's three main open challenges, which is the same gap. The pattern may well work: the numbers attached to it are not measurements | [72][73][69] | — |
+| code_quality-43 | Ten years of software modernization research identifies eight strategies and fourteen driving forces, with reduced operating cost, better performance and scalability, and reduced complexity the most common drivers; the field's three main open challenges are tooling support, an agreed modernization process, and better evaluation metrics | moderate | One rapid review of 126 studies drawn from 3,460 candidates. It describes the field rather than measuring an effect | [69] | `principal_engineer.ts#7:key` |
+| code_quality-44 | The Strangler Fig pattern delivers specific quantified risk reductions, such as 60 to 70 percent fewer post-migration incidents than a big-bang replacement | folklore | The papers carrying these numbers are single-organisation case reports, most with zero citations, and none reports a controlled comparison against the big-bang baseline it beats. Read from the research side, [69] names better evaluation metrics as one of the field's three main open challenges, which is the same gap. The pattern may well work: the numbers attached to it are not measurements | [72][73][69] | `principal_engineer.ts#7:distractor` |
 | code_quality-45 | Legacy-to-microservice modernization initiatives in the literature are evaluated mostly by the groups proposing them, and the field consolidates into six macro-activities rather than a validated method | moderate | Systematic mapping of 43 studies plus an evaluation by industry practitioners | [70] | — |
 | code_quality-46 | Legacy modernization outcomes turn on human, process and organisational factors alongside technical ones, and a purely technical programme is the common failure shape | moderate | Qualitative, 19 informants, public sector only | [71] | — |
 | code_quality-47 | Duplicated code is more defect-prone than non-duplicated code | contested | [75] found most bugs not significantly associated with clones, clones possibly less defect-prone than non-cloned code, and no evidence that more copies means more errors. [78] found classes with clones significantly more fault-prone. [76] found cloned code generally more change-prone across twelve systems. The disagreement is real and partly methodological, per -51 | [74][75][76][78] | — |
@@ -83,6 +83,33 @@
 | code_quality-71 | Developers' real readability improvements fall into 26 distinct types, most of them making code more intuitive, more modular and less verbose, and a leading static analyser detected 26 of 370 of them | moderate | 370 improvements from 284 merged pull requests across 109 repositories; one analyser | [108] | — |
 | code_quality-72 | Regular code, which repeats the same basic pattern, is read with sharply decaying effort: initial segments draw far more fixations and later ones are skimmed, so size and control-flow metrics overstate what repetition costs a reader | moderate | Eye tracking, 20 subjects. The decay fits an exponential model | [110] | — |
 | code_quality-73 | Professional developers spend about 58 percent of their working time on program comprehension, and senior developers spend a significantly smaller share of their time on it than juniors | moderate | Field study instrumenting activity across all applications rather than the IDE alone: 78 professionals, seven projects, 3,148 working hours | [111] | — |
+
+## Uncited by design
+
+Opened by QUIZ-213 on 2026-09-09, after pass 3 asked for this evidence and found
+none. These questions stay because the craft is right and the measurement does
+not exist, which is a fact about the subject rather than a hole in the search.
+Each was queried directly by
+`legacy system modernization strangler fig incremental migration empirical outcomes`.
+
+- `principal_engineer.ts#8` — seams. A seam is a place where behaviour can be
+  changed without editing the code at that place. The construct is practitioner
+  vocabulary and no returned study measures its effect on anything.
+- `principal_engineer.ts#9` — characterisation testing. Pinning current
+  behaviour before changing it is sound and unmeasured. The nearest evidence is
+  `-18`, that refactored classes are less fault-prone during and after the
+  refactoring period, which says nothing about how the safety net was built.
+- `principal_engineer.ts#10` — step size in a refactoring. The measured
+  neighbours are `-16`, that sustained refactoring improves maintainability, and
+  `-17`, that hierarchy refactorings induce faults often. Neither is about
+  reversibility, so keying this to either would be a costume rather than a
+  citation.
+
+**A fourth was rewritten instead of listed.** `principal_engineer.ts#7` used to
+ask what shape a legacy migration takes, and its explanation asserted that this
+evidence base has nothing to say about migration strategies. Pass 3 made that
+false. It now asks what a quoted migration statistic rests on, keying `-43` with
+`-44` as its distractor.
 
 ## Research log
 
@@ -162,9 +189,15 @@ unevenly.** What follows records which, and what replaced them.
   `-43` through `-46`, and `-44` grades its quantified claims folklore. **Seams,
   characterisation testing and the Mikado Method returned nothing.** Those are
   practitioner constructs with no measurement behind them, which is a finding
-  about the subject rather than about the search. QUIZ-213 owes a decision on
-  `principal_engineer.ts#3,5,8` because of it, and a contrived reference would be
-  worse than the gap.
+  about the subject rather than about the search. QUIZ-213 keyed
+  `principal_engineer.ts#7` to `-43` and listed the other three under
+  `## Uncited by design`, because a contrived reference would be worse than the
+  gap.
+
+  **The indices in this section used to be wrong.** Passes 1 and 2 named
+  `principal_engineer.ts#1,3,5,8` as the uncited legacy questions. Questions 1
+  to 6 of that file are all keyed, and the uncited four were `#7` to `#10`.
+  Corrected by QUIZ-213 on 2026-09-09.
 
 **Still not reached, and worth a query each at L4 or a later deepening pass:**
 

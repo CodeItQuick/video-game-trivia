@@ -84,18 +84,20 @@ const principalEngineerQuestions = [
             'has to, and leaving it to absorption means new hires inherit whatever the loudest colleague believes.'
     },
     {
-        setup: 'A twelve-year-old monolith must be replaced, and it cannot go dark for a single day.',
-        question: 'What shape does the migration take?',
-        a: 'Scheduled cutover',
-        b: 'Parallel rewrite',
-        c: 'Incremental interception',
-        e: 'Full rewrite',
+        setup: 'A director backs an incremental migration by citing a case study: two thirds fewer incidents than a big-bang cutover.',
+        question: 'What does that figure rest on?',
+        a: 'A controlled trial',
+        b: 'A meta-analysis',
+        c: 'One organisation',
+        e: 'A field experiment',
         mmr: 2000,
         tags: ['Refactoring & Legacy Change', 'Legacy Code'],
-        explanation: 'You put a layer in front of the old system, route one capability at a time to new code behind it, ' +
-            'and let the old system shrink until nothing routes to it. Every step is releasable and every step is ' +
-            'reversible, which is what a cutover cannot offer at any size. This is craft rather than a measured finding: ' +
-            'this evidence base has nothing to say about legacy migration strategies, so treat it as reasoning, not data.'
+        explanation: 'Figures like this come from single-organisation case reports that ran no big-bang comparison, ' +
+            'because there was nothing to compare against: the organisation migrated once. Reviewing ten years of ' +
+            'modernization research turns up eight strategies and fourteen driving forces, and names better evaluation ' +
+            'metrics as one of the field\'s three main open problems, alongside tooling and an agreed process. ' +
+            'Incremental migration is still the sane default, for reasons that need no number. What you cannot do is ' +
+            'carry somebody else\'s percentage into your own business case.'
     },
     {
         setup: 'A legacy class calls a live payment gateway from inside its own constructor.',

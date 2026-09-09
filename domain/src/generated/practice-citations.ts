@@ -8757,6 +8757,56 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that figure rest on?": [
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-43",
+            "claim": "Ten years of software modernization research identifies eight strategies and fourteen driving forces, with reduced operating cost, better performance and scalability, and reduced complexity the most common drivers; the field's three main open challenges are tooling support, an agreed modernization process, and better evaluation metrics",
+            "grade": "moderate",
+            "boundary": "One rapid review of 126 studies drawn from 3,460 candidates. It describes the field rather than measuring an effect",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Contemporary Software Modernization: Strategies, Driving Forces, and Research Opportunities",
+                    "url": "https://consensus.app/papers/details/76af4d790e92531383f4362ca1a89f0e/?utm_source=claude_desktop",
+                    "authors": "W. K. Assunção et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "code_quality",
+            "claimId": "code_quality-44",
+            "claim": "The Strangler Fig pattern delivers specific quantified risk reductions, such as 60 to 70 percent fewer post-migration incidents than a big-bang replacement",
+            "grade": "folklore",
+            "boundary": "The papers carrying these numbers are single-organisation case reports, most with zero citations, and none reports a controlled comparison against the big-bang baseline it beats. Read from the research side, [69] names better evaluation metrics as one of the field's three main open challenges, which is the same gap. The pattern may well work: the numbers attached to it are not measurements",
+            "role": "distractor",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Legacy Core Modernization via Strangler-Fig with Micro Frontends: Risk-Reduced Migration Patterns: A Case Study with Defect/Incident Deltas",
+                    "url": "https://consensus.app/papers/details/10e731efcf215acfbb335717a3934af7/?utm_source=claude_desktop",
+                    "authors": "VijayKumar Pasunoori",
+                    "year": 2026
+                },
+                {
+                    "n": 73,
+                    "title": "Modernizing Legacy Healthcare Systems: A Framework For Seamless Clinical Pharmacy Transitions",
+                    "url": "https://consensus.app/papers/details/828aecbec1ce544997def0feccf6e387/?utm_source=claude_desktop",
+                    "authors": "Chandra Kiran Yelagam",
+                    "year": 2025
+                },
+                {
+                    "n": 69,
+                    "title": "Contemporary Software Modernization: Strategies, Driving Forces, and Research Opportunities",
+                    "url": "https://consensus.app/papers/details/76af4d790e92531383f4362ca1a89f0e/?utm_source=claude_desktop",
+                    "authors": "W. K. Assunção et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does that framing hide?": [
         {
             "area": "system_design",

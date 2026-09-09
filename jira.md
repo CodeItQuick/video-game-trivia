@@ -10082,21 +10082,60 @@ this ticket records the measured rate and the supply estimate.
 ---
 
 ### QUIZ-213 · Rewrite the four legacy-code questions that key nothing
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-212
+
+**Shipped:** 2026-09-09. One rewritten, three declared. Cited questions go from
+36 to 37. Domain 384, server 319 passing, `validate-ledger.mjs` clean.
+
+**The ticket's own indices were wrong, and so were the ledger's.** Passes 1 and 2
+named `principal_engineer.ts#1,3,5,8`. Questions 1 to 6 of that file are all
+keyed and the uncited four are `#7` to `#10`. `#1` was cited the whole time. This
+is the same defect class as QUIZ-224, in the same document, found by reading the
+file instead of the note. Both are corrected.
+
+**`#7` was rewritten and now keys two claims.** It used to ask what shape a legacy
+migration takes, and its explanation asserted that "this evidence base has nothing
+to say about legacy migration strategies". QUIZ-212 made that false. It now asks
+what a quoted migration statistic rests on, keying `-43` with `-44` as its
+distractor, so a wrong answer encodes the belief that the figure was measured.
+That is the best question this ticket could buy, because it tests belief
+correction rather than vocabulary.
+
+**`#8`, `#9` and `#10` are declared under a new `## Uncited by design` section.**
+Seams, characterisation testing and refactoring step size returned nothing from
+the query aimed straight at them. The craft is right and the measurement does not
+exist, which is a fact about the subject and not a hole in the search. Keying
+`#10` to `-16` or `-17` was available and rejected: neither is about
+reversibility, so it would have been a costume rather than a citation.
 
 **Discovered by:** planning E19 on 2026-09-09, reading the ledger's `## Open gaps`
 
-`principal_engineer.ts#1`, `#3`, `#5` and `#8` cover seams, characterisation
-testing, Strangler Fig and the Mikado Method. No claim in the ledger backs any of
-them, and the gap is unchanged from pass 1. QUIZ-212 buys the evidence they need.
+---
 
-This is E18's QUIZ-208 in miniature. Filing is not fixing, so the rewrite gets
-its own diff.
+### QUIZ-227 · Five code quality answers are guessable from their length
+**Type:** Bug | **Priority:** P2 | **Status:** ⬜ Not started
 
-**A contrived reference is worse than the gap.** If QUIZ-212 returns nothing on a
-subject, that question is rewritten onto a claim that exists or its explanation
-carries the reasoning without a citation.
+**Discovered by:** QUIZ-213 on 2026-09-09, running `answer-length-stats.mjs` over the bank
+
+Five of forty keyed answers run at least 35 percent longer than the average wrong
+answer in their question: one in `code_reviewer.ts`, two in `clean_coder.ts` and
+two in `principal_engineer.ts`. `software_craftsperson.ts` is clean.
+
+A player who has learned that the long answer is the right one can score without
+reading the question, which is the defect QUIZ-209 found in the observability
+bank after the wrong script reported it clean.
+
+**This is pre-existing and E19 makes it worse if unfixed.** Forty questions carry
+five today. Four hundred at the same rate carry fifty, and each authoring round
+writes seventy-two more.
+
+**Fix:** lengthen or shorten the wrong answers so the keyed answer is not the
+outlier. Never shorten the keyed answer at the cost of its accuracy.
+
+**Acceptance Criteria:**
+- `answer-length-stats.mjs` flags zero questions in all four tier files
+- Every authoring round from QUIZ-218 re-runs it and holds the count at zero
 
 ---
 
@@ -10493,7 +10532,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-210 | Group the code quality bank into five categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | Yes       |
-| QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-215 | Evidence for the three thinnest code quality categories | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | No        |
@@ -10507,3 +10546,4 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-224 | The code quality ledger's validator note contradicts its own `Banks:` line | E2 Tech Debt | P3 | Yes       |
 | QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
+| QUIZ-227 | Five code quality answers are guessable from their length | E19 Code Quality Bank Depth | P2 | No        |
