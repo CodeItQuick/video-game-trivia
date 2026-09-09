@@ -9869,7 +9869,49 @@ the wrong script for a bank that answers in prose.
 ---
 
 ### QUIZ-210 · Group the code quality bank into five categories
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-09. `code-quality-categories.ts` declares the five, the
+questioner exposes them, and all forty questions carry the category first and a
+free tag second. `code-quality` is in `UNDER_CONVERSION`. Domain 384, server 319
+passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | code_reviewer | clean_coder | software_craftsperson | principal_engineer | total |
+|---|---|---|---|---|---|
+| Readability & Comprehension | 2 | 1 | 1 | **0** | 4 |
+| Structural Flaws & Design Rules | 2 | 2 | 1 | **0** | 5 |
+| Refactoring & Legacy Change | **0** | 2 | 3 | 4 | 9 |
+| Measuring Quality | 2 | 1 | 3 | 3 | 9 |
+| Working Practices & Their Effect | 4 | 4 | 2 | 3 | 13 |
+
+**Three empty cells of twenty**, the same count observability shipped with, over
+four fewer cells. The per-category floor is 4 and the tiers are level at
+10/10/10/10.
+
+**The three holes are the same hole twice, and it is the one E18 hit.** The two
+reading-and-structure lines have no principal-tier question, and Refactoring &
+Legacy Change has no entry-tier one. The bank was authored one tier at a time, so
+what a code reviewer is asked about and what a principal engineer is asked about
+became different subjects rather than different rungs of the same ones. All three
+legacy-code questions sit in `principal_engineer.ts`.
+
+QUIZ-218 writes an entry-rung refactoring question and a principal-rung question
+for each of Readability & Comprehension and Structural Flaws & Design Rules.
+`CONTEXT.md` and the epic body already name all three: "what does rename-method
+change?", "perceived readability is a poor proxy for measured comprehension", and
+"smell counts confound with size and cannot compare systems".
+
+**Nothing needed a redraw.** Every category holds questions in at least three
+tiers, which is the state QUIZ-192 shipped observability in.
+
+**The claim budget now reports per category, which is the point of retagging
+first.** `claim-budget.mjs --target 80` names the shortfall: Structural Flaws and
+Refactoring short by 11 each, Readability by 12, Measuring Quality by 9, and
+Working Practices by 4. Forty-seven claims in total, exactly as the epic body
+projected. Readability & Comprehension and Structural Flaws & Design Rules are the
+thinnest, so QUIZ-215 takes those two and Refactoring & Legacy Change.
 
 **Discovered by:** planning E19 on 2026-09-09, running `bank-grid.mjs` against the flat bank
 
@@ -9921,8 +9963,21 @@ drifts from its source unwatched.
 ---
 
 ### QUIZ-211 · Hold the code quality tiers level and ratchet a per-category floor
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-210
+
+**Shipped:** 2026-09-09. `domain/tests/code-quality-bank.test.ts` holds six tests
+across three describes: two tags a question, a known category, the category in
+the first tag only, no empty category, a per-category floor of 4, and the tiers
+within a tenth. Domain 384 passing across 20 files.
+
+**Every guard filed here was already true**, which is what the skill requires. The
+floor is 4 because Readability & Comprehension holds four, and the balance guard
+is true because QUIZ-210 left the tiers at 10/10/10/10.
+
+**No-empty-cell is deliberately absent and the file says so.** Three of twenty
+cells are empty, so the rule ships inside QUIZ-218 with the questions that make it
+pass. QUIZ-166 filed it early on E16 and cost four re-sliced authoring tickets.
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10385,8 +10440,8 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-207 | Write the bank-conversion skill before a third bank is converted | E2 Tech Debt | P1 | Yes       |
 | QUIZ-208 | Rewrite the fourteen observability questions that key nothing | E18 Observability Bank Depth | P2 | Yes       |
 | QUIZ-209 | The observability answers are guessable from their length | E18 Observability Bank Depth | P1 | Yes       |
-| QUIZ-210 | Group the code quality bank into five categories | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-210 | Group the code quality bank into five categories | E19 Code Quality Bank Depth | P2 | Yes       |
+| QUIZ-211 | Hold the code quality tiers level and ratchet a per-category floor | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-212 | Take the code quality ledger to L3 | E19 Code Quality Bank Depth | P1 | No        |
 | QUIZ-213 | Rewrite the four legacy-code questions that key nothing | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-214 | Harvest the folklore the code quality distractors need | E19 Code Quality Bank Depth | P2 | No        |

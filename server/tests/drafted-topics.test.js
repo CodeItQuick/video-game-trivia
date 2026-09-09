@@ -217,7 +217,7 @@ describe('the banks that offer a topic picker', () => {
      * QUIZ-187, and `observability` between QUIZ-192 and QUIZ-206. Both left
      * when round 1 of their epic made the picker honest.
      */
-    const UNDER_CONVERSION = [];
+    const UNDER_CONVERSION = ['code-quality'];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

@@ -9,7 +9,7 @@ const principalEngineerQuestions = [
         c: 'The task itself',
         e: 'Session length',
         mmr: 2000,
-        tags: ['Testing', 'Development Practice'],
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
         explanation: 'Across a family of experiments, the task being developed determined external quality more than the ' +
             'development approach did. That is worth carrying into how you read any practice study: if the task explains ' +
             'more variance than the treatment, a single experiment mostly tells you about its own exercise. It also ' +
@@ -23,7 +23,7 @@ const principalEngineerQuestions = [
         c: 'Local calibration',
         e: 'Bigger samples',
         mmr: 2000,
-        tags: ['Metrics', 'Defects'],
+        tags: ['Measuring Quality', 'Quality Models'],
         explanation: 'Replicated case studies found the relationship between design measures and fault-proneness holds in ' +
             'broad shape across systems while needing calibration to each one. There is no universal quality model to ' +
             'buy or build. The practical consequence is that a threshold imported from another organisation is a guess, ' +
@@ -37,7 +37,7 @@ const principalEngineerQuestions = [
         c: 'Defect density',
         e: 'Code reuse',
         mmr: 2000,
-        tags: ['Code Quality', 'Development Practice'],
+        tags: ['Working Practices & Their Effect', 'AI-Assisted Development'],
         explanation: 'The available studies report reduced development time alongside raised defect density and higher ' +
             'cyclomatic complexity compared to writing the code by hand. Treat this as the weakest-sourced claim in this ' +
             'area and not as settled: one of the two studies has no citations yet, and the other used lines added and ' +
@@ -51,7 +51,7 @@ const principalEngineerQuestions = [
         c: 'In industry',
         e: 'Only in startups',
         mmr: 2000,
-        tags: ['Testing', 'Delivery'],
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
         explanation: 'Both the quality gain and the productivity cost come out larger in industrial settings than in ' +
             'academic ones. That runs against the usual assumption that student experiments overstate a practice, and it ' +
             'is a reason to weight the industrial evidence more heavily here rather than discounting it as anecdote. The ' +
@@ -65,7 +65,7 @@ const principalEngineerQuestions = [
         c: 'They add little',
         e: 'They stabilise',
         mmr: 2000,
-        tags: ['Metrics', 'Defects'],
+        tags: ['Measuring Quality', 'Coupling & Size'],
         explanation: 'Once class size is controlled for, most cohesion and inheritance measures add little to fault ' +
             'prediction, while coupling and size remain the strongest structural predictors. The systematic review adds a ' +
             'caveat worth keeping: inheritance measures should not be dismissed outright, because their link may be ' +
@@ -79,7 +79,7 @@ const principalEngineerQuestions = [
         c: 'Formal education',
         e: 'Code review',
         mmr: 2000,
-        tags: ['Code Quality', 'Team Practice'],
+        tags: ['Measuring Quality', 'Defining Quality'],
         explanation: 'Asked where their notions of code quality came from, students, educators and professional ' +
             'developers all ranked formal education lowest. Nobody in those interviews shared a definition of code ' +
             'quality either, within or across the groups. If the schooling did not supply the standard, then onboarding ' +
@@ -93,7 +93,7 @@ const principalEngineerQuestions = [
         c: 'Incremental interception',
         e: 'Full rewrite',
         mmr: 2000,
-        tags: ['Legacy Code', 'Architecture'],
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
         explanation: 'You put a layer in front of the old system, route one capability at a time to new code behind it, ' +
             'and let the old system shrink until nothing routes to it. Every step is releasable and every step is ' +
             'reversible, which is what a cutover cannot offer at any size. This is craft rather than a measured finding: ' +
@@ -107,7 +107,7 @@ const principalEngineerQuestions = [
         c: 'A seam',
         e: 'A new class',
         mmr: 2000,
-        tags: ['Legacy Code', 'Testing'],
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
         explanation: 'A seam is a place where you can change behaviour without editing the code at that place: extract ' +
             'the call behind a method you can override, or pass the collaborator in. Until one exists the class cannot be ' +
             'instantiated in a test at all, so no amount of tooling helps. A mocking library is what you use through a ' +
@@ -121,7 +121,7 @@ const principalEngineerQuestions = [
         c: 'Current behaviour',
         e: 'Performance limits',
         mmr: 2000,
-        tags: ['Legacy Code', 'Testing'],
+        tags: ['Refactoring & Legacy Change', 'Characterisation Testing'],
         explanation: 'Characterisation tests pin down what the code does today, bugs included, so that any later ' +
             'difference is one you chose. Writing the desired behaviour first conflates two changes: correcting the code ' +
             'and restructuring it. Separating them is the whole point, because when the suite goes red you want exactly ' +
@@ -135,7 +135,7 @@ const principalEngineerQuestions = [
         c: 'Reversible steps',
         e: 'Test writing',
         mmr: 2000,
-        tags: ['Refactoring', 'Legacy Code'],
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
         explanation: 'A refactoring done as a sequence of small green-to-green steps can be abandoned at any point and ' +
             'still leave the system shippable. Done as one large edit it becomes a bet that has to be finished, and a ' +
             'broken build for three days is that bet being called. Note where the measured evidence sits: sustained ' +

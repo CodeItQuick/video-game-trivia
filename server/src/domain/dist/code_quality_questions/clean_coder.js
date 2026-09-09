@@ -9,7 +9,7 @@ const cleanCoderQuestions = [
         c: 'Small uniform cycles',
         e: 'Test isolation',
         mmr: 500,
-        tags: ['Testing', 'Development Practice'],
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
         explanation: 'Dissecting the process found the benefits attributed to test-driven development come from working ' +
             'in fine-grained, uniform cycles rather than from the test-first ordering itself. Hold cycle granularity ' +
             'constant and test-first against iterative test-last produce external quality you cannot tell apart. That is ' +
@@ -24,7 +24,7 @@ const cleanCoderQuestions = [
         c: 'Opposing effects',
         e: 'Improvement then decline',
         mmr: 500,
-        tags: ['Refactoring', 'Maintainability'],
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
         explanation: 'A systematic review and independent empirical work agree that individual refactoring scenarios push ' +
             'different quality attributes in opposite directions: the same change improves one internal measure and ' +
             'degrades another. Sustained refactoring over a long period does improve maintainability, which is a separate ' +
@@ -38,7 +38,7 @@ const cleanCoderQuestions = [
         c: 'Pull up method',
         e: 'Move field',
         mmr: 500,
-        tags: ['Refactoring', 'Defects'],
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
         explanation: 'Refactorings are not uniformly safe. Mining real projects found the ones touching a class hierarchy, ' +
             'pull up method among them, induce faults frequently, while most other kinds rarely do. The mechanism is ' +
             'plausible: moving behaviour up a hierarchy changes what every subclass inherits, and the compiler cannot see ' +
@@ -52,7 +52,7 @@ const cleanCoderQuestions = [
         c: 'Complex tasks',
         e: 'Urgent tasks',
         mmr: 500,
-        tags: ['Pair Programming', 'Team Practice'],
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
         explanation: 'The meta-analysis and the large controlled experiment under it agree that the quality benefit of ' +
             'pairing concentrates on complex tasks and on less experienced developers. On simple tasks pairing buys speed ' +
             'and costs quality, which is the opposite of the reason most teams adopt it. Pairing on everything is not the ' +
@@ -66,7 +66,7 @@ const cleanCoderQuestions = [
         c: 'Long complex code',
         e: 'Dead code',
         mmr: 500,
-        tags: ['Code Smells', 'Defects'],
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
         explanation: 'The impact of smells is not uniform. The ones characterised by long or complex code are both the ' +
             'most diffused and the most strongly linked to faults, while other types show weak or even opposite effects ' +
             'on different quality attributes. So a smell report is not a to-do list ranked by count. It is worth sorting ' +
@@ -80,7 +80,7 @@ const cleanCoderQuestions = [
         c: 'Beginners only',
         e: 'Reviewers only',
         mmr: 500,
-        tags: ['Naming', 'Readability'],
+        tags: ['Readability & Comprehension', 'Naming'],
         explanation: 'Identifier casing style affects accuracy and effort for beginners, and has little effect on ' +
             'experienced developers. That makes it a real consideration for teaching code and a poor use of two days on ' +
             'an experienced team. Contrast it with whether a name is meaningful at all, which measurably changes how fast ' +
@@ -94,7 +94,7 @@ const cleanCoderQuestions = [
         c: 'Little correlation',
         e: 'Perfect correlation',
         mmr: 500,
-        tags: ['Code Review', 'Code Smells'],
+        tags: ['Working Practices & Their Effect', 'Code Review'],
         explanation: 'Review process smells, meaning approvals with no substance, habitual review pairings, reviews left ' +
             'sleeping and oversized changesets, show little to no correlation with the level of code smells in what was ' +
             'reviewed. That is a narrow result and worth reading precisely: it is about code smells, not about defects, ' +
@@ -108,7 +108,7 @@ const cleanCoderQuestions = [
         c: 'Guidelines help novices',
         e: 'Only tooling helps',
         mmr: 500,
-        tags: ['Design Principles', 'Maintainability'],
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
         explanation: 'Two replicating controlled experiments found object-oriented quality design guidelines improve the ' +
             'maintainability of designs, and the authors state the result likely generalises only to programmers with ' +
             'little object-oriented experience. Those experiments used Coad and Yourdon guidelines, not SOLID. The ' +
@@ -123,7 +123,7 @@ const cleanCoderQuestions = [
         c: 'About thirty percent',
         e: 'About sixty percent',
         mmr: 500,
-        tags: ['Metrics', 'Readability'],
+        tags: ['Measuring Quality', 'Understandability'],
         explanation: 'Models built from structural measures predicted how long developers took on real maintenance tasks ' +
             'with an average error around thirty percent, which is not accurate enough to act on per file. The authors ' +
             'conclude that structural measures alone cannot carry it and that process measures are needed. A ' +
@@ -137,7 +137,7 @@ const cleanCoderQuestions = [
         c: 'Design anti-patterns',
         e: 'Longer reviews',
         mmr: 500,
-        tags: ['Code Review', 'Maintainability'],
+        tags: ['Working Practices & Their Effect', 'Code Review'],
         explanation: 'Components with low review coverage or low review participation are more prone to design ' +
             'anti-patterns, not only to post-release defects. Review is usually defended as a defect filter, and this is ' +
             'the part of its value that filter framing misses: what goes unreviewed drifts structurally, and structure is ' +

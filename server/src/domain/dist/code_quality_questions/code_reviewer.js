@@ -9,7 +9,7 @@ const codeReviewerQuestions = [
         c: 'Knowledge transfer',
         e: 'Fewer rollbacks',
         mmr: 250,
-        tags: ['Code Review', 'Team Practice'],
+        tags: ['Working Practices & Their Effect', 'Code Review'],
         explanation: 'Finding defects is the stated motivation and it is not what surveyed developers say they get. ' +
             'Across open source and industry the realised outcomes are dominated by knowledge transfer, team awareness ' +
             'and the generation of alternative solutions. That matters for how you argue for review: defending it purely ' +
@@ -23,7 +23,7 @@ const codeReviewerQuestions = [
         c: 'About a fifth',
         e: 'About a third',
         mmr: 250,
-        tags: ['Naming', 'Readability'],
+        tags: ['Readability & Comprehension', 'Naming'],
         explanation: 'Professional developers located defects about a fifth faster with word identifiers than with single ' +
             'letters or abbreviations, and there was no measurable gap between letters and abbreviations. So the ' +
             'interesting boundary is not short against long, it is meaningless against meaningful. Shortening a real word ' +
@@ -37,7 +37,7 @@ const codeReviewerQuestions = [
         c: 'No shared definition',
         e: 'Two rival schools',
         mmr: 250,
-        tags: ['Code Quality', 'Team Practice'],
+        tags: ['Measuring Quality', 'Defining Quality'],
         explanation: 'Interviews with students, educators and professional developers produced no common definition of ' +
             'code quality, within any group or across them. Quality was described through indicators instead, and ' +
             'readability was the one all three named most often. Formal education ranked lowest as a source of quality ' +
@@ -51,7 +51,7 @@ const codeReviewerQuestions = [
         c: 'More faults',
         e: 'Longer builds',
         mmr: 250,
-        tags: ['Code Smells', 'Maintainability'],
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
         explanation: 'Classes carrying smells are both more change-prone and more fault-prone than smell-free ones, ' +
             'replicated across two large studies. The author is right that nothing is broken; the claim is about what ' +
             'happens next, not what happens now. Worth knowing the limit too: the effect is not uniform across smell ' +
@@ -65,7 +65,7 @@ const codeReviewerQuestions = [
         c: 'Small positive',
         e: 'Large negative',
         mmr: 250,
-        tags: ['Testing', 'Development Practice'],
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
         explanation: 'A meta-analysis and two systematic reviews agree on a small positive effect on external quality, ' +
             'with little to no effect on productivity. Both the quality gain and the productivity cost run larger in ' +
             'industry than in academic studies. Small is the honest word: it is not nothing, and it is not the ' +
@@ -79,7 +79,7 @@ const codeReviewerQuestions = [
         c: 'Rises moderately',
         e: 'Rises sharply',
         mmr: 250,
-        tags: ['Pair Programming', 'Team Practice'],
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
         explanation: 'The meta-analysis reports a medium negative effect on effort, alongside a medium positive effect on ' +
             'duration and a small positive one on quality. So a pair finishes sooner and spends more person-hours doing ' +
             'it. That is a trade to make deliberately, and the moderator matters: the quality benefit concentrates on ' +
@@ -93,7 +93,7 @@ const codeReviewerQuestions = [
         c: 'At first commit',
         e: 'During review',
         mmr: 250,
-        tags: ['Code Smells', 'Maintainability'],
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
         explanation: 'Mining the commit history of many projects found most smells present in the file the day it was ' +
             'created, and persisting for a long time afterwards. The gradual-decay story is the intuitive one and it is ' +
             'not what the history shows. It changes where the leverage is: the moment a file is written is worth more ' +
@@ -107,7 +107,7 @@ const codeReviewerQuestions = [
         c: 'Reading time',
         e: 'Memory use',
         mmr: 250,
-        tags: ['Readability', 'Refactoring'],
+        tags: ['Readability & Comprehension', 'Nesting'],
         explanation: 'Minimising nesting decreased the time developers spent reading code and raised their confidence in ' +
             'their own understanding, in an online study and again under an eye tracker. It did not significantly improve ' +
             'their ability to find bugs, which is the benefit people usually claim for it. Faster to read and no better ' +
@@ -121,7 +121,7 @@ const codeReviewerQuestions = [
         c: 'Reviewer participation',
         e: 'Tool choice',
         mmr: 250,
-        tags: ['Code Review', 'Defects'],
+        tags: ['Working Practices & Their Effect', 'Code Review'],
         explanation: 'Review coverage, reviewer participation and reviewer expertise are each significantly associated ' +
             'with post-release defect density. Participation is the one teams most often let slide, because a review that ' +
             'happened is easy to count and a review someone engaged with is not. This is observational work across large ' +
@@ -135,7 +135,7 @@ const codeReviewerQuestions = [
         c: 'Coupling and size',
         e: 'Comment density',
         mmr: 250,
-        tags: ['Metrics', 'Defects'],
+        tags: ['Measuring Quality', 'Coupling & Size'],
         explanation: 'Coupling and size are the strongest structural predictors, confirmed by vote counting across 99 ' +
             'primary studies. Most cohesion and inheritance measures add little once class size is controlled for. ' +
             'Cognitive complexity is the modern candidate and was introduced specifically to beat the traditional ' +

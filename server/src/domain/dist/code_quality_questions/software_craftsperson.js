@@ -9,7 +9,7 @@ const softwareCraftspersonQuestions = [
         c: 'Resolution predictability',
         e: 'Line count',
         mmr: 1000,
-        tags: ['Code Quality', 'Delivery'],
+        tags: ['Measuring Quality', 'Cost of Low Quality'],
         explanation: 'Low-quality code carries substantially more defects and takes markedly longer to change, and the ' +
             'sharpest difference is in how unpredictable issue resolution becomes. Defect count is the answer people ' +
             'expect and it is the smaller half. Unpredictability is what breaks planning, because an estimate on ' +
@@ -23,7 +23,7 @@ const softwareCraftspersonQuestions = [
         c: 'Expert judgement',
         e: 'Detector agreement',
         mmr: 1000,
-        tags: ['Code Smells', 'Metrics'],
+        tags: ['Measuring Quality', 'Code Smells'],
         explanation: 'Smell counts are strongly confounded by system size, so comparing them across systems of different ' +
             'size measures the size. In the study that tested this, expert judgement was the more accurate system-level ' +
             'assessment of maintainability. That is an uncomfortable result for anyone building a dashboard, and it is ' +
@@ -37,7 +37,7 @@ const softwareCraftspersonQuestions = [
         c: 'Improves maintainability',
         e: 'Raises coverage',
         mmr: 1000,
-        tags: ['Refactoring', 'Maintainability'],
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
         explanation: 'An industrial study found single refactorings make little difference and sometimes make things ' +
             'worse, while a sustained refactoring period significantly improves maintainability. Both halves are the ' +
             'finding. Judging the practice by any one change is the mistake, and it is the judgement a team naturally ' +
@@ -51,7 +51,7 @@ const softwareCraftspersonQuestions = [
         c: 'Fewer faults',
         e: 'Slower builds',
         mmr: 1000,
-        tags: ['Refactoring', 'Defects'],
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
         explanation: 'In a commercial C# system, refactored classes were significantly less fault-prone during and after ' +
             'the refactoring period, and less change-prone afterwards, than comparable classes left alone. Read the ' +
             'limit with the result: developers choose what to refactor, so a selection effect is not ruled out. They may ' +
@@ -65,7 +65,7 @@ const softwareCraftspersonQuestions = [
         c: 'Substantial risk',
         e: 'Automatic gains',
         mmr: 1000,
-        tags: ['Refactoring', 'Team Practice'],
+        tags: ['Refactoring & Legacy Change', 'Refactoring Cost'],
         explanation: 'Interviewed at Microsoft, developers described refactoring as carrying substantial cost and risk, ' +
             'and the measured benefit came out multi-dimensional: fewer inter-module dependencies and lower complexity, ' +
             'alongside increased size. So the hesitation is not irrational conservatism. It is a reasonable response to ' +
@@ -79,7 +79,7 @@ const softwareCraftspersonQuestions = [
         c: 'Inconsistent gains',
         e: 'Neutral outcomes',
         mmr: 1000,
-        tags: ['Pair Programming', 'Delivery'],
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
         explanation: 'A multiple case study of real industrial projects did not find the quality or productivity benefits ' +
             'the experimental literature reports. That is not a refutation of the meta-analysis: the experiments measure ' +
             'short controlled tasks and the case study measures projects, and the gap between those two settings is ' +
@@ -93,7 +93,7 @@ const softwareCraftspersonQuestions = [
         c: 'Positive association',
         e: 'Spurious association',
         mmr: 1000,
-        tags: ['Naming', 'Metrics'],
+        tags: ['Readability & Comprehension', 'Naming'],
         explanation: 'Identifier naming flaws are statistically associated with static-analysis-detected quality issues at ' +
             'both class and method granularity. Association is the whole claim: nothing here establishes that poor names ' +
             'cause the warnings, and both sides of the correlation are measured by tools, which may simply be picking up ' +
@@ -107,7 +107,7 @@ const softwareCraftspersonQuestions = [
         c: 'Nothing measurable',
         e: 'Speed differs',
         mmr: 1000,
-        tags: ['Testing', 'Development Practice'],
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
         explanation: 'Once cycle granularity is held constant, test-first and iterative test-last produce external quality ' +
             'you cannot tell apart. The ordering is the visible part of the practice and the part that gets argued about; ' +
             'the size of the step is what the measurement points at. A team already working in small steps has most of ' +
@@ -121,7 +121,7 @@ const softwareCraftspersonQuestions = [
         c: 'Interaction effects',
         e: 'Change history',
         mmr: 1000,
-        tags: ['Code Smells', 'Maintainability'],
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
         explanation: 'Interactions between co-located and coupled smells degrade maintainability beyond the effect of the ' +
             'individual smells added together. So a per-smell count, which is what every detector gives you, understates ' +
             'the cost of a cluster and overstates the cost of the same smells scattered. Where the smells sit matters as ' +
@@ -135,7 +135,7 @@ const softwareCraftspersonQuestions = [
         c: 'Quality then productivity',
         e: 'Metrics settle it',
         mmr: 1000,
-        tags: ['Code Quality', 'Delivery'],
+        tags: ['Measuring Quality', 'Perceived Quality'],
         explanation: 'A lagged panel analysis at Google found increases in perceived code quality tend to be followed by ' +
             'increased perceived productivity, and not the reverse. That direction is the strongest evidence available ' +
             'and it is still one company with both sides self-reported. Reaching for a metric to settle it does not work: ' +
