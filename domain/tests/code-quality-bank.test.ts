@@ -77,8 +77,8 @@ describe('the floor under each Code Quality category', () => {
     // Ratcheted by each round of E19 to what that round achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-211 filed it at 4, which was
     // the whole of Readability & Comprehension; QUIZ-218 took the thinnest
-    // category to 19.
-    const QUESTIONS_PER_CATEGORY = 19;
+    // category to 19 and QUIZ-219 to 36.
+    const QUESTIONS_PER_CATEGORY = 36;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -10426,8 +10426,33 @@ QUIZ-162, so component work here is a finding and not an expectation.
 ---
 
 ### QUIZ-219 · Grow the code quality bank, round 2 of five
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-218
+
+**Shipped:** 2026-09-09. 72 questions, 18 to each tier. The bank holds 184
+questions, 46 a tier, tier spread 1.00x, floor ratcheted from 19 to 36. Domain
+385, server 319 passing.
+
+**The grid is now exactly even.** Every one of the twenty cells holds 9
+questions, except the five Working Practices cells which hold 10. That is the
+shape a per-round slice produces and a per-tier or per-category slice does not.
+
+**Zero new form flags.**  still flags 5 of 184, and all
+five are the pre-existing ones QUIZ-227 owns. Three answers were caught and
+fixed during authoring, two of them keyed answers longer than their distractors
+and one shorter.
+
+**Every question in this round keys a second facet**, because round 1 spent the
+54 claims that had never been asked. No claim carries more than three questions
+against a ceiling of five, so the budget is still comfortable at 184 of 400.
+
+** is still the only uncovered claim**, that professional developers spend
+about 58 percent of their time on comprehension. Round 3 takes it.
+
+**Append, never insert.** Citations went from 1,381 to 1,453 with no existing
+entry changed.
+
+**Discovered by:** planning E19 on 2026-09-09
 
 **Discovered by:** planning E19 on 2026-09-09
 
@@ -10707,7 +10732,7 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-216 | Evidence for the remaining two code quality categories | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-217 | Map the code quality ledger to the bank at L4 | E19 Code Quality Bank Depth | P1 | Yes       |
 | QUIZ-218 | Grow the code quality bank, round 1 of five | E19 Code Quality Bank Depth | P2 | Yes       |
-| QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-219 | Grow the code quality bank, round 2 of five | E19 Code Quality Bank Depth | P2 | Yes       |
 | QUIZ-220 | Grow the code quality bank, round 3 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-221 | Grow the code quality bank, round 4 of five | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-222 | Grow the code quality bank, round 5 of five | E19 Code Quality Bank Depth | P2 | No        |

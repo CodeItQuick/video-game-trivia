@@ -387,6 +387,247 @@ const cleanCoderQuestions = [
             'the largest single improvement and the largest degradation, and inserted 65 new smell instances. A separate ' +
             'study across 30 projects found developers still outperform models on context-sensitive refactorings such as ' +
             'attribute encapsulation.'
+    },
+    {
+        setup: 'Your team is split between camelCase and snake_case, and half the team are juniors.',
+        question: 'Whose reading does it change?',
+        a: 'Only the seniors',
+        b: 'It affects nobody',
+        c: 'Mainly the juniors',
+        e: 'Everyone the same',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'A large controlled experiment found identifier casing style affects accuracy and effort for ' +
+            'beginners while having little effect on experienced developers. The style matters where people are still ' +
+            'learning to read the code, which argues for choosing one and teaching it rather than for choosing the right ' +
+            'one.'
+    },
+    {
+        setup: 'You watch where readers actually look while reading a heavily commented file.',
+        question: 'What share of looks land there?',
+        a: 'Under one percent',
+        b: 'About fifty percent',
+        c: 'Up to a quarter',
+        e: 'Almost none of them',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'Comments accounted for up to 23 percent of fixations and promoted a more linear reading order, with ' +
+            'readers predominantly following a code-first strategy. Attention is the effect comments reliably have. ' +
+            'Whether that attention improves comprehension varied from a 30 percent decrease to a 34 percent increase ' +
+            'depending on the snippet.'
+    },
+    {
+        setup: 'A novice and a professional both read an unfamiliar class for the first time.',
+        question: 'What do they lean on?',
+        a: 'Both on comments',
+        b: 'Both on names',
+        c: 'Different things',
+        e: 'Both on tests',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Comments'],
+        explanation: 'An ethnographic study with students and young professionals found professionals prefer to deal with ' +
+            'identifier names while novices lean on comments. Both groups called naming conventions essential and said ' +
+            'identifier names should be chosen carefully. The split is about what each group falls back on rather than ' +
+            'about what either group values.'
+    },
+    {
+        setup: 'You build a dataset of readability ratings by asking developers to score snippets.',
+        question: 'What did auditing it find?',
+        a: 'Strong agreement',
+        b: 'Agreement by seniority',
+        c: 'Self-contradictory ratings',
+        e: 'Perfect consistency',
+        mmr: 500,
+        tags: ['Readability & Comprehension', 'Readability Models'],
+        explanation: 'An audit of the available readability datasets found up to a third of evaluations self-contradictory. ' +
+            'That bounds every snippet-level readability model trained on them, and it is why a personalised approach ' +
+            'performed worse than a plain feature-based one. The authors call for more reliable datasets rather than for ' +
+            'better models.'
+    },
+    {
+        setup: 'A tool reports twelve smell types and you must decide which ones to act on.',
+        question: 'How do the types compare?',
+        a: 'All equally harmful',
+        b: 'All equally harmless',
+        c: 'Effects differ sharply',
+        e: 'Only size matters',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Smells characterised by long or complex code are the most diffused and the most strongly linked to ' +
+            'faults, while other smell types show weak or even opposite effects on different quality attributes. A flat ' +
+            'list of twelve types presents a strong signal and a null result as though they were the same finding.'
+    },
+    {
+        setup: 'Two smells sit in the same class and a third couples that class to another.',
+        question: 'What is being understated?',
+        a: 'The total count',
+        b: 'The detection cost',
+        c: 'Their interaction',
+        e: 'The refactoring order',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Interactions between co-located and coupled code smells degrade maintainability beyond the effect of ' +
+            'the individual smells. Counting each smell separately and adding them up understates what the combination ' +
+            'costs. The finding comes from a single industrial study, so treat the direction as firmer than the size.'
+    },
+    {
+        setup: 'You have budget to manage only a fraction of your clone population.',
+        question: 'Which types come first?',
+        a: 'The exact ones',
+        b: 'The largest ones',
+        c: 'The near-miss ones',
+        e: 'The newest ones',
+        mmr: 500,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'Type 2 and Type 3 clones, meaning near-miss copies rather than exact ones, are more fault-prone and ' +
+            'more expensive to maintain, so clone management should prioritise them. Mutation of a clone group towards ' +
+            'those types, and increasing distance between the copies, both raise fault risk further.'
+    },
+    {
+        setup: 'You worry that every refactoring carries a real risk of introducing a fault.',
+        question: 'Which kinds rarely do?',
+        a: 'All of them do',
+        b: 'Only the small ones',
+        c: 'Most non-hierarchy ones',
+        e: 'None of them do',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Safety'],
+        explanation: 'A mining study found hierarchy-involving refactorings such as pull up method induce faults ' +
+            'frequently, while other kinds rarely do. Refactoring risk is concentrated rather than spread evenly. The ' +
+            'result is detector-dependent and comes from a single study, so treat the ranking more firmly than the rates.'
+    },
+    {
+        setup: 'You survey developers at a large company about what refactoring costs them.',
+        question: 'What do the surveys report?',
+        a: 'Little real cost',
+        b: 'Cost but no risk',
+        c: 'Cost and risk',
+        e: 'Risk but no cost',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Refactoring Cost'],
+        explanation: 'Developers reported refactoring as carrying substantial cost and risk, and the measured benefit was ' +
+            'multi-dimensional: reduced inter-module dependencies and complexity alongside increased size. The perception ' +
+            'is not irrational caution. It matches what the measurement found.'
+    },
+    {
+        setup: 'You want the biggest maintenance saving from the smallest number of files.',
+        question: 'Where should you look?',
+        a: 'The oldest files',
+        b: 'The largest files',
+        c: 'Compound debts',
+        e: 'The newest files',
+        mmr: 500,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'Aggregating related architectural debts revealed compound debts containing relatively few source ' +
+            'files that accounted for a large portion of all maintenance cost. Across 18 projects the regression models ' +
+            'predicted next-release cost for 82 to 100 percent of debts, so the targeting can be done in advance rather ' +
+            'than in hindsight.'
+    },
+    {
+        setup: 'A dashboard ranks six services by smell count and calls the ranking maintainability.',
+        question: 'What breaks that ranking?',
+        a: 'Language differences',
+        b: 'Detector versions',
+        c: 'System size',
+        e: 'Team size',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Code Smells'],
+        explanation: 'Code smell counts are strongly confounded by system size, which makes them unsuitable for comparing ' +
+            'maintainability across systems that differ in size. Within one system a trend can still mean something. ' +
+            'Across systems, the ranking is largely a ranking by how much code there is.'
+    },
+    {
+        setup: 'Structural measures predict understandability with about a third error, and the authors propose a fix.',
+        question: 'What did they propose?',
+        a: 'Larger samples',
+        b: 'Deeper models',
+        c: 'Process measures',
+        e: 'Simpler tasks',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Understandability'],
+        explanation: 'The study argues that process measures, meaning how the code was built and changed rather than what ' +
+            'it looks like now, are needed to close the gap. That proposal is untested within the study itself. It is a ' +
+            'direction for research rather than a result you can act on.'
+    },
+    {
+        setup: 'Seven prior methodologies for clone stability are re-implemented under one framework.',
+        question: 'What did the pooled result show?',
+        a: 'Clones are stable',
+        b: 'No clear pattern',
+        c: 'Clones change more',
+        e: 'Only Type 1 changes',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Duplication'],
+        explanation: 'Investigating twelve diverse systems across three languages with eight stability metrics found cloned ' +
+            'code often more change-prone than non-cloned code, and Type 1 and Type 3 clones less stable than Type 2. ' +
+            'Running every earlier method under one framework is what let the contradiction resolve.'
+    },
+    {
+        setup: 'A tool lets you optimise coupling or cohesion independently of one another.',
+        question: 'What does the result imply?',
+        a: 'Optimise coupling only',
+        b: 'Optimise cohesion only',
+        c: 'Optimise them together',
+        e: 'Optimise neither one',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Coupling & Cohesion'],
+        explanation: 'Because the significant result was the interaction between coupling and cohesion rather than a main ' +
+            'effect for either, the implication the authors draw is that both must be considered jointly when designing, ' +
+            'implementing and maintaining software. A tool offering two independent dials is offering the wrong control ' +
+            'surface.'
+    },
+    {
+        setup: 'A new cohesion measure is proposed and you are asked to assess whether it is worth adopting.',
+        question: 'What is usually missing?',
+        a: 'A reference tool',
+        b: 'A formal notation',
+        c: 'An empirical model',
+        e: 'A naming standard',
+        mmr: 500,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'A review of cohesion measurement found relatively few measures based on explicit empirical models as ' +
+            'measurement theory recommends, fewer defined in fully operational form, and fewer still empirically ' +
+            'validated. Asking what the measure hypothesises, and what would falsify it, sorts most of the field quickly.'
+    },
+    {
+        setup: 'You must choose which two developers to pair on a genuinely complex task.',
+        question: 'Where is the gain largest?',
+        a: 'Two senior developers',
+        b: 'Two equal developers',
+        c: 'Less experienced ones',
+        e: 'Two junior developers',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'The quality benefit of pair programming concentrates on complex tasks and on less experienced ' +
+            'developers, according to meta-analysis and the large controlled experiment behind that moderator. Pairing two ' +
+            'experts on something they both find easy is where the benefit is smallest and the effort cost is unchanged.'
+    },
+    {
+        setup: 'Experimental results for pair programming look better than what your company actually sees.',
+        question: 'What happened in practice?',
+        a: 'The same benefits',
+        b: 'Larger benefits',
+        c: 'No consistent benefit',
+        e: 'Benefits after training',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'In real industrial development projects, pair programming did not consistently deliver the quality ' +
+            'or productivity benefits reported in the experimental literature. That study is a multiple case study with a ' +
+            'small sample in one organisation, so read it as a caution about transfer rather than as a refutation of the ' +
+            'meta-analysis.'
+    },
+    {
+        setup: 'You find a catalogue of cognitive biases affecting software decisions and look for fixes.',
+        question: 'What is missing from it?',
+        a: 'A list of biases',
+        b: 'Real world examples',
+        c: 'Ways to fix them',
+        e: 'The citation counts',
+        mmr: 500,
+        tags: ['Working Practices & Their Effect', 'Cognitive Bias'],
+        explanation: 'The systematic mapping identified 37 biases across 65 articles and found a scarcity of research on ' +
+            'mitigation techniques, alongside poor theoretical foundations for understanding and interpreting the biases ' +
+            'themselves. Knowing the name of the bias is where the literature currently stops.'
     }
 ];
 

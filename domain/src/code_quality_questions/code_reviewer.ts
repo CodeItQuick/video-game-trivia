@@ -382,6 +382,253 @@ const codeReviewerQuestions = [
             'understandability, and 83.9 percent of those suggestions were accepted with fewer than 1 percent later ' +
             'reverted. Four well-known linters flagged under 30 percent of the issues raised, so this is work that review ' +
             'does and tooling does not.'
+    },
+    {
+        setup: 'A style guide bans single letters but allows abbreviations such as idx and cnt.',
+        question: 'What gap does that close?',
+        a: 'Most of the gap',
+        b: 'About half of it',
+        c: 'None of the gap',
+        e: 'All of the gap',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Naming'],
+        explanation: 'Professional developers located defects about a fifth faster with full words than with single ' +
+            'letters or abbreviations, and there was no measurable difference between letters and abbreviations. The ' +
+            'boundary is meaningless against meaningful, not short against long. A rule that stops at banning single ' +
+            'letters buys nothing.'
+    },
+    {
+        setup: 'Flattening a deeply nested function makes it quicker to read.',
+        question: 'Did bug finding improve?',
+        a: 'Yes, significantly',
+        b: 'Yes, but slightly',
+        c: 'Not significantly',
+        e: 'No, it worsened',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Nesting'],
+        explanation: 'Minimising nesting reduced the time spent reading code and raised readers confidence in their own ' +
+            'understanding. The accuracy gain in actually finding bugs was not statistically significant. Faster and more ' +
+            'confident is worth having, and it is not the same as more correct.'
+    },
+    {
+        setup: 'Two studies compare camel case against snake case and reach different answers.',
+        question: 'What should you conclude?',
+        a: 'Camel case always wins',
+        b: 'Snake case always wins',
+        c: 'Pick one and keep it',
+        e: 'Neither one is readable',
+        mmr: 250,
+        tags: ['Readability & Comprehension', 'Formatting'],
+        explanation: 'A systematic review of formatting research found one study favouring camel case and another ' +
+            'favouring snake case, among many null and contradictory results across 13 formatting elements. There is no ' +
+            'winner to cite. Consistency is a benefit the evidence does support, and the specific casing is not.'
+    },
+    {
+        setup: 'A class carrying several smells has shipped without a defect for a year.',
+        question: 'What else is measurably different?',
+        a: 'It runs slower',
+        b: 'It compiles slower',
+        c: 'It changes more',
+        e: 'It tests slower',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Code Smells'],
+        explanation: 'Classes carrying smells are both more change-prone and more fault-prone than smell-free ones, ' +
+            'replicated across two large studies. A year without a defect leaves the change-proneness untouched, and that ' +
+            'is the half of the cost paid every time somebody has to work in there.'
+    },
+    {
+        setup: 'You are estimating how much of a large clone population is actually dangerous.',
+        question: 'How many carry a copied bug?',
+        a: 'Up to a third',
+        b: 'Up to a half',
+        c: 'Up to a tenth',
+        e: 'Nearly all of them',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Duplication'],
+        explanation: 'Across six systems in C and Java over thousands of revisions, up to 10 percent of code clones ' +
+            'contained a replicated bug. Where a clone class did have bugs, the replication within it was usually total. ' +
+            'Clone fragments containing method calls and conditionals were the ones worth refactoring first.'
+    },
+    {
+        setup: 'Your team adopts a set of object-oriented design guidelines for a new service.',
+        question: 'Who benefits most from them?',
+        a: 'Everyone equally',
+        b: 'Experienced developers',
+        c: 'Inexperienced developers',
+        e: 'Nobody measurably',
+        mmr: 250,
+        tags: ['Structural Flaws & Design Rules', 'Design Principles'],
+        explanation: 'Two replicating controlled experiments found that applying object-oriented design guidelines ' +
+            'improved the maintainability of designs. The authors state the result likely generalises only to programmers ' +
+            'with little object-oriented experience. Guidelines are scaffolding, and the evidence for them is strongest ' +
+            'where the scaffolding is needed.'
+    },
+    {
+        setup: 'A refactoring improves one quality attribute and you are asked about the others.',
+        question: 'What happens to them?',
+        a: 'They also improve',
+        b: 'They stay unchanged',
+        c: 'Some get worse',
+        e: 'They cannot be measured',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'A systematic review plus independent empirical work found refactoring does not uniformly improve ' +
+            'quality: individual refactoring scenarios have opposite effects on different internal and external quality ' +
+            'attributes. There is no single quality dial. Naming which attribute you are buying, and which you are ' +
+            'spending, is the whole skill.'
+    },
+    {
+        setup: 'One small refactoring lands and the maintainability index does not move.',
+        question: 'What does that suggest?',
+        a: 'The tool is broken',
+        b: 'It was pointless',
+        c: 'Aggregate is measured',
+        e: 'It must be reverted',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'A sustained refactoring programme significantly improved maintainability even though single ' +
+            'refactorings made little difference and sometimes decreased it. What was measured was the aggregate over a ' +
+            'period rather than any individual change. Judging one refactoring by the index is measuring at the wrong ' +
+            'scale.'
+    },
+    {
+        setup: 'A class was refactored last quarter and you are forecasting what it will cost from here.',
+        question: 'What happens afterwards?',
+        a: 'It changes more',
+        b: 'Nothing changes',
+        c: 'It changes less',
+        e: 'It fails more',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Refactoring'],
+        explanation: 'Refactored classes were significantly less fault-prone during and after the refactoring period, and ' +
+            'less change-prone afterwards, than comparable classes that were not refactored. The study covers one ' +
+            'commercial system and cannot rule out selection: developers choose what to refactor, and may be choosing code ' +
+            'that was going to settle down anyway.'
+    },
+    {
+        setup: 'You want a standard process for migrating a legacy system to a new architecture.',
+        question: 'What does the literature offer?',
+        a: 'A certified method',
+        b: 'A single framework',
+        c: 'Six broad activities',
+        e: 'Nothing at all',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Legacy Code'],
+        explanation: 'A systematic mapping of 43 studies distilled the field into six macro-activities rather than a ' +
+            'validated method, and found the initiatives evaluated mostly by the groups proposing them. You get a shape to ' +
+            'organise around and not a process to follow.'
+    },
+    {
+        setup: 'Two modules carry the same amount of technical debt by static analysis.',
+        question: 'What does debt amount predict?',
+        a: 'Only fix effort',
+        b: 'Only fix frequency',
+        c: 'Both of those',
+        e: 'Neither of those',
+        mmr: 250,
+        tags: ['Refactoring & Legacy Change', 'Technical Debt'],
+        explanation: 'In ten open-source PHP projects the amount of accumulated debt was positively related both to how ' +
+            'often a module needed corrective maintenance and to how much effort each fix took. The paper calls these ' +
+            'interest probability and interest amount. Debt amount also discriminated the modules in need of heavy ' +
+            'corrective maintenance.'
+    },
+    {
+        setup: 'A manager asks what low code quality does to delivery forecasts.',
+        question: 'What becomes less predictable?',
+        a: 'Build duration',
+        b: 'Review latency',
+        c: 'Resolution time',
+        e: 'Deployment size',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Cost of Low Quality'],
+        explanation: 'Across 39 proprietary codebases, low-quality code carried substantially more defects, took markedly ' +
+            'longer to change, and had far less predictable issue-resolution times. The unpredictability is what hurts a ' +
+            'forecast, and it is separate from the average being worse. Quality was assessed by the authors own tool, so ' +
+            'treat the effect sizes as unreplicated.'
+    },
+    {
+        setup: 'You are trimming a metrics dashboard down to what actually predicts faults.',
+        question: 'What can you drop first?',
+        a: 'Class size',
+        b: 'Import coupling',
+        c: 'Cohesion measures',
+        e: 'Method count',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Metrics'],
+        explanation: 'Vote-counting across 99 primary studies found coupling and size metrics the strongest structural ' +
+            'predictors of class fault-proneness, while most cohesion and inheritance metrics add little once class size ' +
+            'is controlled for. Inheritance may be context-dependent rather than useless, so drop cohesion before you drop ' +
+            'that.'
+    },
+    {
+        setup: 'You want to apply comment-quality research to a Python codebase.',
+        question: 'What limits that transfer?',
+        a: 'Comment syntax',
+        b: 'Tooling licences',
+        c: 'Language coverage',
+        e: 'Team size',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Comments'],
+        explanation: 'A systematic literature review of a decade of comment quality assessment found most studies and ' +
+            'techniques focus on comments in Java code, so they may not generalise elsewhere. The same review found the ' +
+            'field concentrated on four of twenty-one identified quality attributes, predominantly whether the comment ' +
+            'still agrees with the code.'
+    },
+    {
+        setup: 'You adopt an industry-standard quality model for a machine learning service.',
+        question: 'What does the study advise?',
+        a: 'Adopt it unchanged',
+        b: 'Adopt two models',
+        c: 'Adapt to the domain',
+        e: 'Abandon quality models entirely',
+        mmr: 250,
+        tags: ['Measuring Quality', 'Quality Models'],
+        explanation: 'Interviews with 50 practitioners plus two systematic reviews found the quality characteristics that ' +
+            'matter shift by context: mobile against web against standalone, and regular against machine learning ' +
+            'applications. The conclusion is that quality models must be adapted for the domain under consideration ' +
+            'rather than treated as one size fits all.'
+    },
+    {
+        setup: 'A meta-analysis of test-driven development pools academic and industrial studies.',
+        question: 'Where is the effect larger?',
+        a: 'In academia',
+        b: 'They match closely',
+        c: 'In industry',
+        e: 'Neither shows it',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Test-Driven Development'],
+        explanation: 'Test-driven development has a small positive effect on external quality and little to no effect on ' +
+            'productivity, and both the quality gain and the productivity cost are larger in industrial settings than in ' +
+            'academic ones. The effect is small rather than absent, and it is not the same size everywhere it has been ' +
+            'measured.'
+    },
+    {
+        setup: 'A sponsor wants one number for what pair programming does to defect rates.',
+        question: 'How large is the quality gain?',
+        a: 'Large and reliable',
+        b: 'Medium and reliable',
+        c: 'Small overall',
+        e: 'Zero on average',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Pair Programming'],
+        explanation: 'Meta-analysis found pair programming has a small positive overall effect on quality, a medium ' +
+            'positive effect on duration and a medium negative effect on effort. The evidence base is mostly short ' +
+            'experimental tasks. A small effect is a real effect, and it is not the number a sponsor is usually hoping ' +
+            'to hear.'
+    },
+    {
+        setup: 'A developer moves teams and keeps a firm belief about what causes defects.',
+        question: 'How well does it travel?',
+        a: 'It transfers well',
+        b: 'It never transfers',
+        c: 'Beliefs vary by project',
+        e: 'Only senior developers transfer',
+        mmr: 250,
+        tags: ['Working Practices & Their Effect', 'Belief and Evidence'],
+        explanation: 'Beliefs about what affects quality can vary with each project and do not necessarily correspond ' +
+            'with the actual evidence in that project. Developers form them primarily from personal experience rather ' +
+            'than from research findings. Carrying a belief between teams is carrying a sample of one, taken somewhere ' +
+            'else.'
     }
 ];
 
