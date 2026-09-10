@@ -9,6 +9,19 @@ nothing here describes how a thing is built, only what the word means.
 
 **Bank** — the questions behind one quiz, divided into four tiers.
 
+**The bank boundary, added 2026-09-10.** Two banks may not both own a subject.
+The three tests for a category line all run inside one bank, so none of them can
+see a neighbour. Before a line is drawn, read the category file of every
+neighbouring bank.
+
+When two banks want one subject, it belongs to the bank whose ledger already
+grades its claims. That is measurable, and it is the only tie-break that is.
+
+E20 drew "Reliability & Operations" for DevOps, and observability already held
+SLOs & Error Budgets, Alerting & On-Call Load and Incident Response & Debugging
+at 400-question depth, against roughly 24 graded claims. DevOps held zero, so
+observability keeps the subject. See `docs/adr/0003-one-bank-owns-a-subject.md`.
+
 **Tier** — one of four difficulty steps in a bank: easy, medium, hard, extreme.
 Every question belongs to exactly one tier.
 
