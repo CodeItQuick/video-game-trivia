@@ -11020,8 +11020,28 @@ and that claim moves to the agile ledger. The other three are not.
 ---
 
 ### QUIZ-230 · Hold the DevOps tiers level and ratchet a per-category floor
-**Type:** Tech Debt | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-229
+
+**Shipped:** 2026-09-10. `domain/tests/devops-bank.test.ts`, 104 lines, six tests
+over three describes, modelled on `code-quality-bank.test.ts`. Domain 391 and
+server 319 passing.
+
+Filed at a floor of **2**, which is the whole of Branching, Merging & Feature
+Flags after the retag and the lowest floor any depth epic has opened with. E19
+opened at 4. The floor is a ratchet: QUIZ-239 raises it when the strays are
+rewritten, and every round raises it again.
+
+**No-empty-cell is deliberately absent** and QUIZ-240 adds it. Seven of twenty
+cells are empty, so filing it here would leave the suite red for several
+sittings, which is the QUIZ-166 mistake.
+
+The tier balance passes untouched at 10/10/10/10, tolerance 1.1, with
+`poolToDrawFrom` named as the reason exposure is measured per tier.
+
+**Pre-existing and not touched:** `npm run lint` in `domain` reports four errors,
+three in `src/questioners/mbti-questioner.ts` and one in
+`tests/work-style-bank.test.ts`. None is in a file this epic touches.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11582,7 +11602,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-227 | Five code quality answers are guessable from their length | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-229 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | No        |
