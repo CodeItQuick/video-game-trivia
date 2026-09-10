@@ -363,7 +363,7 @@ const staffQuestions = [
     },
     {
         setup: 'You want to know how far ahead of research the platform engineering field is.',
-        question: 'What did the review measure?',
+        question: 'How far behind is the research?',
         a: 'Research leads practice',
         b: 'They move together',
         c: 'Research lags by years',
@@ -388,6 +388,254 @@ const staffQuestions = [
             'automation reported most often, with reduction in failed changes and in security issues reported far less. The ' +
             'pattern is worth noticing: the benefits companies report most are the ones easiest to feel, and the ones they ' +
             'report least are the ones that require measurement.'
+    },
+    {
+        setup: 'Your organisation targets both faster builds and fewer breakages this year.',
+        question: 'What did a third of projects do?',
+        a: 'Achieved both measures',
+        b: 'Achieved neither measure',
+        c: 'Traded one away',
+        e: 'Reversed both measures',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 924,616 builds in 588 projects, nearly a third showed one performance measure sacrificed in favour of the ' +
+            'other where both could not be had together. Whether a project can improve both at once depends on where its own ' +
+            'durations and breakages already sit, so the target is only meaningful relative to the current position.'
+    },
+    {
+        setup: 'You are asked to summarise what build research has actually studied.',
+        question: 'What does the field divide into?',
+        a: 'Five problem areas',
+        b: 'A dozen sub-fields',
+        c: 'Duration and failure',
+        e: 'One unified problem',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'A systematic review of 97 studies published between 2006 and 2024 found the field divides into exactly two ' +
+            'problems, long build durations and build failures, with recent work adding flaky failures caused by ' +
+            'environmental issues rather than by code. It also identifies eight public datasets. This is a claim about ' +
+            'coverage of the literature.'
+    },
+    {
+        setup: 'You want to skip builds that are almost certainly safe.',
+        question: 'What is the standing trade?',
+        a: 'No trade exists',
+        b: 'Higher storage cost',
+        c: 'Some failures missed',
+        e: 'Slower feedback',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Build volume is reduced either by grouping commits or by skipping builds predicted safe, and each has its own ' +
+            'cost: skipping misses failures, grouping raises turn-around time. Evaluated over 79,482 builds from 20 projects, ' +
+            'hybrid heuristics recovered much of both, cutting turn-around by 96% against skipping while scheduling 26% fewer ' +
+            'builds than grouping.'
+    },
+    {
+        setup: 'A staff engineer proposes banning refactoring on long-lived branches entirely.',
+        question: 'What does the data support?',
+        a: 'Refactoring is harmless',
+        b: 'Refactoring causes most',
+        c: 'A real minority factor',
+        e: 'Only renames matter',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Refactoring'],
+        explanation: 'Refactoring is involved in 22% of merge conflicts across nearly 3,000 repositories, and conflicts touching ' +
+            'refactored code are measurably more complex. That figure is a floor, since only fifteen refactoring types were ' +
+            'studied. It is a real factor and it is not most conflicts, so a ban trades a known cost against an unmeasured ' +
+            'one.'
+    },
+    {
+        setup: 'Your monorepo adopts a structured merge strategy across all languages.',
+        question: 'What should you monitor?',
+        a: 'Merge tool runtime',
+        b: 'Conflict counts only',
+        c: 'Post-merge test failures',
+        e: 'Branch counts',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits with each project test suite as the oracle, structured merge resolved more ' +
+            'conflicts and caused measurably more test failures than line-based merge. The increase is small and real, and it ' +
+            'is invisible if you only count conflicts. Combined strategies reached the same resolution rate at significantly ' +
+            'lower runtime.'
+    },
+    {
+        setup: 'You are asked whether feature toggles or long branches are the cheaper isolation.',
+        question: 'What does measurement support?',
+        a: 'Toggles are free',
+        b: 'Branches are free',
+        c: 'Costs land differently',
+        e: 'Costs are identical',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'Across 949 open-source projects in six languages, adopting toggles reduced average merge effort and increased ' +
+            'the average total time to fix a defect. Toggle removal also lags addition and a fraction become permanent. Long ' +
+            'branches charge in conflicts instead: roughly one in five merges conflicts and conflicted code is about twice as ' +
+            'likely to carry a bug.'
+    },
+    {
+        setup: 'A principal engineer cites the hundred critical success factors as proof of rigour.',
+        question: 'What does that number show?',
+        a: 'A rigorous field',
+        b: 'A settled consensus',
+        c: 'Many separate studies',
+        e: 'A replication crisis',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Nearly a hundred distinct critical success factors exist because dozens of studies each named their own, which ' +
+            'is a property of the literature and not of practice. A grounded theory across fifteen adoptions reached a ' +
+            'different conclusion from the same ground: collaboration is the core concern. A question keyed here must ask ' +
+            'what the literature reports.'
+    },
+    {
+        setup: 'Your company mandates a two-week code freeze before every quarterly release.',
+        question: 'What did the freeze data favour?',
+        a: 'A longer freeze',
+        b: 'An earlier freeze',
+        c: 'Screening by risk',
+        e: 'Abandoning the gate',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Replacing a calendar freeze with a gate on modelled change risk let one large organisation land 42% more change ' +
+            'than the prior year while outages fell 52%, gating only 16% of changes. Taking the risk of individual files into ' +
+            'account allowed two to two and a half times more change to be unfrozen. The freeze was not what made the release ' +
+            'safe.'
+    },
+    {
+        setup: 'You are told review coverage above eighty percent will cut post-release defects.',
+        question: 'What does replication show?',
+        a: 'The claim holds',
+        b: 'The claim inverts',
+        c: 'The effect is indirect',
+        e: 'The effect is huge',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Review coverage, participation and expertise do associate with post-release defects in the original study. A ' +
+            'replication on another code base could not reproduce that as a direct effect: models without review predictors ' +
+            'fit as well or better, with prior defects, module size and authorship carrying it. Changes with no review ' +
+            'discussion tend to sit in already defect-prone files.'
+    },
+    {
+        setup: 'You are asked whether a shared risk model will work across all your teams.',
+        question: 'What did the industrial study find?',
+        a: 'One model fits all',
+        b: 'Models never work',
+        c: 'Criteria vary by team',
+        e: 'Only size matters',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'A year-long study with more than 450 developers across more than 60 teams found that different developers and ' +
+            'teams hold their own criteria for what makes a change risky. Per-developer models beat a random model by 87% and ' +
+            'team models by 37%. When a change has many related changes, developers also become measurably less reliable at ' +
+            'marking it.'
+    },
+    {
+        setup: 'A team claims their weekly cadence proves their delivery improved.',
+        question: 'What did the integration data show?',
+        a: 'Fixes arrived sooner',
+        b: 'Nothing changed',
+        c: 'Fixes arrived later',
+        e: 'Integration stopped',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Across 72,114 issue reports, a fixed issue took a median 54% longer to reach users after the move to rapid ' +
+            'releases, about 57 extra days, and 98% had integration delayed by at least one release. Rapid cycles prioritise ' +
+            'what was fixed inside them and leave the backlog. The benefits that survive are stability and user feedback.'
+    },
+    {
+        setup: 'You rebuild an image from a definition that has not changed in a year.',
+        question: 'What is the likely result?',
+        a: 'An identical image',
+        b: 'A failed build',
+        c: 'A different image',
+        e: 'A smaller image',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'Of 2,000 sampled repositories holding a container definition, only 56% produced a buildable image at all and ' +
+            'just 2.7% of those were bitwise reproducible. Fixing infrastructure configuration left 78.7% still ' +
+            'non-reproducible, with uncleaned caches, logs, documentation and floating versions dominating rather than ' +
+            'timestamps.'
+    },
+    {
+        setup: 'You are asked which infrastructure security policy teams neglect most.',
+        question: 'Which is most neglected?',
+        a: 'The access policy',
+        b: 'The network policy',
+        c: 'Encryption at rest',
+        e: 'The logging policy',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Scanning 812 open-source projects across the three major cloud providers with two static analysers, access ' +
+            'policy emerged as the most widely adopted category and encryption at rest as the most neglected. Two of the ' +
+            'providers behaved similarly on which policies are attended. Repository popularity correlated positively with ' +
+            'adopting policies at all.'
+    },
+    {
+        setup: 'Your infrastructure smell count keeps rising despite a cleanup rota.',
+        question: 'What explains that?',
+        a: 'The tool changed',
+        b: 'The rota failed',
+        c: 'Changes add more',
+        e: 'The repository shrank',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 21,931 Ansible roles, 31,334 variable smell instances were found in 4,260 of them, trending upward over ' +
+            'time, with code changes more often introducing new smells than fixing existing ones. It takes a long time before ' +
+            'one is fixed. A cleanup rota that removes smells slower than development adds them produces exactly this curve.'
+    },
+    {
+        setup: 'A director asks whether higher DevOps maturity will improve delivery.',
+        question: 'What is the honest answer here?',
+        a: 'It reliably will',
+        b: 'It reliably will not',
+        c: 'The lever is contested',
+        e: 'Nobody has studied it',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'The moderators are well corroborated: culture, leadership, regulation level, legacy burden and team scale all ' +
+            'shape the effect. What is contested is maturity itself as something to pull, with one line of work questioning ' +
+            'whether maturity models improve organisational performance at all. Plenty has been studied; the lever is what ' +
+            'remains in dispute.'
+    },
+    {
+        setup: 'You are asked what DevOps adoption reliably improved in a twelve-month study.',
+        question: 'What improved measurably?',
+        a: 'The source code',
+        b: 'Both code and product',
+        c: 'What customers received',
+        e: 'Neither of them',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Following one company for twelve months, delivered product quality improved on customer-reported defects, ' +
+            'demands delivered per month and user satisfaction, while bugs, security vulnerabilities, code smells, duplicated ' +
+            'code and complexity did not move. The claim holds for what the customer receives and is unsupported for what the ' +
+            'repository contains.'
+    },
+    {
+        setup: 'Your platform team proposes measuring success by adoption rate alone.',
+        question: 'What does the review recommend?',
+        a: 'Adoption rate alone',
+        b: 'Delivery metrics alone',
+        c: 'Metrics with experience',
+        e: 'No measurement at all',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A review spanning 88 sources found success in platform engineering is multidimensional and cannot be captured by ' +
+            'one measure, and recommends combining delivery metrics with developer experience surveys. It also found no ' +
+            'peer-reviewed evidence for scorecards, the mechanism most often sold for exactly this purpose.'
+    },
+    {
+        setup: 'A leader wants one figure to prove the transformation worked.',
+        question: 'What did the case study also record?',
+        a: 'Complete internal agreement',
+        b: 'Deliberately falsified reporting',
+        c: 'Gaming and pressure',
+        e: 'No improvement anywhere',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A mixed-methods case study across 1,074 projects in one large financial organisation found the key measures ' +
+            'genuinely improved and found concerns about metric gaming, pressure from ranking systems and inconsistent ' +
+            'understanding of targets arriving alongside them. Both halves are real, and the second does not appear in the ' +
+            'first.'
     }
 ];
 

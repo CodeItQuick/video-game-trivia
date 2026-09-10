@@ -11905,8 +11905,50 @@ at round 1 and not at round 5.
 ---
 
 ### QUIZ-242 · Grow the DevOps bank, round 2 of five
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-240
+
+**Shipped:** 2026-09-10. **72 questions appended, 18 a tier, taking the bank from
+112 to 184.** Zero empty cells of twenty, per-category floor ratcheted from 21 to
+**35**, tier spread 1.00x.
+
+| | rookie | sre | platform | staff | total |
+|---|---|---|---|---|---|
+| Integration & Build Pipelines | 9 | 10 | 10 | 8 | 37 |
+| Branching, Merging & Feature Flags | 8 | 10 | 10 | 10 | 38 |
+| Release & Change Control | 9 | 8 | 10 | 10 | 37 |
+| Environments & Reproducibility | 10 | 9 | 10 | 8 | 37 |
+| Adoption & Delivery Performance | 10 | 9 | 6 | 10 | 35 |
+
+**Cited questions go from 88 to 157**, on 69 new key references and 4 folklore
+distractors. The append-only diff holds at **0 entries removed**.
+
+**Four questions were deliberately left uncited.** Two rest on subjects no claim
+covers: naming configuration drift, which is definitional, and the trade between
+grouping commits and skipping predicted-safe builds, which this ledger does not
+hold. Two rest on `devops-03`, which is `contested` and may not key an answer.
+Round 1 left two uncited for the same reasons, and both counts are recorded
+rather than papered over.
+
+**A scripted stem repair went wrong mid-round and is worth recording.** Fifteen
+stems needed rewording for collisions. The first attempt indexed questions by
+counting split segments and was off by one, so it overwrote fifteen *neighbouring*
+stems, eleven of them on round-1 questions that were already correct. The damage
+was visible immediately, because each replacement stem then appeared twice and
+the duplicate check reported it.
+
+The repair was to restore each overwritten stem by anchoring on its `setup`,
+which is unique, rather than on a position. **Anchor a scripted edit on content,
+never on a count** is the lesson, and it is the same lesson the citation
+references teach: a positional index is the fragile thing in this bank.
+
+**Nothing was lost.** The citation diff against the round baseline reports 0
+entries removed, the cited-question counts per file match what round 1 left, and
+every restored question was read back against its own key.
+
+**Gates.** `answer-length-stats.mjs` flags 0 of 184 after thirteen fixes during
+authoring. `question-friction.mjs` flags 0 of 184. All 184 stems are unique
+inside the bank and against every other bank. Domain 392 and server 319 passing.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12202,7 +12244,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |

@@ -389,6 +389,247 @@ const rookieQuestions = [
             'found concerns about gaming, pressure from ranking, and inconsistent understanding of the targets arriving with ' +
             'them. Both halves are real. The finding is not that measurement fails but that using it as a ranking changes ' +
             'behaviour in ways the number does not show.'
+    },
+    {
+        setup: 'Your build has been red since Tuesday and it is now Friday.',
+        question: 'How usual is that delay?',
+        a: 'Almost unheard of',
+        b: 'A rare lapse',
+        c: 'The common case',
+        e: 'Physically impossible',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 1,270 projects using a build service, 85% had at least one broken build left unfixed for more than four ' +
+            'days. The smallest projects, under a thousand lines, took the longest to fix one, which is the opposite of what ' +
+            'size would predict. A red build for three days is ordinary, and that is the problem rather than the reassurance.'
+    },
+    {
+        setup: 'Someone suggests the pipeline should compile before it runs any tests.',
+        question: 'What share of build time is that?',
+        a: 'A tenth',
+        b: 'Around a third',
+        c: 'Nearly all',
+        e: 'None worth measuring',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Compilation and testing together take a median third of build time, and they are the only two of nine build ' +
+            'actions where heavy users and ordinary users spend a similar proportion. Everything else, from dependency ' +
+            'retrieval to artifact upload, varies sharply between them. The shared cost is the one worth optimising first.'
+    },
+    {
+        setup: 'You add a caching step and the build gets slower on the first run.',
+        question: 'What have you traded?',
+        a: 'Correctness for speed',
+        b: 'Nothing at all',
+        c: 'One run for many',
+        e: 'Storage for tests',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Caching content that does not change often is among the configurations most associated with faster builds, and ' +
+            'about 40% of studied projects either do not use it or misuse it. The first run pays to populate the cache and ' +
+            'every run after it collects. A cache does not change what the build checks, which is why correctness is not the ' +
+            'thing being traded.'
+    },
+    {
+        setup: 'Your pipeline retries a failing step three times before giving up.',
+        question: 'What does that guarantee?',
+        a: 'A passing build',
+        b: 'A real diagnosis',
+        c: 'A longer build',
+        e: 'Fewer flaky tests',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 924,616 builds, actions taken to fix a breakage, including retrying and waiting, reliably increase ' +
+            'duration without guaranteeing a passing build. The retry is a bet that the failure was transient. It costs the ' +
+            'wait whether or not the bet pays, and it diagnoses nothing either way.'
+    },
+    {
+        setup: 'Two developers work on files that never touch and merge with no conflict.',
+        question: 'What can still break?',
+        a: 'Nothing at all',
+        b: 'The version control',
+        c: 'The build or tests',
+        e: 'Their branch history',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Conflicts that break the build or fail a test rather than overlapping textually are a documented category, and ' +
+            'the available tools mainly address the textual kind. Two changes can be individually correct, touch no common ' +
+            'line, and still be inconsistent together. A clean merge means no overlapping text, and nothing more than that.'
+    },
+    {
+        setup: 'You are told to keep pull requests small to speed up review.',
+        question: 'What else does it buy?',
+        a: 'Fewer reviewers needed',
+        b: 'Higher test coverage',
+        c: 'A likelier pass',
+        e: 'Longer lived branches',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Change Size'],
+        explanation: 'Across 101,149 pull requests, smaller ones were measurably more likely to pass the build, and most failures ' +
+            'needed only a small change to fix. Splitting the work does not raise coverage or reduce the reviewers needed. ' +
+            'What it changes is how much is riding on each verdict.'
+    },
+    {
+        setup: 'A teammate keeps a feature branch open for two months to avoid disrupting main.',
+        question: 'What are they accumulating?',
+        a: 'Better change isolation',
+        b: 'A cleaner history',
+        c: 'Merge conflict risk',
+        e: 'Faster code reviews',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Roughly one in five merges conflicts and conflicted code is about twice as likely to carry a bug, rising sharply ' +
+            'when the resolution is manual. Practitioners name branch isolation time as the leading factor when asked ' +
+            'directly, and measured branch duration correlates positively with conflict. The isolation is real and it is what ' +
+            'is being paid for.'
+    },
+    {
+        setup: 'Your team debates whether to deploy on Fridays.',
+        question: 'What predicts a failure better?',
+        a: 'The day of week',
+        b: 'The time of day',
+        c: 'The change itself',
+        e: 'The team size',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'The risk that a change causes a failure is predictable from the change: lines added and deleted, how far it ' +
+            'spreads across files and subsystems, and the experience of its author. Those were established on telephone ' +
+            'switch software and replicated across eleven projects. The calendar carries far less than the argument about it ' +
+            'suggests.'
+    },
+    {
+        setup: 'A release goes out and a fix for it has to wait for the next scheduled release.',
+        question: 'What does the wait add?',
+        a: 'Better testing',
+        b: 'Lower risk',
+        c: 'Integration delay',
+        e: 'More reviewers',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Across 72,114 issue reports, 98% of fixed issues had their integration delayed by at least one release. The ' +
+            'delay is not the fixing; it is the waiting between fixed and delivered. Measuring only how fast a team fixes ' +
+            'things misses the part of the journey where most of the calendar time goes.'
+    },
+    {
+        setup: 'You are asked what continuous deployment removes compared with continuous delivery.',
+        question: 'What does it remove?',
+        a: 'The test suite',
+        b: 'The staging step',
+        c: 'The human approval',
+        e: 'The rollback plan',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Deployment'],
+        explanation: 'Continuous delivery means every change is proven releasable and a person decides when it ships. Continuous ' +
+            'deployment removes that decision and ships automatically. The tests, the staging and the rollback plan all ' +
+            'survive the change; the approval is the thing that goes, and it is why the barriers to adopting it are mostly ' +
+            'organisational.'
+    },
+    {
+        setup: 'A change is approved by three people and still causes an outage.',
+        question: 'What does review coverage measure?',
+        a: 'Defects prevented',
+        b: 'Change safety',
+        c: 'Review participation',
+        e: 'Code correctness',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Review coverage counts the proportion of changes that were reviewed. It associates with post-release defects and ' +
+            'a replication could not reproduce that as a direct effect: models without any review predictor fit as well, with ' +
+            'prior defects, module size and authorship carrying the relationship. Coverage measures how much review happened, ' +
+            'not what it caught.'
+    },
+    {
+        setup: 'A colleague says the container image is the same one that ran last year.',
+        question: 'What makes that unlikely?',
+        a: 'An expired registry',
+        b: 'A deleted tag',
+        c: 'Unpinned dependencies',
+        e: 'A changed host',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'Missing version pinning is the largest single source of container definition quality issues, at 28.6% of them. ' +
+            'An unpinned install resolves to whatever is current when the build runs, so rebuilding a year later produces a ' +
+            'different image from the same file. The tag can be identical and the contents are not.'
+    },
+    {
+        setup: 'You find a password written directly into a provisioning script.',
+        question: 'How often does that occur?',
+        a: 'A rare oversight',
+        b: 'Never seen in practice',
+        c: 'Thousands of instances',
+        e: 'Only in test code',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Scanning 15,232 infrastructure scripts found 21,201 security smells including 1,326 hard-coded passwords, and a ' +
+            'replication across two other languages found 7,849 more in 50,323 scripts. A hard-coded secret persisted as long ' +
+            'as 98 months, with a median of 20. Development teams accepted 148 of 212 reported instances as needing a fix.'
+    },
+    {
+        setup: 'Two servers built from the same script behave differently a year later.',
+        question: 'What is the name for that?',
+        a: 'A build failure',
+        b: 'A version conflict',
+        c: 'Configuration drift',
+        e: 'A rollback error',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Configuration'],
+        explanation: 'Drift is the divergence between the state a definition describes and the state a machine is actually in. It ' +
+            'accumulates through changes made outside the definition, which the tooling then cannot see. Writing the ' +
+            'infrastructure down does not by itself prevent this, which is why detecting and reconciling drift is a separate ' +
+            'job from provisioning.'
+    },
+    {
+        setup: 'A leader asks whether the team is doing well because deployments are up.',
+        question: 'What has that measured?',
+        a: 'Team performance',
+        b: 'Software quality',
+        c: 'Deployment count',
+        e: 'Customer value',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'Seven years of data from one large mobile product found that deployment frequency by itself affected neither ' +
+            'developer productivity nor software quality. Frequency forces release automation, and the automation is what ' +
+            'reduced the workload. The count is a real measurement of exactly one thing: how often the team ships.'
+    },
+    {
+        setup: 'Your organisation buys a full toolchain and the delivery does not improve.',
+        question: 'What has it not bought?',
+        a: 'Enough licences',
+        b: 'Faster hardware',
+        c: 'The collaboration',
+        e: 'More pipelines',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A grounded theory built from fifteen successful adoptions provides evidence that collaboration is the core ' +
+            'concern, stated by its authors as contrasting with an existing wisdom that automation and tooling can be enough. ' +
+            'Tooling is the part that can be purchased, which is exactly why it gets mistaken for the whole of the change.'
+    },
+    {
+        setup: 'You are asked which barrier to adoption the research names most consistently.',
+        question: 'What blocks it most?',
+        a: 'Hardware budget',
+        b: 'Vendor lock-in',
+        c: 'Organisational culture',
+        e: 'Network latency',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'Organisational culture heads a list that recurs across a decade and five countries, alongside technical ' +
+            'infrastructure gaps, skill gaps, regulatory requirements and resource constraints. The boundary matters: this is ' +
+            'what practitioners report blocking them, and no study ranks the barriers by measured effect on delivery.'
+    },
+    {
+        setup: 'A team ships weekly and calls itself high-performing on that basis.',
+        question: 'What has not been shown?',
+        a: 'The release cadence',
+        b: 'The automation level',
+        c: 'The quality outcome',
+        e: 'The team size',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Continuous delivery practices are associated with a lower change failure rate, and the association is reported ' +
+            'as overstated where domain and contract complexity make some benefits infeasible. Cadence is observable ' +
+            'directly. Whether the changes are failing less often is a separate measurement, and it is the one the claim ' +
+            'needs.'
     }
 ];
 exports.default = rookieQuestions;

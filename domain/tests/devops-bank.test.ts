@@ -64,9 +64,9 @@ describe('the floor under each DevOps category', () => {
     // Ratcheted by each step of E20 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-230 filed it at 2, which was the
     // whole of Branching, Merging & Feature Flags after the retag. QUIZ-239
-    // raised it to 4 by rewriting the fourteen strays, QUIZ-240 to 21, and every
-    // authoring round raises it again, to 80 at QUIZ-245.
-    const QUESTIONS_PER_CATEGORY = 21;
+    // raised it to 4 by rewriting the fourteen strays, QUIZ-240 to 21, QUIZ-242 to 35, and
+    // every authoring round raises it again, to 80 at QUIZ-245.
+    const QUESTIONS_PER_CATEGORY = 35;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

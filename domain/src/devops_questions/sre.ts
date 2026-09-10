@@ -387,6 +387,251 @@ const sreQuestions = [
             'commercially. A review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of ' +
             'their effectiveness at all, and named it the most striking gap it found. That is an absence someone went looking ' +
             'for, which is different from nobody having asked.'
+    },
+    {
+        setup: 'You are asked why a specific build took fifty minutes when the average is eight.',
+        question: 'What is the likeliest driver?',
+        a: 'A larger codebase',
+        b: 'A slower runner',
+        c: 'Repeated failed commands',
+        e: 'More test files',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 104,442 builds in 67 projects, rerunning failed commands was the factor most associated with long ' +
+            'durations, ahead of project size, team size, configuration size and test density. Builds also ran longer when ' +
+            'triggered on weekdays and in daytime, which is queueing rather than code. The outlier is usually retries, not ' +
+            'scale.'
+    },
+    {
+        setup: 'Half your failed builds this month followed another failed build.',
+        question: 'What does that pattern mean?',
+        a: 'Random distribution',
+        b: 'A hardware fault',
+        c: 'History predicts failure',
+        e: 'A bad merge window',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'In ten of fourteen projects studied, more than half of failed builds followed a previous failure, and the fail ' +
+            'ratio of the last ten builds was significant in every project. The same history effect dominates timeout ' +
+            'prediction, where the timeout status of the most recent build carries the largest share of the explanatory ' +
+            'power.'
+    },
+    {
+        setup: 'You want to know whether open-source build failure research applies to your bank.',
+        question: 'What transfer should you expect?',
+        a: 'A perfect transfer',
+        b: 'No transfer at all',
+        c: 'Partial overlap',
+        e: 'Inverted findings',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A taxonomy from 34,182 failing builds across 349 open-source projects and 418 projects at one financial ' +
+            'organisation found some clusters shared and others appearing in only one setting. It compares one industrial ' +
+            'context against open source rather than industry in general, so it establishes that context matters without ' +
+            'saying how much yours differs.'
+    },
+    {
+        setup: 'You are asked to justify a build cache to a sceptical finance team.',
+        question: 'What did eight years of data show?',
+        a: 'Caching rarely helps',
+        b: 'Caching helps only tests',
+        c: 'Dependency work is heavy',
+        e: 'Caching raises failures',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Across 22.2 million builds from 7,795 projects, dependency retrieval is among the seven of nine build actions ' +
+            'where heavy and typical consumers spend significantly different proportions of time. For heavy consumers it is a ' +
+            'large share, which is what makes caching and job-queue optimisation the levers that help them most.'
+    },
+    {
+        setup: 'Your merge tool resolves a conflict automatically and the suite goes red.',
+        question: 'What does that show?',
+        a: 'The tool is broken',
+        b: 'The tests are flaky',
+        c: 'Automation has a cost',
+        e: 'The merge was textual',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits with each project test suite as the oracle, structured merge resolved more ' +
+            'conflicts than line-based merge and caused measurably more test failures. The increase is small and real. A ' +
+            'combined strategy resolved as many conflicts at significantly lower runtime, which is why combinations rather ' +
+            'than pure structure win.'
+    },
+    {
+        setup: 'You want to know which merges to leave alone entirely.',
+        question: 'What is the model good at?',
+        a: 'Finding hard conflicts',
+        b: 'Ranking by severity',
+        c: 'Clearing safe merges',
+        e: 'Predicting resolution time',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'A classifier over nine lightweight version-control feature sets reached an f1 of 0.95 to 0.97 for safe merge ' +
+            'scenarios against 0.57 to 0.68 for conflicting ones, across 267,657 scenarios. The asymmetry is the value: it ' +
+            'removes the merges that need no speculative work rather than identifying the ones that do.'
+    },
+    {
+        setup: 'Your team resolves a conflict and nobody runs the tests before pushing.',
+        question: 'What do developers rely on instead?',
+        a: 'Static analysis',
+        b: 'A second reviewer',
+        c: 'A visual check',
+        e: 'The merge tool',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Interviews and surveys covering more than 270 developers found that they evaluate their own conflict resolutions ' +
+            'visually for correctness. They also monitor for conflicts reactively and defer resolving based on how complex ' +
+            'the code looks. Those perceptions change how much any preemptive tool actually helps, which is why tools alone ' +
+            'have not fixed this.'
+    },
+    {
+        setup: 'A long-lived branch is finally merged and the conflict takes a full day.',
+        question: 'What best predicted that day?',
+        a: 'The conflict size',
+        b: 'The file count in conflict',
+        c: 'The whole merge size',
+        e: 'The language',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 projects and roughly 81,000 merge scenarios, characteristics of the whole merge correlate with ' +
+            'resolution time more strongly than characteristics of the conflict inside it. Committing in small chunks makes ' +
+            'resolution faster with everything else held constant, and the dependencies between conflicting and ' +
+            'non-conflicting code are named as a main driver.'
+    },
+    {
+        setup: 'Your organisation wants to promote urgent fixes past the usual stabilisation.',
+        question: 'What should bound the policy?',
+        a: 'The requester seniority',
+        b: 'The calendar day',
+        c: 'The patch size',
+        e: 'The component age',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Patches promoted directly to a stabilisation channel introduce regressions that correlate with patch size, and ' +
+            'between a quarter and a third of those regressions were preventable because they were reproducible in widely ' +
+            'used features. Release managers were also measurably more inclined to accept requests from certain people and ' +
+            'components, which no policy document records.'
+    },
+    {
+        setup: 'You move to weekly releases and the test suite stops running in full.',
+        question: 'What has replaced it?',
+        a: 'No testing',
+        b: 'Random sampling',
+        c: 'Risk-focused selection',
+        e: 'Unit tests only',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'Analysing 312,502 test executions across five traditional and nine rapid releases, the scope narrowed rather ' +
+            'than the effort disappearing: deeper investigation of the highest-risk features and regressions, testing spread ' +
+            'more continuously. The costs were suite diversity, a harder-to-sustain testing community and more ' +
+            'deadline-driven work.'
+    },
+    {
+        setup: 'You want the first hour of a release test run to find the most failures.',
+        question: 'What should drive the order?',
+        a: 'File modification date',
+        b: 'Test author',
+        c: 'Recent failures',
+        e: 'Execution speed',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'History-based prioritisation strongly outperformed coverage-based and diversity-based alternatives across nine ' +
+            'rapid desktop releases and 28 rapid mobile and tablet releases. On older traditional releases no technique ' +
+            'dominated, so the advantage belongs to the rapid environment, and it is the recency of the failure knowledge ' +
+            'that explains it.'
+    },
+    {
+        setup: 'Your infrastructure files change more often than you expected.',
+        question: 'What are they coupled to most?',
+        a: 'The documentation',
+        b: 'The build scripts',
+        c: 'The test files',
+        e: 'The release notes',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Analysing the version history of 265 OpenStack projects found infrastructure files are large, churn frequently, ' +
+            'and are coupled most tightly to the test files of the same project. Changing the test framework often forces an ' +
+            'infrastructure change in the same commit. That coupling is the part practitioners least expect.'
+    },
+    {
+        setup: 'You run a security linter over Ansible and over Puppet and compare the rates.',
+        question: 'What rates should you expect?',
+        a: 'Ansible worse',
+        b: 'Puppet worse',
+        c: 'Comparable rates',
+        e: 'Neither affected',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'The seven security smells found in Puppet were replicated across Ansible and Chef at comparable rates, with ' +
+            '46,600 occurrences in 50,323 scripts including 7,849 hard-coded passwords, plus two smells the original study ' +
+            'did not have. The consistency across three languages is what makes the finding strong rather than any one of ' +
+            'them alone.'
+    },
+    {
+        setup: 'Your provisioning repository has grown and someone claims the design must be worse.',
+        question: 'What did the size analysis find?',
+        a: 'Design worsens with size',
+        b: 'Design improves with size',
+        c: 'Design density falls',
+        e: 'Size predicts nothing',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 4,621 Puppet repositories and 8.9 million lines, design configuration smell density showed a negative ' +
+            'correlation with the size of the system while implementation smell density showed no correlation with size at ' +
+            'all. Bigger configuration systems are not proportionally worse designed, which is the opposite of the usual ' +
+            'assumption.'
+    },
+    {
+        setup: 'A director asks for a benchmark against another company delivery metrics.',
+        question: 'What blocks the comparison?',
+        a: 'Data availability',
+        b: 'Tooling differences',
+        c: 'Undefined metrics',
+        e: 'Team size differences',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A review of 139 documents found 22 main delivery metrics in circulation with no agreed definition across the ' +
+            'community. Two organisations reporting the same metric are often not measuring the same thing, so the comparison ' +
+            'fails before availability, tooling or team size get a chance to explain it.'
+    },
+    {
+        setup: 'You are asked whether a platform reduces the mental effort of shipping.',
+        question: 'What can be measured today?',
+        a: 'Effort precisely',
+        b: 'Effort by survey only',
+        c: 'Effort mostly in labs',
+        e: 'Nothing at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A mapping study narrowing 4,175 articles to 63 primary studies found 62% combine sensors, 83% measure during ' +
+            'programming tasks, and the precision of machine-learning techniques in realistic scenarios stays low. Surveys ' +
+            'exist and so do sensors. What does not yet exist is a reliable measurement outside a controlled setting.'
+    },
+    {
+        setup: 'You look for a study that ties a developer-experience change to revenue.',
+        question: 'What will that search return?',
+        a: 'Full causal chains',
+        b: 'Randomised trials',
+        c: 'Partial chains',
+        e: 'No studies at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'Of 160 empirical studies mapped across eighteen years, only 39 explicitly traced a full chain from intervention ' +
+            'through software outcome to a business measure. The rest stop partway. Quality measures were affected more often ' +
+            'than productivity ones, which runs against where the attention usually goes.'
+    },
+    {
+        setup: 'A team lead ranks their developers and you check the ranking against commits.',
+        question: 'What did the ranking comparison show?',
+        a: 'Commits agree closely',
+        b: 'Commits agree perfectly',
+        c: 'Code metrics agree more',
+        e: 'Neither agrees at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'In a multi-case study across nine projects at two long-established organisations, code-based metrics correlated ' +
+            'more closely with leaders own rankings than commit-based ones, and leaders said they would adopt them. What they ' +
+            'valued was not replacing judgement but finding productive developers the organisation had underestimated.'
     }
 ];
 

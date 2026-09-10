@@ -156,7 +156,7 @@ const platformQuestions = [
     },
     {
         setup: 'A team wants their builds under ten minutes and starts adding parallel runners.',
-        question: 'What did measurement favour?',
+        question: 'What did the build data favour?',
         a: 'More parallel runners',
         b: 'Bigger machines',
         c: 'Caching stable content',
@@ -281,7 +281,7 @@ const platformQuestions = [
     },
     {
         setup: 'You want to know whether faster releases made your product less secure.',
-        question: 'What did the comparison show?',
+        question: 'What did the security comparison show?',
         a: 'The rate rose',
         b: 'The rate halved',
         c: 'The rate held',
@@ -295,7 +295,7 @@ const platformQuestions = [
     },
     {
         setup: 'You are choosing what to gate before a release and have limited attention.',
-        question: 'Where do escaped defects concentrate?',
+        question: 'Where do escaped defects sit?',
         a: 'In new modules',
         b: 'In small files',
         c: 'In old churning components',
@@ -390,6 +390,248 @@ const platformQuestions = [
             'demands delivered per month and user satisfaction, while bugs, security vulnerabilities, code smells, duplicated ' +
             'code and complexity did not move. So the claim holds for what the customer receives and is unsupported for what ' +
             'the repository contains.'
+    },
+    {
+        setup: 'Your service reports 99% build success and developers still distrust it.',
+        question: 'What could explain that gap?',
+        a: 'Slow notifications',
+        b: 'Poor log formatting',
+        c: 'Jobs failing silently',
+        e: 'Too many branches',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 142,387 industrial jobs, 11% of successful ones were rerun and 35% of those reruns came more than a day ' +
+            'later. Eleven categories of silent failure were catalogued from public issues, led by artifact operation errors, ' +
+            'caching errors and ignored exit codes. A success rate counts verdicts, not whether the work behind them ' +
+            'happened.'
+    },
+    {
+        setup: 'You cap build time at fifteen minutes to protect the shared runners.',
+        question: 'What does a capped build return?',
+        a: 'A partial result',
+        b: 'A failure verdict',
+        c: 'No verdict at all',
+        e: 'A cached verdict',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'A build that hits the limit is terminated, so it spends the whole budget the service will give and reports ' +
+            'neither pass nor fail. Measured across 105,663 builds, timeouts ran a median 19.7 minutes against 3.4 for a ' +
+            'build that resolves, and 64% arrived consecutively with a median day before anything passed or failed.'
+    },
+    {
+        setup: 'You want the pipeline to tell a developer whether a red build is theirs.',
+        question: 'Which signal helps most?',
+        a: 'The file count',
+        b: 'The test names',
+        c: 'Similar recent errors',
+        e: 'The branch age',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Across 77,354 failures in seven projects, the indicators that identified an unrelated failure were the latency ' +
+            'from patch to triggering push, similarity of the error message to recent failures, and the number of comments ' +
+            'preceding it. Developers spent a median four hours making this call by hand, and a fifth of unrelated cases were ' +
+            'unrelated test failures.'
+    },
+    {
+        setup: 'Your organisation reports build health improving while incidents hold steady.',
+        question: 'Which sub-practice tracks bug issues?',
+        a: 'Total build count',
+        b: 'Pipeline complexity',
+        c: 'Breakage lifetime',
+        e: 'Runner utilisation',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Tracking 90 projects over two years, build activity, build health and the time taken to fix broken builds all ' +
+            'correlated with the number of bug-related issues, while build activity and commit activity correlated with ' +
+            'merged pull requests. Counting builds measures throughput; how long a breakage lives is what moves with the ' +
+            'defects.'
+    },
+    {
+        setup: 'You propose a rule that any branch older than a week must be rebased.',
+        question: 'What does the rule not catch?',
+        a: 'Long-lived branches',
+        b: 'Stale dependency versions',
+        c: 'Edits during rebase',
+        e: 'Large unreviewed diffs',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'In 34.2% of rebase scenarios that produced no conflict, developers added new changes during the rebase itself. ' +
+            'The rule addresses branch age, which is a real driver of conflict. It cannot see the editing, because the ' +
+            'rewritten history looks like a clean replay and no conflict marker is ever raised.'
+    },
+    {
+        setup: 'Your team debates whether to trust a merge-conflict prediction service.',
+        question: 'What did developer intuition score?',
+        a: 'Better than models',
+        b: 'Equal to models',
+        c: 'No predictive power',
+        e: 'Best on large branches',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Seven indicators inferred from a survey of 41 developers were tested against 163 projects, 21,488 merge ' +
+            'scenarios and 49,449,773 lines of code, and none predicted conflict frequency. A model fitted on repository ' +
+            'features does work, and mainly for the opposite job: identifying the merges that are safe to skip.'
+    },
+    {
+        setup: 'You are asked which side of a merge to review more carefully.',
+        question: 'Which side carries more signal?',
+        a: 'Both sides equally',
+        b: 'The receiving side',
+        c: 'The incoming side',
+        e: 'Neither side',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Across 182,273 merge scenarios in eight languages, attributes of the branch being integrated influenced whether ' +
+            'the merge conflicted more than the same attributes on the receiving branch. Changed files, commits, changed ' +
+            'lines and committers carry the most weight. Version control shows neither asymmetry, so it is not something ' +
+            'practice teaches you.'
+    },
+    {
+        setup: 'A release manager asks who should be paired to reduce conflicts.',
+        question: 'Which combination conflicts most?',
+        a: 'Two occasional people',
+        b: 'Two top contributors',
+        c: 'Top and occasional',
+        e: 'Any random pair',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 systems, top contributors at project level and occasional contributors at merge-scenario level caused ' +
+            'more conflicts than other roles, and when both worked the source branch the chance of a conflict reached 32.31%. ' +
+            'Combining social with technical signals reached 0.92 accuracy with 1.00 recall.'
+    },
+    {
+        setup: 'Your change board meets weekly and the queue is now three weeks long.',
+        question: 'What does the governance evidence support?',
+        a: 'Boards beat gating',
+        b: 'Gating beats boards',
+        c: 'Risk-based screening',
+        e: 'Removing all gates',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Nobody has compared a formal board against peer review or automated gating, so the direct question is ' +
+            'unanswered. What is measured is adjacent and strong: gating on modelled change risk rather than the calendar let ' +
+            'one large organisation land 42% more change with 52% fewer outages, gating only 16% of changes.'
+    },
+    {
+        setup: 'You want to reduce the review effort without missing the risky changes.',
+        question: 'What does modelling buy you?',
+        a: 'Every risky change',
+        b: 'Half of the defects',
+        c: 'A third of them',
+        e: 'Nothing measurable at all',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Ranking changes by modelled risk finds about 35% of all defect-inducing changes for 20% of the effort of ' +
+            'inspecting everything, measured across six open-source and five commercial projects. The remaining 65% is the ' +
+            'cost of spending a fifth of the effort, and no model in this literature claims to find every risky change.'
+    },
+    {
+        setup: 'Your product moved to a two-week cycle and security is worried.',
+        question: 'What did comparison find?',
+        a: 'More vulnerabilities',
+        b: 'Half as many',
+        c: 'No measurable rise',
+        e: 'Twice as many',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Reported vulnerabilities in rapid-release versions were correlated against extended-release versions of the same ' +
+            'code base, which removes most causes other than the cycle. The rate did not rise, and newly released unfamiliar ' +
+            'code took attackers time to exploit. It is one product, and the authors present it as provocative rather than ' +
+            'settled.'
+    },
+    {
+        setup: 'You are choosing which components to gate hardest before release.',
+        question: 'Which components hold escaped defects?',
+        a: 'In the newest code',
+        b: 'In the smallest files',
+        c: 'In old churning code',
+        e: 'In generated code',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Across more than 14,000 defects from open-source C, C++ and Java systems, defects that escaped testing ' +
+            'concentrated in older, frequently modified, high-churn components, and took longer and more complex fixes than ' +
+            'those caught earlier. The authors conclude that residual defects come from evolutionary and process dynamics ' +
+            'rather than code structure alone.'
+    },
+    {
+        setup: 'You add a linter to the provisioning pipeline and the count of findings drops.',
+        question: 'What has certainly dropped?',
+        a: 'The real risk',
+        b: 'The smell count',
+        c: 'The detected smells',
+        e: 'The build time',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Over 55% of infrastructure security smells involve data-flow indirection and over 32% need a whole-project ' +
+            'analysis, so a syntactic detector reports a floor. Developers also disagree about whether a smell is present in ' +
+            '46.3% of cases, against 1.6% for ordinary code. A falling count is a falling count of what this tool can see.'
+    },
+    {
+        setup: 'You inherit a Terraform repository and check the provider versions.',
+        question: 'What will you probably find?',
+        a: 'Versions current',
+        b: 'Versions unpinned',
+        c: 'Versions months behind',
+        e: 'No providers used',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 23,404 commits in 194 open-source Terraform projects, technical lag on the AWS provider rose steadily to ' +
+            'a monthly average of about nine months by 2025, and only 1.86% of commits updated a provider at all. The stated ' +
+            'reason is review effort: an update touches a median of seven files across several directories.'
+    },
+    {
+        setup: 'Your orchestration manifests pass every tool you have.',
+        question: 'What can you safely conclude?',
+        a: 'They are correct',
+        b: 'They are secure',
+        c: 'Half the categories checked',
+        e: 'Nothing was found',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'Studying 719 orchestration configuration defects produced fifteen categories, seven not previously reported in ' +
+            'other systems, and eight publicly available tools detected eight of the fifteen. Precision and recall are ' +
+            'highest for defects about data fields, which is where the tooling is strongest and the consequence is mildest.'
+    },
+    {
+        setup: 'Someone repairs the container smells and asks what measurably changed.',
+        question: 'What changed most reliably?',
+        a: 'The startup latency',
+        b: 'The runtime memory',
+        c: 'The image size',
+        e: 'The request throughput',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Repairing 16,145 smells across 11,313 container definitions removed an average 48.06 MB per image, about 4.6%, ' +
+            'and up to 89% in specific cases. The most impactful smells relate to package managers and are easy to fix. 26 of ' +
+            '34 offered fixes were merged, contributing a 3.46 GB saving, so maintainers accept them.'
+    },
+    {
+        setup: 'You want the delivery dashboard to survive contact with a sceptical engineer.',
+        question: 'What must it carry?',
+        a: 'A single index',
+        b: 'Vendor benchmarks',
+        c: 'Its own definitions',
+        e: 'Historical targets',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A review of 139 documents found 22 main delivery metrics in circulation with no agreed definition. Without ' +
+            'stating what each number counts, the dashboard cannot be compared with another team, another quarter, or the ' +
+            'benchmark it is being held against. The definition is the part that makes the rest arguable rather than ' +
+            'decorative.'
+    },
+    {
+        setup: 'A director asks what proportion of platform engineering research is peer-reviewed.',
+        question: 'What share was peer-reviewed?',
+        a: 'Around four fifths',
+        b: 'Around half',
+        c: 'Under a twentieth',
+        e: 'None at all',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A multivocal review spanning 88 sources found only 2.3% came from top-tier venues with platform engineering as ' +
+            'their primary topic, and fewer than a dozen peer-reviewed papers addressed it directly. Practitioner communities ' +
+            'produced the authoritative definitions, frameworks and measurement instruments, and academic engagement trails ' +
+            'them by two to three years.'
     }
 ];
 
