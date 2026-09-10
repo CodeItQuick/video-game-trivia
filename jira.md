@@ -1393,6 +1393,67 @@ The rule is a discipline and this ticket is the guard.
 
 ## E3 — Question Banks
 
+### QUIZ-247 · A stem shared by two banks makes one of them show the other's evidence
+**Type:** Bug | **Priority:** P1 | **Status:** ⬜ Not started
+
+**Discovered by:** QUIZ-239 on 2026-09-10, when a rewritten DevOps question's
+citation silently failed to appear
+
+`generate-citations.mjs` keys the generated file by question stem alone, in a
+single global namespace: `citationsByStem` maps a stem to its citations with no
+area in the key. The generator **does** fail when two questions inside one area
+share a stem, at the check that reports "share an identical question stem, so
+citations cannot be keyed by text". It does not check across areas. When two
+banks use the same stem, the last area written wins and the other's citations are
+silently discarded.
+
+**This is live and it is not small.** Measured on 2026-09-10 across every bank:
+
+- **49 stems are shared by two or more banks.**
+- **47 of those are cited**, so 47 stems currently resolve to one area's evidence
+  while another area's question carries the same words.
+- `What should you conclude?` is owned by four banks — code quality,
+  observability, software testing and system design — and resolves to
+  observability. The other three lose their evidence.
+
+The affected banks are the four that E16 to E19 grew to 400 questions, which is
+where the short interrogative stems come from. `converting-a-bank-to-categories`
+already warns that short stems collide; the warning is scoped to one bank and the
+collision is not.
+
+**Two distinct symptoms, and the second is worse:**
+
+1. A question shows **no** Evidence panel although its ledger reference resolves
+   and `validate-citation-wiring.mjs` reports the area enabled.
+2. A question shows **another bank's** Evidence panel. Before QUIZ-239 reworded
+   six DevOps stems, two system design questions were displaying DevOps claims:
+   `What does the evidence favour?` resolved to `devops-06` and `devops-20`, and
+   `What does the evidence report?` to `devops-02`. Rewording the DevOps side
+   returned both to `system_design-02` and `system_design-94`.
+
+**Nothing catches it.** The ledger validates, the citation wiring validates, the
+build is green and every test passes. It is QUIZ-226's family — a key that is not
+unique — arriving through the global namespace rather than through a positional
+index.
+
+**DevOps is clean as of QUIZ-239** and holds zero cross-bank stem collisions. The
+other banks are not, and every authoring round in any bank can add more.
+
+**Acceptance Criteria:**
+- `generate-citations.mjs` fails on a stem shared across areas, with the same
+  clarity as the existing within-area check, naming both areas and both files
+- The 47 existing collisions are resolved by rewording stems, and the ledger
+  references are positional so no reference needs editing
+- A note records which area each contested stem belonged to before the fix, so a
+  reader can tell a repair from a regression
+- Consider keying the generated file by area and stem rather than stem alone,
+  which removes the class rather than the instances. That is a larger change and
+  it is the durable one
+- `converting-a-bank-to-categories` gains the cross-bank half of its
+  duplicate-stem mistake
+
+---
+
 ### QUIZ-010 · Author System Design question bank (40+ questions)
 **Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 
@@ -11564,8 +11625,75 @@ A mapping pass and not a research pass. Zero queries.
 ---
 
 ### QUIZ-239 · Rewrite the thirteen DevOps questions that belong to another bank
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-226, QUIZ-232, QUIZ-238
+
+**Shipped:** 2026-09-10. **Fourteen questions rewritten in place, none deleted.**
+The bank still holds exactly 40 questions, 10 a tier, and every question sits at
+the index it sat at before.
+
+**Fourteen, not thirteen.** `staff.ts#7` joined the list. It asks about
+platform-team value, which is DevOps's own subject, but it keyed `devops-14` and
+QUIZ-232 moved that claim to the agile ledger, so it was left keying nothing. It
+is now keyed to `devops-94`, which measures how little evidence platform
+engineering actually has, with the folklore row `devops-95` as its distractor.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | rookie | sre | platform | staff | total |
+|---|---|---|---|---|---|
+| Integration & Build Pipelines | 2 | 3 | 2 | 1 | 8 |
+| Branching, Merging & Feature Flags | **0** | 2 | 1 | 2 | 5 |
+| Release & Change Control | 1 | 1 | 2 | 2 | 6 |
+| Environments & Reproducibility | 6 | 4 | 4 | 3 | 17 |
+| Adoption & Delivery Performance | 1 | **0** | 1 | 2 | 4 |
+
+**Empty cells fall from seven to two and the floor rises from 2 to 4.** The two
+remaining holes are Branching in the rookie tier and Adoption in the SRE tier,
+and QUIZ-240 fills them alongside the no-empty-cell guard.
+
+**Cited questions go from 5 to 19**, and eight of the fourteen rewrites key a
+folklore distractor, which this bank could not do at all before QUIZ-234.
+
+---
+
+**This ticket found a defect bigger than the one it was guarding against, and it
+is filed as QUIZ-247.**
+
+The append-only diff came back **0 entries removed, 16 added** — the positional
+rule held. But two of the fourteen rewrites produced no citation at all, and the
+reason was not positional.
+
+`generate-citations.mjs` keys the generated file by stem alone in a single global
+namespace. It fails when two questions **inside one area** share a stem, and it
+does not look across areas. Where two banks share a stem, the last area written
+wins and the other's citations are discarded in silence.
+
+**It was live and it was running the wrong way.** Before this ticket, two
+**system design** questions were displaying **DevOps** evidence:
+`What does the evidence favour?` resolved to `devops-06` and `devops-20`, and
+`What does the evidence report?` to `devops-02`. Rewording six DevOps stems
+returned both keys to `system_design-02` and `system_design-94`. Those are the
+two changed entries in the diff, and they are a repair rather than a regression.
+
+Measured across the whole project: **49 stems are shared by two or more banks and
+47 of them are cited.** `What should you conclude?` is owned by four banks and
+resolves to one. **DevOps now holds zero cross-bank collisions**; the other banks
+are QUIZ-247's job.
+
+The generator's own within-area check is what caught the first half of this: it
+refused `staff.ts#3` and `staff.ts#5` sharing "What does the evidence favour?"
+during this ticket, which is the guard working exactly as intended and the reason
+to give it the cross-area half.
+
+---
+
+**Gates.** `answer-length-stats.mjs` flags 2 of 40, both pre-existing and owned by
+QUIZ-246; the two it flagged in `staff.ts` are gone because those questions were
+rewritten, and one flag this ticket introduced in `platform.ts#2` was fixed here
+by lengthening its wrong answers rather than shortening the key.
+`question-friction.mjs` flags 0 of 40. All 40 stems are unique. Domain 391 and
+server 319 passing. The floor guard is ratcheted to 4.
 
 **Discovered by:** grilling E20 on 2026-09-10
 
@@ -11931,7 +12059,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | No        |
@@ -11939,3 +12067,4 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |

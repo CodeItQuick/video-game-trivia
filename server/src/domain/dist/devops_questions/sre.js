@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const sreQuestions = [
     {
         setup: 'A log-shipping sidecar needs the same filesystem and localhost as your app.',
-        question: 'What do you reach for?',
+        question: 'Which unit do you reach for?',
         a: 'Two deployments',
         b: 'A shared volume',
         c: 'One pod',
@@ -30,7 +30,7 @@ const sreQuestions = [
     },
     {
         setup: 'Your team asks what a mature build and release pipeline actually buys.',
-        question: 'What does the evidence report?',
+        question: 'What does mature delivery buy?',
         a: 'Speed only',
         b: 'Stability only',
         c: 'Both together',
@@ -57,18 +57,18 @@ const sreQuestions = [
             'individual pods, and says nothing about who may reach them.'
     },
     {
-        setup: 'Every dashboard is green and a customer reports that checkout is failing.',
+        setup: 'Every job in the pipeline reports success and the artifact never reaches the registry.',
         question: 'What does that expose?',
-        a: 'Broken alerting',
-        b: 'Stale dashboards',
-        c: 'Unasked questions',
-        e: 'Missing logs',
+        a: 'A flaky test',
+        b: 'A slow build',
+        c: 'A silent failure',
+        e: 'A cache miss',
         mmr: 200,
-        tags: ['Environments & Reproducibility', 'Observability'],
-        explanation: 'Dashboards show the failures somebody predicted when they built them. A green board means none of ' +
-            'those is happening, and says nothing about a mode nobody anticipated. The useful property is being able to ask ' +
-            'a question you did not prepare for, which needs high-cardinality data rather than more panels. Adding another ' +
-            'dashboard for this specific failure fixes today and not the class.'
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'A job can be marked successful and still skip all or part of its work. Across 142,387 industrial jobs, 11% of ' +
+            'successful ones were rerun and a third of those reruns came more than a day later, which is developers not ' +
+            'trusting a green result. The catalogued causes are led by artifact operation errors, caching errors and ' +
+            'ignored exit codes. A flaky test and a slow build both leave a signal; this leaves a passing one.'
     },
     {
         setup: 'A teammate proposes feature toggles everywhere so nothing ever needs a long-lived branch.',
@@ -127,18 +127,18 @@ const sreQuestions = [
             'the requirement and only a traffic switch meets it.'
     },
     {
-        setup: 'Traffic triples every weekday morning and your pods saturate.',
-        question: 'What should you configure?',
-        a: 'Bigger nodes',
-        b: 'Fixed replicas',
-        c: 'Metric-driven scaling',
-        e: 'More namespaces',
+        setup: 'A colleague rebases a long branch onto main and pushes with no conflict reported.',
+        question: 'What can still have changed?',
+        a: 'Nothing at all',
+        b: 'The commit order',
+        c: 'The code itself',
+        e: 'The merge base',
         mmr: 200,
-        tags: ['Environments & Reproducibility', 'Scalability'],
-        explanation: 'Scaling replica count against an observed metric handles a predictable daily peak without paying for ' +
-            'peak capacity all night. Bigger nodes solve it by permanently overprovisioning, which works and costs more. A ' +
-            'longer timeout makes saturation less visible without making it less real, and is the answer that turns a ' +
-            'capacity problem into a latency problem nobody is watching.'
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'In about a third of rebase scenarios that produced no conflict at all, the developer added new changes while ' +
+            'rebasing. The commit order and the merge base change by definition, which is what a rebase is for and not a ' +
+            'surprise. The surprise is the silent editing: the history that lands is not the history anyone reviewed, and ' +
+            'no conflict marker ever appeared to say so.'
     }
 ];
 exports.default = sreQuestions;

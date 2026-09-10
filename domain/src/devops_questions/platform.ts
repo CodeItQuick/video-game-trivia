@@ -1,31 +1,31 @@
 const platformQuestions = [
     {
-        setup: 'Your contract promises 99.9 percent uptime to the customer.',
-        question: 'Where should the internal target sit?',
-        a: 'At the contract',
-        b: 'Below the contract',
-        c: 'Above the contract',
-        e: 'Unset entirely',
+        setup: 'Your pipeline takes forty minutes and the team keeps retrying failed steps to get it green.',
+        question: 'What is the retrying doing?',
+        a: 'Finding real bugs',
+        b: 'Saving review time',
+        c: 'Lengthening the build',
+        e: 'Reducing flakiness',
         mmr: 350,
-        tags: ['Adoption & Delivery Performance', 'Reliability'],
-        explanation: 'The internal objective is set stricter than the contractual one so you breach your own number first ' +
-            'and have room to react before anyone outside notices. A target set at the contract gives no warning, and one ' +
-            'set below it guarantees the contract breaks before the alarm does. Aiming at a hundred percent is a different ' +
-            'error: it removes the budget that makes shipping possible at all.'
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Rerunning failed commands is the factor most strongly associated with long build durations, ahead of project ' +
+            'size, team size and test density. Across nearly a million builds, actions taken to fix a breakage reliably ' +
+            'increase duration without guaranteeing a passing build. So the retry buys neither the bug nor the stability it ' +
+            'feels like it is buying, and it charges the whole team the wait.'
     },
     {
-        setup: 'Your service has burned ninety percent of its error budget with a month of the quarter left.',
-        question: 'What should change?',
-        a: 'Nothing yet',
-        b: 'Budget increase',
-        c: 'Shipping pause',
-        e: 'Total freeze',
+        setup: 'You are asked where to spend effort so that every team in the company gets a faster pipeline.',
+        question: 'Which stages are shared?',
+        a: 'Retrieving the dependencies',
+        b: 'Uploading the artifacts',
+        c: 'Compiling and testing',
+        e: 'Setting up environments',
         mmr: 350,
-        tags: ['Adoption & Delivery Performance', 'Reliability'],
-        explanation: 'The budget exists to make the trade explicit: while it lasts you may spend it on shipping, and when ' +
-            'it runs low reliability work takes priority until it recovers. Stopping every deploy is the overreaction and ' +
-            'blocks the fixes too. Raising the budget or lowering the objective removes the signal instead of responding ' +
-            'to it, which is the tempting move because it makes the dashboard green.'
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 22.2 million builds, heavy users and ordinary users spend significantly different proportions of time ' +
+            'on seven of the nine build actions. The two they do not differ on are compilation and testing, which take a ' +
+            'median third of build time for everybody. That is what makes them the right target: optimising an action that ' +
+            'only one group is slow at helps only that group.'
     },
     {
         setup: 'A leader asks why the DevOps rollout stalled when every tool was bought and installed.',
@@ -56,18 +56,19 @@ const platformQuestions = [
             'redeploy, which is where consistency quietly breaks down.'
     },
     {
-        setup: 'After an outage a manager asks who pushed the bad change.',
-        question: 'Why is naming the person costly?',
-        a: 'It is unfair',
-        b: 'It wastes time',
-        c: 'It suppresses learning',
-        e: 'It slows recovery',
+        setup: 'A manager proposes raising the review-coverage target to bring post-release defects down.',
+        question: 'What does the replication show?',
+        a: 'Coverage drives defects',
+        b: 'Coverage is irrelevant',
+        c: 'The link is indirect',
+        e: 'Coverage raises defects',
         mmr: 350,
-        tags: ['Adoption & Delivery Performance', 'DevOps Culture'],
-        explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
-            'carrying the effect, and in agile teams it is what makes developers willing to admit mistakes and take ' +
-            'initiative on quality. A retrospective that assigns fault teaches everyone present to disclose less next ' +
-            'time. The output that helps is contributing factors and owned actions, which needs the same safety to produce.'
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Review coverage, participation and expertise do associate with post-release defects, and a replication on a ' +
+            'different code base could not reproduce that as a direct effect. Models built without any review predictor fit ' +
+            'as well or better, and prior defects, module size and authorship carry the relationship. The path that ' +
+            'survives runs the other way round: changes with no review discussion tend to sit in files that already had ' +
+            'many defects.'
     },
     {
         setup: 'Someone edits a deployment by hand at two in the morning and the change vanishes twenty minutes later.',
@@ -98,18 +99,18 @@ const platformQuestions = [
             'rather than a fix.'
     },
     {
-        setup: 'Checkout takes eight seconds, crosses nine services, and nobody can say which one is slow.',
-        question: 'What is missing?',
-        a: 'More logging',
-        b: 'Better metrics',
-        c: 'Distributed tracing',
-        e: 'More dashboards',
+        setup: 'You cannot review every change and want the review effort to find the most defects.',
+        question: 'For a fifth of the effort, what share?',
+        a: 'Nearly all',
+        b: 'About a tenth',
+        c: 'About a third',
+        e: 'About two thirds',
         mmr: 350,
-        tags: ['Environments & Reproducibility', 'Microservices'],
-        explanation: 'Tracing follows one request across every service it touches and times each hop, which is the only one ' +
-            'of these that answers "which of the nine". Metrics tell you each service\'s aggregate latency and cannot ' +
-            'attribute this request. Logs hold the detail and no thread connecting them. More of either is the natural ' +
-            'response and does not produce the missing view.'
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Ranking changes by modelled risk finds about 35% of all defect-inducing changes for 20% of the effort it would ' +
+            'take to inspect every change, measured across six open-source and five commercial projects. The other 65% is ' +
+            'the cost you accept for spending a fifth of the effort. The risk itself is predicted from the change: lines ' +
+            'added and deleted, how far it spreads across files and subsystems, and the experience of its author.'
     },
     {
         setup: 'Two servers built from the same script have drifted apart after a year of patching.',
@@ -126,18 +127,18 @@ const platformQuestions = [
             'removes the mechanism that creates it.'
     },
     {
-        setup: 'One malformed message keeps failing, retrying, and blocking the queue behind it.',
-        question: 'Where should the message go?',
-        a: 'Back to queue',
-        b: 'Back to sender',
-        c: 'Into a sideline',
-        e: 'To queue front',
+        setup: 'Two branches conflict and the team argues about which conflict will take longest to resolve.',
+        question: 'What predicts the time?',
+        a: 'The conflict size',
+        b: 'The language used',
+        c: 'The merge size',
+        e: 'The branch age',
         mmr: 350,
-        tags: ['Environments & Reproducibility', 'Messaging'],
-        explanation: 'Once its retries are exhausted the message moves aside to a dead-letter queue, so the rest of the ' +
-            'work flows and the bad message is still there to investigate. Discarding it unblocks the queue and destroys ' +
-            'the evidence, which is the fast answer and the one that makes the next occurrence unexplainable. Returning it ' +
-            'to the queue is what is already happening and is why nothing else is moving.'
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 projects and about 81,000 merge scenarios, the characteristics of the whole merge correlate with ' +
+            'resolution time more strongly than the characteristics of the conflict inside it. The chunks and lines in the ' +
+            'merge, the developers involved and the complexity of the surrounding code all matter, and committing in small ' +
+            'chunks makes resolution measurably faster with everything else held constant.'
     }
 ];
 

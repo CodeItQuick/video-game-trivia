@@ -72,18 +72,18 @@ const rookieQuestions = [
             'synonyms is how a deployment ends up with no redundancy while looking like it has some.'
     },
     {
-        setup: 'One of your three application instances starts returning errors.',
-        question: 'What should the load balancer do?',
-        a: 'Restart it',
-        b: 'Ignore it',
-        c: 'Remove it',
-        e: 'Alert someone',
+        setup: 'A manager says the team is more productive because it now deploys twice a day.',
+        question: 'What does that measure?',
+        a: 'Team productivity',
+        b: 'Software quality',
+        c: 'Release cadence',
+        e: 'Code output',
         mmr: 100,
-        tags: ['Environments & Reproducibility', 'Load Balancing'],
-        explanation: 'It takes the unhealthy instance out of rotation and spreads requests across the two that are ' +
-            'working, which requires a health check to actually be configured. Restarting and redeploying are recovery ' +
-            'actions belonging to something else. Continuing to route to a failing instance while alerting is the ' +
-            'behaviour that turns one broken instance into a third of requests failing.'
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Seven years of release data from one large mobile product found that deployment frequency by itself changed ' +
+            'neither developer productivity nor software quality. What improved was the release automation that a faster ' +
+            'cadence forces, and that automation is what reduced the workload. Frequency is the forcing function and not ' +
+            'the benefit, so counting deploys tells you how often you ship and nothing about whether the work got better.'
     },
     {
         setup: 'You are asked what the file at the root of the repository named Dockerfile does.',
@@ -129,7 +129,7 @@ const rookieQuestions = [
     },
     {
         setup: 'A container starts in under a second and the virtual machine beside it takes a minute.',
-        question: 'What explains the difference?',
+        question: 'Why does the container start faster?',
         a: 'Smaller disk image',
         b: 'Faster network',
         c: 'Shared host kernel',

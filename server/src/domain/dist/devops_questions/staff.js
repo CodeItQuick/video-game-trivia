@@ -2,18 +2,18 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const staffQuestions = [
     {
-        setup: 'Cloud spend is up sixty percent and no team can say which of their services caused it.',
-        question: 'What discipline addresses that?',
-        a: 'Capacity planning',
-        b: 'Budget freezing',
-        c: 'Cost accountability',
-        e: 'Instance rightsizing',
+        setup: 'Two divisions report their change failure rate and the numbers turn out not to be comparable.',
+        question: 'Why are they not?',
+        a: 'Different tooling',
+        b: 'Different team sizes',
+        c: 'No agreed definition',
+        e: 'Different release dates',
         mmr: 400,
-        tags: ['Adoption & Delivery Performance', 'Cost'],
-        explanation: 'The gap here is not that the bill is large, it is that nobody can attribute it. Joining engineering, ' +
-            'finance and business so that spend is visible per service and owned by the team creating it is what turns a ' +
-            'number into a decision. Rightsizing and negotiation reduce this month\'s figure and leave the same blindness ' +
-            'in place for next quarter.'
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A review of 139 documents across the community found 22 main delivery metrics and no agreed definition for ' +
+            'them. Two organisations reporting the same metric are frequently not measuring the same thing, so the ' +
+            'comparison fails before tooling, team size or cadence get a chance to explain it. This is the boundary on ' +
+            'every cross-organisation delivery benchmark, including the four-metric framing.'
     },
     {
         setup: 'One pod is repeatedly killed for memory while a neighbour under CPU pressure merely runs slowly.',
@@ -30,18 +30,18 @@ const staffQuestions = [
             'the same instinct produces surprises.'
     },
     {
-        setup: 'Your failover has never been exercised outside a planning document.',
-        question: 'What discipline would change that?',
-        a: 'Load testing',
-        b: 'Disaster planning',
-        c: 'Failure injection',
-        e: 'Penetration testing',
+        setup: 'Your organisation freezes the codebase for three weeks before every major release.',
+        question: 'What should replace the freeze?',
+        a: 'A longer freeze',
+        b: 'Freezing earlier',
+        c: 'Gating on risk',
+        e: 'No gate at all',
         mmr: 400,
-        tags: ['Release & Change Control', 'Reliability'],
-        explanation: 'Injecting failure under controlled conditions turns an assumption into an observation, and it is the ' +
-            'only entry here that tests whether the failover actually works. Load and capacity testing answer how much ' +
-            'traffic the healthy system takes. Reviewing the runbook checks that the document is coherent, which is ' +
-            'valuable and is not evidence that the mechanism it describes functions.'
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Replacing a calendar freeze with a gate on modelled change risk let one large organisation land 42% more ' +
+            'changes than the previous year while outages fell 52%, with only 16% of changes gated at all. A longer or ' +
+            'earlier freeze buys the same protection more expensively, and removing the gate entirely gives up the ' +
+            'protection. The freeze was never what made the release safe; screening the risky changes was.'
     },
     {
         setup: 'A node drain has hung for an hour and your disruption budget requires every replica to stay available.',
@@ -59,7 +59,7 @@ const staffQuestions = [
     },
     {
         setup: 'A team proposes long-lived feature branches so that mainline always stays releasable.',
-        question: 'What does the evidence favour?',
+        question: 'Which workflow does evidence favour?',
         a: 'Longer branches',
         b: 'Branch per team',
         c: 'Developing on mainline',
@@ -86,60 +86,60 @@ const staffQuestions = [
             'running, and the requirement was that it never runs.'
     },
     {
-        setup: 'Product teams keep filing tickets asking your platform team to deploy for them.',
-        question: 'What does self-service buy them?',
-        a: 'Lower cost',
-        b: 'Faster tickets',
-        c: 'Autonomy',
-        e: 'Fewer meetings',
+        setup: 'A director asks for the evidence that a dedicated platform team pays for itself.',
+        question: 'What does the literature hold?',
+        a: 'Strong measured gains',
+        b: 'A measured null result',
+        c: 'Almost no evidence',
+        e: 'Contested findings',
         mmr: 400,
         tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
-        explanation: 'Building paths teams can walk themselves removes your queue from their critical path, and the gain is ' +
-            'larger than the time saved. In software teams autonomy increases psychological safety, and psychological ' +
-            'safety has a positive effect on both team reflexivity and team performance. Answering the tickets faster ' +
-            'optimises the queue and leaves the dependency, which is the thing costing them.'
+        explanation: 'A review spanning 88 sources found that only 2.3% came from top-tier venues with platform engineering as their ' +
+            'primary topic, and that academic work trails practice by two to three years. Scorecards, the main governance ' +
+            'mechanism inside these platforms, have no peer-reviewed evidence of effectiveness at all. That is not a null ' +
+            'result and it is not a contested one: nobody has run the study, and saying so is the honest answer.'
     },
     {
-        setup: 'Every incident this year had a cause nobody had written an alert for.',
-        question: 'How should you instrument?',
-        a: 'More alerts',
-        b: 'More dashboards',
-        c: 'High-cardinality telemetry',
-        e: 'Tighter thresholds',
+        setup: 'You want to warn a developer that the push they are about to make will probably break the build.',
+        question: 'What carries the prediction?',
+        a: 'The lines changed',
+        b: 'The test coverage',
+        c: 'The last build',
+        e: 'The commit message',
         mmr: 400,
-        tags: ['Adoption & Delivery Performance', 'Reliability'],
-        explanation: 'Every alert encodes a failure somebody predicted, and by definition none of this year\'s incidents ' +
-            'was in that set. Capturing rich, high-cardinality telemetry lets you ask a question you had not thought of ' +
-            'when the next unfamiliar failure arrives. Writing an alert per past incident is the reflex and it prepares ' +
-            'you precisely for the failures that already happened.'
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'The strongest single signal is the recent build history. In ten of fourteen projects studied, more than half ' +
+            'of failed builds followed a previous failure, and the fail ratio of the last ten builds was significant ' +
+            'everywhere. Prediction models trained on 56,019 builds put the previous build alongside project statistics and ' +
+            'the types of files changed. The size of the change matters and it matters less than what happened last time.'
     },
     {
-        setup: 'The business says four hours down is survivable but losing a day of orders is not.',
-        question: 'Which two numbers are those?',
-        a: 'SLO and SLA',
-        b: 'MTTR and MTBF',
-        c: 'RTO and RPO',
-        e: 'MTTD and MTTR',
+        setup: 'A team moves from six-week releases to weekly ones so that fixes reach users sooner.',
+        question: 'What happened to delivery time?',
+        a: 'Fixes arrived sooner',
+        b: 'No measurable change',
+        c: 'Fixes arrived later',
+        e: 'More fixes shipped',
         mmr: 400,
-        tags: ['Release & Change Control', 'Reliability'],
-        explanation: 'Four hours is how long recovery may take, the recovery time objective. A day of orders is how much ' +
-            'data you may lose, the recovery point objective. They are independent: a system can restore in minutes and ' +
-            'still lose a day of writes, or lose nothing and take a week to come back. Backup frequency sets one and ' +
-            'failover design sets the other.'
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Measured across 72,114 issue reports, a fixed issue took a median of 54% longer to reach users after the move ' +
+            'to rapid releases, about 57 extra days, and 98% of fixed issues had their integration delayed by at least one ' +
+            'release. The cause is prioritisation: a rapid cycle ships what was fixed inside it and leaves the backlog. The ' +
+            'benefits that do survive are stability and faster user feedback.'
     },
     {
-        setup: 'A team proposes self-hosting a message broker to halve the managed-service bill.',
-        question: 'What should you ask first?',
-        a: 'Which version',
-        b: 'Which cloud',
-        c: 'Who operates it',
-        e: 'What throughput',
+        setup: 'Experienced developers list the signals they use to spot a branch that is going to conflict.',
+        question: 'What did testing them show?',
+        a: 'Commit count worked',
+        b: 'Branch size worked',
+        c: 'None predicted anything',
+        e: 'All of them worked',
         mmr: 400,
-        tags: ['Adoption & Delivery Performance', 'Cost'],
-        explanation: 'The licence saving is the visible half. The other half is upgrades, capacity planning, backups and ' +
-            'somebody carrying a pager for it, and that cost lands on people rather than on the invoice, which is why it ' +
-            'is easy to leave out of the comparison. The technical questions all matter and none of them changes whether ' +
-            'the saving is real.'
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Seven indicators were taken from a survey of 41 developers, then tested against 163 projects, 21,488 merge ' +
+            'scenarios and 49 million lines of code. Not one of them predicted how often merges conflicted. The commit ' +
+            'count and the size of a branch were among those tested. A model fitted on repository features does work, but ' +
+            'for the opposite job: it identifies the merges that are safe to ignore.'
     }
 ];
 exports.default = staffQuestions;
