@@ -139,6 +139,256 @@ const sreQuestions = [
             'rebasing. The commit order and the merge base change by definition, which is what a rebase is for and not a ' +
             'surprise. The surprise is the silent editing: the history that lands is not the history anyone reviewed, and ' +
             'no conflict marker ever appeared to say so.'
+    },
+    {
+        setup: 'A build runs past the service time limit and is killed without a pass or fail.',
+        question: 'What has it consumed?',
+        a: 'Almost nothing',
+        b: 'A normal amount',
+        c: 'The maximum allowed',
+        e: 'Less than usual',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'A timeout is the worst outcome a build can reach: it spends the whole budget the service is willing to give and ' +
+            'returns no signal at all. Measured across 105,663 builds, a timeout runs a median 19.7 minutes against 3.4 for a ' +
+            'build that resolves. Two thirds of timeouts arrive consecutively, and it then takes a median day before anything ' +
+            'passes or fails.'
+    },
+    {
+        setup: 'A build fails and you spend the afternoon deciding whether your push caused it.',
+        question: 'What is that median cost?',
+        a: 'A few minutes',
+        b: 'About one hour',
+        c: 'About four hours',
+        e: 'A whole week',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Across 77,354 build failures in seven projects, developers spent a median of four hours establishing whether a ' +
+            'failure had anything to do with their own push. A fifth of the failures judged unrelated were unrelated test ' +
+            'failures. The signals that predict an unrelated failure are the latency from patch to push, similarity to recent ' +
+            'error messages, and the comment count before it.'
+    },
+    {
+        setup: 'You read that most build failures in open-source projects are test failures and assume yours are too.',
+        question: 'What does comparison show?',
+        a: 'Patterns always match',
+        b: 'Patterns never match',
+        c: 'Patterns partly match',
+        e: 'Industry has no failures',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A taxonomy built from 34,182 failing builds across 349 open-source projects and 418 projects at one financial ' +
+            'organisation found some clusters shared, such as few compilation failures against frequent testing failures, and ' +
+            'others appearing in only one setting. It is the first comparison of its kind, so it separates one industrial ' +
+            'context from open source rather than industry in general.'
+    },
+    {
+        setup: 'You want to spend less compute speculatively merging every pair of branches.',
+        question: 'What can a model reliably find?',
+        a: 'Every real conflict',
+        b: 'The hardest conflicts',
+        c: 'The safe merges',
+        e: 'The oldest branches',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'A classifier over nine lightweight version-control feature sets reached an f1 of 0.95 to 0.97 for safe merge ' +
+            'scenarios and only 0.57 to 0.68 for conflicting ones, across 267,657 scenarios in seven languages. The asymmetry ' +
+            'is what makes it useful: it filters out the merges that need no attention rather than finding the ones that do.'
+    },
+    {
+        setup: 'Your merge completes with no conflict markers and the test suite then fails.',
+        question: 'What did you hit?',
+        a: 'A textual conflict',
+        b: 'A tooling bug',
+        c: 'A higher-order conflict',
+        e: 'A flaky test',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Conflicts that break the build or fail a test rather than overlapping textually are harder to detect and harder ' +
+            'to resolve, and the available tools mainly address the textual kind. In a study of 538 inspected conflicts, ' +
+            'developers resolved most higher-order ones by applying a similar edit at several places. A clean merge is not a ' +
+            'correct merge.'
+    },
+    {
+        setup: 'Someone proposes a structure-aware merge tool to cut the number of conflicts.',
+        question: 'What does it trade?',
+        a: 'Nothing at all',
+        b: 'Conflict count',
+        c: 'More test failures',
+        e: 'Slower reviews',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits across ten projects with each project test suite as the oracle, structured merge ' +
+            'resolved more conflicts than line-based merge and caused measurably more test failures. The increase is small ' +
+            'and it is real. A combined strategy resolved as many conflicts at significantly lower runtime, which is why ' +
+            'combinations rather than pure structure won the comparison.'
+    },
+    {
+        setup: 'You are asked who to coordinate first to reduce conflicts on a busy repository.',
+        question: 'Which pairing conflicts most?',
+        a: 'Two occasional people',
+        b: 'Two top contributors',
+        c: 'Top and occasional',
+        e: 'Any two reviewers',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 systems, top contributors at project level and occasional contributors at merge-scenario level caused ' +
+            'more conflicts than other roles, and when both worked the source branch the chance of a conflict was 32.31%. ' +
+            'Combining social with technical signals reached 0.92 accuracy. Who is on a branch predicts conflict as well as ' +
+            'what is on it.'
+    },
+    {
+        setup: 'Your team moves to weekly releases and worries that testing will simply shrink.',
+        question: 'What actually happened?',
+        a: 'Testing shrank',
+        b: 'Testing stayed identical',
+        c: 'The scope narrowed',
+        e: 'Testing stopped',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Analysing 312,502 runs of 1,547 mostly manual system tests across five traditional and nine rapid releases, the ' +
+            'scope narrowed rather than the effort: deeper investigation of the highest-risk features and regressions, ' +
+            'testing spread more continuously, smaller spikes before a release. The costs were test suite diversity, a ' +
+            'harder-to-sustain testing community, and more deadline-driven work.'
+    },
+    {
+        setup: 'Your organisation runs canary releases and decides rollouts by feel.',
+        question: 'How widespread is that?',
+        a: 'Almost unheard of',
+        b: 'A minority practice',
+        c: 'The usual practice',
+        e: 'Impossible to measure',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Progressive Delivery'],
+        explanation: 'A study combining 31 interviews with a 187-response survey found that many organisations conduct experiments on ' +
+            'intuition rather than on clear guidelines or robust statistics. The enabler that mattered most was ' +
+            'architectural: independently deployable services. The practice also drags monitoring and on-call policy along ' +
+            'with it, which changes what a developer role includes.'
+    },
+    {
+        setup: 'You must pick which manual tests to run first in a weekly release train.',
+        question: 'What ranks them best?',
+        a: 'Code coverage data',
+        b: 'Test suite diversity',
+        c: 'Recent failure history',
+        e: 'Plain alphabetical order',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'Across four traditional and nine rapid releases of one browser, plus 28 rapid releases of its mobile and tablet ' +
+            'builds, history-based prioritisation strongly outperformed coverage-based and diversity-based alternatives. On ' +
+            'the older traditional releases no technique dominated, so the effect belongs to the rapid environment. It is the ' +
+            'recency of the failure knowledge that explains it.'
+    },
+    {
+        setup: 'You are asked whether faster releases changed how often fixed bugs come back.',
+        question: 'What did the study find?',
+        a: 'A large decrease',
+        b: 'No change at all',
+        c: 'A small increase',
+        e: 'A tenfold increase',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Bug reopening was about 7% higher in rapidly released versions across thousands of reports. The authors attach a ' +
+            'warning that matters more than the number: three attempts at this same question, made with different degrees of ' +
+            'knowledge about the release process, produced contradictory answers. The figure travels only with that caution.'
+    },
+    {
+        setup: 'A service breaks and the setting at fault turns out to live in another system entirely.',
+        question: 'How often does that happen?',
+        a: 'Almost never',
+        b: 'Roughly a tenth',
+        c: 'Roughly half',
+        e: 'Every single case',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Configuration'],
+        explanation: 'In a study of 546 real misconfigurations, between 21.7% and 57.3% involved configuration external to the system ' +
+            'being examined, some on entirely different hosts. Most misconfigurations are parameter mistakes, between 70% and ' +
+            '85.5%, and between a third and a half of those violate a format or rule clearly enough for a checker to catch ' +
+            'them.'
+    },
+    {
+        setup: 'You audit your orchestration manifests for the first time.',
+        question: 'What will an audit mostly find?',
+        a: 'Nothing to fix',
+        b: 'Performance problems',
+        c: 'Absent security settings',
+        e: 'Syntax errors',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'Scanning 2,039 open-source manifests found 1,051 security misconfigurations across eleven categories, led by ' +
+            'absent resource limits and absent security contexts. Practitioners agreed to fix 60% of the ones reported to ' +
+            'them, which is the corroboration that these are real rather than stylistic. Syntax errors do not survive to a ' +
+            'repository; missing settings do.'
+    },
+    {
+        setup: 'A team leader ranks their developers, and you compare that to two kinds of metric.',
+        question: 'Which agrees more closely?',
+        a: 'Commit-based metrics',
+        b: 'Neither agrees',
+        c: 'Code-based metrics',
+        e: 'Both agree equally',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'In a multi-case study covering nine projects at two long-established organisations, code-based metrics ' +
+            'correlated more closely with leaders own rankings than commit-based ones, and leaders said they would adopt ' +
+            'them. The value they named was not replacing their judgement: it was surfacing productive developers they had ' +
+            'underestimated.'
+    },
+    {
+        setup: 'You look for studies linking a developer-experience change to a business outcome.',
+        question: 'How many trace the whole chain?',
+        a: 'Nearly all of them',
+        b: 'About half',
+        c: 'About a quarter',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'Of 160 empirical studies mapped across eighteen years, only 39 explicitly traced a full chain from an ' +
+            'intervention through a software outcome to a business measure. The rest stop partway. Quality measures turned ' +
+            'out to be affected more often than productivity ones, which runs against the usual emphasis, and cognitive load ' +
+            'remains among the least explored interventions.'
+    },
+    {
+        setup: 'You ask why thirty companies actually started their DevOps programmes.',
+        question: 'What did the interviews yield?',
+        a: 'One universal reason',
+        b: 'No discernible pattern',
+        c: 'Patterns and anti-patterns',
+        e: 'Purely cost reasons',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'In-depth interviews across 30 multinational companies, triangulated with workshops and site observation, ' +
+            'produced recognisable patterns and anti-patterns in why organisations instil a DevOps culture. The study ' +
+            'describes motivation and expectation and does not measure outcome, which is its boundary. It also ran an ' +
+            'inter-coder agreement analysis, which qualitative work in this field usually skips.'
+    },
+    {
+        setup: 'A platform is sold on reducing cognitive load and you look for the measurement.',
+        question: 'What is the state of it?',
+        a: 'Routinely measured',
+        b: 'Measured by survey only',
+        c: 'Mostly laboratory proxies',
+        e: 'Precisely quantified',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A mapping study narrowing 4,175 articles to 63 primary studies found that 62% combine sensors, 83% measure ' +
+            'during programming tasks, and precision in realistic scenarios stays low. So the field cannot yet measure the ' +
+            'thing reliably outside a laboratory. Any claim that a platform reduced cognitive load is currently an argument ' +
+            'rather than a measurement.'
+    },
+    {
+        setup: 'Your platform team proposes scorecards to govern service quality.',
+        question: 'What evidence supports them?',
+        a: 'Several field trials',
+        b: 'One large survey',
+        c: 'No peer-reviewed evidence',
+        e: 'A meta-analysis',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'Scorecards are the primary governance mechanism inside internal developer platforms and are widely sold ' +
+            'commercially. A review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of ' +
+            'their effectiveness at all, and named it the most striking gap it found. That is an absence someone went looking ' +
+            'for, which is different from nobody having asked.'
     }
 ];
 exports.default = sreQuestions;

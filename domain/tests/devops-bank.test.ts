@@ -64,9 +64,9 @@ describe('the floor under each DevOps category', () => {
     // Ratcheted by each step of E20 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-230 filed it at 2, which was the
     // whole of Branching, Merging & Feature Flags after the retag. QUIZ-239
-    // raised it to 4 by rewriting the fourteen strays, and every authoring round
-    // raises it again, to 80 at QUIZ-245.
-    const QUESTIONS_PER_CATEGORY = 4;
+    // raised it to 4 by rewriting the fourteen strays, QUIZ-240 to 21, and every
+    // authoring round raises it again, to 80 at QUIZ-245.
+    const QUESTIONS_PER_CATEGORY = 21;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -79,11 +79,24 @@ describe('the floor under each DevOps category', () => {
         expect(short).toEqual([]);
     });
 
-    // No-empty-cell is deliberately absent, and QUIZ-240 adds it in the same
-    // diff as the questions that make it pass. Seven of twenty cells are empty
-    // after the retag, so filing it here would leave the suite red for several
-    // sittings. QUIZ-171 records the four E16 authoring tickets that had to be
-    // re-sliced after QUIZ-166 shipped a guard three of them could not satisfy.
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-230 deliberately left this out and QUIZ-240 adds it here, in the
+        // same diff as the questions that make it pass. Seven of twenty cells
+        // were empty after the retag and two after QUIZ-239.
+        const missing = DEVOPS_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
+    });
 });
 
 describe('the balance between the four DevOps tiers', () => {

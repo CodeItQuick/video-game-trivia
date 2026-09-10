@@ -138,6 +138,256 @@ const staffQuestions = [
             'scenarios and 49 million lines of code. Not one of them predicted how often merges conflicted. The commit ' +
             'count and the size of a branch were among those tested. A model fitted on repository features does work, but ' +
             'for the opposite job: it identifies the merges that are safe to ignore.'
+    },
+    {
+        setup: 'Your organisation is told to cut build duration and build breakage in the same quarter.',
+        question: 'What does the data say happens?',
+        a: 'Both improve together',
+        b: 'Both worsen together',
+        c: 'One is often sacrificed',
+        e: 'Neither ever moves',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed in favour of the other where ' +
+            'both could not be had. Actions taken to fix breakages increase duration without guaranteeing a passing build. ' +
+            'Whether a project can improve both at once depends on where its own durations and breakages already sit.'
+    },
+    {
+        setup: 'You want a single number for how healthy your build service is.',
+        question: 'What does eight years of data favour?',
+        a: 'One health index',
+        b: 'Total build count',
+        c: 'Separate action costs',
+        e: 'Average duration',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Across 22.2 million builds from 7,795 projects, heavy and typical consumers spent significantly different ' +
+            'proportions of time on seven of the nine build actions. An average across them hides exactly the differences ' +
+            'that decide what to fix. Compilation and testing were the two costs everyone shared, at a median third of build ' +
+            'time.'
+    },
+    {
+        setup: 'A team keeps rerunning successful jobs before trusting a release.',
+        question: 'What are they compensating for?',
+        a: 'Slow build feedback',
+        b: 'Insufficient test coverage',
+        c: 'Silent job failures',
+        e: 'Poor build documentation',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 142,387 industrial jobs, 11% of successful ones were rerun and 35% of those reruns came more than a day ' +
+            'later. Analysis of 92 public issues produced eleven categories of silent failure, led by artifact operation ' +
+            'errors, caching errors and ignored exit codes. The rerun is a workaround for a green result that cannot be ' +
+            'trusted.'
+    },
+    {
+        setup: 'You propose skipping builds predicted to be safe to cut compute cost.',
+        question: 'What does that trade against?',
+        a: 'Nothing measurable',
+        b: 'Longer build queues',
+        c: 'Missed build failures',
+        e: 'Higher storage cost',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'The two standard ways to cut build volume are grouping commits and skipping builds predicted safe, and each has ' +
+            'its own cost: skipping misses failures, grouping raises turn-around time. Evaluated over 79,482 builds from 20 ' +
+            'projects, hybrid heuristics recovered most of both, cutting commit turn-around by 96% against skipping while ' +
+            'scheduling 26% fewer builds than grouping.'
+    },
+    {
+        setup: 'Your monorepo policy forbids rebasing because the history would be rewritten.',
+        question: 'What does that policy miss?',
+        a: 'Rebasing is always safe',
+        b: 'Merging rewrites too',
+        c: 'Rebases can add code',
+        e: 'Rebasing is slower',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'Studying rebases through the pull request APIs, which is the first data able to see them at all, 34.2% of rebase ' +
+            'scenarios that produced no conflict had the developer adding new changes during the rebase. The rewritten ' +
+            'history is the known cost. The silent editing is the one no policy names, and it means the history that lands ' +
+            'was never reviewed.'
+    },
+    {
+        setup: 'Two teams both refactor heavily on long-lived branches and blame the merge tool.',
+        question: 'What share of conflicts involve refactoring?',
+        a: 'Under one percent',
+        b: 'Around five percent',
+        c: 'Around a fifth',
+        e: 'Almost all of them',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Refactoring'],
+        explanation: 'Refactoring operations were involved in 22% of merge conflicts across nearly 3,000 well-engineered Java ' +
+            'repositories, and that figure is a floor because only fifteen refactoring types were studied. Extract method is ' +
+            'disproportionately implicated, and conflicts touching refactored code are measurably more complex than those ' +
+            'that do not.'
+    },
+    {
+        setup: 'You are asked whether toggles or long-lived branches cost more.',
+        question: 'What does the measurement show?',
+        a: 'Toggles cost nothing',
+        b: 'Branches cost nothing',
+        c: 'Each costs differently',
+        e: 'Both cost the same',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'Measured across 949 open-source projects in six languages, adopting toggles reduced average merge effort and ' +
+            'increased the average total time to fix a defect. The benefit and the cost land on different metrics, which is ' +
+            'why the comparison has no single winner. Long-lived branches carry their own bill: roughly one in five merges ' +
+            'conflicts and conflicted code is twice as likely to carry a bug.'
+    },
+    {
+        setup: 'A staff engineer argues that a hundred critical success factors proves the field is mature.',
+        question: 'What does that count reflect?',
+        a: 'A mature practice',
+        b: 'A settled consensus',
+        c: 'Fragmented literature',
+        e: 'Rigorous measurement',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Nearly a hundred distinct critical success factors exist because dozens of studies each named their own, which ' +
+            'is a property of the literature rather than of practice. A grounded theory over fifteen adoptions reached the ' +
+            'opposite conclusion from the same ground: collaboration is the core concern. A question keyed to the count must ' +
+            'ask what the literature reports, never what a team should do.'
+    },
+    {
+        setup: 'You are asked to justify replacing a quarterly change board with automated gating.',
+        question: 'What does the release literature offer?',
+        a: 'A direct comparison',
+        b: 'A meta-analysis',
+        c: 'No such comparison',
+        e: 'A negative result',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Nobody has compared a formal change-approval board against peer review or automated gating. Two differently ' +
+            'phrased searches returned requirements-change work and board-automation work, not the test. What exists is ' +
+            'adjacent and useful: gating on modelled change risk rather than the calendar landed 42% more change with 52% ' +
+            'fewer outages at one large organisation.'
+    },
+    {
+        setup: 'Your review process measures coverage and defects keep escaping anyway.',
+        question: 'What carries the relationship?',
+        a: 'The review coverage',
+        b: 'The reviewer count',
+        c: 'Prior defects and size',
+        e: 'The review duration',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'A replication on a second code base could not reproduce the review-coverage effect as a direct one. Models ' +
+            'without any review predictor fit as well or better, and prior defects, module size and authorship carried the ' +
+            'relationship. The surviving path runs the other way: changes with no review discussion tend to sit in files that ' +
+            'already had many defects.'
+    },
+    {
+        setup: 'You want to know what a developer-specific risk model buys over a team-wide one.',
+        question: 'How much better is it?',
+        a: 'They perform equally',
+        b: 'The team model wins',
+        c: 'Per-developer wins clearly',
+        e: 'Neither beats random',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'In a year-long study with over 450 developers across more than 60 teams, models fitted per developer improved ' +
+            'precision by 87% over a random model while team models improved it by 37%. Different developers and teams hold ' +
+            'their own criteria for what makes a change risky. When a change has many related changes, developers also become ' +
+            'measurably less reliable at marking it.'
+    },
+    {
+        setup: 'Your board asks for a single figure proving the release process is safe.',
+        question: 'What is the honest structural answer?',
+        a: 'Change failure rate',
+        b: 'Mean time to restore',
+        c: 'No single figure',
+        e: 'Deployment frequency',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Metrics'],
+        explanation: 'The four commonly cited delivery measures sit among 22 metrics in circulation with no agreed definition, so a ' +
+            'single figure is not comparable even between two divisions of one company. Using them as ranked targets also ' +
+            'produces gaming alongside genuine improvement. The measures are useful and none of them alone answers the ' +
+            'question the board is asking.'
+    },
+    {
+        setup: 'Your rebuild of last year container image produces a different digest.',
+        question: 'How usual is that outcome?',
+        a: 'Very rare',
+        b: 'About half the time',
+        c: 'The normal outcome',
+        e: 'Impossible to happen',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'Of 2,000 sampled repositories holding a container definition, only 56% produced a buildable image and just 2.7% ' +
+            'of those were bitwise reproducible. Fixing infrastructure configuration left 78.7% of buildable definitions ' +
+            'still non-reproducible. The dominant causes are developer-controlled: uncleaned caches, logs, documentation and ' +
+            'floating versions, not timestamps.'
+    },
+    {
+        setup: 'You audit orchestration scripts with eight public static analysis tools.',
+        question: 'How much do they cover?',
+        a: 'Nearly every category',
+        b: 'About three quarters',
+        c: 'Roughly half of them',
+        e: 'Almost none of them',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'Studying 719 defects across 2,260 orchestration scripts produced fifteen categories, seven of which had not been ' +
+            'reported in previously studied systems. Eight publicly available tools detected eight of the fifteen. Precision ' +
+            'and recall are highest for defects about data fields, which is where the tooling is strongest and the ' +
+            'consequence is mildest.'
+    },
+    {
+        setup: 'A director claims your delivery metrics prove the transformation worked.',
+        question: 'What did the case study also find?',
+        a: 'Agreement across the board',
+        b: 'Numbers that were falsified',
+        c: 'Gaming and ranking pressure',
+        e: 'No measurable change at all',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A mixed-methods case study across 1,074 projects in one large financial organisation found the key measures ' +
+            'genuinely improved, and found concerns about metric gaming, pressure from ranking systems and inconsistent ' +
+            'understanding of the targets arriving with them. Both halves are real, and the second is invisible in the first.'
+    },
+    {
+        setup: 'You are asked whether higher DevOps maturity causes better delivery.',
+        question: 'What is contested about it?',
+        a: 'The moderating factors',
+        b: 'The measurement tools',
+        c: 'Maturity as a lever',
+        e: 'The outcome definitions',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'The moderators are well corroborated: culture, leadership, regulation level, legacy burden and team scale all ' +
+            'shape the effect. What is contested is maturity itself as something to pull. One line of work questions whether ' +
+            'maturity models improve organisational performance at all, which is why this claim may not key an answer as ' +
+            'though it were settled.'
+    },
+    {
+        setup: 'You want to know how far ahead of research the platform engineering field is.',
+        question: 'What did the review measure?',
+        a: 'Research leads practice',
+        b: 'They move together',
+        c: 'Research lags by years',
+        e: 'Practice has stopped',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A multivocal review of 88 sources found only 2.3% came from top-tier venues with platform engineering as their ' +
+            'primary topic, and that academic engagement trails practitioner communities by two to three years. Practitioners ' +
+            'produced the authoritative definitions, frameworks and measurement instruments. The subject is real and the ' +
+            'evidence to test it against is not there yet.'
+    },
+    {
+        setup: 'A leader asks which of the reported DevOps benefits are least often claimed.',
+        question: 'Which are reported least?',
+        a: 'Faster time-to-market',
+        b: 'Improved automation levels',
+        c: 'Fewer failed changes',
+        e: 'Better team collaboration',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A systematic review of implementation case studies found faster time-to-market and improved synergy and ' +
+            'automation reported most often, with reduction in failed changes and in security issues reported far less. The ' +
+            'pattern is worth noticing: the benefits companies report most are the ones easiest to feel, and the ones they ' +
+            'report least are the ones that require measurement.'
     }
 ];
 

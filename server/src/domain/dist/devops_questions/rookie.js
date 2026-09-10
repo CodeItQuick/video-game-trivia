@@ -140,6 +140,255 @@ const rookieQuestions = [
             'container reuses the host kernel and starts a process, so there is no boot to wait for. Image size and ' +
             'caching affect how long a pull takes and are a different measurement; the startup gap is the operating system ' +
             'that is not there.'
+    },
+    {
+        setup: 'Your team has a build service wired up and merges to main about once a fortnight.',
+        question: 'What is still missing?',
+        a: 'A faster runner',
+        b: 'More test coverage',
+        c: 'Frequent integration',
+        e: 'A second pipeline',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 1,270 projects using a build service, 60% committed infrequently enough that merging stayed hard. The ' +
+            'service was running and the practice was not. Integration is the part that has to happen often for anything else ' +
+            'to help: a faster runner and more coverage both make a fortnightly merge slightly less painful without changing ' +
+            'how much has piled up inside it.'
+    },
+    {
+        setup: 'A build fails and the log ends with a message about an undefined symbol.',
+        question: 'What kind of failure is that?',
+        a: 'A flaky test',
+        b: 'A timeout',
+        c: 'A compiler error',
+        e: 'A network fault',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Compiler errors are among the most frequent causes of broken builds, measured across 6.8 million builds in 3,799 ' +
+            'projects. An undefined symbol is the compiler refusing the code, which is deterministic: it will fail the same ' +
+            'way every time. A flaky test and a network fault both pass on a retry, and a timeout reports no error at all.'
+    },
+    {
+        setup: 'You can send one change of eight hundred lines or four changes of two hundred.',
+        question: 'Which is likelier to pass?',
+        a: 'The single change',
+        b: 'They are equal',
+        c: 'The four changes',
+        e: 'Neither will pass',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Change Size'],
+        explanation: 'Across 101,149 pull requests, smaller ones were measurably more likely to pass the build, and most failures ' +
+            'needed only a small fix. Splitting the work does not make the code better; it makes each verdict smaller and ' +
+            'easier to act on. Notably the same study found no correlation between a developer experience of the project and ' +
+            'whether their build passed.'
+    },
+    {
+        setup: 'Your branch has been open for three weeks and main has moved a long way since.',
+        question: 'What rises with that time?',
+        a: 'Test coverage',
+        b: 'Review quality',
+        c: 'Conflict chance',
+        e: 'Build speed',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Across 182,273 merge scenarios, the duration a branch stays isolated correlates positively with whether the ' +
+            'merge conflicts, and so does the overlap of developers between branches. Practitioners name isolation time as ' +
+            'the leading cause when asked directly. Nothing about waiting improves the review or the coverage; what ' +
+            'accumulates is divergence.'
+    },
+    {
+        setup: 'You hit a conflict where two people changed the same method.',
+        question: 'How is that usually resolved?',
+        a: 'By rewriting both',
+        b: 'By reverting both',
+        c: 'By taking one side',
+        e: 'By automatic merge',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'In a study of 779 method-level conflicts across ten projects, 99% were resolved by adopting one method directly. ' +
+            'Concurrent edits to the same position caused 44% of them and deleting a method caused 48%. The resolution is ' +
+            'nearly always simpler than the tooling assumes, which is why most automated help targets a case developers ' +
+            'rarely need.'
+    },
+    {
+        setup: 'You rename a method across forty files on a branch that is a month old.',
+        question: 'What does that raise?',
+        a: 'Merge speed',
+        b: 'Review speed',
+        c: 'Conflict complexity',
+        e: 'Build duration',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Refactoring'],
+        explanation: 'Refactoring is involved in 22% of merge conflicts across nearly 3,000 Java repositories, and extract method is ' +
+            'among the types most likely to be implicated. Conflicts that involve refactored code are measurably more complex ' +
+            'than those without. The 22% is a floor, because only fifteen refactoring types were studied.'
+    },
+    {
+        setup: 'You wonder why some pull requests are accepted and others are not.',
+        question: 'What matters most?',
+        a: 'The change size',
+        b: 'The time of day',
+        c: 'Who integrates it',
+        e: 'The number of tests',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Across 3,347,937 pull requests with 95 measured features, the single most important factor was whether the ' +
+            'person integrating the request was also the person who submitted it. Size matters and matters less. The ' +
+            'influence of a factor also shifts as a project matures: how hot the touched area is counts early and stops ' +
+            'counting later.'
+    },
+    {
+        setup: 'Nobody on your team knows a conflict is coming until somebody tries to merge.',
+        question: 'What describes that?',
+        a: 'Proactive monitoring',
+        b: 'Continuous merging',
+        c: 'Reactive monitoring',
+        e: 'Automated detection',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Interviews with ten developers and surveys of another 264 found that monitoring for conflicts is reactive almost ' +
+            'everywhere: developers discover a conflict when they attempt the merge. They then defer the resolution based on ' +
+            'how complex the conflicting code looks, and that deferral affects the whole team. Tools that detect conflicts ' +
+            'early exist and this is still the common practice.'
+    },
+    {
+        setup: 'Your product moves from a release every six weeks to one every week.',
+        question: 'What did users actually meet?',
+        a: 'Far more bugs',
+        b: 'Far fewer bugs',
+        c: 'The same bugs sooner',
+        e: 'No bugs at all',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Comparing crash rates, uptime and post-release bug proportions across the transition in one large browser, users ' +
+            'did not meet significantly more post-release bugs and the bugs were fixed faster. What changed is when they met ' +
+            'them: the program crashed earlier in a session. The defect rate held and the first impression got worse.'
+    },
+    {
+        setup: 'Your pipeline could deploy automatically and a person still clicks the button.',
+        question: 'What usually stops the automation?',
+        a: 'Missing automation',
+        b: 'Slow test runs',
+        c: 'A business decision',
+        e: 'Server capacity',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Deployment'],
+        explanation: 'Interviews with 21 practitioners and a survey of 98 identified eleven factors that hold organisations at ' +
+            'continuous delivery rather than continuous deployment. Deployment being a business decision is among the leading ' +
+            'ones, alongside missing automated acceptance tests and a bureaucratic deployment process. Two of the five ' +
+            'leading factors are organisational, which is why buying more pipeline does not close the gap.'
+    },
+    {
+        setup: 'You want a rough sense of how risky a change is before anyone has reviewed it.',
+        question: 'What can you look at?',
+        a: 'The author mood',
+        b: 'The ticket priority',
+        c: 'How far it spreads',
+        e: 'The review length',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Change risk is predictable from properties of the change itself: lines added and deleted, how far the change is ' +
+            'diffused across files, modules and subsystems, and the experience of its author. Diffusion and experience carry ' +
+            'the most weight. All of it is available before review starts, which is the point: it tells you where to spend ' +
+            'the review.'
+    },
+    {
+        setup: 'A fix is promoted straight to the release branch, skipping the usual stabilisation.',
+        question: 'What rises with its size?',
+        a: 'Its usefulness',
+        b: 'Its review depth',
+        c: 'Its regression risk',
+        e: 'Its test coverage',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Rollback'],
+        explanation: 'Patches promoted directly to a stabilisation channel introduce regressions, and the regressions correlate with ' +
+            'patch size. Between a quarter and a third of them were preventable: they were reproducible and sat in widely ' +
+            'used features. Most such promotions are requested for a wrong behaviour or a crash, so the urgency is real and ' +
+            'the size is what decides the cost.'
+    },
+    {
+        setup: 'A colleague writes a container file that installs the latest version of everything.',
+        question: 'What have they skipped?',
+        a: 'A health check',
+        b: 'A build cache',
+        c: 'Version pinning',
+        e: 'A base image',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Missing version pinning is the single largest source of container definition quality issues, at 28.6% across ' +
+            'more than 70,000 files. It is also why a third of a representative sample would not build at all: the versions ' +
+            'the author had are gone. A health check and a cache change how the image behaves and not whether it can be ' +
+            'rebuilt.'
+    },
+    {
+        setup: 'A manager asks for one number that captures how productive a developer is.',
+        question: 'What does productivity research offer?',
+        a: 'Lines per day',
+        b: 'Commits per week',
+        c: 'No single number',
+        e: 'Points completed',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'Every framework that has survived contact with practice is multidimensional, and the reason is that a single ' +
+            'quantitative indicator misses most of what the work is. Lines and commits are both measurable and both weakly ' +
+            'related to what a team leader recognises as productivity. The honest answer to the request is that the number ' +
+            'being asked for does not exist.'
+    },
+    {
+        setup: 'Your team asks what continuous delivery practices are actually associated with.',
+        question: 'What do delivery studies report?',
+        a: 'Slower releases',
+        b: 'More failed changes',
+        c: 'Fewer failed changes',
+        e: 'No measured effect',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Continuous delivery practices are associated with a lower change failure rate and better delivery performance, ' +
+            'corroborated across industrial measurement and large-scale continuous deployment studies. The association holds ' +
+            'at the level of delivery outcomes and not uniformly: the benefits are reported as overstated where domain and ' +
+            'contract complexity make some of them infeasible.'
+    },
+    {
+        setup: 'A review asks which benefits companies most often report after adopting DevOps.',
+        question: 'Which are reported most often?',
+        a: 'Fewer security issues',
+        b: 'Fewer failed changes',
+        c: 'Faster time-to-market',
+        e: 'Lower cloud spend',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A systematic review of implementation case studies found faster time-to-market and improved synergy and ' +
+            'automation reported most often, while reduction in failed changes and in security issues were reported far less. ' +
+            'This is a claim about what companies say they got, not a measurement of what they got, and the gap between those ' +
+            'two is the interesting part.'
+    },
+    {
+        setup: 'A survey asks developers what most helps them get work done.',
+        question: 'What comes out on top?',
+        a: 'More meetings',
+        b: 'Larger tasks',
+        c: 'Fewer interruptions',
+        e: 'Broader ownership',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A review of 218 papers identified fewer interruptions, available resources and expertise matched to the ' +
+            'allocated task as the factors with the strongest positive influence. Code complexity, heterogeneous task ' +
+            'contexts and ignoring standards harm both experience and output. The evidence behind each factor varies from ' +
+            'merely mentioned to properly evaluated, and the review records which.'
+    },
+    {
+        setup: 'Leadership starts ranking teams publicly on their delivery metrics.',
+        question: 'What appears alongside the improvement?',
+        a: 'Nothing else',
+        b: 'Slower delivery',
+        c: 'Metric gaming',
+        e: 'Fewer deployments',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A case study across 1,074 projects in one large financial organisation found the metrics genuinely improved, and ' +
+            'found concerns about gaming, pressure from ranking, and inconsistent understanding of the targets arriving with ' +
+            'them. Both halves are real. The finding is not that measurement fails but that using it as a ranking changes ' +
+            'behaviour in ways the number does not show.'
     }
 ];
 exports.default = rookieQuestions;

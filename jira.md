@@ -11748,8 +11748,63 @@ all three files at once.
 ---
 
 ### QUIZ-240 · Grow the DevOps bank, round 1 of five
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-230, QUIZ-239
+
+**Shipped:** 2026-09-10. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.**
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | rookie | sre | platform | staff | total |
+|---|---|---|---|---|---|
+| Integration & Build Pipelines | 5 | 6 | 6 | 5 | 22 |
+| Branching, Merging & Feature Flags | 5 | 6 | 6 | 6 | 23 |
+| Release & Change Control | 5 | 5 | 6 | 6 | 22 |
+| Environments & Reproducibility | 7 | 6 | 6 | 5 | 24 |
+| Adoption & Delivery Performance | 6 | 5 | 4 | 6 | 21 |
+
+**Zero empty cells of twenty**, floor **21**, tier spread 1.00x. Every category
+is past ten answerable questions, so both of QUIZ-241's conditions are met.
+
+**The no-empty-cell guard ships in this diff**, as QUIZ-230 said it would, and
+the floor is ratcheted from 4 to 21.
+
+**Cited questions go from 19 to 88.** 69 new key references and 5 folklore
+distractors were added to the ledger.
+
+**The append-only rule held.** `generate-citations.mjs --dry-run` diffed against
+the round baseline: **0 entries removed, 87 added.** The two entries that changed
+are QUIZ-239's repair returning two stems to system design, not a positional
+shift.
+
+**Two questions were deliberately left uncited, and the hand read is why.**
+`staff.ts#14` on the cost of skipping predicted-safe builds, and `staff.ts#19` on
+whether the literature compares a change board against automated gating. Both had
+been keyed during authoring, and reading each key against its claim showed the
+answer did not rest on it: `devops-80` names selective build execution as a
+technique without measuring its trade, and `devops-59` measures freeze policy
+rather than the absence of a board comparison. Keying either would have promised
+evidence the claim does not carry, so both keys were removed. `staff.ts#26` was
+never keyed, because its subject is `devops-03` and a `contested` claim may not
+key an answer.
+
+**Three stems had to be reworded before the generator would accept them.** One
+was an internal duplicate the generator caught itself. Two collided with other
+banks and were found by the check QUIZ-247 exists to automate. The bank now holds
+112 unique stems with **zero collisions inside it and zero against any other
+bank**, which is a property no other bank in this project currently has.
+
+**Gates.** `answer-length-stats.mjs` flags 0 of 112, after fourteen fixes during
+authoring — every one made by adjusting wrong answers, except two where the key
+was an abbreviation and the fuller form was equally accurate.
+`question-friction.mjs` flags 0 of 112. Domain 392 and server 319 passing.
+
+**A note on `claim-budget.mjs` for the next round.** It now reports per category,
+and it attributes a claim to a category through the questions that key it, not
+through the claim itself. Environments & Reproducibility therefore shows 7 claims
+rather than the 20 it holds: only seven of them have a question yet. That number
+rises as the rounds spend the supply, and it is not a shortfall.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12086,7 +12141,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
