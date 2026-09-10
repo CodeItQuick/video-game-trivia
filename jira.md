@@ -11307,8 +11307,57 @@ ticket takes it there.
 ---
 
 ### QUIZ-236 · Evidence for Environments & Reproducibility
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-233
+
+**Shipped:** 2026-09-10. Four queries, seventeen sources, **18 claims and all 18
+keyable**. Environments & Reproducibility goes from **0 to 20** keyable claims,
+counting `devops-28` and `devops-29` from the folklore pass. It is past the gate
+of sixteen and it is the only category that is.
+
+**The rate, which is this ticket's other job.** 18 keyable claims from 4 queries
+is **4.5 a query and 18 a pass**, against E19's 25 and E16's late-pass seven.
+That is comfortably above the twelve-a-pass floor, so **QUIZ-235 and QUIZ-237 are
+not re-sliced.** The epic authorised the re-slice in advance and it does not
+fire.
+
+**The top rung of this category is now measured rather than asserted.** Solarin
+sampled 2,000 repositories holding a Dockerfile: only 56% produced a buildable
+image, and **2.7% of those were bitwise reproducible**. Fixing the infrastructure
+configuration left 78.7% still non-reproducible, and the dominant causes are
+developer-controlled — uncleaned caches, logs, documentation and floating
+versions — not timestamps [73]. That is `devops-40`, and it is the measured
+version of the folklore in `devops-26`.
+
+**The entry rung is equally well served.** Cito finds missing version pinning is
+the largest single source of container quality issues at 28.6%, and that a third
+of Dockerfiles in a representative sample would not build [72]. Yin characterises
+546 real misconfigurations and reports that between 21.7% and 57.3% of them
+involve configuration **outside** the system being examined [78] — the fact a
+junior engineer least expects and the one that makes "it works on my machine" a
+subject rather than a joke.
+
+**Two claims that bound the others, and both matter for authoring.** `devops-36`
+reports that over 55% of infrastructure security smells involve data-flow
+indirection and over 32% need a whole-project analysis, so every syntactic
+detector result above it is a floor and not a count. `devops-43` reports that
+experts prioritise a small fraction of catalogued smells, so a smell count treats
+as equal what practitioners do not. A question that keys a prevalence figure
+without one of these is promising precision the literature does not have.
+
+**A disagreement left standing rather than resolved.** `devops-39` says missing
+version pinning is the largest quality issue; `devops-42` says pinning operating
+system packages is the named fix developers decline. Both are measured. The
+question material is the tension, and any question keying either must state which
+side it is asking about.
+
+**Nothing here duplicates `system_design.md`.** Scaling, autoscaling and cloud
+resource cost were checked and avoided, per ADR 0003.
+
+**The budget after this ticket:** 34 keyable claims of 48 rows. The gate of 80 is
+**46 more**, and it is now concentrated: Release & Change Control needs 16,
+Integration & Build Pipelines 13, Branching, Merging & Feature Flags 12, and
+Adoption & Delivery Performance 9.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11733,7 +11782,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | No        |
-| QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | No        |
