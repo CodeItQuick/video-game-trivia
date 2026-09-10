@@ -1454,6 +1454,39 @@ other banks are not, and every authoring round in any bank can add more.
 
 ---
 
+### QUIZ-248 · validate-quiz.mjs reports FAIL for every converted bank
+**Type:** Tech Debt | **Priority:** P3 | **Status:** ⬜ Not started
+
+**Discovered by:** QUIZ-241 running the quiz gate on DevOps after round 1
+
+`validate-quiz.mjs` was written for `adding-a-quiz`, where a new bank has four
+tier files and ten questions a tier. It asserts both, so it reports FAIL for
+every bank a depth epic has grown:
+
+```
+FAIL  code-quality      missing: 5 tier files, expected 4
+                        missing: 400 questions, expected 40 (10 per tier)
+FAIL  observability     the same
+FAIL  devops            the same, at 112
+```
+
+The fifth file it counts is the `*-categories.ts` declaration, which is not a
+tier. The question count is a floor mistaken for an equality.
+
+**The cost is that the gate stops being run.** Three banks now fail it for
+succeeding, and E18 and E19 both shipped past it. A check that is red when
+everything is right teaches people to skip it, and the accident it was written
+for — a quiz wired to the lobby with no bank behind it — is still worth catching.
+
+**Acceptance Criteria:**
+- The tier-file count ignores `*-categories.ts`
+- The question count is a minimum of ten a tier rather than exactly ten
+- `validate-quiz.mjs` passes for `devops`, `code-quality`, `observability`,
+  `software-testing` and `system-design`, and still fails for a quiz registered
+  with no bank
+
+---
+
 ### QUIZ-010 · Author System Design question bank (40+ questions)
 **Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 
@@ -11826,8 +11859,34 @@ so QUIZ-241 can run.
 ---
 
 ### QUIZ-241 · Offer DevOps topics in the picker
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-240
+
+**Shipped:** 2026-09-10. `topicsPickable: true` on the DevOps quiz definition,
+and `'devops'` has left `UNDER_CONVERSION`, which returns that list to its
+resting state of empty.
+
+**Both conditions were met by round 1 and both were measured, not assumed.**
+`bank-grid.mjs` reports 0 empty cells of 20 and a per-category floor of 21, so
+every category holds well past the ten answerable questions QUIZ-158 requires
+before it will offer a topic. The picker comes on at round 1, as it did for
+architecture and observability, rather than waiting for 400.
+
+**No component work was needed.** The picker has been one component shared by
+`GameLobby.vue` and `RoleTrack.vue` since QUIZ-162, so declaring the categories
+and flipping the flag is the whole of it. That is the finding the skill predicts
+and it held.
+
+Server 319, domain 392 and frontend 795 passing. The `drafted-topics` guard
+passes with an empty `UNDER_CONVERSION`, which is the assertion that pickable
+banks are exactly the categorised banks.
+
+**Filed from this ticket: QUIZ-248.** `validate-quiz.mjs` reports FAIL for
+DevOps, and it reports the same FAIL for code quality and observability. It
+expects four tier files and exactly forty questions, so it fails every bank a
+depth epic has grown, counting the categories file as a fifth tier. E18 and E19
+both shipped past it. A gate that is red when everything is right is a gate
+nobody runs.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12142,10 +12201,11 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
+| QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |

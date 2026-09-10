@@ -12,6 +12,10 @@ export const devopsQuizDefinition: QuizDefinition = {
   // The day this bank first shipped. QUIZ-085.
   releasedOn: '2026-04-04',
   questionerType: 'devops',
+  // QUIZ-241. Both conditions from bank-grid.mjs are met after round 1: no
+  // category-by-tier cell is empty, and every category holds well past ten
+  // answerable questions, so a drafted sitting cannot refuse after the pick.
+  topicsPickable: true,
   answerStyle: 'multiple-choice',
   answerCount: 4,
   gameOverComponent: DevOpsGameOver,
