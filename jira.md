@@ -11149,8 +11149,53 @@ DevOps adoption specifically, and agile grades nothing of that shape.
 ---
 
 ### QUIZ-233 · Take the DevOps ledger to L3
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-231, QUIZ-232
+
+**Shipped:** 2026-09-10. Two queries, eleven sources, **zero new claims**. The
+ledger is at L3 and every `strong` and `moderate` claim now carries a boundary.
+
+**The four bounded, and what each boundary actually says:**
+
+- **`devops-01`** holds at the level of delivery outcomes and not uniformly.
+  Klotins calls the CI/CD benefits "overstated in literature without considering
+  the contextual and domain complexities rendering some benefits infeasible"
+  [47], and Leppanen interviewed 15 companies of which **none** ran a fully
+  automatic pipeline, several by choice [48].
+- **`devops-08`** splits in half. Rubert followed one company for 12 months:
+  product quality improved on customer-reported defects and satisfaction, and
+  source-code quality did not move at all on bugs, vulnerabilities, smells,
+  duplication or complexity [50]. "DevOps improves quality" is supported for
+  what the customer receives and unsupported for what the repository holds.
+- **`devops-10`** is `strong` by convergence across five countries and a decade,
+  and the boundary is what it does not say: it lists what practitioners report
+  blocking them, and no study ranks the barriers by measured effect.
+- **`devops-11`** is a claim about the literature and not about practice. Nearly
+  a hundred critical success factors exist because dozens of studies each name
+  their own, and Luz reaches the opposite conclusion from the same ground [54].
+
+**`devops-22` gains the bank boundary against software testing.** ADR 0003's
+tie-break returns a tie on continuous integration, so the seam is now written
+into the claim: build duration, breakage rate and pipeline cost are DevOps, and
+what a red test inside the build tells you is software testing.
+
+**This ticket measured no claims-a-pass rate, because it added no claims.** The
+epic assumed the L3 pass would be a research pass. It was not: this area's L3
+debt was four missing boundaries rather than a shortage of findings, and a
+bounding pass produces boundaries. **The re-slice trigger moves to QUIZ-234**,
+which is the first pass in this epic that enters claims.
+
+**A finding the epic did not anticipate.** `devops-01` and `devops-08` are two
+of the six `strong` claims, and bounding them turned both into questions about
+where a benefit stops rather than whether it exists. That is better question
+material than the unbounded versions, and it is the argument for L3 before
+authoring rather than after.
+
+**Line endings.** This file is stored LF and git converts the working copy to
+CRLF, which broke a regex anchored on `$` mid-ticket. Every script in this epic
+now reads with universal newlines and writes LF. The keying skill's invariant
+says to detect the ending and never assume it; this is the third time it has
+caught something.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11645,7 +11690,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | No        |
