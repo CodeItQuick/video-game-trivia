@@ -2,8 +2,8 @@
 
 - **Area:** `devops`
 - **Banks:** `domain/src/devops_questions/{rookie,sre,platform,staff}.ts`
-- **Maturity:** L3
-- **Passes:** 10
+- **Maturity:** L4
+- **Passes:** 11
 - **Last researched:** 2026-09-10
 
 ## Claims ledger
@@ -128,6 +128,7 @@
 | 8 | 2026-09-10 | L3 | 1 | QUIZ-237, first of two passes. Evidence for Integration & Build Pipelines. 14 claims, 13 keyable and 1 folklore, 13 sources added. The category goes from 3 keyable claims to 16 |
 | 9 | 2026-09-10 | L3 | 1 | QUIZ-237, second of three passes. Evidence for Branching, Merging & Feature Flags. 13 claims, 12 keyable and 1 folklore, 12 sources added. The category goes from 4 keyable claims to 16 |
 | 10 | 2026-09-10 | L3 | 1 | QUIZ-237, third of three passes. Evidence for Adoption & Delivery Performance. 10 claims, 9 keyable and 1 folklore, 8 sources added. The category goes from 7 keyable claims to 16, and the bank reaches the gate of 80 |
+| 11 | 2026-09-10 | L4 | 0 | QUIZ-238. Mapping pass, no queries. Every surviving Questions reference read against its question new category; all eight match. Three questions lost their reference when QUIZ-232 moved five claims to agile and are on QUIZ-239 rewrite list |
 
 ### Queries already run
 

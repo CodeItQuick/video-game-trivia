@@ -10726,7 +10726,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "devops-22",
             "claim": "Reducing continuous-integration build duration and reducing build breakage can trade off against each other",
             "grade": "moderate",
-            "boundary": "Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the \"speed and stability rise together\" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46]",
+            "boundary": "Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the \"speed and stability rise together\" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46]. **The bank boundary, added 2026-09-10.** `software_testing` grades what a failing build means across `software_testing-91` to `-96`, and this ledger grades the build as a delivery mechanism. `docs/adr/0003-one-bank-owns-a-subject.md` records that its tie-break returns a tie here, so the seam is drawn by hand: a question about build duration, breakage rate or pipeline cost is DevOps, and a question about what a red test inside the build tells you is software testing",
             "role": "key",
             "sources": [
                 {
@@ -24301,7 +24301,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "devops-10",
             "claim": "Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "Consistent across a decade and five countries, and it is `strong` by convergence rather than on any one study: 11 impediments in one company [55], five inhibiting factors in South African organisations [56], ten critical challenges [25], a six-month diary study in a UK SME [26], and the same five categories again [10]. The boundary is what it does not say. This is a list of what practitioners report blocking them, not a measurement of which barrier costs most, and no study consulted ranks them by measured effect on delivery",
             "role": "key",
             "sources": [
                 {
@@ -24324,6 +24324,20 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e77558f54ae25c569a9b6f522e5e7af9/?utm_source=claude_desktop",
                     "authors": "Stephen D. Jones et al.",
                     "year": 2016
+                },
+                {
+                    "n": 55,
+                    "title": "DevOps: A Definition and Perceived Adoption Impediments",
+                    "url": "https://consensus.app/papers/details/e2be54fd86785e04931088b29f51b826/?utm_source=claude_desktop",
+                    "authors": "Jens Smeds et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 56,
+                    "title": "Factors inhibiting the adoption of DevOps in large organisations: South African context",
+                    "url": "https://consensus.app/papers/details/6d6535c1dadc5164924e4bee9d57708d/?utm_source=claude_desktop",
+                    "authors": "Morgan B. Kamuto et al.",
+                    "year": 2017
                 }
             ]
         },
@@ -24332,7 +24346,7 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "claimId": "devops-11",
             "claim": "DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature",
             "grade": "strong",
-            "boundary": "",
+            "boundary": "The number is a property of the literature and not of practice. Nearly a hundred distinct critical success factors are identified [11] because dozens of studies each name their own. Luz reaches the opposite conclusion from the same ground: collaboration is the core concern, \"contrasting with an existing wisdom that automation and tooling can be enough to achieve DevOps\" [54]. A question keyed here must ask what the literature reports and never which factor a team should act on. devops-12 is the claim about what actually converges",
             "role": "distractor",
             "sources": [
                 {
@@ -24341,6 +24355,13 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
                     "authors": "Nasreen Azad et al.",
                     "year": 2023
+                },
+                {
+                    "n": 54,
+                    "title": "Adopting DevOps in the real world: A theory, a model, and a case study",
+                    "url": "https://consensus.app/papers/details/13bd21a75ed25d4391cc0e6c99a1e985/?utm_source=claude_desktop",
+                    "authors": "W. Luz et al.",
+                    "year": 2019
                 }
             ]
         },

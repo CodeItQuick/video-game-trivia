@@ -11506,8 +11506,45 @@ Flags from 4 to 16, and Adoption & Delivery Performance from 5 to 16.
 ---
 
 ### QUIZ-238 · Map the DevOps ledger to the bank at L4
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-237
+
+**Shipped:** 2026-09-10. A mapping pass, zero queries. The ledger is at **L4**.
+
+**Every surviving reference matches its question's new category.** Eight
+references across three files, checked one at a time:
+
+| Reference | Question's category | Claim's category | |
+|---|---|---|---|
+| `sre.ts#3` | Integration & Build Pipelines | `devops-02` | matches |
+| `sre.ts#6` | Branching, Merging & Feature Flags | `devops-17`, `-18` | matches |
+| `sre.ts#7` | Integration & Build Pipelines | `devops-22` | matches |
+| `platform.ts#3` | Adoption & Delivery Performance | `devops-10`, `-11`, `-12` | matches |
+| `staff.ts#5` | Branching, Merging & Feature Flags | `devops-06`, `-20` | matches |
+
+Nothing needed fixing, which is worth recording rather than passing over: the
+vocabulary was drawn from the subject and the existing evidence had been keyed
+from the subject, so they agreed without being made to.
+
+**The two questions the ledger flagged for particular care both turned out to be
+strays**, and both are on QUIZ-239's list rather than fixed here.
+`platform.ts#2` asks about error-budget policy, which observability owns under
+ADR 0003. `staff.ts#7` asks about platform-team value and keyed `devops-14`,
+which QUIZ-232 moved to the agile ledger, so it now keys nothing. `platform.ts#5`
+lost its reference the same way.
+
+**`## Uncited by design` is deliberately not declared.** At L4 that section turns
+on a warning for every question keying nothing, and 31 of 40 questions key
+nothing today. They are not uncited by design; they are uncited because the bank
+has not been authored yet. Declaring the section now would assert something
+false, and E19 declared it only at the end for three genuinely deliberate cases.
+
+**The validator reports 76 warnings that a keyable claim carries no question.**
+That is the supply the five authoring rounds spend, and it is the expected state
+at L4 mid-epic. 84 keyable claims against 400 questions is 4.76 a claim.
+
+Generated citations hold at 1,667 with five DevOps questions cited. Domain 391
+and server 319 passing.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11893,7 +11930,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | No        |
