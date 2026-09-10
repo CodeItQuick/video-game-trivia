@@ -875,6 +875,253 @@ const platformQuestions = [
         explanation: 'A multivocal review spanning 88 sources found only 2.3% came from top-tier venues with platform engineering as ' +
             'their primary topic, and fewer than a dozen peer-reviewed papers addressed it directly. Practitioners produced ' +
             'the authoritative definitions and instruments, and academic engagement trails them by two to three years.'
+    },
+    {
+        setup: 'A consultant quotes the four delivery metrics as settled science.',
+        question: 'What is weakest about that framing?',
+        a: 'The metric names',
+        b: 'The measurement tools',
+        c: 'Its source strength',
+        e: 'The metric count',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Delivery'],
+        explanation: 'The direction that mature continuous integration and delivery improves frequency, lead time and stability is ' +
+            'corroborated by industrial measurement and by continuous-deployment studies at scale. The specific four-metric ' +
+            'formulation of it still rests on a source with no citations, which is a different thing from the underlying ' +
+            'finding being weak.'
+    },
+    {
+        setup: 'You want the build failure warning to fire before the runner is allocated.',
+        question: 'What is available that early?',
+        a: 'The test results',
+        b: 'The compile output',
+        c: 'Change and history features',
+        e: 'The artifact size',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Build outcome is predictable before the build runs, from project statistics such as team size, the information ' +
+            'from the last build, and the types of files changed. Models fitted over 56,019 builds in ten projects ' +
+            'outperformed machine-learning baselines mainly on handling the imbalance between passing and failing builds.'
+    },
+    {
+        setup: 'A developer asks how long they should spend deciding if a red build is theirs.',
+        question: 'What is the measured median?',
+        a: 'Ten minutes',
+        b: 'One hour',
+        c: 'Four hours',
+        e: 'Two days',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Across 77,354 build failures in seven open-source projects, developers invested a median of four hours ' +
+            'establishing whether a failure related to their own push. A fifth of the cases they judged unrelated were ' +
+            'unrelated test failures. Prediction of unrelated failures reaches precision between 0.70 and 0.88 on the same ' +
+            'data.'
+    },
+    {
+        setup: 'Your organisation reports high build activity and rising bug counts.',
+        question: 'Which sub-practice should you check?',
+        a: 'The pipeline count',
+        b: 'The commit volume',
+        c: 'Time to fix breakage',
+        e: 'The runner utilisation',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 90 projects tracked for two years, build activity, build health and time to fix broken builds each ' +
+            'correlated with the number of bug-related issues, while build activity and commit activity correlated with ' +
+            'merged pull requests. High activity with rising bugs points at how long breakages survive rather than at how ' +
+            'many builds run.'
+    },
+    {
+        setup: 'You are asked how developers actually settle a method-level conflict.',
+        question: 'What does the analysis show?',
+        a: 'They rewrite both',
+        b: 'They escalate it',
+        c: 'They adopt one',
+        e: 'They revert the merge',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across ten open-source Java projects and 779 method-level conflicts, 99% were resolved by adopting one method ' +
+            'directly. Concurrent changes to the same position in a method caused 44%, deleting a method caused 48% and ' +
+            'renaming caused 8%. The tooling aimed at synthesising a combined result addresses a case that almost never ' +
+            'arises.'
+    },
+    {
+        setup: 'Your pull request queue moves faster when the reviewer is also the author.',
+        question: 'What does the large study say?',
+        a: 'It is a coincidence',
+        b: 'It is a minor factor',
+        c: 'It is the top factor',
+        e: 'It is unmeasured',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Across 3,347,937 pull requests carrying 95 measured features from 11,230 diverse projects, whether the ' +
+            'integrator was the same person as the submitter was the most important explanatory factor. Its influence is also ' +
+            'stable, unlike the hotness of the touched area, which matters early in a project and stops mattering as the ' +
+            'project matures.'
+    },
+    {
+        setup: 'You are asked how much more defect-prone conflicted code is.',
+        question: 'What did the conflict study measure?',
+        a: 'No difference at all',
+        b: 'Slightly less prone',
+        c: 'About twice as prone',
+        e: 'A hundred times more',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Code involved in a merge conflict is about twice as likely to carry a bug, rising to 26 times when the ' +
+            'resolution needed manual work. Roughly one in five merges conflicts, with a 10% to 20% rate measured across ' +
+            '2,731 projects, and practitioners name branch isolation duration and communication as the leading contributing ' +
+            'factors.'
+    },
+    {
+        setup: 'Your code base has three hundred feature flags and nobody removes them.',
+        question: 'What does the toggle research report?',
+        a: 'Removal is prompt',
+        b: 'Removal never happens',
+        c: 'A fraction stay forever',
+        e: 'Flags cost nothing',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'Toggle removal lags addition consistently. In Python projects 75% are removed within 49 weeks and not all of ' +
+            'them are, and in two large projects removal trailed additions by 35% and 13%. Toggle usage patterns also ' +
+            'measurably raise code complexity, so the permanent fraction is a standing cost rather than a dormant one.'
+    },
+    {
+        setup: 'A director wants to raise the review-coverage target across every repository.',
+        question: 'What did the original study support?',
+        a: 'No association',
+        b: 'An inverse effect',
+        c: 'A significant association',
+        e: 'A causal mechanism',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'In the Qt, VTK and ITK projects, code review coverage, participation and reviewer expertise each shared a ' +
+            'significant association with post-release defects. Association is what was established. A replication on a ' +
+            'different code base could not reproduce it as a direct effect, which is why raising the target is a weaker move ' +
+            'than it sounds.'
+    },
+    {
+        setup: 'You must choose which parts of the system to gate hardest before shipping.',
+        question: 'What does the defect data point at?',
+        a: 'The newest modules',
+        b: 'The largest modules',
+        c: 'Old high-churn modules',
+        e: 'The test modules',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Across more than 14,000 defects mined from open-source C, C++ and Java systems, defects escaping testing ' +
+            'concentrated in older, frequently modified, high-churn components and took longer and more complex fixes than ' +
+            'those caught before release. The authors attribute this to evolutionary and process dynamics rather than to code ' +
+            'structure alone.'
+    },
+    {
+        setup: 'You are asked why history-based test ordering wins in a weekly release train.',
+        question: 'What explains the advantage?',
+        a: 'The larger test suites',
+        b: 'The better test authors',
+        c: 'The recency of failures',
+        e: 'The faster hardware',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'Across nine rapid desktop releases and 28 rapid mobile and tablet releases, history-based prioritisation ' +
+            'strongly outperformed coverage-based and diversity-based alternatives. On four older traditional releases no ' +
+            'technique dominated. The authors conclude that it is the recency of the historical knowledge, rather than ' +
+            'anything else about the process, that explains it.'
+    },
+    {
+        setup: 'Your provisioning repository triples in size and someone predicts worse design.',
+        question: 'What did the density analysis find?',
+        a: 'Design density rose',
+        b: 'Density held steady',
+        c: 'Design density fell',
+        e: 'Density was unmeasurable',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 4,621 Puppet repositories and 8.9 million lines, design configuration smell density showed a negative ' +
+            'correlation with the size of the configuration system while implementation smell density showed no correlation ' +
+            'with size at all. Design smells also co-occur with each other about 9% more often than implementation smells do.'
+    },
+    {
+        setup: 'Three reviewers annotate the same provisioning script and disagree.',
+        question: 'How does that compare with ordinary code?',
+        a: 'Much rarer here',
+        b: 'About the same',
+        c: 'Far more common here',
+        e: 'Never happens here',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Re-analysing the oracle dataset behind a state-of-the-art detector, 46.3% of infrastructure smell incidences ' +
+            'drew at least one dissenting vote among three inspectors, against 1.6% for smells in ordinary source code. ' +
+            'Admins by default, empty passwords and hard-coded secrets are read most differently, so majority voting hides ' +
+            'the spread.'
+    },
+    {
+        setup: 'You scan two thousand orchestration manifests for the first time.',
+        question: 'What order of magnitude should you expect?',
+        a: 'A handful',
+        b: 'Around a hundred',
+        c: 'Around a thousand',
+        e: 'Around a million',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'Scanning 2,039 open-source manifests from 92 repositories found 1,051 security misconfigurations across eleven ' +
+            'categories, led by absent resource limits and absent security contexts. Practitioners agreed to fix 60% of the ' +
+            'ten reported to them, which is the corroboration that these are real problems rather than stylistic preferences.'
+    },
+    {
+        setup: 'You compare policy adoption across the three big cloud providers.',
+        question: 'Which category lags everywhere?',
+        a: 'The access policy',
+        b: 'The identity policy',
+        c: 'Encryption at rest',
+        e: 'The tagging policy',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Scanning 812 open-source projects with two static analysers, access policy emerged as the most widely adopted ' +
+            'category across all providers and encryption at rest as the most neglected. Two of the three providers behaved ' +
+            'similarly on which policies are attended and which are skipped, and repository popularity correlated positively ' +
+            'with adopting them.'
+    },
+    {
+        setup: 'Your platform team buys a scorecard product to prove its value.',
+        question: 'What backs that product?',
+        a: 'Field measurement',
+        b: 'A controlled trial',
+        c: 'No peer-reviewed evidence',
+        e: 'A large survey',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'Scorecards are the primary governance mechanism inside internal developer platforms and are widely adopted ' +
+            'commercially. A review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of ' +
+            'their effectiveness at all, and named that the most striking gap it identified. It is an absence somebody went ' +
+            'looking for.'
+    },
+    {
+        setup: 'You need a study showing a developer-experience change reached a business outcome.',
+        question: 'How many studies trace that?',
+        a: 'Nearly all of them',
+        b: 'About three quarters',
+        c: 'About a quarter',
+        e: 'None of them',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'Of 160 empirical studies mapped across eighteen years, only 39 explicitly traced a full chain from intervention ' +
+            'through software outcome to a business measure; the rest stop partway. The mapping also found quality measures ' +
+            'affected more often than productivity ones, which runs against where the attention usually goes.'
+    },
+    {
+        setup: 'A board asks which reported DevOps benefit is least often claimed.',
+        question: 'Which appears least in the reviews?',
+        a: 'A faster time-to-market',
+        b: 'The improved automation',
+        c: 'Fewer security issues',
+        e: 'The better collaboration',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A systematic review of implementation case studies found faster time-to-market and improved synergy and ' +
+            'automation reported most often, with reduction in failed changes and in security issues reported far less. The ' +
+            'benefits companies report most are the ones easiest to feel, and the ones they report least are the ones needing ' +
+            'measurement.'
     }
 ];
 

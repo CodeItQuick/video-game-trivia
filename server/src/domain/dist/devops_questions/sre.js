@@ -875,6 +875,253 @@ const sreQuestions = [
             'recommends combining delivery metrics with developer experience surveys, and found no peer-reviewed evidence for ' +
             'scorecards, the mechanism most often sold to prove exactly this. Usage is measurable and benefit is the claim ' +
             'being made.'
+    },
+    {
+        setup: 'You want to warn on a push before the build has started.',
+        question: 'What can a model use?',
+        a: 'Only the diff itself',
+        b: 'Only the author record',
+        c: 'History and file types',
+        e: 'Nothing useful at all',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Prediction models fitted over 56,019 builds from ten large, long-lived projects put project statistics such as ' +
+            'team size, the information from the last build, and the types of files changed among the most influential ' +
+            'features. The practical difficulty is imbalance: passing builds vastly outnumber failing ones, which is what the ' +
+            'modelling had to solve.'
+    },
+    {
+        setup: 'Your organisation buys a build service and expects the outcomes to follow.',
+        question: 'What actually correlates with outcomes?',
+        a: 'Owning the service',
+        b: 'Runner capacity',
+        c: 'The sub-practices upheld',
+        e: 'Pipeline count',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Tracking 90 projects over two years, build activity and commit activity correlated with merged pull requests, ' +
+            'and build activity, build health and time to fix broken builds correlated with the number of bug-related issues. ' +
+            'Most earlier work measured whether a project adopted a service at all, which is why the sub-practices are the ' +
+            'finding.'
+    },
+    {
+        setup: 'A build fails and the error message closely matches one from yesterday.',
+        question: 'What does that similarity suggest?',
+        a: 'A new regression',
+        b: 'A bad merge',
+        c: 'An unrelated failure',
+        e: 'A config change',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Similarity of the error message to recent failures is one of three efficient indicators that a build failure is ' +
+            'unrelated to the current push, alongside the latency from patch to triggering push and the number of comments ' +
+            'preceding it. Developers spend a median four hours making this call by hand across the 77,354 failures studied.'
+    },
+    {
+        setup: 'Two compiler errors break your build and one takes far longer to fix.',
+        question: 'What explains the fix gap?',
+        a: 'Random variation',
+        b: 'The developer skill',
+        c: 'The error type',
+        e: 'The file size',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A study of 6,854,271 builds from 3,799 projects measured fix time for the ten most common compiler error types ' +
+            'and found it varies sharply by type, with fix patterns derived from 325 broken builds analysed by hand. The ' +
+            'category of mistake predicts the effort better than who is fixing it or how large the file is.'
+    },
+    {
+        setup: 'You want to know which pair of contributors to coordinate before a big merge.',
+        question: 'What did the role analysis find?',
+        a: 'Roles do not matter',
+        b: 'Only seniority matters',
+        c: 'Role pairs predict conflict',
+        e: 'Only tenure matters',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 real-world systems, top contributors at project level and occasional contributors at merge-scenario ' +
+            'level caused more conflicts than other roles, and when both worked the source branch the chance of a conflict ' +
+            'reached 32.31%. A model combining social with technical signals reached 0.92 accuracy with 1.00 recall.'
+    },
+    {
+        setup: 'A conflict sits unresolved for two days because it looks complicated.',
+        question: 'Who does that delay affect?',
+        a: 'Only the resolver',
+        b: 'Only the reviewer',
+        c: 'The whole team',
+        e: 'Nobody measurably',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Developers defer responding to a conflict based on how complex they perceive the conflicting code to be, and ' +
+            'that deferral affects the workflow of the entire team, established through interviews with ten developers and ' +
+            'surveys of another 264. Monitoring is also reactive nearly everywhere, so the delay starts from the moment ' +
+            'somebody first tries to merge.'
+    },
+    {
+        setup: 'You are asked what best explains whether a pull request gets accepted.',
+        question: 'What carried the most weight?',
+        a: 'The change size',
+        b: 'The test count',
+        c: 'Integrator and submitter',
+        e: 'The description length',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Across 3,347,937 pull requests with 95 measured features from 11,230 projects, whether the integrator was the ' +
+            'same person as the submitter was the single most important factor. Influence also shifts with maturity: how hot ' +
+            'the touched area is matters early in a project and stops mattering as it settles.'
+    },
+    {
+        setup: 'Someone reports that faster releases raised your bug reopening rate.',
+        question: 'What must accompany that number?',
+        a: 'A confidence interval',
+        b: 'A sample size',
+        c: 'A warning about method',
+        e: 'A vendor comparison',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'The measured increase is about 7% across thousands of reports, and the authors attach a warning that matters ' +
+            'more than the figure: three attempts to answer this same question, made with different degrees of knowledge ' +
+            'about the release process, produced contradictory results. The number travels only with that caution.'
+    },
+    {
+        setup: 'Your team runs staged rollouts and decides how far to proceed by discussion.',
+        question: 'What did the survey find about that?',
+        a: 'A rare failure',
+        b: 'A minority practice',
+        c: 'The common practice',
+        e: 'An impossible practice',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Progressive Delivery'],
+        explanation: 'A study combining 31 interviews with a 187-response survey found many organisations conduct experiments on ' +
+            'intuition rather than on clear guidelines or robust statistics. The authors conclude that more principled and ' +
+            'structured release decision making is needed, which is a statement about the state of practice rather than about ' +
+            'any one team.'
+    },
+    {
+        setup: 'You have an hour of release testing and hundreds of manual cases.',
+        question: 'What ordering finds most failures?',
+        a: 'By coverage',
+        b: 'By diversity',
+        c: 'By recent failures',
+        e: 'By test age',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'History-based prioritisation strongly outperformed coverage-based and diversity-based alternatives across nine ' +
+            'rapid desktop releases and 28 rapid mobile and tablet releases. On older traditional releases no technique ' +
+            'dominated, so the advantage belongs to the rapid environment, and it is the recency of the failure knowledge ' +
+            'that explains it.'
+    },
+    {
+        setup: 'Your test suite no longer runs in full before each weekly release.',
+        question: 'What did measurement say replaced it?',
+        a: 'Nothing much at all',
+        b: 'Purely random sampling',
+        c: 'A narrower deeper scope',
+        e: 'Only the smoke tests',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'Analysing 312,502 executions of 1,547 mostly manual system tests across five traditional and nine rapid ' +
+            'releases, the scope narrowed rather than the effort disappearing: deeper investigation of the highest-risk ' +
+            'features and regressions, and testing spread more continuously with smaller pre-release spikes. Suite diversity ' +
+            'and community were the costs.'
+    },
+    {
+        setup: 'You send pull requests fixing container smells and wonder which get merged.',
+        question: 'Which fixes do developers accept?',
+        a: 'Fixes for security',
+        b: 'Fixes for style',
+        c: 'Fixes for size',
+        e: 'All of them equally',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Across 53,456 unique container definitions with smell-removing commits validated by hand, and pull requests ' +
+            'monitored for more than seven months, developers paid most attention to changes improving image size and build ' +
+            'time. They accepted fixes for the most common smells with exceptions, notably declining missing version pinning ' +
+            'for operating-system packages.'
+    },
+    {
+        setup: 'A linter reports twenty distinct smell types in your container definitions.',
+        question: 'How do experts treat that list?',
+        a: 'All equally important',
+        b: 'In reported order',
+        c: 'A small part matters',
+        e: 'None of it matters',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Asking developers whose own change history had been mined first, 94 responses covering 17 smells representative ' +
+            'of 24 found experts prioritise a small fraction over the rest, and named additional bad practices no catalogue ' +
+            'held. The output was a ranked catalogue with 26 further smells. A raw count treats as equal what practitioners ' +
+            'do not.'
+    },
+    {
+        setup: 'You track container ecosystem health over eight years of public images.',
+        question: 'What went the wrong way?',
+        a: 'Image sizes',
+        b: 'Smell counts',
+        c: 'Obsolete base images',
+        e: 'Build success rates',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Across 3,364,529 images and 378,615 repositories, image sizes and smell counts both trended downward, showing ' +
+            'best practices spreading. The use of obsolete operating-system base images trended upward over the same period, ' +
+            'alongside problematic use of moving tags. A linted measure improved while an unlinted security measure degraded ' +
+            'underneath it.'
+    },
+    {
+        setup: 'Your organisation uses Chef in one division and Puppet in another.',
+        question: 'What should the smell rates look like?',
+        a: 'Wildly different',
+        b: 'Chef much cleaner',
+        c: 'Broadly comparable',
+        e: 'Puppet much cleaner',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'The seven security smells first found in Puppet were replicated across Ansible and Chef at comparable rates, ' +
+            'with 46,600 occurrences in 50,323 scripts including 7,849 hard-coded passwords, plus two smells the original ' +
+            'work did not have. Consistency across three languages is what makes the pair of studies strong rather than ' +
+            'either alone.'
+    },
+    {
+        setup: 'Your team is productive on some days and not others and nobody knows why.',
+        question: 'What did the review put first?',
+        a: 'The tooling quality',
+        b: 'The office layout',
+        c: 'Interruptions and resources',
+        e: 'The meeting count',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A systematic review of 218 papers identified availability of required resources, expertise relevant to the ' +
+            'allocated task, and fewer interruptions as the factors with the strongest positive influence. Code complexity, ' +
+            'heterogeneous task contexts and non-adherence to standards harm both experience and output. The evidence behind ' +
+            'each factor varies and the review records which.'
+    },
+    {
+        setup: 'You are asked why thirty companies started their DevOps programmes.',
+        question: 'What shape did the answers take?',
+        a: 'One shared reason',
+        b: 'Purely financial reasons',
+        c: 'Patterns and anti-patterns',
+        e: 'No pattern at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'In-depth semi-structured interviews with stakeholders at 30 multinational software-intensive companies, ' +
+            'triangulated with industrial workshops and site observation, produced recognisable patterns and anti-patterns. ' +
+            'The study also ran an inter-coder agreement analysis, which qualitative software engineering work usually omits, ' +
+            'and it describes motivation rather than measuring outcome.'
+    },
+    {
+        setup: 'A vendor claims their platform measurably lowers cognitive load.',
+        question: 'What does the measurement literature allow?',
+        a: 'Precise field measures',
+        b: 'Survey measures only',
+        c: 'Mostly laboratory proxies',
+        e: 'No measures at all',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A mapping study narrowing 4,175 articles to 63 primary studies found 62% combine sensors, 83% measure during ' +
+            'programming tasks, and the precision of the machine-learning techniques in realistic scenarios stays low. ' +
+            'Surveys and sensors both exist. What does not is a reliable measurement outside a controlled setting, so the ' +
+            'claim outruns the instruments.'
     }
 ];
 exports.default = sreQuestions;

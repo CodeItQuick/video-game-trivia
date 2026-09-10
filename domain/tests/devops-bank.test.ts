@@ -65,8 +65,9 @@ describe('the floor under each DevOps category', () => {
     // bought cannot be quietly spent later. QUIZ-230 filed it at 2, which was the
     // whole of Branching, Merging & Feature Flags after the retag. QUIZ-239
     // raised it to 4 by rewriting the fourteen strays, QUIZ-240 to 21, QUIZ-242 to 35,
-    // QUIZ-243 to 48, and every round raises it again, to 80 at QUIZ-245.
-    const QUESTIONS_PER_CATEGORY = 48;
+    // QUIZ-243 to 48, QUIZ-244 to 63, and
+    // QUIZ-245 to 80, where every category holds a fifth of the bank.
+    const QUESTIONS_PER_CATEGORY = 63;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

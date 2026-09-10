@@ -12020,8 +12020,47 @@ About 72 questions, to a bank of about 256. Raise the floor. Same four checks.
 ---
 
 ### QUIZ-244 · Grow the DevOps bank, round 4 of five
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-243
+
+**Shipped:** 2026-09-10. **72 questions appended, 18 a tier, taking the bank from
+256 to 328.** Zero empty cells of twenty, per-category floor ratcheted from 48 to
+**63**, tier spread 1.00x. The append-only diff holds at **0 entries removed**.
+
+**This round was aimed by headroom rather than by subject, and it worked.**
+QUIZ-243 left 45 keyable claims carrying two questions or fewer while five sat
+at their declared ceilings. Every one of this round's 72 keys landed on a claim
+in that under-used set.
+
+| | After round 3 | After round 4 |
+|---|---|---|
+| Keyed questions | 220 | **292** |
+| Claims with two questions or fewer | 45 | **10** |
+| Claims past the default ceiling | 5, all declared | **5, unchanged** |
+
+**No claim went past its ceiling and none needed a new declaration.** The five
+declared in QUIZ-243 were closed to this round and stayed closed. That is the
+whole point of aiming by headroom: the distribution flattened without spending
+the pre-authorised ratio of 5.3, which remains untouched.
+
+**Every question in this round is keyed.** The uncited count stays at fifteen,
+all of them from earlier rounds: entry-rung definitions, two subjects no claim
+covers, and two resting on `devops-03`, which is contested.
+
+**Cited questions go from 220 to 292**, on 72 key references and 4 folklore
+distractors.
+
+**Gates.** `answer-length-stats.mjs` flags 0 of 328 after nine fixes during
+authoring. `question-friction.mjs` flags 0 of 328. All 328 stems are unique
+inside the bank and against every other bank, after four rewordings — two
+internal and two against other banks, which is the QUIZ-247 check run by hand
+again.
+
+**What round 5 has left.** 72 questions and 10 claims still carrying two or
+fewer. The arithmetic is comfortable: 292 keyed against 84 claims is 3.5 each,
+and 400 questions with fifteen uncited is 385 keyed, which is 4.58 a claim
+against a ceiling of five plus the five declared exceptions. E19 shipped at 4.46
+and this lands close to it without the ratio being spent.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12295,7 +12334,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |

@@ -884,6 +884,253 @@ const staffQuestions = [
             'review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of their ' +
             'effectiveness at all, and named it the most striking gap it identified. That is an absence someone looked for ' +
             'rather than one nobody has examined.'
+    },
+    {
+        setup: 'You are asked how solid the four-metric delivery framing actually is.',
+        question: 'What is the honest characterisation?',
+        a: 'Fully corroborated throughout',
+        b: 'Entirely unfounded throughout',
+        c: 'Direction yes, formulation no',
+        e: 'Never tested at all',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Delivery'],
+        explanation: 'The direction that mature continuous integration and delivery raises deployment frequency, cuts lead time and ' +
+            'improves stability is corroborated by industrial measurement and by continuous-deployment studies at scale. The ' +
+            'specific four-metric formulation still rests on a source with no citations. The finding and its packaging have ' +
+            'different standing.'
+    },
+    {
+        setup: 'Two broken builds have the same fix and one takes ten times as long.',
+        question: 'What predicts the difference?',
+        a: 'The developer skill',
+        b: 'The repository size',
+        c: 'The error category',
+        e: 'The time of day',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A study of 6,854,271 builds from 3,799 open-source Java projects measured fix time for the ten most common ' +
+            'compiler error types and found it varies sharply by type, with fix patterns derived from a hand analysis of 325 ' +
+            'broken builds. The category of mistake carries the effort better than who is fixing it.'
+    },
+    {
+        setup: 'You want to model build failures across ten large long-lived projects.',
+        question: 'What is the modelling difficulty?',
+        a: 'Missing build logs',
+        b: 'Too few builds',
+        c: 'Class imbalance',
+        e: 'Inconsistent runners',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 56,019 builds from ten large projects, passing builds vastly outnumber failing ones, and the ' +
+            'multi-objective approach that outperformed machine-learning baselines did so by balancing performance across ' +
+            'both classes rather than by finding new features. The influential features are project statistics, the last ' +
+            'build and changed file types.'
+    },
+    {
+        setup: 'Your architects propose branch by abstraction for a year-long migration.',
+        question: 'What standing does that have?',
+        a: 'It is measured as best',
+        b: 'It is measured as worst',
+        c: 'It is argued, not measured',
+        e: 'It is untried',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Developing on mainline, using feature toggles or branch by abstraction for larger changes, is argued to suit ' +
+            'continuous delivery better than branch-by-feature. The corroborating measurement is about branch isolation being ' +
+            'costly rather than about mainline specifically. What is supported is the cost of isolation; the remedy is argued ' +
+            'from the literature.'
+    },
+    {
+        setup: 'You must decide who to pair on a high-traffic source branch.',
+        question: 'What conflict rate does the worst pairing carry?',
+        a: 'Under five percent',
+        b: 'About ten percent',
+        c: 'About a third',
+        e: 'Over ninety percent',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 real-world systems, when a top contributor at project level and an occasional contributor at ' +
+            'merge-scenario level both worked on the source branch, the chance of a merge conflict reached 32.31%. A model ' +
+            'combining social with technical signals reached 0.92 accuracy with 1.00 recall, which makes the pairing a usable ' +
+            'coordination lever.'
+    },
+    {
+        setup: 'A conflict is deferred for three days because the code looks hard.',
+        question: 'What is the measured consequence?',
+        a: 'Only local delay',
+        b: 'Faster resolution later',
+        c: 'The team workflow suffers',
+        e: 'No consequence at all',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Developers defer responding to a conflict based on how complex they perceive the conflicting code to be, and ' +
+            'that deferral affects the workflow of the entire team, established from interviews with ten developers across ' +
+            'seven organisations and validated by surveys of 162 and 102 more. The perception, not the code, is what drives ' +
+            'the delay.'
+    },
+    {
+        setup: 'Your users complain the product feels less stable after moving to weekly releases.',
+        question: 'What did the crash data show?',
+        a: 'More post-release bugs',
+        b: 'Fewer bugs overall',
+        c: 'The same bugs, earlier',
+        e: 'No measurable change',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Comparing crash rates, median uptime and pre- and post-release bug proportions across the transition, users did ' +
+            'not meet significantly more bugs and the bugs were fixed faster, but they met them earlier in execution: the ' +
+            'program crashed sooner. Increased integration activity and harder bugs propagating to later versions account for ' +
+            'part of it.'
+    },
+    {
+        setup: 'Your release testing gets faster and your test suite gets narrower.',
+        question: 'What did the studied project lose?',
+        a: 'Total test count',
+        b: 'Automation coverage',
+        c: 'Suite diversity',
+        e: 'Test reliability',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'Across 312,502 executions of 1,547 mostly manual system tests, moving to rapid releases narrowed the test scope ' +
+            'toward the highest-risk features and regressions and made testing more continuous. The measured costs were ' +
+            'reduced test suite diversity, more deadline-oriented testing, and a much harder time sustaining a large testing ' +
+            'community.'
+    },
+    {
+        setup: 'A staff engineer cites a seven percent rise in bug reopening as settled.',
+        question: 'What is missing from that citation?',
+        a: 'The sample size',
+        b: 'The project name',
+        c: 'The method warning',
+        e: 'The date range',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'The measured rise is about 7% across thousands of reports. The authors attach an explicit warning to the ' +
+            'software analytics community: three attempts to answer this same question, made with varying degrees of ' +
+            'knowledge about the release process, produced contradictory results. Quoting the figure without the caution ' +
+            'promises a precision the study disclaims.'
+    },
+    {
+        setup: 'You are asked what actually enables continuous experimentation at scale.',
+        question: 'What did the study name?',
+        a: 'Statistical training',
+        b: 'Larger user bases',
+        c: 'Independently deployable services',
+        e: 'Faster pipelines',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Progressive Delivery'],
+        explanation: 'From 31 interviews and a 187-response survey, the architectural enabler that mattered was services that can be ' +
+            'deployed independently. The same study found many organisations experiment on intuition rather than robust ' +
+            'statistics, and that experiments drag extensive monitoring and developer on-call policies along with them.'
+    },
+    {
+        setup: 'You wonder why your infrastructure files change so often.',
+        question: 'What are they most coupled to?',
+        a: 'The release notes',
+        b: 'The documentation',
+        c: 'The test files',
+        e: 'The build scripts',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across the version history of 265 OpenStack projects, infrastructure files were large, churned frequently, and ' +
+            'were coupled most tightly to the test files of the same project. Testers often have to change an infrastructure ' +
+            'specification when they change the test framework, which is the coupling practitioners least expect to find.'
+    },
+    {
+        setup: 'You ask why nobody updates the cloud provider version in your Terraform.',
+        question: 'What did the study give as the reason?',
+        a: 'It is forbidden',
+        b: 'Nobody notices',
+        c: 'The review effort',
+        e: 'It always breaks',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 23,404 commits in 194 open-source Terraform projects, only 1.86% touched a provider dependency and ' +
+            'technical lag rose to a monthly average of about nine months by 2025. The review effort is substantial: an ' +
+            'update affects a median of seven files across multiple directories, which is what keeps it off the priority ' +
+            'list.'
+    },
+    {
+        setup: 'Your team fixes infrastructure smells every sprint and the total keeps growing.',
+        question: 'What did the trend analysis find?',
+        a: 'Detectors got stricter',
+        b: 'Fixes were reverted',
+        c: 'Changes add faster',
+        e: 'Repositories merged',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 21,931 Ansible roles, 31,334 variable smell instances were found in 4,260 of them with an upward trend ' +
+            'over time. Code changes more often introduce new smells than fix existing ones, and it takes a long time before ' +
+            'one is fixed. A rota removing them slower than development adds them produces exactly this curve.'
+    },
+    {
+        setup: 'You want to act on the developer-experience factors with the best evidence.',
+        question: 'What does the review let you distinguish?',
+        a: 'Nothing usefully',
+        b: 'Only the strong ones',
+        c: 'Evidence strength per factor',
+        e: 'Only vendor claims',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A systematic review of 218 papers identified 33 factors and 41 practices across ten themes, and for each factor ' +
+            'recorded how its effect was evidenced: merely mentioned, considered in a questionnaire, or substantiated by a ' +
+            'more positivist evaluation. That grading is what stops the list being read as if every factor were equally ' +
+            'established.'
+    },
+    {
+        setup: 'You read a qualitative study of thirty companies and want to judge its rigour.',
+        question: 'What does this one report that most omit?',
+        a: 'The interview length',
+        b: 'The company names',
+        c: 'An inter-coder analysis',
+        e: 'The refusal rate',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'The study conducted in-depth semi-structured interviews with stakeholders at 30 multinational software-intensive ' +
+            'companies, triangulated with industrial workshops and site observation, and ran an inter-coder agreement ' +
+            'analysis to increase reliability and reduce author bias. The authors note that qualitative software engineering ' +
+            'work usually does not.'
+    },
+    {
+        setup: 'You are asked how researchers currently measure cognitive load in developers.',
+        question: 'What dominates the methods?',
+        a: 'Self-report surveys',
+        b: 'Task completion times',
+        c: 'Combinations of sensors',
+        e: 'Manager assessment',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A mapping study narrowing 4,175 articles to 63 primary studies found 62% applied a combination of sensors, 81% ' +
+            'were validation studies, and 83% measured during programming tasks. The precision of machine-learning techniques ' +
+            'built on those signals stays low in realistic scenarios, which is the gap that keeps this out of industry use.'
+    },
+    {
+        setup: 'Your leadership wants productivity metrics to identify who is underperforming.',
+        question: 'What did leaders actually value them for?',
+        a: 'Ranking their teams',
+        b: 'Justifying promotions',
+        c: 'Finding overlooked people',
+        e: 'Setting targets',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'In a multi-case study across nine projects at two organisations active for more than eighteen years, leaders ' +
+            'reported positive impressions of code-based metrics and would adopt them, and the value they named was revealing ' +
+            'productive developers not yet perceived and probably underestimated. Triangulating metrics with perception was ' +
+            'the use case, not ranking.'
+    },
+    {
+        setup: 'A vendor cites platform adoption rates as proof their governance model works.',
+        question: 'What does the review say about that mechanism?',
+        a: 'It is well evidenced',
+        b: 'It is disproven',
+        c: 'It has no evidence',
+        e: 'It is untested but promising',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'Scorecards are the primary governance mechanism inside internal developer platforms and are widely sold ' +
+            'commercially. A review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of ' +
+            'their effectiveness, and named it the most striking gap identified. Untested is not the same as promising, and ' +
+            'the review does not offer the second.'
     }
 ];
 exports.default = staffQuestions;

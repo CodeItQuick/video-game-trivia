@@ -869,6 +869,251 @@ const rookieQuestions = [
         explanation: 'Deployment frequency counts one thing. Seven years of data from one large mobile product found it did not by ' +
             'itself affect developer productivity or software quality. It also sits among 22 delivery metrics with no agreed ' +
             'definition, so two teams reporting it are often not measuring the same event. The number is real and thin.'
+    },
+    {
+        setup: 'A build fails with a missing import and someone calls it a flaky test.',
+        question: 'Why is that description wrong?',
+        a: 'Tests never fail',
+        b: 'Imports are optional',
+        c: 'The result is deterministic',
+        e: 'Builds are always flaky',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A compiler error fails the same way every time on the same input, so it is the opposite of flaky. Compiler ' +
+            'errors are among the most frequent causes of broken builds across 6.8 million builds in 3,799 projects, and the ' +
+            'effort to fix one varies sharply by error type rather than being uniform. Calling it flaky invites the one ' +
+            'response that cannot help: a retry.'
+    },
+    {
+        setup: 'Your team asks what a well-run build and release pipeline is associated with.',
+        question: 'What do the measurements report?',
+        a: 'Slower releases',
+        b: 'More failed changes',
+        c: 'Shorter lead time',
+        e: 'Unchanged stability',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Delivery'],
+        explanation: 'Mature continuous integration and delivery is associated with more frequent deployment, shorter lead time for ' +
+            'changes and better stability through a lower change failure rate. The direction is corroborated by industrial ' +
+            'measurement and by continuous-deployment studies at scale. The specific four-metric formulation of it still ' +
+            'rests on a much weaker source, which is worth knowing.'
+    },
+    {
+        setup: 'The build breaks and you spend the afternoon proving it was not your change.',
+        question: 'What is the typical cost of that?',
+        a: 'A few minutes',
+        b: 'About an hour',
+        c: 'About half a day',
+        e: 'A full week',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Across 77,354 build failures in seven projects, developers spent a median of four hours establishing whether a ' +
+            'failure had anything to do with their own push. A fifth of the failures they judged unrelated were unrelated ' +
+            'test failures. The cost is not the fix; it is the attribution, and it lands on whoever pushed most recently.'
+    },
+    {
+        setup: 'Your team debates keeping features on long branches or behind flags on main.',
+        question: 'What does the evidence prefer?',
+        a: 'Long-lived branches',
+        b: 'Neither approach',
+        c: 'Developing on mainline',
+        e: 'Branch per developer',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Developing on mainline, using toggles or branch by abstraction for larger changes, is argued to suit continuous ' +
+            'delivery better than branch-by-feature. The corroborating measurement is about the cost of branch isolation ' +
+            'rather than about mainline itself, so what is well supported is that long isolation is expensive, and that ' +
+            'mainline is the best answer to it is argued rather than measured.'
+    },
+    {
+        setup: 'Two people changed the same method and you must resolve the conflict.',
+        question: 'What do most resolutions do?',
+        a: 'Combine both edits',
+        b: 'Revert the whole file',
+        c: 'Adopt one method',
+        e: 'Ask for a rewrite',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 779 method-level conflicts in ten Java projects, 99% were resolved by adopting one method directly. ' +
+            'Concurrent edits to the same position caused 44% and deleting a method caused 48%. The resolutions are simpler ' +
+            'than the tooling assumes, which is why most automated assistance targets a case that rarely arises.'
+    },
+    {
+        setup: 'A flag was added for a launch two years ago and is still in the code.',
+        question: 'What does the removal data show?',
+        a: 'All are removed',
+        b: 'None are removed',
+        c: 'Removal lags addition',
+        e: 'Removal is instant',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'Toggle removal consistently lags addition. In one corpus 75% are removed within 49 weeks and a fraction never ' +
+            'are, and in two large projects removal trailed additions by 35% and 13%. Toggle usage patterns also measurably ' +
+            'raise code complexity, so an unremoved flag charges rent on every path it still guards.'
+    },
+    {
+        setup: 'You are asked roughly how often a merge in a busy project conflicts.',
+        question: 'What is the measured rate?',
+        a: 'Almost never',
+        b: 'About one in twenty',
+        c: 'About one in five',
+        e: 'Almost every merge',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Roughly one in five merges conflicts, with a 10% to 20% rate measured across 2,731 projects. The code involved ' +
+            'is about twice as likely to carry a bug, rising sharply when the resolution is manual. Practitioners name branch ' +
+            'isolation duration and communication as the leading factors when asked directly.'
+    },
+    {
+        setup: 'Your product shortens its release cycle and support asks what to expect.',
+        question: 'What changes for the user?',
+        a: 'Many more bugs',
+        b: 'Many fewer bugs',
+        c: 'The same bugs, sooner',
+        e: 'No visible change',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Comparing crash rates, uptime and post-release bug proportions across one browser transition, users did not meet ' +
+            'significantly more post-release bugs and the bugs were fixed faster. What changed is when they met them: the ' +
+            'program crashed earlier in a session. Increased integration activity and harder bugs propagating to later ' +
+            'versions account for part of it.'
+    },
+    {
+        setup: 'You want a rough risk score for a change with no history to look at.',
+        question: 'What can you compute immediately?',
+        a: 'The author intent',
+        b: 'The business value',
+        c: 'Its size and spread',
+        e: 'The review verdict',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'The risk that a change causes a failure is predictable from the change itself: lines added and deleted, its ' +
+            'diffusion across files, modules and subsystems, and the experience of its author. Diffusion and experience carry ' +
+            'the most weight. All of it is computable the moment the change exists, which is what makes it useful for aiming ' +
+            'review.'
+    },
+    {
+        setup: 'You are asked whether reviewing more of the code base is associated with fewer defects.',
+        question: 'What did the original study find?',
+        a: 'No association',
+        b: 'An inverse association',
+        c: 'A significant association',
+        e: 'An unmeasurable effect',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Across the Qt, VTK and ITK projects, code review coverage, participation and reviewer expertise each shared a ' +
+            'significant association with post-release defects. That is the original finding and it is bounded hard: a later ' +
+            'replication on a different code base could not reproduce it as a direct effect, which is a separate claim in ' +
+            'this ledger.'
+    },
+    {
+        setup: 'You run a smell detector across your provisioning repository for the first time.',
+        question: 'What proportion of files will it flag?',
+        a: 'Under a tenth',
+        b: 'About a quarter',
+        c: 'About three quarters',
+        e: 'Effectively none',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 82 Puppet projects, 74% of infrastructure files were smelly and 52% of those carried two or more smells. ' +
+            'Smelly files were modified 3.8 times more often, carried 3.1 times more churn, and were 3.3 times more ' +
+            'defect-prone. The association is real and it is not causation: a central file is edited constantly and ' +
+            'accumulates smells for the same reason.'
+    },
+    {
+        setup: 'A production outage is traced back to a single wrong setting.',
+        question: 'What share of misconfigurations are that?',
+        a: 'Under a tenth',
+        b: 'About a third',
+        c: 'Most of them',
+        e: 'Almost none',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Configuration'],
+        explanation: 'Across 546 real misconfigurations from a commercial storage system and four widely used open-source systems, ' +
+            'between 70.0% and 85.5% were mistakes in setting a parameter. Between 38.1% and 53.7% of those violated a format ' +
+            'or rule clearly enough that an automatic checker could have caught them before anything shipped.'
+    },
+    {
+        setup: 'You find an access key committed in a provisioning file from last year.',
+        question: 'How long do those typically survive?',
+        a: 'Only hours',
+        b: 'A few weeks',
+        c: 'Many months',
+        e: 'Caught immediately',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Hard-coded secrets in infrastructure scripts persisted as long as 98 months, with a median of 20, in a study ' +
+            'covering 15,232 scripts from 293 repositories. That study found 1,326 hard-coded passwords among 21,201 security ' +
+            'smells. Nothing routinely looks for them, and the file reads like configuration rather than like code.'
+    },
+    {
+        setup: 'Someone tidies the package cache out of a container definition.',
+        question: 'What does that reliably shrink?',
+        a: 'The build time',
+        b: 'The startup time',
+        c: 'The image size',
+        e: 'The memory use',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Repairing 16,145 smells across 11,313 container definitions removed an average of 48.06 MB per image, about 4.6% ' +
+            'of it, and up to 89% in specific cases. Package-manager smells are the most impactful and among the easiest to ' +
+            'fix. 26 of 34 offered fixes were merged by maintainers, contributing a 3.46 GB saving.'
+    },
+    {
+        setup: 'A manager asks what continuous delivery practice is associated with.',
+        question: 'What do the studies support?',
+        a: 'Slower delivery',
+        b: 'Higher failure rates',
+        c: 'Lower failure rates',
+        e: 'No association at all',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Continuous delivery practices are associated with a lower change failure rate and better delivery performance, ' +
+            'corroborated across several industrial studies. The association holds at the level of delivery outcomes and not ' +
+            'uniformly: the benefits are reported as overstated where domain and contract complexity make some of them ' +
+            'infeasible in a given setting.'
+    },
+    {
+        setup: 'You read a review of what companies say DevOps gave them.',
+        question: 'Which benefit tops the list?',
+        a: 'Fewer security issues',
+        b: 'Fewer failed changes',
+        c: 'Faster time-to-market',
+        e: 'Lower operating cost',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A systematic review of implementation case studies found faster time-to-market and improved synergy and ' +
+            'automation reported most often, while reduction in failed changes and in security issues were reported far less. ' +
+            'This measures what companies report rather than what they achieved, and the gap between those is the interesting ' +
+            'part.'
+    },
+    {
+        setup: 'Your deployment count doubles and the team argues about what improved.',
+        question: 'What did the long study find improved?',
+        a: 'Developer productivity',
+        b: 'Software quality',
+        c: 'Release automation',
+        e: 'Nothing at all',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Seven years of data from one large mobile product found deployment frequency by itself affected neither ' +
+            'developer productivity nor software quality. What improved was the release and deployment automation that a ' +
+            'faster cadence forces, and that automation is what reduced developer workload. The frequency is the forcing ' +
+            'function, not the benefit.'
+    },
+    {
+        setup: 'You want a metric your team leads will actually recognise as productivity.',
+        question: 'Which kind agreed with them more?',
+        a: 'Commit-based metrics',
+        b: 'Neither kind agreed',
+        c: 'Code-based metrics',
+        e: 'Both agreed equally',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'In a multi-case study covering nine projects at two organisations active for more than eighteen years, ' +
+            'code-based metrics correlated more closely with leaders own rankings than commit-based ones, and leaders ' +
+            'reported they would adopt them. What they valued was surfacing productive developers the organisation had ' +
+            'underestimated, not replacing their own judgement.'
     }
 ];
 
