@@ -7,7 +7,7 @@ const platformQuestions = [
         c: 'Above the contract',
         e: 'Unset entirely',
         mmr: 350,
-        tags: ['SRE', 'Reliability'],
+        tags: ['Adoption & Delivery Performance', 'Reliability'],
         explanation: 'The internal objective is set stricter than the contractual one so you breach your own number first ' +
             'and have room to react before anyone outside notices. A target set at the contract gives no warning, and one ' +
             'set below it guarantees the contract breaks before the alarm does. Aiming at a hundred percent is a different ' +
@@ -21,7 +21,7 @@ const platformQuestions = [
         c: 'Shipping pause',
         e: 'Total freeze',
         mmr: 350,
-        tags: ['SRE', 'Delivery'],
+        tags: ['Adoption & Delivery Performance', 'Reliability'],
         explanation: 'The budget exists to make the trade explicit: while it lasts you may spend it on shipping, and when ' +
             'it runs low reliability work takes priority until it recovers. Stopping every deploy is the overreaction and ' +
             'blocks the fixes too. Raising the budget or lowering the objective removes the signal instead of responding ' +
@@ -35,7 +35,7 @@ const platformQuestions = [
         c: 'Organisational culture',
         e: 'Hardware capacity',
         mmr: 350,
-        tags: ['DevOps Culture', 'Delivery'],
+        tags: ['Adoption & Delivery Performance', 'DevOps Culture'],
         explanation: 'Reviews of adoption put organisational culture at the front of what hinders it, alongside technical ' +
             'infrastructure gaps, skill gaps and compliance requirements. The success factors span technical, ' +
             'organisational and social dimensions together, and team collaboration and communication is the capability most ' +
@@ -49,7 +49,7 @@ const platformQuestions = [
         c: 'A service mesh',
         e: 'A config server',
         mmr: 350,
-        tags: ['Microservices', 'Network Security'],
+        tags: ['Environments & Reproducibility', 'Networking'],
         explanation: 'A mesh moves retries, transport security and tracing into the infrastructure layer, so the behaviour ' +
             'is consistent across services and nobody edits application code to change it. A shared library is the closest ' +
             'wrong answer and the one most teams try first: it works and it still requires every service to upgrade and ' +
@@ -63,7 +63,7 @@ const platformQuestions = [
         c: 'It suppresses learning',
         e: 'It slows recovery',
         mmr: 350,
-        tags: ['DevOps Culture', 'Reliability'],
+        tags: ['Adoption & Delivery Performance', 'DevOps Culture'],
         explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
             'carrying the effect, and in agile teams it is what makes developers willing to admit mistakes and take ' +
             'initiative on quality. A retrospective that assigns fault teaches everyone present to disclose less next ' +
@@ -77,7 +77,7 @@ const platformQuestions = [
         c: 'A reconciler',
         e: 'A backup restore',
         mmr: 350,
-        tags: ['Infrastructure as Code', 'Kubernetes'],
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
         explanation: 'A reconciler continuously compares the cluster against the definition in version control and puts it ' +
             'back when the two differ. The manual edit was never rejected, which is what an admission webhook would have ' +
             'done; it was accepted and then undone. That is the property being bought: the repository is the state, and ' +
@@ -91,7 +91,7 @@ const platformQuestions = [
         c: 'Ingress routing',
         e: 'Smaller instances',
         mmr: 350,
-        tags: ['Kubernetes', 'Cost'],
+        tags: ['Environments & Reproducibility', 'Networking'],
         explanation: 'A single ingress fronts many services and routes by host and path, so forty provisioned load ' +
             'balancers become one. Node ports also avoid the per-service balancer and give up the managed routing and TLS ' +
             'that made the balancers worth having. Reserved pricing pays less for the same forty, which is a discount ' +
@@ -105,7 +105,7 @@ const platformQuestions = [
         c: 'Distributed tracing',
         e: 'More dashboards',
         mmr: 350,
-        tags: ['Observability', 'Microservices'],
+        tags: ['Environments & Reproducibility', 'Microservices'],
         explanation: 'Tracing follows one request across every service it touches and times each hop, which is the only one ' +
             'of these that answers "which of the nine". Metrics tell you each service\'s aggregate latency and cannot ' +
             'attribute this request. Logs hold the detail and no thread connecting them. More of either is the natural ' +
@@ -119,7 +119,7 @@ const platformQuestions = [
         c: 'Replacing not patching',
         e: 'Longer test cycles',
         mmr: 350,
-        tags: ['Infrastructure as Code', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
         explanation: 'Every in-place change is a chance for two machines to diverge, and a year of them guarantees it. ' +
             'Building a new image and replacing the server means the running state always came from a definition someone ' +
             'can read. Audits detect drift after it exists and change control slows how fast it accumulates; neither ' +
@@ -133,7 +133,7 @@ const platformQuestions = [
         c: 'Into a sideline',
         e: 'To queue front',
         mmr: 350,
-        tags: ['Messaging', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Messaging'],
         explanation: 'Once its retries are exhausted the message moves aside to a dead-letter queue, so the rest of the ' +
             'work flows and the bad message is still there to investigate. Discarding it unblocks the queue and destroys ' +
             'the evidence, which is the fast answer and the one that makes the next occurrence unexplainable. Returning it ' +

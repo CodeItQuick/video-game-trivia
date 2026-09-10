@@ -10921,8 +10921,40 @@ ticket for either line; QUIZ-235 and QUIZ-236 are.
 ---
 
 ### QUIZ-229 · Group the DevOps bank into five categories
-**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-228
+
+**Shipped:** 2026-09-10. `devops-categories.ts` declares the five, the questioner
+exposes them, and all forty questions carry the category first and a free tag
+second. `'devops'` is in `UNDER_CONVERSION`. Domain 385 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | rookie | sre | platform | staff | total |
+|---|---|---|---|---|---|
+| Integration & Build Pipelines | 2 | 2 | **0** | **0** | 4 |
+| Branching, Merging & Feature Flags | **0** | 1 | **0** | 1 | 2 |
+| Release & Change Control | 1 | 1 | **0** | 2 | 4 |
+| Environments & Reproducibility | 7 | 6 | 6 | 3 | 22 |
+| Adoption & Delivery Performance | **0** | **0** | 4 | 4 | 8 |
+
+**Seven empty cells of twenty, a per-category floor of 2, tier spread 1.00x.**
+The epic body predicted eight empty cells and a floor of 2 from a hand read. The
+difference is one cell: the hand read counted the thirteen strays separately,
+and the retag has to place every question in a line, so the provisional
+placements fill `staff` Release & Change Control. The hand-drawn distribution
+was otherwise exact.
+
+**Environments & Reproducibility holds 22 of 40**, which is 55 percent of the
+bank and the highest concentration any depth epic has started from. That is the
+consequence of a bank authored around Kubernetes, containers and cloud: the
+subject was one line all along and fourteen tags hid it.
+
+**Nothing needed a redraw.** Every category holds questions in at least two
+tiers, and the two lines missing a rung are the ones QUIZ-239 and QUIZ-240 fill.
+
+**Filed from this ticket: QUIZ-246.** `answer-length-stats.mjs` flags four of
+forty keyed answers.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -10949,6 +10981,41 @@ not, so they are separate tickets.
   beside the hand-drawn grid in this epic body, and any disagreement is explained
 - `answer-length-stats.mjs` is run over the bank, and a ticket is filed if it
   flags, as QUIZ-213 filed QUIZ-227
+
+---
+
+### QUIZ-246 · Four DevOps answers are guessable from their length
+**Type:** Bug | **Priority:** P2 | **Status:** ⬜ Not started
+
+**Discovered by:** QUIZ-229 running `answer-length-stats.mjs` on 2026-09-10
+
+Four of forty keyed answers stand out from their wrong answers by half a word or
+more against a wrong-answer average of 2.0 words. Two are the longest option and
+two are the shortest, so the tell runs in both directions:
+
+| Question | Key | Words against an average of 2.0 |
+|---|---|---|
+| `sre.ts#6` What do toggles cost? | Longer defect fixes | 3, +50% |
+| `sre.ts#9` Which release style buys that? | Blue-green | 1, -50% |
+| `staff.ts#7` What does self-service buy them? | Autonomy | 1, -50% |
+| `staff.ts#10` What should you ask first? | Who operates it | 3, +50% |
+
+This is QUIZ-209 and QUIZ-227 a third time, and on a short-form bank the
+threshold bites harder: one word against a two-word average is already 50
+percent. That is not a measurement artefact. A player who has noticed that the
+odd-length option is the answer can score without reading the stem.
+
+**E20 makes it worse.** Forty questions carry four, so 400 at that rate carry
+forty.
+
+`staff.ts#7` is already on QUIZ-239's rewrite list, because it keys `devops-14`
+and that claim moves to the agile ledger. The other three are not.
+
+**Acceptance Criteria:**
+- `answer-length-stats.mjs` flags zero questions in all four tier files
+- Wrong answers are lengthened or shortened to match. **Never shorten the key at
+  the cost of accuracy**, which is the rule QUIZ-227 states
+- Re-run in every authoring round, and treat a new flag as a defect in that round
 
 ---
 
@@ -11514,7 +11581,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
 | QUIZ-227 | Five code quality answers are guessable from their length | E19 Code Quality Bank Depth | P2 | No        |
 | QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-229 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-229 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | No        |
@@ -11531,3 +11598,4 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | No        |

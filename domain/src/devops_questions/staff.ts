@@ -7,7 +7,7 @@ const staffQuestions = [
         c: 'Cost accountability',
         e: 'Instance rightsizing',
         mmr: 400,
-        tags: ['Cost', 'DevOps Culture'],
+        tags: ['Adoption & Delivery Performance', 'Cost'],
         explanation: 'The gap here is not that the bill is large, it is that nobody can attribute it. Joining engineering, ' +
             'finance and business so that spend is visible per service and owned by the team creating it is what turns a ' +
             'number into a decision. Rightsizing and negotiation reduce this month\'s figure and leave the same blindness ' +
@@ -21,7 +21,7 @@ const staffQuestions = [
         c: 'Memory cannot throttle',
         e: 'Memory is shared',
         mmr: 400,
-        tags: ['Kubernetes', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Kubernetes'],
         explanation: 'CPU is a compressible resource: exceed the limit and the process is slowed, which degrades and does ' +
             'not kill. Memory already allocated cannot be taken back, so exceeding the limit leaves the kernel one option. ' +
             'That asymmetry is why a memory limit is a much sharper decision than a CPU limit, and why setting them from ' +
@@ -35,7 +35,7 @@ const staffQuestions = [
         c: 'Failure injection',
         e: 'Penetration testing',
         mmr: 400,
-        tags: ['Reliability', 'SRE'],
+        tags: ['Release & Change Control', 'Reliability'],
         explanation: 'Injecting failure under controlled conditions turns an assumption into an observation, and it is the ' +
             'only entry here that tests whether the failover actually works. Load and capacity testing answer how much ' +
             'traffic the healthy system takes. Reviewing the runbook checks that the document is coherent, which is ' +
@@ -49,7 +49,7 @@ const staffQuestions = [
         c: 'Eviction blocked',
         e: 'Image missing',
         mmr: 400,
-        tags: ['Kubernetes', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Kubernetes'],
         explanation: 'A budget demanding that all replicas remain available leaves no room to evict even one, so the drain ' +
             'waits for a condition that cannot arrive. The budget is doing exactly what it was configured to do. This is ' +
             'the common shape of a safety control set to its strictest value: it does not fail loudly, it blocks quietly ' +
@@ -63,7 +63,7 @@ const staffQuestions = [
         c: 'Developing on mainline',
         e: 'Branch per environment',
         mmr: 400,
-        tags: ['CI/CD', 'Delivery'],
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
         explanation: 'Developing on mainline, using feature toggles or branch by abstraction for larger changes, suits ' +
             'continuous delivery better than branch-by-feature workflows. The cost of the alternative is measurable: merge ' +
             'conflicts are frequent, the code involved in them is substantially more defect-prone, and branch isolation ' +
@@ -77,7 +77,7 @@ const staffQuestions = [
         c: 'An admission controller',
         e: 'A written policy',
         mmr: 400,
-        tags: ['Kubernetes', 'Network Security'],
+        tags: ['Environments & Reproducibility', 'Policy'],
         explanation: 'An admission controller intercepts the API request and rejects the object before it is ever stored, ' +
             'which is the only option here that makes the state impossible rather than detectable. Linting and review ' +
             'depend on the path everyone is supposed to use. Auditing finds the privileged container after it has been ' +
@@ -91,7 +91,7 @@ const staffQuestions = [
         c: 'Autonomy',
         e: 'Fewer meetings',
         mmr: 400,
-        tags: ['DevOps Culture', 'Delivery'],
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
         explanation: 'Building paths teams can walk themselves removes your queue from their critical path, and the gain is ' +
             'larger than the time saved. In software teams autonomy increases psychological safety, and psychological ' +
             'safety has a positive effect on both team reflexivity and team performance. Answering the tickets faster ' +
@@ -105,7 +105,7 @@ const staffQuestions = [
         c: 'High-cardinality telemetry',
         e: 'Tighter thresholds',
         mmr: 400,
-        tags: ['Observability', 'Reliability'],
+        tags: ['Adoption & Delivery Performance', 'Reliability'],
         explanation: 'Every alert encodes a failure somebody predicted, and by definition none of this year\'s incidents ' +
             'was in that set. Capturing rich, high-cardinality telemetry lets you ask a question you had not thought of ' +
             'when the next unfamiliar failure arrives. Writing an alert per past incident is the reflex and it prepares ' +
@@ -119,7 +119,7 @@ const staffQuestions = [
         c: 'RTO and RPO',
         e: 'MTTD and MTTR',
         mmr: 400,
-        tags: ['Reliability', 'SRE'],
+        tags: ['Release & Change Control', 'Reliability'],
         explanation: 'Four hours is how long recovery may take, the recovery time objective. A day of orders is how much ' +
             'data you may lose, the recovery point objective. They are independent: a system can restore in minutes and ' +
             'still lose a day of writes, or lose nothing and take a week to come back. Backup frequency sets one and ' +
@@ -133,7 +133,7 @@ const staffQuestions = [
         c: 'Who operates it',
         e: 'What throughput',
         mmr: 400,
-        tags: ['Cost', 'Reliability'],
+        tags: ['Adoption & Delivery Performance', 'Cost'],
         explanation: 'The licence saving is the visible half. The other half is upgrades, capacity planning, backups and ' +
             'somebody carrying a pager for it, and that cost lands on people rather than on the invoice, which is why it ' +
             'is easy to leave out of the comparison. The technical questions all matter and none of them changes whether ' +

@@ -7,7 +7,7 @@ const sreQuestions = [
         c: 'One pod',
         e: 'A daemon set',
         mmr: 200,
-        tags: ['Kubernetes', 'Containers'],
+        tags: ['Environments & Reproducibility', 'Kubernetes'],
         explanation: 'Containers in one pod share a network namespace and can share volumes, so the sidecar reaches the app ' +
             'on localhost and reads the same files. Anything that puts them in separate pods loses both, whatever else it ' +
             'adds. A shared volume alone gets you the filesystem and not localhost, which is the closest wrong answer and ' +
@@ -21,7 +21,7 @@ const sreQuestions = [
         c: 'Stateful services',
         e: 'Init containers',
         mmr: 200,
-        tags: ['Kubernetes', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Kubernetes'],
         explanation: 'A Deployment treats pods as interchangeable, so it gives them generated names and does not tie a pod ' +
             'back to its storage. That is exactly right for stateless replicas and exactly wrong for a database. A ' +
             'StatefulSet exists for the other case: stable identity, stable storage, ordered start and stop.'
@@ -34,7 +34,7 @@ const sreQuestions = [
         c: 'Both together',
         e: 'Cost only',
         mmr: 200,
-        tags: ['CI/CD', 'Delivery'],
+        tags: ['Integration & Build Pipelines', 'Delivery'],
         explanation: 'Mature CI/CD is reported to increase deployment frequency and reduce lead time while also improving ' +
             'stability through a lower change failure rate. The trade-off people expect, moving faster at the cost of ' +
             'breaking more, is not what the measurements show. Speed and stability rise together, which is the finding ' +
@@ -48,7 +48,7 @@ const sreQuestions = [
         c: 'ClusterIP',
         e: 'Ingress',
         mmr: 200,
-        tags: ['Kubernetes', 'Network Security'],
+        tags: ['Environments & Reproducibility', 'Kubernetes'],
         explanation: 'ClusterIP gives the service an internal virtual address reachable from inside the cluster and from ' +
             'nowhere else, which is the default for good reason. NodePort and LoadBalancer both deliberately open a path ' +
             'from outside. A headless service is a different axis entirely: it skips the virtual IP so clients resolve ' +
@@ -62,7 +62,7 @@ const sreQuestions = [
         c: 'Unasked questions',
         e: 'Missing logs',
         mmr: 200,
-        tags: ['Observability', 'Reliability'],
+        tags: ['Environments & Reproducibility', 'Observability'],
         explanation: 'Dashboards show the failures somebody predicted when they built them. A green board means none of ' +
             'those is happening, and says nothing about a mode nobody anticipated. The useful property is being able to ask ' +
             'a question you did not prepare for, which needs high-cardinality data rather than more panels. Adding another ' +
@@ -76,7 +76,7 @@ const sreQuestions = [
         c: 'Longer defect fixes',
         e: 'Release frequency',
         mmr: 200,
-        tags: ['CI/CD', 'Technical Debt'],
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
         explanation: 'Toggles do reduce average merge effort, which is the reason to adopt them, and they increase the ' +
             'average total time needed to fix a defect, because the code has more live paths through it. They also ' +
             'accumulate: removal lags addition and a small fraction become permanent. Developing on mainline still suits ' +
@@ -90,7 +90,7 @@ const sreQuestions = [
         c: 'Breakage detection',
         e: 'Code coverage',
         mmr: 200,
-        tags: ['CI/CD', 'Delivery'],
+        tags: ['Integration & Build Pipelines', 'Build Time'],
         explanation: 'Build duration and build breakage can trade off against each other: the fastest way to shorten a ' +
             'build is to run less in it, and the thing you stop running is what would have caught a break. Both matter and ' +
             'the right balance is a judgement rather than a target. A forty-minute build the team ignores is failing at ' +
@@ -104,7 +104,7 @@ const sreQuestions = [
         c: 'Templated manifests',
         e: 'A second cluster',
         mmr: 200,
-        tags: ['Kubernetes', 'Infrastructure as Code'],
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
         explanation: 'Templating the manifests and supplying per-environment values turns twelve near-identical copies into ' +
             'one definition plus four numbers, versioned and installable as a unit. A script that copies and edits ' +
             'automates the duplication rather than removing it, which is the tempting answer because it feels like ' +
@@ -118,7 +118,7 @@ const sreQuestions = [
         c: 'Blue-green',
         e: 'Feature toggle',
         mmr: 200,
-        tags: ['Deployment', 'Reliability'],
+        tags: ['Release & Change Control', 'Deployment'],
         explanation: 'Blue-green keeps two complete environments and switches traffic between them, so reverting is one ' +
             'switch rather than a redeploy. Canary limits blast radius during a release and still needs a rollback to ' +
             'undo it. A rolling update replaces instances gradually, so going back means rolling forward again. Seconds is ' +
@@ -132,7 +132,7 @@ const sreQuestions = [
         c: 'Metric-driven scaling',
         e: 'More namespaces',
         mmr: 200,
-        tags: ['Kubernetes', 'Scalability'],
+        tags: ['Environments & Reproducibility', 'Scalability'],
         explanation: 'Scaling replica count against an observed metric handles a predictable daily peak without paying for ' +
             'peak capacity all night. Bigger nodes solve it by permanently overprovisioning, which works and costs more. A ' +
             'longer timeout makes saturation less visible without making it less real, and is the answer that turns a ' +
