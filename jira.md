@@ -11216,8 +11216,48 @@ L3 means every `strong` and `moderate` claim carries a boundary.
 ---
 
 ### QUIZ-234 · Harvest the folklore the DevOps distractors need
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-233
+
+**Shipped:** 2026-09-10. Two queries, six sources, **4 folklore claims and 4
+keyable claims**. This ledger held zero folklore rows before today and now holds
+the first four in its history.
+
+**The four folklore rows**, each a belief a DevOps practitioner states as fact:
+
+- **`devops-23`** infrastructure as code eliminates configuration drift. It does
+  not. Terraform loses visibility of any change made through a console or a CLI
+  [60], provider dependencies lag about nine months [59], and infrastructure
+  files churn as hard as the code they provision [58].
+- **`devops-24`** deploying more often makes a team more productive. Seven years
+  of Facebook Android data say frequency does not by itself affect productivity
+  or quality [19].
+- **`devops-25`** adopting the tooling is what makes a team DevOps. Luz names
+  this directly as the "existing wisdom" his grounded theory contradicts [54].
+- **`devops-26`** infrastructure code is safe from the defects application code
+  has, because it is declarative. 360 catalogued IaC bugs say otherwise, and
+  QUIZ-236 will hold the measured version.
+
+**The two the epic body proposed were handed to another bank and are recorded,
+not queried.** That adopting Kubernetes improves delivery performance and that
+microservices improve delivery speed both belong to system design under ADR
+0003. That is why this ticket needed targets of its own.
+
+**Four keyable claims arrived with them**, which the brief did not ask for and
+which are entered rather than discarded: `devops-27` on what deployment
+frequency actually causes, `devops-28` on infrastructure files churning and
+coupling to tests, `devops-29` on provider dependencies lagging nine months, and
+`devops-30` on delivery metrics used as KPIs producing gaming alongside real
+improvement.
+
+**The budget after this ticket:** 16 keyable claims of 30 rows. The gate of 80 is
+**64 more**.
+
+**The rate, and why it does not fire the re-slice yet.** This pass added 4
+keyable claims from 2 queries, which is 2.0 a query. Six queries at that rate is
+12, exactly the re-slice threshold. But a folklore harvest aims at belief and not
+at findings, so its yield is not the rate the epic meant to measure. **QUIZ-236
+is the first evidence-aimed pass and the trigger is evaluated there.**
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11691,7 +11731,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | No        |

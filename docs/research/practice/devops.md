@@ -3,7 +3,7 @@
 - **Area:** `devops`
 - **Banks:** `domain/src/devops_questions/{rookie,sre,platform,staff}.ts`
 - **Maturity:** L3
-- **Passes:** 4
+- **Passes:** 5
 - **Last researched:** 2026-09-10
 
 ## Claims ledger
@@ -32,6 +32,14 @@
 | devops-20 | Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts | strong | Roughly 1 in 5 merges conflict, and conflicted code is twice as likely to carry a bug — 26x when manual resolution is needed [37]; 10–20% conflict rate across 2,731 projects [38]; practitioners name isolation duration and communication as the leading factors [39] | [37], [38], [39] | `staff.ts#5:distractor` |
 | devops-21 | Formal change-approval boards reduce change failure rate relative to peer review and automated gating | unsupported | A query aimed directly at this returned requirements-change-management and CAB-automation work, not a test of the claim. One low-citation industry paper reports governance automation and velocity as complementary rather than opposed [45], which is adjacent but not the comparison. The literature consulted was silent — this says nothing about whether the claim is true | [45] | — |
 | devops-22 | Reducing continuous-integration build duration and reducing build breakage can trade off against each other | moderate | Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the "speed and stability rise together" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46]. **The bank boundary, added 2026-09-10.** `software_testing` grades what a failing build means across `software_testing-91` to `-96`, and this ledger grades the build as a delivery mechanism. `docs/adr/0003-one-bank-owns-a-subject.md` records that its tie-break returns a tie here, so the seam is drawn by hand: a question about build duration, breakage rate or pipeline cost is DevOps, and a question about what a red test inside the build tells you is software testing | [23], [46] | `sre.ts#7:key` |
+| devops-23 | Infrastructure as code eliminates configuration drift | folklore | — | — | — |
+| devops-24 | Deploying more often makes a team more productive | folklore | — | — | — |
+| devops-25 | Adopting the tooling is what makes a team DevOps | folklore | — | — | — |
+| devops-26 | Infrastructure code is safe from the defects application code has, because it is declarative | folklore | — | — | — |
+| devops-27 | Deployment frequency does not by itself affect developer productivity or software quality; what improves is release and deployment automation, which in turn reduces developer workload | moderate | Seven years of Facebook Android metrics as the release cadence went from every eight weeks to every week [19], alongside the Facebook and OANDA study [18]. The mechanism the authors propose is that raising the frequency forces the automation, so the automation is the cause and the frequency is the forcing function. A question keyed here must not promise that deploying more often is itself the benefit | [19], [18] | — |
+| devops-28 | Infrastructure code files are large, churn frequently, and are coupled most tightly to the test files of the same project | moderate | Version-control analysis of 265 OpenStack projects [58]. The coupling to tests is the part practitioners least expect: changing the test framework often forces an infrastructure change in the same commit. Bounded to Puppet and Chef in one large open-source ecosystem | [58] | — |
+| devops-29 | Practitioners leave infrastructure provider dependencies far out of date: technical lag rose steadily to a monthly average of about nine months by 2025, and only 1.86% of Terraform commits update a provider | moderate | 23,404 Terraform commits across 194 open-source projects [59]. Bounded to the AWS provider and to open source, where nobody is paying for the upgrade. The review effort is the stated reason: a provider update touches a median of seven files across several directories | [59] | — |
+| devops-30 | Using delivery metrics as key performance indicators produces metric gaming and ranking pressure alongside the measured improvement | moderate | Mixed-methods case study in a large financial organisation: a leadership interview, quantitative analysis of 1,074 projects and a survey of 17 developers [61]. The metric improvements were real and so were the unintended behaviours, so this bounds devops-02 rather than contradicting it. The multidimensional argument is older [62] | [61], [62] | — |
 
 ## Research log
 
@@ -41,6 +49,7 @@
 | 2 | 2026-08-23 | L2 | 6 | 16 claims graded, 6 claims added, 30 sources added |
 | 3 | 2026-09-10 | L2 | 6 | Probe, no rung advanced. No claims. QUIZ-228 probed two candidate categories for supply before E20 committed its vocabulary |
 | 4 | 2026-09-10 | L3 | 2 | QUIZ-233. Bounded devops-01, -08, -10 and -11, the four keyable claims still showing no boundary, and drew the CI seam against software_testing on devops-22. 11 sources added |
+| 5 | 2026-09-10 | L3 | 2 | QUIZ-234. Folklore harvest. 4 folklore claims, the first this ledger has ever held, plus 4 keyable claims the same queries produced. 6 sources added |
 
 ### Queries already run
 
@@ -71,6 +80,11 @@ Pass 4, QUIZ-233 taking the ledger to L3:
 
 - `continuous delivery benefits not realized context moderators limitations empirical`
 - `DevOps adoption barriers regulated legacy organizations case study limits`
+
+Pass 5, the QUIZ-234 folklore harvest:
+
+- `infrastructure as code does not eliminate configuration drift empirical evidence`
+- `deployment frequency as productivity measure criticism developer productivity metrics`
 
 ## Open gaps
 
@@ -266,3 +280,9 @@ ledger that asserts something false about its own tooling is worse than one that
 55. [DevOps: A Definition and Perceived Adoption Impediments](https://consensus.app/papers/details/e2be54fd86785e04931088b29f51b826/?utm_source=claude_desktop) (Jens Smeds et al., 2015, 164 citations, Unknown Journal, DOI: 10.1007/978-3-319-18612-2_14)
 56. [Factors inhibiting the adoption of DevOps in large organisations: South African context](https://consensus.app/papers/details/6d6535c1dadc5164924e4bee9d57708d/?utm_source=claude_desktop) (Morgan B. Kamuto et al., 2017, 39 citations, 2017 2nd IEEE International Conference on Recent Trends in Electronics, Information & Communication Technology (RTEICT), DOI: 10.1109/rteict.2017.8256556)
 57. [The effects of continuous integration on software development: a systematic literature review](https://consensus.app/papers/details/3635e9cdff23561b8f16add780d45048/?utm_source=claude_desktop) (Eliezio Soares et al., 2021, 49 citations, Empirical Software Engineering, DOI: 10.1007/s10664-021-10114-1)
+58. [Co-evolution of Infrastructure and Source Code - An Empirical Study](https://consensus.app/papers/details/7f0bdc08b3505f209ceab7006b28c7b8/?utm_source=claude_desktop) (Yujuan Jiang et al., 2015, 86 citations, 2015 IEEE/ACM 12th Working Conference on Mining Software Repositories, DOI: 10.1109/msr.2015.12)
+59. [Understanding AWS Provider Dependency Updates in Infrastructure-As-Code: Empirical Study, Taxonomy, and Insights](https://consensus.app/papers/details/38abd3940b3e555e9b7c1d5959331b46/?utm_source=claude_desktop) (Mahi Begoug et al., 2025, 2 citations, IEEE Transactions on Services Computing, DOI: 10.1109/tsc.2025.3601051)
+60. [Automated Cloud Infrastructure-as-Code Reconciliation with AI Agents](https://consensus.app/papers/details/863a022337705cfc9f816cd757afea77/?utm_source=claude_desktop) (Zhenning Yang et al., 2025, 6 citations, ArXiv, DOI: 10.48550/arxiv.2510.20211)
+61. [Beyond the Numbers: Evaluating DevOps Adoption in an Enterprise Software Development Organisation](https://consensus.app/papers/details/98d3bcbfd58952e88676ca78d4544cc6/?utm_source=claude_desktop) (Callum Peacock et al., 2026, 0 citations, Proceedings of the 34th ACM International Conference on the Foundations of Software Engineering, DOI: 10.1145/3803437.3805247)
+62. [The SPACE of developer productivity](https://consensus.app/papers/details/dad73c30a0285231a5b44fb003db72c4/?utm_source=claude_desktop) (Nicole Forsgren et al., 2021, 150 citations, Communications of the ACM, DOI: 10.1145/3453928)
+63. [Assessing the adoption of security policies by developers in terraform across different cloud providers](https://consensus.app/papers/details/364bcf1779ac5e649dee0a45792aae6a/?utm_source=claude_desktop) (Alexandre Verdet et al., 2025, 9 citations, Empirical Software Engineering, DOI: 10.1007/s10664-024-10610-0)
