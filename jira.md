@@ -11284,8 +11284,61 @@ shortfall in `## Open gaps` instead.
 ---
 
 ### QUIZ-235 · Evidence for Release & Change Control
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-233
+
+**Shipped:** 2026-09-10. Four queries, eighteen sources, **18 claims: 16 keyable
+and 2 folklore**. Release & Change Control goes from **0 to 16** and clears the
+gate exactly.
+
+**QUIZ-228's probe was right about where the evidence lives, and it is not where
+the category name points.** Canary and blue-green remain thin and mostly
+practitioner assertion, and none of it was graded. What this category actually
+rests on is release cadence and change risk, and both are measured well.
+
+**The best question material in the bank is here, because the measured answer
+contradicts the reason teams adopt the practice.** `devops-50`: rapid releases
+deliver a fixed issue to users a median **54% more slowly**, about 57 days, and
+98% of fixed issues had integration delayed by at least one release. Shipping
+fixes faster is the stated motivation for adopting rapid releases and it is the
+one benefit the data does not support. The benefits that survive are stability
+and user feedback. That is `devops-51`, the folklore row it corrects.
+
+**A second, subtler correction.** `devops-49`: shortening the cycle does not
+raise the proportion of post-release bugs and does fix them faster, but users
+meet those bugs **earlier in execution** — the program crashes sooner. Same
+defect rate, worse first impression.
+
+**The change-risk block gives the category a real top rung.** `devops-56` through
+`devops-59`: risk is predictable from the change itself, a model finds 35% of
+defect-inducing changes for 20% of the review effort, criteria are
+developer-specific, and Meta landed 42% more change with 52% fewer outages by
+gating on modelled risk rather than the calendar. `devops-60` is the folklore
+that block corrects: that a code freeze is what protects a release.
+
+**A pair kept in tension rather than resolved.** `devops-61` reports code review
+coverage, participation and expertise associate with post-release defects.
+`devops-62` is the replication that failed to reproduce it as a direct effect:
+models without review predictors fit as well or better, and the path runs through
+prior defects, module size and authorship. Both are entered, and a question
+keying either must say which.
+
+**`devops-21` was re-queried, as its own note asked, and stays `unsupported` —
+but its gap is now specific.** Nobody has compared a change-approval board
+against peer review or automated gating. What exists is the adjacent measurement
+in `devops-59`, about freeze policy rather than boards. That is a better recorded
+gap than the general silence it replaces.
+
+**One claim carries its own warning into any question that keys it.**
+`devops-53` reports a 7% higher bug reopening rate under rapid releases, and the
+authors attach a caution: three attempts at the same question, made with
+different degrees of knowledge about the release process, gave contradictory
+answers. The number without the caution would be a false promise of precision.
+
+**The budget after this ticket:** 50 keyable claims of 66 rows. The gate of 80 is
+**30 more**, all of it in three categories: Integration & Build Pipelines needs
+13, Branching, Merging & Feature Flags 12, and Adoption & Delivery Performance 9.
+That is QUIZ-237, and at the measured 18 claims a pass it is two passes.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11781,7 +11834,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | No        |
