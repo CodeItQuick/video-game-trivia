@@ -38,7 +38,7 @@
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
 | E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
 | E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
-| E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned |
+| E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
 
 ---
 
@@ -12072,8 +12072,63 @@ claims carrying three questions or fewer, and avoid the claims already at five.
 ---
 
 ### QUIZ-245 · Grow the DevOps bank, round 5 of five
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-244
+
+**Shipped:** 2026-09-10. **72 questions appended, taking the bank to 400.** Every
+category holds exactly 80 and every tier exactly 100.
+
+| | rookie | sre | platform | staff | total |
+|---|---|---|---|---|---|
+| Integration & Build Pipelines | 20 | 21 | 20 | 19 | **80** |
+| Branching, Merging & Feature Flags | 19 | 20 | 20 | 21 | **80** |
+| Release & Change Control | 19 | 20 | 20 | 21 | **80** |
+| Environments & Reproducibility | 20 | 19 | 20 | 21 | **80** |
+| Adoption & Delivery Performance | 22 | 20 | 20 | 18 | **80** |
+
+**0 empty cells of 20, per-category floor 80, tier spread 1.00x.** The ledger is
+clean at L4 with no claim past its ceiling. The append-only diff holds at **0
+entries removed** across all five rounds.
+
+**352 keyed references over 84 keyable claims is 4.19 a claim**, against a
+ceiling of five plus five declared exceptions. E19 shipped at 4.46. **The
+pre-authorised ratio of 5.3 was never spent**, and neither was rung one: no extra
+research pass was needed after QUIZ-237.
+
+**This ticket ends with 48 questions declared uncited by design, and that is the
+number worth arguing about.** Code quality declared three. The gap is not
+carelessness and it is not one cause:
+
+- **Thirty-one are entry-rung vocabulary** inherited from the bank's original
+  forty and written in this epic's own entry tier. What a container packages,
+  what a region contains, what version control gives a build. No finding speaks
+  to what a word means.
+- **Nine rest on something this ledger refuses to assert.** Five sit on the
+  `devops-21` coverage gap and four on `devops-03`, which is `contested`. A
+  question whose honest answer is that the evidence does not settle it must not
+  key a claim implying it does.
+- **Two have no claim at all**, on grouping commits against skipping
+  predicted-safe builds.
+- **Six were refused a key in this round rather than mis-keyed**, because their
+  claim had reached its ceiling.
+
+**Four keys were placed and then removed by the hand read, and that is the part
+worth keeping.** A headroom-aware assigner filled `rookie#91` with `devops-66`,
+`platform#86` with `devops-89`, `platform#100` with `devops-98` and `staff#89`
+with `devops-90`. Every one passed the validator, the ceiling check and the
+build. Reading each key against its own claim showed that none of the four
+answers rested on the claim it now named. **The gates measure shape, ceilings and
+resolution. Nothing measures whether the citation is true, and nothing can.**
+That is QUIZ-068's lesson, arriving through a different door.
+
+**Gates.** `answer-length-stats.mjs` flags 0 of 400. `question-friction.mjs`
+flags 0 of 400. All 400 stems are unique inside the bank and against every other
+bank in the project, which no other bank can currently say. Domain 392, server
+319 and frontend 795 passing.
+
+**This ticket closes E20.** `bank-grid.mjs` reports 400 questions, five declared
+categories, 0 of 20 empty cells, a per-category floor of 80 and a tier spread of
+1.00x. `validate-ledger.mjs` is clean at L4.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12335,7 +12390,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |

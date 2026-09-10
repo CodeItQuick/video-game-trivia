@@ -1116,6 +1116,248 @@ const rookieQuestions = [
             'code-based metrics correlated more closely with leaders own rankings than commit-based ones, and leaders ' +
             'reported they would adopt them. What they valued was surfacing productive developers the organisation had ' +
             'underestimated, not replacing their own judgement.'
+    },
+    {
+        setup: 'Your team wants the build to fail fast on the cheapest check first.',
+        question: 'What does ordering buy?',
+        a: 'Fewer total failures',
+        b: 'Better coverage',
+        c: 'Earlier feedback',
+        e: 'Smaller artifacts',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Ordering cheap checks first does not change what the build verifies or how often it fails. It changes when the ' +
+            'answer arrives, and the value of integrating often is entirely about that timing. Compilation and testing take a ' +
+            'median third of build time across 22.2 million builds, so what runs before them decides how long a doomed build ' +
+            'survives.'
+    },
+    {
+        setup: 'A build breaks and three people push more changes before anyone looks.',
+        question: 'What does that make harder?',
+        a: 'Running the tests',
+        b: 'Reading the log',
+        c: 'Finding the cause',
+        e: 'Merging the branch',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Once several changes land on top of a broken build, the failure could belong to any of them. In ten of fourteen ' +
+            'projects studied, more than half of failed builds followed a previous failure, so this is the common shape ' +
+            'rather than an unusual one. The cost is attribution, which is what the whole practice of integrating often ' +
+            'exists to protect.'
+    },
+    {
+        setup: 'You are asked what a pipeline cannot do for you.',
+        question: 'Which is beyond its reach?',
+        a: 'Run the tests',
+        b: 'Build the artifact',
+        c: 'Write the tests',
+        e: 'Report the result',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Fundamentals'],
+        explanation: 'A pipeline runs what it is given. It builds, it tests, it reports, and it does none of the thinking about what ' +
+            'should be tested. Every measured benefit of continuous integration is downstream of that: the tooling changes ' +
+            'when you find out, and it does not change what the code deserves to be checked for.'
+    },
+    {
+        setup: 'Your build is green and the deployment still fails in production.',
+        question: 'What was the build not checking?',
+        a: 'The code compiles',
+        b: 'The tests pass',
+        c: 'The target environment',
+        e: 'The artifact builds',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'A build verifies the artifact, not the place it lands. Between 21.7% and 57.3% of real misconfigurations involve ' +
+            'configuration outside the system being examined, sometimes on entirely different hosts. A green build is a ' +
+            'statement about the code, and the environment is a separate system with its own failures.'
+    },
+    {
+        setup: 'Your branch is three weeks old and you are told to rebase before merging.',
+        question: 'What does rebasing not remove?',
+        a: 'The merge commit',
+        b: 'The divergence',
+        c: 'The conflicting edits',
+        e: 'The branch history',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'A rebase replays your commits onto the current tip, which removes the merge commit and closes the structural ' +
+            'gap. The conflicting edits are still conflicting: they are resolved during the rebase rather than after it. And ' +
+            'in 34.2% of rebases producing no conflict at all, developers added new changes during the replay.'
+    },
+    {
+        setup: 'You are asked what makes a merge conflict likely.',
+        question: 'Which factor is measured?',
+        a: 'The file type',
+        b: 'The author seniority',
+        c: 'The branch duration',
+        e: 'The commit message',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Across 182,273 merge scenarios in eight languages, branch duration correlates positively with conflict, as does ' +
+            'the overlap of developers between the two branches. Practitioners independently name isolation time as the ' +
+            'leading factor. Seven indicators developers proposed were separately tested and none of them predicted anything.'
+    },
+    {
+        setup: 'A colleague adds a flag so an unfinished feature can merge safely.',
+        question: 'What debt has that created?',
+        a: 'A larger artifact',
+        b: 'A slower build',
+        c: 'A flag to remove',
+        e: 'A longer review',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'The flag has to come out, and removal reliably lags addition: 75% are removed within 49 weeks in one corpus and ' +
+            'a fraction never are, with removal trailing additions by 35% and 13% in two large projects. Toggle usage ' +
+            'patterns also measurably raise code complexity, so the debt is paid in every path the flag still guards.'
+    },
+    {
+        setup: 'Your team ships weekly and wants to know what the users notice.',
+        question: 'What did the crash data report?',
+        a: 'Far more crashes',
+        b: 'Far fewer crashes',
+        c: 'Crashes arriving sooner',
+        e: 'No crashes at all',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Comparing crash rates, median uptime and post-release bug proportions across one browser transition, users did ' +
+            'not experience significantly more post-release bugs and bugs were fixed faster. What changed is that they hit ' +
+            'those bugs earlier during execution. The rate held and the first impression worsened.'
+    },
+    {
+        setup: 'You need to release a fix and the next train is a week away.',
+        question: 'What does waiting actually cost?',
+        a: 'The test coverage',
+        b: 'The review depth',
+        c: 'Time to the user',
+        e: 'The code quality',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'The gap between fixed and delivered is integration delay, and it is where most of the calendar goes: 98% of ' +
+            'fixed issues in one large project had integration delayed by at least one release. Nothing about waiting ' +
+            'improves the fix. Measuring how quickly a team fixes things misses this leg entirely.'
+    },
+    {
+        setup: 'A change is small, touches one file, and is written by the module owner.',
+        question: 'What does the risk model say?',
+        a: 'It is high risk',
+        b: 'Risk is unmeasurable',
+        c: 'It is lower risk',
+        e: 'Risk needs a review',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Change risk is predicted from the change itself: lines added and deleted, how far it spreads across files, ' +
+            'modules and subsystems, and the experience of its author. A small, undiffused change from an experienced author ' +
+            'scores low on all three. The model is not a verdict on correctness; it is where to spend limited review.'
+    },
+    {
+        setup: 'You are asked what a change advisory board is meant to reduce.',
+        question: 'What is it aimed at?',
+        a: 'The deployment cost',
+        b: 'The review effort',
+        c: 'Change failure rate',
+        e: 'The build duration',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'The stated purpose is fewer failed changes. Whether a board achieves that against peer review or automated ' +
+            'gating has not been tested: two differently phrased searches returned adjacent work rather than the comparison. ' +
+            'What is measured is that gating on modelled risk rather than the calendar landed 42% more change with 52% fewer ' +
+            'outages.'
+    },
+    {
+        setup: 'A colleague says two identical container tags must hold identical software.',
+        question: 'What makes that unreliable?',
+        a: 'A tag is unique',
+        b: 'A registry verifies',
+        c: 'A tag can move',
+        e: 'Tags are immutable',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'A tag is a label that can be repointed, so the same name resolves to different contents over time. Missing ' +
+            'version pinning is the largest single source of container definition quality issues at 28.6%, and use of moving ' +
+            'tags is separately recorded as a problematic pattern, including images lagging behind the version their tag ' +
+            'implies.'
+    },
+    {
+        setup: 'Your provisioning script works today and fails on a fresh machine tomorrow.',
+        question: 'What is the likeliest cause?',
+        a: 'A corrupted disk',
+        b: 'A network outage',
+        c: 'An unpinned dependency',
+        e: 'A permissions bug',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'An unpinned install resolves to whatever is current when it runs, so a fresh machine gets a different version ' +
+            'from the one that worked. Of 2,000 repositories holding a container definition, only 56% produced a buildable ' +
+            'image, and floating versions are among the dominant developer-controlled causes of non-reproducibility.'
+    },
+    {
+        setup: 'You are asked what infrastructure as code is meant to make repeatable.',
+        question: 'What does it make repeatable?',
+        a: 'The application logic',
+        b: 'The test results',
+        c: 'The environment build',
+        e: 'The release schedule',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Defining infrastructure in committed files means two environments come from the same source and can be rebuilt ' +
+            'from it. It does not stop a setting being wrong; it stops two environments being wrong differently. It also does ' +
+            'not eliminate drift, because changes made outside the definition are invisible to the tool that owns it.'
+    },
+    {
+        setup: 'A leader asks what DevOps adoption is most consistently reported to improve.',
+        question: 'What tops the reported list?',
+        a: 'Security posture',
+        b: 'Failed change rate',
+        c: 'Time to market',
+        e: 'Infrastructure cost',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A systematic review of implementation case studies found faster time-to-market and improved synergy and ' +
+            'automation reported most often, with reduction in failed changes and in security issues reported far less. It ' +
+            'measures what organisations say they got rather than what they measured, which is the boundary a question here ' +
+            'must carry.'
+    },
+    {
+        setup: 'Your organisation counts deployments as a measure of team health.',
+        question: 'What did seven years of data show?',
+        a: 'Frequency drives quality',
+        b: 'Frequency drives output',
+        c: 'Frequency drives automation',
+        e: 'Frequency drives nothing',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Across seven years of release data from one large mobile product, deployment frequency by itself affected ' +
+            'neither developer productivity nor software quality. The authors argue that raising the frequency forces ' +
+            'improved release and deployment automation, and that the automation is what reduced developer workload. ' +
+            'Frequency is the forcing function.'
+    },
+    {
+        setup: 'A survey asks developers what would most improve their week.',
+        question: 'What did that review rank first?',
+        a: 'Larger budgets',
+        b: 'Newer hardware',
+        c: 'Fewer interruptions',
+        e: 'Shorter meetings',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A systematic review of 218 papers identified available resources, expertise matched to the allocated task, and ' +
+            'fewer interruptions as the factors with the strongest positive influence on productivity. The evidence behind ' +
+            'each varies from merely mentioned to properly evaluated, and the review records which, so the list is not ' +
+            'uniformly established.'
+    },
+    {
+        setup: 'You are asked to name the DevOps capability the literature agrees on.',
+        question: 'Which one converges across studies?',
+        a: 'The toolchain breadth',
+        b: 'The automation depth',
+        c: 'Collaboration and communication',
+        e: 'The release cadence',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'Collaboration and communication converges from three directions: named the top capability, named the top ' +
+            'critical challenge when it is missing, and appearing as the first grouping of critical success factors. Nearly a ' +
+            'hundred distinct success factors exist because studies each name their own, so convergence rather than count is ' +
+            'what carries the weight.'
     }
 ];
 exports.default = rookieQuestions;

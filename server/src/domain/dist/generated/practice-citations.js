@@ -314,6 +314,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "How common is that omission?": [
+        {
+            "area": "devops",
+            "claimId": "devops-46",
+            "claim": "Orchestration manifests carry security misconfigurations at scale: 1,051 found across 2,039 open-source Kubernetes manifests in 11 categories, including absent resource limits and absent security contexts",
+            "grade": "strong",
+            "boundary": "92 open-source repositories, with a static analyser built for the study [79]. Practitioners agreed to fix 60% of the ten misconfigurations reported to them, which is the corroboration that these are real rather than stylistic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Security Misconfigurations in Open Source Kubernetes Manifests: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/427cd35e1f5a54d5a19b7c7367a0f9d0/?utm_source=claude_desktop",
+                    "authors": "A. Rahman et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How common is that outcome?": [
         {
             "area": "software_testing",
@@ -4670,6 +4689,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What are its two problems?": [
+        {
+            "area": "devops",
+            "claimId": "devops-69",
+            "claim": "Build failure patterns in industry and in open source are partly shared and partly unrelated: a taxonomy over 34,182 failing builds finds some clusters common to both, such as few compilation failures against frequent testing failures, and others that appear in only one",
+            "grade": "moderate",
+            "boundary": "349 Java open-source projects against 418 projects at one financial organisation [101]. It is the first comparison of its kind, so the differences it reports are between one industrial setting and open source rather than between industry and open source in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "A Tale of CI Build Failures: An Open Source and a Financial Organization Perspective",
+                    "url": "https://consensus.app/papers/details/bb5220430c9b5bbdadb5949842e9b6f0/?utm_source=claude_desktop",
+                    "authors": "Carmine Vassallo et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What are most comments about?": [
         {
             "area": "code_quality",
@@ -5593,6 +5631,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can be promised?": [
+        {
+            "area": "devops",
+            "claimId": "devops-103",
+            "claim": "Cognitive load in software work is measured mostly by proxy and mostly in the laboratory: 62% of studies combine sensors, 83% measure during programming tasks, and the precision of the techniques in realistic scenarios remains low",
+            "grade": "moderate",
+            "boundary": "A systematic mapping narrowing 4,175 articles to 63 primary studies across 11 search engines [131]. Read alongside devops-94: platform engineering claims to reduce cognitive load, and the field cannot yet measure cognitive load reliably outside a laboratory. The two gaps compound",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Measuring the cognitive load of software developers: An extended Systematic Mapping Study",
+                    "url": "https://consensus.app/papers/details/daab8563c58e5391bdc93b0271a3f492/?utm_source=claude_desktop",
+                    "authors": "L. Gonçales et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What can go wrong with that alone?": [
         {
             "area": "observability",
@@ -6202,6 +6259,34 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What can you honestly guarantee?": [
+        {
+            "area": "devops",
+            "claimId": "devops-40",
+            "claim": "A container definition that builds is usually still not reproducible: of 2,000 sampled repositories only 56% produced a buildable image, and just 2.7% of those were bitwise reproducible; after fixing infrastructure configuration 78.7% of buildable Dockerfiles remained non-reproducible",
+            "grade": "moderate",
+            "boundary": "A measurement pipeline over a stratified sample of GitHub repositories [73]. The dominant causes are developer-controlled rather than environmental: uncleaned caches, logs, documentation and floating versions, not timestamps and metadata. This is the measured version of the folklore in devops-26 and the top rung of this category",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "It's Not Just Timestamps: A Study on Docker Reproducibility",
+                    "url": "https://consensus.app/papers/details/ff6d3989fd9b510f9fc1cb71d2739777/?utm_source=claude_desktop",
+                    "authors": "Oreofe Solarin",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-26",
+            "claim": "Infrastructure code is safe from the defects application code has, because it is declarative",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What can you honestly say?": [
         {
             "area": "software_testing",
@@ -6535,6 +6620,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/b3575777b64256e48a99a7db48896dda/?utm_source=claude_desktop",
                     "authors": "P. Runeson et al.",
                     "year": 2006
+                }
+            ]
+        }
+    ],
+    "What category is that?": [
+        {
+            "area": "devops",
+            "claimId": "devops-69",
+            "claim": "Build failure patterns in industry and in open source are partly shared and partly unrelated: a taxonomy over 34,182 failing builds finds some clusters common to both, such as few compilation failures against frequent testing failures, and others that appear in only one",
+            "grade": "moderate",
+            "boundary": "349 Java open-source projects against 418 projects at one financial organisation [101]. It is the first comparison of its kind, so the differences it reports are between one industrial setting and open source rather than between industry and open source in general",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "A Tale of CI Build Failures: An Open Source and a Financial Organization Perspective",
+                    "url": "https://consensus.app/papers/details/bb5220430c9b5bbdadb5949842e9b6f0/?utm_source=claude_desktop",
+                    "authors": "Carmine Vassallo et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -6960,6 +7064,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What converges across studies?": [
+        {
+            "area": "devops",
+            "claimId": "devops-12",
+            "claim": "Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature",
+            "grade": "strong",
+            "boundary": "Converges from three directions: as the top capability [12], as the top critical challenge when absent [25], and as the first CSF grouping [11]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Capabilities and Practices in DevOps: A Multivocal Literature Review",
+                    "url": "https://consensus.app/papers/details/de065ff059c35238981ac36e4d81276f/?utm_source=claude_desktop",
+                    "authors": "Ricardo Amaro et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What could explain that gap?": [
         {
             "area": "devops",
@@ -7045,6 +7182,46 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What debt has that created?": [
+        {
+            "area": "devops",
+            "claimId": "devops-18",
+            "claim": "Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent",
+            "grade": "moderate",
+            "boundary": "Consistent across Chrome [33], Python projects where 75% are removed within 49 weeks but not all [34], and Kubernetes/GitLab where removal lags additions by 35% and 13% [35]. Toggle usage patterns also measurably raise code complexity [36]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 33,
+                    "title": "Feature Toggles: Practitioner Practices and a Case Study",
+                    "url": "https://consensus.app/papers/details/b3f2d5f0090c5a12bb3de14281d80f78/?utm_source=claude_desktop",
+                    "authors": "Md Tajmilur Rahman et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 34,
+                    "title": "On the Removal of Feature Toggles",
+                    "url": "https://consensus.app/papers/details/d85f8ed9a0e35aae9f0742db9a59a1ca/?utm_source=claude_desktop",
+                    "authors": "J. Hoyos et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 35,
+                    "title": "Feature Toggle Dynamics in Large-Scale Systems: Prevalence, Growth, Lifespan, and Benchmarking",
+                    "url": "https://consensus.app/papers/details/455d1b78018e5ffaa5c9dfba31864689/?utm_source=claude_desktop",
+                    "authors": "Xhevahire Tërnava",
+                    "year": 2026
+                },
+                {
+                    "n": 36,
+                    "title": "Feature toggles as code: Heuristics and metrics for structuring feature toggles",
+                    "url": "https://consensus.app/papers/details/d38d5ae612e75616bf71d6155b751326/?utm_source=claude_desktop",
+                    "authors": "Rezvan Mahdavi-Hezaveh et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "What decides between them?": [
@@ -8027,6 +8204,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did measurement support?": [
+        {
+            "area": "devops",
+            "claimId": "devops-87",
+            "claim": "What lengthens a conflict resolution is the merge scenario rather than the conflict: the size of the merge in chunks and lines, the developers involved and the complexity of the code correlate with resolution time more strongly than the size of the conflict itself",
+            "grade": "moderate",
+            "boundary": "66 projects, roughly 81,000 merge scenarios, 2 million files and over 10 million chunks, cross-validated with a survey of 140 developers from the same projects [117]. Committing in small chunks makes resolution faster with everything else held constant. The dependencies between conflicting and non-conflicting code are named as a main driver",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Challenges of Resolving Merge Conflicts: A Mining and Survey Study",
+                    "url": "https://consensus.app/papers/details/f1314bcd9916562ca8d48bd4d2534287/?utm_source=claude_desktop",
+                    "authors": "Gustavo Vale et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What did mining find?": [
         {
             "area": "code_quality",
@@ -8170,6 +8366,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/475f69ee5cd956b1b695a4e97f8a1e5c/?utm_source=claude_desktop",
                     "authors": "Dimitar Asenov et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What did seven years of data show?": [
+        {
+            "area": "devops",
+            "claimId": "devops-09",
+            "claim": "The most commonly reported benefits of DevOps adoption in implementation case studies are faster time-to-market and improved synergy/automation, while reduction in failed changes and security issues are less commonly reported",
+            "grade": "moderate",
+            "boundary": "A claim about what the literature reports, resting on one systematic review [9]; no contradicting synthesis returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "DevOps benefits: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/c655864556c357608c7aa884ead49a60/?utm_source=claude_desktop",
+                    "authors": "J. Faustino et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -8436,6 +8651,41 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did that review rank first?": [
+        {
+            "area": "devops",
+            "claimId": "devops-27",
+            "claim": "Deployment frequency does not by itself affect developer productivity or software quality; what improves is release and deployment automation, which in turn reduces developer workload",
+            "grade": "moderate",
+            "boundary": "Seven years of Facebook Android metrics as the release cadence went from every eight weeks to every week [19], alongside the Facebook and OANDA study [18]. The mechanism the authors propose is that raising the frequency forces the automation, so the automation is the cause and the frequency is the forcing function. A question keyed here must not promise that deploying more often is itself the benefit",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Continuous deployment of mobile software at facebook (showcase)",
+                    "url": "https://consensus.app/papers/details/42e1ade6041c5063889e72ddf94efcd5/?utm_source=claude_desktop",
+                    "authors": "Chuck Rossi et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 18,
+                    "title": "Continuous Deployment at Facebook and OANDA",
+                    "url": "https://consensus.app/papers/details/f0fa2281285553bc801876a3b271eb81/?utm_source=claude_desktop",
+                    "authors": "T. Savor et al.",
+                    "year": 2016
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-24",
+            "claim": "Deploying more often makes a team more productive",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did that show?": [
         {
             "area": "code_quality",
@@ -8658,6 +8908,32 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What did the case study observe?": [
+        {
+            "area": "devops",
+            "claimId": "devops-30",
+            "claim": "Using delivery metrics as key performance indicators produces metric gaming and ranking pressure alongside the measured improvement",
+            "grade": "moderate",
+            "boundary": "Mixed-methods case study in a large financial organisation: a leadership interview, quantitative analysis of 1,074 projects and a survey of 17 developers [61]. The metric improvements were real and so were the unintended behaviours, so this bounds devops-02 rather than contradicting it. The multidimensional argument is older [62]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Beyond the Numbers: Evaluating DevOps Adoption in an Enterprise Software Development Organisation",
+                    "url": "https://consensus.app/papers/details/98d3bcbfd58952e88676ca78d4544cc6/?utm_source=claude_desktop",
+                    "authors": "Callum Peacock et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 62,
+                    "title": "The SPACE of developer productivity",
+                    "url": "https://consensus.app/papers/details/dad73c30a0285231a5b44fb003db72c4/?utm_source=claude_desktop",
+                    "authors": "Nicole Forsgren et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What did the check find?": [
         {
             "area": "software_testing",
@@ -8731,6 +9007,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the comparison support?": [
+        {
+            "area": "devops",
+            "claimId": "devops-99",
+            "claim": "Code-based productivity metrics agree with team leaders' own rankings of their developers more closely than commit-based metrics do, and leaders will adopt the code-based ones",
+            "grade": "moderate",
+            "boundary": "A multi-case study in two organisations active for more than 18 years, with eight leaders ranking the developers on nine projects, triangulated by interviews [127]. The value the leaders named was not replacing their judgement but revealing productive developers they had underestimated. Bounded to two organisations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 127,
+                    "title": "Code and commit metrics of developer productivity: a study on team leaders perceptions",
+                    "url": "https://consensus.app/papers/details/c779b4a3f0e4521b8e417840643d8386/?utm_source=claude_desktop",
+                    "authors": "E. Oliveira et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What did the conflict study measure?": [
         {
             "area": "devops",
@@ -8798,6 +9093,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
                     "authors": "Fabian Leinen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the crash data report?": [
+        {
+            "area": "devops",
+            "claimId": "devops-49",
+            "claim": "Shortening the release cycle does not raise the proportion of post-release bugs users meet, and bugs are fixed faster, but users meet those bugs earlier in execution: the program crashes sooner",
+            "grade": "strong",
+            "boundary": "Firefox across its 2010 to 2011 transition, comparing crash rates, median uptime and the proportion of pre- and post-release bugs [81], extended with feedback from Mozilla project members [82]. Increased integration activity and the propagation of harder bugs to later versions account for part of it. The earlier-crash finding is the part practitioners do not anticipate: the same defect rate arrives sooner in a session",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Do faster releases improve software quality? An empirical case study of Mozilla Firefox",
+                    "url": "https://consensus.app/papers/details/005f1b920d0853aabdb33b72ea1c2b6e/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 82,
+                    "title": "Understanding the impact of rapid releases on software quality",
+                    "url": "https://consensus.app/papers/details/d8acd07385be5951aba65790f84a1744/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -8976,6 +9297,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/847c3d6128b9562b80d72bb4c680f7d8/?utm_source=claude_desktop",
                     "authors": "Marek Vokác",
                     "year": 2004
+                }
+            ]
+        }
+    ],
+    "What did the hybrid approach achieve?": [
+        {
+            "area": "devops",
+            "claimId": "devops-79",
+            "claim": "Build outcome is predictable before the build runs, and the features that carry the prediction are project statistics such as team size, the information from the last build, and the types of files changed",
+            "grade": "moderate",
+            "boundary": "56,019 builds from 10 large and long-lived projects, using multi-objective genetic programming that outperformed machine-learning baselines on the imbalance between passing and failing builds [110]. The imbalance is the practical difficulty: passing builds vastly outnumber failing ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "Predicting continuous integration build failures using evolutionary search",
+                    "url": "https://consensus.app/papers/details/7eb1006aa66f52bca50f4286323045b5/?utm_source=claude_desktop",
+                    "authors": "Islem Saidani et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -9241,6 +9581,32 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the proportions show?": [
+        {
+            "area": "devops",
+            "claimId": "devops-49",
+            "claim": "Shortening the release cycle does not raise the proportion of post-release bugs users meet, and bugs are fixed faster, but users meet those bugs earlier in execution: the program crashes sooner",
+            "grade": "strong",
+            "boundary": "Firefox across its 2010 to 2011 transition, comparing crash rates, median uptime and the proportion of pre- and post-release bugs [81], extended with feedback from Mozilla project members [82]. Increased integration activity and the propagation of harder bugs to later versions account for part of it. The earlier-crash finding is the part practitioners do not anticipate: the same defect rate arrives sooner in a session",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Do faster releases improve software quality? An empirical case study of Mozilla Firefox",
+                    "url": "https://consensus.app/papers/details/005f1b920d0853aabdb33b72ea1c2b6e/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 82,
+                    "title": "Understanding the impact of rapid releases on software quality",
+                    "url": "https://consensus.app/papers/details/d8acd07385be5951aba65790f84a1744/?utm_source=claude_desktop",
+                    "authors": "F. Khomh et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What did the ranking comparison show?": [
         {
             "area": "devops",
@@ -9362,6 +9728,53 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the smell study measure?": [
+        {
+            "area": "devops",
+            "claimId": "devops-33",
+            "claim": "Most infrastructure files carry a smell, and smelly ones change and break more: 74% of files are smelly, 52% of those carry two or more, and smelly files are modified 3.8 times more often, carry 3.1 times more churn, and are 3.3 times more defect-prone",
+            "grade": "moderate",
+            "boundary": "82 Puppet projects, 12 smell types across implementation and design [66]. Association and not causation: a file that is central enough to be edited constantly is also a file where smells accumulate, and the study does not separate the two",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "On the Prevalence, Co-occurrence, and Impact of Infrastructure-as-Code Smells",
+                    "url": "https://consensus.app/papers/details/6fd5593daa165d47b563255fe33e06a4/?utm_source=claude_desktop",
+                    "authors": "Narjes Bessghaier et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did the source count show?": [
+        {
+            "area": "devops",
+            "claimId": "devops-96",
+            "claim": "No peer-reviewed empirical evidence exists for the effectiveness of scorecards, the primary governance mechanism inside internal developer platforms, despite their widespread commercial adoption",
+            "grade": "moderate",
+            "boundary": "Identified as the most striking gap in the same multivocal review [124]. It is a claim about an absence, and it is entered because the absence is measured rather than assumed: the review tiers its sources by provenance and assesses grey literature against a published framework",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Platform engineering and internal developer portals: a multivocal literature review",
+                    "url": "https://consensus.app/papers/details/43c86744ae1651fdb7aea02d081c14e4/?utm_source=claude_desktop",
+                    "authors": "Mateen Ali Anjum",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-95",
+            "claim": "The value of a dedicated platform team is established practice",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did the source review find?": [
         {
             "area": "devops",
@@ -9441,6 +9854,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/814d50d4f35f5db1bcec788f0b52dfc1/?utm_source=claude_desktop",
                     "authors": "Humairath Abu Bakar et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did the study find drives it?": [
+        {
+            "area": "devops",
+            "claimId": "devops-29",
+            "claim": "Practitioners leave infrastructure provider dependencies far out of date: technical lag rose steadily to a monthly average of about nine months by 2025, and only 1.86% of Terraform commits update a provider",
+            "grade": "moderate",
+            "boundary": "23,404 Terraform commits across 194 open-source projects [59]. Bounded to the AWS provider and to open source, where nobody is paying for the upgrade. The review effort is the stated reason: a provider update touches a median of seven files across several directories",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 59,
+                    "title": "Understanding AWS Provider Dependency Updates in Infrastructure-As-Code: Empirical Study, Taxonomy, and Insights",
+                    "url": "https://consensus.app/papers/details/38abd3940b3e555e9b7c1d5959331b46/?utm_source=claude_desktop",
+                    "authors": "Mahi Begoug et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -9530,6 +9962,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What did the study say about those?": [
+        {
+            "area": "devops",
+            "claimId": "devops-55",
+            "claim": "Promoting a patch directly to a stabilization channel introduces regressions that correlate with patch size, and between 25% and 30% of those regressions were preventable because they were reproducible and found in widely used features",
+            "grade": "moderate",
+            "boundary": "Statistical and manual analysis of patch uplift at Mozilla, plus interviews with three release managers [87]. Most uplifts are requested for a wrong functionality or a crash, and release managers are measurably more inclined to accept requests for certain components and from certain developers, which is a governance finding rather than a technical one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 87,
+                    "title": "An empirical study of patch uplift in rapid release development pipelines",
+                    "url": "https://consensus.app/papers/details/3618ab7f1bf8544ebb1434622c1933bb/?utm_source=claude_desktop",
+                    "authors": "M. Castelluccio et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What did the study suggest?": [
         {
             "area": "code_quality",
@@ -9597,6 +10048,25 @@ exports.citationsByStem = {
         }
     ],
     "What did the trend analysis find?": [
+        {
+            "area": "devops",
+            "claimId": "devops-37",
+            "claim": "Variable smells in infrastructure code are introduced faster than they are fixed: 31,334 instances across 4,260 of 21,931 Ansible roles, trending upward over time, with code changes more often introducing new smells than fixing existing ones",
+            "grade": "moderate",
+            "boundary": "Program-dependence-graph analysis of six smells specific to Ansible variable precedence and lazy template evaluation [70]. Bounded to one language whose variable semantics are unusually intricate, which is also why the smells exist",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 70,
+                    "title": "Smelly Variables in Ansible Infrastructure Code: Detection, Prevalence, and Lifetime",
+                    "url": "https://consensus.app/papers/details/8fa8db83deeb5096adfa7159f4869814/?utm_source=claude_desktop",
+                    "authors": "Ruben Opdebeeck et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What did the trend data show?": [
         {
             "area": "devops",
             "claimId": "devops-37",
@@ -12597,6 +13067,17 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does it make repeatable?": [
+        {
+            "area": "devops",
+            "claimId": "devops-23",
+            "claim": "Infrastructure as code eliminates configuration drift",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What does it miss?": [
         {
             "area": "observability",
@@ -13101,6 +13582,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does ordering buy?": [
+        {
+            "area": "devops",
+            "claimId": "devops-80",
+            "claim": "The whole body of build optimisation research divides into exactly two problems, long build durations and build failures, and the most recent work adds a third category of flaky build failures caused by environmental issues rather than by code",
+            "grade": "moderate",
+            "boundary": "A systematic review of 97 studies published between 2006 and 2024, which also identifies eight publicly available datasets [111]. A claim about what the literature covers rather than about what a team should do, in the shape of devops-11",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Build Optimization: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/e1ade9c1fe575999a313d427517ea2fe/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does pairwise coverage miss?": [
         {
             "area": "software_testing",
@@ -13244,6 +13744,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/fd065e45813051f99ea88d88d1034b3c/",
                     "authors": "Mirhosseini et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does rebasing not remove?": [
+        {
+            "area": "devops",
+            "claimId": "devops-91",
+            "claim": "Rebasing is widely used in pull requests, and in 34.2% of rebase scenarios that produced no conflict the developer added new changes during the rebase itself, so the rewritten history is not the history that was reviewed",
+            "grade": "moderate",
+            "boundary": "GitHub pull request APIs, which is the first data able to see rebases at all: earlier studies identified merges by commits with more than one parent and therefore missed every rebase [121]. Conflict resolution strategies during a rebase resemble those for explicit merges, so the new finding is the silent editing rather than the conflicts",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "Understanding Merge Conflicts and Resolutions in Git Rebases",
+                    "url": "https://consensus.app/papers/details/8ed27df66a24526a8659e7ad49b2f114/?utm_source=claude_desktop",
+                    "authors": "Tao Ji et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -14017,6 +14536,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/3a65403abc2a5522a8091374a0082f87/?utm_source=claude_desktop",
                     "authors": "Gustavo Pinto et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that consistency mean?": [
+        {
+            "area": "devops",
+            "claimId": "devops-32",
+            "claim": "The same security smells appear at comparable rates across infrastructure languages: 46,600 occurrences in 50,323 Ansible and Chef scripts, including 7,849 hard-coded passwords",
+            "grade": "strong",
+            "boundary": "A replication of devops-31 on two different languages, plus two smells the original did not have: a missing default in a case statement, and no integrity check [65]. Agreement on 65 of 94 bug reports. The consistency across Puppet, Ansible and Chef is what makes the pair strong rather than either alone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 65,
+                    "title": "Security Smells in Ansible and Chef Scripts",
+                    "url": "https://consensus.app/papers/details/01e01979328c5b0baa82f2b3dcadaa0c/?utm_source=claude_desktop",
+                    "authors": "A. Rahman et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 64,
+                    "title": "The Seven Sins: Security Smells in Infrastructure as Code Scripts",
+                    "url": "https://consensus.app/papers/details/3dcb63365096511cb93e8745229afde6/?utm_source=claude_desktop",
+                    "authors": "A. Rahman et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -14850,6 +15395,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does that leave uncovered?": [
+        {
+            "area": "devops",
+            "claimId": "devops-47",
+            "claim": "Orchestration configuration defects include categories no previously studied system exhibited, and the available static analysis tools miss more than half of them: 719 defects in 15 categories across 2,260 scripts, 7 categories new, and 8 publicly available tools detect only 8 of the 15",
+            "grade": "moderate",
+            "boundary": "Qualitative analysis over open-source repositories, with a purpose-built linter finding 26 previously unknown defects of which 19 were fixed by practitioners [80]. Precision and recall are highest for defects about data fields, which is where the tooling is strongest and the risk is lowest",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 80,
+                    "title": "Configuration Defects in Kubernetes",
+                    "url": "https://consensus.app/papers/details/830bd590638c5d6aa3fe3ed0e438cef2/?utm_source=claude_desktop",
+                    "authors": "Yue Zhang et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What does that license?": [
         {
             "area": "system_design",
@@ -14898,6 +15462,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/652a4b4d8ce45e5a8b9630dc6641dc5e/?utm_source=claude_desktop",
                     "authors": "Ruben Opdebeeck et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What does that make harder?": [
+        {
+            "area": "devops",
+            "claimId": "devops-68",
+            "claim": "The strongest single predictor of whether a build fails is the stability of the recent build history: for 10 of 14 projects, more than half of failed builds follow a previous failure, and the fail ratio of the last ten builds has a significant effect in every project studied",
+            "grade": "strong",
+            "boundary": "Repository commits linked to corresponding build data across 14 open-source Java projects, yielding 14 error categories [100]. Corroborated by build-outcome prediction work where the previous build is among the most influential features [110]. Test failures are the largest single error category at up to 80% of failures per project, but what that failure means is software testing's subject under ADR 0003, not this ledger's",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "An Empirical Analysis of Build Failures in the Continuous Integration Workflows of Java-Based Open-Source Software",
+                    "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
+                    "authors": "T. Rausch et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 110,
+                    "title": "Predicting continuous integration build failures using evolutionary search",
+                    "url": "https://consensus.app/papers/details/7eb1006aa66f52bca50f4286323045b5/?utm_source=claude_desktop",
+                    "authors": "Islem Saidani et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -15354,6 +15944,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9401a7e2f5675e658b204116fe15600d/?utm_source=claude_desktop",
                     "authors": "Emil Alégroth et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does that overlap raise?": [
+        {
+            "area": "devops",
+            "claimId": "devops-85",
+            "claim": "Refactoring is involved in 22% of merge conflicts, certain refactoring types such as extract method disproportionately so, and conflicts involving refactored code are more complex than those without",
+            "grade": "moderate",
+            "boundary": "Nearly 3,000 well-engineered open-source Java repositories against 15 popular refactoring types [115]. 22% is a floor rather than a total, because only a subset of possible refactoring types was studied. It bounds any advice to refactor freely on a long-lived branch",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "Are Refactorings to Blame? An Empirical Study of Refactorings in Merge Conflicts",
+                    "url": "https://consensus.app/papers/details/b327eda116f656738dded73222bbc05d/?utm_source=claude_desktop",
+                    "authors": "M. Mahmoudi et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -17300,6 +17909,25 @@ exports.citationsByStem = {
             "sources": []
         }
     ],
+    "What does the evidence favour first?": [
+        {
+            "area": "devops",
+            "claimId": "devops-78",
+            "claim": "What correlates with outcomes is the continuous integration sub-practices a team upholds rather than the presence of the service: build activity and commit activity correlate with merged pull requests, and build activity, build health and time to fix broken builds correlate with the number of bug-related issues",
+            "grade": "moderate",
+            "boundary": "90 open-source projects tracked over two years with regression models, plus a qualitative document analysis [109]. Most earlier work measured adopting a CI service and not the sub-practices, which is why this claim and devops-70 belong together",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 109,
+                    "title": "Investigating the Impact of Continuous Integration Practices on the Productivity and Quality of Open-Source Projects",
+                    "url": "https://consensus.app/papers/details/4aad16d49ee15e7fb3a601733326d689/?utm_source=claude_desktop",
+                    "authors": "Jadson Santos et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What does the evidence favour instead?": [
         {
             "area": "devops",
@@ -18010,6 +18638,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the fault catalogue show?": [
+        {
+            "area": "devops",
+            "claimId": "devops-38",
+            "claim": "Infrastructure code is not immune to ordinary programming faults: 360 catalogued bugs across Ansible, Puppet and Chef, many reproducible only under particular system state such as an operating-system version",
+            "grade": "moderate",
+            "boundary": "The first in-depth study of bug characteristics in these ecosystems, covering how the bugs manifest, their root causes, their reproduction requirements and their fixes [71]. The reproduction requirement is the practically important half: a declarative specification does not make a fault deterministic",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 71,
+                    "title": "When Your Infrastructure Is a Buggy Program: Understanding Faults in Infrastructure as Code Ecosystems",
+                    "url": "https://consensus.app/papers/details/58a30dbe683d547f8f4a826de30cbbd3/?utm_source=claude_desktop",
+                    "authors": "Georgios-Petros Drosos et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does the field divide into?": [
         {
             "area": "devops",
@@ -18678,6 +19325,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the mapping suggest?": [
+        {
+            "area": "devops",
+            "claimId": "devops-100",
+            "claim": "Developer experience research does not trace its own outcomes: of 160 empirical studies only 39 follow a full chain from an intervention through a software outcome to a business measure, and quality measures are affected more often than productivity ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of studies published between 2006 and 2024, identifying 146 unique interventions [128]. That quality is affected more often than productivity runs against the usual emphasis, and cognitive load and motivation remain the least explored intervention types",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Designing with Dev-X: A systematic mapping of Developer Experience interventions and their business impact",
+                    "url": "https://consensus.app/papers/details/050151361a035841b5aaf228b4400fcf/?utm_source=claude_desktop",
+                    "authors": "A. Qayum et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What does the measured evidence show?": [
         {
             "area": "observability",
@@ -18866,6 +19532,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9d5bd6153a6b5f23bafac4b9042f5e03/?utm_source=claude_desktop",
                     "authors": "D. Spadini et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does the model rank on?": [
+        {
+            "area": "devops",
+            "claimId": "devops-56",
+            "claim": "The risk that a change causes a failure is predictable from properties of the change itself: lines added and deleted, how far the change is diffused across files, modules and subsystems, and the experience of the developer making it",
+            "grade": "strong",
+            "boundary": "Established on 5ESS updates [88] and replicated across six open-source and five commercial projects with 68% accuracy and 64% recall [89]. Diffusion and developer experience are the two that matter most, and both are available before the change is reviewed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Predicting risk of software changes",
+                    "url": "https://consensus.app/papers/details/1026ddb7a55b5961ae57b258452516e8/?utm_source=claude_desktop",
+                    "authors": "Audris Mockus et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 89,
+                    "title": "A large-scale empirical study of just-in-time quality assurance",
+                    "url": "https://consensus.app/papers/details/5c3a9d60312b5336990c15f604c3dc11/?utm_source=claude_desktop",
+                    "authors": "Yasutaka Kamei et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -19510,6 +20202,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What does the review provide?": [
+        {
+            "area": "devops",
+            "claimId": "devops-101",
+            "claim": "The developer-experience factors with the strongest positive influence on productivity are available resources, expertise relevant to the allocated task, and fewer interruptions, while code complexity, heterogeneous task contexts and non-adherence to standardisation harm both experience and productivity",
+            "grade": "moderate",
+            "boundary": "218 papers characterised against a grounded content analysis, yielding 33 factors and 41 practices across 10 themes [129]. The evidence strength per factor varies from merely mentioned to substantiated by positivist evaluation, and the article records which, so a question keyed here must not present all factors as equally established",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "A Systematic Literature Review on the Influence of Enhanced Developer Experience on Developers' Productivity: Factors, Practices, and Recommendations",
+                    "url": "https://consensus.app/papers/details/b9cbfc9223ed5eb19bf578fef21f3d64/?utm_source=claude_desktop",
+                    "authors": "Abdul Razzaq et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What does the review recommend?": [
         {
             "area": "devops",
@@ -19563,6 +20274,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/43c86744ae1651fdb7aea02d081c14e4/?utm_source=claude_desktop",
                     "authors": "Mateen Ali Anjum",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What does the risk model say?": [
+        {
+            "area": "devops",
+            "claimId": "devops-56",
+            "claim": "The risk that a change causes a failure is predictable from properties of the change itself: lines added and deleted, how far the change is diffused across files, modules and subsystems, and the experience of the developer making it",
+            "grade": "strong",
+            "boundary": "Established on 5ESS updates [88] and replicated across six open-source and five commercial projects with 68% accuracy and 64% recall [89]. Diffusion and developer experience are the two that matter most, and both are available before the change is reviewed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Predicting risk of software changes",
+                    "url": "https://consensus.app/papers/details/1026ddb7a55b5961ae57b258452516e8/?utm_source=claude_desktop",
+                    "authors": "Audris Mockus et al.",
+                    "year": 2000
+                },
+                {
+                    "n": 89,
+                    "title": "A large-scale empirical study of just-in-time quality assurance",
+                    "url": "https://consensus.app/papers/details/5c3a9d60312b5336990c15f604c3dc11/?utm_source=claude_desktop",
+                    "authors": "Yasutaka Kamei et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -19627,6 +20364,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/ade0ba7944355994b6b208272db2c573/?utm_source=claude_desktop",
                     "authors": "Ricardo Amaro et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What does the source review advise?": [
+        {
+            "area": "devops",
+            "claimId": "devops-98",
+            "claim": "Developer productivity cannot be captured by a single quantitative indicator, and every framework that has survived contact with practice is multidimensional",
+            "grade": "moderate",
+            "boundary": "Argued from the dimensions of satisfaction, performance, activity, communication and efficiency [62], operationalised through developer experience [126], and grounded in a systematic synthesis of 25 factors and 33 relationships over thirty years of literature. Bounded as a negative claim: it says what a measure cannot do, and does not establish which multidimensional framework is right",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "The SPACE of developer productivity",
+                    "url": "https://consensus.app/papers/details/dad73c30a0285231a5b44fb003db72c4/?utm_source=claude_desktop",
+                    "authors": "Nicole Forsgren et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 126,
+                    "title": "DevEx: What Actually Drives Productivity",
+                    "url": "https://consensus.app/papers/details/d44ac5c837f35cd3ba1cbcabfceb5a3e/?utm_source=claude_desktop",
+                    "authors": "Abi Noda et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -19895,6 +20658,53 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/853fece02ac05ed3a5f25b53b805e1ca/?utm_source=claude_desktop",
                     "authors": "Michael C Hilton",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the theory point at?": [
+        {
+            "area": "devops",
+            "claimId": "devops-10",
+            "claim": "Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints",
+            "grade": "strong",
+            "boundary": "Consistent across a decade and five countries, and it is `strong` by convergence rather than on any one study: 11 impediments in one company [55], five inhibiting factors in South African organisations [56], ten critical challenges [25], a six-month diary study in a UK SME [26], and the same five categories again [10]. The boundary is what it does not say. This is a list of what practitioners report blocking them, not a measurement of which barrier costs most, and no study consulted ranks them by measured effect on delivery",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Challenges Affecting the Successful Adoption of DevOps Practices: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/0a91db543e4c5acaa247b250202e77e9/?utm_source=claude_desktop",
+                    "authors": "Akalanka Nayanajith et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 26,
+                    "title": "Management challenges for DevOps adoption within UK SMEs",
+                    "url": "https://consensus.app/papers/details/e77558f54ae25c569a9b6f522e5e7af9/?utm_source=claude_desktop",
+                    "authors": "Stephen D. Jones et al.",
+                    "year": 2016
+                },
+                {
+                    "n": 55,
+                    "title": "DevOps: A Definition and Perceived Adoption Impediments",
+                    "url": "https://consensus.app/papers/details/e2be54fd86785e04931088b29f51b826/?utm_source=claude_desktop",
+                    "authors": "Jens Smeds et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 56,
+                    "title": "Factors inhibiting the adoption of DevOps in large organisations: South African context",
+                    "url": "https://consensus.app/papers/details/6d6535c1dadc5164924e4bee9d57708d/?utm_source=claude_desktop",
+                    "authors": "Morgan B. Kamuto et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -25440,6 +26250,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What is the decision?": [
+        {
+            "area": "devops",
+            "claimId": "devops-64",
+            "claim": "Continuous experimentation is practised on intuition rather than on statistics: many organisations run canary releases, gradual rollouts and dark launches without clear guidelines or robust statistics, and the main enabler is an architecture of independently deployable services",
+            "grade": "moderate",
+            "boundary": "31 interviews with developers and release engineers plus a survey with 187 complete responses [95]. It also finds that experiments require extensive monitoring, which pushes organisations into developer on-call policies and changes the skill set expected of a developer. This is the strongest measured evidence this category has about progressive delivery as actually practised",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 95,
+                    "title": "We're doing it live: A multi-method empirical study on continuous experimentation",
+                    "url": "https://consensus.app/papers/details/990ad3a4a6cf5920a5908e9b69a23b3e/?utm_source=claude_desktop",
+                    "authors": "Gerald Schermann et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What is the defensible answer?": [
         {
             "area": "devops",
@@ -25512,6 +26341,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/9664ee6ba732508298d7289add93e4da/",
                     "authors": "Yaseen et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the documented name?": [
+        {
+            "area": "devops",
+            "claimId": "devops-72",
+            "claim": "A build marked successful is not proof the work was done: 11% of successful jobs are rerun, 35% of those reruns happen more than 24 hours later, and silently failing jobs that report success while skipping part of their tasks are a documented category",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects, modelled over 32 variables, plus analysis of 92 public issues yielding 11 categories of silent failure [103]. The most frequent are artifact operation errors, caching errors and ignored exit codes. Bounded to one industrial setting, and the rerun rate is a proxy for the silent failure rather than a direct count of it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -25948,6 +26796,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f5c202c289e4576a8b4e7cde48fb2757/",
                     "authors": "Zhang et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What is the likeliest cause?": [
+        {
+            "area": "devops",
+            "claimId": "devops-40",
+            "claim": "A container definition that builds is usually still not reproducible: of 2,000 sampled repositories only 56% produced a buildable image, and just 2.7% of those were bitwise reproducible; after fixing infrastructure configuration 78.7% of buildable Dockerfiles remained non-reproducible",
+            "grade": "moderate",
+            "boundary": "A measurement pipeline over a stratified sample of GitHub repositories [73]. The dominant causes are developer-controlled rather than environmental: uncleaned caches, logs, documentation and floating versions, not timestamps and metadata. This is the measured version of the folklore in devops-26 and the top rung of this category",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "It's Not Just Timestamps: A Study on Docker Reproducibility",
+                    "url": "https://consensus.app/papers/details/ff6d3989fd9b510f9fc1cb71d2739777/?utm_source=claude_desktop",
+                    "authors": "Oreofe Solarin",
+                    "year": 2026
                 }
             ]
         }
@@ -26443,6 +27310,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/78817a591e8d593b830f6ad9fc7d0181/?utm_source=claude_desktop",
                     "authors": "F. Khomh et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "What is the measured trade?": [
+        {
+            "area": "devops",
+            "claimId": "devops-92",
+            "claim": "Structured merge resolves more conflicts than line-based merge and causes measurably more test failures, while a combined strategy resolves as many conflicts as structured merge at significantly lower runtime",
+            "grade": "moderate",
+            "boundary": "7,727 merge commits replayed across 10 open-source projects, using each project's own test suite as the oracle and triangulating with manual analysis [122]. The increase in test failures is small, and it is the trade-off that automated conflict resolution asks a team to accept",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Leveraging Structure in Software Merge: An Empirical Study",
+                    "url": "https://consensus.app/papers/details/1983108bdc1257d2a0813f77eee20f77/?utm_source=claude_desktop",
+                    "authors": "Georg Seibt et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -27474,6 +28360,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/41f351eae1035131b4a5bcb20d688bed/",
                     "authors": "Garcia Colato et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What is the strongest measured case?": [
+        {
+            "area": "devops",
+            "claimId": "devops-58",
+            "claim": "Developers and teams each hold their own criteria for what makes a change risky, and a model fitted per developer beats a random model by 87% against 37% for a team model",
+            "grade": "moderate",
+            "boundary": "A year-long study with more than 450 developers across more than 60 teams in one large enterprise [90]. Also finds that when a change has many related changes, developers become measurably less reliable at marking it risky. Bounded to a single organisation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "An industrial study on the risk of software changes",
+                    "url": "https://consensus.app/papers/details/4b94bf530b255a84b7f9353ffe39b0a6/?utm_source=claude_desktop",
+                    "authors": "Emad Shihab et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -28648,6 +29553,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What kind of problem is that?": [
+        {
+            "area": "devops",
+            "claimId": "devops-73",
+            "claim": "A build that times out is the worst outcome available: it consumes the maximum resource the service will give and returns no pass or fail signal at all, with a median duration of 19.7 minutes against 3.4 minutes for a build that resolves",
+            "grade": "moderate",
+            "boundary": "105,663 builds across 936 projects on one CI service [104]. 64.03% of timeout builds occur consecutively, and in those runs it takes a median of 24 hours before a build passes or fails. The timeout status of the most recent build carries the largest share of the explanatory power, which is the same history effect as devops-68",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Characterizing Timeout Builds in Continuous Integration",
+                    "url": "https://consensus.app/papers/details/7c830978fb2f554491c49beb6a5d855e/?utm_source=claude_desktop",
+                    "authors": "N. Weeraddana et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What kind of tasks?": [
         {
             "area": "code_quality",
@@ -28745,6 +29669,25 @@ exports.citationsByStem = {
                     "title": "Chimp: Efficient Lossless Floating Point Compression for Time Series Databases",
                     "url": "https://consensus.app/papers/details/f1d837a22c5c54298c444dd06c12443e/",
                     "authors": "Liakos et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What lever does the evidence give?": [
+        {
+            "area": "devops",
+            "claimId": "devops-87",
+            "claim": "What lengthens a conflict resolution is the merge scenario rather than the conflict: the size of the merge in chunks and lines, the developers involved and the complexity of the code correlate with resolution time more strongly than the size of the conflict itself",
+            "grade": "moderate",
+            "boundary": "66 projects, roughly 81,000 merge scenarios, 2 million files and over 10 million chunks, cross-validated with a survey of 140 developers from the same projects [117]. Committing in small chunks makes resolution faster with everything else held constant. The dependencies between conflicting and non-conflicting code are named as a main driver",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 117,
+                    "title": "Challenges of Resolving Merge Conflicts: A Mining and Survey Study",
+                    "url": "https://consensus.app/papers/details/f1314bcd9916562ca8d48bd4d2534287/?utm_source=claude_desktop",
+                    "authors": "Gustavo Vale et al.",
                     "year": 2022
                 }
             ]
@@ -29167,6 +30110,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What makes that unreliable?": [
+        {
+            "area": "devops",
+            "claimId": "devops-39",
+            "claim": "Missing version pinning is the single largest source of container definition quality issues at 28.6%, and about a third of Dockerfiles in a representative sample could not be built at all",
+            "grade": "strong",
+            "boundary": "Over 70,000 Dockerfiles, with the 34% build failure measured on a representative sample of 560 projects [72]. Corroborated at far greater scale by devops-40 and across 9.4 million Dockerfiles by the World of Code replication",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "An Empirical Analysis of the Docker Container Ecosystem on GitHub",
+                    "url": "https://consensus.app/papers/details/68b456471a745afb8f8f27541f10f528/?utm_source=claude_desktop",
+                    "authors": "Jürgen Cito et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What makes the price move?": [
         {
             "area": "system_design",
@@ -29214,6 +30176,32 @@ exports.citationsByStem = {
                     "title": "Practical Mutation Testing at Scale: A view from Google",
                     "url": "https://consensus.app/papers/details/23be5f221a0358acbf9188339b52aac9/?utm_source=claude_desktop",
                     "authors": "Goran Petrović et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What makes the reports incomparable?": [
+        {
+            "area": "devops",
+            "claimId": "devops-30",
+            "claim": "Using delivery metrics as key performance indicators produces metric gaming and ranking pressure alongside the measured improvement",
+            "grade": "moderate",
+            "boundary": "Mixed-methods case study in a large financial organisation: a leadership interview, quantitative analysis of 1,074 projects and a survey of 17 developers [61]. The metric improvements were real and so were the unintended behaviours, so this bounds devops-02 rather than contradicting it. The multidimensional argument is older [62]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Beyond the Numbers: Evaluating DevOps Adoption in an Enterprise Software Development Organisation",
+                    "url": "https://consensus.app/papers/details/98d3bcbfd58952e88676ca78d4544cc6/?utm_source=claude_desktop",
+                    "authors": "Callum Peacock et al.",
+                    "year": 2026
+                },
+                {
+                    "n": 62,
+                    "title": "The SPACE of developer productivity",
+                    "url": "https://consensus.app/papers/details/dad73c30a0285231a5b44fb003db72c4/?utm_source=claude_desktop",
+                    "authors": "Nicole Forsgren et al.",
                     "year": 2021
                 }
             ]
@@ -29499,6 +30487,34 @@ exports.citationsByStem = {
             "area": "system_design",
             "claimId": "system_design-69",
             "claim": "Turning on autoscaling raises how well a system uses the resources it pays for",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
+    "What might that hide?": [
+        {
+            "area": "devops",
+            "claimId": "devops-72",
+            "claim": "A build marked successful is not proof the work was done: 11% of successful jobs are rerun, 35% of those reruns happen more than 24 hours later, and silently failing jobs that report success while skipping part of their tasks are a documented category",
+            "grade": "moderate",
+            "boundary": "142,387 jobs across 81 industrial projects, modelled over 32 variables, plus analysis of 92 public issues yielding 11 categories of silent failure [103]. The most frequent are artifact operation errors, caching errors and ignored exit codes. Bounded to one industrial setting, and the rerun rate is a proxy for the silent failure rather than a direct count of it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "On the Illusion of Success: An Empirical Study of Build Reruns and Silent Failures in Industrial CI",
+                    "url": "https://consensus.app/papers/details/45ee35e31bb95ac295aabe662f345e7a/?utm_source=claude_desktop",
+                    "authors": "Henri Aïdasso et al.",
+                    "year": 2025
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-71",
+            "claim": "A project that runs a continuous integration service is practising continuous integration",
             "grade": "folklore",
             "boundary": "",
             "role": "distractor",
@@ -30155,6 +31171,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What must the answer include?": [
+        {
+            "area": "devops",
+            "claimId": "devops-61",
+            "claim": "Code review coverage, participation and reviewer expertise each share a significant association with post-release defects",
+            "grade": "moderate",
+            "boundary": "Qt, VTK and ITK [92]. Bounded hard by devops-62, which failed to reproduce the effect as a direct one",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "An empirical study of the impact of modern code review practices on software quality",
+                    "url": "https://consensus.app/papers/details/9dea1065648b551c9fc55580884f63e2/?utm_source=claude_desktop",
+                    "authors": "Shane McIntosh et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What must the budget account for?": [
         {
             "area": "software_testing",
@@ -30505,6 +31540,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/427cd35e1f5a54d5a19b7c7367a0f9d0/?utm_source=claude_desktop",
                     "authors": "A. Rahman et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What ordering does the evidence favour?": [
+        {
+            "area": "devops",
+            "claimId": "devops-65",
+            "claim": "In a rapid release environment, prioritising manual test cases on recent historical failure knowledge substantially outperforms coverage-based and diversity-based alternatives, and it is the recency of that knowledge that explains the effect",
+            "grade": "moderate",
+            "boundary": "Four traditional and nine rapid desktop Firefox releases plus 28 rapid releases of mobile and tablet Firefox [96]. On the older traditional releases no technique dominated, so the effect is a property of the rapid environment rather than of the technique",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 96,
+                    "title": "Prioritizing manual test cases in rapid release environments",
+                    "url": "https://consensus.app/papers/details/5e007ed930a35b3cbb5e7b1459c4ebd6/?utm_source=claude_desktop",
+                    "authors": "H. Hemmati et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -30938,6 +31992,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What proportion needs deeper analysis?": [
+        {
+            "area": "devops",
+            "claimId": "devops-36",
+            "claim": "Detecting an infrastructure security smell accurately needs control and data flow rather than syntax: over 55% of security smells involve data-flow indirection and over 32% require a whole-project analysis to find at all",
+            "grade": "moderate",
+            "boundary": "Measured across more than 15,000 Ansible scripts, against an oracle of 243 real security smells [69]. This bounds every tool result above it, including devops-31 and devops-32, whose detectors are syntactic and therefore report a floor",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 69,
+                    "title": "Control and Data Flow in Security Smell Detection for Infrastructure as Code: Is It Worth the Effort?",
+                    "url": "https://consensus.app/papers/details/652a4b4d8ce45e5a8b9630dc6641dc5e/?utm_source=claude_desktop",
+                    "authors": "Ruben Opdebeeck et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What proportion of files will it flag?": [
         {
             "area": "devops",
@@ -30953,6 +32026,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/6fd5593daa165d47b563255fe33e06a4/?utm_source=claude_desktop",
                     "authors": "Narjes Bessghaier et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What proportion traces it?": [
+        {
+            "area": "devops",
+            "claimId": "devops-100",
+            "claim": "Developer experience research does not trace its own outcomes: of 160 empirical studies only 39 follow a full chain from an intervention through a software outcome to a business measure, and quality measures are affected more often than productivity ones",
+            "grade": "moderate",
+            "boundary": "A systematic mapping of studies published between 2006 and 2024, identifying 146 unique interventions [128]. That quality is affected more often than productivity runs against the usual emphasis, and cognitive load and motivation remain the least explored intervention types",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 128,
+                    "title": "Designing with Dev-X: A systematic mapping of Developer Experience interventions and their business impact",
+                    "url": "https://consensus.app/papers/details/050151361a035841b5aaf228b4400fcf/?utm_source=claude_desktop",
+                    "authors": "A. Qayum et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -34354,6 +35446,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What should you set expectations on?": [
+        {
+            "area": "devops",
+            "claimId": "devops-52",
+            "claim": "Rapid releases narrow the test scope rather than shrinking testing: deeper investigation of the highest-risk features and regressions, more continuous testing and smaller spikes before a release, at the cost of test-suite diversity, a harder-to-sustain testing community and more deadline-oriented testing",
+            "grade": "moderate",
+            "boundary": "312,502 execution runs of 1,547 mostly manual system-level Firefox test cases from 2006 to 2012, across five traditional and nine rapid major releases, triangulated with a Mozilla QA engineer, plus a semi-systematic review of 24 papers [84]. That review also records that empirical studies of the claimed advantages of rapid releases are scarce, which bounds this whole category",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 84,
+                    "title": "On rapid releases and software testing: a case study and a semi-systematic literature review",
+                    "url": "https://consensus.app/papers/details/ccaa00433623564ab077c7571b553da9/?utm_source=claude_desktop",
+                    "authors": "M. Mäntylä et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What should you suspect?": [
         {
             "area": "software_testing",
@@ -34720,6 +35831,46 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What still slips through?": [
+        {
+            "area": "devops",
+            "claimId": "devops-06",
+            "claim": "Developing on mainline (via feature toggles, or branch by abstraction for larger changes) is more suited to continuous delivery than branch-by-feature workflows",
+            "grade": "moderate",
+            "boundary": "The corroborating evidence is about branch isolation rather than mainline specifically — see devops-20. What is supported is that long-lived isolation is costly; that mainline is the best answer to it is argued from literature [6], not measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Branching Strategies for Developing New Features within the Context of Continuous Delivery",
+                    "url": "https://consensus.app/papers/details/98e56c41101b5c2ca31eaf62f6bc0205/?utm_source=claude_desktop",
+                    "authors": "K. Schneid",
+                    "year": 2017
+                },
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What still trades against consistency?": [
         {
             "area": "system_design",
@@ -34950,6 +36101,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/2dfb45589633500db144da3ba6f14283/?utm_source=claude_desktop",
                     "authors": "Wagner Felidré et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What tops the reported list?": [
+        {
+            "area": "devops",
+            "claimId": "devops-101",
+            "claim": "The developer-experience factors with the strongest positive influence on productivity are available resources, expertise relevant to the allocated task, and fewer interruptions, while code complexity, heterogeneous task contexts and non-adherence to standardisation harm both experience and productivity",
+            "grade": "moderate",
+            "boundary": "218 papers characterised against a grounded content analysis, yielding 33 factors and 41 practices across 10 themes [129]. The evidence strength per factor varies from merely mentioned to substantiated by positivist evaluation, and the article records which, so a question keyed here must not present all factors as equally established",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "A Systematic Literature Review on the Influence of Enhanced Developer Experience on Developers' Productivity: Factors, Practices, and Recommendations",
+                    "url": "https://consensus.app/papers/details/b9cbfc9223ed5eb19bf578fef21f3d64/?utm_source=claude_desktop",
+                    "authors": "Abdul Razzaq et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -35455,6 +36625,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/5fc32d7b94345d42ad1dd59a2536afbc/?utm_source=claude_desktop",
                     "authors": "Pooja Rani et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What was the build not checking?": [
+        {
+            "area": "devops",
+            "claimId": "devops-45",
+            "claim": "Misconfiguration is a dominant cause of system failure, and a large majority of it is mistakes in parameter values: 70.0% to 85.5% across 546 real cases, with 21.7% to 57.3% of misconfigurations involving configuration external to the system being examined",
+            "grade": "strong",
+            "boundary": "309 cases from a commercial storage system deployed at thousands of customers plus 237 from CentOS, MySQL, Apache and OpenLDAP [78]. The external-configuration figure is the one practitioners underestimate: over half of misconfigurations in some systems are not in the system at all. 38.1% to 53.7% of parameter mistakes violate a format or rule and could be caught automatically",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 78,
+                    "title": "An empirical study on configuration errors in commercial and open source systems",
+                    "url": "https://consensus.app/papers/details/97ba38a7f7e058db97f4ecc805114236/?utm_source=claude_desktop",
+                    "authors": "Zuoning Yin et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -37719,6 +38908,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where should the gating attention go?": [
+        {
+            "area": "devops",
+            "claimId": "devops-66",
+            "claim": "Defects that escape testing concentrate in older, frequently modified, high-churn components and take longer and more complex fixes than defects caught before release",
+            "grade": "moderate",
+            "boundary": "Over 14,000 defects mined from open-source C, C++ and Java systems [97]. The authors conclude that residual defects arise from evolutionary and process dynamics rather than from code structure alone, which points release-gating attention at history rather than at complexity",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 97,
+                    "title": "What Makes Software Bugs Escape Testing? Evidence from a Large-Scale Empirical Study",
+                    "url": "https://consensus.app/papers/details/422a4f48a80752aea6f56d54d15cf458/?utm_source=claude_desktop",
+                    "authors": "D. Cotroneo et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Where should the money go?": [
         {
             "area": "software_testing",
@@ -38922,6 +40130,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which factor is measured?": [
+        {
+            "area": "devops",
+            "claimId": "devops-20",
+            "claim": "Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts",
+            "grade": "strong",
+            "boundary": "Roughly 1 in 5 merges conflict, and conflicted code is twice as likely to carry a bug — 26x when manual resolution is needed [37]; 10–20% conflict rate across 2,731 projects [38]; practitioners name isolation duration and communication as the leading factors [39]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "An empirical investigation into merge conflicts and their effect on software quality",
+                    "url": "https://consensus.app/papers/details/517de64c8e7355238a9efbf21e7f0dac/?utm_source=claude_desktop",
+                    "authors": "Caius Brindescu et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 38,
+                    "title": "On the Nature of Merge Conflicts: A Study of 2,731 Open Source Java Projects Hosted by GitHub",
+                    "url": "https://consensus.app/papers/details/97a50c7cd26a58f2a2b49b274bed52e1/?utm_source=claude_desktop",
+                    "authors": "Gleiph Ghiotto et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 39,
+                    "title": "Factors that Affect Merge Conflicts: A Software Developers’ Perspective",
+                    "url": "https://consensus.app/papers/details/8db1e83206435ec39700a89aec2447f3/?utm_source=claude_desktop",
+                    "authors": "Catarina Costa et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which factor most affects team productivity?": [
         {
             "area": "agile",
@@ -39425,6 +40666,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which kind does it miss?": [
+        {
+            "area": "devops",
+            "claimId": "devops-86",
+            "claim": "Higher-order conflicts, meaning those that break the build or fail a test rather than overlapping textually, are harder to detect and resolve, and the available tools address mainly the textual kind",
+            "grade": "moderate",
+            "boundary": "208 open-source repositories, with 538 conflicts and their resolutions inspected by hand [116]. Developers resolved 64% of true textual conflicts by keeping one branch's edits complete, and resolved most higher-order conflicts by applying a similar edit at several program locations. A clean merge is not a correct merge, and that gap is what the tooling does not cover",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 116,
+                    "title": "A Characterization Study of Merge Conflicts in Java Projects",
+                    "url": "https://consensus.app/papers/details/aa9480600d925ce4a8291d96ab236ed9/?utm_source=claude_desktop",
+                    "authors": "Bowen Shen et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which kind induces faults most often?": [
         {
             "area": "code_quality",
@@ -39722,6 +40982,34 @@ exports.citationsByStem = {
                     "year": 2023
                 }
             ]
+        }
+    ],
+    "Which measure moved the wrong way?": [
+        {
+            "area": "devops",
+            "claimId": "devops-44",
+            "claim": "The container ecosystem is improving on the measures practitioners were told to watch and worsening on one they were not: image sizes and smell counts trend downward across 3.36 million images, while the use of obsolete operating-system base images trends upward",
+            "grade": "moderate",
+            "boundary": "Data from Docker Hub, GitHub and Bitbucket covering 3,364,529 images and 378,615 repositories [77]. Also finds problematic use of the latest tag, including version lagging. The divergence is the finding: a linted measure improves and an unlinted security measure degrades underneath it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "A Large-scale Data Set and an Empirical Study of Docker Images Hosted on Docker Hub",
+                    "url": "https://consensus.app/papers/details/d15aba1a0634548aaf6fb982e5286765/?utm_source=claude_desktop",
+                    "authors": "Chang-Yang Lin et al.",
+                    "year": 2020
+                }
+            ]
+        },
+        {
+            "area": "devops",
+            "claimId": "devops-26",
+            "claim": "Infrastructure code is safe from the defects application code has, because it is declarative",
+            "grade": "folklore",
+            "boundary": "",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "Which measurement makes the case?": [
@@ -40183,6 +41471,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which one converges across studies?": [
+        {
+            "area": "devops",
+            "claimId": "devops-12",
+            "claim": "Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature",
+            "grade": "strong",
+            "boundary": "Converges from three directions: as the top capability [12], as the top critical challenge when absent [25], and as the first CSF grouping [11]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "DevOps critical success factors - A systematic literature review",
+                    "url": "https://consensus.app/papers/details/7e9f262e7ffd57faae64a6ab42888af7/?utm_source=claude_desktop",
+                    "authors": "Nasreen Azad et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 12,
+                    "title": "Capabilities and Practices in DevOps: A Multivocal Literature Review",
+                    "url": "https://consensus.app/papers/details/de065ff059c35238981ac36e4d81276f/?utm_source=claude_desktop",
+                    "authors": "Ricardo Amaro et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 25,
+                    "title": "Critical Challenges to Adopt DevOps Culture in Software Organizations: A Systematic Review",
+                    "url": "https://consensus.app/papers/details/4dbb2b7c85575028afc55799821695d7/?utm_source=claude_desktop",
+                    "authors": "Muhammad Shoaib Khan et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which one converges?": [
         {
             "area": "devops",
@@ -40576,6 +41897,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which outcome breaks that promise?": [
+        {
+            "area": "devops",
+            "claimId": "devops-73",
+            "claim": "A build that times out is the worst outcome available: it consumes the maximum resource the service will give and returns no pass or fail signal at all, with a median duration of 19.7 minutes against 3.4 minutes for a build that resolves",
+            "grade": "moderate",
+            "boundary": "105,663 builds across 936 projects on one CI service [104]. 64.03% of timeout builds occur consecutively, and in those runs it takes a median of 24 hours before a build passes or fails. The timeout status of the most recent build carries the largest share of the explanatory power, which is the same history effect as devops-68",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Characterizing Timeout Builds in Continuous Integration",
+                    "url": "https://consensus.app/papers/details/7c830978fb2f554491c49beb6a5d855e/?utm_source=claude_desktop",
+                    "authors": "N. Weeraddana et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which outcome was that?": [
         {
             "area": "code_quality",
@@ -40640,6 +41980,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which pairing should you watch?": [
+        {
+            "area": "devops",
+            "claimId": "devops-88",
+            "claim": "Who is working on a branch predicts conflict as well as what is on it: top contributors at project level and occasional contributors at merge-scenario level cause more conflicts than other roles, and when both work on the source branch the chance of a conflict is 32.31%",
+            "grade": "moderate",
+            "boundary": "66 real-world systems, comparing a social model, a technical model and a combined one [118]. The combined model reaches 0.92 accuracy with 1.00 recall. Developer role is a coordination lever rather than a code one, which is why this claim sits beside devops-20 rather than inside it",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "Predicting merge conflicts considering social and technical assets",
+                    "url": "https://consensus.app/papers/details/3554897246ad58668d033504c1bbbac9/?utm_source=claude_desktop",
+                    "authors": "Gustavo Vale et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "Which part is most often wrong?": [
         {
             "area": "dsa",
@@ -40685,6 +42044,25 @@ exports.citationsByStem = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "Which persists longest?": [
+        {
+            "area": "devops",
+            "claimId": "devops-31",
+            "claim": "Security smells are prevalent in infrastructure code and long-lived: 21,201 occurrences across 15,232 scripts, including 1,326 hard-coded passwords, with a hard-coded secret persisting as long as 98 months and a median of 20 months",
+            "grade": "strong",
+            "boundary": "Qualitative analysis of 1,726 scripts to derive the seven smells, then a static analyser over 15,232 scripts from 293 repositories [64]. 148 of 212 reported occurrences were accepted for fixing by the development teams, so this is not a tool artefact. Replicated on two further languages by devops-32",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "The Seven Sins: Security Smells in Infrastructure as Code Scripts",
+                    "url": "https://consensus.app/papers/details/3dcb63365096511cb93e8745229afde6/?utm_source=claude_desktop",
+                    "authors": "A. Rahman et al.",
+                    "year": 2019
+                }
+            ]
         }
     ],
     "Which phase do practitioners rate highest?": [

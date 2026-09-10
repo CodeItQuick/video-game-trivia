@@ -1122,6 +1122,248 @@ const platformQuestions = [
             'automation reported most often, with reduction in failed changes and in security issues reported far less. The ' +
             'benefits companies report most are the ones easiest to feel, and the ones they report least are the ones needing ' +
             'measurement.'
+    },
+    {
+        setup: 'Your platform team owns the shared runners and wants one optimisation to fund.',
+        question: 'Which stage repays everyone?',
+        a: 'Retrieving the dependencies',
+        b: 'Publishing the artifacts',
+        c: 'Compilation and testing',
+        e: 'Tearing down environments',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Across 22.2 million builds from 7,795 projects, heavy and typical consumers spent significantly different ' +
+            'proportions of time on seven of the nine build actions, and not on compilation and testing, which take a median ' +
+            'third of build time for everyone. Optimising a stage only one group is slow at funds only that group.'
+    },
+    {
+        setup: 'Your build service is asked to guarantee a verdict for every job.',
+        question: 'Which outcome breaks that promise?',
+        a: 'A failing build',
+        b: 'A cancelled build',
+        c: 'A timed-out build',
+        e: 'A skipped build',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'A build that hits the time limit is terminated: it spends the maximum resource the service will give and returns ' +
+            'neither pass nor fail. Across 105,663 builds, timeouts ran a median 19.7 minutes against 3.4 for a resolving ' +
+            'build, 64% arrived consecutively, and it took a median day before anything resolved.'
+    },
+    {
+        setup: 'You are asked which merge conflicts current tooling handles worst.',
+        question: 'Which kind does it miss?',
+        a: 'Overlapping text conflicts',
+        b: 'Renamed file conflicts',
+        c: 'Build and test conflicts',
+        e: 'Pure formatting conflicts',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Conflicts that break the build or fail a test rather than overlapping textually are harder to detect and to ' +
+            'resolve, and the available tools mainly address the textual kind. Across 538 inspected conflicts, developers ' +
+            'resolved most higher-order ones by applying a similar edit at several locations, which is a pattern tooling ' +
+            'could support and does not.'
+    },
+    {
+        setup: 'Your organisation wants a policy on how long a branch may live.',
+        question: 'What does the measurement support?',
+        a: 'Duration is irrelevant',
+        b: 'Only size matters',
+        c: 'Duration correlates with conflict',
+        e: 'Only authorship matters',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Across 182,273 merge scenarios in eight languages, the duration a branch stays open correlates positively with ' +
+            'whether it conflicts, as does the overlap of developers between branches. Practitioners independently name ' +
+            'isolation time as the leading factor. Size matters too, and duration is the part a policy can actually govern.'
+    },
+    {
+        setup: 'You must justify replacing a quarterly freeze with continuous gating.',
+        question: 'What is the strongest measured case?',
+        a: 'Freezes never work',
+        b: 'Gating is cheaper',
+        c: 'More change, fewer outages',
+        e: 'Gating is faster',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'At one large organisation, replacing a calendar freeze with a gate on modelled change risk landed 42% more ' +
+            'changes than the previous year while outages fell 52%, with only 16% of changes gated. Taking the risk of ' +
+            'individual files into account allowed two to two and a half times more change through than a blanket freeze.'
+    },
+    {
+        setup: 'Your board asks whether review coverage targets will cut incidents.',
+        question: 'What must the answer include?',
+        a: 'Only the association',
+        b: 'Only the replication',
+        c: 'Both, and their tension',
+        e: 'Neither, it is settled',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Coverage, participation and expertise each shared a significant association with post-release defects in the ' +
+            'original study. A replication on a different code base could not reproduce that as a direct effect: models ' +
+            'without review predictors fit as well or better. Both results are in this ledger and an honest answer carries ' +
+            'the tension rather than one side.'
+    },
+    {
+        setup: 'You are asked which changes a risk model should send for deep review.',
+        question: 'What does the model rank on?',
+        a: 'The business priority',
+        b: 'The author seniority',
+        c: 'Size, spread, experience',
+        e: 'The ticket age',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Change risk is predicted from properties of the change itself: lines added and deleted, how far the change is ' +
+            'diffused across files, modules and subsystems, and the experience of its author. Diffusion and experience carry ' +
+            'the most weight, and ranking on them finds about 35% of defect-inducing changes for a fifth of the effort.'
+    },
+    {
+        setup: 'You compare your container definitions against the wider ecosystem trend.',
+        question: 'Which measure moved the wrong way?',
+        a: 'Average image size',
+        b: 'Average smell count',
+        c: 'Obsolete base images',
+        e: 'Build success rate',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Across 3,364,529 images and 378,615 repositories, image sizes and smell counts both trended downward over time, ' +
+            'showing best practices spreading. The use of obsolete operating-system base images trended upward across the ' +
+            'same period, alongside problematic use of moving tags. A linted measure improved while an unlinted security ' +
+            'measure degraded.'
+    },
+    {
+        setup: 'Your provisioning linter is syntactic and you are asked what it cannot see.',
+        question: 'What proportion needs deeper analysis?',
+        a: 'Under a tenth',
+        b: 'About a fifth',
+        c: 'About a third',
+        e: 'Almost all of it',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Over 32% of infrastructure security smells require a whole-project analysis to detect at all, and over 55% ' +
+            'involve data-flow indirection, measured against an oracle of 243 real smells across more than 15,000 scripts. A ' +
+            'syntactic detector therefore reports a floor, and every prevalence figure built on one inherits that boundary.'
+    },
+    {
+        setup: 'A director asks what the DevOps literature has actually converged on.',
+        question: 'What converges across studies?',
+        a: 'A single maturity model',
+        b: 'A standard toolchain',
+        c: 'Collaboration as the core',
+        e: 'A fixed metric set',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'Collaboration and communication converges from three directions: named the top capability, named the top ' +
+            'critical challenge when absent, and appearing as the first grouping of critical success factors. A grounded ' +
+            'theory across fifteen adoptions states it explicitly as contrasting with a wisdom that automation and tooling ' +
+            'can be enough.'
+    },
+    {
+        setup: 'Your organisation reports its delivery metrics to two different regulators.',
+        question: 'What makes the reports incomparable?',
+        a: 'Different periods',
+        b: 'Different tooling',
+        c: 'Undefined metrics',
+        e: 'Different auditors',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A multivocal review of 139 documents found 22 main delivery metrics in circulation with no agreed definition ' +
+            'across the community. Two bodies reporting the same metric are frequently not measuring the same event, so the ' +
+            'incomparability begins before period, tooling or auditor gets a chance to explain it.'
+    },
+    {
+        setup: 'You are asked what a platform team can honestly promise about cognitive load.',
+        question: 'What can be promised?',
+        a: 'A measured reduction',
+        b: 'A surveyed reduction',
+        c: 'A plausible reduction',
+        e: 'No change at all',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A mapping study narrowing 4,175 articles to 63 primary studies found 62% combine sensors, 83% measure during ' +
+            'programming tasks, and precision in realistic scenarios stays low. The field cannot yet measure this reliably ' +
+            'outside a laboratory, so a plausible reduction is the honest claim and a measured one is not available.'
+    },
+    {
+        setup: 'A leader wants the platform investment justified by delivery metrics alone.',
+        question: 'What does the source review advise?',
+        a: 'Delivery metrics alone',
+        b: 'Adoption rates alone',
+        c: 'Metrics with experience',
+        e: 'Nothing measurable',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A review spanning 88 academic and industry sources concluded that success here is multidimensional and ' +
+            'recommends combining delivery metrics with developer experience surveys. It also found no peer-reviewed evidence ' +
+            'for scorecards, the mechanism most often sold to prove value from delivery numbers alone.'
+    },
+    {
+        setup: 'Your DevOps rollout has stalled and every tool is in place.',
+        question: 'What does the theory point at?',
+        a: 'Insufficient automation',
+        b: 'Missing dashboards',
+        c: 'The collaboration',
+        e: 'Runner capacity',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'A grounded theory built from fifteen successful adoptions across different domains and countries provides ' +
+            'evidence that collaboration is the core concern, stated by the authors as contrasting with an existing wisdom ' +
+            'that automation and tooling can be enough. Tooling is the purchasable part, which is why it gets mistaken for ' +
+            'the whole.'
+    },
+    {
+        setup: 'You are asked whether DevOps maturity models are worth adopting.',
+        question: 'What is the state of that question?',
+        a: 'Clearly worth it',
+        b: 'Clearly worthless',
+        c: 'Genuinely contested',
+        e: 'Entirely unstudied',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'The moderators are well corroborated: culture, leadership, regulation level, legacy burden and team scale all ' +
+            'shape the effect of maturity. What is contested is maturity itself as a lever, with one line of work questioning ' +
+            'whether maturity models improve organisational performance at all. Plenty has been studied and the lever remains ' +
+            'in dispute.'
+    },
+    {
+        setup: 'You want to know which developer-experience factors are actually well evidenced.',
+        question: 'What does the review provide?',
+        a: 'A single ranking',
+        b: 'Equal weight to all',
+        c: 'Evidence strength per factor',
+        e: 'Only anecdotes',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'A systematic review of 218 papers identified 33 factors and 41 practices across ten themes, and for each factor ' +
+            'recorded whether its effect was merely mentioned, considered in a questionnaire, or substantiated by more ' +
+            'positivist evaluation. That grading is what prevents the list being read as if every factor carried the same ' +
+            'weight.'
+    },
+    {
+        setup: 'A team reports higher satisfaction and unchanged delivery numbers.',
+        question: 'What does the mapping suggest?',
+        a: 'One must be wrong',
+        b: 'They always move together',
+        c: 'Quality moves more often',
+        e: 'Neither is measurable',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'Of 160 empirical studies mapped across eighteen years, quality-related measures were affected more often than ' +
+            'productivity measures, which the authors describe as challenging the traditional emphasis. Only 39 studies ' +
+            'traced a full chain from intervention to business measure, so partial movement is the normal observation rather ' +
+            'than a contradiction.'
+    },
+    {
+        setup: 'Your organisation is choosing what to report as evidence the transformation worked.',
+        question: 'What did the case study caution?',
+        a: 'Metrics never improve',
+        b: 'Metrics always improve',
+        c: 'Improvement arrives with gaming',
+        e: 'Metrics cannot be gamed',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A mixed-methods case study across 1,074 projects in one large financial organisation found the key measures ' +
+            'genuinely improved and found metric gaming, pressure from ranking systems and inconsistent understanding of ' +
+            'targets arriving with them. Reporting only the first half is accurate and incomplete.'
     }
 ];
 

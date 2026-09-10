@@ -1131,6 +1131,246 @@ const staffQuestions = [
             'commercially. A review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of ' +
             'their effectiveness, and named it the most striking gap identified. Untested is not the same as promising, and ' +
             'the review does not offer the second.'
+    },
+    {
+        setup: 'You are asked to fund either faster builds or fewer breakages, not both.',
+        question: 'What does the interplay data show?',
+        a: 'They always move together',
+        b: 'They never interact at all',
+        c: 'A third traded one away',
+        e: 'Both are quite unmeasurable',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 924,616 builds in 588 projects, nearly a third showed one performance measure sacrificed in favour of the ' +
+            'other where both could not be achieved. Actions taken to fix breakages increase duration without guaranteeing a ' +
+            'passing build, and whether both can rise together depends on where the project already sits on each.'
+    },
+    {
+        setup: 'Your engineering organisation wants a build reliability programme with one first move.',
+        question: 'What does the evidence favour first?',
+        a: 'More runner capacity',
+        b: 'Stricter review gates',
+        c: 'Shortening breakage lifetime',
+        e: 'Adding more tests',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 90 projects tracked for two years, build activity, build health and time to fix broken builds each ' +
+            'correlated with the number of bug-related issues. Separately, 85% of projects using a build service left at ' +
+            'least one broken build unfixed for more than four days. How long a breakage survives is both measurable and ' +
+            'unusually neglected.'
+    },
+    {
+        setup: 'You want to reduce compute spend without losing failure signal.',
+        question: 'What did the hybrid approach achieve?',
+        a: 'No measurable gain',
+        b: 'Lower cost, more misses',
+        c: 'Lower cost, fewer misses',
+        e: 'Higher cost overall',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'The two standard ways to cut build volume each carry a cost: skipping predicted-safe builds misses failures, and ' +
+            'grouping commits raises turn-around time. Evaluated over 79,482 builds from 20 projects, hybrid heuristics cut ' +
+            'commit turn-around by 96% against skipping while scheduling 26% fewer builds than grouping.'
+    },
+    {
+        setup: 'A build passes and later evidence shows part of it never ran.',
+        question: 'What is the documented name?',
+        a: 'A flaky failure',
+        b: 'A partial build',
+        c: 'A silent failure',
+        e: 'A skipped build',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Silent failures are jobs marked successful that fail to complete all or part of their tasks. Analysis of 92 ' +
+            'public issues produced eleven categories, led by artifact operation errors, caching errors and ignored exit ' +
+            'codes. Across 142,387 industrial jobs, 11% of successful ones were rerun, which is the behavioural trace of the ' +
+            'problem.'
+    },
+    {
+        setup: 'You are asked what the whole build research literature has been about.',
+        question: 'What are its two problems?',
+        a: 'Cost and security',
+        b: 'Duration and failure',
+        c: 'Scale and tooling',
+        e: 'Testing and packaging',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'A systematic review of 97 studies published between 2006 and 2024 found the field addresses exactly two ' +
+            'challenges, long build durations and build failures, with recent work adding flaky failures caused by ' +
+            'environmental issues. It also identifies eight publicly available datasets. This is a claim about the literature ' +
+            'rather than about practice.'
+    },
+    {
+        setup: 'Your organisation forbids rewriting shared history and permits local rebases.',
+        question: 'What still slips through?',
+        a: 'Commits that were lost',
+        b: 'Commits that were duplicated',
+        c: 'Edits made while rebasing',
+        e: 'Merge bases that broke',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'Studying rebases through the pull request APIs, which is the first data able to observe them, 34.2% of rebase ' +
+            'scenarios producing no conflict had the developer adding new changes during the rebase. Shared history is ' +
+            'protected by the policy. What is not protected is that the history landing was never the history reviewed.'
+    },
+    {
+        setup: 'You must choose between a structured merge tool and keeping line-based merging.',
+        question: 'What is the honest trade?',
+        a: 'Structured is strictly better',
+        b: 'Line-based is strictly better',
+        c: 'Fewer conflicts, more failures',
+        e: 'They are identical',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits with each project test suite as the oracle, structured merge resolved more ' +
+            'conflicts than line-based merge and caused measurably more test failures. The increase is small and real. ' +
+            'Combined strategies achieved the same resolution rate at significantly lower runtime, which is why they won the ' +
+            'comparison.'
+    },
+    {
+        setup: 'You are asked how to coordinate contributors to reduce conflicts on a busy branch.',
+        question: 'Which pairing should you watch?',
+        a: 'Two newcomers together',
+        b: 'Two maintainers together',
+        c: 'A maintainer and newcomer',
+        e: 'Any pair at all',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 real-world systems, top contributors at project level and occasional contributors at merge-scenario ' +
+            'level caused more conflicts than other roles, and when both worked the source branch the chance of a conflict ' +
+            'reached 32.31%. A model combining social with technical signals reached 0.92 accuracy with 1.00 recall.'
+    },
+    {
+        setup: 'You want a policy that reduces conflict resolution time across the organisation.',
+        question: 'What did measurement support?',
+        a: 'Fewer branches',
+        b: 'More reviewers',
+        c: 'Smaller commits',
+        e: 'Longer stabilisation',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 projects and roughly 81,000 merge scenarios, committing in small chunks made resolution measurably ' +
+            'faster with everything else held constant. The characteristics of the merge correlate with resolution time more ' +
+            'strongly than the characteristics of the conflict, and dependencies between conflicting and non-conflicting code ' +
+            'are a main driver.'
+    },
+    {
+        setup: 'Your organisation wants both a faster cadence and fewer escaped defects.',
+        question: 'Where should the gating attention go?',
+        a: 'The newest code',
+        b: 'The largest files',
+        c: 'Old high-churn components',
+        e: 'The generated code',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Across more than 14,000 defects from open-source C, C++ and Java systems, defects escaping testing concentrated ' +
+            'in older, frequently modified, high-churn components and took longer and more complex fixes. The authors ' +
+            'conclude residual defects arise from evolutionary and process dynamics rather than from code structure alone.'
+    },
+    {
+        setup: 'A regulator asks for evidence that your approval process reduces failures.',
+        question: 'What can you truthfully offer?',
+        a: 'A direct comparison',
+        b: 'A meta-analysis',
+        c: 'Adjacent gating evidence',
+        e: 'A negative finding',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Nobody has compared a formal change-approval board against peer review or automated gating; two differently ' +
+            'phrased searches returned adjacent work instead. What can be offered honestly is the freeze-policy measurement: ' +
+            'gating on modelled change risk landed 42% more change with 52% fewer outages at one large organisation.'
+    },
+    {
+        setup: 'Your product is moving from quarterly to weekly releases and leadership expects faster fixes.',
+        question: 'What should you set expectations on?',
+        a: 'Fixes reaching users sooner',
+        b: 'Fewer defects overall',
+        c: 'Stability and feedback',
+        e: 'Lower support cost',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Across 72,114 issue reports, a fixed issue took a median 54% longer to reach users after the move, about 57 ' +
+            'extra days, because rapid cycles prioritise what was fixed inside them over the backlog. The benefits the data ' +
+            'does support are increased stability and faster user feedback, which is what to promise.'
+    },
+    {
+        setup: 'You are asked to guarantee that a container image can be rebuilt identically.',
+        question: 'What can you honestly guarantee?',
+        a: 'Bitwise reproducibility',
+        b: 'A buildable image',
+        c: 'Neither, without work',
+        e: 'Both, automatically',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'Of 2,000 sampled repositories holding a container definition, only 56% produced a buildable image and just 2.7% ' +
+            'of those were bitwise reproducible. After modifying infrastructure configuration, 78.7% of buildable definitions ' +
+            'remained non-reproducible. Neither property comes for free, and the dominant causes are developer-controlled.'
+    },
+    {
+        setup: 'Your infrastructure repository has smells and you must justify fixing them.',
+        question: 'What did the smell study measure?',
+        a: 'Nothing measurable at all',
+        b: 'Only concerns about style',
+        c: 'More change and defects',
+        e: 'Only slower build times',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 82 Puppet projects, 74% of infrastructure files were smelly and smelly files were modified 3.8 times more ' +
+            'often, carried 3.1 times more churn, and were 3.3 times more defect-prone, persisting 1.65 commits longer before ' +
+            'a fix. It is association rather than causation: central files attract both edits and smells.'
+    },
+    {
+        setup: 'You are asked which infrastructure security smell has the longest recorded lifetime.',
+        question: 'Which persists longest?',
+        a: 'A missing default',
+        b: 'An absent integrity check',
+        c: 'A hard-coded secret',
+        e: 'A suspicious comment',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Hard-coded secrets persisted as long as 98 months with a median of 20 in a study covering 15,232 scripts from ' +
+            '293 repositories, which found 1,326 hard-coded passwords among 21,201 security smells. Nothing routinely looks ' +
+            'for them, and a credential in a configuration file reads as configuration rather than as code.'
+    },
+    {
+        setup: 'Your orchestration tooling reports a clean scan across two thousand manifests.',
+        question: 'What does that leave uncovered?',
+        a: 'Nothing at all',
+        b: 'Only style issues',
+        c: 'Half the defect categories',
+        e: 'Only new features',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'A study of 719 orchestration configuration defects produced fifteen categories, seven not previously reported in ' +
+            'other systems, and eight publicly available tools detected eight of the fifteen. Precision and recall are ' +
+            'highest for defects about data fields, which is where the tooling is strongest and the consequence is mildest.'
+    },
+    {
+        setup: 'You are asked why provider dependencies in your infrastructure code are so old.',
+        question: 'What did the study find drives it?',
+        a: 'A policy forbids it',
+        b: 'The tooling breaks',
+        c: 'The review effort',
+        e: 'Nobody has access',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 23,404 commits in 194 open-source Terraform projects, only 1.86% touched a provider dependency and ' +
+            'technical lag rose to a monthly average of about nine months by 2025. The review effort is the stated reason: ' +
+            'such an update affects a median of seven files across multiple directories, which keeps it permanently below the ' +
+            'line.'
+    },
+    {
+        setup: 'Your team fixes infrastructure smells continuously and the total still rises.',
+        question: 'What did the trend data show?',
+        a: 'Detectors became stricter',
+        b: 'Fixes were reverted',
+        c: 'Changes introduce them faster',
+        e: 'Repositories were merged',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 21,931 Ansible roles, 31,334 variable smell instances were found in 4,260 of them, with an upward trend ' +
+            'over time. Code changes more often introduce new smells than fix existing ones, and it takes a long time before ' +
+            'any one is fixed. Removing them slower than development adds them produces exactly this curve.'
     }
 ];
 exports.default = staffQuestions;

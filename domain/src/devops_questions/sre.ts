@@ -1120,6 +1120,249 @@ const sreQuestions = [
             'programming tasks, and the precision of the machine-learning techniques in realistic scenarios stays low. ' +
             'Surveys and sensors both exist. What does not is a reliable measurement outside a controlled setting, so the ' +
             'claim outruns the instruments.'
+    },
+    {
+        setup: 'You are told your pipeline is healthy because every build passes.',
+        question: 'What might that hide?',
+        a: 'A slow test suite',
+        b: 'A large artifact',
+        c: 'Work being skipped',
+        e: 'A stale cache',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'A job can report success and still skip all or part of its tasks. Across 142,387 industrial jobs, 11% of ' +
+            'successful ones were rerun and 35% of those reruns came more than a day later. Eleven categories of silent ' +
+            'failure were catalogued, led by artifact operation errors, caching errors and ignored exit codes.'
+    },
+    {
+        setup: 'Your builds queue for twenty minutes every weekday morning.',
+        question: 'What kind of problem is that?',
+        a: 'A code problem',
+        b: 'A test problem',
+        c: 'A capacity problem',
+        e: 'A config problem',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Triggering a build on a weekday or in daytime relates directly to longer durations across 104,442 builds in 67 ' +
+            'projects, which is a queueing effect rather than anything about the change. It sits alongside repeated failed ' +
+            'commands and absent caching as one of the drivers that has nothing to do with how the code is written.'
+    },
+    {
+        setup: 'A build fails and the log shows a dependency could not be downloaded.',
+        question: 'What category is that?',
+        a: 'A test failure',
+        b: 'A compile failure',
+        c: 'An infrastructure failure',
+        e: 'A merge failure',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'Failures caused by the environment rather than the change are their own category, and recent build optimisation ' +
+            'research adds flaky failures from environmental issues alongside the two long-standing problems of duration and ' +
+            'failure. Around a fifth of failures developers judge unrelated to their push are unrelated test failures, and ' +
+            'infrastructure noise is the rest.'
+    },
+    {
+        setup: 'You want to reduce the cost of merging without shortening branches.',
+        question: 'What lever does the evidence give?',
+        a: 'Bigger commits',
+        b: 'Fewer reviewers',
+        c: 'Smaller chunks',
+        e: 'Longer reviews',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Across 66 projects and roughly 81,000 merge scenarios, committing in small chunks made conflict resolution ' +
+            'measurably faster with everything else held constant. The characteristics of the whole merge correlate with ' +
+            'resolution time more strongly than those of the conflict itself, so the size of what you are integrating is the ' +
+            'lever.'
+    },
+    {
+        setup: 'Two branches both refactor the same module heavily.',
+        question: 'What does that overlap raise?',
+        a: 'The diff size',
+        b: 'The review time',
+        c: 'Conflict complexity',
+        e: 'The build time',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Refactoring'],
+        explanation: 'Refactoring is involved in 22% of merge conflicts across nearly 3,000 Java repositories, and conflicts touching ' +
+            'refactored code are measurably more complex than those that do not. Extract method is disproportionately ' +
+            'implicated. The 22% is a floor, since only fifteen refactoring types were studied.'
+    },
+    {
+        setup: 'You want to know whether your merge tooling can be trusted to resolve automatically.',
+        question: 'What is the measured trade?',
+        a: 'No trade at all',
+        b: 'Slower merges only',
+        c: 'More test failures',
+        e: 'More conflicts',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits across ten projects with each project test suite as the oracle, structured merge ' +
+            'resolved more conflicts than line-based merge and caused measurably more test failures. The increase is small ' +
+            'and real. Combined strategies reached the same resolution rate at significantly lower runtime.'
+    },
+    {
+        setup: 'Your organisation runs a weekly change board and a monthly release.',
+        question: 'What has been measured about that shape?',
+        a: 'It reduces failures',
+        b: 'It raises failures',
+        c: 'Neither has been tested',
+        e: 'It has no effect',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'The comparison between a formal change-approval board and peer review or automated gating has not been run. Two ' +
+            'differently phrased searches returned requirements-change management and board-automation work instead. The ' +
+            'adjacent measurement is about freeze policy: gating on modelled risk landed 42% more change with 52% fewer ' +
+            'outages.'
+    },
+    {
+        setup: 'You are asked what a canary release actually decides.',
+        question: 'What is the decision?',
+        a: 'Which version builds',
+        b: 'Which tests run',
+        c: 'Whether to proceed',
+        e: 'Who reviews it',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Progressive Delivery'],
+        explanation: 'A canary exposes the change to a fraction of traffic and uses the observed behaviour to decide whether to ' +
+            'continue the rollout. That gate on measurement is what distinguishes it from a rolling update or a blue-green ' +
+            'switch. In practice many organisations make that decision on intuition rather than robust statistics.'
+    },
+    {
+        setup: 'A promoted hotfix introduces a regression in a widely used feature.',
+        question: 'What did the study say about those?',
+        a: 'None were preventable',
+        b: 'All were preventable',
+        c: 'Roughly a third were',
+        e: 'Only the small ones',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Between 25% and 30% of regressions caused by patches promoted past stabilisation were preventable: they could be ' +
+            'reproduced by developers and were found in widely used features, websites or configurations, or through ' +
+            'telemetry. The regressions themselves correlate with patch size, and most promotions are requested for a wrong ' +
+            'behaviour or a crash.'
+    },
+    {
+        setup: 'Your release testing has to fit in a two-hour window every week.',
+        question: 'What ordering does the evidence favour?',
+        a: 'By code coverage',
+        b: 'By suite diversity',
+        c: 'By recent failures',
+        e: 'By execution time',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Testing'],
+        explanation: 'History-based prioritisation strongly outperformed coverage-based and diversity-based alternatives across nine ' +
+            'rapid desktop releases and 28 rapid mobile and tablet releases. On four older traditional releases no technique ' +
+            'dominated, so the effect belongs to the rapid environment and rests on the recency of the failure knowledge.'
+    },
+    {
+        setup: 'You are asked whether faster releases made the product buggier.',
+        question: 'What did the proportions show?',
+        a: 'Substantially more bugs',
+        b: 'Substantially fewer',
+        c: 'No significant change',
+        e: 'The bugs stopped',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Comparing the proportion of pre- and post-release bugs across a browser transition to a shorter cycle, users did ' +
+            'not experience significantly more bugs in either category, and bugs were fixed faster. What changed is that ' +
+            'users met them earlier in execution. Integration activity and harder bugs propagating onward explain part of it.'
+    },
+    {
+        setup: 'You scan your provisioning code and find the same smell in every language you use.',
+        question: 'What does that consistency mean?',
+        a: 'A detector artefact',
+        b: 'A single bad author',
+        c: 'A language-independent pattern',
+        e: 'A false positive',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'The seven security smells first identified in Puppet were replicated across Ansible and Chef at comparable ' +
+            'rates, with 46,600 occurrences in 50,323 scripts including 7,849 hard-coded passwords. Agreement on 65 of 94 bug ' +
+            'reports filed against them confirms they are real. Consistency across three languages is what makes the finding ' +
+            'strong.'
+    },
+    {
+        setup: 'A colleague argues that infrastructure code cannot really have bugs.',
+        question: 'What does the fault catalogue show?',
+        a: 'They cannot have bugs',
+        b: 'They only have typos',
+        c: 'They have ordinary faults',
+        e: 'They fail loudly',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'A catalogue of 360 bugs across Ansible, Puppet and Chef found issues from deployment failures to critical ' +
+            'misconfigurations affecting production used by millions, many reproducible only under particular system state ' +
+            'such as an operating-system version. Declarative syntax does not make a fault deterministic or exempt the code ' +
+            'from being wrong.'
+    },
+    {
+        setup: 'Your orchestration manifests have no resource limits set anywhere.',
+        question: 'How common is that omission?',
+        a: 'It is extremely rare',
+        b: 'It is a minor pattern',
+        c: 'Among the most common',
+        e: 'It is never observed',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'Scanning 2,039 open-source manifests from 92 repositories found 1,051 security misconfigurations across eleven ' +
+            'categories, with absent resource limits and absent security contexts leading the list. Practitioners agreed to ' +
+            'fix 60% of the ten reported to them, which is the evidence these are real rather than stylistic.'
+    },
+    {
+        setup: 'A team lead wants to know if their gut ranking of developers is wrong.',
+        question: 'What did the comparison support?',
+        a: 'The gut is wrong',
+        b: 'The gut is complete',
+        c: 'Metrics can complement it',
+        e: 'Metrics replace it',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'In a multi-case study across nine projects at two long-established organisations, code-based metrics correlated ' +
+            'more closely with leaders own rankings than commit-based ones, and leaders would adopt them. What they valued ' +
+            'was triangulation: revealing productive developers not yet perceived and probably underestimated, rather than ' +
+            'replacing their judgement.'
+    },
+    {
+        setup: 'You are asked how much of developer experience research reaches a business outcome.',
+        question: 'What proportion traces it?',
+        a: 'Almost all of it',
+        b: 'Roughly three quarters',
+        c: 'Roughly a quarter',
+        e: 'None of it',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Developer Experience'],
+        explanation: 'Of 160 empirical studies mapped across eighteen years, only 39 explicitly traced a full chain from an ' +
+            'intervention through a software outcome to a business measure. The mapping also found quality measures affected ' +
+            'more often than productivity ones, which runs against the traditional emphasis, and cognitive load among the ' +
+            'least explored interventions.'
+    },
+    {
+        setup: 'A director asks whether platform engineering research is mature enough to cite.',
+        question: 'What did the source count show?',
+        a: 'A mature field',
+        b: 'A contested field',
+        c: 'Very little peer review',
+        e: 'One dominant paper',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A multivocal review spanning 88 sources found only 2.3% came from top-tier venues with platform engineering as ' +
+            'their primary topic, and a systematic search of five databases identified fewer than a dozen peer-reviewed ' +
+            'papers addressing it directly. Practitioner communities produced the authoritative definitions and measurement ' +
+            'instruments.'
+    },
+    {
+        setup: 'Your organisation publishes a team ranking based on delivery metrics.',
+        question: 'What did the case study observe?',
+        a: 'Only improvement',
+        b: 'Only resistance',
+        c: 'Improvement and gaming',
+        e: 'No measurable effect',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A mixed-methods case study across 1,074 projects in one large financial organisation found the key measures ' +
+            'genuinely improved and found concerns about metric gaming, pressure from ranking systems and inconsistent ' +
+            'understanding of the targets alongside them. Both halves are real, and the second does not show up in the first.'
     }
 ];
 
