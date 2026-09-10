@@ -71,10 +71,10 @@ const sreQuestions = [
     {
         setup: 'A teammate proposes feature toggles everywhere so nothing ever needs a long-lived branch.',
         question: 'What do toggles cost?',
-        a: 'Nothing measurable',
-        b: 'Integration effort',
+        a: 'Nothing they measured',
+        b: 'More integration effort',
         c: 'Longer defect fixes',
-        e: 'Release frequency',
+        e: 'Higher release frequency',
         mmr: 200,
         tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
         explanation: 'Toggles do reduce average merge effort, which is the reason to adopt them, and they increase the ' +
@@ -115,7 +115,7 @@ const sreQuestions = [
         question: 'Which release style buys that?',
         a: 'Rolling update',
         b: 'Canary release',
-        c: 'Blue-green',
+        c: 'Blue-green deployment',
         e: 'Feature toggle',
         mmr: 200,
         tags: ['Release & Change Control', 'Deployment'],

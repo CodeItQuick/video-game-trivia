@@ -11046,7 +11046,33 @@ not, so they are separate tickets.
 ---
 
 ### QUIZ-246 · Four DevOps answers are guessable from their length
-**Type:** Bug | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-10. `answer-length-stats.mjs` flags **0 of 40** across all
+four tier files.
+
+Two of the four flagged questions were fixed here. The other two,
+`staff.ts#7` and `staff.ts#10`, were rewritten wholesale by QUIZ-239 and lost
+their tell in the process, which is recorded rather than claimed as a fix.
+
+**`sre.ts#6`**, "What do toggles cost?", keyed a three-word answer against a
+two-word average. The wrong answers were lengthened to match: "Nothing they
+measured", "More integration effort" and "Higher release frequency". The key,
+"Longer defect fixes", is the measured finding and was not touched.
+
+**`sre.ts#9`**, "Which release style buys that?", keyed a one-word answer,
+"Blue-green", against a two-word average. It is now "Blue-green deployment",
+which is the full name of the strategy and no less accurate. This is the one
+case where changing the key was right, because the shorter form was an
+abbreviation rather than the answer.
+
+**The rule held both times:** never shorten the key at the cost of accuracy.
+Neither fix moved a key toward being less true.
+
+**A note for the authoring rounds.** On a short-form bank the threshold bites at
+a single word: one word against a two-word average is already 50%. Every round
+from QUIZ-240 onward re-runs this script, and a new flag is a defect in that
+round rather than a backlog item.
 
 **Discovered by:** QUIZ-229 running `answer-length-stats.mjs` on 2026-09-10
 
@@ -12066,5 +12092,5 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
-| QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
