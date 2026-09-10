@@ -10870,7 +10870,32 @@ QUIZ-209 and QUIZ-227 are the same defect found twice.
 ---
 
 ### QUIZ-228 · Probe the two unmeasured DevOps lines before the vocabulary is committed
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-10. Six queries, zero claims entered, ledger held at L2.
+**Both lines clear the gate of sixteen, so the vocabulary stands and QUIZ-229
+proceeds unchanged.**
+
+**Environments & Reproducibility clears it easily and is the richest unqueried
+ground in the area.** Rahman's seven sins at ICSE 2019 carries 222 citations and
+21,201 measured smell occurrences; Sharma's MSR 2016 catalogue covers 4,621
+Puppet repositories; Cito at MSR 2017 finds 34% of a Dockerfile sample would not
+build; Yin at SOSP 2011 characterises 546 real misconfigurations. Sixteen is a
+floor here and thirty is plausible.
+
+**Release & Change Control clears it, but not where the name suggests.** The
+canary and blue-green literature is mostly practitioner assertion in
+low-citation venues and must not be graded as measurement. The line's real
+evidence is change risk and gating: Kamei at TSE 2013 (708 citations), Mockus on
+change risk (439), McIntosh on review coverage (364), Shihab on risky changes
+(161), and Mockus's TOSEM 2025 code-freeze work, where Meta landed 42% more
+changes with 52% fewer outages by gating on risk rather than the calendar. So
+QUIZ-235 aims at change risk first and deployment topology second.
+
+**The finding that changes another ticket:** both subjects attract a large
+volume of low-quality publication, so QUIZ-235 and QUIZ-236 both carry an
+explicit source-quality caution. `devops-21` is already `unsupported` on exactly
+this ground.
 
 **Discovered by:** grilling E20 on 2026-09-10
 
@@ -11488,7 +11513,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
 | QUIZ-227 | Five code quality answers are guessable from their length | E19 Code Quality Bank Depth | P2 | No        |
-| QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-229 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | No        |

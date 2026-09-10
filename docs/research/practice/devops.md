@@ -39,6 +39,7 @@
 |---|---|---|---|---|
 | 1 | 2026-08-09 | L1 | 5 | 16 claims, ungraded |
 | 2 | 2026-08-23 | L2 | 6 | 16 claims graded, 6 claims added, 30 sources added |
+| 3 | 2026-09-10 | L2 (probe) | 6 | No claims. QUIZ-228 probed two candidate categories for supply before E20 committed its vocabulary |
 
 ### Queries already run
 
@@ -56,7 +57,74 @@ Verbatim, so a later pass can target what these did not reach.
 - `team norm clarity predicts software developer job satisfaction more than psychological safety`
 - `formal change approval board effect on change failure rate software delivery`
 
+Pass 3, the QUIZ-228 probe:
+
+- `canary release blue-green deployment strategy failure rate empirical study`
+- `continuous deployment rollback production failures release engineering`
+- `change approval governance software release risk empirical`
+- `infrastructure as code defects smells Puppet Chef Ansible empirical study`
+- `Dockerfile smells container image quality empirical analysis repositories`
+- `software configuration errors production outages misconfiguration empirical study`
+
 ## Open gaps
+
+### The QUIZ-228 probe, 2026-09-10
+
+E20 draws five categories for this bank and two of them opened at zero keyable
+claims. Five categories is a one-way door, so this pass measured whether either
+line can reach a gate of sixteen before the vocabulary was committed. **Both
+clear it. The vocabulary stands.** No claim was entered; QUIZ-235 and QUIZ-236
+enter them.
+
+**Environments & Reproducibility clears the gate easily, and it is the richest
+unqueried ground in this area.** Three queries returned a large, well-cited,
+genuinely measured literature in top venues:
+
+- **Infrastructure-as-code smells.** Rahman's seven sins at ICSE 2019 (222
+  citations) reports 21,201 smell occurrences over 15,232 scripts, including
+  1,326 hard-coded passwords, with a median lifetime of 20 months. Sharma's
+  MSR 2016 catalogue (182 citations) covers 4,621 Puppet repositories and 8.9
+  million lines. Bessghaier at SANER 2024 reports that 74% of IaC files are
+  smelly and that smelly files are 3.3 times more defect-prone.
+- **Container image quality.** Cito at MSR 2017 (141 citations) finds 28.6% of
+  quality issues come from missing version pinning, and that 34% of a
+  representative sample of Dockerfiles could not be built at all. Durieux at
+  ICSE 2024 measures Docker smells at 48.06 MB of added image size on average.
+- **Misconfiguration.** Yin at SOSP 2011 (294 citations) characterises 546 real
+  misconfigurations and reports that 21.7% to 57.3% involve configuration
+  external to the system examined. Rahman's Kubernetes manifest study at TOSEM
+  2023 (112 citations) finds 1,051 security misconfigurations in 2,039
+  manifests.
+
+Sixteen keyable claims is a floor here rather than a target. Thirty is
+plausible.
+
+**Release & Change Control clears the gate, and not where the category name
+suggests.** The canary and blue-green literature is thin and mostly assertion:
+of twenty results, the majority sit in low-citation venues publishing
+practitioner frameworks rather than measurement, and **those must not be graded
+as evidence.** The measured exceptions are Schermann's multi-method study of
+continuous experimentation at IST 2018 (65 citations, 31 interviews and 187
+survey responses), Rudrabhatla's zero-downtime comparison (20 citations) and
+Chen's continuous delivery experience report at IEEE Software 2015 (296
+citations).
+
+**The line's real evidence base is change risk and release gating**, and it is
+strong: Kamei's just-in-time quality assurance at TSE 2013 (708 citations),
+Mockus on predicting the risk of software changes (439), McIntosh on review
+coverage and post-release defects (364), Shihab's industrial study of risky
+changes (161), and Mockus's code-freeze work at TOSEM 2025, which reports Meta
+landing 42% more changes with 52% fewer outages by gating on risk rather than on
+the calendar.
+
+So the line is kept and its centre of gravity moves. QUIZ-235 aims at change
+risk, gating and freeze policy first, and at deployment topology second.
+
+**One caution for QUIZ-235 and QUIZ-236.** Both subjects attract a large volume
+of low-quality publication. A source with no citations in a journal that
+publishes frameworks rather than measurements is not evidence, whatever its
+abstract claims. `devops-21` is already graded `unsupported` on exactly this
+ground.
 
 **Ready to key questions at L4:** devops-01, devops-08, devops-10, devops-11, devops-12, devops-19,
 devops-20. These are the `strong` claims and the only ones that may carry a keyed answer without
