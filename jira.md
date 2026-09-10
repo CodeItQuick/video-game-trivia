@@ -38,6 +38,7 @@
 | E17 | Architecture Bank Depth | Convert the architecture bank to categories, then take it to 400 the way E16 took Testing |
 | E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
 | E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
+| E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400 |
 
 ---
 
@@ -10586,6 +10587,525 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 
 ---
 
+## E20 — DevOps Bank Depth
+
+E16 took Software Testing from 121 questions to 400. E17 ran the same arc on
+architecture, E18 on observability and E19 on code quality, which finished on
+2026-09-09. This epic runs it a fifth time, on `domain/src/devops_questions/`.
+
+E20 follows `.claude/skills/converting-a-bank-to-categories/` for the order, the
+guard timing and the round size, and
+`.claude/skills/keying-a-bank-to-its-ledger/` for the research and the citation
+wiring. This epic owes the area work: a vocabulary, 64 more keyable claims, and
+360 questions.
+
+Measured on 2026-09-10, before any change:
+
+| | Observability at E18 | Code Quality at E19 | DevOps today |
+|---|---|---|---|
+| Questions | 40 | 40 | **40** |
+| Tiers | 10/10/10/10 | 10/10/10/10 | **10/10/10/10** |
+| Categories | none, picker off | eleven free tags, picker off | **fourteen free tags, picker off** |
+| Ledger maturity | none | L2, two passes | **L2, two passes** |
+| Keyable claims | 0 | 33 | **16** |
+| Folklore claims | — | 9 | **0** |
+| Citations enabled | no | yes | **yes** |
+
+The tier order is rookie, SRE, platform, staff, which is the order
+`DevOpsQuestioner` passes to `TieredQuestioner` as easy, medium, hard and
+extreme. The file names are the rung names, so no correction of the kind
+QUIZ-179 needed applies here.
+
+**DevOps goes before Security.** `NOW.md` named Security as the next conversion,
+because Security holds an L2 ledger. DevOps holds an L2 ledger too, plus 16
+keyable claims and citations already enabled, so it is ready on the same test and
+readier on two others. This is the argument E19 used against the same line, and
+E20 is the epic before Security rather than instead of it.
+
+**This epic owes no tooling.** `bank-grid.mjs`, `claim-budget.mjs`,
+`validate-ledger.mjs` and `answer-length-stats.mjs` all take an area. `devops` is
+already in `ENABLED_AREAS` at `scripts/generate-citations.mjs:36`, so E20 owes no
+citation-enabling ticket. E18 owed one.
+
+**400 is fixed, and so is five.** A shortfall is answered with another research
+pass, then with declared facets under `## Claim ceilings`, then with the
+pre-authorised ratio of 5.3 that E19 named and never spent. Never with a smaller
+bank.
+
+---
+
+### The vocabulary
+
+Five categories, which is code quality's number and System Design's number, and
+20 cells. Each line passes all three tests in `CONTEXT.md`.
+
+| Category | Entry rung | Top rung | Keyable claims today |
+|---|---|---|---|
+| Integration & Delivery Pipelines | what does a pipeline change? | duration and breakage trade off in about a third of projects | **7** |
+| Release & Change Control | continuous delivery, or continuous deployment? | what a formal change-approval board actually buys | **0** |
+| Infrastructure & Environments | what would infrastructure as code prevent? | reproducibility at scale, and what it costs | **0** |
+| Reliability & Operations | what does a service level objective promise? | what an error-budget policy decides once it is spent | **0** |
+| Team, Culture & Adoption | what blocks adoption when the tools are already bought? | whether maturity models buy organisational performance | **9** |
+
+The counts fold the bank's current fourteen first tags in. CI/CD and Deployment
+go to Integration & Delivery Pipelines. Cloud, Containers, Kubernetes,
+Infrastructure as Code, Load Balancing, Messaging, Microservices and Cost go to
+Infrastructure & Environments. Reliability, SRE and the three
+Observability-tagged questions go to Reliability & Operations. DevOps Culture
+goes to Team, Culture & Adoption. Release & Change Control holds no question
+today and is filled by QUIZ-237.
+
+**Three of five lines hold zero keyable claims, and that is the fact this epic
+turns on.** E19 opened with 33 claims spread over five lines. E20 opens with 16
+spread over two. The research is therefore four tickets rather than three, and
+the slicing follows the emptiness rather than the claim count.
+
+**A line named after a tool was rejected.** Kubernetes carries nine questions
+today and Containers three, which makes them the two most tempting cuts.
+`CONTEXT.md` forbids both: a line named after a product decomposes the tooling
+and not the subject. The same trap took observability's three pillars.
+"Cloud & Containers" fails on the same test, and its subject matter lives inside
+Infrastructure & Environments.
+
+**Reliability & Operations does not steal the observability bank.** QUIZ-127 drew
+the boundary: `devops_questions` covers deployment, and observability covers what
+happens after it. This line owns reliability targets, incident practice, on-call
+and postmortems. It does not own logs, metrics, traces or alerting, which the
+observability bank already holds at 400 questions.
+
+**Platform Engineering was rejected as a sixth line.** `staff.ts#7` asks about
+platform-team value, and the ledger names internal developer platforms as never
+queried, so the line holds zero measured evidence today. That is the shape of
+E19's rejected sixth line, and E19 also established that the fold buys nothing:
+`ceil(target / 5)` per category gates six lines at 84 and five at 80. Platform
+engineering lives inside Team, Culture & Adoption, where the adoption-barrier
+claims already sit.
+
+**Five is a one-way door.** Merging two lines later is a retag. Splitting one
+after a hundred questions carry it is a re-authoring, because every question
+needs re-reading against the new boundary and the ledger's `Questions` column has
+to be rewritten.
+
+### The claim budget, and why the research is four tickets
+
+400 over five categories is 80 each. `claim-budget.mjs` computes
+`ceil(target / 5)`, so 16 claims is 80 slots for 80 questions.
+
+| | Flag | Claims a category | Bank total | Job |
+|---|---|---|---|---|
+| The gate | `--target 80` | 16 | **80** | QUIZ-235 cannot pass below it |
+| The aim | `--target 96` | 20 | **100** | what a pass is trying to reach |
+
+The ledger holds 16 keyable claims of 22 rows. The gate is 64 more and the aim is
+84 more. **Folklore buys no budget:** `folklore`, `contested` and `unsupported`
+rows may never key an answer.
+
+**The ledger holds zero folklore rows, which is worse than a thin one.** The
+rubric asks for one folklore distractor per authored question, and this area
+offers none. `## Open gaps` already names three targets: that Kubernetes improves
+delivery performance, that microservices improve delivery speed, and that more
+monitoring reduces incident duration. QUIZ-232 buys distractors for 360 new
+questions and buys no budget at all.
+
+**The supply reads like opening-pass ground.** `## Open gaps` names five subjects
+that eleven queries never reached: SRE practice, meaning error budgets, blameless
+postmortems, on-call and SLO-setting; platform engineering and internal developer
+platforms; DevSecOps; reflexivity as a mediator; and the whole of the rookie
+tier, which was never researched. Infrastructure as code, container
+orchestration, cloud reliability and cost carry no query either.
+
+**That reading is an inference and not a measurement, so QUIZ-231 measures it.**
+E19's L3 pass ran 25 keyable claims a pass and E16's late passes ran about seven.
+64 claims is three passes at the first rate and nine at the second, so the
+difference decides whether four research tickets is right or wrong by a factor of
+two. QUIZ-231 reports its measured rate and its estimate of the remaining supply
+before any authoring is sliced, as QUIZ-212 and QUIZ-194 did. **Below twelve
+claims a pass, QUIZ-233, QUIZ-234 and QUIZ-235 are re-sliced into more tickets.**
+That re-slice is authorised here, so it is bookkeeping rather than a replan.
+
+**The exit fires on the gate and never on the aim.** A supply that reaches 80 and
+not 100 is a research problem rather than a scope one.
+
+### The rookie tier joins the ledger
+
+`docs/research/practice/devops.md` names its banks as `{sre,platform,staff}.ts`,
+and its `## Open gaps` says rookie.ts is out of scope and was not researched. At
+40 questions that cost ten definitional questions. At 400 it costs 100, a full
+quarter of the bank that can never key a claim or show a player a source.
+
+QUIZ-230 adds `rookie.ts` to the `Banks:` line, on the reason `agile` added
+`team_member.ts`: every candidate starts at the entry tier and most never leave
+it. `countQuestions` in `validate-ledger.mjs:216` reads the `Banks:` line and
+excludes nothing, so the DevOps ledger's validator note claiming a hard-coded
+`rookie.ts` exclusion is stale. This is QUIZ-224's defect in a second ledger.
+
+### When a guard ships
+
+**A guard ships before the growth when it is already true, and inside the change
+when it is not.** The tiers are level at 10/10/10/10, so QUIZ-229 files the
+balance and floor guards ahead of the authoring. No-empty-cell is false today,
+because Release & Change Control holds nothing at all, so it ships inside
+QUIZ-237. QUIZ-171 records the four E16 authoring tickets that had to be
+re-sliced after QUIZ-166 shipped a guard three of them could not satisfy.
+
+### Append, never insert
+
+A ledger reference is a positional index, and `generate-citations.mjs:125`
+resolves it as `stems[ref.index - 1]`. It fails only when the index runs off the
+end of the array, at `:128`. Insert one question above an existing reference and
+every later reference in that file slides silently onto the wrong stem, so a
+question displays the Evidence panel belonging to a different question. Nothing
+errors and no test goes red.
+
+**DevOps is the worst case of the five epics.** It carries 12 references, and
+they sit at question indexes 3, 5, 6 and 7 of `sre.ts`, `platform.ts` and
+`staff.ts` — near the top of each file, which is exactly where QUIZ-237 wants to
+insert while it fills empty cells.
+
+So every round appends to the end of each tier array, and every round re-runs
+`node scripts/generate-citations.mjs --area devops --dry-run` and diffs the
+generated file against the previous run. A round that only appends changes
+nothing about an existing entry. Any change to an existing entry is a shift, and
+the round stops.
+
+**QUIZ-226 lands before QUIZ-237.** `NOW.md` already carries this as a condition
+on any bank with citations. The append-only rule holds whether or not QUIZ-226
+has landed, but the reference layout above makes DevOps the bank that most wants
+the guard.
+
+### The rounds
+
+Five rounds of about 72, over 20 cells. This is E19's ladder, kept identical so
+the two epics stay comparable.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3.6 |
+| Round 2 | ~184 | ~46 | ~3.6 |
+| Round 3 | ~256 | ~64 | ~3.6 |
+| Round 4 | ~328 | ~82 | ~3.6 |
+| Round 5 | 400 | 100 | ~3.6 |
+
+Authoring is sliced by round, never by tier and never by category. A per-tier
+ticket leaves QUIZ-229 red until the last one lands. A per-category ticket writes
+80 questions onto sixteen claims in one sitting, which is the stacking defect
+QUIZ-165 exists to prevent.
+
+**Every round hand-reads every option against its stem.** QUIZ-068 already
+recorded this defect in this very bank: `staff.ts#4` shipped from its first draft
+with the key in `b` and a wrong answer in `c`, and every gate passed. The gates
+measure shape, length and friction. Nothing verifies that the key is the true
+answer, and nothing can.
+
+**Every round keeps every stem unique.** The generator resolves a reference by
+stem text and a `setup` does not disambiguate it. This bank's stems are short
+fragments such as "What do you reach for?", so the collision risk is the code
+quality risk rather than the observability one.
+
+**Check answer form with `answer-length-stats.mjs`**, not `short-form-stats.mjs`.
+QUIZ-209 and QUIZ-227 are the same defect found twice.
+
+**The tickets below are in dependency order, not id order.**
+
+---
+
+### QUIZ-228 · Group the DevOps bank into five categories
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+
+**Discovered by:** planning E20 on 2026-09-10
+
+Declare the vocabulary above and retag all forty questions to exactly two tags,
+the category first. Position is the contract: `claim-budget.mjs` and the topic
+picker both read `tags[0]`.
+
+`topicsPickable` stays off. QUIZ-238 turns it on after round 1.
+
+**Acceptance Criteria:**
+- `domain/src/devops_questions/devops-categories.ts` declares the five `as const`
+  with a derived type, and its file comment records the rejected candidates —
+  Kubernetes, Cloud & Containers, and Platform Engineering — with the test each
+  one failed
+- `domain/src/questioners/devops-questioner.ts` exposes `readonly categories`
+- All four tier files carry exactly two tags a question, the category first
+- `'devops'` is added to `UNDER_CONVERSION` in `server/tests/drafted-topics.test.js`
+- `server/src/domain/dist/**` is rebuilt by `npm run build` in `domain`
+- `bank-grid.mjs` reports five categories, and the measured grid is recorded in
+  this ticket's `Shipped:` note
+- `answer-length-stats.mjs` is run over the bank, and a ticket is filed if it
+  flags, as QUIZ-213 filed QUIZ-227
+
+---
+
+### QUIZ-229 · Hold the DevOps tiers level and ratchet a per-category floor
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-228
+
+**Discovered by:** planning E20 on 2026-09-10
+
+File only the guards that are already true after the retag. The tiers are level
+at 10/10/10/10, so the balance guard and the floor pass on the day they land.
+No-empty-cell does not, and it ships inside QUIZ-237.
+
+**Acceptance Criteria:**
+- `domain/tests/devops-bank.test.ts` exists, modelled on
+  `domain/tests/code-quality-bank.test.ts`
+- It holds: two tags a question, a known category, the category in the first tag
+  only, no empty category, a per-category floor, and the tiers within a tenth
+- The tolerance is a named constant with `poolToDrawFrom` named as its reason
+- No-empty-cell is deliberately absent, and the file comment says why
+- `npm test` passes in `domain` and in `server`
+
+---
+
+### QUIZ-230 · Bring the rookie tier into the DevOps ledger
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-228
+
+**Discovered by:** planning E20 on 2026-09-10
+
+At 400 questions, an out-of-scope entry tier is 100 questions that can never key
+a claim or show a source. `agile` made this move for `team_member.ts`.
+
+**Acceptance Criteria:**
+- The `Banks:` line in `docs/research/practice/devops.md` names all four tier files
+- The stale validator note about a hard-coded `rookie.ts` exclusion is corrected
+  or deleted, which is QUIZ-224's defect in a second ledger
+- `validate-ledger.mjs` and `validate-citation-wiring.mjs` are clean
+- The rookie tier is removed from `## Open gaps` as an out-of-scope item and
+  recorded there as unqueried instead
+
+---
+
+### QUIZ-231 · Take the DevOps ledger to L3
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-228, QUIZ-230
+
+**Discovered by:** planning E20 on 2026-09-10
+
+L3 means every `strong` and `moderate` claim carries a boundary. The ledger names
+its own two most valuable bounding jobs.
+
+**Acceptance Criteria:**
+- `devops-01` and `devops-02` carry a boundary. `devops-22` shows the speed and
+  stability story failing at the CI-build level while it holds at the delivery
+  level, and where that boundary sits is the single most useful thing left to
+  learn in this area
+- The `devops-13` against `devops-14` disagreement about autonomy has a boundary
+  rather than a winner
+- `validate-ledger.mjs` reports L3 with no ungraded or unbounded keyable claim
+- **The ticket reports its measured keyable-claims-a-pass rate.** Below twelve,
+  QUIZ-233, QUIZ-234 and QUIZ-235 are re-sliced into more tickets, which this
+  epic authorises in advance
+
+---
+
+### QUIZ-232 · Harvest the folklore the DevOps distractors need
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-231
+
+**Discovered by:** planning E20 on 2026-09-10
+
+This ledger holds **zero** folklore rows, and 360 new questions each want a
+folklore distractor. Every distractor written before this lands is invented.
+
+Do not manufacture a folklore row to fill a quota. Grading something `folklore`
+on a shallow search is the failure that makes the whole ledger worthless.
+`security` reached 9 of 40 and `system_design` 6 of 40, and both recorded the
+shortfall in `## Open gaps` instead.
+
+**Acceptance Criteria:**
+- The three beliefs `## Open gaps` already names are queried directly: that
+  adopting Kubernetes improves delivery performance, that microservices improve
+  delivery speed, and that more monitoring reduces incident duration
+- Every new row is graded, and a shortfall is recorded in `## Open gaps` rather
+  than filled
+- This ticket buys distractors and buys no budget, and the `Shipped:` note says
+  so
+
+---
+
+### QUIZ-233 · Evidence for Reliability & Operations
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-231
+
+**Discovered by:** planning E20 on 2026-09-10
+
+The largest named gap and the emptiest category. `platform.ts` already asks about
+error-budget policy and about what a retrospective must produce, so the bank
+asserts practice this ledger cannot support.
+
+**Acceptance Criteria:**
+- Error budgets, service level objectives, on-call practice, blameless
+  postmortems and incident practice each carry at least one graded claim
+- Reliability & Operations reaches 16 keyable claims under
+  `claim-budget.mjs --target 80`, or the shortfall and its reason are recorded
+- Every query is recorded verbatim under `### Queries already run`
+
+---
+
+### QUIZ-234 · Evidence for Infrastructure & Environments
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-231
+
+**Discovered by:** planning E20 on 2026-09-10
+
+Never queried in either pass, and it is the category that absorbs the bank's
+Kubernetes, Containers, Cloud, IaC and Cost questions — 21 of the current 40.
+
+**Acceptance Criteria:**
+- Infrastructure as code, container orchestration, cloud reliability and the cost
+  of environments each carry at least one graded claim
+- Infrastructure & Environments reaches 16 keyable claims, or the shortfall and
+  its reason are recorded
+- Every query is recorded verbatim
+
+---
+
+### QUIZ-235 · Evidence for Release & Change Control, and top up the two stocked lines
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-233, QUIZ-234
+
+**Discovered by:** planning E20 on 2026-09-10
+
+`devops-21` on change-approval boards is graded `unsupported` because one query
+aimed at it returned nothing either way. The ledger flags that it is also the
+claim `staff.ts` would most naturally lean on, so it needs a differently-phrased
+query before any question is authored on change governance.
+
+**This ticket carries the epic's exit.**
+
+**Acceptance Criteria:**
+- Change governance, canary and blue-green release and rollback each carry at
+  least one graded claim, and `devops-21` is re-graded or its gap re-recorded
+- Integration & Delivery Pipelines goes from 7 keyable claims to 16, and Team,
+  Culture & Adoption from 9 to 16
+- `claim-budget.mjs --target 80` reports every category at or past 16, which is
+  80 keyable claims in the bank. **This is the gate, and the exit fires on it**
+- The aim of 100 is reported and is not a gate
+
+---
+
+### QUIZ-236 · Map the DevOps ledger to the bank at L4
+**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-235
+
+**Discovered by:** planning E20 on 2026-09-10
+
+A mapping pass and not a research pass. Zero queries.
+
+**Acceptance Criteria:**
+- Every one of the 12 existing `Questions` references is read against its
+  question's new category, and a mismatch is fixed rather than accepted
+- `platform.ts#2` on error-budget policy and `staff.ts#7` on platform-team value
+  are read with particular care. The ledger flags both as asserting practice
+  claims after the 2026-08-23 sharpening pass
+- Any question that keys nothing on purpose is declared under
+  `## Uncited by design`
+- `validate-ledger.mjs` reports L4. A warning that a keyable claim carries no
+  question is expected here: those claims are the supply the five rounds spend
+
+---
+
+### QUIZ-237 · Grow the DevOps bank, round 1 of five
+**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-226, QUIZ-229, QUIZ-236
+
+**Discovered by:** planning E20 on 2026-09-10
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the empty
+cells, and Release & Change Control is empty in all four tiers.
+
+**Round 1 is the worst case for the citation defect**, because filling an empty
+cell is exactly the work that wants to insert a question beside its neighbours,
+and this bank's 12 references sit near the tops of three files. Append to the end
+of each tier array.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions and the tiers stay within a tenth
+- No category-by-tier cell is empty, and **the no-empty-cell guard ships in this
+  same diff**
+- The per-category floor in `domain/tests/devops-bank.test.ts` is ratcheted to
+  what this round achieved
+- Every option is hand-read against its stem, and every stem stays unique
+- `generate-citations.mjs --area devops --dry-run` is diffed against the previous
+  run, and no existing entry changed
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+
+---
+
+### QUIZ-238 · Offer DevOps topics in the picker
+**Type:** Feature | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-237
+
+**Discovered by:** planning E20 on 2026-09-10
+
+Two conditions, both measurable with `bank-grid.mjs`: every category past ten
+answerable questions, so QUIZ-158 does not strike it out immediately, and no
+empty cell. Architecture met both after round 1, which is why its picker came on
+at round 1 and not at round 5.
+
+**Acceptance Criteria:**
+- `frontend/src/quizzes/devops/devops-quiz.definition.ts` sets `topicsPickable: true`
+- `'devops'` leaves `UNDER_CONVERSION`
+- A ten-question sitting drafted from two topics draws only from those two
+- The picker is one component shared by `GameLobby.vue` and `RoleTrack.vue` since
+  QUIZ-162, so component work here is a finding and not an expectation
+
+---
+
+### QUIZ-239 · Grow the DevOps bank, round 2 of five
+**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-237
+
+**Discovered by:** planning E20 on 2026-09-10
+
+About 72 questions, to a bank of about 184. Raise the floor.
+
+Hand-read every option against its stem, keep every stem unique, check answer
+form with `answer-length-stats.mjs`, and **append, never insert**, diffing the
+generated citations against the previous run.
+
+---
+
+### QUIZ-240 · Grow the DevOps bank, round 3 of five
+**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-239
+
+**Discovered by:** planning E20 on 2026-09-10
+
+About 72 questions, to a bank of about 256. Raise the floor. Same four checks.
+
+---
+
+### QUIZ-241 · Grow the DevOps bank, round 4 of five
+**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-240
+
+**Discovered by:** planning E20 on 2026-09-10
+
+About 72 questions, to a bank of about 328. Raise the floor. Same four checks.
+
+**Aim this round by headroom rather than by subject**, as QUIZ-221 did: draw on
+claims carrying three questions or fewer, and avoid the claims already at five.
+
+---
+
+### QUIZ-242 · Grow the DevOps bank, round 5 of five
+**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Depends on:** QUIZ-241
+
+**Discovered by:** planning E20 on 2026-09-10
+
+About 72 questions, to a bank of 400 and 100 a tier. Raise the floor to 80. Same
+four checks.
+
+**This ticket closes E20.** The epic is done when `bank-grid.mjs` reports 400
+questions, five declared categories, 0 of 20 empty cells, a per-category floor of
+80 and a tier spread at or under 1.10x, and when `validate-ledger.mjs` is clean
+at L4 with no keyable claim left uncovered.
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -10817,3 +11337,18 @@ under 1.10x, and when `validate-ledger.mjs` is clean at L4.
 | QUIZ-225 | Pay the three Common Mistakes the bank-conversion skill owes | E2 Tech Debt | P2 | Yes       |
 | QUIZ-226 | An inserted question silently reassigns every later citation in its file | E2 Tech Debt | P1 | No        |
 | QUIZ-227 | Five code quality answers are guessable from their length | E19 Code Quality Bank Depth | P2 | No        |
+| QUIZ-228 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-229 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-230 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-231 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-232 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-233 | Evidence for Reliability & Operations | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-234 | Evidence for Infrastructure & Environments | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-235 | Evidence for Release & Change Control, and top up the two stocked lines | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-236 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-237 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-238 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-239 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-240 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-241 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-242 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
