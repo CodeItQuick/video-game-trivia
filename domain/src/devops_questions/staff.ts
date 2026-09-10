@@ -636,6 +636,252 @@ const staffQuestions = [
             'genuinely improved and found concerns about metric gaming, pressure from ranking systems and inconsistent ' +
             'understanding of targets arriving alongside them. Both halves are real, and the second does not appear in the ' +
             'first.'
+    },
+    {
+        setup: 'Your organisation sets a target of both faster builds and fewer breakages.',
+        question: 'What did a third of projects show?',
+        a: 'Both targets were met',
+        b: 'Neither target was met',
+        c: 'One was traded away',
+        e: 'Both measures reversed',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 924,616 builds in 588 projects, nearly a third showed one performance measure sacrificed in favour of the ' +
+            'other where both could not be had. Actions taken to fix breakages increase duration without guaranteeing a ' +
+            'passing build, and whether both can improve at once depends on where the project already sits on each.'
+    },
+    {
+        setup: 'You are asked to forecast which pushes will fail before they run.',
+        question: 'What carries most of the signal?',
+        a: 'The change size',
+        b: 'The author record',
+        c: 'The build history',
+        e: 'The file types',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'In ten of fourteen projects studied, more than half of failed builds followed a previous failure and the fail ' +
+            'ratio of the last ten builds was significant everywhere. Prediction models over 56,019 builds put the last build ' +
+            'alongside project statistics and changed file types. Size and file types matter and matter less than recent ' +
+            'history.'
+    },
+    {
+        setup: 'Your service kills builds at a hard time limit to protect capacity.',
+        question: 'What does a killed build leave you?',
+        a: 'A failure signal',
+        b: 'A partial result',
+        c: 'No signal at all',
+        e: 'A cached result',
+        mmr: 400,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'A timeout consumes the maximum resource the service will give and returns neither pass nor fail. Measured across ' +
+            '105,663 builds, timeouts ran a median 19.7 minutes against 3.4 for a resolving build, 64% arrived consecutively, ' +
+            'and it then took a median day before anything passed or failed. It is the worst available outcome.'
+    },
+    {
+        setup: 'You propose that every team adopt a shared conflict prediction service.',
+        question: 'What should you promise it does?',
+        a: 'Finds every conflict',
+        b: 'Ranks conflicts by cost',
+        c: 'Clears the safe merges',
+        e: 'Resolves conflicts',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'A classifier over lightweight version-control features reached an f1 of 0.95 to 0.97 for safe merges against ' +
+            '0.57 to 0.68 for conflicting ones across 267,657 scenarios in seven languages. Promising it finds conflicts ' +
+            'oversells a weak half. Promising it removes speculative work on merges that need none is what the numbers ' +
+            'support.'
+    },
+    {
+        setup: 'Your team adopts structured merging across the monorepo to cut conflicts.',
+        question: 'What must you watch alongside conflicts?',
+        a: 'The merge runtime',
+        b: 'The branch count',
+        c: 'Post-merge test failures',
+        e: 'The commit sizes',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Tooling'],
+        explanation: 'Replaying 7,727 merge commits with each project test suite as the oracle, structured merge resolved more ' +
+            'conflicts than line-based merge and caused measurably more test failures. The increase is small and real, and ' +
+            'invisible if you only count conflicts. Combined strategies matched the resolution rate at significantly lower ' +
+            'runtime.'
+    },
+    {
+        setup: 'You are asked whether rebasing a shared branch is safe if no conflict appears.',
+        question: 'What does the rebase data show?',
+        a: 'It is entirely safe',
+        b: 'It always conflicts',
+        c: 'Edits are often added',
+        e: 'It loses commits',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Rebasing'],
+        explanation: 'Studying rebases through pull request APIs, which is the first data able to see them, 34.2% of rebase scenarios ' +
+            'producing no conflict had the developer adding new changes during the rebase. The rewritten history is the known ' +
+            'cost. The silent editing means the history that lands was never the history that was reviewed.'
+    },
+    {
+        setup: 'A principal engineer proposes measuring branch health by counting open branches.',
+        question: 'What does that count miss?',
+        a: 'The names of branches',
+        b: 'The counts of commits',
+        c: 'How long they live',
+        e: 'The authors involved',
+        mmr: 400,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Branch duration correlates positively with whether a merge conflicts, and practitioners name isolation time as ' +
+            'the leading factor when asked directly. Across 182,273 merge scenarios the attributes of the incoming branch ' +
+            'drove conflict more than the receiving side. Ten branches opened this morning and ten opened last quarter are ' +
+            'not the same situation.'
+    },
+    {
+        setup: 'Your release process requires sign-off from three separate groups.',
+        question: 'What does the evidence favour instead?',
+        a: 'More sign-off groups still',
+        b: 'Fewer releases each year',
+        c: 'Screening by modelled risk',
+        e: 'Removing every gate',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Replacing a calendar-based freeze with a gate on modelled change risk let one large organisation land 42% more ' +
+            'change than the prior year while outages fell 52%, gating only 16% of changes. Taking the risk of individual ' +
+            'files into account allowed two to two and a half times more change to proceed. Removing the gate gives up the ' +
+            'protection entirely.'
+    },
+    {
+        setup: 'You are asked to defend a review-coverage target to an engineering board.',
+        question: 'What must the defence acknowledge?',
+        a: 'The effect is causal',
+        b: 'The effect is absent',
+        c: 'The effect is indirect',
+        e: 'The effect is inverted',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Code Review'],
+        explanation: 'Review coverage, participation and expertise associate with post-release defects in the original study, and a ' +
+            'replication on another code base could not reproduce that as a direct effect. Models without review predictors ' +
+            'fit as well or better, with prior defects, module size and authorship carrying it. Unreviewed changes tend to ' +
+            'sit in already defect-prone files.'
+    },
+    {
+        setup: 'Your teams each want their own definition of a risky change.',
+        question: 'What did the industrial data support?',
+        a: 'One shared definition',
+        b: 'No definitions work',
+        c: 'Criteria differ by team',
+        e: 'Only size matters',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'A year-long study with more than 450 developers across more than 60 teams found different developers and teams ' +
+            'hold their own criteria for what makes a change risky. Per-developer models beat a random model by 87% and team ' +
+            'models by 37%. Developers also became less reliable at marking a change when it had many related changes.'
+    },
+    {
+        setup: 'You are asked whether shortening the cycle will make the product less secure.',
+        question: 'What did that comparison establish?',
+        a: 'A clear rise',
+        b: 'A clear fall',
+        c: 'No measurable rise',
+        e: 'An unmeasurable effect',
+        mmr: 400,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Reported vulnerabilities in rapid-release versions were correlated against extended-release versions of the same ' +
+            'code base, which removes most causes other than the cycle itself. The rate did not rise, and newly released ' +
+            'unfamiliar code took attackers time to exploit. One product, and the authors present it as provocative rather ' +
+            'than settled.'
+    },
+    {
+        setup: 'You rebuild a container image and compare its digest with last year.',
+        question: 'What share of images match bitwise?',
+        a: 'Nearly all of them',
+        b: 'About half of them',
+        c: 'A few percent',
+        e: 'None whatsoever',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'Of 2,000 sampled repositories holding a container definition, only 56% produced a buildable image and just 2.7% ' +
+            'of those were bitwise reproducible. Fixing infrastructure configuration left 78.7% of buildable definitions ' +
+            'still non-reproducible, with developer-controlled causes dominating: uncleaned caches, logs, documentation and ' +
+            'floating versions.'
+    },
+    {
+        setup: 'Your infrastructure repository has doubled in size over two years.',
+        question: 'What did size analysis predict?',
+        a: 'Worse design density',
+        b: 'Better implementation density',
+        c: 'Lower design density',
+        e: 'No relationship at all',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 4,621 repositories and 8.9 million lines, design configuration smell density showed a negative ' +
+            'correlation with system size while implementation smell density showed no correlation with size at all. Larger ' +
+            'configuration systems are not proportionally worse designed, which is the opposite of the usual assumption about ' +
+            'growth.'
+    },
+    {
+        setup: 'You are asked which cloud security policy teams neglect most across providers.',
+        question: 'Which policy is most neglected?',
+        a: 'The access policy',
+        b: 'The network policy',
+        c: 'Encryption at rest',
+        e: 'The audit logging',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Scanning 812 open-source projects across the three major providers with two static analysers, access policy ' +
+            'emerged as the most widely adopted category and encryption at rest as the most neglected. Two providers behaved ' +
+            'similarly on which policies are attended. Repository popularity correlated positively with adopting the policies ' +
+            'at all.'
+    },
+    {
+        setup: 'Your cleanup rota removes infrastructure smells every sprint and the count still climbs.',
+        question: 'What explains the climb?',
+        a: 'The detector improved',
+        b: 'The rota is failing',
+        c: 'Changes add them faster',
+        e: 'The repository grew',
+        mmr: 400,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 21,931 Ansible roles, 31,334 variable smell instances were found in 4,260 of them, trending upward over ' +
+            'time, with code changes more often introducing new smells than fixing existing ones, and a long delay before any ' +
+            'is fixed. A rota that removes them slower than development adds them produces exactly this curve.'
+    },
+    {
+        setup: 'A board asks for the single number that proves your delivery is healthy.',
+        question: 'What is the defensible answer?',
+        a: 'Change failure rate',
+        b: 'Lead time for change',
+        c: 'No single number exists',
+        e: 'Deployment frequency',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'The commonly cited delivery measures sit among 22 metrics in circulation with no agreed definition, so no one of ' +
+            'them is comparable even between divisions. Using them as ranked targets also produces gaming alongside genuine ' +
+            'improvement. Each is useful and none alone answers the question the board is actually asking.'
+    },
+    {
+        setup: 'You are asked what the DevOps maturity literature has actually settled.',
+        question: 'What remains in dispute?',
+        a: 'The moderating factors',
+        b: 'The measurement methods',
+        c: 'Maturity as a lever',
+        e: 'The outcome definitions',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'The moderators are well corroborated: culture, leadership, regulation level, legacy burden and team scale all ' +
+            'shape the effect. What is contested is maturity itself as something to pull, with one line of work questioning ' +
+            'whether maturity models improve organisational performance at all. The dispute is about the lever, not the ' +
+            'factors.'
+    },
+    {
+        setup: 'Your platform team wants to prove its value with a scorecard product.',
+        question: 'What evidence backs scorecards?',
+        a: 'Several field studies',
+        b: 'One controlled trial',
+        c: 'No peer-reviewed evidence',
+        e: 'A meta-analysis',
+        mmr: 400,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'Scorecards are the primary governance mechanism inside internal developer platforms and are widely sold. A ' +
+            'review spanning 88 academic and industry sources found no peer-reviewed empirical evidence of their ' +
+            'effectiveness at all, and named it the most striking gap it identified. That is an absence someone looked for ' +
+            'rather than one nobody has examined.'
     }
 ];
 

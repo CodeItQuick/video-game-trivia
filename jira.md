@@ -11961,8 +11961,57 @@ generated citations against the previous run.
 ---
 
 ### QUIZ-243 · Grow the DevOps bank, round 3 of five
-**Type:** Content | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-242
+
+**Shipped:** 2026-09-10. **72 questions appended, 18 a tier, taking the bank from
+184 to 256.** Zero empty cells of twenty, per-category floor ratcheted from 35 to
+**48**, tier spread 1.00x. Cited questions go from 157 to **220**, on 63 new key
+references and 5 folklore distractors. The append-only diff holds at **0 entries
+removed**.
+
+**This is the round where the claim ceiling bit, and the epic's second rung was
+taken.** Five claims went past five keyed questions, so
+`## Claim ceilings` now exists in the ledger and names the findings each of them
+holds:
+
+| Claim | Ceiling | Distinct findings |
+|---|---|---|
+| `devops-97` | 8 | The proliferation of metrics, and the absence of agreed definitions |
+| `devops-67` | 7 | Repeated failed commands, caching, the 40% misuse rate, and the queueing effect |
+| `devops-59` | 6 | Change volume admitted, outages reduced, proportion gated |
+| `devops-84` | 6 | The branch asymmetry, branch duration, developer overlap |
+| `devops-94` | 6 | The 2.3% share, the two-to-three-year lag, who produced the instruments |
+
+**Rung one was not needed and rung three is untouched.** The epic's order is
+another research pass, then declared facets, then the pre-authorised ratio of
+5.3. A research pass would have been the wrong answer here: the ledger holds 84
+keyable claims and **45 of them carry two questions or fewer**, so this was a
+distribution problem and not a supply one. The ratio of 5.3 stays unspent.
+
+**QUIZ-244 now has a specific job.** 220 keyed questions across 84 claims is 2.6
+each, against a ceiling of five and 144 questions still to write. Aiming by
+subject would push the popular claims past their declared ceilings while 45
+claims sit at two or fewer. Round 4 aims by headroom, as the epic already says,
+and round 5 finishes on whatever is left.
+
+**Nine questions in this round are deliberately uncited.** Five are entry-rung
+definitions where no finding speaks to the answer: what a pipeline changes, what
+version control gives a build, when version control reports a conflict, what a
+rollback restores, and what a container uses from its host. Two more are the same
+shape in the SRE tier. One rests on a recorded coverage gap and one on
+`devops-03`, which is contested.
+
+**Gates.** `answer-length-stats.mjs` flags 0 of 256 after sixteen fixes during
+authoring. `question-friction.mjs` flags 0 of 256. All 256 stems unique inside
+the bank and against every other bank, after two rewordings.
+
+**One authoring slip, caught by the compiler.** A scripted stem reword consumed
+the trailing comma after the `question` field, and `tsc` reported it as a missing
+comma on the following line before any test ran. It is recorded because the fix
+in QUIZ-242 for the same class of scripting error did not cover this one: that
+lesson was about anchoring on content, and this one is about restoring
+punctuation the slice removed.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -12245,7 +12294,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-241 | Offer DevOps topics in the picker | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-242 | Grow the DevOps bank, round 2 of five | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-243 | Grow the DevOps bank, round 3 of five | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-244 | Grow the DevOps bank, round 4 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-245 | Grow the DevOps bank, round 5 of five | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |

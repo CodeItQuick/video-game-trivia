@@ -628,6 +628,247 @@ const rookieQuestions = [
             'as overstated where domain and contract complexity make some benefits infeasible. Cadence is observable ' +
             'directly. Whether the changes are failing less often is a separate measurement, and it is the one the claim ' +
             'needs.'
+    },
+    {
+        setup: 'A teammate says the pipeline will catch any mistake before it reaches users.',
+        question: 'What does a pipeline actually change?',
+        a: 'The mistakes made',
+        b: 'The quality of code',
+        c: 'When you find out',
+        e: 'The release schedule',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Fundamentals'],
+        explanation: 'A pipeline builds and tests every change as it lands rather than in one batch later, so a break shows up at the ' +
+            'merge that caused it. It writes no tests and prevents no mistakes. What moves is the moment you learn, and ' +
+            'learning earlier is what makes the fix cheap. Nothing about it guarantees a mistake is caught at all.'
+    },
+    {
+        setup: 'Your build server is busy every weekday morning and idle at night.',
+        question: 'What does that pattern do to build times?',
+        a: 'Nothing measurable',
+        b: 'Shortens them',
+        c: 'Lengthens them',
+        e: 'Randomises them',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 104,442 builds in 67 projects, triggering a build on a weekday or in daytime related directly to a longer ' +
+            'duration. That is queueing rather than anything about the code: the same change costs more wall-clock time when ' +
+            'everyone else is also building. It is one of several factors that sit outside the repository entirely.'
+    },
+    {
+        setup: 'A junior asks why the team bothers connecting the pipeline to version control.',
+        question: 'What does version control give the build?',
+        a: 'Faster compilation times',
+        b: 'Better test coverage',
+        c: 'A known starting point',
+        e: 'Fully automatic deployment',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Fundamentals'],
+        explanation: 'The pipeline needs to know exactly which state of the code it is building, and version control is what names ' +
+            'that state. Without it a build is of whatever happened to be on disk. It does not compile faster or test more; ' +
+            'it makes the result attributable to a specific change, which is the whole basis of finding what broke.'
+    },
+    {
+        setup: 'Your team argues about whether a failed build should block the merge.',
+        question: 'What does blocking preserve?',
+        a: 'Autonomy for developers',
+        b: 'Throughput of reviews',
+        c: 'A working main branch',
+        e: 'Coverage of the tests',
+        mmr: 100,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'The value of integrating often comes from main staying in a state everyone can build on. Letting a failed build ' +
+            'merge means the next person inherits someone else broken state, and in ten of fourteen projects studied more ' +
+            'than half of failed builds already follow a previous failure. Blocking is what stops that chain from starting.'
+    },
+    {
+        setup: 'Two teammates edit different functions in the same file and merge.',
+        question: 'Will version control report a conflict?',
+        a: 'Always',
+        b: 'Never',
+        c: 'Usually not',
+        e: 'Only on rename',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Line-based merging conflicts when the same lines are touched, not when the same file is. Two edits in different ' +
+            'parts of one file usually merge cleanly. That is also the limitation: a clean textual merge says nothing about ' +
+            'whether the two changes work together, which is why build and test conflicts are a separate category.'
+    },
+    {
+        setup: 'You are told to merge main into your branch every morning.',
+        question: 'What is that habit buying you?',
+        a: 'A cleaner history',
+        b: 'Faster reviews',
+        c: 'Smaller divergence',
+        e: 'Fewer commits',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Branch isolation time correlates positively with whether a merge conflicts, and practitioners name it as the ' +
+            'leading factor when asked directly. Merging daily keeps the gap between your branch and main small, so any ' +
+            'conflict is found while it is still one day wide. The history gets busier, not cleaner, which is the trade.'
+    },
+    {
+        setup: 'A colleague wraps an unfinished feature in a flag and merges it to main.',
+        question: 'What have they avoided?',
+        a: 'Writing the tests',
+        b: 'A code review',
+        c: 'A long-lived branch',
+        e: 'A release decision',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'The flag lets incomplete work sit on main without being reachable, which removes the reason to keep a branch ' +
+            'open for weeks. Across 949 projects, adopting toggles measurably reduced average merge effort. It removes ' +
+            'neither the review nor the tests, and the release decision is still there; it has just moved to a runtime ' +
+            'switch.'
+    },
+    {
+        setup: 'Your pull request sits for a week and main changes underneath it.',
+        question: 'What is happening to your change?',
+        a: 'It is getting safer',
+        b: 'It is getting smaller',
+        c: 'It is drifting apart',
+        e: 'It is being tested',
+        mmr: 100,
+        tags: ['Branching, Merging & Feature Flags', 'Pull Requests'],
+        explanation: 'Every commit to main that your branch does not have widens the gap the eventual merge has to close. Measured ' +
+            'across 182,273 merge scenarios, the duration a branch stays isolated and the overlap of developers between ' +
+            'branches both correlate with conflict. Waiting adds risk to a change that is otherwise unchanged.'
+    },
+    {
+        setup: 'Your team ships to production only after a manual sign-off meeting.',
+        question: 'Which practice does that describe?',
+        a: 'Continuous integration',
+        b: 'Continuous deployment',
+        c: 'Continuous delivery',
+        e: 'Trunk-based development',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Fundamentals'],
+        explanation: 'Continuous delivery means every change is proven releasable and a person decides when it ships. Continuous ' +
+            'deployment removes that decision. Continuous integration is earlier still and says nothing about production. The ' +
+            'sign-off meeting is the deciding step, so this is delivery, and the barriers to removing it are usually ' +
+            'organisational rather than technical.'
+    },
+    {
+        setup: 'A release causes an outage and someone asks who approved it.',
+        question: 'What does that question fail to find?',
+        a: 'The approver name',
+        b: 'The release time',
+        c: 'What made it risky',
+        e: 'The rollback path',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Approval identifies who signed, not what made the change dangerous. Change risk is predictable from the change ' +
+            'itself: its size, how far it spreads across files and subsystems, and its author experience. Screening on those ' +
+            'measures let one large organisation land 42% more change with 52% fewer outages than a calendar-based freeze.'
+    },
+    {
+        setup: 'You are asked what a rollback actually restores.',
+        question: 'What does a rollback bring back?',
+        a: 'The lost data',
+        b: 'The user session',
+        c: 'The previous code',
+        e: 'The original timeline',
+        mmr: 100,
+        tags: ['Release & Change Control', 'Rollback'],
+        explanation: 'A rollback returns the running system to the previous version of the code. It does not undo anything that ' +
+            'version already did: writes that landed stay landed, and anything downstream that consumed them has consumed ' +
+            'them. That asymmetry is why database changes and code changes are usually released on different schedules.'
+    },
+    {
+        setup: 'A container image on your laptop works and the same tag fails in production.',
+        question: 'What is the likeliest difference?',
+        a: 'The image contents',
+        b: 'The container runtime',
+        c: 'What is outside it',
+        e: 'The image size',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'A container carries its application and libraries, so the same tag holds the same contents wherever it runs. ' +
+            'What differs is everything it talks to: configuration, secrets, networking and the services around it. In a ' +
+            'study of 546 real misconfigurations, between 21.7% and 57.3% involved configuration outside the system being ' +
+            'examined.'
+    },
+    {
+        setup: 'You are asked what a container shares with the machine running it.',
+        question: 'What does it use from the host?',
+        a: 'The application code',
+        b: 'Its own libraries',
+        c: 'The operating system kernel',
+        e: 'Its own filesystem',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'A container packages an application with the libraries and files it needs and uses the host kernel rather than ' +
+            'carrying its own operating system. That is the whole difference from a virtual machine, and it is why a ' +
+            'container starts in under a second. It is also why the lightweight virtual machine shorthand misleads about ' +
+            'isolation.'
+    },
+    {
+        setup: 'Someone commits a provisioning script that hard-codes a database password.',
+        question: 'What is the measured lifetime of that?',
+        a: 'Hours',
+        b: 'A few days',
+        c: 'Many months',
+        e: 'Permanent by design',
+        mmr: 100,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Hard-coded secrets in infrastructure scripts persisted as long as 98 months in one study, with a median of 20. ' +
+            'Scanning 15,232 scripts found 1,326 of them, and a replication across two more languages found 7,849 more. They ' +
+            'are not caught quickly because nothing routinely looks, and the file reads like configuration rather than code.'
+    },
+    {
+        setup: 'A manager reports that the team closed more tickets this sprint than last.',
+        question: 'What has that counted?',
+        a: 'The team productivity',
+        b: 'The delivered value',
+        c: 'Ticket throughput',
+        e: 'The code quality',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'Ticket counts measure how many items moved, which depends on how items are sized as much as on what was done. ' +
+            'Every productivity framework that has survived contact with practice is multidimensional, and single ' +
+            'quantitative indicators are the thing they were built to replace. Throughput is real and it is not the same as ' +
+            'value.'
+    },
+    {
+        setup: 'You are asked what most often stalls a DevOps rollout once the tools are bought.',
+        question: 'What stalls it most often?',
+        a: 'An insufficient budget',
+        b: 'The slow hardware',
+        c: 'The existing culture',
+        e: 'Poor vendor support',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'Organisational culture heads a list that recurs across a decade and five countries, alongside infrastructure ' +
+            'gaps, skill gaps, regulatory requirements and resource constraints. A grounded theory across fifteen adoptions ' +
+            'puts collaboration at the core, explicitly against a wisdom that tooling can be enough. The tools are the part ' +
+            'that can be purchased.'
+    },
+    {
+        setup: 'A team adopts DevOps and their customers report fewer defects.',
+        question: 'What has not been shown to improve?',
+        a: 'The customer satisfaction',
+        b: 'The delivery frequency',
+        c: 'The source code',
+        e: 'The defect reports',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Following one company for twelve months, delivered product quality improved on customer-reported defects, ' +
+            'demands delivered per month and satisfaction, while bugs, security vulnerabilities, code smells, duplicated code ' +
+            'and complexity in the repository did not move. The claim holds for what the customer receives and not for what ' +
+            'the code base contains.'
+    },
+    {
+        setup: 'Two teams report the same deployment frequency and one is clearly struggling.',
+        question: 'What does the shared number miss?',
+        a: 'The team sizes',
+        b: 'The tooling used',
+        c: 'Everything else',
+        e: 'The release times',
+        mmr: 100,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'Deployment frequency counts one thing. Seven years of data from one large mobile product found it did not by ' +
+            'itself affect developer productivity or software quality. It also sits among 22 delivery metrics with no agreed ' +
+            'definition, so two teams reporting it are often not measuring the same event. The number is real and thin.'
     }
 ];
 

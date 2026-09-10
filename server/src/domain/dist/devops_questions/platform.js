@@ -634,6 +634,249 @@ const platformQuestions = [
             'their primary topic, and fewer than a dozen peer-reviewed papers addressed it directly. Practitioner communities ' +
             'produced the authoritative definitions, frameworks and measurement instruments, and academic engagement trails ' +
             'them by two to three years.'
+    },
+    {
+        setup: 'You are asked to set a build time budget that most teams already meet.',
+        question: 'What budget does the data support?',
+        a: 'Two minutes flat',
+        b: 'Under ten minutes',
+        c: 'Thirty minutes',
+        e: 'An hour',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'Across 1,270 projects using a build service, most builds already ran inside the ten-minute rule of thumb, so ' +
+            'slowness is not what makes those pipelines unhealthy. Infrequent commits and long-lived broken builds are. A ' +
+            'budget set where practice already sits confirms good behaviour rather than demanding it.'
+    },
+    {
+        setup: 'Your pipeline reruns every failing job automatically before reporting.',
+        question: 'What has that hidden from you?',
+        a: 'The total duration',
+        b: 'The runner cost',
+        c: 'Which failures are flaky',
+        e: 'The queue depth',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A retry that succeeds turns a flaky failure into a passing build with no record that anything was unstable. ' +
+            'Rerunning failed commands is separately the factor most associated with long build durations, and the duration ' +
+            'is still visible. What disappears is the distinction between a transient fault and a real one, which is the ' +
+            'thing worth acting on.'
+    },
+    {
+        setup: 'You want to know whether your build failures are the same shape as everyone else.',
+        question: 'What does cross-context comparison support?',
+        a: 'Direct transfer',
+        b: 'No transfer at all',
+        c: 'Partly shared patterns',
+        e: 'Inverted patterns',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A taxonomy across 34,182 failing builds in 349 open-source projects and 418 at one financial organisation found ' +
+            'some clusters shared, such as few compilation failures against frequent testing failures, and others appearing ' +
+            'in only one setting. It establishes that context matters without quantifying how much any particular context ' +
+            'differs.'
+    },
+    {
+        setup: 'Two teams share runners and one team long builds starve the other.',
+        question: 'What does the operational data suggest?',
+        a: 'Add more runners',
+        b: 'Split the repositories',
+        c: 'Optimise shared stages',
+        e: 'Cap every build',
+        mmr: 350,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Across 22.2 million builds, heavy and typical consumers differed significantly on seven of nine build actions ' +
+            'and not on compilation and testing, which take a median third of build time for everyone. Optimising an action ' +
+            'only one group is slow at helps only that group; the shared stages are where a fix reaches both.'
+    },
+    {
+        setup: 'Your policy requires every branch to be squashed before merge.',
+        question: 'What does squashing not prevent?',
+        a: 'A noisy history',
+        b: 'Many small commits',
+        c: 'The conflict itself',
+        e: 'Large diffs',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Squashing changes how the change is recorded, not what it contains. The conflict is decided by which lines ' +
+            'diverged and how long the branch was isolated, and across 182,273 merge scenarios the attributes of the incoming ' +
+            'branch drive that more than the receiving side. A single commit can conflict exactly as much as twenty.'
+    },
+    {
+        setup: 'A developer says they can feel which merges will be painful.',
+        question: 'What did testing that feeling show?',
+        a: 'It is accurate',
+        b: 'It works for large branches',
+        c: 'It has no predictive power',
+        e: 'It works after training',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Seven indicators taken from a survey of 41 developers were tested against 163 projects, 21,488 merge scenarios ' +
+            'and 49,449,773 lines of code, and none predicted conflict frequency. The hypotheses came from practitioners and ' +
+            'the data refused them. A fitted model does work, mainly for identifying merges that are safe to skip.'
+    },
+    {
+        setup: 'You are asked which conflicts your merge tooling is least likely to surface.',
+        question: 'Which kind stays hidden?',
+        a: 'Overlapping edited lines',
+        b: 'Files that were renamed',
+        c: 'Build and test conflicts',
+        e: 'Pure whitespace changes',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Conflicts that break the build or fail a test rather than overlapping textually are harder to detect and ' +
+            'resolve, and the available tools mainly address the textual kind. In 538 inspected conflicts, developers ' +
+            'resolved most higher-order ones by applying a similar edit at several places, which is exactly the pattern ' +
+            'tooling could help with and does not.'
+    },
+    {
+        setup: 'Your team wants to know whether to invest in conflict prediction or conflict resolution.',
+        question: 'Where is prediction strongest?',
+        a: 'Finding real conflicts',
+        b: 'Estimating effort',
+        c: 'Clearing safe merges',
+        e: 'Choosing a resolution',
+        mmr: 350,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'A classifier over nine lightweight version-control feature sets reached an f1 of 0.95 to 0.97 for safe merge ' +
+            'scenarios and only 0.57 to 0.68 for conflicting ones across 267,657 scenarios. Prediction is much better at ' +
+            'removing work than at finding trouble, which decides where the investment pays.'
+    },
+    {
+        setup: 'You are asked to justify keeping a release candidate branch open for two weeks.',
+        question: 'What does the cadence evidence show?',
+        a: 'Fixes arrive sooner',
+        b: 'Nothing changes',
+        c: 'Fixes arrive later',
+        e: 'Quality collapses',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'Across 72,114 issue reports, moving to rapid releases made a fixed issue take a median 54% longer to reach ' +
+            'users, about 57 extra days, because rapid cycles prioritise what was fixed inside them and leave the backlog. A ' +
+            'stabilisation window is a deliberate version of the same delay, and the benefits that survive are stability and ' +
+            'user feedback.'
+    },
+    {
+        setup: 'Your change advisory board asks for evidence that it reduces incidents.',
+        question: 'What can you honestly report?',
+        a: 'Strong supporting evidence',
+        b: 'Strong contrary evidence',
+        c: 'The comparison is unstudied',
+        e: 'A null result',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Nobody has compared a formal board against peer review or automated gating. Two differently phrased searches ' +
+            'returned requirements-change work and board-automation work rather than the test. What exists is adjacent: ' +
+            'gating on modelled change risk rather than the calendar landed 42% more change with 52% fewer outages at one ' +
+            'large organisation.'
+    },
+    {
+        setup: 'You want to catch the risky changes without reviewing everything.',
+        question: 'What is the measured yield?',
+        a: 'Nearly all of them',
+        b: 'Half of the defects',
+        c: 'A third of them',
+        e: 'No useful yield',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Risk'],
+        explanation: 'Ranking by modelled risk finds about 35% of defect-inducing changes for 20% of the effort of inspecting every ' +
+            'change, across six open-source and five commercial projects. The remaining 65% is the accepted cost of spending ' +
+            'a fifth of the effort, and the risk is predicted from the change size, its spread and its author experience.'
+    },
+    {
+        setup: 'A patch is promoted straight to the release branch and later causes a regression.',
+        question: 'What was the preventable share?',
+        a: 'Almost none',
+        b: 'About a tenth',
+        c: 'Roughly a third',
+        e: 'Nearly all',
+        mmr: 350,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Between 25% and 30% of regressions caused by patches promoted past stabilisation were preventable: they were ' +
+            'reproducible by developers and found in widely used features, configurations or websites. The regressions ' +
+            'correlate with patch size, and most promotions are requested for a wrong behaviour or a crash, so the urgency ' +
+            'behind them is real.'
+    },
+    {
+        setup: 'Your provisioning scripts pass every rule your linter has.',
+        question: 'What have you established?',
+        a: 'They are secure',
+        b: 'They are correct',
+        c: 'The syntactic rules pass',
+        e: 'They are reproducible',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Over 55% of infrastructure security smells involve data-flow indirection and over 32% require a whole-project ' +
+            'analysis to detect at all, so a syntactic detector reports a floor. Developers also disagree about whether a ' +
+            'smell is present in 46.3% of cases against 1.6% for ordinary code. A clean run means the rules that ran found ' +
+            'nothing.'
+    },
+    {
+        setup: 'You are asked how far behind the average infrastructure provider dependency runs.',
+        question: 'What is the measured lag?',
+        a: 'A few days',
+        b: 'A few weeks',
+        c: 'About nine months',
+        e: 'Rather more years',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'Across 23,404 commits in 194 open-source Terraform projects, technical lag on the AWS provider rose steadily to ' +
+            'a monthly average of about nine months by 2025, and only 1.86% of commits updated a provider at all. The stated ' +
+            'reason is review effort: an update touches a median of seven files across several directories.'
+    },
+    {
+        setup: 'Someone claims a declarative configuration language prevents whole classes of fault.',
+        question: 'What did fault analysis find?',
+        a: 'It prevents most faults',
+        b: 'It prevents all faults',
+        c: 'Ordinary faults remain',
+        e: 'It adds no faults',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'A catalogue of 360 bugs across three major infrastructure ecosystems found issues ranging from deployment ' +
+            'failures to critical misconfigurations affecting production, many reproducible only under particular system ' +
+            'state. Declarative syntax changes how the intent is expressed and does not make the program immune to being ' +
+            'wrong.'
+    },
+    {
+        setup: 'Your orchestration cluster passes a security scan and you are asked what it proves.',
+        question: 'What does the tooling cover?',
+        a: 'Every known defect',
+        b: 'Three quarters of them',
+        c: 'About half the categories',
+        e: 'Only syntax errors',
+        mmr: 350,
+        tags: ['Environments & Reproducibility', 'Orchestration'],
+        explanation: 'A study of 719 orchestration configuration defects produced fifteen categories, seven not previously reported in ' +
+            'other systems, and eight publicly available tools detected eight of the fifteen. Precision and recall are ' +
+            'highest for defects about data fields, which is where the tooling is strongest and the consequence is mildest.'
+    },
+    {
+        setup: 'A leader asks whether adopting DevOps will improve the code base itself.',
+        question: 'What does the case study support?',
+        a: 'Both of them improve',
+        b: 'Only the code improves',
+        c: 'Only what ships improves',
+        e: 'Neither of them improves',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Delivery'],
+        explanation: 'Following one company for twelve months, delivered product quality improved on customer-reported defects, ' +
+            'demands delivered per month and user satisfaction, while bugs, security vulnerabilities, code smells, duplicated ' +
+            'code and complexity did not move. The claim is supported for what the customer receives and unsupported for what ' +
+            'the repository contains.'
+    },
+    {
+        setup: 'Your organisation asks how mature the platform engineering evidence base is.',
+        question: 'What did the source review find?',
+        a: 'A mature literature',
+        b: 'A contested literature',
+        c: 'Almost no peer review',
+        e: 'A single dominant study',
+        mmr: 350,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'A multivocal review spanning 88 sources found only 2.3% came from top-tier venues with platform engineering as ' +
+            'their primary topic, and fewer than a dozen peer-reviewed papers addressed it directly. Practitioners produced ' +
+            'the authoritative definitions and instruments, and academic engagement trails them by two to three years.'
     }
 ];
 exports.default = platformQuestions;

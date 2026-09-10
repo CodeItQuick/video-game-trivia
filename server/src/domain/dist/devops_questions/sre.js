@@ -634,6 +634,247 @@ const sreQuestions = [
         explanation: 'In a multi-case study across nine projects at two long-established organisations, code-based metrics correlated ' +
             'more closely with leaders own rankings than commit-based ones, and leaders said they would adopt them. What they ' +
             'valued was not replacing judgement but finding productive developers the organisation had underestimated.'
+    },
+    {
+        setup: 'Your pipeline caches dependencies and a build still downloads them all.',
+        question: 'What has probably happened?',
+        a: 'The cache is full',
+        b: 'The runner changed',
+        c: 'The cache key changed',
+        e: 'The registry moved',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Time'],
+        explanation: 'A cache is looked up by a key derived from what it holds, so any change to that key is a miss. Dependency ' +
+            'retrieval is one of the seven build actions where heavy and typical consumers spend very different proportions ' +
+            'of time, which is what makes caching it worth getting right. About 40% of studied projects do not use or misuse ' +
+            'these configurations.'
+    },
+    {
+        setup: 'You are asked how much of a build a team can usefully parallelise.',
+        question: 'What limits the gain?',
+        a: 'The count of runners',
+        b: 'The network speed',
+        c: 'The dependency order',
+        e: 'The count of tests',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Optimisation'],
+        explanation: 'Steps that depend on each other cannot overlap, so the critical path through the dependency graph sets the floor ' +
+            'no amount of hardware goes below. Build optimisation research divides into exactly two problems, duration and ' +
+            'failure, and the duration work is largely about removing work rather than adding machines to it.'
+    },
+    {
+        setup: 'A build passes on the second attempt with no code change in between.',
+        question: 'What should you record it as?',
+        a: 'A fixed build',
+        b: 'A passing build',
+        c: 'A flaky failure',
+        e: 'A cache miss',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Failures'],
+        explanation: 'A result that changes without the input changing is flaky by definition, and recent build research adds flaky ' +
+            'failures caused by environmental issues as a third category beside duration and failure. Recording it as fixed ' +
+            'loses the signal. It is also why rerunning is measured as a cost: it is the most common response and it ' +
+            'diagnoses nothing.'
+    },
+    {
+        setup: 'Your team wants an alert when the build has been broken too long.',
+        question: 'What threshold does the evidence suggest?',
+        a: 'An hour',
+        b: 'A working day',
+        c: 'Four days',
+        e: 'A week',
+        mmr: 200,
+        tags: ['Integration & Build Pipelines', 'Build Reliability'],
+        explanation: 'Across 1,270 projects using a build service, 85% had at least one broken build left unfixed for more than four ' +
+            'days, and the smallest projects took longest. Four days is what ordinary practice looks like, not what good ' +
+            'practice looks like, so an alert set there fires on the common case rather than the exceptional one.'
+    },
+    {
+        setup: 'You cherry-pick a commit from a branch instead of merging it.',
+        question: 'What have you created?',
+        a: 'A shared commit',
+        b: 'A merge base',
+        c: 'A duplicate change',
+        e: 'A rebase',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Branching'],
+        explanation: 'Cherry-picking copies the change onto a new commit with a different identity, so the same work now exists twice ' +
+            'in the history. When the branch is eventually merged, version control has no record that the two are the same, ' +
+            'which is one of the ways a merge produces conflicts in code nobody edited twice.'
+    },
+    {
+        setup: 'Your team resolves a conflict by keeping both sides of the change.',
+        question: 'How common is that resolution?',
+        a: 'The usual choice',
+        b: 'About half of cases',
+        c: 'The minority choice',
+        e: 'Never chosen',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Merge Conflicts'],
+        explanation: 'Developers resolved 64% of true textual conflicts by keeping one branch edits complete rather than combining ' +
+            'them, and in a separate study of 779 method-level conflicts 99% were resolved by adopting one method directly. ' +
+            'Combining both sides is a real option and it is not what most resolutions do.'
+    },
+    {
+        setup: 'A feature flag has been on for every user for eight months.',
+        question: 'What is it now?',
+        a: 'A safety net',
+        b: 'A release control',
+        c: 'Dead configuration',
+        e: 'An experiment',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Feature Flags'],
+        explanation: 'Toggle removal lags addition consistently: 75% are removed within 49 weeks in one corpus and a fraction never ' +
+            'are, with removal trailing additions by 35% and 13% in two large projects. A flag that is permanently on ' +
+            'controls nothing and still adds a branch to every code path it guards, which is measured as raising complexity.'
+    },
+    {
+        setup: 'You are asked whether a small pull request is easier to review or easier to pass.',
+        question: 'What did measurement establish?',
+        a: 'Only easier to review',
+        b: 'Only easier to pass',
+        c: 'Measurably easier to pass',
+        e: 'Neither is affected',
+        mmr: 200,
+        tags: ['Branching, Merging & Feature Flags', 'Change Size'],
+        explanation: 'Across 101,149 pull requests, smaller ones were measurably more likely to pass the build, and most failed builds ' +
+            'needed only a small change to fix. Review ease is widely believed and less well measured. The build outcome is ' +
+            'the half with numbers behind it, which is why it is the answer here.'
+    },
+    {
+        setup: 'You deploy to a small slice of traffic and watch the error rate before continuing.',
+        question: 'What is that technique called?',
+        a: 'Blue-green deployment',
+        b: 'A rolling update',
+        c: 'A canary release',
+        e: 'A dark launch',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Progressive Delivery'],
+        explanation: 'A canary exposes the change to a fraction of traffic and uses the observed behaviour to decide whether to ' +
+            'proceed. Blue-green switches everything between two full environments, a rolling update replaces instances in ' +
+            'batches, and a dark launch runs the code without exposing its result. Only the canary gates on the measurement.'
+    },
+    {
+        setup: 'A fix is ready on Friday and the release train leaves on Wednesday.',
+        question: 'What does that gap count as?',
+        a: 'Fix time',
+        b: 'Review time',
+        c: 'Integration delay',
+        e: 'Deployment time',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Release Cadence'],
+        explanation: 'The time between an issue being fixed and reaching users is integration delay, and it is where most of the ' +
+            'calendar goes: 98% of fixed issues in one large project had integration delayed by at least one release. ' +
+            'Measuring only how fast the team fixes things misses this leg of the journey entirely.'
+    },
+    {
+        setup: 'Your organisation wants to reduce change failure rate without slowing down.',
+        question: 'What did measurement show is possible?',
+        a: 'Only one at a time',
+        b: 'Neither is achievable',
+        c: 'Both, by screening risk',
+        e: 'Both, by freezing longer',
+        mmr: 200,
+        tags: ['Release & Change Control', 'Change Governance'],
+        explanation: 'Gating on modelled change risk rather than the calendar let one large organisation land 42% more changes than ' +
+            'the previous year while outages fell 52%, with only 16% of changes gated. Taking the risk of individual files ' +
+            'into account allowed two to two and a half times more change through than a blanket freeze.'
+    },
+    {
+        setup: 'You inherit provisioning code with no tests and are asked how risky it is.',
+        question: 'What does the bug data say?',
+        a: 'It cannot have bugs',
+        b: 'It has fewer bugs',
+        c: 'It has ordinary bugs',
+        e: 'It only has typos',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Infrastructure as Code'],
+        explanation: 'A study catalogued 360 bugs across three major infrastructure ecosystems, many reproducible only under ' +
+            'particular system state such as an operating-system version. A declarative specification does not make a fault ' +
+            'deterministic and does not exempt the code from ordinary programming mistakes. It is a program and it behaves ' +
+            'like one.'
+    },
+    {
+        setup: 'Your container image is 1.2 GB and someone suggests cleaning the package cache.',
+        question: 'What is the realistic saving?',
+        a: 'Nothing measurable',
+        b: 'A few kilobytes',
+        c: 'Tens of megabytes',
+        e: 'Most of the image',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Containers'],
+        explanation: 'Repairing 16,145 smells across 11,313 container definitions removed an average of 48.06 MB per image, about ' +
+            '4.6%, with package-manager smells the most impactful and the easiest to fix. Specific images lost up to 89% of ' +
+            'their size. Tens of megabytes is the typical case and the outliers are much larger.'
+    },
+    {
+        setup: 'A colleague says the base image tagged latest keeps them up to date.',
+        question: 'What does that tag actually give?',
+        a: 'The newest release',
+        b: 'A pinned version',
+        c: 'Whatever was pushed',
+        e: 'A security scan',
+        mmr: 200,
+        tags: ['Environments & Reproducibility', 'Reproducibility'],
+        explanation: 'A moving tag resolves to whatever was last pushed under that name, which may be older than a pinned release and ' +
+            'will differ between two builds. Missing version pinning is the largest single source of container definition ' +
+            'quality issues at 28.6%, and use of the latest tag is separately recorded as a problematic pattern including ' +
+            'version lagging.'
+    },
+    {
+        setup: 'A director wants to compare your delivery metrics against an industry benchmark.',
+        question: 'What must be checked first?',
+        a: 'The sample size',
+        b: 'The reporting period',
+        c: 'The metric definitions',
+        e: 'The team sizes',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A review of 139 documents found 22 main delivery metrics in circulation with no agreed definition. Two ' +
+            'organisations reporting the same metric are frequently not measuring the same thing, so the comparison is ' +
+            'meaningless before sample size, period or team size get a chance to matter. The definition is the precondition.'
+    },
+    {
+        setup: 'You are asked which DevOps capability the literature reinforces most consistently.',
+        question: 'Which one converges?',
+        a: 'The toolchain maturity',
+        b: 'The test automation',
+        c: 'Team collaboration',
+        e: 'The release frequency',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Adoption'],
+        explanation: 'Collaboration and communication converges from three directions: named the top capability, named the top ' +
+            'critical challenge when absent, and appearing as the first grouping of critical success factors. Nearly a ' +
+            'hundred distinct success factors exist because each study names its own, so convergence is what carries weight ' +
+            'rather than the count.'
+    },
+    {
+        setup: 'Your organisation measures developer productivity with a dashboard of activity counts.',
+        question: 'What does the research warn about?',
+        a: 'The dashboard latency',
+        b: 'The data completeness',
+        c: 'What activity omits',
+        e: 'The storage cost',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Metrics'],
+        explanation: 'A large share of real development work leaves no trace in task systems or version control, and single ' +
+            'quantitative indicators cannot capture productivity for that reason. Code-based measures at least correlate with ' +
+            'what team leaders recognise, better than commit-based ones, and leaders valued them for finding underestimated ' +
+            'developers rather than for ranking.'
+    },
+    {
+        setup: 'A platform team reports that adoption of their tooling is at 90 percent.',
+        question: 'What has that not established?',
+        a: 'The adoption level',
+        b: 'The rollout speed',
+        c: 'Any developer benefit',
+        e: 'The tooling coverage',
+        mmr: 200,
+        tags: ['Adoption & Delivery Performance', 'Platform Engineering'],
+        explanation: 'Adoption counts usage. A review spanning 88 sources found success in this area is multidimensional and ' +
+            'recommends combining delivery metrics with developer experience surveys, and found no peer-reviewed evidence for ' +
+            'scorecards, the mechanism most often sold to prove exactly this. Usage is measurable and benefit is the claim ' +
+            'being made.'
     }
 ];
 exports.default = sreQuestions;
