@@ -1,10 +1,10 @@
 # Devops — Practice Evidence
 
 - **Area:** `devops`
-- **Banks:** `domain/src/devops_questions/{sre,platform,staff}.ts`
+- **Banks:** `domain/src/devops_questions/{rookie,sre,platform,staff}.ts`
 - **Maturity:** L2
-- **Passes:** 2
-- **Last researched:** 2026-08-23
+- **Passes:** 3
+- **Last researched:** 2026-09-10
 
 ## Claims ledger
 
@@ -22,13 +22,13 @@
 | devops-10 | Successful DevOps adoption is hindered by organizational culture, technical infrastructure gaps, skill gaps, regulatory compliance requirements, and resource constraints | strong | — | [10], [25], [26] | `platform.ts#3:key` |
 | devops-11 | DevOps adoption success factors span technical, organizational, and social/cultural dimensions, with nearly 100 distinct critical success factors identified across the literature | strong | — | [11] | `platform.ts#3:distractor` |
 | devops-12 | Team collaboration and communication is the DevOps capability most consistently reinforced as crucial across the literature | strong | Converges from three directions: as the top capability [12], as the top critical challenge when absent [25], and as the first CSF grouping [11] | [11], [12], [25] | `platform.ts#3:distractor` |
-| devops-13 | Psychological safety in agile software teams arises from openness, a no-blame culture, collective decision-making, and leadership ownership — not from team autonomy, technical safety-net practices, or slack time | contested | The positive antecedents are consistent across studies. The negative finding on autonomy is directly contradicted by Buvik et al. [14], who find autonomy boosts psychological safety, and by a later systematic review [42] listing team autonomy among the antecedents | [13], [14], [42] | — |
-| devops-14 | In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance | moderate | Two halves with different standing. The psychological-safety-to-performance link is strong and general — see devops-19. The autonomy antecedent is contested against [13] | [14], [42] | `staff.ts#7:key` |
-| devops-15 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | moderate | One well-designed industry study (N=217, 38 teams, 5 organisations) reporting norm clarity as a 30% and 71% stronger predictor [15]; no contradiction returned, but not replicated either | [15] | — |
-| devops-16 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | moderate | One large mixed-methods study, 20 interviews plus N=423 survey [16] | [16] | `platform.ts#5:distractor` |
+| devops-13 | Psychological safety in agile software teams arises from openness, a no-blame culture, collective decision-making, and leadership ownership — not from team autonomy, technical safety-net practices, or slack time | retired | Moved to the agile ledger as `agile-66` on 2026-09-10 by QUIZ-232. Agile grades transformation, culture and team autonomy at L4 across roughly eight claims and DevOps graded the same ground across five, so under `docs/adr/0003-one-bank-owns-a-subject.md` the subject belongs to agile. The ID stays and is never reused | — | — |
+| devops-14 | In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance | retired | Moved to the agile ledger as `agile-67` on 2026-09-10 by QUIZ-232. Agile grades transformation, culture and team autonomy at L4 across roughly eight claims and DevOps graded the same ground across five, so under `docs/adr/0003-one-bank-owns-a-subject.md` the subject belongs to agile. The ID stays and is never reused | — | — |
+| devops-15 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | retired | Moved to the agile ledger as `agile-68` on 2026-09-10 by QUIZ-232. Agile grades transformation, culture and team autonomy at L4 across roughly eight claims and DevOps graded the same ground across five, so under `docs/adr/0003-one-bank-owns-a-subject.md` the subject belongs to agile. The ID stays and is never reused | — | — |
+| devops-16 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | retired | Moved to the agile ledger as `agile-69` on 2026-09-10 by QUIZ-232. Agile grades transformation, culture and team autonomy at L4 across roughly eight claims and DevOps graded the same ground across five, so under `docs/adr/0003-one-bank-owns-a-subject.md` the subject belongs to agile. The ID stays and is never reused | — | — |
 | devops-17 | Adopting feature toggles reduces average merge effort but increases the average total time needed to fix defects | moderate | Measured across 949 open-source projects in 6 languages [32]. The benefit and the cost are both real and land on different metrics — this is the finding devops-07 said did not exist | [32], [7] | `sre.ts#6:key` |
 | devops-18 | Feature toggles accumulate as technical debt: removal lags addition, and a small fraction become permanent | moderate | Consistent across Chrome [33], Python projects where 75% are removed within 49 weeks but not all [34], and Kubernetes/GitLab where removal lags additions by 35% and 13% [35]. Toggle usage patterns also measurably raise code complexity [36] | [33], [34], [35], [36] | `sre.ts#6:distractor` |
-| devops-19 | Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect | strong | The foundational study [40] plus a meta-analysis over 136 samples and ~22,000 individuals [41]. General to work teams, not software-specific — the software-specific extensions are devops-14 and devops-16 | [40], [41] | `platform.ts#5:key` |
+| devops-19 | Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect | retired | Moved to the agile ledger as `agile-70` on 2026-09-10 by QUIZ-232. Agile grades transformation, culture and team autonomy at L4 across roughly eight claims and DevOps graded the same ground across five, so under `docs/adr/0003-one-bank-owns-a-subject.md` the subject belongs to agile. The ID stays and is never reused | — | — |
 | devops-20 | Merge conflicts are frequent, the code involved is substantially more defect-prone, and branch isolation time is the factor practitioners most associate with conflicts | strong | Roughly 1 in 5 merges conflict, and conflicted code is twice as likely to carry a bug — 26x when manual resolution is needed [37]; 10–20% conflict rate across 2,731 projects [38]; practitioners name isolation duration and communication as the leading factors [39] | [37], [38], [39] | `staff.ts#5:distractor` |
 | devops-21 | Formal change-approval boards reduce change failure rate relative to peer review and automated gating | unsupported | A query aimed directly at this returned requirements-change-management and CAB-automation work, not a test of the claim. One low-citation industry paper reports governance automation and velocity as complementary rather than opposed [45], which is adjacent but not the comparison. The literature consulted was silent — this says nothing about whether the claim is true | [45] | — |
 | devops-22 | Reducing continuous-integration build duration and reducing build breakage can trade off against each other | moderate | Across 924,616 builds in 588 projects, nearly a third showed one measure sacrificed for the other; actions taken to fix breakages increase duration without guaranteeing passing builds [23]. Bounds the "speed and stability rise together" story in devops-01 at the build level, where the trade-off is real. CI practices can also introduce constraints that hurt cycle time [46] | [23], [46] | `sre.ts#7:key` |
@@ -180,7 +180,12 @@ Still not reached, carried forward from pass 1:
   that *learning behaviour* mediates it in Edmondson's original work [40]. Whether team reflexivity
   plays the same mediating role in software teams is still not established; Buvik [14] reports the
   two effects separately without testing mediation.
-- **rookie.ts is out of scope** for this ledger and was not researched.
+- **rookie.ts is in scope as of 2026-09-10 and is entirely unqueried.** QUIZ-231 added it to
+  the `Banks:` line above. It was excluded when the bank held ten entry-tier questions; at 400 it
+  holds a hundred, a quarter of the bank that could never key a claim or show a player a source.
+  `agile` made the same move for `team_member.ts`, on the reason that every candidate starts at the
+  entry tier and most never leave it. Every claim this ledger holds was chosen for a senior rung, so
+  the entry-rung half of each category is the gap QUIZ-235 and QUIZ-236 must not overlook.
 
 **Note on the bank:** `domain/src/devops_questions/` was revised on 2026-08-23 by
 `sharpening-quiz-questions`, which converted 34 of 40 stems from definitional recall to scenarios.
@@ -189,10 +194,12 @@ invalidated. But several revised questions now assert practice claims rather tha
 `platform.ts#2` on error-budget policy and `staff.ts#7` on platform-team value are the clearest —
 so the L4 mapping pass should read those two against this ledger with particular care.
 
-**Validator note:** `countQuestions` in `validate-ledger.mjs` still hard-excludes only `rookie.ts`.
-For this area that happens to be correct — devops's entry tier *is* named `rookie.ts` — but the same
-function is wrong for `code_quality` (`code_reviewer.ts`) and `software_testing` (`junior_tester.ts`).
-It must be generalised before any L4 or authoring pass records a `Questions` row in those areas.
+**Validator note, corrected 2026-09-10.** An earlier pass recorded that `countQuestions` in
+`validate-ledger.mjs` hard-excludes `rookie.ts`. It does not. `countQuestions` at
+`validate-ledger.mjs:216` reads the `Banks:` line above and excludes nothing, so adding `rookie.ts`
+to that line is the whole of what QUIZ-231 needed. The note was wrong when written or has been
+overtaken; either way it is the same defect QUIZ-224 records in the code quality ledger, and a
+ledger that asserts something false about its own tooling is worse than one that says nothing.
 
 ## Sources
 

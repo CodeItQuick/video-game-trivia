@@ -11062,8 +11062,26 @@ at 2 and is ratcheted by QUIZ-239 and by every round after it.
 ---
 
 ### QUIZ-231 · Bring the rookie tier into the DevOps ledger
-**Type:** Tech Debt | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-229
+
+**Shipped:** 2026-09-10. The `Banks:` line names all four tier files. The ledger
+now covers the tier a candidate actually starts on, which at 400 questions is a
+hundred of them rather than ten.
+
+**The validator note was wrong and is corrected rather than acted on.** It
+claimed `countQuestions` hard-excludes `rookie.ts`. It does not:
+`validate-ledger.mjs:216` reads the `Banks:` line and excludes nothing, so
+editing that line was the whole of the work. This is QUIZ-224's defect in a
+second ledger, a note asserting something false about the tooling that reads it.
+
+**`## Open gaps` now records the rookie tier as unqueried rather than out of
+scope**, with the consequence stated: every claim this ledger holds was chosen
+for a senior rung, so the entry-rung half of each category is a gap QUIZ-235 and
+QUIZ-236 must cover deliberately.
+
+The stale header was also corrected. It read two passes and 2026-08-23 while the
+research log carried three rows.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11081,8 +11099,30 @@ a claim or show a source. `agile` made this move for `team_member.ts`.
 ---
 
 ### QUIZ-232 · Move the team-practice claims from the DevOps ledger to agile
-**Type:** Tech Debt | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-229
+
+**Shipped:** 2026-09-10. Five claims moved: `devops-13` to `agile-66`, `-14` to
+`-67`, `-15` to `-68`, `-16` to `-69`, and `-19` to `-70`. Seven sources moved
+with them and were renumbered `[103]` to `[109]` in the agile ledger.
+
+**The IDs stay and are never reused.** Each leaves a `retired` row in
+`devops.md` naming its new home and the ADR 0003 reason, the same shape
+`devops-07` left behind.
+
+**Three references were cleared:** `staff.ts#7:key` on `devops-14`, and
+`platform.ts#5:key` and `platform.ts#5:distractor` on `devops-19` and
+`devops-16`. Generated citations fell from 1,669 to 1,667, which is those two
+questions losing their Evidence panel. Both are on QUIZ-239's rewrite list.
+
+**The budget moved as the epic said it would.** DevOps holds **12** keyable
+claims, six `strong` and six `moderate`, against 16 before. The gate rises from
+64 more claims to **68**.
+
+Both ledgers validate. Domain 391 and server 319 passing. The ten new
+`graded but no question covers it` warnings on `agile.md` are the five moved
+claims plus five that already had none; agile is at L4 and this is the supply an
+agile depth epic would spend.
 
 **Discovered by:** grilling E20 on 2026-09-10
 
@@ -11603,8 +11643,8 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-228 | Probe the two unmeasured DevOps lines before the vocabulary is committed | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-229 | Group the DevOps bank into five categories | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-230 | Hold the DevOps tiers level and ratchet a per-category floor | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | No        |
-| QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-231 | Bring the rookie tier into the DevOps ledger | E20 DevOps Bank Depth | P2 | Yes       |
+| QUIZ-232 | Move the team-practice claims from the DevOps ledger to agile | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-233 | Take the DevOps ledger to L3 | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | No        |

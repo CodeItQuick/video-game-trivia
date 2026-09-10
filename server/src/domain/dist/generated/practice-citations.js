@@ -10691,32 +10691,6 @@ exports.citationsByStem = {
             ]
         }
     ],
-    "What does self-service buy them?": [
-        {
-            "area": "devops",
-            "claimId": "devops-14",
-            "claim": "In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance",
-            "grade": "moderate",
-            "boundary": "Two halves with different standing. The psychological-safety-to-performance link is strong and general — see devops-19. The autonomy antecedent is contested against [13]",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 14,
-                    "title": "Psychological Safety in Agile Software Development Teams: Work Design Antecedents and Performance Consequences",
-                    "url": "https://consensus.app/papers/details/9e975470d49550848f79e955dbb60582/?utm_source=claude_desktop",
-                    "authors": "M. Buvik et al.",
-                    "year": 2021
-                },
-                {
-                    "n": 42,
-                    "title": "Psychological safety in software workplaces: A systematic literature review",
-                    "url": "https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop",
-                    "authors": "Beatriz Santana et al.",
-                    "year": 2025
-                }
-            ]
-        }
-    ],
     "What does shortening it trade against?": [
         {
             "area": "devops",
@@ -36293,49 +36267,6 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/bd0f9b94bd94536c828bd9b8504eb07c/",
                     "authors": "Mogul et al.",
                     "year": 2019
-                }
-            ]
-        }
-    ],
-    "Why is naming the person costly?": [
-        {
-            "area": "devops",
-            "claimId": "devops-19",
-            "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
-            "grade": "strong",
-            "boundary": "The foundational study [40] plus a meta-analysis over 136 samples and ~22,000 individuals [41]. General to work teams, not software-specific — the software-specific extensions are devops-14 and devops-16",
-            "role": "key",
-            "sources": [
-                {
-                    "n": 40,
-                    "title": "Psychological Safety and Learning Behavior in Work Teams",
-                    "url": "https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop",
-                    "authors": "A. Edmondson",
-                    "year": 1999
-                },
-                {
-                    "n": 41,
-                    "title": "Psychological Safety: A Meta‐Analytic Review and Extension",
-                    "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
-                    "authors": "J. Nightingale et al.",
-                    "year": 2017
-                }
-            ]
-        },
-        {
-            "area": "devops",
-            "claimId": "devops-16",
-            "claim": "Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues",
-            "grade": "moderate",
-            "boundary": "One large mixed-methods study, 20 interviews plus N=423 survey [16]",
-            "role": "distractor",
-            "sources": [
-                {
-                    "n": 16,
-                    "title": "The role of psychological safety in promoting software quality in agile teams",
-                    "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
-                    "authors": "Adam Alami et al.",
-                    "year": 2024
                 }
             ]
         }
