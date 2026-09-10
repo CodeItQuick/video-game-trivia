@@ -11431,8 +11431,64 @@ cost belong to system design.
 ---
 
 ### QUIZ-237 · Take the three stocked lines to the gate
-**Type:** Research | **Priority:** P2 | **Status:** ⬜ Not started
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-235, QUIZ-236
+
+**Shipped:** 2026-09-10. Three passes, three queries, thirty-three sources,
+**37 claims: 34 keyable and 3 folklore**. All three categories reach 16.
+
+**The exit fires.** `claim-budget.mjs --target 80` is satisfied: every category
+holds at least sixteen keyable claims and the bank holds **84**.
+
+| Category | Keyable claims |
+|---|---|
+| Integration & Build Pipelines | 16 |
+| Branching, Merging & Feature Flags | 16 |
+| Release & Change Control | 16 |
+| Environments & Reproducibility | 20 |
+| Adoption & Delivery Performance | 16 |
+
+**The aim of 100 is not reached and does not need to be.** The epic states the
+exit fires on the gate and never on the aim. The headroom is 84 claims against
+400 questions, which is 4.76 a claim against a ceiling of 5. That is tighter than
+E19 shipped at 4.46, so rounds 4 and 5 will have to aim by headroom rather than
+by subject, exactly as QUIZ-244 already says.
+
+**The strongest single finding in the whole epic is a negative one.**
+`devops-81`: seven indicators for predicting merge conflicts were inferred from a
+survey of 41 developers, then tested against 163 projects, 21,488 merge scenarios
+and 49 million lines of code, and **none of them had any predictive power**. The
+hypotheses came from practitioners and the data refused them. That is
+`devops-82`, the folklore row it corrects.
+
+**Two more folklore rows, both from the practices this bank is about.**
+`devops-71`, that running a CI service means practising continuous integration —
+60% of projects using one commit infrequently and 85% leave a broken build more
+than four days. `devops-95`, that the value of a platform team is established
+practice.
+
+**The platform engineering result vindicates a decision the grilling session made
+before the evidence existed.** E20 rejected Platform Engineering as a sixth line
+because it held no measured evidence. `devops-94` now measures that: a multivocal
+review of 88 sources found **2.3%** came from top-tier venues with platform
+engineering as the primary topic, and academic work lags practice by two to three
+years. `devops-96` records that scorecards, the main governance mechanism inside
+these platforms, have no peer-reviewed evidence of effectiveness at all. The line
+would have failed the gate exactly as ADR 0002 predicts.
+
+**The source-quality caution QUIZ-228 asked for was applied and it bit.** The
+platform-engineering search returned a large volume of zero-citation material in
+journals that publish frameworks. None of it was graded. The two claims entered
+from that subject are both claims about the state of the literature, sourced to
+the one review that tiers its sources by provenance.
+
+**Three passes rather than one, and no re-slice.** The measured rate held at 13,
+12 and 9 keyable claims a pass, against a floor of twelve. The third pass fell
+below it and it did not fire, because the ticket only needed nine more claims:
+the rate matters when supply is uncertain, and by that point it was not.
+
+**Next is QUIZ-238**, the L4 mapping pass. It will report 84 keyable claims of
+which almost all carry no question, and that is the supply the five rounds spend.
 
 **Discovered by:** planning E20 on 2026-09-10
 
@@ -11836,7 +11892,7 @@ at L4 with no keyable claim left uncovered.
 | QUIZ-234 | Harvest the folklore the DevOps distractors need | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-235 | Evidence for Release & Change Control | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-236 | Evidence for Environments & Reproducibility | E20 DevOps Bank Depth | P2 | Yes       |
-| QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | No        |
+| QUIZ-237 | Take the three stocked lines to the gate | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-238 | Map the DevOps ledger to the bank at L4 | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-239 | Rewrite the thirteen DevOps questions that belong to another bank | E20 DevOps Bank Depth | P2 | No        |
 | QUIZ-240 | Grow the DevOps bank, round 1 of five | E20 DevOps Bank Depth | P2 | No        |
