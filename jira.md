@@ -12677,8 +12677,34 @@ likelier supply.
 ---
 
 ### QUIZ-257 · Take Outcomes, Scaling and Teams to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-254, QUIZ-255, QUIZ-256
+
+**Shipped:** 2026-09-11. Two queries, nine new sources, **ten keyable claims**,
+five each to Scaling & Transformation and Outcomes & Method Effect. Both reach
+the aim of 20. Every line is now at or past the gate, and the ledger holds
+**111 keyable claims and 17 folklore rows** across 159 sources.
+
+| Line | Before E21 | After QUIZ-257 |
+|---|---|---|
+| Estimation & Planning | 6 | **19** |
+| Retrospectives & Improvement | 7 | **16** |
+| Flow & Work-in-Progress | 7 | **16** |
+| Scaling & Transformation | 14 | **20** |
+| Teams, Autonomy & Safety | 15 | **19** |
+| Outcomes & Method Effect | 10 | **21** |
+
+**Across QUIZ-253 to QUIZ-257: fourteen queries, 67 claims** (51 keyable, 16
+folklore), **4.8 claims a query**. E20's L3 pass ran about 20 a pass over
+several queries; this epic's passes ran two queries each, so the per-pass rate
+is about ten. No re-slice was needed.
+
+**The finding worth a question in every bank:** agile-133. Across 477 projects,
+agile and hybrid raised stakeholder success over traditional while achieving
+the same budget, time, scope and quality, and hybrid matched agile. Paired with
+agile-134, where 88 Scrum professionals report no demonstrable benefit on cost,
+schedule or scope, the belief that agile is faster and cheaper has its
+correction.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13119,7 +13145,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | No        |

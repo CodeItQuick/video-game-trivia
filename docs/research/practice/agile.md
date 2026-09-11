@@ -9,7 +9,7 @@ every candidate starts at the entry tier and most never leave it, so excluding i
 puts the evidence base out of reach of almost everyone who plays. The standard is
 unchanged — entry-tier questions key `strong` or `moderate` claims like any other.
 - **Maturity:** L4
-- **Passes:** 7
+- **Passes:** 8
 - **Last researched:** 2026-09-11
 
 ## Claims ledger
@@ -143,6 +143,16 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | agile-125 | Lean-agile retraining cut cycle time 81 percent against 23 percent in a control group, and monthly coaching cut it 52 percent against 15, with development costs down about six percent in each | moderate | Two experiments with treatment and control groups; an SSRN working paper, unreviewed | [148] | — |
 | agile-126 | Flow efficiency improved by cutting the idle time a finished feature waits before production, which is where the deployment pipeline's waste sat | moderate | Single descriptive case from version control and production logs | [149] | — |
 | agile-127 | Flow measures derived from cumulative flow diagrams were found useful by practitioners, led to improvements in line with lean principles and became part of the studied company's improvement work | moderate | One industrial case study; usefulness judged by practitioners | [150] | — |
+| agile-128 | Inter-team coordination in large-scale agile ran on 27 mechanisms in three kinds, coordination meetings, coordination roles, and tools and artefacts, each combining technical, organisational, physical and social characteristics | moderate | One firm over 1.5 years, 31 interviews and 113 hours of observation | [151] | — |
+| agile-129 | Hybrids of traditional planning across teams and agile development inside them fail to coordinate because dependency awareness is lost when specification, prioritisation, estimation and allocation are misaligned between the two levels | moderate | One unit of 13 teams at one enterprise software company, grounded theory | [152] | — |
+| agile-130 | Dependencies between user stories affect about ten percent of stories, and those few have considerable effects on releases and on coordination across teams | moderate | Tool data from more than 70 teams over five years at one organisation | [153] | — |
+| agile-131 | Large programmes move both from scheduled to unscheduled coordination meetings and back, initiated top-down and bottom-up, and enough scheduled meetings early are needed to build shared domain understanding | moderate | Two large programmes, longitudinal | [154] | — |
+| agile-132 | Moving a ten-team programme from a first-generation to a second-generation large-scale agile method cut its coordination mechanisms from 27 to 14 | moderate | One longitudinal explanatory case; the reduction is a count of mechanisms, not a measured outcome | [155] | — |
+| agile-133 | Across 477 cross-industry projects, agile and hybrid approaches raised stakeholder success over traditional ones while achieving the same budget, time, scope and quality outcomes, and hybrid matched agile; 52 percent of projects were hybrid | strong | International survey, regression with R-squared from 0.21 to 0.41; self-reported outcomes | [156] | — |
+| agile-134 | Scrum professionals reported no demonstrable benefit on cost control, schedule or scope handling from adopting Scrum, and only modest gains in quality, benefits realisation and stakeholder connection | moderate | 88 IT professionals surveyed, self-report, no citations yet | [157] | — |
+| agile-135 | Team autonomy, team diversity and client collaboration relate positively to project agility, which relates positively to on-time and on-budget completion and to sponsor, client and team success ratings | moderate | Cross-sectional survey of 292 agile projects; adaptive performance partially mediates | [99] | — |
+| agile-136 | A traditional-leaning hybrid with high teamwork quality scored highest on project success, ahead of pure agile and agile-leaning hybrid profiles | moderate | Cluster analysis of project managers; the authors advise sound traditional practice before adding agile | [158] | — |
+| agile-137 | Most commonly reported agile practices have both positive and negative reported effects on the conditions for project success, and only a few have a solely positive effect | moderate | Two literature reviews; twelve practices against six success conditions | [159] | — |
 
 ## Research log
 
@@ -155,6 +165,7 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | 5 | 2026-09-11 | L4 | 6 | 31 claims added: 15 folklore and 16 keyable, 19 sources added. QUIZ-253 |
 | 6 | 2026-09-11 | L4 | 2 | 13 keyable claims added, 13 sources added. QUIZ-254, Estimation & Planning to 19 |
 | 7 | 2026-09-11 | L4 | 2 | 12 keyable claims and 1 folklore added, 9 sources added. QUIZ-255 and QUIZ-256, Retrospectives and Flow to 16 each |
+| 8 | 2026-09-11 | L4 | 2 | 10 keyable claims added, 9 sources added. QUIZ-257, Scaling and Outcomes to 20 each; every line at or past the gate |
 
 ### Queries already run
 
@@ -183,6 +194,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `sprint planning commitment reliability backlog refinement user story quality INVEST empirical`
 - `continuous improvement action items follow-through agile teams process improvement effectiveness longitudinal`
 - `lean software development waste cycle time batch size flow efficiency empirical study`
+- `inter-team coordination large-scale agile dependencies multiple teams empirical case study`
+- `agile versus traditional project success meta-analysis cost schedule quality outcomes`
 
 ## Open gaps
 
@@ -506,3 +519,12 @@ scope error and a passing validation. The same generalisation is outstanding for
 148. [Investments in Lean Agile Software Development Training: The Impact on Productivity and Financial Performance](https://consensus.app/papers/details/756b56e17ff454e8969085255f66b457/?utm_source=claude_desktop) (T. Stone et al., 2019, 2 citations, SSRN Electronic Journal, DOI: 10.2139/ssrn.3359015)
 149. [Continuous, Lean, and Wasteless: Minimizing Lead Time from Development Done to Production Use](https://consensus.app/papers/details/16d7d2f4d98d510d816501d0299fa927/?utm_source=claude_desktop) (Timo Lehtonen et al., 2016, 1 citations, 2016 42th Euromicro Conference on Software Engineering and Advanced Applications (SEAA), DOI: 10.1109/seaa.2016.46)
 150. [Measuring the flow in lean software development](https://consensus.app/papers/details/0033a9cc3e2d5c91a4273e982c3d06f4/?utm_source=claude_desktop) (K. Petersen et al., 2011, 134 citations, Software: Practice and Experience, DOI: 10.1002/spe.975)
+151. [A Taxonomy of Inter-Team Coordination Mechanisms in Large-Scale Agile](https://consensus.app/papers/details/5f29ab72ecef5114a3b65a08b175eb3b/?utm_source=claude_desktop) (M. Berntzen et al., 2023, 58 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2022.3160873)
+152. [Coordination Challenges in Large-Scale Software Development: A Case Study of Planning Misalignment in Hybrid Settings](https://consensus.app/papers/details/a6b3810572d05a559e448902eabe41fc/?utm_source=claude_desktop) (S. Bick et al., 2018, 118 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2017.2730870)
+153. [Mining Dependencies in Large-Scale Agile Software Development Projects: A Quantitative Industry Study](https://consensus.app/papers/details/91ac337264c353fc9783a2efa83ac34c/?utm_source=claude_desktop) (Katarzyna Biesialska et al., 2021, 8 citations, Proceedings of the 25th International Conference on Evaluation and Assessment in Software Engineering, DOI: 10.1145/3463274.3463323)
+154. [To schedule or not to schedule? An investigation of meetings as an inter-team coordination mechanism in largescale agile software development](https://consensus.app/papers/details/6965a89ab7d45f5e8b3d3e589af7cbe7/?utm_source=claude_desktop) (N. Moe et al., 2022, 41 citations, International Journal of Information Systems and Project Management, DOI: 10.12821/ijispm060303)
+155. [A longitudinal explanatory case study of coordination in a very large development programme: the impact of transitioning from a first- to a second-generation large-scale agile development method](https://consensus.app/papers/details/79a16255b123538b82e549cb405ab462/?utm_source=claude_desktop) (Torgeir Dingsøyr et al., 2022, 40 citations, Empirical Software Engineering, DOI: 10.1007/s10664-022-10230-6)
+156. [Agile, Traditional, and Hybrid Approaches to Project Success: Is Hybrid a Poor Second Choice?](https://consensus.app/papers/details/37cdf0f9f1795d598f92f2bd7f2792af/?utm_source=claude_desktop) (Andrew C. Gemino et al., 2020, 170 citations, Project Management Journal, DOI: 10.1177/8756972820973082)
+157. [Is Agile Scrum Improving IT Project Outcomes?](https://consensus.app/papers/details/45352973341e5851b0db26d1ddace8ce/?utm_source=claude_desktop) (George Mihailides et al., 2024, 0 citations, THE INTERNATIONAL JOURNAL OF MANAGEMENT SCIENCE AND BUSINESS ADMINISTRATION, DOI: 10.18775/ijmsba.1849-5664-5419.2014.102.1004)
+158. [The relationship between traditional project management, agile project management and teamwork quality on project success](https://consensus.app/papers/details/f77adbcd492959ffacfd4e07d0e73c06/?utm_source=claude_desktop) (Adebayo Agbejule et al., 2022, 27 citations, International Journal of Organizational Analysis, DOI: 10.1108/ijoa-02-2022-3149)
+159. [Agile Practices and Impacts on Project Success](https://consensus.app/papers/details/77df34aecdd0506ab13d54fb44821072/?utm_source=claude_desktop) (Rebecca Sandstø et al., 2021, 28 citations, Journal of Engineering, Project, and Production Management, DOI: 10.2478/jeppm-2021-0024)
