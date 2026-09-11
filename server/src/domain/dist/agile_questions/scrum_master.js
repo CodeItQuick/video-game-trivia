@@ -9,7 +9,7 @@ const scrumMasterQuestions = [
         c: 'Visible queues',
         e: 'Shorter sprints',
         mmr: 300,
-        tags: ['Kanban', 'Flow'],
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
         explanation: 'A limit caps what each stage may hold, so work piles up where it is stuck and the queue becomes ' +
             'something you can see. Work visibility and flow are two of the Kanban benefits carrying the most empirical ' +
             'confidence. Note what is not claimed: lower work in progress does correlate with shorter lead time, but the ' +
@@ -23,7 +23,7 @@ const scrumMasterQuestions = [
         c: 'Simultaneous reveal',
         e: 'Longer sessions',
         mmr: 300,
-        tags: ['Estimation', 'Facilitation'],
+        tags: ['Estimation & Planning', 'Facilitation'],
         explanation: 'Planning poker exists to stop exactly this: everyone commits privately and reveals at once, so the ' +
             'first number spoken cannot pull the rest. Compared against unstructured group estimation it produces less ' +
             'optimistic and more accurate estimates. It is not uniformly better, though. It has been found to increase ' +
@@ -37,7 +37,7 @@ const scrumMasterQuestions = [
         c: 'Lead time',
         e: 'Takt time',
         mmr: 300,
-        tags: ['Flow', 'Measurement'],
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
         explanation: 'Cycle time starts when work begins. Lead time starts when the customer asks, so it includes the ' +
             'queue the request sat in before anyone picked it up, which is where the missing weeks are. A team optimising ' +
             'cycle time can look faster while the customer experience gets worse, because the wait moved rather than ' +
@@ -51,7 +51,7 @@ const scrumMasterQuestions = [
         c: 'Team velocity',
         e: 'Time to restore',
         mmr: 300,
-        tags: ['Measurement', 'Delivery'],
+        tags: ['Outcomes & Method Effect', 'Delivery'],
         explanation: 'The four are deployment frequency, lead time for changes, change failure rate and time to restore ' +
             'service. Velocity is a team-local forecasting aid on a point scale that means nothing outside that team, so ' +
             'it cannot sit alongside four measures designed to compare organisations. Pipeline duration is not one ' +
@@ -65,7 +65,7 @@ const scrumMasterQuestions = [
         c: 'Nothing finished early',
         e: 'Scope was cut',
         mmr: 300,
-        tags: ['Scrum', 'Measurement'],
+        tags: ['Estimation & Planning', 'Measurement'],
         explanation: 'A burndown falls when work reaches done, so a flat line means everything was in progress and nothing ' +
             'was finished. That is a different diagnosis from being blocked: the team may have been busy the whole time. ' +
             'It is the shape a sprint makes when items are large or worked in parallel. What a burndown predicts about ' +
@@ -79,7 +79,7 @@ const scrumMasterQuestions = [
         c: 'The practices chosen',
         e: 'The cadence chosen',
         mmr: 300,
-        tags: ['Kanban', 'Agile Principles'],
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
         explanation: 'No development method guarantees or prevents agility. Which practices a team selects affects the ' +
             'degree of agility it achieves more strongly than which method it says it follows, and the same holds one ' +
             'level up at scale. Kanban may well suit continuously arriving unplanned work better than a fixed sprint ' +
@@ -93,7 +93,7 @@ const scrumMasterQuestions = [
         c: 'Owners and follow-up',
         e: 'Anonymous input',
         mmr: 300,
-        tags: ['Retrospectives', 'Facilitation'],
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
         explanation: 'Retrospectives measurably improve process when the action items are given owners and revisited, ' +
             'rather than when more of them are generated. A long unowned list is the common failure mode and it looks like ' +
             'productivity while producing none. Commit to one or two improvements someone is named against, and open the ' +
@@ -107,7 +107,7 @@ const scrumMasterQuestions = [
         c: 'A testable criterion',
         e: 'A due date',
         mmr: 300,
-        tags: ['Requirements', 'Scrum'],
+        tags: ['Estimation & Planning', 'Requirements'],
         explanation: 'There is no concrete user, no real goal and nothing that would let anyone agree it was finished. ' +
             '"Faster" is not a criterion: faster than what, measured how, by how much. Points, labels and dates can all be ' +
             'added to this story without making it any more buildable, which is why they are the tempting answers. What ' +
@@ -121,7 +121,7 @@ const scrumMasterQuestions = [
         c: 'Backlog refinement',
         e: 'Estimation training',
         mmr: 300,
-        tags: ['Scrum', 'Requirements'],
+        tags: ['Estimation & Planning', 'Requirements'],
         explanation: 'Planning is where unclear items surface, not where they should be resolved. Refinement is the ' +
             'ongoing work of clarifying, sizing and ordering items before planning needs them, and a team without it ' +
             'discovers every question at the worst moment. Making planning longer treats the symptom and guarantees the ' +
@@ -135,7 +135,7 @@ const scrumMasterQuestions = [
         c: 'People over process',
         e: 'Plans over change',
         mmr: 300,
-        tags: ['Agile Principles', 'Fundamentals'],
+        tags: ['Outcomes & Method Effect', 'Fundamentals'],
         explanation: 'The four values are individuals and interactions over processes and tools, working software over ' +
             'comprehensive documentation, customer collaboration over contract negotiation, and responding to change over ' +
             'following a plan. Every wrong answer here is one of them reversed. The document values the right-hand items ' +

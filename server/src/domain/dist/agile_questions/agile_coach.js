@@ -9,7 +9,7 @@ const agileCoachQuestions = [
         c: 'Large batches',
         e: 'Strong testing',
         mmr: 350,
-        tags: ['Delivery', 'Flow'],
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
         explanation: 'Deploy frequency is a proxy for batch size. Three months of change arriving at once means more that ' +
             'can go wrong per release, a harder diagnosis when it does, and a longer wait before anyone learns whether the ' +
             'work was right. What deployment frequency predicts about delivery performance belongs to the devops evidence ' +
@@ -23,7 +23,7 @@ const agileCoachQuestions = [
         c: 'Different start points',
         e: 'Tool disagreement',
         mmr: 350,
-        tags: ['Flow', 'Measurement'],
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
         explanation: 'Delivery lead time in the four-metric sense runs from commit to running in production. Board cycle ' +
             'time runs from when work starts to when it is done. A team can commit and ship quickly while items sit ' +
             'untouched in a column for days, because the clock the first measure runs has not started yet. Neither is ' +
@@ -37,7 +37,7 @@ const agileCoachQuestions = [
         c: 'Structured formats',
         e: 'Senior facilitation',
         mmr: 350,
-        tags: ['Retrospectives', 'Facilitation'],
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
         explanation: 'Structured formats, including retrospective games and scaffolding that prompts people to justify a ' +
             'strategy rather than merely state it, measurably raise the depth of reflection. That matters because holding ' +
             'the meeting does not produce it on its own. One study of student retrospectives found only about one ' +
@@ -51,7 +51,7 @@ const agileCoachQuestions = [
         c: 'Fix one only',
         e: 'Estimate in hours',
         mmr: 350,
-        tags: ['Estimation', 'Delivery'],
+        tags: ['Estimation & Planning', 'Delivery'],
         explanation: 'Fixing date and scope together leaves quality as the only variable that can move, and it is the one ' +
             'nobody agreed to trade. The comfortable answer, that estimates narrow as delivery reveals more, is exactly ' +
             'what this ledger records as contested: one line of evidence finds agile estimation accuracy does not improve ' +
@@ -65,7 +65,7 @@ const agileCoachQuestions = [
         c: 'Behavioural pattern',
         e: 'Tooling gap',
         mmr: 350,
-        tags: ['Facilitation', 'Team Dynamics'],
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
         explanation: 'An impediment is something outside the team that blocks it and can be cleared by someone with the ' +
             'authority to clear it. Distrust is a pattern inside the team, and treating it as a ticket to be escalated is ' +
             'how it hardens. It is worked on rather than removed, over time and by the team. This is a distinction of ' +
@@ -79,7 +79,7 @@ const agileCoachQuestions = [
         c: 'A bottleneck',
         e: 'A tooling fault',
         mmr: 350,
-        tags: ['Kanban', 'Flow'],
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
         explanation: 'The band grows because work arrives at that stage faster than it leaves, so the queue in front of it ' +
             'builds. Making that visible is the point of the diagram, and work visibility is one of the Kanban benefits ' +
             'carrying the most empirical confidence, alongside flow, lead time and productivity. Note the limit of that ' +
@@ -93,7 +93,7 @@ const agileCoachQuestions = [
         c: 'Frequent short outages',
         e: 'Untrustworthy data',
         mmr: 350,
-        tags: ['Delivery', 'Measurement'],
+        tags: ['Outcomes & Method Effect', 'Measurement'],
         explanation: 'They rarely break production and pay heavily when they do. The two measures answer different ' +
             'questions, which is why the four are read together rather than singly: a team can look excellent on one and ' +
             'expose the business badly on another. What the pairing predicts about outcomes sits in the devops evidence ' +
@@ -107,7 +107,7 @@ const agileCoachQuestions = [
         c: 'Trust',
         e: 'Conflict',
         mmr: 350,
-        tags: ['Team Dynamics', 'Facilitation'],
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
         explanation: 'The model stacks: absence of trust makes people avoid conflict, avoided conflict produces weak ' +
             'commitment, weak commitment removes accountability, and without accountability results are ignored. Trust sits ' +
             'at the base, so process discipline higher up cannot substitute for it. This is a widely used practitioner ' +
@@ -121,7 +121,7 @@ const agileCoachQuestions = [
         c: 'Readiness criteria',
         e: 'Risk register',
         mmr: 350,
-        tags: ['Scrum', 'Requirements'],
+        tags: ['Estimation & Planning', 'Requirements'],
         explanation: 'A Definition of Ready gates what may be pulled into a sprint at all, so an item nobody understands ' +
             'does not get committed to in the first place. The Definition of Done is the closest wrong answer and sits at ' +
             'the other end: it decides when work may leave, not when it may enter. Whether a Definition of Ready changes ' +
@@ -135,7 +135,7 @@ const agileCoachQuestions = [
         c: 'Methods perform alike',
         e: 'Poker is worst',
         mmr: 350,
-        tags: ['Estimation', 'Measurement'],
+        tags: ['Estimation & Planning', 'Measurement'],
         explanation: 'Planning Poker, the Bucket System and Affinity Estimation do not differ meaningfully in the accuracy ' +
             'they produce, so for sixty unanalysed items the right criterion is speed rather than method loyalty. Rough ' +
             'relative buckets get the ordering you need without pretending to a precision nobody has yet. Choosing on ' +

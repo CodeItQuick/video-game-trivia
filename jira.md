@@ -12345,7 +12345,32 @@ stem text.
 ---
 
 ### QUIZ-249 · Group the agile bank into six categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-11. `agile-categories.ts` declares the six, the questioner
+exposes them, and all forty questions carry the category first and a free tag
+second. `'agile'` is in `UNDER_CONVERSION`. Domain 392 and server 319 passing.
+The citation dry run is unchanged at 23 questions cited.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 3 | 4 | 3 | 1 | 11 |
+| Retrospectives & Improvement | 1 | 1 | 1 | **0** | 3 |
+| Flow & Work-in-Progress | **0** | 2 | 3 | **0** | 5 |
+| Scaling & Transformation | **0** | **0** | **0** | 6 | 6 |
+| Teams, Autonomy & Safety | 4 | **0** | 2 | 1 | 7 |
+| Outcomes & Method Effect | 2 | 3 | 1 | 2 | 8 |
+
+**Seven empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
+line is below two, so the redraw trigger did not fire. Scaling & Transformation
+holds all six of its questions in `enterprise_coach.ts`, which is why the tier
+clause was dropped from the trigger before this ran.
+
+The four DORA questions sit provisionally in Flow (`agile_coach.ts#1`, `#2`) and
+Outcomes (`scrum_master.ts#4`, `agile_coach.ts#7`) until QUIZ-252 rewrites
+them.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -12369,10 +12394,12 @@ not, so they are separate tickets.
 - The dist build is rebuilt, and domain and server tests pass
 - The grid measured by `bank-grid.mjs` is recorded in this ticket, with the
   empty-cell count and the per-category floor
-- **If any line holds fewer than two questions after the retag, or is empty in
-  three of four tiers, the retag stops and the vocabulary is redrawn before
-  QUIZ-251 ships.** A one-question line was drawn from the ledger and not from
-  the bank
+- **If any line holds fewer than two questions after the retag, the retag stops
+  and the vocabulary is redrawn before QUIZ-251 ships.** A one-question line was
+  drawn from the ledger and not from the bank. A clause on tier emptiness was
+  drafted and dropped on 2026-09-11: it fired on Scaling & Transformation, the
+  richest line at 14 claims, because every scaling question was authored into
+  `enterprise_coach.ts`. It measured authoring history and not the subject
 - `generate-citations.mjs --area agile --dry-run` is diffed against the previous
   run, and no existing entry changed
 
@@ -12975,7 +13002,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
-| QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | No        |

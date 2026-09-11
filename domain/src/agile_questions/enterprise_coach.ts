@@ -7,7 +7,7 @@ const enterpriseCoachQuestions = [
         c: 'Visibility',
         e: 'Smaller teams',
         mmr: 400,
-        tags: ['Scaling', 'Delivery'],
+        tags: ['Scaling & Transformation', 'Delivery'],
         explanation: 'The benefits most consistently reported from SAFe adoption are transparency and visibility, and ' +
             'improved coordination across teams. Note what is not on that list: speed, cost and defect rates are the ' +
             'reasons most often given for adopting it and are not what the reporting consistently shows. Forty teams that ' +
@@ -21,7 +21,7 @@ const enterpriseCoachQuestions = [
         c: 'Surfaced dependencies',
         e: 'Fewer meetings',
         mmr: 400,
-        tags: ['Scaling', 'Facilitation'],
+        tags: ['Scaling & Transformation', 'Facilitation'],
         explanation: 'Dependencies between ten teams surface in an afternoon of people in one room, or over weeks of ' +
             'messages and missed assumptions. Coordination across teams is one of the two benefits most consistently ' +
             'reported from scaled adoption, alongside transparency. Two days is the visible cost; the invisible one is the ' +
@@ -35,7 +35,7 @@ const enterpriseCoachQuestions = [
         c: 'Not necessarily',
         e: 'Mirrors backwards',
         mmr: 400,
-        tags: ['Architecture', 'Scaling'],
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
         explanation: 'Conway\'s Law is quoted with more confidence than the software evidence carries. Mirroring of ' +
             'organisational structure onto system architecture holds for physical systems and does not necessarily hold ' +
             'for software, and what realises the alignment is a task-level rather than a team-level view. Open-source ' +
@@ -49,7 +49,7 @@ const enterpriseCoachQuestions = [
         c: 'Training and coaching',
         e: 'New tooling',
         mmr: 400,
-        tags: ['Scaling', 'Team Dynamics'],
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
         explanation: 'Cutting teams so one can deliver a whole slice is the standard advice and it is not free. In ' +
             'large-scale transformation, team interchangeability can be limited and specialisation may still be required, ' +
             'and without a common framework plus sufficient training and coaching the implementation lacks common ' +
@@ -63,7 +63,7 @@ const enterpriseCoachQuestions = [
         c: 'Measurable outcomes',
         e: 'Tighter scope',
         mmr: 400,
-        tags: ['Measurement', 'Delivery'],
+        tags: ['Outcomes & Method Effect', 'Measurement'],
         explanation: 'Output was tracked and outcome was not, so nobody can tell a useful quarter from a busy one. ' +
             'Objectives give direction and key results make success checkable, which is the standard answer and, in this ' +
             'evidence base, an uncited one: whether goal frameworks change delivery outcomes is a named gap here. Treat it ' +
@@ -77,7 +77,7 @@ const enterpriseCoachQuestions = [
         c: 'Barely any comparison',
         e: 'Context decides it',
         mmr: 400,
-        tags: ['Scaling', 'Architecture'],
+        tags: ['Scaling & Transformation', 'Architecture'],
         explanation: 'Large-scale agile methods had not been compared against each other on empirical evidence until very ' +
             'recently, and the literature emphasises the practices of commercial frameworks over their underlying ' +
             'principles. The reasoned answer is still available, that LeSS scales Scrum with minimal added structure while ' +
@@ -91,7 +91,7 @@ const enterpriseCoachQuestions = [
         c: 'Partial adoption',
         e: 'Rapid maturity',
         mmr: 400,
-        tags: ['Scaling', 'Team Dynamics'],
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
         explanation: 'Most organisations adopting a scaled framework keep running a mix of old and new methods and take up ' +
             'only a subset of what the framework specifies. The ceremonies get retained and the intent behind them gets ' +
             'inverted, which is what a board used to track individuals is. This is the normal state rather than a failed ' +
@@ -105,7 +105,7 @@ const enterpriseCoachQuestions = [
         c: 'Scales differ',
         e: 'Teams object',
         mmr: 400,
-        tags: ['Measurement', 'Scaling'],
+        tags: ['Estimation & Planning', 'Measurement'],
         explanation: 'A point is defined by the team that estimated it, so two teams\' velocities are numbers on different ' +
             'scales and ranking them compares nothing. The further claim, that a targeted velocity inflates, follows the ' +
             'well-known pattern for any measure turned into a goal, and this evidence base does not measure it. That is a ' +
@@ -119,7 +119,7 @@ const enterpriseCoachQuestions = [
         c: 'Management support',
         e: 'Framework brand',
         mmr: 400,
-        tags: ['Scaling', 'Delivery'],
+        tags: ['Scaling & Transformation', 'Delivery'],
         explanation: 'The most salient success factors for large-scale agile transformation are management support, ' +
             'choosing and customising the model rather than adopting it whole, training and coaching, and mindset and ' +
             'alignment. Planning depth is not among them. The argument that complex work resists upfront annual planning ' +
@@ -133,7 +133,7 @@ const enterpriseCoachQuestions = [
         c: 'Technical excellence',
         e: 'Estimation sessions',
         mmr: 400,
-        tags: ['Delivery', 'Scaling'],
+        tags: ['Outcomes & Method Effect', 'Delivery'],
         explanation: 'Adopting agile principles relates significantly to project success, and regular delivery and ' +
             'technical excellence are the parts carrying that relationship. Ceremonies are the visible half and the ' +
             'cheapest to adopt. A transformation that installs the meetings and never touches the technical foundation ' +

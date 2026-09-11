@@ -9,7 +9,9 @@ const team_member_js_1 = __importDefault(require("../agile_questions/team_member
 const scrum_master_js_1 = __importDefault(require("../agile_questions/scrum_master.js"));
 const agile_coach_js_1 = __importDefault(require("../agile_questions/agile_coach.js"));
 const enterprise_coach_js_1 = __importDefault(require("../agile_questions/enterprise_coach.js"));
+const agile_categories_js_1 = require("../agile_questions/agile-categories.js");
 class AgileQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = agile_categories_js_1.AGILE_CATEGORIES;
     constructor() {
         super(team_member_js_1.default, scrum_master_js_1.default, agile_coach_js_1.default, enterprise_coach_js_1.default, {
             easy: 'The category is Agile & Team Practices (Team Member)',
