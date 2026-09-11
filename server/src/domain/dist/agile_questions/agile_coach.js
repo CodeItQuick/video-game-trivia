@@ -2,32 +2,31 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const agileCoachQuestions = [
     {
-        setup: 'A team deploys once a quarter and asks why that number matters to delivery performance.',
-        question: 'What does the interval imply?',
-        a: 'Careful releases',
-        b: 'Stable requirements',
-        c: 'Large batches',
-        e: 'Strong testing',
+        setup: 'A transformation ran a strong pilot two years ago and every team still calls itself mid-transformation.',
+        question: 'What was neglected?',
+        a: 'The pilot',
+        b: 'Tool licences',
+        c: 'Sustaining it',
+        e: 'The framework',
         mmr: 350,
-        tags: ['Flow & Work-in-Progress', 'Delivery'],
-        explanation: 'Deploy frequency is a proxy for batch size. Three months of change arriving at once means more that ' +
-            'can go wrong per release, a harder diagnosis when it does, and a longer wait before anyone learns whether the ' +
-            'work was right. What deployment frequency predicts about delivery performance belongs to the devops evidence ' +
-            'base rather than this one, and is mapped there.'
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Large-scale transformations fail more often on normalisation than on adoption: embedding and sustaining ' +
+            'the method after the pilot rather than starting it. In one survey 80 percent of organisations used SAFe ' +
+            'and were still mid-transformation years later. The pilot and the framework were the parts that went well.'
     },
     {
-        setup: 'Your delivery lead time looks fine but the board shows work stuck for days.',
-        question: 'Why can both be true?',
-        a: 'Measurement error',
-        b: 'Board lag',
-        c: 'Different start points',
-        e: 'Tool disagreement',
+        setup: 'Your team tracks cycle time and defect counts every sprint, and its retrospectives run on whoever remembers most.',
+        question: 'What is the team not doing?',
+        a: 'Meeting often',
+        b: 'Collecting it',
+        c: 'Using it',
+        e: 'Assigning blame',
         mmr: 350,
-        tags: ['Flow & Work-in-Progress', 'Measurement'],
-        explanation: 'Delivery lead time in the four-metric sense runs from commit to running in production. Board cycle ' +
-            'time runs from when work starts to when it is done. A team can commit and ship quickly while items sit ' +
-            'untouched in a column for days, because the clock the first measure runs has not started yet. Neither is ' +
-            'wrong; they answer different questions and the gap between them is where the waiting lives.'
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Teams routinely collect project data and seldom use it systematically in retrospectives, relying on ' +
+            'memory and anecdote instead. That is consistent across four studies, all survey or interview based, and ' +
+            'none measures whether a data-informed retrospective outperforms an experience-based one. The data is ' +
+            'already there, and the meeting already happens.'
     },
     {
         setup: 'Retrospectives are polite, nothing real surfaces, and everyone already knows the problem.',
@@ -86,18 +85,17 @@ const agileCoachQuestions = [
             'confidence: Kanban research is largely descriptive, and negative results are essentially absent from it.'
     },
     {
-        setup: 'A team boasts of a two percent change failure rate but takes a day to recover.',
-        question: 'What does that pair describe?',
-        a: 'Uniformly strong',
-        b: 'Rare, long outages',
-        c: 'Frequent short outages',
-        e: 'Untrustworthy data',
+        setup: 'A sponsor asks whether moving to agile will improve the programme on every measure of success.',
+        question: 'Where does agile lead?',
+        a: 'Every dimension',
+        b: 'Cost and schedule',
+        c: 'Two of five',
+        e: 'None of them',
         mmr: 350,
         tags: ['Outcomes & Method Effect', 'Measurement'],
-        explanation: 'They rarely break production and pay heavily when they do. The two measures answer different ' +
-            'questions, which is why the four are read together rather than singly: a team can look excellent on one and ' +
-            'expose the business badly on another. What the pairing predicts about outcomes sits in the devops evidence ' +
-            'base, not this one.'
+        explanation: 'Among 227 project professionals classified into agile, hybrid and traditional profiles, agile led on two ' +
+            'of five success dimensions: impact on the team, and preparing for the future. On the other three it was ' +
+            'undifferentiated, not reversed. A claim of across-the-board improvement is not what the comparison found.'
     },
     {
         setup: 'A colleague argues that a team lacking trust will still deliver if the process is followed.',

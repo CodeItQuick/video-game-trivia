@@ -42,18 +42,18 @@ const scrumMasterQuestions = [
             'disappeared. Both are worth tracking; only one answers what the customer felt.'
     },
     {
-        setup: 'A manager lists the four delivery metrics from the research and adds one of their own.',
-        question: 'Which one is not among them?',
-        a: 'Deployment frequency',
-        b: 'Lead time',
-        c: 'Team velocity',
-        e: 'Time to restore',
+        setup: 'Your team is joining a SAFe release train and asks what it will cost them.',
+        question: 'What do teams give up?',
+        a: 'Their retrospectives',
+        b: 'Their estimates',
+        c: 'Some autonomy',
+        e: 'Their backlog',
         mmr: 300,
-        tags: ['Outcomes & Method Effect', 'Delivery'],
-        explanation: 'The four are deployment frequency, lead time for changes, change failure rate and time to restore ' +
-            'service. Velocity is a team-local forecasting aid on a point scale that means nothing outside that team, so ' +
-            'it cannot sit alongside four measures designed to compare organisations. Pipeline duration is not one ' +
-            'either, and is the more forgivable guess, since it at least measures delivery rather than the team.'
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Coordinating at scale trades autonomy for overview. Across three SAFe organisations the gains were a ' +
+            'better overview, better long-term decisions and more giving and receiving of help, and the losses were ' +
+            'limited feature choice and enforced refinement. Whether that trade is inherent to coordination at scale ' +
+            'or specific to SAFe is untested. The retrospective, the estimates and the backlog all survive.'
     },
     {
         setup: 'Your burndown is flat for eight days then drops vertically on the last.',

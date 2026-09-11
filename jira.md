@@ -12406,7 +12406,14 @@ not, so they are separate tickets.
 ---
 
 ### QUIZ-250 · Six agile answers are guessable from their length
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-11. `answer-length-stats.mjs` flags **0 of 40** across all
+four tier files. Five were fixed in `00324db` by lengthening or shortening the
+wrong answers and touching no key. `enterprise_coach.ts#1` went the other way:
+the key "Visibility" is one word and the finding, so the wrong answers became
+one word each. `agile_coach.ts#2` was rewritten wholesale by QUIZ-252 and lost
+its tell there.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -12460,8 +12467,24 @@ guard is false and ships inside QUIZ-259.
 ---
 
 ### QUIZ-252 · Rewrite the four DORA questions in place
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249, QUIZ-251
+
+**Shipped:** 2026-09-11. All four rewritten in place, none deleted, each keyed to
+an uncovered claim in its tier and aimed at the thinnest cell:
+
+| Question | Was | Now | Keys |
+|---|---|---|---|
+| `scrum_master.ts#4` | the four DORA metrics | what a team gives up joining a release train | agile-56 |
+| `agile_coach.ts#1` | deploy frequency and batch size | what a stalled transformation neglected | agile-41 |
+| `agile_coach.ts#2` | DORA lead time against cycle time | data collected and not used in retrospectives | agile-27 |
+| `agile_coach.ts#7` | change failure rate against restore time | agile leads on two of five success dimensions | agile-65 |
+
+**The grid after:** Estimation 3/4/3/1, Retrospectives 1/1/2/0, Flow 0/2/1/0,
+Scaling 0/1/1/6, Teams 4/0/2/1, Outcomes 2/2/1/2. **Five empty cells of 24**,
+down from seven. The floor stays at 3, now Flow rather than Retrospectives, so
+the guard did not move. Citations regenerated: 83 lines added, 0 removed, 27
+agile questions cited. The ledger's DORA note is rewritten to say so.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13008,9 +13031,9 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
 | QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | No        |

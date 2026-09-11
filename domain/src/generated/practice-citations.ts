@@ -11235,6 +11235,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do teams give up?": [
+        {
+            "area": "agile",
+            "claimId": "agile-56",
+            "claim": "Coordinating at scale requires teams to give up some autonomy; adopting SAFe brings both gains (better overview, better long-term decisions, giving and receiving help) and losses (limited feature choice, enforced refinement)",
+            "grade": "moderate",
+            "boundary": "Three organisations, all using SAFe. Whether the trade is inherent to coordination at scale or specific to SAFe's structure is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Changes to team autonomy in large-scale software development: a multiple case study of Scaled Agile Framework (SAFe) implementations",
+                    "url": "https://consensus.app/papers/details/791e811a9cb9530d83db5b9ef6442a09/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What do the accumulated studies find?": [
         {
             "area": "software_testing",
@@ -28566,6 +28585,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the team not doing?": [
+        {
+            "area": "agile",
+            "claimId": "agile-27",
+            "claim": "Teams routinely collect project data but seldom use it systematically in retrospectives, relying instead on memory and anecdote",
+            "grade": "strong",
+            "boundary": "Consistent across four studies, but all are survey or interview based; no study measures whether data-informed retrospectives outperform experience-based ones on any outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Exploring Retrospective Meeting Practices and the Use of Data in Agile Teams",
+                    "url": "https://consensus.app/papers/details/5dc47ec788b15574bb8e00c0f61f5b55/?utm_source=claude_desktop",
+                    "authors": "Alessandra Maciel Paz Milani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 32,
+                    "title": "Experience vs Data: A Case for More Data-informed Retrospective Activities",
+                    "url": "https://consensus.app/papers/details/09f7dde72c55591d88e35f755f0b90f0/?utm_source=claude_desktop",
+                    "authors": "Christoph Matthies et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What is the technical answer?": [
         {
             "area": "software_testing",
@@ -36499,6 +36544,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What was neglected?": [
+        {
+            "area": "agile",
+            "claimId": "agile-41",
+            "claim": "Focusing on initial adoption rather than on normalisation — embedding and sustaining the method — is a main reason large-scale agile transformations fail",
+            "grade": "moderate",
+            "boundary": "Corroborated by [83], where 80% used SAFe yet were still mid-transformation years later",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "From transformation to normalisation: An exploratory study of a large-scale agile transformation",
+                    "url": "https://consensus.app/papers/details/5c18b686672f5c0783fa28d32a2f5f91/?utm_source=claude_desktop",
+                    "authors": "N. Carroll et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What was that baseline?": [
         {
             "area": "system_design",
@@ -38135,6 +38199,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/0dcf5d9d3be156a5942081b8ba91c6c6/",
                     "authors": "Yu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Where does agile lead?": [
+        {
+            "area": "agile",
+            "claimId": "agile-65",
+            "claim": "Agile outperforms traditional project management on two of five success dimensions — impact on the team, and preparing for the future — rather than across the board",
+            "grade": "moderate",
+            "boundary": "227 project professionals classified by cluster analysis into agile, hybrid and traditional profiles [90]; the dimensions where agile did not lead are not reported as reversed, only as undifferentiated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "How project management approach impact project success? From traditional to agile",
+                    "url": "https://consensus.app/papers/details/2f455417240051df9aa5d09e129abbeb/?utm_source=claude_desktop",
+                    "authors": "D. Ćirić Lalić et al.",
+                    "year": 2022
                 }
             ]
         }
