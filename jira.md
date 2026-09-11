@@ -1488,6 +1488,34 @@ for — a quiz wired to the lobby with no bank behind it — is still worth catc
 
 ---
 
+### QUIZ-265 · Land the authoring-round scripts in a skill
+**Type:** Tech Debt | **Priority:** P2
+
+**Discovered by:** running E21's five rounds on 2026-09-11
+
+Every round of 72 questions needed four scripts that exist only in a session
+scratchpad: an append script that refuses a stem already used in any of the
+fourteen banks and writes the ledger references by index; a levelling script
+that rewrites wrong answers for a named key and searches only from the round's
+first index, after an unbounded version touched a round-2 question; an
+entry-level comparison of `practice-citations.ts` against `HEAD`, because a line
+diff reported 37 removals that were only reordering; and a per-line claim-usage
+report against the ceiling of five.
+
+**What it cost:** every round collided on six to twenty first-draft stems and
+needed 17 to 35 answers levelled. Without the stem check, QUIZ-247's defect
+recurs on the first draft, which QUIZ-258 showed. E22 on Security will need all
+four on its first round.
+
+**Acceptance Criteria:**
+- The four scripts live under `.claude/skills/converting-a-bank-to-categories/scripts/`
+  or `sharpening-quiz-questions/scripts/`, whichever owns the check, and take a
+  bank directory and a ledger path like their neighbours
+- `converting-a-bank-to-categories` names them in its round procedure
+- The stem check runs across every bank, not only the one being grown
+
+---
+
 ### QUIZ-010 · Author System Design question bank (40+ questions)
 **Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 
@@ -13301,6 +13329,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
+| QUIZ-265 | Land the authoring-round scripts in a skill | E2 Tech Debt | P2 | No        |
 | QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
