@@ -9,7 +9,7 @@ every candidate starts at the entry tier and most never leave it, so excluding i
 puts the evidence base out of reach of almost everyone who plays. The standard is
 unchanged — entry-tier questions key `strong` or `moderate` claims like any other.
 - **Maturity:** L4
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-11
 
 ## Claims ledger
@@ -117,6 +117,19 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | agile-99 | Agile projects outperformed plan-driven ones on innovative software development, and plan-driven projects outperformed agile on routine development | moderate | The same 332-member survey as agile-80 | [119] | — |
 | agile-100 | Over six years and 1,969 practitioners at one large company, agile adoption grew more slowly than expected, no individual practice showed strong growth, and agile and non-agile practitioners agreed on the benefits and the problem areas | moderate | One company, self-declared agility; the ability to scale to large teams concerned all respondents | [126] | — |
 | agile-101 | The scientifically confirmed evidence for agile's benefits is far smaller than its adoption suggests | moderate | A 2024 SLR with no citations yet, consistent with [1] from 2008 | [127] | — |
+| agile-102 | Numerical anchors have a large effect on professionals' effort estimates, and neither lower numerical precision nor a low-credibility source reduces it | strong | Three experiments with 381 software professionals; even implausible anchors from low-credibility sources anchored | [129] | — |
+| agile-103 | A workshop raising awareness of judgement biases reduced the anchoring effect on professionals from a large effect to a medium one and cut estimate variance threefold, without removing it | moderate | 410 developers in company settings; the reduction was mainly on the high anchor | [130] | — |
+| agile-104 | Obsolete requirements shown alongside real ones trigger overestimation of roughly twice the percentage of obsolete requirements included | moderate | Six experiments, 461 students and practitioners, Bayesian analysis; the effect was smaller in the field than with students | [131] | — |
+| agile-105 | A biased first impression of effort is stronger than later information pointing the other way, and instructing the estimator to forget the first information strengthens its effect | moderate | Four experiments; the recency effect was noticeable but weaker | [132] | — |
+| agile-106 | The same professional estimating the same task on two occasions differs by a mean of 71 percent, with a correlation of 0.7 between the pairs | moderate | Seven experienced professionals, sixty tasks over three months, six estimated twice | [133] | — |
+| agile-107 | Expert judgement was more accurate than formal estimation models in ten of sixteen studies, most often when the model was not calibrated to the organisation, and combining judgement with a model matched the best single method | strong | Review of sixteen studies to 2007; the combination result rests on four of them | [134] | — |
+| agile-108 | Technically expert estimators are more optimistic than less technical ones, and narrow prediction intervals or fine-grained estimates do not indicate higher accuracy | moderate | A thesis analysing web-development project data and one experiment; the mechanism offered is bottom-up estimation leaving tasks out | [139] | — |
+| agile-109 | Practitioners agree that user stories, a story template and quality guidelines such as INVEST improve their productivity and the quality of their deliverables | moderate | 182 survey responses and 21 interviews; perceived effectiveness, and the authors note no prior scientific evidence of actual effectiveness | [135] | — |
+| agile-110 | A fall in user story quality is followed by more bugs within one to thirteen weeks, more rework and more delayed issues, with the lag depending on project length | moderate | Six agile open-source projects, automated quality scoring, time-lagged cross-correlation | [136] | — |
+| agile-111 | Urgency, sprint-goal alignment and business value are the top criteria teams use to pick stories into a sprint, and a model tuned to a team's own history produced plans with more value and less delay risk | moderate | One bank, 4,841 sprints; the improvement is against the team's own historical plans | [138] | — |
+| agile-112 | Retrospectives that inspect estimation statistics, such as the correlation between story points and actual effort and the consistency of relative estimates, improved teams' estimation capability | moderate | One organisation's experience over several retrospectives; no control | [140] | — |
+| agile-113 | The use of sprints relates positively to product quality and to on-time and on-budget completion, while early and frequent user feedback appears to lengthen time-to-market; stage-gate principles relate negatively to speed and cost | moderate | Survey of 181 software developers; exploratory, self-reported performance | [137] | — |
+| agile-114 | Scrum helps teams reach quality through collaboration, psychological safety, accountability and transparency plus iterative development and inspection, and fails to when the implementation is inconsistent, culture constrains it, the team is in tension, or end-users are inaccessible | moderate | 39 interviews and two case studies; qualitative, and project complexity aggravates every failure condition | [141] | — |
 
 ## Research log
 
@@ -126,7 +139,8 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | 2 | 2026-08-24 | L2 | 4 | 52 claims graded, 10 claims added, 33 sources added |
 | 3 | 2026-08-24 | L3 | 2 | 33 boundaries added, 3 claims added, 15 sources added |
 | 4 | 2026-08-24 | L4 | 0 | 12 question mappings recorded; 22 of 30 in-scope questions flagged |
-| 5 | 2026-09-11 | L4, deepening | 6 | 31 claims added: 15 folklore and 16 keyable, 19 sources added. QUIZ-253 |
+| 5 | 2026-09-11 | L4 | 6 | 31 claims added: 15 folklore and 16 keyable, 19 sources added. QUIZ-253 |
+| 6 | 2026-09-11 | L4 | 2 | 13 keyable claims added, 13 sources added. QUIZ-254, Estimation & Planning to 19 |
 
 ### Queries already run
 
@@ -151,6 +165,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `daily stand-up meeting perceived value versus problems empirical study software teams`
 - `sprint retrospective practitioner perceptions versus measured outcomes team reflexivity software`
 - `Kanban adoption misconceptions WIP limits challenges software teams empirical`
+- `software effort estimation anchoring expert judgment bias experiment professionals`
+- `sprint planning commitment reliability backlog refinement user story quality INVEST empirical`
 
 ## Open gaps
 
@@ -452,3 +468,16 @@ scope error and a passing validation. The same generalisation is outstanding for
 126. [Have Agile Techniques been the Silver Bullet for Software Development at Microsoft?](https://consensus.app/papers/details/33a026b5f4eb51f289f7de4d3ca096b4/?utm_source=claude_desktop) (Brendan Murphy et al., 2013, 84 citations, 2013 ACM / IEEE International Symposium on Empirical Software Engineering and Measurement, DOI: 10.1109/esem.2013.21)
 127. [Empirical Evidence on Benefits of Agile Methods: How Much We Really Know?](https://consensus.app/papers/details/2f7936e9316854e694ad1ece137cc4b8/?utm_source=claude_desktop) (Jussi Rytkönen et al., 2024, 0 citations, DOI: 10.1007/978-3-031-78386-9_21)
 128. [An Approach to Optimizing Kanban Board Workflow and Shortening the Project Management Plan](https://consensus.app/papers/details/338fc6bd282255c8be4234bb001b26cc/?utm_source=claude_desktop) (Nadja Damij et al., 2021, 16 citations, IEEE Transactions on Engineering Management, DOI: 10.1109/tem.2021.3120984)
+129. [Numerical anchors and their strong effects on software development effort estimates](https://consensus.app/papers/details/433d5e4f05125d1c8c381a7dc0661bd0/?utm_source=claude_desktop) (E. Løhre et al., 2016, 30 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2015.03.015)
+130. [An experimental evaluation of a de-biasing intervention for professional software developers](https://consensus.app/papers/details/e2ab18643e555dd0a23daed828c1c746/?utm_source=claude_desktop) (M. Shepperd et al., 2018, 28 citations, Proceedings of the 33rd Annual ACM Symposium on Applied Computing, DOI: 10.1145/3167132.3167293)
+131. [Is it possible to disregard obsolete requirements? a family of experiments in software effort estimation](https://consensus.app/papers/details/864f7c4f451756f89fcb69aac8a23368/?utm_source=claude_desktop) (Lucas Gren et al., 2021, 11 citations, Requirements Engineering, DOI: 10.1007/s00766-021-00351-7)
+132. [First impressions in software development effort estimation: Easy to create and difficult to neutralize](https://consensus.app/papers/details/1f696f1782c3565f97aed3d41f10fb84/?utm_source=claude_desktop) (M. Jørgensen et al., 2012, 6 citations, DOI: 10.1049/ic.2012.0028)
+133. [Inconsistency of expert judgment-based estimates of software development effort](https://consensus.app/papers/details/c44021db2ccc5be3afb922f0fa8d2b5b/?utm_source=claude_desktop) (Stein Grimstad et al., 2007, 78 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2007.03.001)
+134. [Forecasting of software development work effort: Evidence on expert judgement and formal models](https://consensus.app/papers/details/9d39c3797bbd5e4e82adbfee945b7c48/?utm_source=claude_desktop) (M. Jørgensen, 2007, 178 citations, International Journal of Forecasting, DOI: 10.1016/j.ijforecast.2007.05.008)
+135. [The Use and Effectiveness of User Stories in Practice](https://consensus.app/papers/details/0bc621fb67cb5fd3ba23585ce258268a/?utm_source=claude_desktop) (G. Lucassen et al., 2016, 186 citations, DOI: 10.1007/978-3-319-30282-9_14)
+136. [An Empirical Study of User Story Quality and Its Impact on Open Source Project Performance](https://consensus.app/papers/details/73d212083103534eacf700bc4025d462/?utm_source=claude_desktop) (E. Scott et al., 2021, 4 citations, DOI: 10.1007/978-3-030-65854-0_10)
+137. [Agile, Stage-Gate and their combination: Exploring how they relate to performance in software development](https://consensus.app/papers/details/aa1d4a7bcdf454818aea93e3a926142a/?utm_source=claude_desktop) (M. Bianchi et al., 2020, 128 citations, Journal of Business Research, DOI: 10.1016/j.jbusres.2018.05.003)
+138. [Context-Aware Automated Sprint Plan Generation for Agile Software Development](https://consensus.app/papers/details/62e104422b415987ac72fa9aa7a0b538/?utm_source=claude_desktop) (E. Kula et al., 2024, 4 citations, 2024 39th IEEE/ACM International Conference on Automated Software Engineering (ASE), DOI: 10.1145/3691620.3695540)
+139. [Expert Estimation of Web-development Effort : Individual Biases and Group Processes](https://consensus.app/papers/details/54b57def6f83554c82a0dea62655f43e/?utm_source=claude_desktop) (Kjetil Moløkken, 2002, 8 citations)
+140. [More effective sprint retrospective with statistical analysis](https://consensus.app/papers/details/eb30ae84ef285bd282f21a208f2c9160/?utm_source=claude_desktop) (Onur Erdoğan et al., 2018, 13 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.1933)
+141. [How Scrum adds value to achieving software quality?](https://consensus.app/papers/details/e39afafd1cfe563ebb79fa7120785227/?utm_source=claude_desktop) (A. Alami et al., 2022, 51 citations, Empirical Software Engineering, DOI: 10.1007/s10664-022-10208-4)

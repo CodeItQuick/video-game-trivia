@@ -12557,8 +12557,30 @@ beliefs with measurements already recorded against them.
 ---
 
 ### QUIZ-254 · Evidence for Estimation & Planning
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249
+
+**Shipped:** 2026-09-11. Two queries, thirteen sources, **13 keyable claims**, of
+which ten sit in Estimation & Planning. The line goes from **9 to 19**, past the
+gate and one short of the aim; the queries were still returning, and the ticket
+stopped at the aim's edge because the next results were repeats of anchoring.
+Three claims landed in other lines and are counted there: agile-112 in
+Retrospectives, agile-113 and -114 in Outcomes.
+
+**The evidence is deeper on bias than on method.** Anchoring is the best
+measured finding in the area: 381 professionals anchored on numbers that were
+imprecise and from low-credibility sources alike (agile-102), a bias workshop
+halved the effect without removing it (agile-103), obsolete requirements
+inflated estimates by twice their share (agile-104), and a first impression
+outlasted instructions to forget it (agile-105). The same expert estimating the
+same task twice differed by 71 percent (agile-106).
+
+**A claim that corrects a belief the bank does not yet test.** agile-107: expert
+judgement beat formal models in ten of sixteen studies, most often when the model
+was not calibrated. The folklore that a model beats a guess is not yet a row.
+
+**Measured claims-a-pass: 6.5 a query**, above the twelve-a-pass floor that
+triggers a re-slice.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13064,7 +13086,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | No        |
