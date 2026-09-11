@@ -70,18 +70,18 @@ const teamMemberQuestions = [
             'to close that loop, so that feedback on the increment can still reshape the backlog.'
     },
     {
-        setup: 'Two developers disagree about whether a story is finished.',
-        question: 'What should settle it?',
-        a: 'The reviewer\x27s seniority',
-        b: 'The acceptance criteria',
-        c: 'Definition of Done',
-        e: 'The sprint goal',
+        setup: 'Your team put up a Kanban board last week and expects it to run itself from here.',
+        question: 'What do adopters report?',
+        a: 'It runs itself',
+        b: 'Tooling gaps',
+        c: 'Training gaps',
+        e: 'Slower delivery',
         mmr: 250,
-        tags: ['Estimation & Planning', 'Fundamentals'],
-        explanation: 'The Definition of Done is the shared standard every increment must meet, agreed in advance precisely ' +
-            'so that this argument is settled before it happens rather than during it. Acceptance criteria are the closest ' +
-            'wrong answer and are genuinely different: they are written per story and say whether this story does what was ' +
-            'asked, while the Definition of Done applies to all work alike and says whether it is releasable.'
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Practitioners rate Kanban as easy to learn and useful, and the challenges they report are organisational ' +
+            'support and culture, implementation difficulty, lack of training and misunderstanding of key concepts. ' +
+            'The board is the easy part. What adopters struggle with is the ideas behind it, such as what a limit is ' +
+            'for.'
     },
     {
         setup: 'A manager asks why the team estimates in points rather than hours.',
@@ -126,19 +126,17 @@ const teamMemberQuestions = [
             'by design. One pushes for more value delivered, the other protects the way the team delivers it.'
     },
     {
-        setup: 'Management wants to set each team a velocity target and track it monthly.',
-        question: 'What happens to the estimates?',
-        a: 'They stay stable',
-        b: 'They get smaller',
-        c: 'They get larger',
-        e: 'They become hourly',
+        setup: 'Your company has grown to twelve teams and is choosing a framework to coordinate them.',
+        question: 'Which is most adopted?',
+        a: 'LeSS',
+        b: 'Nexus',
+        c: 'SAFe',
+        e: 'DAD',
         mmr: 250,
-        tags: ['Estimation & Planning', 'Measurement'],
-        explanation: 'Velocity is a forecasting aid derived from a team\'s own past work, and it is not comparable between ' +
-            'teams because the point scale is local to each one. Turned into a target it measures the thing the team ' +
-            'controls directly, which is how large it sizes the work, so the number rises without any more being ' +
-            'delivered. The research base does not speak to this directly; the mechanism is the well-known one for any ' +
-            'measure that becomes a goal.'
+        tags: ['Scaling & Transformation', 'Fundamentals'],
+        explanation: 'SAFe is the most widely adopted agile scaling framework. Adoption says nothing about fit: the comparison ' +
+            'evidence finds the choice among SAFe, LeSS, Scrum of Scrums, a custom method or none makes little ' +
+            'measurable difference to team effectiveness, and SAFe is demanding in effort and cost.'
     }
 ];
 

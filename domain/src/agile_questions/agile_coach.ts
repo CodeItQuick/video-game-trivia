@@ -41,32 +41,31 @@ const agileCoachQuestions = [
             'statement in eight offered any justification at all. Politeness is a symptom; the format is the lever.'
     },
     {
-        setup: 'A sponsor wants a fixed date and fixed scope for a twelve-month programme.',
-        question: 'What should you tell them?',
-        a: 'Promise convergence',
-        b: 'Add a buffer',
-        c: 'Fix one only',
-        e: 'Estimate in hours',
+        setup: 'Fourteen embedded-software organisations were asked which lean wastes hurt them most.',
+        question: 'Which ranked first?',
+        a: 'Extra features',
+        b: 'Waiting',
+        c: 'Task-switching',
+        e: 'Defects',
         mmr: 350,
-        tags: ['Estimation & Planning', 'Delivery'],
-        explanation: 'Fixing date and scope together leaves quality as the only variable that can move, and it is the one ' +
-            'nobody agreed to trade. The comfortable answer, that estimates narrow as delivery reveals more, is exactly ' +
-            'what this ledger records as contested: one line of evidence finds agile estimation accuracy does not improve ' +
-            'over time. Promising convergence is therefore a weaker position than it feels, which is why it is not the key.'
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Practitioners ranked task-switching as the most important waste and extra features as the least. Few of ' +
+            'the organisations had a definition of waste, and very few identified or eliminated it beyond local ' +
+            'project initiatives, so the ranking is what people feel, not what was measured.'
     },
     {
-        setup: 'A team says its blocker is that the members do not trust each other.',
-        question: 'What kind of problem is it?',
-        a: 'External blocker',
-        b: 'Technical blocker',
-        c: 'Behavioural pattern',
-        e: 'Tooling gap',
+        setup: 'A firm runs one team on routine maintenance work and another on a novel product, and wants both agile.',
+        question: 'Where does agile win?',
+        a: 'Both equally',
+        b: 'Routine work',
+        c: 'Novel work',
+        e: 'Neither one',
         mmr: 350,
-        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
-        explanation: 'An impediment is something outside the team that blocks it and can be cleared by someone with the ' +
-            'authority to clear it. Distrust is a pattern inside the team, and treating it as a ticket to be escalated is ' +
-            'how it hardens. It is worked on rather than removed, over time and by the team. This is a distinction of ' +
-            'definition rather than a research finding, and no claim in this ledger measures it.'
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Across 332 members of 34 software projects, agile projects performed better than plan-driven ones for ' +
+            'innovative development, and plan-driven projects performed better than agile for routine development. ' +
+            'Agile teams showed higher reflexivity and outcome interdependence, which helped effectiveness and cost ' +
+            'efficiency.'
     },
     {
         setup: 'One band on your cumulative flow diagram keeps widening while the others stay thin.',
@@ -96,32 +95,30 @@ const agileCoachQuestions = [
             'undifferentiated, not reversed. A claim of across-the-board improvement is not what the comparison found.'
     },
     {
-        setup: 'A colleague argues that a team lacking trust will still deliver if the process is followed.',
-        question: 'What sits at the base?',
-        a: 'Accountability',
-        b: 'Commitment',
-        c: 'Trust',
-        e: 'Conflict',
+        setup: 'A colleague argues that a team that follows the process will deliver whether or not people feel safe to speak up.',
+        question: 'What does safety predict?',
+        a: 'Only team morale',
+        b: 'Only staff turnover',
+        c: 'Learning and performance',
+        e: 'Only meeting attendance',
         mmr: 350,
         tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
-        explanation: 'The model stacks: absence of trust makes people avoid conflict, avoided conflict produces weak ' +
-            'commitment, weak commitment removes accountability, and without accountability results are ignored. Trust sits ' +
-            'at the base, so process discipline higher up cannot substitute for it. This is a widely used practitioner ' +
-            'framework rather than a measured finding, and this ledger records no claim that tests it.'
+        explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
+            'carrying the effect. The belief that it is safe to take interpersonal risks is what lets a team ask, ' +
+            'admit and correct, and that is where the performance comes from.'
     },
     {
-        setup: 'A team keeps pulling in stories nobody understands, then stalls mid-sprint.',
-        question: 'What is absent?',
-        a: 'Sprint goal',
-        b: 'Story owner',
-        c: 'Readiness criteria',
-        e: 'Risk register',
+        setup: 'The quality of your user stories has slipped for a month and nothing has broken yet.',
+        question: 'What comes next?',
+        a: 'Nothing at all',
+        b: 'Faster delivery soon',
+        c: 'More bugs later',
+        e: 'Fewer stories written',
         mmr: 350,
         tags: ['Estimation & Planning', 'Requirements'],
-        explanation: 'A Definition of Ready gates what may be pulled into a sprint at all, so an item nobody understands ' +
-            'does not get committed to in the first place. The Definition of Done is the closest wrong answer and sits at ' +
-            'the other end: it decides when work may leave, not when it may enter. Whether a Definition of Ready changes ' +
-            'delivery outcomes is a named gap here, so the reasoning is mechanical rather than evidential.'
+        explanation: 'In six agile open-source projects, a fall in user story quality was followed by more bugs within one to ' +
+            'thirteen weeks, more rework, and more delayed issues, with the lag depending on the project\'s length. ' +
+            'The story is the leading indicator and the bug count is the lagging one.'
     },
     {
         setup: 'You need to order sixty roadmap items nobody has analysed, and points would take days.',

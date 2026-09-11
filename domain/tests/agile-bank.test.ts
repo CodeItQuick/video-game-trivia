@@ -62,8 +62,9 @@ describe('the agile bank', () => {
 describe('the floor under each agile category', () => {
     // Ratcheted by each step of E21 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-251 filed it at 3, which was
-    // the whole of Retrospectives & Improvement after the retag.
-    const QUESTIONS_PER_CATEGORY = 3;
+    // the whole of Retrospectives & Improvement after the retag. QUIZ-258 raised
+    // it to 4 by rewriting the thirteen uncited questions in place.
+    const QUESTIONS_PER_CATEGORY = 4;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

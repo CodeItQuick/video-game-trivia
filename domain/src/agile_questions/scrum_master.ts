@@ -28,18 +28,18 @@ const scrumMasterQuestions = [
             'over-optimism among inexperienced estimators, so who is in the room changes what it buys.'
     },
     {
-        setup: 'Your cycle time looks healthy but customers still wait weeks.',
-        question: 'Which metric exposes the wait?',
-        a: 'Cycle time',
-        b: 'Throughput',
-        c: 'Lead time',
-        e: 'Takt time',
+        setup: 'Half your team says the daily stand-up is a waste, and the other half finds it useful.',
+        question: 'What drives the negative half?',
+        a: 'Early timing',
+        b: 'Small attendance',
+        c: 'Manager reporting',
+        e: 'Standing up',
         mmr: 300,
-        tags: ['Flow & Work-in-Progress', 'Measurement'],
-        explanation: 'Cycle time starts when work begins. Lead time starts when the customer asks, so it includes the ' +
-            'queue the request sat in before anyone picked it up, which is where the missing weeks are. A team optimising ' +
-            'cycle time can look faster while the customer experience gets worse, because the wait moved rather than ' +
-            'disappeared. Both are worth tracking; only one answers what the customer felt.'
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Across 60 interviews and 79 observed stand-ups, the factors behind a positive attitude were information ' +
+            'sharing and the chance to discuss and solve problems. The factors behind a negative one were status ' +
+            'reporting to the manager, and meetings held too often and for too long. The fix is in what the meeting is ' +
+            'for, not its length alone.'
     },
     {
         setup: 'Your team is joining a SAFe release train and asks what it will cost them.',
@@ -56,18 +56,18 @@ const scrumMasterQuestions = [
             'or specific to SAFe is untested. The retrospective, the estimates and the backlog all survive.'
     },
     {
-        setup: 'Your burndown is flat for eight days then drops vertically on the last.',
-        question: 'What does that shape say?',
-        a: 'Work went quickly',
-        b: 'Estimates ran low',
-        c: 'Nothing finished early',
-        e: 'Scope was cut',
+        setup: 'A new manager asks which numbers agile teams actually run on, as opposed to the ones in the books.',
+        question: 'Which metrics matter most?',
+        a: 'Lines of code',
+        b: 'Test coverage',
+        c: 'Velocity and estimates',
+        e: 'Defect counts',
         mmr: 300,
         tags: ['Estimation & Planning', 'Measurement'],
-        explanation: 'A burndown falls when work reaches done, so a flat line means everything was in progress and nothing ' +
-            'was finished. That is a different diagnosis from being blocked: the team may have been busy the whole time. ' +
-            'It is the shape a sprint makes when items are large or worked in parallel. What a burndown predicts about ' +
-            'delivery is a named gap in this area\'s evidence base, so read it as a description rather than a forecast.'
+        explanation: 'A review of thirty industrial studies found velocity and effort estimates to be the most influential ' +
+            'metrics agile teams use, and that the reasons for measuring resemble traditional development: sprint ' +
+            'planning, progress tracking, quality and process problems. Teams also invent many custom metrics of their ' +
+            'own.'
     },
     {
         setup: 'A support team asks whether switching to Kanban will make them more agile.',
@@ -98,46 +98,44 @@ const scrumMasterQuestions = [
             'next session by checking what happened to them.'
     },
     {
-        setup: 'A story reads: as a user, I want the system to be faster.',
-        question: 'What is missing from it?',
-        a: 'A story point',
-        b: 'A sprint label',
-        c: 'A testable criterion',
-        e: 'A due date',
+        setup: 'A developer asks whether the story template and the INVEST checklist are worth the ceremony.',
+        question: 'What do users of INVEST report?',
+        a: 'They slow teams',
+        b: 'No measured effect',
+        c: 'Better work and output',
+        e: 'Only for juniors',
         mmr: 300,
         tags: ['Estimation & Planning', 'Requirements'],
-        explanation: 'There is no concrete user, no real goal and nothing that would let anyone agree it was finished. ' +
-            '"Faster" is not a criterion: faster than what, measured how, by how much. Points, labels and dates can all be ' +
-            'added to this story without making it any more buildable, which is why they are the tempting answers. What ' +
-            'story quality does to delivery outcomes is a named gap in this ledger, so treat this as craft rather than finding.'
+        explanation: 'In a survey of 182 practitioners with 21 follow-up interviews, respondents agreed that user stories, a ' +
+            'story template and quality guidelines such as INVEST improve their productivity and the quality of their ' +
+            'deliverables. That is perceived effectiveness. The authors note there was no scientific evidence of ' +
+            'actual effectiveness at the time.'
     },
     {
-        setup: 'Sprint planning overruns every time because the items are unclear.',
-        question: 'What is under-invested?',
-        a: 'Planning length',
-        b: 'Team size',
-        c: 'Backlog refinement',
-        e: 'Estimation training',
+        setup: 'Sprint planning at a bank was studied across nearly five thousand sprints.',
+        question: 'What did teams prioritise on?',
+        a: 'Story point size',
+        b: 'Developer preference',
+        c: 'Urgency and value',
+        e: 'Age of ticket',
         mmr: 300,
         tags: ['Estimation & Planning', 'Requirements'],
-        explanation: 'Planning is where unclear items surface, not where they should be resolved. Refinement is the ' +
-            'ongoing work of clarifying, sizing and ordering items before planning needs them, and a team without it ' +
-            'discovers every question at the worst moment. Making planning longer treats the symptom and guarantees the ' +
-            'meeting stays painful. What refinement effort is worth in outcomes is another named gap here.'
+        explanation: 'Across 4,841 sprints, urgency, alignment with the sprint goal and business value were the top criteria ' +
+            'teams used to pick stories in, shaped by resource availability and client type. A model tuned to each ' +
+            'team\'s own history produced plans with more value and less delay risk than the team\'s historical plans.'
     },
     {
-        setup: 'A colleague says the Agile Manifesto is four rules about tools and documentation.',
-        question: 'What does it actually value?',
-        a: 'Tools over people',
-        b: 'Documents over software',
-        c: 'People over process',
-        e: 'Plans over change',
+        setup: 'A colleague claims every agile practice in the literature has only good effects on project success.',
+        question: 'What do the reviews find?',
+        a: 'Only good effects',
+        b: 'No measured effects',
+        c: 'Mixed effects',
+        e: 'Only bad effects',
         mmr: 300,
         tags: ['Outcomes & Method Effect', 'Fundamentals'],
-        explanation: 'The four values are individuals and interactions over processes and tools, working software over ' +
-            'comprehensive documentation, customer collaboration over contract negotiation, and responding to change over ' +
-            'following a plan. Every wrong answer here is one of them reversed. The document values the right-hand items ' +
-            'too and says so explicitly; it claims the left-hand ones are worth more when the two conflict.'
+        explanation: 'Two literature reviews of twelve commonly reported agile practices against six conditions for project ' +
+            'success found that most practices have both positive and negative reported effects, and only a few have a ' +
+            'solely positive one. A practice is adopted for its intended effect and brings the others with it.'
     }
 ];
 

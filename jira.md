@@ -12725,8 +12725,33 @@ the whole ledger against the gate.
 ---
 
 ### QUIZ-258 · Map the agile ledger to the bank
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-252, QUIZ-257
+
+**Shipped:** 2026-09-11. **Uncovered keyable claims fell from 85 to 72**, thirteen
+against a criterion of twelve. Every one of the forty questions now keys a
+claim. The stale validator note is corrected. Citations regenerated at 2,032
+with 40 agile questions cited, 0 entries removed. Domain 398 and server 319
+passing. The floor guard is ratcheted to 4.
+
+**Thirteen questions keyed nothing, and twelve were definitional**, which no
+mapping can fix. They were rewritten in place onto uncovered claims, each in
+its own index so no reference moved, and four were aimed at empty cells:
+`team_member.ts#6` to Flow (agile-86), `#10` to Scaling (agile-53),
+`scrum_master.ts#3` to Teams (agile-93) and `enterprise_coach.ts#5` to
+Retrospectives (agile-115). `enterprise_coach.ts#8` on velocity ranking was
+right as it stood and now keys agile-74, with its explanation naming the
+measurement.
+
+**The grid after:** Estimation 1/4/2/1, Retrospectives 1/1/2/1, Flow 1/1/2/0,
+Scaling 1/1/1/6, Teams 4/1/1/1, Outcomes 2/2/2/1. **One empty cell of 24**,
+down from five: Flow in `enterprise_coach`. Floor 4.
+
+**QUIZ-247 fired on the first draft.** "What do practitioners report?" was
+already a system design stem, and the regenerated citations file dropped that
+bank's entry for it. The dry-run diff caught it: 17 lines removed. The stem is
+now "What do users of INVEST report?" and every new stem was checked against
+all fourteen banks. This is the check the rounds must keep running.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13146,7 +13171,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | No        |

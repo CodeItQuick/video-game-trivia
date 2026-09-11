@@ -58,18 +58,18 @@ const enterpriseCoachQuestions = [
             'direction. Nothing here supports the plain claim that feature teams outperform component teams.'
     },
     {
-        setup: 'Teams ship everything asked of them and nobody can say whether it helped.',
-        question: 'What is missing from the goals?',
-        a: 'More detail',
-        b: 'Earlier deadlines',
-        c: 'Measurable outcomes',
-        e: 'Tighter scope',
+        setup: 'A year after a successful improvement programme, half the gains have quietly reverted.',
+        question: 'What is the root cause?',
+        a: 'A missing culture',
+        b: 'Wrong tools',
+        c: 'Leaders withdrew',
+        e: 'Staff turnover',
         mmr: 400,
-        tags: ['Outcomes & Method Effect', 'Measurement'],
-        explanation: 'Output was tracked and outcome was not, so nobody can tell a useful quarter from a busy one. ' +
-            'Objectives give direction and key results make success checkable, which is the standard answer and, in this ' +
-            'evidence base, an uncited one: whether goal frameworks change delivery outcomes is a named gap here. Treat it ' +
-            'as a reasonable practice rather than a demonstrated one.'
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'A longitudinal study of 204 improvement projects found about half backslide within a year and a third ' +
+            'within two. The root cause is that sustaining improvement involves every level of the organisation, and ' +
+            'leaders stop engaging. The myth the data debunks is that a continuous-improvement culture emerges among ' +
+            'staff on its own.'
     },
     {
         setup: 'An org wants to scale but resists adding roles and layers, and asks LeSS or SAFe.',
@@ -109,9 +109,9 @@ const enterpriseCoachQuestions = [
         mmr: 400,
         tags: ['Estimation & Planning', 'Measurement'],
         explanation: 'A point is defined by the team that estimated it, so two teams\' velocities are numbers on different ' +
-            'scales and ranking them compares nothing. The further claim, that a targeted velocity inflates, follows the ' +
-            'well-known pattern for any measure turned into a goal, and this evidence base does not measure it. That is a ' +
-            'named gap: fourteen queries have established nothing about what velocity predicts.'
+            'scales and ranking them compares nothing. The measurement behind that: when twenty professionals completed ' +
+            'the same five tasks, relative effort was far from developer-independent, especially for the least productive, ' +
+            'so there is no common scale to normalise to.'
     },
     {
         setup: 'A programme demands the full year planned upfront because the process must be predictable.',

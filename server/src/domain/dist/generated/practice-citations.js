@@ -6898,6 +6898,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What comes next?": [
+        {
+            "area": "agile",
+            "claimId": "agile-110",
+            "claim": "A fall in user story quality is followed by more bugs within one to thirteen weeks, more rework and more delayed issues, with the lag depending on project length",
+            "grade": "moderate",
+            "boundary": "Six agile open-source projects, automated quality scoring, time-lagged cross-correlation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "An Empirical Study of User Story Quality and Its Impact on Open Source Project Performance",
+                    "url": "https://consensus.app/papers/details/73d212083103534eacf700bc4025d462/?utm_source=claude_desktop",
+                    "authors": "E. Scott et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What comes out on top?": [
         {
             "area": "devops",
@@ -8442,6 +8461,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/35749381f0835197bff71d256a6335cb/?utm_source=claude_desktop",
                     "authors": "Yingying Wang et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did teams prioritise on?": [
+        {
+            "area": "agile",
+            "claimId": "agile-111",
+            "claim": "Urgency, sprint-goal alignment and business value are the top criteria teams use to pick stories into a sprint, and a model tuned to a team's own history produced plans with more value and less delay risk",
+            "grade": "moderate",
+            "boundary": "One bank, 4,841 sprints; the improvement is against the team's own historical plans",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "Context-Aware Automated Sprint Plan Generation for Agile Software Development",
+                    "url": "https://consensus.app/papers/details/62e104422b415987ac72fa9aa7a0b538/?utm_source=claude_desktop",
+                    "authors": "E. Kula et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -10537,6 +10575,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do adopters report?": [
+        {
+            "area": "agile",
+            "claimId": "agile-86",
+            "claim": "Kanban practitioners perceive it as easy to learn and useful, and the challenges they report are organisational support and culture, implementation difficulty, lack of training and misunderstanding of key concepts",
+            "grade": "moderate",
+            "boundary": "146 responses from a LeanKanban community survey, self-selected and experienced",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Insights into the Perceived Benefits of Kanban in Software Companies: Practitioners' Views",
+                    "url": "https://consensus.app/papers/details/306bc110e46d5978ad0cdc600af00fc0/?utm_source=claude_desktop",
+                    "authors": "M. Ahmad et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What do adoption surveys show?": [
         {
             "area": "agile",
@@ -11440,6 +11497,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What do the reviews find?": [
+        {
+            "area": "agile",
+            "claimId": "agile-137",
+            "claim": "Most commonly reported agile practices have both positive and negative reported effects on the conditions for project success, and only a few have a solely positive effect",
+            "grade": "moderate",
+            "boundary": "Two literature reviews; twelve practices against six success conditions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Agile Practices and Impacts on Project Success",
+                    "url": "https://consensus.app/papers/details/77df34aecdd0506ab13d54fb44821072/?utm_source=claude_desktop",
+                    "authors": "Rebecca Sandstø et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What do the smells measurably cost?": [
         {
             "area": "software_testing",
@@ -12079,6 +12155,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/25e2846417d65857b2b8c8d5a04d008e/?utm_source=claude_desktop",
                     "authors": "Goran Petrović et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What do users of INVEST report?": [
+        {
+            "area": "agile",
+            "claimId": "agile-109",
+            "claim": "Practitioners agree that user stories, a story template and quality guidelines such as INVEST improve their productivity and the quality of their deliverables",
+            "grade": "moderate",
+            "boundary": "182 survey responses and 21 interviews; perceived effectiveness, and the authors note no prior scientific evidence of actual effectiveness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "The Use and Effectiveness of User Stories in Practice",
+                    "url": "https://consensus.app/papers/details/0bc621fb67cb5fd3ba23585ce258268a/?utm_source=claude_desktop",
+                    "authors": "G. Lucassen et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -13971,6 +14066,32 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
                     "authors": "M. Laanti et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What does safety predict?": [
+        {
+            "area": "agile",
+            "claimId": "agile-70",
+            "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
+            "grade": "strong",
+            "boundary": "The foundational study [107] plus a meta-analysis over 136 samples and ~22,000 individuals [108]. General to work teams, not software-specific — the software-specific extensions are agile-67 and agile-69. Moved from `devops-19` on 2026-09-10 by QUIZ-232 under ADR 0003",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Psychological Safety and Learning Behavior in Work Teams",
+                    "url": "https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop",
+                    "authors": "A. Edmondson",
+                    "year": 1999
+                },
+                {
+                    "n": 108,
+                    "title": "Psychological Safety: A Meta‐Analytic Review and Extension",
+                    "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
+                    "authors": "J. Nightingale et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -21042,6 +21163,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "What drives the negative half?": [
+        {
+            "area": "agile",
+            "claimId": "agile-93",
+            "claim": "Attitudes to the daily stand-up are driven positively by information sharing and problem solving, and negatively by status reporting to a manager and by meetings that are too frequent or too long",
+            "grade": "moderate",
+            "boundary": "Grounded theory from 60 interviews and 79 observed meetings across 12 teams in four countries",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 115,
+                    "title": "The daily stand-up meeting: A grounded theory study",
+                    "url": "https://consensus.app/papers/details/ba175010b57a56a19a94539432b8ce41/?utm_source=claude_desktop",
+                    "authors": "V. Stray et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What drives the size of that job?": [
         {
             "area": "observability",
@@ -28081,6 +28221,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/8db817d8f95e576a9e4010dbcc153163/",
                     "authors": "Kabinna et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What is the root cause?": [
+        {
+            "area": "agile",
+            "claimId": "agile-115",
+            "claim": "About half of successful process-improvement projects backslide within a year and a third within two, and the root cause is leaders withdrawing support rather than a missing culture",
+            "grade": "moderate",
+            "boundary": "Longitudinal study of 204 improvement projects across Lean, Six Sigma and agile; a working paper, not software-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Making Process Improvements Stick",
+                    "url": "https://consensus.app/papers/details/beda38d6f69b525a8e3b8a9227045616/?utm_source=claude_desktop",
+                    "authors": "M. Holweg et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -38193,6 +38352,25 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Where does agile win?": [
+        {
+            "area": "agile",
+            "claimId": "agile-99",
+            "claim": "Agile projects outperformed plan-driven ones on innovative software development, and plan-driven projects outperformed agile on routine development",
+            "grade": "moderate",
+            "boundary": "The same 332-member survey as agile-80",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "Do Reflexive Software Development Teams Perform Better?",
+                    "url": "https://consensus.app/papers/details/02725472b45753de81f9eb2fca0feb4c/?utm_source=claude_desktop",
+                    "authors": "Adarsh Kumar Kakar",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "Where does coupling reappear?": [
         {
             "area": "system_design",
@@ -40692,6 +40870,39 @@ exports.citationsByStem = {
             ]
         }
     ],
+    "Which is most adopted?": [
+        {
+            "area": "agile",
+            "claimId": "agile-53",
+            "claim": "SAFe is the most widely adopted agile scaling framework",
+            "grade": "strong",
+            "boundary": "Prevalence among organisations that adopted a named framework at all; [89] finds many organisations use custom approaches or no scaling framework",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 85,
+                    "title": "Evolution of the Agile Scaling Frameworks",
+                    "url": "https://consensus.app/papers/details/fcb0d174062d54a981e60b0e719bf430/?utm_source=claude_desktop",
+                    "authors": "Ömer Uludağ et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which is most neglected?": [
         {
             "area": "devops",
@@ -41292,6 +41503,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/579d4859d36957b991bf50edc5903cd2/?utm_source=claude_desktop",
                     "authors": "Yiqun Chen et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "Which metrics matter most?": [
+        {
+            "area": "agile",
+            "claimId": "agile-77",
+            "claim": "Velocity and effort estimates are the most influential metrics agile teams use in industrial studies, and metric use in agile teams resembles traditional development: sprint planning, progress tracking, quality and process problems",
+            "grade": "strong",
+            "boundary": "SLR of 30 primary studies to 2015; custom metrics beyond the agile literature were common",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "Using metrics in Agile and Lean Software Development - A systematic literature review of industrial studies",
+                    "url": "https://consensus.app/papers/details/2c952f0d3b2f5ca3abb02317298fd6c2/?utm_source=claude_desktop",
+                    "authors": "Eetu Kupiainen et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -42341,6 +42571,25 @@ exports.citationsByStem = {
                     "url": "https://consensus.app/papers/details/49552968ef9e5839bebddbef9a4111fd/",
                     "authors": "Gu et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "Which ranked first?": [
+        {
+            "area": "agile",
+            "claimId": "agile-124",
+            "claim": "Practitioners rank task-switching as the most important waste and extra features as the least, and very few organisations identify or eliminate waste beyond local project initiatives",
+            "grade": "moderate",
+            "boundary": "23 practitioners in 14 embedded-software organisations, interviews",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 147,
+                    "title": "An exploratory study of waste in software development organizations using agile or lean approaches: A multiple case study at 14 organizations",
+                    "url": "https://consensus.app/papers/details/44963de0df3a5819b21138330e3f2d28/?utm_source=claude_desktop",
+                    "authors": "H. Alahyari et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -44406,6 +44655,25 @@ exports.citationsByStem = {
                     "title": "Detecting the Locations and Predicting the Maintenance Costs of Compound Architectural Debts",
                     "url": "https://consensus.app/papers/details/7a20b7e5f0cd507191f1f2aeac2dd2c1/?utm_source=claude_desktop",
                     "authors": "Lu Xiao et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Why does the ranking not work?": [
+        {
+            "area": "agile",
+            "claimId": "agile-74",
+            "claim": "In an experiment with 102 professional developers, relative estimates in story points were less accurate and took longer to produce than absolute estimates in hours, and relative effort was far from developer-independent",
+            "grade": "moderate",
+            "boundary": "Two experiments, five programming tasks in the second; extensive prior story-point experience did not change the result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Relative estimates of software development effort: Are they more accurate or less time-consuming to produce than absolute estimates, and to what extent are they person-independent?",
+                    "url": "https://consensus.app/papers/details/e0b5dbfce82f54b69f5e76b72d81eb3c/?utm_source=claude_desktop",
+                    "authors": "M. Jørgensen et al.",
                     "year": 2021
                 }
             ]
