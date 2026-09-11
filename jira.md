@@ -12507,8 +12507,37 @@ the supply is there.
 ---
 
 ### QUIZ-253 · Harvest the folklore the agile distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249
+
+**Shipped:** 2026-09-11. Six queries, nineteen sources, **31 claims: 15 folklore
+and 16 keyable.** The ledger goes from 1 folklore row to 16, at least two in
+every line, and `validate-ledger.mjs` passes.
+
+| Line | Folklore rows added | Keyable claims after |
+|---|---|---|
+| Estimation & Planning | agile-71, -73, -75, -76 | 9 |
+| Retrospectives & Improvement | agile-78, -79, -83 | 10 |
+| Flow & Work-in-Progress | agile-84, -85 | 10 |
+| Scaling & Transformation | agile-89, -90 | 15 |
+| Teams, Autonomy & Safety | agile-92, -96 | 18 |
+| Outcomes & Method Effect | agile-97, -98 | 13 |
+
+**The best material is in estimation, where the belief is the method's stated
+rationale.** agile-73 and -74: in an experiment with 102 professionals, relative
+estimates in story points were less accurate and slower to produce than hours,
+and far from developer-independent. agile-71 and -72: story points correlate
+strongly with development time in 7 percent of 37 open-source projects. Both
+contradict the reason teams adopt points.
+
+**Querying the disconnect worked, as the skill says.** Each folklore query
+returned both the belief and its correction, so the pass ran at about five
+claims a query.
+
+**A measurement note that binds QUIZ-254 to QUIZ-257.** `claim-budget.mjs`
+counts a claim toward a line only through the questions that key it, so before
+the rounds it reports keyed claims and not keyable ones. The per-line counts
+above are by hand against the ledger. The rounds will make the script agree.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13034,7 +13063,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | No        |

@@ -9,8 +9,8 @@ every candidate starts at the entry tier and most never leave it, so excluding i
 puts the evidence base out of reach of almost everyone who plays. The standard is
 unchanged — entry-tier questions key `strong` or `moderate` claims like any other.
 - **Maturity:** L4
-- **Passes:** 4
-- **Last researched:** 2026-08-24
+- **Passes:** 5
+- **Last researched:** 2026-09-11
 
 ## Claims ledger
 
@@ -86,6 +86,37 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | agile-68 | Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does | moderate | One well-designed industry study (N=217, 38 teams, 5 organisations) reporting norm clarity as a 30% and 71% stronger predictor [105]; no contradiction returned, but not replicated either. Moved from `devops-15` on 2026-09-10 by QUIZ-232 under ADR 0003 | [105] | — |
 | agile-69 | Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues | moderate | One large mixed-methods study, 20 interviews plus N=423 survey [106]. Moved from `devops-16` on 2026-09-10 by QUIZ-232 under ADR 0003 | [106] | — |
 | agile-70 | Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect | strong | The foundational study [107] plus a meta-analysis over 136 samples and ~22,000 individuals [108]. General to work teams, not software-specific — the software-specific extensions are agile-67 and agile-69. Moved from `devops-19` on 2026-09-10 by QUIZ-232 under ADR 0003 | [107], [108] | — |
+| agile-71 | Story points reliably track how long a user story takes to develop | folklore | The working assumption behind velocity-based forecasting. [110] measures it across 37,440 stories in 37 open-source projects and finds a strong correlation in 7% of them | [110] | — |
+| agile-72 | Human-estimated story points correlate strongly with development time in only 7% of projects, moderately in 58% and weakly in 35%, and the estimator misestimates in 78% of cases | moderate | Open-source projects only, with development time approximated where it was not recorded; no industrial replication returned | [110] | — |
+| agile-73 | Relative estimates in story points are more accurate and faster to produce than absolute estimates in hours | folklore | The stated rationale for story points. [111] tests it directly with 102 professionals and finds the opposite on both counts | [111] | — |
+| agile-74 | In an experiment with 102 professional developers, relative estimates in story points were less accurate and took longer to produce than absolute estimates in hours, and relative effort was far from developer-independent | moderate | Two experiments, five programming tasks in the second; extensive prior story-point experience did not change the result | [111] | — |
+| agile-75 | Estimates get more accurate over time because short iterations give fast feedback | folklore | [25] records this as the agile community's belief and finds no improvement over time on a large project. agile-20 carries the measured side as `contested` | [25] | — |
+| agile-76 | Velocity can be compared between teams once their point scales are normalised | folklore | [113] proposes exactly that. [114] argues velocity is a relative measure meaningful only to the team using it, and [111] finds relative effort is developer-dependent, which removes the common scale a comparison needs | [111], [113], [114] | — |
+| agile-77 | Velocity and effort estimates are the most influential metrics agile teams use in industrial studies, and metric use in agile teams resembles traditional development: sprint planning, progress tracking, quality and process problems | strong | SLR of 30 primary studies to 2015; custom metrics beyond the agile literature were common | [112] | — |
+| agile-78 | Holding a retrospective every sprint makes a team reflective | folklore | [29] finds teams may not reach the deeper levels of reflection by performing the meeting; agile-25 carries that finding | [29] | — |
+| agile-79 | More team reflection is always better for team performance | folklore | [119] and [120] both find the benefit conditional: on outcome interdependence in software teams, and on team size and tenure across work teams | [119], [120] | — |
+| agile-80 | Team reflexivity raised team effectiveness only where outcome interdependence was high, and at low interdependence more reflexivity reduced effectiveness; the reverse pattern held for efficiency | moderate | 332 members of 34 software projects, one survey; agile teams showed higher interdependence and reflexivity than plan-driven ones | [119] | — |
+| agile-81 | Team reflexivity improves team performance, the size of the benefit depends on team size and team tenure, and leaders who support participation raise reflexivity through psychological safety | strong | Meta-analysis across work teams generally, not software-specific | [120] | — |
+| agile-82 | Retrospectives raise team reflexivity and information elaboration; elaboration reduces the conflict that subgroups cause, while the added reflexivity makes the subgroup effect on conflict and satisfaction worse | moderate | One survey of agile teams; the reflexivity effect was unexpected by the authors | [121] | — |
+| agile-83 | Retrospectives reduce conflict inside a team | folklore | [121] finds the reflexivity they raise exacerbates subgroup conflict, and only the information sharing they prompt attenuates it | [121] | — |
+| agile-84 | Lowering the WIP limit on its own raises a team's throughput | folklore | [36] finds WIP correlates with productivity across 8,000 work items, against the claim; agile-32 carries the finding | [36] | — |
+| agile-85 | Kanban needs no training because it is only a board and a limit | folklore | Practitioners rate it easy to learn [122], and the most-reported adoption challenges in both surveys and the SLR are lack of training and misunderstanding of key concepts [122], [123] | [122], [123] | — |
+| agile-86 | Kanban practitioners perceive it as easy to learn and useful, and the challenges they report are organisational support and culture, implementation difficulty, lack of training and misunderstanding of key concepts | moderate | 146 responses from a LeanKanban community survey, self-selected and experienced | [122] | — |
+| agile-87 | Nearly all reported method transitions run from Scrum to Kanban or to a hybrid, and the stated reasons are problems experienced with Scrum | moderate | SLR of 38 studies; nearly all hybrid teams use flow rather than sprints | [124] | — |
+| agile-88 | A sustainable workflow on a Kanban board depends on the relationship between replenishment rate, resource capacity and WIP limits, not on the WIP limit alone | moderate | Simulation scenarios, not a field measurement | [128] | — |
+| agile-89 | Adopting a named scaling framework improves team effectiveness | folklore | agile-63 measures it across SAFe, LeSS, Scrum of Scrums, custom and none, and finds differences too small to matter | [89] | — |
+| agile-90 | Agile scales by adding teams that each run the same team-level method | folklore | [125] problematises this linear composition with a longitudinal case in which agile and plan-driven practices were mutually enabling | [125] | — |
+| agile-91 | In a longitudinal large-scale case, agile and plan-driven practices were mutually enabling rather than exclusive, self-managing and hierarchical teams coexisted, and the method did not scale by linear composition | moderate | One case study yielding nine propositions, not measured effects | [125] | — |
+| agile-92 | Every developer values the daily stand-up | folklore | [116] surveys 221 developers and finds the average neutral and the majority polarised, with seniors and members of large teams most negative | [116] | — |
+| agile-93 | Attitudes to the daily stand-up are driven positively by information sharing and problem solving, and negatively by status reporting to a manager and by meetings that are too frequent or too long | moderate | Grounded theory from 60 interviews and 79 observed meetings across 12 teams in four countries | [115] | — |
+| agile-94 | Daily stand-ups relate positively to psychological safety, and through it to work satisfaction and perceived team performance | moderate | A two-wave survey of 318 agile employees and a student intervention of 58 against 50; the outcomes are perceptions | [117] | — |
+| agile-95 | A mismatch between the agile practices a team enacts and the ones a developer needs lowers well-being in either direction, and frequent team feedback seeking amplifies the harm | moderate | 149 developers and 1,510 daily observations; well-being only, not performance | [118] | — |
+| agile-96 | Distributed teams cannot run Scrum effectively | folklore | agile-16 finds distributed Scrum has no impact on project success in either direction | [19] | — |
+| agile-97 | Agile's measured benefits are largest in software development | folklore | [88] finds effect sizes stronger outside software, in manufacturing, health care and logistics | [88] | — |
+| agile-98 | Agile outperforms plan-driven development on every kind of project | folklore | [119] finds plan-driven methods performed better for routine development, and agile-65 finds agile leads on two of five success dimensions | [90], [119] | — |
+| agile-99 | Agile projects outperformed plan-driven ones on innovative software development, and plan-driven projects outperformed agile on routine development | moderate | The same 332-member survey as agile-80 | [119] | — |
+| agile-100 | Over six years and 1,969 practitioners at one large company, agile adoption grew more slowly than expected, no individual practice showed strong growth, and agile and non-agile practitioners agreed on the benefits and the problem areas | moderate | One company, self-declared agility; the ability to scale to large teams concerned all respondents | [126] | — |
+| agile-101 | The scientifically confirmed evidence for agile's benefits is far smaller than its adoption suggests | moderate | A 2024 SLR with no citations yet, consistent with [1] from 2008 | [127] | — |
 
 ## Research log
 
@@ -95,6 +126,7 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | 2 | 2026-08-24 | L2 | 4 | 52 claims graded, 10 claims added, 33 sources added |
 | 3 | 2026-08-24 | L3 | 2 | 33 boundaries added, 3 claims added, 15 sources added |
 | 4 | 2026-08-24 | L4 | 0 | 12 question mappings recorded; 22 of 30 in-scope questions flagged |
+| 5 | 2026-09-11 | L4, deepening | 6 | 31 claims added: 15 folklore and 16 keyable, 19 sources added. QUIZ-253 |
 
 ### Queries already run
 
@@ -113,6 +145,12 @@ Verbatim, so a later pass can target what these did not reach.
 - `SAFe Scaled Agile Framework adoption reported outcomes benefits evaluation`
 - `agile method effectiveness moderating factors project size complexity criticality context`
 - `agile practices distributed versus colocated teams size boundary conditions effectiveness`
+- `story points converted to hours estimation misconception agile teams empirical`
+- `agile practitioners beliefs versus empirical evidence misconceptions software development`
+- `velocity metric comparison between agile teams misuse productivity measure`
+- `daily stand-up meeting perceived value versus problems empirical study software teams`
+- `sprint retrospective practitioner perceptions versus measured outcomes team reflexivity software`
+- `Kanban adoption misconceptions WIP limits challenges software teams empirical`
 
 ## Open gaps
 
@@ -240,24 +278,19 @@ and entirely absent from the bank:
 - **agile-37, agile-38 and agile-39**, the transformation cluster, all `strong`, and the whole of
   `enterprise_coach.ts` is the tier that should be testing them.
 
-### Folklore remains the binding constraint on authoring
+### Folklore was the binding constraint on authoring, and QUIZ-253 paid it
 
-agile-55 is still the only `folklore` claim in sixty-five, and the rubric asks for at least one
-graded folklore distractor per authored question. Step 6 cannot proceed at any scale until that
-column grows. Four candidates now have a measurement standing against them and need only a
-confirming query:
+agile-55 was the only `folklore` claim in seventy until 2026-09-11. Pass 5 queried the disconnect
+rather than the subject, as `evidence-based-practice-questions` prescribes, and added fifteen
+folklore rows with the measurement that stands against each: four in Estimation & Planning
+(agile-71, -73, -75, -76), three in Retrospectives & Improvement (-78, -79, -83), two in Flow &
+Work-in-Progress (-84, -85), two more in Scaling & Transformation (-89, -90), two in Teams, Autonomy
+& Safety (-92, -96) and two in Outcomes & Method Effect (-97, -98). Every line now holds at least
+two, which is what E21's authoring rounds need.
 
-- that adopting a named scaling framework improves team effectiveness — agile-63 measures it and
-  finds the difference negligible;
-- that agile benefits are strongest in software — agile-64 finds effects stronger in manufacturing,
-  health care and logistics;
-- that planning poker beats expert estimation generally — agile-61 finds it does not beat individual
-  expert estimation of the same tasks;
-- that holding all the Scrum events means a team is doing Scrum — agile-58 and
-  `enterprise_coach.ts#7` both bear on this.
-
-The two carried from pass 2 remain unqueried: that story points convert to hours, and that velocity
-is comparable between teams.
+Two of the four candidates named by pass 3 were taken (the scaling framework, and benefits strongest
+in software). The planning-poker-beats-experts belief is still uncaptured as a row and agile-61 still
+corrects it. The Scrum-events belief was not queried.
 
 ### The devops boundary is now blocking, not merely open
 
@@ -400,3 +433,22 @@ scope error and a passing validation. The same generalisation is outstanding for
 107. [Psychological Safety and Learning Behavior in Work Teams](https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop) (A. Edmondson, 1999, 10475 citations, Administrative Science Quarterly, DOI: 10.2307/2666999)
 108. [Psychological Safety: A Meta‐Analytic Review and Extension](https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop) (J. Nightingale et al., 2017, 927 citations, Personnel Psychology, DOI: 10.1111/peps.12183)
 109. [Psychological safety in software workplaces: A systematic literature review](https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop) (Beatriz Santana et al., 2025, 15 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2025.107838)
+110. [On the Relationship Between Story Points and Development Effort in Agile Open-Source Software](https://consensus.app/papers/details/13ebee47c5e85783bbf1b793ebda7609/?utm_source=claude_desktop) (Vali Tawosi et al., 2022, 11 citations, Proceedings of the 16th ACM / IEEE International Symposium on Empirical Software Engineering and Measurement, DOI: 10.1145/3544902.3546238)
+111. [Relative estimates of software development effort: Are they more accurate or less time-consuming to produce than absolute estimates, and to what extent are they person-independent?](https://consensus.app/papers/details/e0b5dbfce82f54b69f5e76b72d81eb3c/?utm_source=claude_desktop) (M. Jørgensen et al., 2021, 6 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2021.106782)
+112. [Using metrics in Agile and Lean Software Development - A systematic literature review of industrial studies](https://consensus.app/papers/details/2c952f0d3b2f5ca3abb02317298fd6c2/?utm_source=claude_desktop) (Eetu Kupiainen et al., 2015, 229 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2015.02.005)
+113. [Scrum Metrics for Hyperproductive Teams: How They Fly like Fighter Aircraft](https://consensus.app/papers/details/4aa3dfba56d05372b8fac351be8213b2/?utm_source=claude_desktop) (Scott Downey et al., 2013, 63 citations, 2013 46th Hawaii International Conference on System Sciences, DOI: 10.1109/hicss.2013.471)
+114. [Process Efficiency - Adapting Flow to the Agile Improvement Effort](https://consensus.app/papers/details/eb97b89743e553c6b99535db3fe387af/?utm_source=claude_desktop) (F. Verbruggen et al., 2019, 2 citations, DOI: 10.24251/hicss.2019.837)
+115. [The daily stand-up meeting: A grounded theory study](https://consensus.app/papers/details/ba175010b57a56a19a94539432b8ce41/?utm_source=claude_desktop) (V. Stray et al., 2016, 135 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2016.01.004)
+116. [Are Daily Stand-up Meetings Valuable? A Survey of Developers in Software Teams](https://consensus.app/papers/details/f83858bfef285e8bbdc5d454c4bcd533/?utm_source=claude_desktop) (V. Stray et al., 2017, 33 citations, DOI: 10.1007/978-3-319-57633-6_20)
+117. [Relations between daily stand-up meetings, work satisfaction, and team performance perceptions: the role of psychological safety](https://consensus.app/papers/details/9b3a7d41bbe05495860448fbf35fff15/?utm_source=claude_desktop) (Sarah Rietze et al., 2025, 6 citations, European Journal of Work and Organizational Psychology, DOI: 10.1080/1359432x.2025.2508178)
+118. [Team-Enacted Use vs. Developer-Needed Use of Agile Practices: How Perceptual (In-)Congruence and Team Feedback-Seeking Shape Developer Well-Being](https://consensus.app/papers/details/38f6370d16cf57b299c00e9fe2e586d1/?utm_source=claude_desktop) (Alexander Benlian et al., 2025, 7 citations, Inf. Syst. Res., DOI: 10.1287/isre.2023.0402)
+119. [Do Reflexive Software Development Teams Perform Better?](https://consensus.app/papers/details/02725472b45753de81f9eb2fca0feb4c/?utm_source=claude_desktop) (Adarsh Kumar Kakar, 2017, 21 citations, Business & Information Systems Engineering, DOI: 10.1007/s12599-017-0481-5)
+120. [A meta-analysis of team reflexivity: Antecedents, outcomes, and boundary conditions](https://consensus.app/papers/details/3ae045a2b0eb52bf9195b60b70b155ca/?utm_source=claude_desktop) (P. Leblanc et al., 2024, 37 citations, Human Resource Management Review, DOI: 10.1016/j.hrmr.2024.101042)
+121. [The Influence of Agile Practices on Performance in Software Engineering Teams: A Subgroup Perspective](https://consensus.app/papers/details/80aa30a31e445674af6be593305040ba/?utm_source=claude_desktop) (Leonard Przybilla et al., 2018, 29 citations, Proceedings of the 2018 ACM SIGMIS Conference on Computers and People Research, DOI: 10.1145/3209626.3209703)
+122. [Insights into the Perceived Benefits of Kanban in Software Companies: Practitioners' Views](https://consensus.app/papers/details/306bc110e46d5978ad0cdc600af00fc0/?utm_source=claude_desktop) (M. Ahmad et al., 2016, 22 citations, DOI: 10.1007/978-3-319-33515-5_13)
+123. [Kanban in software development: A systematic literature review](https://consensus.app/papers/details/8101769b63b5513cb64b374b80337cb8/?utm_source=claude_desktop) (M. Ahmad et al., 2013, 189 citations, 2013 39th Euromicro Conference on Software Engineering and Advanced Applications, DOI: 10.1109/seaa.2013.28)
+124. [Scrum, Kanban or a Mix of Both? A Systematic Literature Review](https://consensus.app/papers/details/1871d29aadbb52aabda62e809a5c0570/?utm_source=claude_desktop) (N. Ozkan et al., 2022, 16 citations, 2022 17th Conference on Computer Science and Intelligence Systems (FedCSIS), DOI: 10.15439/2022f143)
+125. [Acrobats and Safety Nets: Problematizing Large-Scale Agile Software Development](https://consensus.app/papers/details/218bfe2e575757f4b6d7346bb8a9ed1f/?utm_source=claude_desktop) (Knut H. Rolland et al., 2023, 14 citations, ACM Transactions on Software Engineering and Methodology, DOI: 10.1145/3617169)
+126. [Have Agile Techniques been the Silver Bullet for Software Development at Microsoft?](https://consensus.app/papers/details/33a026b5f4eb51f289f7de4d3ca096b4/?utm_source=claude_desktop) (Brendan Murphy et al., 2013, 84 citations, 2013 ACM / IEEE International Symposium on Empirical Software Engineering and Measurement, DOI: 10.1109/esem.2013.21)
+127. [Empirical Evidence on Benefits of Agile Methods: How Much We Really Know?](https://consensus.app/papers/details/2f7936e9316854e694ad1ece137cc4b8/?utm_source=claude_desktop) (Jussi Rytkönen et al., 2024, 0 citations, DOI: 10.1007/978-3-031-78386-9_21)
+128. [An Approach to Optimizing Kanban Board Workflow and Shortening the Project Management Plan](https://consensus.app/papers/details/338fc6bd282255c8be4234bb001b26cc/?utm_source=claude_desktop) (Nadja Damij et al., 2021, 16 citations, IEEE Transactions on Engineering Management, DOI: 10.1109/tem.2021.3120984)
