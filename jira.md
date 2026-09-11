@@ -12835,8 +12835,18 @@ QUIZ-260 can run.
 ---
 
 ### QUIZ-260 · Offer agile topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-259
+
+**Shipped:** 2026-09-11. `topicsPickable: true` in
+`frontend/src/quizzes/agile/agile-quiz.definition.ts`, `'agile'` removed from
+`UNDER_CONVERSION`, which is empty again. Server 319 and frontend 795 passing;
+the pickable-equals-categorised guard is green with the list empty. No component
+work was needed, as expected since QUIZ-162.
+
+Both conditions from `bank-grid.mjs` held: zero empty cells, and every line at
+18 or 19 answerable questions. The accepted consequence stands: a line survives
+one sitting a player until QUIZ-261.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13209,7 +13219,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | No        |

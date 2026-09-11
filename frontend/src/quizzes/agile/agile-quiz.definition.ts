@@ -14,6 +14,8 @@ export const agileQuizDefinition: QuizDefinition = {
   questionerType: 'agile',
   answerStyle: 'multiple-choice',
   answerCount: 4,
+  // Six categories, each past ten questions since round 1 of E21. QUIZ-260.
+  topicsPickable: true,
   gameOverComponent: AgileGameOver,
   statisticsComponent: AgileStatistics,
 };
