@@ -12944,8 +12944,26 @@ total.
 ---
 
 ### QUIZ-263 · Grow the agile bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-262
+
+**Shipped:** 2026-09-11. **72 questions appended, three a cell, taking the bank
+from 256 to 328.** Floor ratcheted to 54. Domain 399 and server 319 passing.
+Citations: 72 entries added, 0 changed, 0 removed. No claim past its ceiling.
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 14 | 14 | 14 | 13 | 55 |
+| Retrospectives & Improvement | 14 | 14 | 14 | 13 | 55 |
+| Flow & Work-in-Progress | 14 | 14 | 14 | 13 | 55 |
+| Scaling & Transformation | 13 | 13 | 13 | 15 | 54 |
+| Teams, Autonomy & Safety | 14 | 13 | 13 | 14 | 54 |
+| Outcomes & Method Effect | 13 | 14 | 14 | 14 | 55 |
+
+**Ceiling check for round 5.** Retrospectives and Flow hold sixteen claims each
+against 55 questions, so their claims run at 3.4 each with twelve still to
+place. Every claim in both lines has room, and no extra research pass is
+needed. The other four lines are at or under 2.9 a claim.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13259,5 +13277,5 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | No        |

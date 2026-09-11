@@ -847,6 +847,240 @@ const teamMemberQuestions = [
         explanation: 'Agile projects outperformed plan-driven ones on innovative software development, and plan-driven projects ' +
             'outperformed agile on routine development, across 332 members of 34 projects. Running the routine work ' +
             'agile is choosing the weaker fit for it.'
+    },
+    {
+        setup: 'Your senior engineers play planning poker and their numbers land close to the actual effort.',
+        question: 'Why does it work for them?',
+        a: 'Luck',
+        b: 'The cards',
+        c: 'Expertise',
+        e: 'Speed',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Expert groups using planning poker produced estimates closer to actual effort than the statistical ' +
+            'combination of their individual estimates, while inexperienced estimators grew more optimistic. The ' +
+            'expert half is corroborated by four studies, and the method amplifies what the room already knows.'
+    },
+    {
+        setup: 'A teammate says a room always estimates better than the best person in it.',
+        question: 'What did the control tasks show?',
+        a: 'Room wins',
+        b: 'Room loses',
+        c: 'About equal',
+        e: 'Nobody knows',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Planning poker does not outperform individual expert estimation of the same tasks. Individual experts ' +
+            'estimating control tasks in the same project reached accuracy similar to the planning-poker group. The ' +
+            'room beats the average of its members, and that is a lower bar than its best.'
+    },
+    {
+        setup: 'After a bias workshop, your team\'s estimates spread far less than before.',
+        question: 'What happened to the spread?',
+        a: 'A doubled spread',
+        b: 'An unchanged spread',
+        c: 'A threefold cut',
+        e: 'A spread of zero',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'A workshop raising awareness of judgement biases reduced anchoring on 410 professional developers from a ' +
+            'large effect to a medium one and led to a threefold reduction in estimate variance. The bias was ' +
+            'mitigated, not removed, and the spread narrowed most on the high anchor.'
+    },
+    {
+        setup: 'Your teammates each own separate deliverables and are told to reflect together every sprint.',
+        question: 'What is the likely effect?',
+        a: 'Higher effectiveness',
+        b: 'No effect',
+        c: 'Lower effectiveness',
+        e: 'Higher pay',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Across 332 members of 34 software projects, more reflexivity at low outcome interdependence reduced team ' +
+            'effectiveness, while at high interdependence it raised it. A team whose members do not depend on each ' +
+            'other has nothing to reflect on together, and the meeting costs them.'
+    },
+    {
+        setup: 'Your team is split into two friend groups and a coach adds a retrospective to bring them together.',
+        question: 'Which part of it helps?',
+        a: 'The reflecting',
+        b: 'The venue',
+        c: 'The sharing',
+        e: 'The length',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Retrospectives raise both information elaboration and reflexivity. Elaboration reduces the conflict ' +
+            'subgroups cause, while the reflexivity makes the subgroup effect on conflict and satisfaction worse. The ' +
+            'half of the meeting where people share information is the half that helps a divided team.'
+    },
+    {
+        setup: 'Your team has skipped its last three retrospectives and delivered on time each sprint.',
+        question: 'What is the pattern?',
+        a: 'A good trade',
+        b: 'A rare one',
+        c: 'The common one',
+        e: 'A banned one',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'The sprint retrospective is the agile practice most likely to be implemented improperly or sacrificed ' +
+            'when a team is under delivery pressure. Three on-time sprints without it is the documented shape, and the ' +
+            'improvement the meeting buys is what was traded.'
+    },
+    {
+        setup: 'Your company runs lean projects and non-lean projects side by side.',
+        question: 'Which did better?',
+        a: 'The non-lean',
+        b: 'Neither',
+        c: 'The lean',
+        e: 'Both equally',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Lean software projects performed better than non-lean projects on most performance outcomes at an Indian ' +
+            'software services firm, and a BBC division measured the same direction. Neither comparison controls for ' +
+            'which projects chose lean, so the boundary is selection.'
+    },
+    {
+        setup: 'Your board floods when the backlog is refilled fast and starves when it is not.',
+        question: 'What is the flooding about?',
+        a: 'Limits',
+        b: 'People',
+        c: 'Replenishment',
+        e: 'Tooling',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A sustainable Kanban workflow depends on the relationship between replenishment rate, resource capacity ' +
+            'and WIP limits, not on the limit alone. The simulation that showed it found idle people and idle queues ' +
+            'both trace to that relationship, and the refill rate is one of its three inputs.'
+    },
+    {
+        setup: 'A stakeholder asks whether lean made one software team more consistent, not just faster.',
+        question: 'What did consistency do?',
+        a: 'It fell',
+        b: 'It held',
+        c: 'It rose sharply',
+        e: 'It was not measured',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Over twelve months at BBC Worldwide, consistency of delivery rose 47 percent alongside a 37 percent ' +
+            'improvement in lead time and a 24 percent fall in customer-reported defects. It is one nine-person team ' +
+            'under direct observation, and consistency was one of the three things measured.'
+    },
+    {
+        setup: 'Your company plans an aggressive company-wide roll-out of agile in one quarter.',
+        question: 'What does the roll-out risk?',
+        a: 'Nothing',
+        b: 'Boredom',
+        c: 'Failure',
+        e: 'Overspend',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Company culture, prior experience, management support and value unification are key scaling success ' +
+            'factors, while resistance to change and an aggressive roll-out are the named failure factors. All of it ' +
+            'is self-reported by participants, with no counterfactual organisation observed.'
+    },
+    {
+        setup: 'A colleague says scaling agile always buys visibility at the cost of everyone\'s nerves.',
+        question: 'What did two projects find?',
+        a: 'Both effects',
+        b: 'Neither effect',
+        c: 'Visibility only',
+        e: 'Nerves only',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Intentional large-scale agile adoption correlated with knowledge sharing, project visibility and ' +
+            'coordination effectiveness, and showed no correlation with increased pressure and stress, in two projects ' +
+            'at one company. The stress half is the one most in need of replication.'
+    },
+    {
+        setup: 'Your middle managers ask what their job is now that teams are self-organising at scale.',
+        question: 'How known is that tension?',
+        a: 'Unknown',
+        b: 'Rare',
+        c: 'Documented',
+        e: 'Solved',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Scaling agile produces managerial tensions and unintended side effects at the organisational, ' +
+            'top-management, middle-management and team levels, corroborated from three directions. The unclear middle ' +
+            'role is a documented pattern, not a local accident.'
+    },
+    {
+        setup: 'A teammate says the case for Scrum and productivity is closed.',
+        question: 'How would research describe it?',
+        a: 'Closed and settled',
+        b: 'Closed and disproven',
+        c: 'Open and thin',
+        e: 'Never once studied',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Measurement'],
+        explanation: 'The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 ' +
+            'studies. The thinness is corroborated by the neighbouring Kanban and scaling literatures. It is a small ' +
+            'positive picture that is not finished.'
+    },
+    {
+        setup: 'Your stand-up is where people solve each other\'s blockers in five minutes.',
+        question: 'Which factor is that?',
+        a: 'A negative one',
+        b: 'A neutral one',
+        c: 'A positive one',
+        e: 'An unmeasured one',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'From 60 interviews and 79 observed meetings, information sharing and the opportunity to discuss and solve ' +
+            'problems were the factors that contributed most to a positive attitude toward the stand-up. Status ' +
+            'reporting to a manager and over-long meetings were the negative ones.'
+    },
+    {
+        setup: 'A manager wants to cancel stand-ups and asks what the team would lose beyond coordination.',
+        question: 'What else is linked?',
+        a: 'Nothing else',
+        b: 'Extra overtime',
+        c: 'Felt safety',
+        e: 'Sprint velocity',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Daily stand-ups related positively to psychological safety, and through it to work satisfaction and ' +
+            'perceived team performance, in a two-wave survey of 318 agile employees and an intervention study. The ' +
+            'outcomes are perceptions, and the link held in both designs.'
+    },
+    {
+        setup: 'A colleague says the agile-success study only looked at software companies.',
+        question: 'What did it cover?',
+        a: 'Software only',
+        b: 'One country',
+        c: 'Many industries',
+        e: 'One company',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'The study of 1,002 projects spanned multiple industries and countries and found agile use had a positive ' +
+            'effect on both efficiency and stakeholder satisfaction. The meta-analysis that bounds it finds effects ' +
+            'stronger outside software than within it.'
+    },
+    {
+        setup: 'A manager says renaming the method to Scrum will make the team agile.',
+        question: 'What does the rename buy?',
+        a: 'Agility',
+        b: 'Speed',
+        c: 'Nothing',
+        e: 'Quality',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'No development method or practice guarantees or prevents agility, and the selection of practices affects ' +
+            'the degree of agility more strongly than the choice of method, across 556 data points. The name is not a ' +
+            'practice.'
+    },
+    {
+        setup: 'A survey of practitioners asks which agile method they use most.',
+        question: 'What does it show?',
+        a: 'Kanban leads',
+        b: 'XP leads',
+        c: 'Scrum leads',
+        e: 'A tie',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Fundamentals'],
+        explanation: 'Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban. ' +
+            'It is a prevalence claim measured by surveying practitioners who already use agile, and it says nothing ' +
+            'about fit or outcome.'
     }
 ];
 

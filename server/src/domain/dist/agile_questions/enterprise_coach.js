@@ -846,6 +846,241 @@ const enterpriseCoachQuestions = [
         explanation: 'Among 227 project professionals, agile led on two of five success dimensions, impact on the team and ' +
             'preparing for the future, and was undifferentiated on the other three. Undifferentiated is not reversed, ' +
             'and it is not a lead either.'
+    },
+    {
+        setup: 'A programme relies on planning poker for its largest, riskiest epics.',
+        question: 'Where is poker weakest?',
+        a: 'On small items',
+        b: 'On average items',
+        c: 'On extreme items',
+        e: 'On bug fixes',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker improved a team\'s estimation performance in most cases but increased estimation error in ' +
+            'the extreme cases, across 101 estimates from one XP team. The largest epics are the extreme cases, and ' +
+            'the degradation there has not been replicated.'
+    },
+    {
+        setup: 'A portfolio office keeps delivered requirements in the estimation pack for traceability.',
+        question: 'What does the pack cost?',
+        a: 'Nothing',
+        b: 'Underestimates',
+        c: 'Overestimates',
+        e: 'Faster estimates',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'Across six experiments with 461 subjects, obsolete requirements shown alongside real ones triggered ' +
+            'overestimation systematically around twice the percentage of obsolete ones included. Traceability in the ' +
+            'same document as estimation is paid for in inflated numbers.'
+    },
+    {
+        setup: 'A programme circulates a rough size for a project before the estimators meet.',
+        question: 'What does that create?',
+        a: 'A useful shared baseline',
+        b: 'Nothing that lasts',
+        c: 'A lasting first impression',
+        e: 'A short recency effect',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'A biased first impression of effort is stronger than later information pointing the other way, across ' +
+            'four experiments, and telling estimators to forget it strengthened it. The circulated number becomes the ' +
+            'first impression the estimate cannot shake.'
+    },
+    {
+        setup: 'A programme rolls out one reflexivity practice to teams of every size and age.',
+        question: 'What will vary?',
+        a: 'Nothing',
+        b: 'The cost',
+        c: 'The benefit',
+        e: 'The attendance',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'A meta-analysis found team reflexivity improves team performance, and the size of the benefit depends on ' +
+            'team size and team tenure. One practice across different teams produces different returns, by design of ' +
+            'the teams rather than the practice.'
+    },
+    {
+        setup: 'A programme wants its teams\' retrospectives to improve estimation with numbers instead of arguments.',
+        question: 'Which statistics helped?',
+        a: 'Lines of code',
+        b: 'Hours logged',
+        c: 'Points against effort',
+        e: 'Meeting counts',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'In one organisation, statistics of the correlation between story points and actual effort and the ' +
+            'consistency of relative estimation were convenient for inspecting and adapting estimation capability in ' +
+            'retrospectives. Other statistics helped productivity and quality.'
+    },
+    {
+        setup: 'A programme wants team-level improvements to reach the organisation and asks what that requires.',
+        question: 'What did the case find?',
+        a: 'Nothing extra',
+        b: 'Better teams',
+        c: 'Organisational change',
+        e: 'More retros',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'A longitudinal case found that the novel improvement methods of agile teams require alterations in the ' +
+            'activities of the organisational level to coexist, and identified several organisational activities ' +
+            'needed. The improvements were fine; the organisation had to change to keep them.'
+    },
+    {
+        setup: 'A programme has no shared definition of waste and each team optimises its own corner.',
+        question: 'What did the study warn?',
+        a: 'Nothing',
+        b: 'Over-definition',
+        c: 'Sub-optimisation',
+        e: 'Slowness',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'In 14 organisations, most had no definition of waste and few eliminated it beyond local initiatives. The ' +
+            'study concludes that a joint, holistic view is needed, because waste on one level can be important on ' +
+            'another, and sub-optimisation should be avoided.'
+    },
+    {
+        setup: 'A CFO asks how coaching gains were translated into money.',
+        question: 'What was reported?',
+        a: 'No translation made',
+        b: 'Higher product revenue',
+        c: 'Lower development cost',
+        e: 'Higher total headcount',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'The training and coaching experiments reported 6.2 and 6.1 percent reductions in development costs, ' +
+            'applying productivity and financial metrics from tangible manufacturing to software. It is an unreviewed ' +
+            'working paper, and it is the one that priced the improvement.'
+    },
+    {
+        setup: 'A programme wants a tracking system that shows status and raises throughput at once.',
+        question: 'What was the diagram used for?',
+        a: 'Only tracking',
+        b: 'Only throughput',
+        c: 'Both goals',
+        e: 'Neither goal',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Novel measures on cumulative flow diagrams were defined to increase throughput and reduce lead time, and ' +
+            'to provide a tracking system showing the progress of development. Practitioners found them useful for ' +
+            'both, and they became part of the company\'s improvement work.'
+    },
+    {
+        setup: 'A framework vendor says its principles have been empirically compared against rivals for years.',
+        question: 'What does the literature emphasise?',
+        a: 'Principles',
+        b: 'Outcomes',
+        c: 'Practices',
+        e: 'Costs',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'The large-scale agile literature emphasises the practices of commercial frameworks at the expense of ' +
+            'their underlying principles, and the methods were not compared against each other on empirical evidence ' +
+            'until recently. The comparison that ran found the differences negligible.'
+    },
+    {
+        setup: 'A board assumes that because SAFe is most adopted, most scaled organisations use a named framework.',
+        question: 'What does the boundary say?',
+        a: 'Nearly all of them use one',
+        b: 'None of them use any',
+        c: 'Many use custom or none',
+        e: 'Only the banks use one',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'SAFe is the most widely adopted scaling framework among organisations that adopted a named one at all, ' +
+            'and many organisations use custom approaches or no scaling framework. Prevalence among adopters is not ' +
+            'prevalence among organisations.'
+    },
+    {
+        setup: 'A programme wants to know whether the autonomy SAFe takes is inherent to scale or to SAFe.',
+        question: 'What is known?',
+        a: 'Inherent',
+        b: 'Specific',
+        c: 'Untested',
+        e: 'Neither',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Across three organisations, all using SAFe, coordination at scale required teams to give up some ' +
+            'autonomy. Whether the trade is inherent to coordination at scale or specific to SAFe\'s structure is ' +
+            'untested, because no non-SAFe scaled organisation was in the sample.'
+    },
+    {
+        setup: 'A board funds training and coaching and asks whether that alone will sustain agile usage.',
+        question: 'What else is necessary?',
+        a: 'Nothing else',
+        b: 'Better tooling',
+        c: 'Mindset and resilience',
+        e: 'A firm mandate',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Delivery'],
+        explanation: 'Management support drives sustained agile usage, mediated serially by agile training, agile mindset and ' +
+            'team resilience, and all four are necessary for sustained adoption. Training is the first mediator, and ' +
+            'the chain runs through two more.'
+    },
+    {
+        setup: 'A board asks whether team autonomy is the proven route to psychological safety.',
+        question: 'How settled is that link?',
+        a: 'Settled',
+        b: 'Disproven',
+        c: 'Contested',
+        e: 'Unstudied',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In software teams, autonomy increases psychological safety and safety raises reflexivity and performance, ' +
+            'but the autonomy antecedent is contested: another study finds safety arises from openness, a no-blame ' +
+            'culture, collective decision-making and leadership ownership rather than autonomy. The ' +
+            'safety-to-performance half is the strong one.'
+    },
+    {
+        setup: 'A board asks how psychological safety reaches performance, if it does.',
+        question: 'What carries the effect?',
+        a: 'Team morale',
+        b: 'Team tenure',
+        c: 'Learning behaviour',
+        e: 'Team pay',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
+            'mediating the effect, in the foundational study and a later meta-analytic review. The route from safety ' +
+            'to performance runs through what the team learns.'
+    },
+    {
+        setup: 'A board asks how many empirical studies of agile the first systematic review found.',
+        question: 'How many, of nearly two thousand?',
+        a: 'All',
+        b: 'Half',
+        c: 'Thirty-six',
+        e: 'None',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Fundamentals'],
+        explanation: 'The 2008 systematic review identified 1,996 studies and found 36 empirical ones, and a 2024 review still ' +
+            'finds far less confirmed evidence than adoption suggests. The number of papers about agile is not the ' +
+            'number of measurements of it.'
+    },
+    {
+        setup: 'A programme combines stage gates with agile sprints and expects the two to add up.',
+        question: 'How do gates and sprints interact?',
+        a: 'They add up',
+        b: 'They cancel',
+        c: 'A nuanced interaction',
+        e: 'No interaction',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'A survey of 181 developers found a nuanced interaction between stage-gate and agile principles, both ' +
+            'positive and negative depending on the principles considered, alongside stage gates relating negatively ' +
+            'to speed and cost and sprints positively to quality and on-time completion.'
+    },
+    {
+        setup: 'A board asks whether a hybrid approach is a poor second choice to full agile.',
+        question: 'How did hybrid compare?',
+        a: 'Hybrid is worse',
+        b: 'Hybrid is better',
+        c: 'Hybrid matches agile',
+        e: 'Hybrid is rare',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 477 cross-industry projects, hybrid approaches were similar in effectiveness to fully agile ones, ' +
+            'both raising stakeholder success over traditional approaches at the same budget, time, scope and quality. ' +
+            'Half the projects were hybrid, which the authors read as a leading approach rather than a compromise.'
     }
 ];
 exports.default = enterpriseCoachQuestions;

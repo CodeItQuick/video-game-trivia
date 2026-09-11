@@ -848,6 +848,240 @@ const agileCoachQuestions = [
         explanation: 'Across 292 agile projects, team autonomy, team diversity and client collaboration related positively to ' +
             'project agility, which related to on-time and on-budget completion and to success ratings from sponsor, ' +
             'client and team. The team\'s adaptive performance carried part of the effect.'
+    },
+    {
+        setup: 'A coach is asked whether agile teams measure for different reasons than traditional projects.',
+        question: 'What did the review conclude?',
+        a: 'Entirely different',
+        b: 'Mostly different',
+        c: 'Much the same',
+        e: 'Not at all',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'A review of thirty industrial studies found metric use in agile teams resembles traditional development: ' +
+            'sprint planning, progress tracking, quality measurement, fixing process problems and motivating people. ' +
+            'Velocity and effort estimates were the most influential metrics.'
+    },
+    {
+        setup: 'A coach proposes improving estimates by targeting consistency rather than accuracy first.',
+        question: 'Why does that make sense?',
+        a: 'It is easier',
+        b: 'It is cheaper',
+        c: 'Inconsistency blocks learning',
+        e: 'It is faster',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'The same professional estimating the same task twice differed by a mean of 71 percent. Highly ' +
+            'inconsistent estimates will, on average, be inaccurate and difficult to learn from, so consistency is the ' +
+            'precondition for the feedback loop that accuracy needs.'
+    },
+    {
+        setup: 'A coach is told user stories have been proven ineffective and should be dropped.',
+        question: 'What is the actual state?',
+        a: 'Proven ineffective',
+        b: 'Proven effective',
+        c: 'Perceived effective',
+        e: 'Never studied',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'Practitioners agree that user stories, a template and INVEST-style guidelines improve their productivity ' +
+            'and deliverable quality, in a survey of 182 with 21 interviews. That is perceived effectiveness; the ' +
+            'authors note no scientific evidence of actual effectiveness existed. Neither proven claim is true.'
+    },
+    {
+        setup: 'A coach is asked whether reflexivity affects effectiveness and efficiency the same way.',
+        question: 'Do the two move together?',
+        a: 'The same way',
+        b: 'Neither affected',
+        c: 'Opposite ways',
+        e: 'Only efficiency',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Across 332 members of 34 software projects, reflexivity and outcome interdependence had synergistic and ' +
+            'antagonistic effects on effectiveness, and the opposite pattern held for efficiency. Agile teams were ' +
+            'more effective and less efficient than plan-driven ones on that account.'
+    },
+    {
+        setup: 'A coach is asked whether retrospectives make a team more reflexive.',
+        question: 'What did the survey find?',
+        a: 'Less reflexive',
+        b: 'No change',
+        c: 'More reflexive',
+        e: 'Only stand-ups do',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Retrospectives enhance team reflexivity and elaboration of information, in a survey of agile teams. ' +
+            'Elaboration attenuates subgroup conflict, and the reflexivity, unexpectedly, exacerbates it, so the ' +
+            'practice does what it promises and the promise has a cost.'
+    },
+    {
+        setup: 'A coach wants to prove that data-informed retrospectives outperform experience-based ones.',
+        question: 'Does that study exist?',
+        a: 'Strong proof of it',
+        b: 'Weak proof of it',
+        c: 'No such study',
+        e: 'Proof against it',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Four studies agree that teams collect data and seldom use it in retrospectives, and all are survey or ' +
+            'interview based. No study measures whether a data-informed retrospective outperforms an experience-based ' +
+            'one on any outcome, so the proof the coach wants does not yet exist.'
+    },
+    {
+        setup: 'A coach is asked how lean improves a software process rather than whether it does.',
+        question: 'What mechanism was found?',
+        a: 'Fewer people employed',
+        b: 'Longer work batches',
+        c: 'Earlier problem finding',
+        e: 'More approval steps',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'At a software services firm, lean projects outperformed non-lean ones, and the techniques improved ' +
+            'learning by better problem identification and resolution, with the extension that problems must be found ' +
+            'early and kept together with their solutions in time, space and person.'
+    },
+    {
+        setup: 'A coach is asked why two teams with identical WIP limits get different flow.',
+        question: 'What differs?',
+        a: 'Nothing at all',
+        b: 'The board colour',
+        c: 'Capacity and refill',
+        e: 'The sprint length',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Sustainable flow depends on the relationship between replenishment rate, resource capacity and WIP ' +
+            'limits, not on the limit alone, per simulation. Two teams with the same limit and different capacity or ' +
+            'refill rates get different queues and different idle time.'
+    },
+    {
+        setup: 'A coach is asked which lean practices the BBC team actually used to get its result.',
+        question: 'Which were named?',
+        a: 'Sprints, points and velocity charts',
+        b: 'Gates, sign-offs and formal reviews',
+        c: 'Visual management and small batches',
+        e: 'Pairing, test-first and refactoring',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'The BBC Worldwide case attributes its 37 percent lead-time gain to visual management, team-based problem ' +
+            'solving, smaller batch sizes and statistical process control, over twelve months of direct observation. ' +
+            'It is one team, and the practices are named.'
+    },
+    {
+        setup: 'A coach is told the transformation will let any developer be swapped onto any team.',
+        question: 'What does research say?',
+        a: 'Full interchangeability',
+        b: 'No interchangeability',
+        c: 'Limited interchangeability',
+        e: 'Only for juniors',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'In a large-scale transformation, team interchangeability can be limited and specialisation may be ' +
+            'required. Without a common framework and sufficient training and coaching, the recipe fails, which a ' +
+            'second study independently corroborates.'
+    },
+    {
+        setup: 'A coach reviews a transformation whose teams still call themselves mid-transformation years on.',
+        question: 'How many stay mid-transformation?',
+        a: 'Almost none',
+        b: 'About a fifth',
+        c: 'Most of them',
+        e: 'None at all',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In one survey, 80 percent of organisations used SAFe and were still mid-transformation years later, ' +
+            'corroborating the finding that focusing on initial adoption rather than normalisation is a main reason ' +
+            'large-scale transformations fail. Being mid-transformation for years is the norm the finding describes.'
+    },
+    {
+        setup: 'A coach is asked to promise a transformation will succeed because it is agile.',
+        question: 'What do change efforts usually do?',
+        a: 'Agile is exempt',
+        b: 'Most succeed',
+        c: 'Two thirds fail',
+        e: 'Nobody knows',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'About two thirds of organisational change efforts are judged unsuccessful regardless of the change method ' +
+            'used, and agile is unlikely to deliver the expected results for most organisations. The figure is from ' +
+            'the general change literature, and a transformation is a change effort.'
+    },
+    {
+        setup: 'A coach is told to restructure teams to match a target architecture, citing open-source projects as the model.',
+        question: 'What is wrong with the model?',
+        a: 'Nothing is wrong',
+        b: 'They are too small',
+        c: 'They do not mirror',
+        e: 'They are too old',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Open-source projects largely do not obey Conway\'s Law, owing to the scale-free structure of both the ' +
+            'module network and the developer network. Open-source contribution differs from employed teams with ' +
+            'assigned ownership, so it is a poor model in either direction.'
+    },
+    {
+        setup: 'A coach sees a new team settle into a common structure within its first year.',
+        question: 'What should the coach expect?',
+        a: 'Fewest defects',
+        b: 'Stable structure',
+        c: 'More defects',
+        e: 'Faster delivery',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Among thirty agile teams, the most common organisational pattern, found in over 37 percent, was ' +
+            'characteristic of communities under twelve months old and carried the highest number of defects. It ' +
+            'disappears in established teams, so the first year is when it bites.'
+    },
+    {
+        setup: 'A coach is asked what shared leadership and empowering behaviour do for a team.',
+        question: 'What are they?',
+        a: 'Emergent states',
+        b: 'Team inputs',
+        c: 'Effectiveness processes',
+        e: 'Team outcomes',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Across 74 studies, reflexivity, shared leadership and empowering behaviour are the processes through ' +
+            'which agile teams reach effectiveness, distinct from the emergent states such as psychological safety and ' +
+            'shared mental models. The review uses the input-mediator-outcome model to sort them.'
+    },
+    {
+        setup: 'A coach is asked whether the meta-analytic effects of agile are larger inside software than outside it.',
+        question: 'Where are they larger?',
+        a: 'Inside software',
+        b: 'Equal everywhere',
+        c: 'Outside software',
+        e: 'Nowhere',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'A pre-registered meta-analysis of 41 studies found agile project management effects stronger outside ' +
+            'software than within it, and stronger in published than unpublished records. The software-specific figure ' +
+            'is the lower bound of the two.'
+    },
+    {
+        setup: 'A coach is asked why agile teams in one study were more effective and less efficient than plan-driven ones.',
+        question: 'What explained it?',
+        a: 'Tooling and dashboards',
+        b: 'Team size and budget',
+        c: 'Reflexivity and interdependence',
+        e: 'Sprint length and cadence',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Agile teams demonstrated higher outcome interdependence and team reflexivity, and thereby higher ' +
+            'effectiveness but lower efficiency, compared to plan-driven teams, across 332 members of 34 projects. ' +
+            'Agile also did better on innovative work and plan-driven on routine work.'
+    },
+    {
+        setup: 'A coach is told that once a large company adopts agile, every practice grows quickly.',
+        question: 'Which practices grew strongly?',
+        a: 'Every practice grew',
+        b: 'One practice grew',
+        c: 'No strong growth',
+        e: 'All practices fell',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Over six years and 1,969 practitioners at Microsoft, no individual agile practice exhibited strong growth ' +
+            'trends, and adoption overall grew more slowly than expected. Some teams with similar practices declared ' +
+            'themselves agile and others did not.'
     }
 ];
 exports.default = agileCoachQuestions;

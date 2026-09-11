@@ -845,6 +845,240 @@ const scrumMasterQuestions = [
         explanation: 'Scrum helps teams reach quality through collaboration, psychological safety, accountability and ' +
             'transparency, and fails to when the implementation is inconsistent, culture constrains it, the team is in ' +
             'tension, or end-users are inaccessible. Same ceremonies, different conditions, different quality.'
+    },
+    {
+        setup: 'A developer says story points are fair because a point means the same thing whoever does the work.',
+        question: 'What did the second experiment find?',
+        a: 'Fully-independent',
+        b: 'Mostly-independent',
+        c: 'Developer-dependent',
+        e: 'Never-tested',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'When twenty professionals completed the same five programming tasks, relative effort was far from ' +
+            'developer-independent, especially for the least productive developers. A point is a claim about a ratio, ' +
+            'and the ratio differs by who does the work.'
+    },
+    {
+        setup: 'A stakeholder reads a made-up number aloud as a joke before the estimation starts.',
+        question: 'Does the joke anchor?',
+        a: 'No',
+        b: 'Rarely',
+        c: 'Yes',
+        e: 'Sometimes',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Numerical anchors had a large effect on 381 professionals\' estimates, and neither lower precision nor a ' +
+            'low-credibility source reduced it. Even implausible anchors from low-credibility sources anchored, so the ' +
+            'joke counts.'
+    },
+    {
+        setup: 'Your most senior developer is praised for confident, precise estimates.',
+        question: 'What does praise reward?',
+        a: 'Accuracy',
+        b: 'Calibration',
+        c: 'Optimism',
+        e: 'Caution',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Team Dynamics'],
+        explanation: 'Experts in technical roles tend to believe they are rated as more skilled when delivering optimistic ' +
+            'estimates, and narrow intervals or fine-grained estimates do not indicate higher accuracy. The praise ' +
+            'selects for the confident number rather than the right one.'
+    },
+    {
+        setup: 'A lead wants a more reflective team and asks what leaders can do about it.',
+        question: 'What raises reflexivity?',
+        a: 'Longer retros',
+        b: 'Stricter agendas',
+        c: 'Supporting participation',
+        e: 'Fewer members',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'A meta-analysis found leaders who support team members\' active participation in discussion and ' +
+            'decision-making raise reflexivity by fostering psychological safety, and that the performance benefit ' +
+            'depends on team size and tenure. The lever is participation, not the agenda.'
+    },
+    {
+        setup: 'A team wants to know whether its relative estimates are consistent from sprint to sprint.',
+        question: 'Where can it check?',
+        a: 'The roadmap',
+        b: 'The stand-up',
+        c: 'The retrospective',
+        e: 'The demo',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Retrospectives that inspected the consistency of relative estimation, alongside the correlation between ' +
+            'story points and actual effort, improved teams\' estimation capability in one organisation\'s experience. ' +
+            'The retrospective is the meeting with the mandate to look at it.'
+    },
+    {
+        setup: 'A Scrum Master collects each team\'s improvements and nobody at the organisation level receives them.',
+        question: 'What is needed?',
+        a: 'More collecting',
+        b: 'Better teams',
+        c: 'An organisational receiver',
+        e: 'A new tool',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'Improvements validated inside agile project teams are lost unless organisational-level process ' +
+            'improvement changes to receive them. The longitudinal case identified the organisational activities ' +
+            'needed, and collecting harder at the team level was not one of them.'
+    },
+    {
+        setup: 'Your team is interrupted constantly and nobody counts it as waste.',
+        question: 'How do practitioners rate interruption?',
+        a: 'Least important',
+        b: 'Not a waste',
+        c: 'Most important',
+        e: 'Middling',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Practitioners in 14 embedded-software organisations ranked task-switching as the most important waste. ' +
+            'Very few of their organisations identified or eliminated waste beyond local initiatives, so the ' +
+            'interruption is felt most and counted least.'
+    },
+    {
+        setup: 'A team gets three months of monthly lean-agile coaching while a similar team gets none.',
+        question: 'What did coaching do to cycle time?',
+        a: 'Fell in neither',
+        b: 'Fell by the same',
+        c: 'Fell far more',
+        e: 'Rose in both',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'In an experiment with a control group, monthly coaching for three months cut cycle time 52 percent ' +
+            'against 15 percent for the control team, with comparable gains in other productivity measures and about ' +
+            'six percent off development costs. It is an unreviewed working paper with an experimental design.'
+    },
+    {
+        setup: 'A stakeholder asks for a view of progress on a product with dozens of tasks in flight.',
+        question: 'What did practitioners find useful?',
+        a: 'A sprint burndown chart',
+        b: 'A velocity trend chart',
+        c: 'A cumulative flow diagram',
+        e: 'A classic Gantt chart',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Practitioners in an industrial case found cumulative flow measures useful for seeing the progress of ' +
+            'complex products where many tasks run in parallel, and the measures became part of the company\'s ' +
+            'improvement work. The diagram shows the queues a burndown hides.'
+    },
+    {
+        setup: 'A programme moves to a second-generation scaling method and counts its coordination mechanisms.',
+        question: 'What did the count do?',
+        a: 'It doubled',
+        b: 'It held',
+        c: 'It halved',
+        e: 'It tripled',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Moving a ten-team programme from a first-generation to a second-generation large-scale agile method cut ' +
+            'its coordination mechanisms from 27 to 14, in one longitudinal explanatory case. It is a count of ' +
+            'mechanisms, not a measured outcome.'
+    },
+    {
+        setup: 'A transformation plan omits any tailoring of the chosen framework to the company.',
+        question: 'Which success factor is missing?',
+        a: 'Training and coaching',
+        b: 'Mindset and attitude',
+        c: 'Customising the model',
+        e: 'Management support',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'The most salient success factors for large-scale transformation are management support, choosing and ' +
+            'customising the agile model, training and coaching, and mindset. A framework adopted without tailoring ' +
+            'skips one of the four.'
+    },
+    {
+        setup: 'A colleague treats a transformation success-factor list as proven science.',
+        question: 'What is it built from?',
+        a: 'Controlled experiments',
+        b: 'Published meta-analyses',
+        c: 'Experience reports',
+        e: 'Computer simulations',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Almost 90 percent of the large-scale agile transformation literature consists of experience reports ' +
+            'rather than academic studies. The success factors are what participants said about their own ' +
+            'transformations, and a separate review found the same shape for SAFe cases.'
+    },
+    {
+        setup: 'Your two sites communicate well and their modules still fail to integrate.',
+        question: 'Where does alignment fail?',
+        a: 'Fine integration',
+        b: 'No relation',
+        c: 'Integration breaks first',
+        e: 'Design breaks first',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Communication structure and software architecture are aligned in geographically distributed development, ' +
+            'and integration is where that alignment breaks down first. The effect is strongest where distance is ' +
+            'greatest and weaker for low-distance teams.'
+    },
+    {
+        setup: 'A colleague argues that because Conway\'s Law holds for hardware it must hold for your software.',
+        question: 'What is the boundary?',
+        a: 'It holds for both',
+        b: 'It holds for neither',
+        c: 'Software is not necessarily',
+        e: 'Hardware is not',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'The mirroring of organisational structure onto system architecture applies to physical systems but does ' +
+            'not necessarily apply to software systems. A task-level reframing has been proposed rather than tested at ' +
+            'scale, and the closest agile measurement does find an association.'
+    },
+    {
+        setup: 'A team asks for feedback constantly and its members with mismatched needs feel worse for it.',
+        question: 'What does feedback seeking do?',
+        a: 'Heals mismatch',
+        b: 'Nothing',
+        c: 'Amplifies mismatch',
+        e: 'Raises velocity',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Across 149 developers and 1,510 daily observations, frequent team feedback seeking amplified the negative ' +
+            'effects of a mismatch between team-enacted and developer-needed practices, and did not raise well-being ' +
+            'when alignment was achieved. More feedback is not the cure for a mismatch.'
+    },
+    {
+        setup: 'A team runs three practices well and asks whether adding more would help.',
+        question: 'What does the data suggest?',
+        a: 'Fewer is better',
+        b: 'No relation',
+        c: 'More helps',
+        e: 'Three is optimal',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Adopting more agile practices in combination correlates with better project outcomes than adopting few, ' +
+            'within the range studied. The appropriate method still depends on project size, and a large traditional ' +
+            'organisation blunts the effect however many practices it adopts.'
+    },
+    {
+        setup: 'Your customers cannot agree with each other and your agile requirements practice cannot fix it.',
+        question: 'How known is that?',
+        a: 'An unknown risk',
+        b: 'Fixed by Scrum',
+        c: 'A named risk',
+        e: 'An impossible case',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Requirements'],
+        explanation: 'Customer inability and lack of concurrence among customers is one of two risks that remain intractable to ' +
+            'agile requirements practices, with the neglect of non-functional requirements the other. The customer ' +
+            'half is corroborated by later work on client collaboration.'
+    },
+    {
+        setup: 'A remote-first team asks whether being distributed will hurt its Scrum project.',
+        question: 'What does the synthesis find?',
+        a: 'It reliably hurts',
+        b: 'It reliably helps',
+        c: 'No effect either way',
+        e: 'It helps in winter',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Distributed Scrum has no impact, positive or negative, on overall project success, in a case ' +
+            'meta-analysis, and no contradicting synthesis was returned. Distribution costs coordination, and the ' +
+            'method neither cures nor causes it.'
     }
 ];
 exports.default = scrumMasterQuestions;
