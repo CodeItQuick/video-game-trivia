@@ -12369,6 +12369,10 @@ not, so they are separate tickets.
 - The dist build is rebuilt, and domain and server tests pass
 - The grid measured by `bank-grid.mjs` is recorded in this ticket, with the
   empty-cell count and the per-category floor
+- **If any line holds fewer than two questions after the retag, or is empty in
+  three of four tiers, the retag stops and the vocabulary is redrawn before
+  QUIZ-251 ships.** A one-question line was drawn from the ledger and not from
+  the bank
 - `generate-citations.mjs --area agile --dry-run` is diffed against the previous
   run, and no existing entry changed
 
@@ -12385,10 +12389,16 @@ Q1 and Q4. In five of them the key is three words against two-word distractors,
 and in `enterprise_coach.ts#1` the key is one word against two. This is
 QUIZ-246's defect in a second bank.
 
+`agile_coach.ts#2` is also on QUIZ-252's DORA list, so it is rewritten
+there and recorded here, as QUIZ-246 did with `staff.ts#7`. The other five are
+this ticket's alone.
+
 **Acceptance Criteria:**
-- The six keys and their distractors are rewritten to the same length band
-- Every rewrite is in place, so no citation reference moves
-- `answer-length-stats.mjs` reports no flag on any of the four files
+- `answer-length-stats.mjs` flags zero questions in all four tier files
+- Wrong answers are lengthened or shortened to match. **Never shorten the key at
+  the cost of accuracy**, and never pad it, which is the rule QUIZ-246 states
+- Every fix is in place, so no citation reference moves
+- Re-run in every authoring round, and treat a new flag as a defect in that round
 
 ---
 
@@ -12400,14 +12410,19 @@ QUIZ-246's defect in a second bank.
 
 Ship only the guards that already pass: two tags a question, a known category,
 the category first, tiers within a tenth of each other, and a per-category floor
-at whatever QUIZ-249 measures. The no-empty-cell guard is false and ships inside
-QUIZ-259.
+of 2, or the measured floor if higher. QUIZ-249 cannot leave a line below two.
+`domain/tests/devops-bank.test.ts` is the template, with its
+`QUESTIONS_PER_CATEGORY` constant that every round ratchets. The no-empty-cell
+guard is false and ships inside QUIZ-259.
 
 **Acceptance Criteria:**
 - A domain test fails when any agile question carries a tag count other than
   two, an unknown category, or the category second
 - A domain test fails when any tier drifts more than a tenth from the others
-- A domain test fails when any category falls below the measured floor
+- A domain test fails when any category falls below `QUESTIONS_PER_CATEGORY`,
+  which lands at 2 or at the measured floor if higher
+- A domain test fails when a declared category has no question behind it, as
+  `devops-bank.test.ts:56` does
 - Every guard is green on the day it lands
 
 ---
@@ -12427,6 +12442,8 @@ the supply is there.
 **Acceptance Criteria:**
 - The four questions are rewritten in place, and none is deleted
 - Each rewrite keys a claim in this ledger and cites it
+- Each rewrite lands in the line that is thinnest in its tier at the time, and
+  the ticket records the grid after, so QUIZ-259 sizes round 1 against it
 - The per-category floor is ratcheted to the new measured floor
 - `generate-citations.mjs --area agile --dry-run` is diffed against the previous
   run, and no existing entry changed
@@ -12446,8 +12463,10 @@ points convert to hours, that velocity is comparable across teams, and four
 beliefs with measurements already recorded against them.
 
 **Acceptance Criteria:**
-- At least six `folklore` rows, each with the source that measures against it
-- At least one folklore row in every line
+- At least twelve `folklore` rows, each with the source that measures against
+  it. The four converted ledgers shipped with 8 to 13
+- At least two folklore rows in every line, or the ticket records why a line
+  cannot produce two
 - Every query is recorded verbatim under `### Queries already run`
 - `validate-ledger.mjs` passes
 
@@ -12466,6 +12485,9 @@ studies disagree, and a pass must not resolve them by fiat.
 
 **Acceptance Criteria:**
 - Estimation & Planning reaches 16 keyable claims by `claim-budget.mjs --target 80`
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
 - The measured claims-a-pass rate is recorded
 - Every query is recorded verbatim under `### Queries already run`
 - `validate-ledger.mjs` passes
@@ -12485,6 +12507,9 @@ first job is questions and the second is claims.
 **Acceptance Criteria:**
 - Retrospectives & Improvement reaches 16 keyable claims by
   `claim-budget.mjs --target 80`
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
 - The measured claims-a-pass rate is recorded
 - Every query is recorded verbatim under `### Queries already run`
 - `validate-ledger.mjs` passes
@@ -12506,6 +12531,9 @@ likelier supply.
 **Acceptance Criteria:**
 - Flow & Work-in-Progress reaches 16 keyable claims by
   `claim-budget.mjs --target 80`
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
 - The measured claims-a-pass rate is recorded
 - Every query is recorded verbatim under `### Queries already run`
 - `validate-ledger.mjs` passes
@@ -12524,6 +12552,9 @@ the whole ledger against the gate.
 
 **Acceptance Criteria:**
 - Every line reaches 16 keyable claims by `claim-budget.mjs --target 80`
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
 - Every query is recorded verbatim under `### Queries already run`
 - `validate-ledger.mjs` passes
 - The ticket records the total claims added across QUIZ-253 to QUIZ-257 and
@@ -12545,7 +12576,10 @@ note in `agile.md` claiming `countQuestions` excludes `rookie.ts` is stale, as
 QUIZ-231 found for DevOps.
 
 **Acceptance Criteria:**
-- Every question that keys a claim carries a `key` or `d` reference in the ledger
+- The count of uncovered keyable claims reported by `validate-ledger.mjs` falls
+  by at least twelve from the count QUIZ-257 leaves
+- Every question whose `explanation` names a study or a finding graded in the
+  ledger carries a `key` or `d` reference to it
 - The stale validator note is corrected
 - `validate-ledger.mjs` passes, and the count of uncovered keyable claims is
   recorded as the round supply
@@ -12586,6 +12620,11 @@ QUIZ-260 can run.
 Turn `topicsPickable` on in
 `frontend/src/quizzes/agile/agile-quiz.definition.ts` and remove `'agile'` from
 `UNDER_CONVERSION`. QUIZ-241 is the template.
+
+**Accepted consequence.** A sitting is ten questions and each line holds about
+18 after round 1, so a line survives exactly one sitting a player before the
+picker stops offering it. It comes back when QUIZ-261 lands. DevOps shipped at
+the same 112 and did not record this.
 
 **Acceptance Criteria:**
 - The lobby offers the six agile lines
@@ -12661,17 +12700,18 @@ the extra research pass the epic body authorises runs before QUIZ-264.
 
 **Discovered by:** planning E21 on 2026-09-11
 
-About 72 questions to a bank of 400, with every line at about 67 and every tier
+About 72 questions to a bank of 400, with every line at 66 to 68 and every tier
 at 100.
 
 **This ticket closes E21.** The epic is done when `bank-grid.mjs` reports 400
-questions, six declared categories, 0 of 24 empty cells, a per-category floor
-of at least 60 and a tier spread at or under 1.10x, and when
+questions, six declared categories, 0 of 24 empty cells, every category between
+66 and 68 questions, and a tier spread at or under 1.10x, and when
 `validate-ledger.mjs` is clean at L4 with no claim past its ceiling.
 
 **Acceptance Criteria:**
 - The bank holds 400 questions and the tiers stay within a tenth
-- No cell is empty, and the per-category floor is at least 60
+- No cell is empty, and every category holds between 66 and 68 questions, which
+  is the tightest band 400 over six permits
 - Every option is hand-read against its stem, and every stem stays unique
 - `generate-citations.mjs --area agile --dry-run` is diffed against the previous
   run, and no existing entry changed

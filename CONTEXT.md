@@ -74,6 +74,12 @@ quality. The line is real and the name argued one side of it. "Working Practices
 This test matters most in a bank that exists to correct belief, which is every
 bank keyed to a ledger with folklore rows in it.
 
+**Five or six, added 2026-09-11.** The count is the number of subjects the
+ledger grades, and never a number chosen first. A merge is refused when it puts
+two subjects in one line, or when it puts a line three times the size of its
+thinnest neighbour. Agile drew six because its claims fall into six clusters,
+and DevOps drew five for the same reason.
+
 Whether the questions span today is a different matter and is not the test. A
 bank authored one tier at a time carries holes in the grid no redraw can close,
 because the holes are missing questions rather than a wrong boundary. Drawing
