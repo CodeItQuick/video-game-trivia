@@ -9,7 +9,7 @@ every candidate starts at the entry tier and most never leave it, so excluding i
 puts the evidence base out of reach of almost everyone who plays. The standard is
 unchanged — entry-tier questions key `strong` or `moderate` claims like any other.
 - **Maturity:** L4
-- **Passes:** 6
+- **Passes:** 7
 - **Last researched:** 2026-09-11
 
 ## Claims ledger
@@ -130,6 +130,19 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | agile-112 | Retrospectives that inspect estimation statistics, such as the correlation between story points and actual effort and the consistency of relative estimates, improved teams' estimation capability | moderate | One organisation's experience over several retrospectives; no control | [140] | — |
 | agile-113 | The use of sprints relates positively to product quality and to on-time and on-budget completion, while early and frequent user feedback appears to lengthen time-to-market; stage-gate principles relate negatively to speed and cost | moderate | Survey of 181 software developers; exploratory, self-reported performance | [137] | — |
 | agile-114 | Scrum helps teams reach quality through collaboration, psychological safety, accountability and transparency plus iterative development and inspection, and fails to when the implementation is inconsistent, culture constrains it, the team is in tension, or end-users are inaccessible | moderate | 39 interviews and two case studies; qualitative, and project complexity aggravates every failure condition | [141] | — |
+| agile-115 | About half of successful process-improvement projects backslide within a year and a third within two, and the root cause is leaders withdrawing support rather than a missing culture | moderate | Longitudinal study of 204 improvement projects across Lean, Six Sigma and agile; a working paper, not software-specific | [142] | — |
+| agile-116 | Once an improvement practice is in place, a continuous-improvement culture emerges on its own and sustains it | folklore | [142] names this the myth its data debunks: sustaining improvement needs every level of the organisation and leaders who keep engaging | [142] | — |
+| agile-117 | In a large-scale agile project, most retrospective issues and action items concerned team-level learning, with little reaching the cross-team level | moderate | One longitudinal case, 109 issues and 36 action items from retrospective reports | [77] | — |
+| agile-118 | An iterative improvement process run inside agile teams produced positive effects across five consecutive projects, and developers were willing to take part because the changes were rapid and visible | moderate | Multiple case study of five projects in one setting | [143] | — |
+| agile-119 | Improvements validated inside agile project teams are lost unless organisational-level process improvement changes to receive them | moderate | One longitudinal case study; the finding is about the seam between project and organisation | [144] | — |
+| agile-120 | Scrum team effectiveness can be measured with objective work-system data, such as retrospective items solved by the next sprint and sprint goals met, rather than Likert self-reports | moderate | Design science: 29 measures derived from literature, focus groups and an expert panel, not yet validated against outcomes | [145] | — |
+| agile-121 | Across 74 studies, reflexivity, shared leadership and empowering behaviour are the processes through which agile teams reach effectiveness, and team orientation, psychological safety, shared mental models and transactive memory are the key emergent states | strong | Systematic review across sectors, not software only | [97] | — |
+| agile-122 | Over twelve months of lean management, one team's lead time improved 37 percent, delivery consistency rose 47 percent and customer-reported defects fell 24 percent | moderate | A single nine-person team at BBC Worldwide, with direct observation and statistical analysis | [67] | — |
+| agile-123 | Software development manifests nine wastes: the wrong feature, a mismanaged backlog, rework, unnecessarily complex solutions, extraneous cognitive load, psychological distress, waiting and multitasking, knowledge loss, and ineffective communication | moderate | Grounded theory from two years and five months of participant observation at one consultancy; not statistically generalisable | [146] | — |
+| agile-124 | Practitioners rank task-switching as the most important waste and extra features as the least, and very few organisations identify or eliminate waste beyond local project initiatives | moderate | 23 practitioners in 14 embedded-software organisations, interviews | [147] | — |
+| agile-125 | Lean-agile retraining cut cycle time 81 percent against 23 percent in a control group, and monthly coaching cut it 52 percent against 15, with development costs down about six percent in each | moderate | Two experiments with treatment and control groups; an SSRN working paper, unreviewed | [148] | — |
+| agile-126 | Flow efficiency improved by cutting the idle time a finished feature waits before production, which is where the deployment pipeline's waste sat | moderate | Single descriptive case from version control and production logs | [149] | — |
+| agile-127 | Flow measures derived from cumulative flow diagrams were found useful by practitioners, led to improvements in line with lean principles and became part of the studied company's improvement work | moderate | One industrial case study; usefulness judged by practitioners | [150] | — |
 
 ## Research log
 
@@ -141,6 +154,7 @@ unchanged — entry-tier questions key `strong` or `moderate` claims like any ot
 | 4 | 2026-08-24 | L4 | 0 | 12 question mappings recorded; 22 of 30 in-scope questions flagged |
 | 5 | 2026-09-11 | L4 | 6 | 31 claims added: 15 folklore and 16 keyable, 19 sources added. QUIZ-253 |
 | 6 | 2026-09-11 | L4 | 2 | 13 keyable claims added, 13 sources added. QUIZ-254, Estimation & Planning to 19 |
+| 7 | 2026-09-11 | L4 | 2 | 12 keyable claims and 1 folklore added, 9 sources added. QUIZ-255 and QUIZ-256, Retrospectives and Flow to 16 each |
 
 ### Queries already run
 
@@ -167,6 +181,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `Kanban adoption misconceptions WIP limits challenges software teams empirical`
 - `software effort estimation anchoring expert judgment bias experiment professionals`
 - `sprint planning commitment reliability backlog refinement user story quality INVEST empirical`
+- `continuous improvement action items follow-through agile teams process improvement effectiveness longitudinal`
+- `lean software development waste cycle time batch size flow efficiency empirical study`
 
 ## Open gaps
 
@@ -481,3 +497,12 @@ scope error and a passing validation. The same generalisation is outstanding for
 139. [Expert Estimation of Web-development Effort : Individual Biases and Group Processes](https://consensus.app/papers/details/54b57def6f83554c82a0dea62655f43e/?utm_source=claude_desktop) (Kjetil Moløkken, 2002, 8 citations)
 140. [More effective sprint retrospective with statistical analysis](https://consensus.app/papers/details/eb30ae84ef285bd282f21a208f2c9160/?utm_source=claude_desktop) (Onur Erdoğan et al., 2018, 13 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.1933)
 141. [How Scrum adds value to achieving software quality?](https://consensus.app/papers/details/e39afafd1cfe563ebb79fa7120785227/?utm_source=claude_desktop) (A. Alami et al., 2022, 51 citations, Empirical Software Engineering, DOI: 10.1007/s10664-022-10208-4)
+142. [Making Process Improvements Stick](https://consensus.app/papers/details/beda38d6f69b525a8e3b8a9227045616/?utm_source=claude_desktop) (M. Holweg et al., 2018, 13 citations, DOI: 10.2139/ssrn.3240097)
+143. [An iterative improvement process for agile software development](https://consensus.app/papers/details/f7fe99ec29245d8d980521058f6f4e79/?utm_source=claude_desktop) (O. Salo et al., 2006, 81 citations, Softw. Process. Improv. Pract., DOI: 10.1002/spip.305)
+144. [Integrating agile software development and software process improvement: a longitudinal case study](https://consensus.app/papers/details/38f4ad4538895054847cd862ccabc1e5/?utm_source=claude_desktop) (O. Salo et al., 2005, 55 citations, 2005 International Symposium on Empirical Software Engineering, DOI: 10.1109/isese.2005.1541828)
+145. [Measuring Team Effectiveness in Scrum](https://consensus.app/papers/details/e47022a71a2f5e63910dea80d703a3d4/?utm_source=claude_desktop) (K. Beek et al., 2023, 2 citations, DOI: 10.1007/978-3-031-43703-8_17)
+146. [Software Development Waste](https://consensus.app/papers/details/f6ad1edc7fda5ae085c96fef7714ae5e/?utm_source=claude_desktop) (Todd Sedano et al., 2017, 106 citations, 2017 IEEE/ACM 39th International Conference on Software Engineering (ICSE), DOI: 10.1109/icse.2017.20)
+147. [An exploratory study of waste in software development organizations using agile or lean approaches: A multiple case study at 14 organizations](https://consensus.app/papers/details/44963de0df3a5819b21138330e3f2d28/?utm_source=claude_desktop) (H. Alahyari et al., 2019, 69 citations, Inf. Softw. Technol., DOI: 10.1016/j.infsof.2018.08.006)
+148. [Investments in Lean Agile Software Development Training: The Impact on Productivity and Financial Performance](https://consensus.app/papers/details/756b56e17ff454e8969085255f66b457/?utm_source=claude_desktop) (T. Stone et al., 2019, 2 citations, SSRN Electronic Journal, DOI: 10.2139/ssrn.3359015)
+149. [Continuous, Lean, and Wasteless: Minimizing Lead Time from Development Done to Production Use](https://consensus.app/papers/details/16d7d2f4d98d510d816501d0299fa927/?utm_source=claude_desktop) (Timo Lehtonen et al., 2016, 1 citations, 2016 42th Euromicro Conference on Software Engineering and Advanced Applications (SEAA), DOI: 10.1109/seaa.2016.46)
+150. [Measuring the flow in lean software development](https://consensus.app/papers/details/0033a9cc3e2d5c91a4273e982c3d06f4/?utm_source=claude_desktop) (K. Petersen et al., 2011, 134 citations, Software: Practice and Experience, DOI: 10.1002/spe.975)

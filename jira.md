@@ -12601,8 +12601,23 @@ studies disagree, and a pass must not resolve them by fiat.
 ---
 
 ### QUIZ-255 · Evidence for Retrospectives & Improvement
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249
+
+**Shipped:** 2026-09-11. One query, five sources, **five keyable claims and one
+folklore row** in Retrospectives & Improvement, plus agile-121 for Teams. The
+line goes from **11 to 16**, exactly the gate. The query was run in the same
+sitting as QUIZ-256's and the two share a research-log row.
+
+**The finding that matters is about what happens after the meeting.** agile-115:
+about half of successful improvement projects backslide within a year and a
+third within two, and the root cause is leaders withdrawing support. agile-116
+is the folklore it debunks, that a continuous-improvement culture emerges on its
+own. agile-119 is the software-specific echo: improvements validated inside a
+team are lost unless the organisation changes to receive them.
+
+**Measured claims-a-pass: 6 a query.** The line reached the gate and not the
+aim; the keep-going rule was applied and the second query was spent on Flow.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -12623,8 +12638,23 @@ first job is questions and the second is claims.
 ---
 
 ### QUIZ-256 · Evidence for Flow & Work-in-Progress
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249
+
+**Shipped:** 2026-09-11. One query, five new sources plus two the ledger already
+held, **six keyable claims** in Flow & Work-in-Progress. The line goes from **10
+to 16**, exactly the gate.
+
+**The source-quality caution was warranted.** The Kanban-labelled literature
+returned little new; the supply was lean and waste research outside the label:
+Sedano's nine wastes from two years of participant observation (agile-123),
+Alahyari's ranking of task-switching first and extra features last across 14
+organisations (agile-124), and Petersen's cumulative-flow measures (agile-127).
+Middleton's BBC numbers, already a source since pass 2, now key a claim of
+their own (agile-122). agile-125's training experiment is an unreviewed working
+paper and its boundary says so.
+
+**Measured claims-a-pass: 6 a query.**
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13087,8 +13117,8 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | No        |
-| QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-255 | Evidence for Retrospectives & Improvement | E21 Agile Bank Depth | P2 | Yes       |
+| QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | No        |
