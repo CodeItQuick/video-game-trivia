@@ -610,6 +610,242 @@ const enterpriseCoachQuestions = [
         explanation: 'A pre-registered meta-analysis of 41 studies found only small effects of agile project management on job ' +
             'satisfaction, strain and organisational commitment, against medium-to-large effects on performance and ' +
             'innovative behaviour. The happiness dividend is the smallest one measured.'
+    },
+    {
+        setup: 'A portfolio office wants to price work across the company by summing story points.',
+        question: 'What does the correlation allow?',
+        a: 'Precise pricing',
+        b: 'Rough pricing',
+        c: 'Little pricing',
+        e: 'Perfect pricing',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Human-estimated story points correlated strongly with development time in only 7 percent of 37 ' +
+            'open-source projects and weakly in 35 percent, with misestimation in 78 percent of cases. A sum of points ' +
+            'across teams inherits the weakest of those relationships, so it prices little.'
+    },
+    {
+        setup: 'A programme staffs its estimation panel with its most technical engineers to get the tightest numbers.',
+        question: 'What does the panel tend toward?',
+        a: 'Accuracy',
+        b: 'Pessimism',
+        c: 'Optimism',
+        e: 'Wide ranges',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Team Dynamics'],
+        explanation: 'Estimators with high technical competence are more optimistic than less technical ones, and narrow ' +
+            'intervals do not indicate higher accuracy. The mechanism offered is bottom-up estimation that leaves ' +
+            'tasks out, and technical people are rated more skilled for optimistic estimates, which rewards the bias.'
+    },
+    {
+        setup: 'A portfolio lead wants a leading indicator of defects across many teams.',
+        question: 'What leads the bug count?',
+        a: 'Velocity',
+        b: 'Team size',
+        c: 'Story quality',
+        e: 'Sprint length',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'In six agile open-source projects, a fall in user story quality preceded a rise in bugs by one to ' +
+            'thirteen weeks, with rework and delayed issues following on their own lags. Story quality can be scored ' +
+            'automatically, which makes it a leading indicator the portfolio can watch.'
+    },
+    {
+        setup: 'A programme finds the same three topics in every team retrospective for two years.',
+        question: 'What does recurrence signal?',
+        a: 'Good memory',
+        b: 'Bad facilitators',
+        c: 'Uncontrollable topics',
+        e: 'Lazy teams',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Over three years of retrospectives, certain topics recurred indefinitely either because they recur ' +
+            'naturally as development proceeds or because the team cannot resolve them for lack of control or ' +
+            'complexity. A topic that survives two years of retrospectives is one the team cannot fix from where it ' +
+            'sits.'
+    },
+    {
+        setup: 'A programme audits its retrospective outputs for reasoning and finds mostly bare instructions.',
+        question: 'What share has reasoning?',
+        a: 'A large majority',
+        b: 'About half',
+        c: 'A small minority',
+        e: 'Every single one',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'In 963 statements from 32 student teams, only 13 percent provided justification for a strategy to be ' +
+            'stopped, continued or started. It is an undergraduate sample, and it is the only count of its kind, and a ' +
+            'programme audit landing near it is not a surprise.'
+    },
+    {
+        setup: 'A programme wants a learning mechanism for problems between teams.',
+        question: 'What will not supply it?',
+        a: 'Programme retrospectives',
+        b: 'Communities of practice',
+        c: 'Team retrospectives',
+        e: 'Inter-team stand-ups',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'In one large programme, most retrospective issues and action items concerned team-level learning, with ' +
+            'little reaching across teams. The team retrospective is the mechanism that looks inward, and the ' +
+            'cross-team seam needs a mechanism built for it.'
+    },
+    {
+        setup: 'A programme mandates low WIP limits everywhere to raise throughput across the portfolio.',
+        question: 'What might throughput do?',
+        a: 'Rise',
+        b: 'Hold',
+        c: 'Fall',
+        e: 'Double',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Work-in-progress correlated with productivity across 8,000 items, and a second study measured a positive ' +
+            'WIP-throughput correlation of 0.4 across teams. Lower WIP buys shorter lead time and may cost throughput, ' +
+            'and no study has established the limit where the trade turns.'
+    },
+    {
+        setup: 'A board treats the Kanban literature as a balanced record of successes and failures.',
+        question: 'What does the record lack?',
+        a: 'Successes',
+        b: 'Case studies',
+        c: 'Failures',
+        e: 'Definitions',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Negative results about Kanban are essentially absent from the published technical literature, and the ' +
+            'research is largely descriptive. The confidence attaching to any reported benefit is inflated by the ' +
+            'failures that were never written up.'
+    },
+    {
+        setup: 'A programme invests in a faster build and lead time to production barely moves.',
+        question: 'Where was the time?',
+        a: 'In the build',
+        b: 'In the tests',
+        c: 'In the wait',
+        e: 'In the code',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'A case from version control and production logs found the waste in the deployment pipeline was the idle ' +
+            'time a finished feature waited before production, and flow efficiency improved by cutting that wait. A ' +
+            'faster build shortens the part that was already short.'
+    },
+    {
+        setup: 'A programme keeps annual inter-team plans and quarterly team sprints and calls the mix best of both.',
+        question: 'What does the case predict?',
+        a: 'Best of both',
+        b: 'Faster delivery',
+        c: 'Lost dependency awareness',
+        e: 'Lower cost',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In a unit of thirteen teams, the hybrid of traditional inter-team planning and agile team development ' +
+            'failed to coordinate because dependency awareness was lost when specification, prioritisation, estimation ' +
+            'and allocation were misaligned between the levels. The two cycles could not see each other\'s ' +
+            'dependencies.'
+    },
+    {
+        setup: 'A programme treats every user story as a dependency risk and plans accordingly.',
+        question: 'How many are risks?',
+        a: 'All of them',
+        b: 'Most of them',
+        c: 'About a tenth',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Tool data from more than 70 teams over five years showed dependencies affect about ten percent of user ' +
+            'stories, and that those few have considerable effects on releases and coordination. Planning every story ' +
+            'as a risk spends the effort on the ninety percent that carry none.'
+    },
+    {
+        setup: 'A programme\'s coordination meetings drift from scheduled to ad hoc and back over two years.',
+        question: 'What does the study make of it?',
+        a: 'A failure',
+        b: 'A rare event',
+        c: 'A normal transition',
+        e: 'A tooling gap',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Two large programmes moved both from scheduled to unscheduled coordination meetings and from unscheduled ' +
+            'to scheduled ones, initiated top-down and bottom-up, as coordination needs changed over time. Programme ' +
+            'management needs to track the need rather than fix the format.'
+    },
+    {
+        setup: 'A programme wants innovative behaviour from teams and offers a bonus for ideas.',
+        question: 'What does the research route through?',
+        a: 'Incentives',
+        b: 'Deadlines',
+        c: 'Empowerment',
+        e: 'Competition',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Team autonomy and agile communication contribute to psychological empowerment, which produces innovative ' +
+            'team behaviour, which in turn affects project performance. The route runs through what the team is ' +
+            'allowed to decide, not through what it is paid for deciding.'
+    },
+    {
+        setup: 'A programme runs safety workshops for 38 teams and never states what each team expects of its members.',
+        question: 'What did the study rank higher?',
+        a: 'Felt safety',
+        b: 'Safety workshops',
+        c: 'Norm clarity',
+        e: 'Team size',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In one study of 217 developers across 38 teams in five organisations, norm clarity predicted ' +
+            'self-assessed team performance and job satisfaction 30 and 71 percent more strongly than psychological ' +
+            'safety did. Not replicated, and the cheaper intervention.'
+    },
+    {
+        setup: 'A programme wants developers to raise quality problems early and wonders what it costs.',
+        question: 'What does safety buy?',
+        a: 'Fewer questions',
+        b: 'Faster releases',
+        c: 'Admitted mistakes',
+        e: 'Lower salaries',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety in agile teams promotes software quality by making developers more willing to admit ' +
+            'mistakes and to take initiative on quality issues, in a mixed-methods study of 20 interviews and 423 ' +
+            'survey responses. The early report is the admitted mistake.'
+    },
+    {
+        setup: 'A PMO plans to remove all traditional practice before it adds agile ones.',
+        question: 'What did the profiles show?',
+        a: 'Pure agile led',
+        b: 'Pure traditional led',
+        c: 'Traditional-leaning hybrid led',
+        e: 'No profile led',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'A cluster analysis found a traditional-leaning hybrid with high teamwork quality scored highest on ' +
+            'project success, ahead of pure agile and an agile-leaning hybrid. The authors advise sound traditional ' +
+            'practice before adding agile, which is the opposite of removing it first.'
+    },
+    {
+        setup: 'A programme ranks the agile principles by measured impact on success.',
+        question: 'Which four led?',
+        a: 'Simplicity, pace, tools, docs',
+        b: 'Cost, scope, time, risk',
+        c: 'Delivery, excellence, proactivity, collaboration',
+        e: 'Pay, tenure, size, location',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Among 298 practitioners, regular delivery, technical excellence, team proactivity and customer ' +
+            'collaboration showed the highest impact on agile project success, and process simplicity was not ' +
+            'significant. It is self-reported perception, which sits at the optimistic end of the measures.'
+    },
+    {
+        setup: 'A programme claims agile beat traditional management on every one of five success dimensions.',
+        question: 'On how many did it lead?',
+        a: 'All five',
+        b: 'Four',
+        c: 'Two',
+        e: 'None',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Among 227 project professionals, agile led on two of five success dimensions, impact on the team and ' +
+            'preparing for the future, and was undifferentiated on the other three. Undifferentiated is not reversed, ' +
+            'and it is not a lead either.'
     }
 ];
 exports.default = enterpriseCoachQuestions;

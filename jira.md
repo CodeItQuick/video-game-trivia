@@ -12905,8 +12905,27 @@ About 72 questions to a bank of about 184.
 ---
 
 ### QUIZ-262 · Grow the agile bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-261
+
+**Shipped:** 2026-09-11. **72 questions appended, three a cell, taking the bank
+from 184 to 256.** Floor ratcheted to 42. Domain 399 and server 319 passing.
+Citations: 72 entries added, 0 changed, 0 removed. No claim past its ceiling.
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 11 | 11 | 11 | 10 | 43 |
+| Retrospectives & Improvement | 11 | 11 | 11 | 10 | 43 |
+| Flow & Work-in-Progress | 11 | 11 | 11 | 10 | 43 |
+| Scaling & Transformation | 10 | 10 | 10 | 12 | 42 |
+| Teams, Autonomy & Safety | 11 | 10 | 10 | 11 | 42 |
+| Outcomes & Method Effect | 10 | 11 | 11 | 11 | 43 |
+
+**A levelling pass touched the wrong question once.** Two `scrum_master.ts`
+questions key the same answer text, "Psychological safety", and the levelling
+script matched the earlier one from round 2. The diff caught it, the round-2
+answers were restored, and the script now searches only from the round's first
+index. Rounds 4 and 5 use the bounded script.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13239,6 +13258,6 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | No        |

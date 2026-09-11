@@ -608,6 +608,241 @@ const scrumMasterQuestions = [
         explanation: 'Among 227 project professionals, agile outperformed traditional project management on impact on the team ' +
             'and preparing for the future, and was undifferentiated, not reversed, on the other three dimensions. ' +
             'Across the board is not what the comparison found.'
+    },
+    {
+        setup: 'Your planning poker session breaks down whenever a story is either trivial or enormous.',
+        question: 'Where does error rise?',
+        a: 'On average stories',
+        b: 'On every story',
+        c: 'On the extremes',
+        e: 'On nothing',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker improved estimation performance in most cases and increased estimation error in the ' +
+            'extreme cases, across 101 estimates from one XP team. The middle of the range is where the discussion has ' +
+            'good references; the ends are where it does not.'
+    },
+    {
+        setup: 'You run a short session on cognitive biases before the quarter\'s estimation.',
+        question: 'What does the session change?',
+        a: 'Nothing at all',
+        b: 'It removes anchoring',
+        c: 'It reduces anchoring',
+        e: 'It reverses anchoring',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'A workshop on judgement biases reduced anchoring on 410 professional developers from a large effect to a ' +
+            'medium one and cut estimate variance threefold, without removing it. Awareness mitigates the bias; ' +
+            'nothing tested removes it.'
+    },
+    {
+        setup: 'A tool vendor says its estimation model beats human judgement in every study.',
+        question: 'What did the review find?',
+        a: 'Models won most',
+        b: 'A tie',
+        c: 'Experts won most',
+        e: 'No studies',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Expert judgement was more accurate than formal models in ten of sixteen studies, most often when the ' +
+            'model was not calibrated to the organisation or the experts held context the model lacked. Combining the ' +
+            'two matched the best single method in the four studies that tried it.'
+    },
+    {
+        setup: 'Your reflective practice works in the small, stable team and not in the large, new one.',
+        question: 'What does the meta-analysis say?',
+        a: 'Size never matters',
+        b: 'Tenure never matters',
+        c: 'Both moderate it',
+        e: 'Reflection never works',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'A meta-analysis found team reflexivity improves team performance and that the benefit depends on team ' +
+            'size and team tenure, with leaders who support participation raising reflexivity through psychological ' +
+            'safety. It spans work teams generally, and the pattern matches the two teams.'
+    },
+    {
+        setup: 'A year after your improvement programme succeeded, the old habits are back in half the teams.',
+        question: 'What was the root cause?',
+        a: 'The wrong method',
+        b: 'Lazy teams',
+        c: 'Leaders stopped engaging',
+        e: 'Bad tooling',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'A longitudinal study of 204 improvement projects found about half backslide within a year, and the root ' +
+            'cause is that sustaining improvement involves every level and leaders neglect their part. The myth it ' +
+            'debunks is that a continuous-improvement culture emerges on its own.'
+    },
+    {
+        setup: 'A manager says the retrospective is the last thing any team would cut, since it is so cheap.',
+        question: 'Which meeting goes first?',
+        a: 'Cut last',
+        b: 'Never cut',
+        c: 'Cut first',
+        e: 'Cut never',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'The sprint retrospective is the agile practice most likely to be implemented improperly or sacrificed ' +
+            'when a team is under delivery pressure. Cheap in time and free of immediate output is exactly the profile ' +
+            'of the meeting that goes first.'
+    },
+    {
+        setup: 'Your team was retrained in lean-agile practice, and a control team was not.',
+        question: 'What did cycle time do?',
+        a: 'Rose in both',
+        b: 'Fell in neither',
+        c: 'Fell far more',
+        e: 'Fell the same',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'In an experiment with control groups, lean-agile retraining cut cycle time 81 percent against 23 percent ' +
+            'for the control team, with similar gains in throughput, flow efficiency and WIP, and about six percent ' +
+            'off development costs. It is an unreviewed working paper, and the design is stronger than most in the ' +
+            'field.'
+    },
+    {
+        setup: 'A stakeholder wants faster turnaround on tickets and proposes starting more of them at once.',
+        question: 'What does the data predict?',
+        a: 'Faster turnaround',
+        b: 'No change',
+        c: 'Slower turnaround',
+        e: 'Fewer defects',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Across more than 8,000 work items, lower work-in-progress correlated with shorter lead time, which ' +
+            'Little\'s law, an industrial case and simulation all support. Starting more at once raises WIP, and lead ' +
+            'time goes the other way.'
+    },
+    {
+        setup: 'Your team wants a quantitative Kanban study to settle an argument.',
+        question: 'How many exist?',
+        a: 'Dozens',
+        b: 'Hundreds',
+        c: 'Very few',
+        e: 'None at all',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Kanban research is largely descriptive, and later quantitative work exists but remains sparse: the WIP ' +
+            'study across 8,000 items and a cross-team correlation are the main ones. The argument can be settled by ' +
+            'measuring your own board more easily than by the literature.'
+    },
+    {
+        setup: 'A programme adopted large-scale agile deliberately and asks what improved.',
+        question: 'What correlated with it?',
+        a: 'Stress and pressure',
+        b: 'Turnover and strain',
+        c: 'Sharing and visibility',
+        e: 'Cost and delay',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Intentional large-scale agile adoption correlated with knowledge sharing, project visibility and ' +
+            'coordination effectiveness, and showed no correlation with increased pressure and stress, in two projects ' +
+            'at one company. The absence of a stress effect is the half most in need of replication.'
+    },
+    {
+        setup: 'A consultant presents fifty SAFe case studies as the research base for the framework.',
+        question: 'What are most of them?',
+        a: 'Peer-reviewed studies',
+        b: 'Controlled experiments',
+        c: 'Grey literature',
+        e: 'Meta-analyses',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Almost 90 percent of the large-scale transformation literature is experience reports, and a separate ' +
+            'review found 47 of 52 SAFe adoption cases came from grey literature. Fifty cases is a large pile of the ' +
+            'same kind of evidence.'
+    },
+    {
+        setup: 'A sponsor is told agile transformations succeed where other change programmes fail.',
+        question: 'What does the base rate say?',
+        a: 'Agile is exempt',
+        b: 'Most succeed',
+        c: 'Most fail anyway',
+        e: 'All succeed',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'About two thirds of organisational change efforts are judged unsuccessful regardless of the change method ' +
+            'used, and agile is unlikely to deliver the expected results for most. The figure comes from the general ' +
+            'change literature, and a transformation is a change effort.'
+    },
+    {
+        setup: 'A young agile team falls into the most common organisational pattern of its kind.',
+        question: 'What comes with the pattern?',
+        a: 'Fewest bugs',
+        b: 'Fastest delivery',
+        c: 'Most bugs',
+        e: 'Best morale',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Among thirty agile teams, one structure pattern recurred in over 37 percent of cases, was characteristic ' +
+            'of communities under twelve months old, and carried the highest number of defects. It disappears in ' +
+            'established teams, so it is a claim about a team\'s first year.'
+    },
+    {
+        setup: 'A team asks whether the daily stand-up does anything beyond coordination.',
+        question: 'What else does it raise?',
+        a: 'Sprint velocity',
+        b: 'Test coverage',
+        c: 'Psychological safety',
+        e: 'Weekly overtime',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Daily stand-ups related positively to psychological safety, and through it to work satisfaction and ' +
+            'perceived team performance, in a two-wave survey of 318 agile employees and a student intervention. The ' +
+            'outcomes are perceptions and the direction held in both studies.'
+    },
+    {
+        setup: 'A developer asks for fewer ceremonies and the team insists on the full set for everyone.',
+        question: 'What does the mismatch do?',
+        a: 'Nothing',
+        b: 'Raises velocity',
+        c: 'Lowers well-being',
+        e: 'Raises trust',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Across 149 developers and 1,510 daily observations, a mismatch between the practices a team enacts and ' +
+            'the ones a developer needs lowered well-being in either direction, and frequent team feedback seeking ' +
+            'made the harm worse. The one-size set is the mismatch for that developer.'
+    },
+    {
+        setup: 'A programme spends its effort on tooling and location while the customer stays unavailable.',
+        question: 'Which factor group wins?',
+        a: 'Tooling',
+        b: 'Location',
+        c: 'Customer',
+        e: 'Headcount',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Customer factors and agile process factors predicted process efficiency, product quality and stakeholder ' +
+            'satisfaction more strongly than other groups, among 596 practitioners. Factor rankings do not replicate ' +
+            'well across studies, so the order is one survey\'s, and the customer sits near the top of most.'
+    },
+    {
+        setup: 'A colleague says two decades of agile adoption prove it works.',
+        question: 'What does adoption prove?',
+        a: 'Effectiveness',
+        b: 'Efficiency',
+        c: 'Popularity',
+        e: 'Quality',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Fundamentals'],
+        explanation: 'A 2024 systematic review found far less confirmed empirical evidence for agile\'s benefits than its ' +
+            'popularity would suggest, consistent with the 2008 review that found 36 empirical studies among nearly ' +
+            'two thousand papers. Adoption measures adoption.'
+    },
+    {
+        setup: 'A Scrum team reaches high quality, and a sister team with the same ceremonies does not.',
+        question: 'What tends to differ?',
+        a: 'Sprint length',
+        b: 'Board tooling',
+        c: 'Social conditions',
+        e: 'Story format',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Scrum helps teams reach quality through collaboration, psychological safety, accountability and ' +
+            'transparency, and fails to when the implementation is inconsistent, culture constrains it, the team is in ' +
+            'tension, or end-users are inaccessible. Same ceremonies, different conditions, different quality.'
     }
 ];
 

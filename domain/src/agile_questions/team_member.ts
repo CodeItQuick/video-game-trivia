@@ -612,6 +612,241 @@ const teamMemberQuestions = [
             'transparency, plus iterative development and inspection, and it fails to when the implementation is ' +
             'inconsistent, culture constrains it, the team is in tension, or end-users are inaccessible. The ' +
             'ceremonies were adopted; the conditions were not.'
+    },
+    {
+        setup: 'A team of graduates learns planning poker and their estimates drift lower each sprint.',
+        question: 'What does poker do for novices?',
+        a: 'Corrects optimism',
+        b: 'Changes nothing',
+        c: 'Increases optimism',
+        e: 'Slows them down',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker increased over-optimism among inexperienced estimators, while expert groups using it ' +
+            'produced estimates closer to actual effort. The over-optimism half comes from a student sample and the ' +
+            'expert half is corroborated four times over; a novice room talks itself into a smaller number.'
+    },
+    {
+        setup: 'A stakeholder asks which agile metric has the most sway over what a team decides to do.',
+        question: 'Which metric leads?',
+        a: 'Defects',
+        b: 'Coverage',
+        c: 'Velocity',
+        e: 'Latency',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'A review of thirty industrial studies found velocity and effort estimates to be the most influential ' +
+            'metrics agile teams use, and that teams measure for the same reasons traditional projects do: planning, ' +
+            'tracking, quality and fixing process problems. The influential number is the one used to plan the next ' +
+            'sprint.'
+    },
+    {
+        setup: 'A lead says a good estimator gives the same number for the same task every time.',
+        question: 'What did the study measure?',
+        a: 'Near-identical numbers',
+        b: 'A ten percent drift',
+        c: 'A large drift',
+        e: 'No repeat estimates',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Seven experienced professionals estimated sixty tasks over three months with six repeated, and the same ' +
+            'estimator differed from themselves by a mean of 71 percent, with a correlation of 0.7 between the pairs. ' +
+            'Consistency is not a given even for experts, and inconsistent estimates cannot be learned from.'
+    },
+    {
+        setup: 'A coach notices that reflection pays off for one team and backfires for another.',
+        question: 'What separates the two teams?',
+        a: 'Their tooling',
+        b: 'Their tenure',
+        c: 'Their interdependence',
+        e: 'Their headcount',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Across 332 members of 34 software projects, reflexivity raised effectiveness only where outcome ' +
+            'interdependence was high, and at low interdependence more reflexivity reduced it. Reflection helps a team ' +
+            'whose members need each other to succeed and hurts one whose members do not.'
+    },
+    {
+        setup: 'A team wants its retrospective to say something true about estimation instead of arguing.',
+        question: 'What can it open?',
+        a: 'The org chart',
+        b: 'The roadmap',
+        c: 'Points versus effort',
+        e: 'The holiday calendar',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Retrospectives that inspected estimation statistics, in particular the correlation between story points ' +
+            'and actual effort and the consistency of relative estimates, improved teams\' estimation capability in one ' +
+            'organisation. The data was already there; the meeting had to open it.'
+    },
+    {
+        setup: 'Your team found a better way to handle releases and the wider organisation never adopted it.',
+        question: 'Where does the knowledge go?',
+        a: 'Into the wiki',
+        b: 'Up the chain',
+        c: 'It is lost',
+        e: 'To the next team',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'Improvements validated inside agile project teams are lost unless organisational-level process ' +
+            'improvement changes to receive them. The longitudinal case found the seam between project and ' +
+            'organisation was where the knowledge died, however good it was.'
+    },
+    {
+        setup: 'A manager asks whether lean methods from car factories can help a software team at all.',
+        question: 'What did the comparison show?',
+        a: 'They hurt',
+        b: 'No effect',
+        c: 'They helped',
+        e: 'Only on cost',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Lean practices applied to software development outperformed non-lean approaches on most performance ' +
+            'outcomes in two single-organisation comparisons, an Indian services firm and a BBC division. Neither ' +
+            'controls for which projects chose lean, which is the boundary on the result.'
+    },
+    {
+        setup: 'A team keeps changing its WIP limit and the board never settles into a steady pace.',
+        question: 'What else must be set?',
+        a: 'Sprint length and cadence',
+        b: 'Team size and roles',
+        c: 'Replenishment and capacity',
+        e: 'Story format and template',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A sustainable workflow on a Kanban board depends on the relationship between replenishment rate, resource ' +
+            'capacity and WIP limits, not on the WIP limit alone. That comes from simulation, and it explains why ' +
+            'tuning one dial leaves the board unsteady.'
+    },
+    {
+        setup: 'A team lists its wastes and puts feature bloat at the top and interruptions at the bottom.',
+        question: 'How do practitioners rank them?',
+        a: 'The same way',
+        b: 'Both equal',
+        c: 'The reverse',
+        e: 'Neither counts',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Practitioners in 14 embedded-software organisations ranked task-switching as the most important waste and ' +
+            'extra features as the least. Most had no definition of waste and very few eliminated it beyond local ' +
+            'initiatives, so the ranking is what people feel rather than what was measured.'
+    },
+    {
+        setup: 'A scaled programme finds friction at every level from the board room to the team.',
+        question: 'How far does the tension reach?',
+        a: 'Teams only',
+        b: 'Managers only',
+        c: 'Every level',
+        e: 'Executives only',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Scaling agile produces managerial tensions and unintended side effects at the organisational, ' +
+            'top-management, middle-management and team levels. It is corroborated from three directions: measured ' +
+            'tensions, SAFe cost and rigidity, and measured autonomy losses.'
+    },
+    {
+        setup: 'Your company treats SAFe as a licence purchase rather than a multi-year investment.',
+        question: 'What does SAFe require?',
+        a: 'A licence',
+        b: 'A launch event',
+        c: 'Sustained investment',
+        e: 'A rename',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'SAFe is demanding in effort and cost, and is effective only where the organisation invests substantially ' +
+            'in training, coaching and time for the framework to be absorbed. The evidence comes from organisations ' +
+            'that finished an adoption; those that abandoned one appear in none of the sources.'
+    },
+    {
+        setup: 'A year after adopting SAFe, your company runs a third of its practices and keeps the old release board.',
+        question: 'How common is that mix?',
+        a: 'A rare failure',
+        b: 'Against the rules',
+        c: 'The usual state',
+        e: 'A pilot only',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset ' +
+            'of the framework\'s practices, in Finnish and Irish samples. Whether the mix is a transition or a stable ' +
+            'end state is not established.'
+    },
+    {
+        setup: 'A colleague claims hundreds of studies prove Scrum raises productivity.',
+        question: 'How many studies?',
+        a: 'Hundreds',
+        b: 'Thousands',
+        c: 'Twenty-eight',
+        e: 'None',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Measurement'],
+        explanation: 'The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 ' +
+            'studies. The claim is about the state of the evidence more than about Scrum, and the thinness is ' +
+            'corroborated by the neighbouring literatures.'
+    },
+    {
+        setup: 'Your team is told that open-source projects prove teams always shape the code they write.',
+        question: 'What do those projects show?',
+        a: 'Strict mirroring',
+        b: 'Loose mirroring',
+        c: 'Little mirroring',
+        e: 'Inverse mirroring',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Open-source projects largely do not obey Conway\'s Law, owing to the scale-free structure of both the ' +
+            'module network and the developer network. Open-source contribution patterns differ from employed teams ' +
+            'with assigned ownership, so the finding may not transfer either way.'
+    },
+    {
+        setup: 'Your daily stand-up runs twenty-five minutes and everyone reports upward to the lead.',
+        question: 'Which two factors sour it?',
+        a: 'Time and place',
+        b: 'Size and tools',
+        c: 'Length and reporting',
+        e: 'Day and format',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'From 60 interviews and 79 observed meetings, the factors behind a negative attitude to the stand-up were ' +
+            'status reporting to the manager, and meetings held too often and for too long. Information sharing and ' +
+            'problem solving are what make people value it.'
+    },
+    {
+        setup: 'A team wants both faster and better responses to change and adopts agile to get both.',
+        question: 'What did one firm find?',
+        a: 'Both came',
+        b: 'Neither came',
+        c: 'Only one came',
+        e: 'Speed came twice',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Agile practices improved either a team\'s response effectiveness or its response efficiency, but not both, ' +
+            'in one organisation\'s field study. It has not been replicated, so it is one measurement, and it is the ' +
+            'only one that tests the trade-off.'
+    },
+    {
+        setup: 'Your leadership refuses to run Scrum across two offices because distance will sink the project.',
+        question: 'What does the synthesis say?',
+        a: 'Distance sinks it',
+        b: 'Distance helps it',
+        c: 'No effect on success',
+        e: 'Only with video',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Distributed Scrum has no impact, positive or negative, on overall project success, in a case ' +
+            'meta-analysis with no contradicting synthesis returned. Distribution has coordination costs of its own, ' +
+            'and Scrum is neither the cure nor the cause.'
+    },
+    {
+        setup: 'A firm plans to run its routine maintenance work the same agile way as its new product work.',
+        question: 'Which work suits agile less?',
+        a: 'The novel work',
+        b: 'Both equally',
+        c: 'The routine work',
+        e: 'Neither suits it',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Agile projects outperformed plan-driven ones on innovative software development, and plan-driven projects ' +
+            'outperformed agile on routine development, across 332 members of 34 projects. Running the routine work ' +
+            'agile is choosing the weaker fit for it.'
     }
 ];
 

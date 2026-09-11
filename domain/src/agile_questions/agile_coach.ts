@@ -609,6 +609,243 @@ const agileCoachQuestions = [
         explanation: 'Over six years and 1,969 practitioners, agile and non-agile practitioners agreed on the relative benefits ' +
             'and problem areas of agile techniques, with non-agile practitioners less enamoured of the benefits and ' +
             'more worried about the problems. The disagreement was of degree.'
+    },
+    {
+        setup: 'A data scientist proposes replacing all estimation with a model trained on past tickets.',
+        question: 'What do most teams use?',
+        a: 'Trained models',
+        b: 'Function points',
+        c: 'Expert judgement',
+        e: 'No estimation',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Expert-based estimation, meaning planning poker, analogy and expert judgement, remains the most ' +
+            'frequently used approach in agile, with story points the dominant size metric. That is a claim about ' +
+            'prevalence, and prevalence and accuracy are different questions.'
+    },
+    {
+        setup: 'You tell estimators to disregard the misleading number they heard earlier.',
+        question: 'What does the instruction do?',
+        a: 'Removes the bias',
+        b: 'Halves the bias',
+        c: 'Strengthens the bias',
+        e: 'Delays the bias',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Across four experiments, a biased first impression outlasted later contradicting information, and the ' +
+            'explicit instruction to forget the first information had the paradoxical effect of strengthening it. ' +
+            'First impressions are easy to create and hard to remove, and telling people to remove them makes them ' +
+            'stick.'
+    },
+    {
+        setup: 'Your sprint plans always deliver the same value and a bank asks whether a model can do better.',
+        question: 'What did the model change?',
+        a: 'Nothing at all',
+        b: 'Only planning speed',
+        c: 'Value and delay risk',
+        e: 'Only team morale',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'A model tuned to each team\'s own planning history at a bank, across 4,841 sprints, produced plans with ' +
+            'more business value, closer alignment to sprint goals and less delay risk than the team\'s historical ' +
+            'plans. The criteria it learned were urgency, sprint-goal fit and business value.'
+    },
+    {
+        setup: 'A coach says every team she knows runs retrospectives on the numbers.',
+        question: 'What do four studies find?',
+        a: 'Numbers dominate',
+        b: 'Numbers and memory',
+        c: 'Memory dominates',
+        e: 'Nobody measures',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Teams routinely collect project data and seldom use it systematically in retrospectives, relying on ' +
+            'memory and anecdote, consistently across four studies. No study yet measures whether the data-informed ' +
+            'retrospective outperforms; the finding is that the data is not the input.'
+    },
+    {
+        setup: 'A coach designs an improvement loop and wants developers to keep turning up.',
+        question: 'What keeps them coming?',
+        a: 'Attendance rules',
+        b: 'Refreshments',
+        c: 'Visible change',
+        e: 'Long sessions',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'An iterative improvement process inside agile teams produced positive effects across five consecutive ' +
+            'projects, and developers took part willingly because the changes to their practices were rapid and ' +
+            'visible. Nothing about the loop mandated attendance; the results did.'
+    },
+    {
+        setup: 'A coach wants to show a team its improvement without asking how it feels.',
+        question: 'Which measure is objective?',
+        a: 'Reported team mood',
+        b: 'Perceived code quality',
+        c: 'Retro items solved',
+        e: 'A satisfaction score',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'A design-science study identified 29 objective measures of Scrum team effectiveness from work management ' +
+            'systems, such as retrospective items solved by the next sprint and sprint goals met. They are not yet ' +
+            'validated against outcomes, and they need no survey.'
+    },
+    {
+        setup: 'A team calls Kanban easy and then misapplies its key concepts for a year.',
+        question: 'What do both facts share?',
+        a: 'Nothing',
+        b: 'Bad tooling',
+        c: 'The survey',
+        e: 'Bad luck',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Among 146 experienced practitioners, Kanban was rated easy to learn and useful, and the reported ' +
+            'challenges were organisational support and culture, implementation difficulty, lack of training and ' +
+            'misunderstanding of key concepts. Easy to learn and misunderstood are the same respondents.'
+    },
+    {
+        setup: 'A coach is asked why so many Scrum teams end up with a flow-based hybrid.',
+        question: 'What drives the move?',
+        a: 'Marketing for Kanban',
+        b: 'Pressure from vendors',
+        c: 'Problems with Scrum',
+        e: 'Mandates from executives',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A review of 38 studies found nearly all method transitions run from Scrum to Kanban or to a hybrid, with ' +
+            'problems experienced with Scrum as the stated reasons, and nearly all hybrid teams use flow rather than ' +
+            'sprints. The push comes from inside the sprint.'
+    },
+    {
+        setup: 'A coach lists psychological distress as a software waste and is told that is not a real waste.',
+        question: 'Is it on the list?',
+        a: 'No',
+        b: 'Sometimes',
+        c: 'Yes',
+        e: 'Never',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'The empirical taxonomy from two years of participant observation names nine software wastes, and ' +
+            'psychological distress is one of them, alongside extraneous cognitive load and knowledge loss. The ' +
+            'taxonomy comes from a grounded theory study and is not statistically generalisable, but distress is on ' +
+            'it.'
+    },
+    {
+        setup: 'A coach is asked to pick the scaling framework that will make the teams most effective.',
+        question: 'Which framework wins?',
+        a: 'SAFe above all',
+        b: 'LeSS above all',
+        c: 'None in particular',
+        e: 'Scrum of Scrums',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Across 15,078 team members in 4,013 teams, the choice among SAFe, LeSS, Scrum of Scrums, a custom method ' +
+            'or none did not markedly influence team effectiveness. Differences were detectable and too small to ' +
+            'matter, so the pick is not where the effectiveness comes from.'
+    },
+    {
+        setup: 'A programme assumes a self-managing team cannot sit inside a hierarchy.',
+        question: 'Can the two coexist?',
+        a: 'They cannot',
+        b: 'Hierarchy wins',
+        c: 'They coexisted',
+        e: 'Teams win',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In a longitudinal large-scale case, self-managing and hierarchically organised teams coexisted, agile and ' +
+            'plan-driven practices were mutually enabling, and the method did not scale by adding identical teams. The ' +
+            'nine propositions are a case study\'s, not measured effects.'
+    },
+    {
+        setup: 'A coach tries to map how teams coordinate and finds meetings, roles and artefacts everywhere.',
+        question: 'What kinds were found?',
+        a: 'Meetings and nothing else',
+        b: 'Tools and nothing else',
+        c: 'Meetings, roles, tools',
+        e: 'Roles and nothing else',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Over 1.5 years in one firm, 27 inter-team coordination mechanisms fell into three kinds, coordination ' +
+            'meetings such as communities of practice, coordination roles such as program architects, and tools and ' +
+            'artefacts such as inter-team boards, each with technical, organisational, physical and social ' +
+            'characteristics.'
+    },
+    {
+        setup: 'A coach works with two low-distance distributed teams whose integration is going fine.',
+        question: 'Why is that plausible?',
+        a: 'Luck is involved',
+        b: 'Tooling is better',
+        c: 'Distance is small',
+        e: 'Modules are fewer',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Communication structure and architecture are aligned in distributed development and integration is where ' +
+            'it breaks first, but the effect is strongest where distance is greatest, and low-distance distributed ' +
+            'teams are reported to overcome it. Two nearby teams are the case the boundary describes.'
+    },
+    {
+        setup: 'A coach is asked which team states to build, beyond running the ceremonies.',
+        question: 'Which states matter?',
+        a: 'Velocity and pace',
+        b: 'Tooling and boards',
+        c: 'Safety and shared models',
+        e: 'Titles and grades',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Across 74 studies, team orientation, psychological safety, shared mental models and transactive memory ' +
+            'are the key emergent states through which agile teams reach effectiveness, and reflexivity, shared ' +
+            'leadership and empowering behaviour are the processes. The ceremonies are the occasions those run on.'
+    },
+    {
+        setup: 'A coach assesses a Scrum team on responsiveness, stakeholder concern and improvement, and stops there.',
+        question: 'Which two are missing?',
+        a: 'Tooling and cadence',
+        b: 'Velocity and size',
+        c: 'Autonomy and support',
+        e: 'Pay and tenure',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous ' +
+            'improvement, team autonomy and management support, validated on about 5,000 developers. Autonomy and ' +
+            'management support are the two a team-level assessment tends to leave out.'
+    },
+    {
+        setup: 'A coach is told stage gates give the organisation speed and control at once.',
+        question: 'What did 181 developers report?',
+        a: 'Gates raised speed',
+        b: 'Gates cut cost',
+        c: 'Gates slowed and cost',
+        e: 'Gates did nothing',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'In a survey of 181 software developers, adopting stage-gate principles was negatively associated with ' +
+            'speed and cost performance, while sprints related positively to quality and to on-time and on-budget ' +
+            'completion. Control was not measured; speed and cost went the wrong way.'
+    },
+    {
+        setup: 'A coach is asked to promise that Scrum will fix a programme\'s cost overruns.',
+        question: 'What did practitioners report?',
+        a: 'Costs were fixed',
+        b: 'Schedules were fixed',
+        c: 'No cost benefit',
+        e: 'Scope was fixed',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Eighty-eight Scrum professionals reported no demonstrable benefit on cost control, schedule management or ' +
+            'scope handling, and modest gains in quality, benefits realisation and stakeholder connection. The promise ' +
+            'the coach is asked for is the one the data does not support.'
+    },
+    {
+        setup: 'A coach wants project agility and asks what the team itself contributes to it.',
+        question: 'What raises agility?',
+        a: 'Tenure and seniority',
+        b: 'Size and budget',
+        c: 'Autonomy and diversity',
+        e: 'Fewer clients involved',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Across 292 agile projects, team autonomy, team diversity and client collaboration related positively to ' +
+            'project agility, which related to on-time and on-budget completion and to success ratings from sponsor, ' +
+            'client and team. The team\'s adaptive performance carried part of the effect.'
     }
 ];
 
