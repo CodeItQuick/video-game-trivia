@@ -63,8 +63,9 @@ describe('the floor under each agile category', () => {
     // Ratcheted by each step of E21 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-251 filed it at 3, which was
     // the whole of Retrospectives & Improvement after the retag. QUIZ-258 raised
-    // it to 4 by rewriting the thirteen uncited questions in place.
-    const QUESTIONS_PER_CATEGORY = 4;
+    // it to 4 by rewriting the thirteen uncited questions in place, and QUIZ-259
+    // to 18 with round 1.
+    const QUESTIONS_PER_CATEGORY = 18;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -75,6 +76,25 @@ describe('the floor under each agile category', () => {
         );
 
         expect(short).toEqual([]);
+    });
+
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-251 deliberately left this out and QUIZ-259 adds it here, in the
+        // same diff as the questions that make it pass. Seven of 24 cells were
+        // empty after the retag and one after QUIZ-258.
+        const missing = AGILE_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
     });
 });
 

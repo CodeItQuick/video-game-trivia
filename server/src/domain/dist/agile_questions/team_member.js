@@ -139,6 +139,243 @@ const teamMemberQuestions = [
         explanation: 'SAFe is the most widely adopted agile scaling framework. Adoption says nothing about fit: the comparison ' +
             'evidence finds the choice among SAFe, LeSS, Scrum of Scrums, a custom method or none makes little ' +
             'measurable difference to team effectiveness, and SAFe is demanding in effort and cost.'
+    },
+    {
+        setup: 'You join your first sprint planning and the team holds up cards with numbers on them.',
+        question: 'What are they doing?',
+        a: 'Voting on priority',
+        b: 'Bidding for tasks',
+        c: 'Estimating in points',
+        e: 'Rating the sprint',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Fundamentals'],
+        explanation: 'Expert-based estimation, meaning planning poker, analogy and expert judgement, remains the most ' +
+            'frequently used approach in agile teams, and story points are the dominant size metric. The cards are ' +
+            'planning poker: each person commits to a size before anyone speaks, then the room discusses the spread.'
+    },
+    {
+        setup: 'A stakeholder converts your five-point story into five days on the project plan.',
+        question: 'How well do points track time?',
+        a: 'Very closely',
+        b: 'Exactly',
+        c: 'Weakly, mostly',
+        e: 'Not at all',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Across 37,440 user stories in 37 open-source projects, human-estimated story points correlated strongly ' +
+            'with development time in only 7 percent of projects, moderately in 58 percent and weakly in 35 percent, ' +
+            'and estimators misestimated in 78 percent of cases. Points are a relative size, and the day count is a ' +
+            'guess dressed as a conversion.'
+    },
+    {
+        setup: 'Your team averages every individual estimate in a spreadsheet instead of discussing them.',
+        question: 'What does discussion add?',
+        a: 'Nothing measurable',
+        b: 'More optimism',
+        c: 'Less optimism',
+        e: 'Longer meetings',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'When the same professionals discussed their estimates in groups, the group estimates were less optimistic ' +
+            'and closer to the actual effort than the mechanical average of their individual estimates. The discussion ' +
+            'surfaces activities that individuals left out, which is where the optimism came from.'
+    },
+    {
+        setup: 'Just before estimating, a manager mentions that the last similar project took about two weeks.',
+        question: 'What does that number do?',
+        a: 'Nothing at all',
+        b: 'Helps calibration',
+        c: 'Anchors the estimate',
+        e: 'Speeds up consensus',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Numerical anchors had a large effect on the estimates of 381 software professionals across three ' +
+            'experiments, and neither a less precise number nor a less credible source reduced it. Even an implausible ' +
+            'figure from someone with no standing pulls the estimate toward it, so a number said aloud before ' +
+            'estimating is not neutral.'
+    },
+    {
+        setup: 'The sprint is running late and the Scrum Master proposes skipping this retrospective to save time.',
+        question: 'How often is the retro cut?',
+        a: 'Quite rare',
+        b: 'Strictly forbidden',
+        c: 'The most common',
+        e: 'Only in startups',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Fundamentals'],
+        explanation: 'The sprint retrospective is the agile practice most likely to be implemented improperly or sacrificed ' +
+            'when a team is under delivery pressure. It is the meeting with no immediate output, so it is the first to ' +
+            'go, and the improvement it was meant to buy goes with it.'
+    },
+    {
+        setup: 'Your retrospectives are silent, and a coach proposes running the next one as a structured game.',
+        question: 'What do retro games change?',
+        a: 'Games trivialise it',
+        b: 'No difference',
+        c: 'Participation rises',
+        e: 'Only for juniors',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Structured retrospective formats, including games and scaffolding that prompts people to justify and ' +
+            'critique what they say, raise participation and the measured depth of reflection. Six Scrum teams with ' +
+            'common retrospective problems found games cut dullness, complaint lists and unequal participation.'
+    },
+    {
+        setup: 'A retrospective note reads "stop doing code review on Fridays" and nothing else.',
+        question: 'What does the note lack?',
+        a: 'An owner',
+        b: 'A date',
+        c: 'A justification',
+        e: 'A vote',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Fundamentals'],
+        explanation: 'In a corpus of 963 retrospective statements from 32 teams, only 13 percent gave a justification for a ' +
+            'strategy to be stopped, continued or started. A note with no reason cannot be argued with, cannot be ' +
+            'checked later, and teaches the team nothing about why.'
+    },
+    {
+        setup: 'Your team holds every retrospective without fail and the process never changes.',
+        question: 'What does attendance guarantee?',
+        a: 'Deep team reflection',
+        b: 'Steady process improvement',
+        c: 'Nothing by itself',
+        e: 'Fewer shipped defects',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Holding a retrospective does not by itself produce the deeper levels of reflection the practice is meant ' +
+            'to achieve. Teams report and respond; fewer relate and reason; fewer still reconstruct how they work. The ' +
+            'meeting is the occasion, and the reflection has to be done on purpose.'
+    },
+    {
+        setup: 'Your board shows every developer working on three items at once, and delivery feels slow.',
+        question: 'What shortens lead time?',
+        a: 'More parallel items',
+        b: 'Longer sprint length',
+        c: 'Less in progress',
+        e: 'More team members',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Across more than 8,000 work items over four years, lower work-in-progress correlated with shorter lead ' +
+            'time, which is the claim the Kanban literature makes. Three items each means every one of them waits two ' +
+            'thirds of the time.'
+    },
+    {
+        setup: 'A manager asks what Kanban is actually known to deliver, beyond the sales pitch.',
+        question: 'Which benefit is best supported?',
+        a: 'Fewer meetings',
+        b: 'Cheaper tooling',
+        c: 'Work visibility',
+        e: 'Smaller teams',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A synthesis of twenty primary studies found the benefits with the most empirical confidence to be work ' +
+            'visibility, control of project activities, flow of work and time-to-market. Organisational culture was ' +
+            'the most reported challenge. The rest of the pitch has less behind it.'
+    },
+    {
+        setup: 'Your team keeps rebuilding features nobody asked for and calls it iteration.',
+        question: 'What is rebuilding the unwanted?',
+        a: 'Refinement',
+        b: 'Slack time',
+        c: 'Waste',
+        e: 'Discovery',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Two years of participant observation at one consultancy produced a taxonomy of nine software wastes, and ' +
+            'building the wrong feature or product heads it, alongside a mismanaged backlog, rework, needless ' +
+            'complexity, cognitive load, distress, waiting, knowledge loss and poor communication. Iteration is a ' +
+            'method; rebuilding the unwanted is waste under any name.'
+    },
+    {
+        setup: 'Your team agreed to try Kanban and cannot agree what the WIP limit should be.',
+        question: 'How normal is the argument?',
+        a: 'Very unusual',
+        b: 'A sign of failure',
+        c: 'Among the hardest parts',
+        e: 'Only at scale',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Setting effective work-in-progress limits is among the hardest parts of adopting Kanban, and it is a ' +
+            'named challenge again when Kanban is scaled across sites. No published case offers a rule for the right ' +
+            'limit, so a team arguing about it is doing the normal work.'
+    },
+    {
+        setup: 'A new hire asks which agile method they are most likely to meet at their next job.',
+        question: 'Which is most common?',
+        a: 'Kanban',
+        b: 'XP',
+        c: 'Scrum',
+        e: 'Crystal',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Fundamentals'],
+        explanation: 'Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban, ' +
+            'in survey after survey. Adoption says nothing about fit: the practices a team picks affect its agility ' +
+            'more than which method it names.'
+    },
+    {
+        setup: 'Leadership announces an agile transformation and promises it will succeed where past changes failed.',
+        question: 'How do most change efforts end?',
+        a: 'Most succeed',
+        b: 'Half succeed',
+        c: 'Two thirds fail',
+        e: 'Nobody measures it',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'About two thirds of organisational change efforts are judged unsuccessful regardless of the change method ' +
+            'used. An agile transformation is a change effort and starts from that base rate, which is why the success ' +
+            'factors are about the organisation rather than the framework.'
+    },
+    {
+        setup: 'After the transformation, every developer is expected to work on any team\'s code.',
+        question: 'What does the research say?',
+        a: 'It works',
+        b: 'Only with pairing',
+        c: 'Specialists still needed',
+        e: 'Only for seniors',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'In a large-scale transformation, team interchangeability can be limited and specialisation may still be ' +
+            'required. Without a common framework and enough training and coaching, the expectation that anyone can ' +
+            'work anywhere produces a slower organisation, not a more flexible one.'
+    },
+    {
+        setup: 'A developer hides a bug they introduced, because the last person who admitted one was blamed.',
+        question: 'What lets bugs be admitted?',
+        a: 'A test suite',
+        b: 'Code review',
+        c: 'Psychological safety',
+        e: 'A ticket system',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety in agile teams promotes software quality by making developers more willing to admit ' +
+            'mistakes and to take initiative on quality issues. A team that punishes the admission loses the report, ' +
+            'and the bug stays in the code.'
+    },
+    {
+        setup: 'A sceptical executive asks whether agile has any measured effect on project success at all.',
+        question: 'What did the large study show?',
+        a: 'No effect',
+        b: 'Worse on efficiency',
+        c: 'Positive on both',
+        e: 'Only on satisfaction',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 1,002 projects in multiple industries and countries, agile use had a positive effect on both ' +
+            'dimensions of project success measured: efficiency and overall stakeholder satisfaction against ' +
+            'organisational goals. The quality of the vision was a marginal moderator.'
+    },
+    {
+        setup: 'Your team adopted daily stand-ups and nothing else, and calls itself agile.',
+        question: 'What predicts better outcomes?',
+        a: 'One practice, done well',
+        b: 'The right tool',
+        c: 'More practices combined',
+        e: 'A certified coach',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Adopting more agile practices in combination correlates with better project outcomes than adopting few. ' +
+            'The effect holds within the range studied and depends on project size and culture, and a large ' +
+            'traditional organisation can adopt many practices and still not benefit.'
     }
 ];
 exports.default = teamMemberQuestions;

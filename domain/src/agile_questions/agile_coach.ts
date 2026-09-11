@@ -133,6 +133,244 @@ const agileCoachQuestions = [
             'they produce, so for sixty unanalysed items the right criterion is speed rather than method loyalty. Rough ' +
             'relative buckets get the ordering you need without pretending to a precision nobody has yet. Choosing on ' +
             'accuracy grounds here is choosing on a difference the measurements do not find.'
+    },
+    {
+        setup: 'A newly formed team plays planning poker and its estimates come out more optimistic than before.',
+        question: 'Who does poker help?',
+        a: 'Every group',
+        b: 'No group',
+        c: 'Experienced groups',
+        e: 'Novice groups',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker increased over-optimism among inexperienced estimators, while expert groups using it ' +
+            'produced estimates closer to actual effort than the statistical combination of their individual ' +
+            'estimates. The method amplifies what the room already knows, in either direction.'
+    },
+    {
+        setup: 'A team of experts asks whether planning poker beats each of them estimating alone.',
+        question: 'Does poker beat the expert?',
+        a: 'Poker wins',
+        b: 'Solo wins',
+        c: 'No advantage',
+        e: 'Depends on size',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Planning poker does not outperform individual expert estimation of the same tasks. It beats the ' +
+            'mechanical average of the individuals, which is a different comparison, and the belief that the ceremony ' +
+            'beats the expert is not what was measured.'
+    },
+    {
+        setup: 'Your best estimator gave two different numbers for the same task a month apart.',
+        question: 'How large is that effect?',
+        a: 'Under 10 percent',
+        b: 'About 25 percent',
+        c: 'About 70 percent',
+        e: 'Negligible',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'When seven experienced professionals estimated sixty tasks over three months with six repeated, the same ' +
+            'estimator differed from themselves by a mean of 71 percent, with a correlation of 0.7 between the pairs. ' +
+            'An estimate that inconsistent is hard to learn from, which is why consistency is a target in its own ' +
+            'right.'
+    },
+    {
+        setup: 'A coach pushes every team toward deeper reflection regardless of how their goals link.',
+        question: 'When does reflection hurt?',
+        a: 'Never',
+        b: 'In small teams',
+        c: 'Low interdependence',
+        e: 'With juniors',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Across 332 members of 34 software projects, team reflexivity raised effectiveness only where outcome ' +
+            'interdependence was high, and at low interdependence more reflexivity reduced effectiveness. A team whose ' +
+            'members do not need each other to succeed gains nothing from reflecting together, and can lose by it.'
+    },
+    {
+        setup: 'A team with two cliques runs more retrospectives, and the friction gets worse.',
+        question: 'What did more retros do?',
+        a: 'Retros heal cliques',
+        b: 'No link',
+        c: 'Reflexivity worsens it',
+        e: 'Only stand-ups help',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Retrospectives raise team reflexivity and information elaboration. Elaboration reduces the conflict that ' +
+            'subgroups cause, while the added reflexivity, to the authors\' surprise, makes the subgroup effect on ' +
+            'conflict and satisfaction worse. The sharing helps and the reflecting does not.'
+    },
+    {
+        setup: 'Teams improve their own process and the organisation keeps running the old one around them.',
+        question: 'What gets lost?',
+        a: 'Nothing',
+        b: 'Only morale',
+        c: 'Validated improvements',
+        e: 'Only velocity',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'Improvements validated inside agile project teams are lost unless organisational-level process ' +
+            'improvement changes to receive them. The longitudinal case found the seam between project and ' +
+            'organisation was where the knowledge died.'
+    },
+    {
+        setup: 'A colleague notes that every Kanban paper reports success and asks what to make of it.',
+        question: 'What does Kanban research lack?',
+        a: 'Case studies',
+        b: 'Practitioner reports',
+        c: 'Negative results',
+        e: 'Definitions',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Negative results about Kanban are essentially absent from the published technical literature, and the ' +
+            'research is largely descriptive. A body of work with no failures in it is not proof that nothing fails; ' +
+            'it is a gap the synthesis authors flag themselves.'
+    },
+    {
+        setup: 'A team tuned its WIP limits carefully, and the board still starves and floods.',
+        question: 'What else governs flow?',
+        a: 'Nothing else',
+        b: 'Team size only',
+        c: 'Capacity and replenishment',
+        e: 'Story size only',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A sustainable workflow on a Kanban board depends on the relationship between replenishment rate, resource ' +
+            'capacity and WIP limits, not on the WIP limit alone. That result comes from simulation rather than field ' +
+            'measurement, and it explains a board that misbehaves with a well-chosen limit.'
+    },
+    {
+        setup: 'A firm applied lean practices to some software projects and compared them with the rest.',
+        question: 'How did lean projects do?',
+        a: 'Worse on most',
+        b: 'About the same',
+        c: 'Better on most',
+        e: 'Better on cost only',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Lean practices applied to software development outperformed non-lean approaches on most performance ' +
+            'outcomes, in a detailed case and empirical analysis at an Indian software services firm. The mechanism ' +
+            'offered is earlier problem identification and keeping problem and solution together in time, space and ' +
+            'person.'
+    },
+    {
+        setup: 'Two divisions start the same transformation; one has years of lean experience and the other has none.',
+        question: 'What sets the divisions apart?',
+        a: 'Budget',
+        b: 'Team size',
+        c: 'Prior experience',
+        e: 'Tool choice',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Company culture, prior agile and lean experience, management support and value unification are key ' +
+            'scaling success factors, while resistance to change and an aggressive roll-out are the named failure ' +
+            'factors. The division with the history starts ahead, whatever the budget.'
+    },
+    {
+        setup: 'Management plans across teams the old way while teams run sprints, and nobody sees the dependencies.',
+        question: 'What breaks coordination?',
+        a: 'Too many meetings',
+        b: 'Tool mismatch',
+        c: 'Misaligned planning',
+        e: 'Team size',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In a unit of thirteen teams, hybrids of traditional inter-team planning and agile team development failed ' +
+            'to coordinate because dependency awareness was lost when specification, prioritisation, estimation and ' +
+            'allocation were misaligned between the two levels. The dependencies existed; the two planning cycles ' +
+            'could not see each other.'
+    },
+    {
+        setup: 'A programme starts with few scheduled meetings to stay agile and struggles to build shared understanding.',
+        question: 'Which meetings come first?',
+        a: 'Fewer meetings',
+        b: 'Only ad hoc ones',
+        c: 'Scheduled ones early',
+        e: 'No meetings',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Two large programmes moved both from scheduled to unscheduled coordination meetings and back, initiated ' +
+            'top-down and bottom-up. The recommendation is to identify the important scheduled meetings early, because ' +
+            'enough of them is what builds a common understanding of the domain.'
+    },
+    {
+        setup: 'A team with real autonomy starts proposing product ideas nobody asked for.',
+        question: 'What is the mechanism?',
+        a: 'Boredom',
+        b: 'Peer pressure',
+        c: 'Psychological empowerment',
+        e: 'Slack time',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Team autonomy and agile communication contribute to psychological empowerment, which produces innovative ' +
+            'team behaviour, which in turn affects project performance. The unasked-for ideas are the empowerment ' +
+            'showing.'
+    },
+    {
+        setup: 'Two teams feel equally safe; one has clear norms and reports far higher satisfaction.',
+        question: 'What predicts satisfaction more?',
+        a: 'Felt safety',
+        b: 'Team autonomy',
+        c: 'Norm clarity',
+        e: 'Team size',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Team norm clarity predicts software developers\' self-assessed team performance and job satisfaction more ' +
+            'strongly than psychological safety does. Knowing what the team expects of you does more for satisfaction ' +
+            'than knowing you will not be punished.'
+    },
+    {
+        setup: 'A team runs every ceremony by the book, and one developer says it is too much.',
+        question: 'What does the mismatch cost?',
+        a: 'Nothing',
+        b: 'Velocity',
+        c: 'Well-being',
+        e: 'Trust',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Across 149 developers and 1,510 daily observations, a mismatch between the agile practices a team enacts ' +
+            'and the ones a developer needs lowered well-being in either direction, and frequent team feedback seeking ' +
+            'amplified the harm. Too much practice is a mismatch as much as too little.'
+    },
+    {
+        setup: 'A team adopted agile practices to respond both faster and better to change.',
+        question: 'What did the field study find?',
+        a: 'Both of them improve',
+        b: 'Neither of them improves',
+        c: 'One or the other',
+        e: 'Only speed improves',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Agile practices improved either a team\'s response effectiveness or its response efficiency, but not both, ' +
+            'in one organisation\'s field study. No replication came back across three passes, so the finding is one ' +
+            'organisation\'s, and it is the only measurement of that trade-off.'
+    },
+    {
+        setup: 'A product team uses sprints but skips early user feedback to protect the deadline.',
+        question: 'What does the survey link to speed?',
+        a: 'Feedback',
+        b: 'Gates',
+        c: 'Sprints',
+        e: 'Documents',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'In a survey of 181 developers, the use of sprints related positively to product quality and to on-time ' +
+            'and on-budget completion, while early and frequent user feedback appeared to lengthen time-to-market, and ' +
+            'stage-gate principles related negatively to speed and cost. Skipping the feedback protects the date and ' +
+            'forfeits what the feedback was for.'
+    },
+    {
+        setup: 'A team adopted Scrum expecting cost and schedule control to improve.',
+        question: 'Where were the gains?',
+        a: 'Cost and budget',
+        b: 'Schedule and dates',
+        c: 'Quality and stakeholders',
+        e: 'Scope and change',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Eighty-eight Scrum professionals reported no demonstrable benefit on cost control, schedule management or ' +
+            'scope handling from adopting Scrum, and modest gains in quality control, benefits realisation and ' +
+            'stakeholder connection. The gains were real and not the across-the-board step change anticipated.'
     }
 ];
 

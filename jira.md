@@ -12776,8 +12776,44 @@ QUIZ-231 found for DevOps.
 ---
 
 ### QUIZ-259 · Grow the agile bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-251, QUIZ-258
+
+**Shipped:** 2026-09-11. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 18. Domain 399 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 5 | 5 | 5 | 4 | 19 |
+| Retrospectives & Improvement | 5 | 5 | 5 | 4 | 19 |
+| Flow & Work-in-Progress | 5 | 5 | 5 | 4 | 19 |
+| Scaling & Transformation | 4 | 4 | 4 | 6 | 18 |
+| Teams, Autonomy & Safety | 5 | 4 | 4 | 5 | 18 |
+| Outcomes & Method Effect | 4 | 5 | 5 | 5 | 19 |
+
+**Zero empty cells of 24, floor 18, tier spread 1.00x.** Every line is past ten,
+so QUIZ-260 can run. Uncovered keyable claims fell from 72 to 15; 71 distinct
+claims are keyed by round 1's 72 questions, so no claim was stacked.
+
+**Twenty of the first-draft stems collided with another bank.** The append
+script checks every new stem against all fourteen banks before it writes, and
+it refused the batch. Short interrogatives such as "What is missing?" and "What
+does the evidence say?" are already taken several times over. Every stem was
+made specific to its setup and the batch went in clean.
+
+**Thirty-five answers were flagged for length on the first draft**, all keys of
+three words against two-word distractors. The wrong answers were lengthened to
+match and no key was touched. A round of 72 short-form questions should expect
+this and budget the levelling pass.
+
+**A line diff of the generated citations misleads.** `git diff` showed 37
+removed lines after this round, all of them code quality entries that moved
+because the file is sorted by stem. An entry-level comparison against `HEAD`
+showed **72 added, 0 changed, 0 removed**, which is the check that matters.
+Rounds 2 to 5 use the entry comparison.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13172,7 +13208,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-256 | Evidence for Flow & Work-in-Progress | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-257 | Take Outcomes, Scaling and Teams to the gate | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | No        |

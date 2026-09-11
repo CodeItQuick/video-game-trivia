@@ -136,6 +136,243 @@ const scrumMasterQuestions = [
         explanation: 'Two literature reviews of twelve commonly reported agile practices against six conditions for project ' +
             'success found that most practices have both positive and negative reported effects, and only a few have a ' +
             'solely positive one. A practice is adopted for its intended effect and brings the others with it.'
+    },
+    {
+        setup: 'Estimating sixty stories by planning poker will take the whole afternoon.',
+        question: 'What halves the time?',
+        a: 'Silent voting rounds',
+        b: 'Much smaller stories',
+        c: 'Bucket or affinity',
+        e: 'Skipping the discussion',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker, the bucket system and affinity estimation did not differ significantly in accuracy, and ' +
+            'the latter two took about half the time. For a long backlog the faster methods lose nothing that was ' +
+            'measured.'
+    },
+    {
+        setup: 'The same complaint about estimation accuracy comes up in every retrospective and nothing changes.',
+        question: 'What is that a sign of?',
+        a: 'Bad facilitation',
+        b: 'Lazy developers',
+        c: 'Opinion without evidence',
+        e: 'Too few retros',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Over three years of retrospectives in a large organisation, discussions unsupported by evidence reflected ' +
+            'participants\' opinions rather than reality, and some topics recurred indefinitely because the team could ' +
+            'not resolve them. The estimation complaint did not match the true situation, and improving it was harder ' +
+            'than the room assumed.'
+    },
+    {
+        setup: 'Developers stopped attending improvement sessions because nothing they proposed ever landed.',
+        question: 'What kept others engaged?',
+        a: 'Attendance bonuses',
+        b: 'Mandatory attendance rules',
+        c: 'Rapid visible change',
+        e: 'Much longer sessions',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'An iterative improvement process run inside agile teams produced positive effects across five consecutive ' +
+            'projects, and developers were willing to take part because the changes to their working practices were ' +
+            'rapid and visible. Participation follows evidence that participating does something.'
+    },
+    {
+        setup: 'Your retrospective wants to improve estimation and has only feelings to go on.',
+        question: 'Which statistic helps?',
+        a: 'Lines of code',
+        b: 'Meeting length',
+        c: 'Points against effort',
+        e: 'Commit counts',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Retrospectives that inspected estimation statistics, in particular the correlation between story points ' +
+            'and actual effort and the consistency of relative estimates, improved teams\' estimation capability in one ' +
+            'organisation\'s experience. The data was already being collected; the retrospective just had to open it.'
+    },
+    {
+        setup: 'A manager wants to compare Scrum teams and refuses to rely on a five-point survey.',
+        question: 'What can be measured instead?',
+        a: 'Nothing objective exists',
+        b: 'Only sprint velocity',
+        c: 'Retro items solved',
+        e: 'Hours logged weekly',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'A design-science study identified 29 objective measures of Scrum team effectiveness that can be derived ' +
+            'from work management systems, such as the number of retrospective items solved by the next sprint and how ' +
+            'often the sprint goal was met. They are not yet validated against outcomes, but they are not a Likert ' +
+            'scale either.'
+    },
+    {
+        setup: 'Your team cut its WIP limit hard, and the number of items finished per week fell.',
+        question: 'What does the data say?',
+        a: 'That is impossible',
+        b: 'Quality rose instead',
+        c: 'WIP tracks productivity',
+        e: 'Limit still too high',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'In the one quantitative study of WIP across 8,000 work items, work-in-progress correlated with ' +
+            'productivity as well as with lead time, which is inconsistent with the claim that lowering WIP above some ' +
+            'threshold improves productivity. Lower WIP bought shorter lead times and cost throughput, and no study ' +
+            'has established the optimal limit.'
+    },
+    {
+        setup: 'Your maintenance team wants to drop sprints for a continuous flow of tickets.',
+        question: 'What do transitions show?',
+        a: 'Mostly Kanban to Scrum',
+        b: 'Rarely done at all',
+        c: 'Mostly Scrum to Kanban',
+        e: 'Usually reversed later',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A review of 38 studies found nearly all reported transitions run from Scrum to Kanban or to a hybrid, and ' +
+            'the stated reasons are problems experienced with Scrum. Almost all the hybrid teams use flow rather than ' +
+            'sprints. A maintenance team asking this is following the common path.'
+    },
+    {
+        setup: 'Your board has columns, and nobody can say where the work piles up.',
+        question: 'What makes the pile visible?',
+        a: 'A burndown',
+        b: 'Velocity',
+        c: 'Cumulative flow',
+        e: 'Story points',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Flow measures derived from cumulative flow diagrams were found useful by practitioners in an industrial ' +
+            'case, led to improvements in line with lean principles, and became part of the company\'s improvement ' +
+            'work. A band that widens on the diagram is a queue growing in a column.'
+    },
+    {
+        setup: 'A director asks what lean management actually did for one software team over a year.',
+        question: 'What moved?',
+        a: 'Nothing that was measured',
+        b: 'Only team morale',
+        c: 'Lead time and defects',
+        e: 'Only the headcount',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Over twelve months at BBC Worldwide, a nine-person team\'s lead time to deliver improved 37 percent, ' +
+            'consistency of delivery rose 47 percent and customer-reported defects fell 24 percent, under direct ' +
+            'observation and statistical analysis. It is one team, and it is the clearest measured lean result in ' +
+            'software.'
+    },
+    {
+        setup: 'Your organisation wants SAFe without paying for training, coaching or time to absorb it.',
+        question: 'What does SAFe need to work?',
+        a: 'It works fine anyway',
+        b: 'Training is fully optional',
+        c: 'It fails without investment',
+        e: 'Coaching actively hurts it',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'SAFe is demanding in effort and cost, and is effective only where the organisation invests substantially ' +
+            'in training, coaching and time for the framework to be absorbed. The framework without the investment is ' +
+            'the expense without the return.'
+    },
+    {
+        setup: 'Since scaling, middle managers say their role is unclear and teams say they are pulled two ways.',
+        question: 'What is that?',
+        a: 'A rare failure',
+        b: 'Bad hiring',
+        c: 'An expected tension',
+        e: 'A tooling gap',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Scaling agile produces managerial tensions and unintended side effects at the organisational, ' +
+            'top-management, middle-management and team levels. The unclear middle role is the documented pattern, not ' +
+            'a local accident.'
+    },
+    {
+        setup: 'Your programme spends hours on dependency boards for stories that rarely depend on anything.',
+        question: 'How many stories have dependencies?',
+        a: 'Most of them',
+        b: 'About half of them',
+        c: 'About one in ten',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Tool data from more than 70 teams over five years showed dependencies between user stories affect about ' +
+            'ten percent of stories, and that those few have considerable effects on releases and on coordination ' +
+            'across teams. The board is for the tenth, and the tenth is the expensive part.'
+    },
+    {
+        setup: 'A team given more say over how it works starts raising problems sooner.',
+        question: 'What links the two?',
+        a: 'Pure coincidence',
+        b: 'Better pay',
+        c: 'Safety from autonomy',
+        e: 'Fewer status meetings',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In software teams, autonomy increases psychological safety, and psychological safety has a positive ' +
+            'effect on both team reflexivity and team performance. The say over the work is what makes speaking about ' +
+            'it feel safe.'
+    },
+    {
+        setup: 'Your most productive team lost two members in a quarter and its output dropped.',
+        question: 'What does research name?',
+        a: 'Tooling',
+        b: 'Layout',
+        c: 'Turnover',
+        e: 'Cadence',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Agile team management is the most influential factor in agile team productivity, member turnover is ' +
+            'negative for it, and team design remains a major factor. Losing a fifth of a team is a productivity ' +
+            'event, whatever the board says about capacity.'
+    },
+    {
+        setup: 'A team that stopped its stand-ups for a month reports feeling less safe raising issues.',
+        question: 'What does research link?',
+        a: 'Nothing',
+        b: 'Stand-ups to stress',
+        c: 'Stand-ups to safety',
+        e: 'Stand-ups to velocity',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Daily stand-ups relate positively to psychological safety, and through it to work satisfaction and ' +
+            'perceived team performance, in a two-wave survey of 318 agile employees and an intervention with student ' +
+            'teams. The outcomes are perceptions, and the direction is consistent in both.'
+    },
+    {
+        setup: 'Your team ships regularly, collaborates with customers, and argues about which principle matters least.',
+        question: 'Which was not significant?',
+        a: 'Regular delivery',
+        b: 'Technical excellence',
+        c: 'Process simplicity',
+        e: 'Customer collaboration',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Among 298 practitioners, adopting agile principles related significantly to project success, with regular ' +
+            'delivery, technical excellence, team proactivity and customer collaboration showing the highest impact. ' +
+            'Process simplicity was the one principle found not significant.'
+    },
+    {
+        setup: 'A sponsor says going agile will bring the project in cheaper and faster than the old way.',
+        question: 'What did 477 projects show?',
+        a: 'Cheaper and faster',
+        b: 'Slower and dearer',
+        c: 'Same cost and time',
+        e: 'Nobody measured it',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 477 projects, agile and hybrid approaches significantly raised stakeholder success over ' +
+            'traditional ones while achieving the same budget, time, scope and quality outcomes, and hybrid matched ' +
+            'agile. The gain is in what stakeholders got, not in what it cost.'
+    },
+    {
+        setup: 'A team spread over three countries is told Scrum will not work for them.',
+        question: 'What does distance do to Scrum?',
+        a: 'It reliably fails',
+        b: 'It reliably excels',
+        c: 'No effect either way',
+        e: 'Only with travel budget',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Distributed Scrum has no impact, positive or negative, on overall project success. Distribution brings ' +
+            'its own coordination costs, and the method neither cures nor causes them.'
     }
 ];
 
