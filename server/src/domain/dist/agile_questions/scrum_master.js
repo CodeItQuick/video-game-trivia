@@ -88,10 +88,10 @@ const scrumMasterQuestions = [
     {
         setup: 'Your retrospectives generate long lists of actions that nobody ever completes.',
         question: 'What makes them measurably work?',
-        a: 'Longer sessions',
-        b: 'More actions',
+        a: 'Much longer sessions',
+        b: 'More action items',
         c: 'Owners and follow-up',
-        e: 'Anonymous input',
+        e: 'Anonymous written input',
         mmr: 300,
         tags: ['Retrospectives & Improvement', 'Facilitation'],
         explanation: 'Retrospectives measurably improve process when the action items are given owners and revisited, ' +

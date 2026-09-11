@@ -2,10 +2,10 @@ const enterpriseCoachQuestions = [
     {
         setup: 'Forty teams keep colliding on releases and nobody owns the dependencies.',
         question: 'What does SAFe most reliably deliver?',
-        a: 'Faster delivery',
-        b: 'Lower cost',
+        a: 'Speed',
+        b: 'Savings',
         c: 'Visibility',
-        e: 'Smaller teams',
+        e: 'Autonomy',
         mmr: 400,
         tags: ['Scaling & Transformation', 'Delivery'],
         explanation: 'The benefits most consistently reported from SAFe adoption are transparency and visibility, and ' +
@@ -44,10 +44,10 @@ const enterpriseCoachQuestions = [
     {
         setup: 'Every customer feature needs three teams and takes a quarter to deliver.',
         question: 'What does restructuring require to work?',
-        a: 'Nothing further',
-        b: 'Smaller teams',
+        a: 'No further investment',
+        b: 'Much smaller teams',
         c: 'Training and coaching',
-        e: 'New tooling',
+        e: 'New delivery tooling',
         mmr: 400,
         tags: ['Scaling & Transformation', 'Team Dynamics'],
         explanation: 'Cutting teams so one can deliver a whole slice is the standard advice and it is not free. In ' +

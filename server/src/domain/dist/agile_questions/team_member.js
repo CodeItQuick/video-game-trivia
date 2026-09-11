@@ -74,10 +74,10 @@ const teamMemberQuestions = [
     {
         setup: 'Two developers disagree about whether a story is finished.',
         question: 'What should settle it?',
-        a: 'Reviewer seniority',
-        b: 'Acceptance criteria',
+        a: 'The reviewer\x27s seniority',
+        b: 'The acceptance criteria',
         c: 'Definition of Done',
-        e: 'Sprint goal',
+        e: 'The sprint goal',
         mmr: 250,
         tags: ['Estimation & Planning', 'Fundamentals'],
         explanation: 'The Definition of Done is the shared standard every increment must meet, agreed in advance precisely ' +
@@ -116,10 +116,10 @@ const teamMemberQuestions = [
     {
         setup: 'One person is doing both Product Owner and Scrum Master on your team.',
         question: 'What does Scrum success depend on?',
-        a: 'Two roles',
-        b: 'One role',
+        a: 'Only two roles',
+        b: 'Only one role',
         c: 'All three roles',
-        e: 'Five roles',
+        e: 'Five separate roles',
         mmr: 250,
         tags: ['Teams, Autonomy & Safety', 'Facilitation'],
         explanation: 'Success at Scrum is reported to depend on team maturity, on team composition, on the Scrum values, on ' +
