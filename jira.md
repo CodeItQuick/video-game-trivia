@@ -12430,8 +12430,13 @@ this ticket's alone.
 ---
 
 ### QUIZ-251 · Hold the agile tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-249
+
+**Shipped:** 2026-09-11. `domain/tests/agile-bank.test.ts`, six tests, all green
+on landing: two tags, a known category, the category first only, no unused
+category, `QUESTIONS_PER_CATEGORY = 3`, and tiers within a tenth. No-empty-cell
+is left for QUIZ-259, as filed. Domain 398 passing.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13004,7 +13009,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
 | QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | No        |
-| QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-252 | Rewrite the four DORA questions in place | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-253 | Harvest the folklore the agile distractors need | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-254 | Evidence for Estimation & Planning | E21 Agile Bank Depth | P2 | No        |
