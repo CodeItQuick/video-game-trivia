@@ -64,8 +64,8 @@ describe('the floor under each agile category', () => {
     // bought cannot be quietly spent later. QUIZ-251 filed it at 3, which was
     // the whole of Retrospectives & Improvement after the retag. QUIZ-258 raised
     // it to 4 by rewriting the thirteen uncited questions in place, and QUIZ-259
-    // to 18 with round 1.
-    const QUESTIONS_PER_CATEGORY = 18;
+    // to 18 with round 1, QUIZ-261 to 30 with round 2.
+    const QUESTIONS_PER_CATEGORY = 30;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -375,6 +375,241 @@ const enterpriseCoachQuestions = [
         explanation: 'A cluster analysis of project managers found a traditional-leaning hybrid with high teamwork quality ' +
             'scored highest on project success, ahead of pure agile and an agile-leaning hybrid. The authors advise ' +
             'sound traditional practice before adding agile, so each approach covers the other\'s risks.'
+    },
+    {
+        setup: 'A PMO proposes collecting estimates by email and averaging them to save meeting time.',
+        question: 'What does the average lose?',
+        a: 'Nothing at all',
+        b: 'A little precision',
+        c: 'The bias correction',
+        e: 'A little speed',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Group discussion produced less optimistic and more accurate estimates than mechanically averaging the ' +
+            'same individuals\' estimates, because the group identified activities the individuals left out. The ' +
+            'average keeps the optimism and drops the correction.'
+    },
+    {
+        setup: 'A programme replaces its expert estimator with a planning poker session and expects better numbers.',
+        question: 'What does the study predict?',
+        a: 'Better numbers',
+        b: 'Worse numbers',
+        c: 'Similar numbers',
+        e: 'No numbers',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Planning poker does not outperform individual expert estimation of the same tasks; individual experts ' +
+            'estimating control tasks in the same project reached similar accuracy. Poker beats the average of a ' +
+            'group, which is a different bar than the expert.'
+    },
+    {
+        setup: 'A vendor\'s rough quote is read out before your architects size the programme.',
+        question: 'How much does the quote matter?',
+        a: 'Not at all',
+        b: 'Only if credible',
+        c: 'A large effect',
+        e: 'Only if precise',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Numerical anchors had a large effect on 381 professionals\' estimates across three experiments, and ' +
+            'neither lower numerical precision nor a low-credibility source reduced it. The quote anchors whether or ' +
+            'not anyone believes the vendor.'
+    },
+    {
+        setup: 'A divided team is told to reflect harder and the two camps grow further apart.',
+        question: 'What helps instead?',
+        a: 'More reflection',
+        b: 'Fewer retros',
+        c: 'Sharing information',
+        e: 'A new lead',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Retrospectives raise both reflexivity and information elaboration; elaboration reduces the conflict ' +
+            'subgroups cause, while the added reflexivity makes it worse. The mechanism to lean on in a divided team ' +
+            'is the sharing, not the reflecting.'
+    },
+    {
+        setup: 'A sponsor wants developers to own improvement and asks what makes them show up for it.',
+        question: 'What did five projects show?',
+        a: 'Incentive pay schemes',
+        b: 'A formal mandate',
+        c: 'Fast visible results',
+        e: 'Peer pressure alone',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'An iterative improvement process inside agile teams produced positive effects across five consecutive ' +
+            'projects, and developers took part willingly because the changes to their practices were rapid and ' +
+            'visible. Participation followed the evidence that participating changed something.'
+    },
+    {
+        setup: 'A portfolio lead wants to benchmark team effectiveness from the work tracker alone.',
+        question: 'How many measures exist?',
+        a: 'None',
+        b: 'Three',
+        c: 'Twenty-nine',
+        e: 'Hundreds',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'A design-science study identified 29 objective measures across seven team effectiveness concepts, all ' +
+            'derivable from work management systems such as Jira, including retrospective items solved by the next ' +
+            'sprint. They are not yet validated against outcomes, and they are objective.'
+    },
+    {
+        setup: 'A board asks which Kanban benefits it can count on and which are hopeful.',
+        question: 'Which four have confidence?',
+        a: 'Cost, speed, hiring, morale',
+        b: 'Quality, cost, scope, risk',
+        c: 'Visibility, control, flow, time-to-market',
+        e: 'Safety, trust, pay, tenure',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A synthesis of twenty primary studies found the benefits with the most confidence to be work visibility, ' +
+            'control of project activities, flow of work and time-to-market. Negative results are largely absent from ' +
+            'the literature, so even those four carry inflated confidence.'
+    },
+    {
+        setup: 'Your organisation is moving several teams off Scrum and a director calls it unusual.',
+        question: 'How unusual is it?',
+        a: 'Very unusual',
+        b: 'Almost unheard of',
+        c: 'The common direction',
+        e: 'Usually reversed',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A review of 38 studies found nearly all reported transitions run from Scrum to Kanban or to a hybrid, and ' +
+            'the stated reasons are problems experienced with Scrum. The reverse direction barely appears in the ' +
+            'literature.'
+    },
+    {
+        setup: 'A programme tracks progress with velocity and cannot see where its many parallel tasks queue.',
+        question: 'What did practitioners adopt?',
+        a: 'Sprint burndown charts',
+        b: 'Story point totals',
+        c: 'Cumulative flow measures',
+        e: 'Weekly time sheets',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Flow measures built on cumulative flow diagrams were found useful by practitioners in one industrial ' +
+            'case, especially for complex products with many tasks in parallel, and became part of the company\'s ' +
+            'improvement work. Velocity counts what finished; the diagram shows what is waiting.'
+    },
+    {
+        setup: 'A transformation budget is spent entirely on the launch, with nothing for the years after.',
+        question: 'What does that neglect?',
+        a: 'Launching',
+        b: 'Tooling',
+        c: 'Normalisation',
+        e: 'Piloting',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Focusing on initial adoption rather than on normalisation, meaning embedding and sustaining the method, ' +
+            'is a main reason large-scale agile transformations fail. In one survey, 80 percent used SAFe and were ' +
+            'still mid-transformation years later.'
+    },
+    {
+        setup: 'A vendor cites twenty years of literature proving its framework beats the others.',
+        question: 'When were they compared?',
+        a: 'Since the start',
+        b: 'Never',
+        c: 'Only recently',
+        e: 'Every year',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Large-scale agile methods were not compared against each other on empirical evidence until recently, and ' +
+            'the literature emphasises the practices of commercial frameworks over their principles. The comparison ' +
+            'that finally ran found the differences negligible.'
+    },
+    {
+        setup: 'Teams joining a release train complain they can no longer choose their own features.',
+        question: 'What is the complaint?',
+        a: 'A local failure',
+        b: 'A rollout bug',
+        c: 'The documented trade',
+        e: 'A training gap',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Coordinating at scale requires teams to give up some autonomy; SAFe adoption brought better overview, ' +
+            'better long-term decisions and more mutual help, and it cost limited feature choice and enforced ' +
+            'refinement, across three organisations. Whether the trade is inherent to scale or to SAFe is untested.'
+    },
+    {
+        setup: 'A portfolio lead wants to raise agile team productivity and asks for the single largest factor.',
+        question: 'What does the research name?',
+        a: 'Tool choice',
+        b: 'Sprint length',
+        c: 'Team management',
+        e: 'Office design',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Agile team management is the most influential factor in agile team productivity, member turnover is ' +
+            'negative for it, and team design remains a major factor. The levers are in how the team is managed and ' +
+            'kept, not in the tooling.'
+    },
+    {
+        setup: 'Leadership wants more reflection and better performance and asks what precedes both.',
+        question: 'What comes first?',
+        a: 'Better tooling',
+        b: 'More headcount',
+        c: 'Psychological safety',
+        e: 'Tighter deadlines',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In software teams, autonomy increases psychological safety, and psychological safety has a positive ' +
+            'effect on both team reflexivity and team performance. The safety-to-performance link is strong and ' +
+            'general; the autonomy antecedent is contested against a study finding openness and a no-blame culture ' +
+            'matter more.'
+    },
+    {
+        setup: 'A board asks whether psychological safety is a wellbeing nicety or a performance variable.',
+        question: 'What does it predict?',
+        a: 'Wellbeing and morale',
+        b: 'Nothing measured yet',
+        c: 'Learning and performance',
+        e: 'Turnover and absence',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety predicts team learning behaviour and team performance, with learning behaviour ' +
+            'mediating the effect, in the foundational study and a meta-analytic review. It is a performance variable ' +
+            'that runs through what the team learns.'
+    },
+    {
+        setup: 'A CFO asks whether agile or hybrid projects cost more than traditional ones for the same result.',
+        question: 'What did the cost comparison show?',
+        a: 'Agile costs more',
+        b: 'Hybrid costs more',
+        c: 'The same cost',
+        e: 'Traditional costs more',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 477 cross-industry projects, agile and hybrid approaches raised stakeholder success over ' +
+            'traditional ones while achieving the same budget, time, scope and quality outcomes. Half the projects ' +
+            'were hybrid, and hybrid matched agile.'
+    },
+    {
+        setup: 'A programme adopts a practice for one reported benefit and is surprised by a side effect.',
+        question: 'How common is the side effect?',
+        a: 'Quite rare indeed',
+        b: 'Never once reported',
+        c: 'The usual case',
+        e: 'Simply not possible',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Two literature reviews found most commonly reported agile practices have both positive and negative ' +
+            'reported effects on the conditions for project success, and only a few have a solely positive effect. The ' +
+            'surprise is the expected shape.'
+    },
+    {
+        setup: 'An executive expects agile to make people happier at work above all else.',
+        question: 'How big is that effect?',
+        a: 'Large',
+        b: 'Medium',
+        c: 'Small',
+        e: 'Negative',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'A pre-registered meta-analysis of 41 studies found only small effects of agile project management on job ' +
+            'satisfaction, strain and organisational commitment, against medium-to-large effects on performance and ' +
+            'innovative behaviour. The happiness dividend is the smallest one measured.'
     }
 ];
 exports.default = enterpriseCoachQuestions;

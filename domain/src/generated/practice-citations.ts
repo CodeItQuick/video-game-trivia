@@ -286,6 +286,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How big is that effect?": [
+        {
+            "area": "agile",
+            "claimId": "agile-64",
+            "claim": "Agile project management has medium-to-large effects on performance and innovative behaviour, a medium effect on psychological empowerment, and only small effects on job satisfaction, strain and organisational commitment",
+            "grade": "strong",
+            "boundary": "From a pre-registered meta-analysis of 41 independent studies and 73,825 participants [88]. Effect sizes are stronger outside software than within it, and stronger in published than unpublished records, so the software-specific figure is the lower bound of the two",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "The affective, behavioural and cognitive outcomes of agile project management: A preliminary meta‐analysis",
+                    "url": "https://consensus.app/papers/details/e591079f08075c80b57e8a63da3de9b0/?utm_source=claude_desktop",
+                    "authors": "Jan Koch et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How broad is that base?": [
         {
             "area": "code_quality",
@@ -472,6 +491,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7d5cd50fbc4d5c378e383a3285df33d6/",
                     "authors": "Rong et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "How common is the side effect?": [
+        {
+            "area": "agile",
+            "claimId": "agile-137",
+            "claim": "Most commonly reported agile practices have both positive and negative reported effects on the conditions for project success, and only a few have a solely positive effect",
+            "grade": "moderate",
+            "boundary": "Two literature reviews; twelve practices against six success conditions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 159,
+                    "title": "Agile Practices and Impacts on Project Success",
+                    "url": "https://consensus.app/papers/details/77df34aecdd0506ab13d54fb44821072/?utm_source=claude_desktop",
+                    "authors": "Rebecca Sandstø et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -1544,6 +1582,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How large is the bias?": [
+        {
+            "area": "agile",
+            "claimId": "agile-104",
+            "claim": "Obsolete requirements shown alongside real ones trigger overestimation of roughly twice the percentage of obsolete requirements included",
+            "grade": "moderate",
+            "boundary": "Six experiments, 461 students and practitioners, Bayesian analysis; the effect was smaller in the field than with students",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 131,
+                    "title": "Is it possible to disregard obsolete requirements? a family of experiments in software effort estimation",
+                    "url": "https://consensus.app/papers/details/864f7c4f451756f89fcb69aac8a23368/?utm_source=claude_desktop",
+                    "authors": "Lucas Gren et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How large is the quality gain?": [
         {
             "area": "code_quality",
@@ -1958,6 +2015,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many factors?": [
+        {
+            "area": "agile",
+            "claimId": "agile-12",
+            "claim": "Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous improvement, team autonomy and management support",
+            "grade": "moderate",
+            "boundary": "One very large validated study (~5,000 developers, 2,000 teams); autonomy and management support are independently corroborated by [17] and [41]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 15,
+                    "title": "A Theory of Scrum Team Effectiveness",
+                    "url": "https://consensus.app/papers/details/788f7fd5186f5903a4b30b38aea5372c/?utm_source=claude_desktop",
+                    "authors": "Christiaan Verwijs et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "How many failures are not defects?": [
         {
             "area": "software_testing",
@@ -2060,6 +2136,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many hold at two years?": [
+        {
+            "area": "agile",
+            "claimId": "agile-115",
+            "claim": "About half of successful process-improvement projects backslide within a year and a third within two, and the root cause is leaders withdrawing support rather than a missing culture",
+            "grade": "moderate",
+            "boundary": "Longitudinal study of 204 improvement projects across Lean, Six Sigma and agile; a working paper, not software-specific",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 142,
+                    "title": "Making Process Improvements Stick",
+                    "url": "https://consensus.app/papers/details/beda38d6f69b525a8e3b8a9227045616/?utm_source=claude_desktop",
+                    "authors": "M. Holweg et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "How many JUnit test classes carry at least one smell?": [
         {
             "area": "software_testing",
@@ -2141,6 +2236,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/e78b89852a305a15998bf24b6bb1254f/?utm_source=claude_desktop",
                     "authors": "Suresh Thummalapenta et al.",
                     "year": 2010
+                }
+            ]
+        }
+    ],
+    "How many measures exist?": [
+        {
+            "area": "agile",
+            "claimId": "agile-120",
+            "claim": "Scrum team effectiveness can be measured with objective work-system data, such as retrospective items solved by the next sprint and sprint goals met, rather than Likert self-reports",
+            "grade": "moderate",
+            "boundary": "Design science: 29 measures derived from literature, focus groups and an expert panel, not yet validated against outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 145,
+                    "title": "Measuring Team Effectiveness in Scrum",
+                    "url": "https://consensus.app/papers/details/e47022a71a2f5e63910dea80d703a3d4/?utm_source=claude_desktop",
+                    "authors": "K. Beek et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -2356,6 +2470,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3e620a144d0051cc9d6c8a638ed0db3f/?utm_source=claude_desktop",
                     "authors": "Martin Gruber et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "How many software wastes?": [
+        {
+            "area": "agile",
+            "claimId": "agile-123",
+            "claim": "Software development manifests nine wastes: the wrong feature, a mismanaged backlog, rework, unnecessarily complex solutions, extraneous cognitive load, psychological distress, waiting and multitasking, knowledge loss, and ineffective communication",
+            "grade": "moderate",
+            "boundary": "Grounded theory from two years and five months of participant observation at one consultancy; not statistically generalisable",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 146,
+                    "title": "Software Development Waste",
+                    "url": "https://consensus.app/papers/details/f6ad1edc7fda5ae085c96fef7714ae5e/?utm_source=claude_desktop",
+                    "authors": "Todd Sedano et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -2671,6 +2804,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How much does the quote matter?": [
+        {
+            "area": "agile",
+            "claimId": "agile-102",
+            "claim": "Numerical anchors have a large effect on professionals' effort estimates, and neither lower numerical precision nor a low-credibility source reduces it",
+            "grade": "strong",
+            "boundary": "Three experiments with 381 software professionals; even implausible anchors from low-credibility sources anchored",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Numerical anchors and their strong effects on software development effort estimates",
+                    "url": "https://consensus.app/papers/details/433d5e4f05125d1c8c381a7dc0661bd0/?utm_source=claude_desktop",
+                    "authors": "E. Løhre et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "How much faster are full words read?": [
         {
             "area": "code_quality",
@@ -2747,6 +2899,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/a873f8cd59065bbe8651b85b312f4058/?utm_source=claude_desktop",
                     "authors": "Kang-il Park et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "How much is like that?": [
+        {
+            "area": "agile",
+            "claimId": "agile-38",
+            "claim": "Almost 90% of the published large-scale agile transformation literature consists of experience reports rather than academic studies",
+            "grade": "strong",
+            "boundary": "Independently corroborated by [81], which found 47 of 52 SAFe adoption cases came from grey literature",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Challenges and success factors for large-scale agile transformations: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/09caf9809b345639a8d4ff80e269746e/?utm_source=claude_desktop",
+                    "authors": "Kim-Karol Dikert et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -3161,6 +3332,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Cross-Company Ethnographic Study on Software Teams for DevOps and Microservices: Organization, Benefits, and Issues",
                     "url": "https://consensus.app/papers/details/05bd03d8efab578f957a21a8625cc6c8/?utm_source=claude_desktop",
                     "authors": "Xin Zhou et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "How reliable is the input?": [
+        {
+            "area": "agile",
+            "claimId": "agile-72",
+            "claim": "Human-estimated story points correlate strongly with development time in only 7% of projects, moderately in 58% and weakly in 35%, and the estimator misestimates in 78% of cases",
+            "grade": "moderate",
+            "boundary": "Open-source projects only, with development time approximated where it was not recorded; no industrial replication returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 110,
+                    "title": "On the Relationship Between Story Points and Development Effort in Agile Open-Source Software",
+                    "url": "https://consensus.app/papers/details/13ebee47c5e85783bbf1b793ebda7609/?utm_source=claude_desktop",
+                    "authors": "Vali Tawosi et al.",
                     "year": 2022
                 }
             ]
@@ -3705,6 +3895,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How solid is the evidence?": [
+        {
+            "area": "agile",
+            "claimId": "agile-15",
+            "claim": "The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 studies",
+            "grade": "moderate",
+            "boundary": "A claim about the state of the evidence rather than about Scrum; the thinness it reports is corroborated by [38] and [81]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "SCRUM and Productivity in Software Projects: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/2030c35311f95cf39c4b4a9140264b92/?utm_source=claude_desktop",
+                    "authors": "Elisa S. F. Cardozo et al.",
+                    "year": 2010
+                }
+            ]
+        }
+    ],
     "How strong is that link observed?": [
         {
             "area": "system_design",
@@ -3739,6 +3948,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/89f0e08aea925dfb861bee9d6269ea8c/?utm_source=claude_desktop",
                     "authors": "H. Hulkko et al.",
                     "year": 2005
+                }
+            ]
+        }
+    ],
+    "How typical is that?": [
+        {
+            "area": "agile",
+            "claimId": "agile-27",
+            "claim": "Teams routinely collect project data but seldom use it systematically in retrospectives, relying instead on memory and anecdote",
+            "grade": "strong",
+            "boundary": "Consistent across four studies, but all are survey or interview based; no study measures whether data-informed retrospectives outperform experience-based ones on any outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "Exploring Retrospective Meeting Practices and the Use of Data in Agile Teams",
+                    "url": "https://consensus.app/papers/details/5dc47ec788b15574bb8e00c0f61f5b55/?utm_source=claude_desktop",
+                    "authors": "Alessandra Maciel Paz Milani et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 32,
+                    "title": "Experience vs Data: A Case for More Data-informed Retrospective Activities",
+                    "url": "https://consensus.app/papers/details/09f7dde72c55591d88e35f755f0b90f0/?utm_source=claude_desktop",
+                    "authors": "Christoph Matthies et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "How unusual is it?": [
+        {
+            "area": "agile",
+            "claimId": "agile-87",
+            "claim": "Nearly all reported method transitions run from Scrum to Kanban or to a hybrid, and the stated reasons are problems experienced with Scrum",
+            "grade": "moderate",
+            "boundary": "SLR of 38 studies; nearly all hybrid teams use flow rather than sprints",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Scrum, Kanban or a Mix of Both? A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/1871d29aadbb52aabda62e809a5c0570/?utm_source=claude_desktop",
+                    "authors": "N. Ozkan et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -4473,6 +4727,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/58ad0b8b4b1f5d51add1f85feac20ce7/?utm_source=claude_desktop",
                     "authors": "A. Yamashita et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Is the law settled for software?": [
+        {
+            "area": "agile",
+            "claimId": "agile-45",
+            "claim": "The mirroring of organisational structure onto system architecture applies to physical systems but does not necessarily apply to software systems; a task-level rather than team-level view is what realises the alignment",
+            "grade": "moderate",
+            "boundary": "The task-level reframing is proposed rather than tested at scale; [47] is the closest measurement and it does find an organisation-architecture association in agile teams",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Conway's Law Revisited: The Evidence for a Task-Based Perspective",
+                    "url": "https://consensus.app/papers/details/5e50db105dda5d06884bb5632264ee61/?utm_source=claude_desktop",
+                    "authors": "Irwin Kwan et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -7195,6 +7468,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What comes first?": [
+        {
+            "area": "agile",
+            "claimId": "agile-67",
+            "claim": "In software teams, autonomy increases psychological safety, and psychological safety has a positive effect on both team reflexivity and team performance",
+            "grade": "moderate",
+            "boundary": "Two halves with different standing. The psychological-safety-to-performance link is strong and general — see agile-70. The autonomy antecedent is contested against [103]. Moved from `devops-14` on 2026-09-10 by QUIZ-232 under ADR 0003",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 104,
+                    "title": "Psychological Safety in Agile Software Development Teams: Work Design Antecedents and Performance Consequences",
+                    "url": "https://consensus.app/papers/details/9e975470d49550848f79e955dbb60582/?utm_source=claude_desktop",
+                    "authors": "M. Buvik et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 109,
+                    "title": "Psychological safety in software workplaces: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/2c9636071f4456cea743613d31444f1d/?utm_source=claude_desktop",
+                    "authors": "Beatriz Santana et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What comes next?": [
         {
             "area": "agile",
@@ -7770,6 +8069,44 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did 1.5 years find?": [
+        {
+            "area": "agile",
+            "claimId": "agile-128",
+            "claim": "Inter-team coordination in large-scale agile ran on 27 mechanisms in three kinds, coordination meetings, coordination roles, and tools and artefacts, each combining technical, organisational, physical and social characteristics",
+            "grade": "moderate",
+            "boundary": "One firm over 1.5 years, 31 interviews and 113 hours of observation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 151,
+                    "title": "A Taxonomy of Inter-Team Coordination Mechanisms in Large-Scale Agile",
+                    "url": "https://consensus.app/papers/details/5f29ab72ecef5114a3b65a08b175eb3b/?utm_source=claude_desktop",
+                    "authors": "M. Berntzen et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did 4,013 teams show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-63",
+            "claim": "The choice of agile scaling approach — SAFe, LeSS, Scrum of Scrums, a custom method, or none — does not markedly influence agile team effectiveness",
+            "grade": "strong",
+            "boundary": "Differences were statistically detectable but their effect sizes were judged too small to carry practical significance, across 15,078 team members in 4,013 teams with stakeholder satisfaction data from 529 of them, controlling for team experience and organisation size [89]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 89,
+                    "title": "Do Agile scaling approaches make a difference? an empirical comparison of team effectiveness across popular scaling approaches",
+                    "url": "https://consensus.app/papers/details/3bc0aadcf1005578bfac2ea3884af9e5/?utm_source=claude_desktop",
+                    "authors": "Christiaan Verwijs et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did 477 projects show?": [
         {
             "area": "agile",
@@ -8123,6 +8460,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/58a30dbe683d547f8f4a826de30cbbd3/?utm_source=claude_desktop",
                     "authors": "Georgios-Petros Drosos et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did five projects show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-118",
+            "claim": "An iterative improvement process run inside agile teams produced positive effects across five consecutive projects, and developers were willing to take part because the changes were rapid and visible",
+            "grade": "moderate",
+            "boundary": "Multiple case study of five projects in one setting",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 143,
+                    "title": "An iterative improvement process for agile software development",
+                    "url": "https://consensus.app/papers/details/f7fe99ec29245d8d980521058f6f4e79/?utm_source=claude_desktop",
+                    "authors": "O. Salo et al.",
+                    "year": 2006
                 }
             ]
         }
@@ -8577,6 +8933,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did Microsoft find?": [
+        {
+            "area": "agile",
+            "claimId": "agile-100",
+            "claim": "Over six years and 1,969 practitioners at one large company, agile adoption grew more slowly than expected, no individual practice showed strong growth, and agile and non-agile practitioners agreed on the benefits and the problem areas",
+            "grade": "moderate",
+            "boundary": "One company, self-declared agility; the ability to scale to large teams concerned all respondents",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 126,
+                    "title": "Have Agile Techniques been the Silver Bullet for Software Development at Microsoft?",
+                    "url": "https://consensus.app/papers/details/33a026b5f4eb51f289f7de4d3ca096b4/?utm_source=claude_desktop",
+                    "authors": "Brendan Murphy et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What did Microsoft measure?": [
         {
             "area": "agile",
@@ -8687,6 +9062,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/4cb650001bf05f148b6f9eccc3377cb1/?utm_source=claude_desktop",
                     "authors": "Alexander Berndt et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did practitioners adopt?": [
+        {
+            "area": "agile",
+            "claimId": "agile-127",
+            "claim": "Flow measures derived from cumulative flow diagrams were found useful by practitioners, led to improvements in line with lean principles and became part of the studied company's improvement work",
+            "grade": "moderate",
+            "boundary": "One industrial case study; usefulness judged by practitioners",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 150,
+                    "title": "Measuring the flow in lean software development",
+                    "url": "https://consensus.app/papers/details/0033a9cc3e2d5c91a4273e982c3d06f4/?utm_source=claude_desktop",
+                    "authors": "K. Petersen et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -9168,6 +9562,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the 1,002 measure?": [
+        {
+            "area": "agile",
+            "claimId": "agile-01",
+            "claim": "Agile use has a positive effect on both dimensions of project success — efficiency and overall stakeholder satisfaction — across 1,002 projects in multiple industries",
+            "grade": "strong",
+            "boundary": "Bounded by the meta-analysis [88]: effects on performance and innovative behaviour are medium to large, but effects on job satisfaction, strain and commitment are only small, and effect sizes are stronger outside software than within it. [90] narrows it further, finding agile ahead of traditional on only two of five success dimensions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 2,
+                    "title": "Does Agile work? - A quantitative analysis of agile project success",
+                    "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
+                    "authors": "Pedro Serrador et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What did the authors conclude?": [
         {
             "area": "system_design",
@@ -9216,6 +9629,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/818eaa5ba0a2583cb43c06fa46e1ef1b/?utm_source=claude_desktop",
                     "authors": "Shrikanth N. C. et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did the BBC team gain?": [
+        {
+            "area": "agile",
+            "claimId": "agile-122",
+            "claim": "Over twelve months of lean management, one team's lead time improved 37 percent, delivery consistency rose 47 percent and customer-reported defects fell 24 percent",
+            "grade": "moderate",
+            "boundary": "A single nine-person team at BBC Worldwide, with direct observation and statistical analysis",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "Lean Software Management: BBC Worldwide Case Study",
+                    "url": "https://consensus.app/papers/details/3b368f94256d5e2ba96470a4c8aba00e/?utm_source=claude_desktop",
+                    "authors": "Peter J. Middleton et al.",
+                    "year": 2012
                 }
             ]
         }
@@ -9485,6 +9917,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3491c3e7d3b5512cba40221f9a9d838e/?utm_source=claude_desktop",
                     "authors": "Juha Itkonen et al.",
                     "year": 2007
+                }
+            ]
+        }
+    ],
+    "What did the cost comparison show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-133",
+            "claim": "Across 477 cross-industry projects, agile and hybrid approaches raised stakeholder success over traditional ones while achieving the same budget, time, scope and quality outcomes, and hybrid matched agile; 52 percent of projects were hybrid",
+            "grade": "strong",
+            "boundary": "International survey, regression with R-squared from 0.21 to 0.41; self-reported outcomes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 156,
+                    "title": "Agile, Traditional, and Hybrid Approaches to Project Success: Is Hybrid a Poor Second Choice?",
+                    "url": "https://consensus.app/papers/details/37cdf0f9f1795d598f92f2bd7f2792af/?utm_source=claude_desktop",
+                    "authors": "Andrew C. Gemino et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -9860,6 +10311,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
                     "authors": "Pedro Serrador et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did the long case show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-91",
+            "claim": "In a longitudinal large-scale case, agile and plan-driven practices were mutually enabling rather than exclusive, self-managing and hierarchical teams coexisted, and the method did not scale by linear composition",
+            "grade": "moderate",
+            "boundary": "One case study yielding nine propositions, not measured effects",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 125,
+                    "title": "Acrobats and Safety Nets: Problematizing Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/218bfe2e575757f4b6d7346bb8a9ed1f/?utm_source=claude_desktop",
+                    "authors": "Knut H. Rolland et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -10877,6 +11347,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did two projects show?": [
+        {
+            "area": "agile",
+            "claimId": "agile-06",
+            "claim": "Intentional large-scale agile adoption correlates with knowledge sharing, project visibility and coordination effectiveness, and shows no correlation with increased pressure and stress",
+            "grade": "moderate",
+            "boundary": "Two projects at one company. The absence of a stress effect is the half most needing replication, since [88] measures affective strain across 41 studies and finds a small effect rather than none",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "The Impact of Agile Principles and Practices on Large-Scale Software Development Projects: A Multiple-Case Study of Two Projects at Ericsson",
+                    "url": "https://consensus.app/papers/details/404a365daa0a5ae4ad0c47af54f3dd41/?utm_source=claude_desktop",
+                    "authors": "L. Lagerberg et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What did users actually meet?": [
         {
             "area": "devops",
@@ -11528,6 +12017,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1d626d46bfd4543d8edc43d754cf96b2/?utm_source=claude_desktop",
                     "authors": "T. Rausch et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What do owner and sponsor buy?": [
+        {
+            "area": "agile",
+            "claimId": "agile-59",
+            "claim": "Retrospectives measurably improve process when action items are given owners, tracked independently and sponsored by management",
+            "grade": "moderate",
+            "boundary": "The one study demonstrating the effect [73] also required a dedicated facilitator; without that scaffolding, follow-through on formulated actions is inconsistent [78]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "The impact of project retrospectives on process improvement initiatives: A case study",
+                    "url": "https://consensus.app/papers/details/c783ac72b9ad57b296b9380c54914636/?utm_source=claude_desktop",
+                    "authors": "D. Hayes et al.",
+                    "year": 2011
+                },
+                {
+                    "n": 74,
+                    "title": "Agile Retrospectives: An Empirical Study of Characteristics and Organizational Learning",
+                    "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
+                    "authors": "Alf Magnus Stålesen et al.",
+                    "year": 2015
                 }
             ]
         }
@@ -12253,6 +12768,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What do they catch?": [
+        {
+            "area": "agile",
+            "claimId": "agile-117",
+            "claim": "In a large-scale agile project, most retrospective issues and action items concerned team-level learning, with little reaching the cross-team level",
+            "grade": "moderate",
+            "boundary": "One longitudinal case, 109 issues and 36 action items from retrospective reports",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 77,
+                    "title": "Learning in the Large - An Exploratory Study of Retrospectives in Large-Scale Agile Development",
+                    "url": "https://consensus.app/papers/details/462e565b0119532e8602670fff9def11/?utm_source=claude_desktop",
+                    "authors": "Torgeir Dingsøyr et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What do they have that you lack?": [
         {
             "area": "system_design",
@@ -12377,6 +12911,46 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3484dadcc0765d1f9d178ff3a2ff5cc2/?utm_source=claude_desktop",
                     "authors": "Mingxuan Hui et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What do they report?": [
+        {
+            "area": "agile",
+            "claimId": "agile-54",
+            "claim": "The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved collaboration and dependency management between teams",
+            "grade": "strong",
+            "boundary": "These are perceived benefits reported by adopters. [89] measured team effectiveness directly across scaling approaches and found the choice negligible, so the perception may track the act of transforming rather than the framework itself",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 80,
+                    "title": "Benefits and Challenges of Adopting SAFe - An Empirical Survey",
+                    "url": "https://consensus.app/papers/details/93283663a9bf5646b51f363d6f0354ba/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 82,
+                    "title": "Perceived Impacts of Using the Scaled Agile Framework for Large-Scale Agile Software Development",
+                    "url": "https://consensus.app/papers/details/116966979009578aa9c6095ccda33142/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -12547,6 +13121,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/dc373f1e3277552188deb9c4ee1b1043/?utm_source=claude_desktop",
                     "authors": "Georg-Daniel Schwarz et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What do those three predict?": [
+        {
+            "area": "agile",
+            "claimId": "agile-135",
+            "claim": "Team autonomy, team diversity and client collaboration relate positively to project agility, which relates positively to on-time and on-budget completion and to sponsor, client and team success ratings",
+            "grade": "moderate",
+            "boundary": "Cross-sectional survey of 292 agile projects; adaptive performance partially mediates",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 99,
+                    "title": "The impact of project team characteristics and client collaboration on project agility and project success: An empirical study",
+                    "url": "https://consensus.app/papers/details/dc9a6bc6156c523ebc8c18afe00481b3/?utm_source=claude_desktop",
+                    "authors": "Abirami Radhakrishnan et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -13861,6 +14454,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does it predict?": [
+        {
+            "area": "agile",
+            "claimId": "agile-70",
+            "claim": "Psychological safety predicts team learning behaviour and team performance, with learning behaviour mediating the effect",
+            "grade": "strong",
+            "boundary": "The foundational study [107] plus a meta-analysis over 136 samples and ~22,000 individuals [108]. General to work teams, not software-specific — the software-specific extensions are agile-67 and agile-69. Moved from `devops-19` on 2026-09-10 by QUIZ-232 under ADR 0003",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "Psychological Safety and Learning Behavior in Work Teams",
+                    "url": "https://consensus.app/papers/details/6406e13b009c58afa46c3ef11857f3fe/?utm_source=claude_desktop",
+                    "authors": "A. Edmondson",
+                    "year": 1999
+                },
+                {
+                    "n": 108,
+                    "title": "Psychological Safety: A Meta‐Analytic Review and Extension",
+                    "url": "https://consensus.app/papers/details/028006c040fd5b0b9a3d82e7c50f0395/?utm_source=claude_desktop",
+                    "authors": "J. Nightingale et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What does it prove?": [
         {
             "area": "software_testing",
@@ -15019,6 +15638,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "An Empirical Study of Cohesion and Coupling: Balancing Optimization and Disruption",
                     "url": "https://consensus.app/papers/details/0bdf82bcbbab530999fd617fd348621d/?utm_source=claude_desktop",
                     "authors": "M. Paixão et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that absence mean?": [
+        {
+            "area": "agile",
+            "claimId": "agile-35",
+            "claim": "Negative results about Kanban are essentially absent from the published technical literature",
+            "grade": "moderate",
+            "boundary": "A methodological observation rather than a measured result; no contradiction returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
                     "year": 2018
                 }
             ]
@@ -16566,6 +17204,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that neglect?": [
+        {
+            "area": "agile",
+            "claimId": "agile-41",
+            "claim": "Focusing on initial adoption rather than on normalisation — embedding and sustaining the method — is a main reason large-scale agile transformations fail",
+            "grade": "moderate",
+            "boundary": "Corroborated by [83], where 80% used SAFe yet were still mid-transformation years later",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "From transformation to normalisation: An exploratory study of a large-scale agile transformation",
+                    "url": "https://consensus.app/papers/details/5c18b686672f5c0783fa28d32a2f5f91/?utm_source=claude_desktop",
+                    "authors": "N. Carroll et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What does that not establish?": [
         {
             "area": "system_design",
@@ -17933,6 +18590,53 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What does the average lose?": [
+        {
+            "area": "agile",
+            "claimId": "agile-60",
+            "claim": "Planning poker produces less optimistic and more accurate estimates than mechanically averaging the same individuals' estimates",
+            "grade": "strong",
+            "boundary": "The comparison is against averaging the same group's first-round estimates. Against individual experts it does not hold (agile-61), and the advantage narrows as estimator expertise rises [21]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "On using planning poker for estimating user stories",
+                    "url": "https://consensus.app/papers/details/74a11f62a54d5733952f39f78744f519/?utm_source=claude_desktop",
+                    "authors": "V. Mahnic et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 55,
+                    "title": "Using planning poker for combining expert estimates in software projects",
+                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2008
+                },
+                {
+                    "n": 56,
+                    "title": "Combining Estimates with Planning Poker--An Empirical Study",
+                    "url": "https://consensus.app/papers/details/38ac2137f48251e6888ff5420cab686a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2007
+                },
+                {
+                    "n": 57,
+                    "title": "Group Processes in Software Effort Estimation",
+                    "url": "https://consensus.app/papers/details/4c16f1c1aeb55587afebf06c76f25e4a/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2004
+                },
+                {
+                    "n": 58,
+                    "title": "Planning Poker in cost estimation in Agile methods: Averaging Vs. Consensus",
+                    "url": "https://consensus.app/papers/details/ad3482a6a6045a7e9fa38dc3c14bc75b/?utm_source=claude_desktop",
+                    "authors": "T. Gandomani et al.",
+                    "year": 2019
+                }
+            ]
         }
     ],
     "What does the B-tree win?": [
@@ -20890,6 +21594,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the research list?": [
+        {
+            "area": "agile",
+            "claimId": "agile-37",
+            "claim": "The most salient success factors for large-scale agile transformation are management support, choosing and customising the agile model, training and coaching, and mindset and alignment",
+            "grade": "strong",
+            "boundary": "Derived overwhelmingly from experience reports (agile-38). [89] bounds the practical stakes: since framework choice contributes negligibly to team effectiveness, these factors concern the transition rather than the steady state",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "Challenges and success factors for large-scale agile transformations: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/09caf9809b345639a8d4ff80e269746e/?utm_source=claude_desktop",
+                    "authors": "Kim-Karol Dikert et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What does the research measure?": [
         {
             "area": "code_quality",
@@ -20905,6 +21628,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/816880eac2c153849e8e4152de989386/?utm_source=claude_desktop",
                     "authors": "Pooja Rani et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the research name?": [
+        {
+            "area": "agile",
+            "claimId": "agile-14",
+            "claim": "Agile team management is the most influential factor in agile team productivity; member turnover is negative for it and team design remains a major factor",
+            "grade": "moderate",
+            "boundary": "Turnover as a negative is independently corroborated by [17]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 16,
+                    "title": "Interpretative case studies on agile team productivity and management",
+                    "url": "https://consensus.app/papers/details/96f5235d099456939e20dcd51c4a0f5e/?utm_source=claude_desktop",
+                    "authors": "C. Melo et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -21265,6 +22007,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does the room reflect?": [
+        {
+            "area": "agile",
+            "claimId": "agile-26",
+            "claim": "Retrospective discussions can reflect participants' opinions rather than reality when unsupported by evidence, and some topics recur indefinitely because the team cannot control or resolve them",
+            "grade": "moderate",
+            "boundary": "Follow-through inconsistency independently corroborated by [78]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "Recurring opinions or productive improvements—what agile teams actually discuss in retrospectives",
+                    "url": "https://consensus.app/papers/details/e2b7f2f3907d59038f938a439bf69976/?utm_source=claude_desktop",
+                    "authors": "Timo O. A. Lehtinen et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What does the rule not catch?": [
         {
             "area": "devops",
@@ -21306,6 +22067,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d70885edccd15a839baf024c0d02c88a/?utm_source=claude_desktop",
                     "authors": "L. Williams et al.",
                     "year": 2009
+                }
+            ]
+        }
+    ],
+    "What does the scaffolding change?": [
+        {
+            "area": "agile",
+            "claimId": "agile-28",
+            "claim": "Structured retrospective formats — games, and scaffolding that prompts justification and critique — raise participation and the measured depth of reflection",
+            "grade": "strong",
+            "boundary": "Includes a randomised controlled experiment [75] and an automated-feedback case study [76], not only qualitative reports",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Game-based Sprint retrospectives: multiple action research",
+                    "url": "https://consensus.app/papers/details/6d1865aa62c0569d944bf709e3ad97d4/?utm_source=claude_desktop",
+                    "authors": "Adam Przybyłek et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 33,
+                    "title": "Improving Agile Retrospectives through Metacognitive Scaffolding",
+                    "url": "https://consensus.app/papers/details/89b620859b3e5893b9bdebf477f96579/?utm_source=claude_desktop",
+                    "authors": "Ahsun Tariq et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -21472,6 +22259,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/d9ac79d221f35dd496e9990d7df5e25b/",
                     "authors": "Ghosh et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "What does the study predict?": [
+        {
+            "area": "agile",
+            "claimId": "agile-61",
+            "claim": "Planning poker does not outperform individual expert estimation of the same tasks",
+            "grade": "moderate",
+            "boundary": "This is a different comparison from agile-60: individual experts estimating control tasks in the same project reached accuracy similar to the planning-poker group [55]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 55,
+                    "title": "Using planning poker for combining expert estimates in software projects",
+                    "url": "https://consensus.app/papers/details/3d4ee5cf55705ea88f20dd2d73b1b46d/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken-Østvold et al.",
+                    "year": 2008
                 }
             ]
         }
@@ -21685,6 +22491,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6d6535c1dadc5164924e4bee9d57708d/?utm_source=claude_desktop",
                     "authors": "Morgan B. Kamuto et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What does the tight range mean?": [
+        {
+            "area": "agile",
+            "claimId": "agile-108",
+            "claim": "Technically expert estimators are more optimistic than less technical ones, and narrow prediction intervals or fine-grained estimates do not indicate higher accuracy",
+            "grade": "moderate",
+            "boundary": "A thesis analysing web-development project data and one experiment; the mechanism offered is bottom-up estimation leaving tasks out",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 139,
+                    "title": "Expert Estimation of Web-development Effort : Individual Biases and Group Processes",
+                    "url": "https://consensus.app/papers/details/54b57def6f83554c82a0dea62655f43e/?utm_source=claude_desktop",
+                    "authors": "Kjetil Moløkken",
+                    "year": 2002
                 }
             ]
         }
@@ -22292,6 +23117,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What else is on the list?": [
+        {
+            "area": "agile",
+            "claimId": "agile-13",
+            "claim": "Success at Scrum depends on team maturity, on team composition (full allocation, low turnover, required skills, self-management), on Scrum values, on all three roles, and on holding all the events",
+            "grade": "moderate",
+            "boundary": "Perceived success self-reported by 182 team members, with no outcome measure. [89] suggests the framework wrapper matters less than the team-level factors this claim lists",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Mastering scrum with a focus on team maturity and key components of scrum",
+                    "url": "https://consensus.app/papers/details/f0c1a2c9c9da5b69bdfee68c989d9e24/?utm_source=claude_desktop",
+                    "authors": "M. Kadenic et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "What else is worth looking at?": [
         {
             "area": "observability",
@@ -22307,6 +23151,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/1c7b6585234c5cfc97f30419c7f5522a/",
                     "authors": "Nõu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What else marks that shape?": [
+        {
+            "area": "agile",
+            "claimId": "agile-47",
+            "claim": "Among agile teams one organisational structure pattern recurs in over 37% of cases, is characteristic of communities under twelve months old, and carries the highest number of reported architecture smells",
+            "grade": "moderate",
+            "boundary": "Thirty teams. The pattern is characteristic of communities under twelve months old and disappears in established ones, so this is a claim about young teams specifically",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "On the Relationship Between Organizational Structure Patterns and Architecture in Agile Teams",
+                    "url": "https://consensus.app/papers/details/9127e732b852507892c2bacf8b2cd1f9/?utm_source=claude_desktop",
+                    "authors": "D. Tamburri et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -22588,6 +23451,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What exists?": [
+        {
+            "area": "agile",
+            "claimId": "agile-109",
+            "claim": "Practitioners agree that user stories, a story template and quality guidelines such as INVEST improve their productivity and the quality of their deliverables",
+            "grade": "moderate",
+            "boundary": "182 survey responses and 21 interviews; perceived effectiveness, and the authors note no prior scientific evidence of actual effectiveness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 135,
+                    "title": "The Use and Effectiveness of User Stories in Practice",
+                    "url": "https://consensus.app/papers/details/0bc621fb67cb5fd3ba23585ce258268a/?utm_source=claude_desktop",
+                    "authors": "G. Lucassen et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What explained the difference best?": [
         {
             "area": "code_quality",
@@ -22790,6 +23672,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5f0028702abb504b90ac5dcb7b21e133/?utm_source=claude_desktop",
                     "authors": "Chen Zhang et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What explains the gap?": [
+        {
+            "area": "agile",
+            "claimId": "agile-07",
+            "claim": "No development method or practice guarantees or prevents agility; the selection of practices affects the degree of agility more strongly than the choice of method",
+            "grade": "moderate",
+            "boundary": "Corroborated at the scaling level by [89], where choosing among SAFe, LeSS, Scrum of Scrums and custom approaches produced differences too small to matter for team effectiveness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 9,
+                    "title": "What Makes Agile Software Development Agile?",
+                    "url": "https://consensus.app/papers/details/0b998031fef7528c816de75168fdbf49/?utm_source=claude_desktop",
+                    "authors": "M. Kuhrmann et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -23395,6 +24296,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What happened to mechanisms?": [
+        {
+            "area": "agile",
+            "claimId": "agile-132",
+            "claim": "Moving a ten-team programme from a first-generation to a second-generation large-scale agile method cut its coordination mechanisms from 27 to 14",
+            "grade": "moderate",
+            "boundary": "One longitudinal explanatory case; the reduction is a count of mechanisms, not a measured outcome",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 155,
+                    "title": "A longitudinal explanatory case study of coordination in a very large development programme: the impact of transitioning from a first- to a second-generation large-scale agile development method",
+                    "url": "https://consensus.app/papers/details/79a16255b123538b82e549cb405ab462/?utm_source=claude_desktop",
+                    "authors": "Torgeir Dingsøyr et al.",
+                    "year": 2022
+                }
+            ]
         }
     ],
     "What happened when those smells were refactored?": [
@@ -25430,6 +26350,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What helps instead?": [
+        {
+            "area": "agile",
+            "claimId": "agile-82",
+            "claim": "Retrospectives raise team reflexivity and information elaboration; elaboration reduces the conflict that subgroups cause, while the added reflexivity makes the subgroup effect on conflict and satisfaction worse",
+            "grade": "moderate",
+            "boundary": "One survey of agile teams; the reflexivity effect was unexpected by the authors",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 121,
+                    "title": "The Influence of Agile Practices on Performance in Software Engineering Teams: A Subgroup Perspective",
+                    "url": "https://consensus.app/papers/details/80aa30a31e445674af6be593305040ba/?utm_source=claude_desktop",
+                    "authors": "Leonard Przybilla et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What holds across systems?": [
         {
             "area": "code_quality",
@@ -25795,6 +26734,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f02b16619a32570b858a351e75199cff/?utm_source=claude_desktop",
                     "authors": "A. Yamashita et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "What is broken in the chain?": [
+        {
+            "area": "agile",
+            "claimId": "agile-51",
+            "claim": "Management support drives sustained agile usage, mediated serially by agile training, agile mindset and team resilience, and all four are necessary for sustained adoption",
+            "grade": "moderate",
+            "boundary": "Management support is independently corroborated by [41], [42] and [15]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 14,
+                    "title": "Does management support drive sustained agile usage? a serial mediation model and cIPMA perspective",
+                    "url": "https://consensus.app/papers/details/5762fcde31ef50b0958e4e08f56d9641/?utm_source=claude_desktop",
+                    "authors": "U. Wijesinghe et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -27281,6 +28239,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9664ee6ba732508298d7289add93e4da/",
                     "authors": "Yaseen et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What is the complaint?": [
+        {
+            "area": "agile",
+            "claimId": "agile-56",
+            "claim": "Coordinating at scale requires teams to give up some autonomy; adopting SAFe brings both gains (better overview, better long-term decisions, giving and receiving help) and losses (limited feature choice, enforced refinement)",
+            "grade": "moderate",
+            "boundary": "Three organisations, all using SAFe. Whether the trade is inherent to coordination at scale or specific to SAFe's structure is untested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "Changes to team autonomy in large-scale software development: a multiple case study of Scaled Agile Framework (SAFe) implementations",
+                    "url": "https://consensus.app/papers/details/791e811a9cb9530d83db5b9ef6442a09/?utm_source=claude_desktop",
+                    "authors": "Tomas Gustavsson et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -29236,6 +30213,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What is the safe bet?": [
+        {
+            "area": "agile",
+            "claimId": "agile-53",
+            "claim": "SAFe is the most widely adopted agile scaling framework",
+            "grade": "strong",
+            "boundary": "Prevalence among organisations that adopted a named framework at all; [89] finds many organisations use custom approaches or no scaling framework",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 79,
+                    "title": "Why Do Organizations Adopt Agile Scaling Frameworks?: A Survey of Practitioners",
+                    "url": "https://consensus.app/papers/details/803b4941510253c9bb67a7a47db4f224/?utm_source=claude_desktop",
+                    "authors": "Abheeshta Putta et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 83,
+                    "title": "SAFe Adoptions in Finland: A Survey Research",
+                    "url": "https://consensus.app/papers/details/f2a353878b825639a5bbe7c791e78dc1/?utm_source=claude_desktop",
+                    "authors": "M. Laanti et al.",
+                    "year": 2019
+                },
+                {
+                    "n": 85,
+                    "title": "Evolution of the Agile Scaling Frameworks",
+                    "url": "https://consensus.app/papers/details/fcb0d174062d54a981e60b0e719bf430/?utm_source=claude_desktop",
+                    "authors": "Ömer Uludağ et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What is the safest reading of that score?": [
         {
             "area": "observability",
@@ -29426,6 +30436,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/df7f445e1bf75050b0b378f007d2c196/?utm_source=claude_desktop",
                     "authors": "W. E. Wong et al.",
                     "year": 1994
+                }
+            ]
+        }
+    ],
+    "What is the stronger lever?": [
+        {
+            "area": "agile",
+            "claimId": "agile-68",
+            "claim": "Team norm clarity predicts software developers' self-assessed team performance and job satisfaction more strongly than psychological safety does",
+            "grade": "moderate",
+            "boundary": "One well-designed industry study (N=217, 38 teams, 5 organisations) reporting norm clarity as a 30% and 71% stronger predictor [105]; no contradiction returned, but not replicated either. Moved from `devops-15` on 2026-09-10 by QUIZ-232 under ADR 0003",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Psychological Safety and Norm Clarity in Software Engineering Teams",
+                    "url": "https://consensus.app/papers/details/4f763cd5111d5429bbebc6834044e137/?utm_source=claude_desktop",
+                    "authors": "Per Lenberg et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -30035,6 +31064,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7febbc4a6589571eb48e01f097efb5d5/?utm_source=claude_desktop",
                     "authors": "Yuanfang Cai et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "What is traded?": [
+        {
+            "area": "agile",
+            "claimId": "agile-22",
+            "claim": "Planning Poker, the Bucket System and Affinity Estimation do not differ significantly in accuracy, but the latter two take about half the time",
+            "grade": "moderate",
+            "boundary": "Student teams on a three-week project. The efficiency difference is the more robust half; the accuracy equivalence rests on a small sample",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 26,
+                    "title": "Agile Effort Estimation: Comparing the Accuracy and Efficiency of Planning Poker, Bucket System, and Affinity Estimation methods",
+                    "url": "https://consensus.app/papers/details/c67a8162c9a45a2ba6542c4af1d5c126/?utm_source=claude_desktop",
+                    "authors": "Marko Pozenel et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -30787,6 +31835,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What kind of proof is that?": [
+        {
+            "area": "agile",
+            "claimId": "agile-34",
+            "claim": "Kanban research is largely descriptive, making the true value of Kanban in software engineering difficult to determine",
+            "grade": "strong",
+            "boundary": "Covers literature to 2016 [38] and 2015 [39]. Later quantitative work exists [36], [66] but remains sparse",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Kanban in software engineering: A systematic mapping study",
+                    "url": "https://consensus.app/papers/details/d382177c1ff858c4aaceb3b0313faef3/?utm_source=claude_desktop",
+                    "authors": "M. Ahmad et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 39,
+                    "title": "The kanban approach, between agility and leanness: a systematic review",
+                    "url": "https://consensus.app/papers/details/bc2f141127b55cea867356ce639eed3a/?utm_source=claude_desktop",
+                    "authors": "Osama Al-Baik et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
     "What kind of studies exist?": [
         {
             "area": "agile",
@@ -30889,6 +31963,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What led the list?": [
+        {
+            "area": "agile",
+            "claimId": "agile-86",
+            "claim": "Kanban practitioners perceive it as easy to learn and useful, and the challenges they report are organisational support and culture, implementation difficulty, lack of training and misunderstanding of key concepts",
+            "grade": "moderate",
+            "boundary": "146 responses from a LeanKanban community survey, self-selected and experienced",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 122,
+                    "title": "Insights into the Perceived Benefits of Kanban in Software Companies: Practitioners' Views",
+                    "url": "https://consensus.app/papers/details/306bc110e46d5978ad0cdc600af00fc0/?utm_source=claude_desktop",
+                    "authors": "M. Ahmad et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What lets a monitoring system answer queries in milliseconds?": [
         {
             "area": "observability",
@@ -30930,6 +32023,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
                     "authors": "Adam Alami et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What level are they at?": [
+        {
+            "area": "agile",
+            "claimId": "agile-25",
+            "claim": "Holding retrospective meetings does not by itself produce the deeper levels of reflection the practice is meant to achieve",
+            "grade": "strong",
+            "boundary": "Established across student and industry samples. [74] is the dissenting case, finding teams satisfied and able to implement improvements, though still reaching only single-loop learning",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 29,
+                    "title": "Reflection in Agile Retrospectives",
+                    "url": "https://consensus.app/papers/details/d66b441a04e75c2389ca716ead806073/?utm_source=claude_desktop",
+                    "authors": "Yanti Andriyani et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -31031,6 +32143,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "A Decade of Code Comment Quality Assessment: A Systematic Literature Review",
                     "url": "https://consensus.app/papers/details/816880eac2c153849e8e4152de989386/?utm_source=claude_desktop",
                     "authors": "Pooja Rani et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
+    "What limits the effect?": [
+        {
+            "area": "agile",
+            "claimId": "agile-04",
+            "claim": "Adopting more agile practices in combination correlates with better project outcomes than adopting few",
+            "grade": "moderate",
+            "boundary": "Holds within the range studied. [93] finds the appropriate method depends on project size, and that large organisation size and a traditional culture are detrimental however many practices are adopted",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "The Impact of Agile Development Practices on Project Outcomes",
+                    "url": "https://consensus.app/papers/details/a94c21825f995257b8090751a2e3ccfa/?utm_source=claude_desktop",
+                    "authors": "Dipendra Ghimire et al.",
                     "year": 2022
                 }
             ]
@@ -31534,6 +32665,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9dad69e7fa9b5c0599d40fd2b05fa6c7/?utm_source=claude_desktop",
                     "authors": "Alf Magnus Stålesen et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What makes them step in?": [
+        {
+            "area": "agile",
+            "claimId": "agile-69",
+            "claim": "Psychological safety in agile teams promotes software quality by making developers more willing to admit mistakes and take initiative on quality issues",
+            "grade": "moderate",
+            "boundary": "One large mixed-methods study, 20 interviews plus N=423 survey [106]. Moved from `devops-16` on 2026-09-10 by QUIZ-232 under ADR 0003",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 106,
+                    "title": "The role of psychological safety in promoting software quality in agile teams",
+                    "url": "https://consensus.app/papers/details/fbe8ecff9e4d542b97b80623f9c6cbbd/?utm_source=claude_desktop",
+                    "authors": "Adam Alami et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -34193,6 +35343,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5cd5e4a501c3583a982affe1f59210e1/?utm_source=claude_desktop",
                     "authors": "Wing Lam et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What share justified?": [
+        {
+            "area": "agile",
+            "claimId": "agile-30",
+            "claim": "Only 13% of statements in student retrospectives provided justification for a strategy to be stopped, continued or started",
+            "grade": "moderate",
+            "boundary": "Undergraduate sample; industry comparison not established",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "An Empirical Study of the Content and Quality of Sprint Retrospectives in Undergraduate Team Software Projects",
+                    "url": "https://consensus.app/papers/details/3d6e05765f0657a7ac47d2d8af3e8c0f/?utm_source=claude_desktop",
+                    "authors": "C. Hundhausen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -37191,6 +38360,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What sticks?": [
+        {
+            "area": "agile",
+            "claimId": "agile-105",
+            "claim": "A biased first impression of effort is stronger than later information pointing the other way, and instructing the estimator to forget the first information strengthens its effect",
+            "grade": "moderate",
+            "boundary": "Four experiments; the recency effect was noticeable but weaker",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "First impressions in software development effort estimation: Easy to create and difficult to neutralize",
+                    "url": "https://consensus.app/papers/details/1f696f1782c3565f97aed3d41f10fb84/?utm_source=claude_desktop",
+                    "authors": "M. Jørgensen et al.",
+                    "year": 2012
+                }
+            ]
+        }
+    ],
     "What still constrains the design?": [
         {
             "area": "system_design",
@@ -37448,6 +38636,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What supports the claim?": [
+        {
+            "area": "agile",
+            "claimId": "agile-31",
+            "claim": "Lower work-in-progress correlates with shorter lead time, consistent with the claim made in the Kanban literature",
+            "grade": "strong",
+            "boundary": "Supported by Little's law [69], an industrial case [67], simulation [70] and the measured correlation in [36]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "An empirical study of WIP in kanban teams",
+                    "url": "https://consensus.app/papers/details/f77f0f84dfe15608aad8413e6d2d03fb/?utm_source=claude_desktop",
+                    "authors": "Dag I.K. Sjøberg",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What sustains usage?": [
         {
             "area": "agile",
@@ -37520,6 +38727,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/86c0419da622528180d3c7310570c9e4/?utm_source=claude_desktop",
                     "authors": "Jonathan L. Krein et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "What tends to be missing?": [
+        {
+            "area": "agile",
+            "claimId": "agile-114",
+            "claim": "Scrum helps teams reach quality through collaboration, psychological safety, accountability and transparency plus iterative development and inspection, and fails to when the implementation is inconsistent, culture constrains it, the team is in tension, or end-users are inaccessible",
+            "grade": "moderate",
+            "boundary": "39 interviews and two case studies; qualitative, and project complexity aggravates every failure condition",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 141,
+                    "title": "How Scrum adds value to achieving software quality?",
+                    "url": "https://consensus.app/papers/details/e39afafd1cfe563ebb79fa7120785227/?utm_source=claude_desktop",
+                    "authors": "A. Alami et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -39338,6 +40564,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "When does the bill arrive?": [
+        {
+            "area": "agile",
+            "claimId": "agile-110",
+            "claim": "A fall in user story quality is followed by more bugs within one to thirteen weeks, more rework and more delayed issues, with the lag depending on project length",
+            "grade": "moderate",
+            "boundary": "Six agile open-source projects, automated quality scoring, time-lagged cross-correlation",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 136,
+                    "title": "An Empirical Study of User Story Quality and Its Impact on Open Source Project Performance",
+                    "url": "https://consensus.app/papers/details/73d212083103534eacf700bc4025d462/?utm_source=claude_desktop",
+                    "authors": "E. Scott et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "When does the gain disappear?": [
         {
             "area": "code_quality",
@@ -39372,6 +40617,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9d748503958d573699e45b2e769e1fd4/",
                     "authors": "Tamburri et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "When were they compared?": [
+        {
+            "area": "agile",
+            "claimId": "agile-43",
+            "claim": "Large-scale agile methods have not been compared against each other on empirical evidence until recently, and the literature emphasises the practices of commercial frameworks at the expense of their underlying principles",
+            "grade": "strong",
+            "boundary": "Partly superseded. [89] is the cross-method empirical comparison this claim says was missing, and it finds the differences between methods negligible",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "Comparing Methods for Large-Scale Agile Software Development: A Systematic Literature Review",
+                    "url": "https://consensus.app/papers/details/b8499e5b9939500c9e6312159b24d89d/?utm_source=claude_desktop",
+                    "authors": "Henry Edison et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -39759,6 +41023,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where does mirroring break?": [
+        {
+            "area": "agile",
+            "claimId": "agile-44",
+            "claim": "Communication structure and software architecture are aligned in geographically distributed development, and integration is where that alignment breaks down first",
+            "grade": "moderate",
+            "boundary": "Strongest where distance is greatest. [98] found no significant difference between distributed and co-located agile teams on knowledge-management adoption, and low-distance distributed teams are reported to overcome the constraint",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "Splitting the organization and integrating the code: Conway's law revisited",
+                    "url": "https://consensus.app/papers/details/6727b172e142569bb27d25451df6d455/?utm_source=claude_desktop",
+                    "authors": "J. Herbsleb et al.",
+                    "year": 1999
+                },
+                {
+                    "n": 51,
+                    "title": "Empirical study of communication structures and barriers in geographically distributed teams",
+                    "url": "https://consensus.app/papers/details/521bdec4a47c5718ba1fd9de6e29b8f1/?utm_source=claude_desktop",
+                    "authors": "Muneera Bano et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "Where does most of it go?": [
         {
             "area": "system_design",
@@ -39793,6 +41083,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fc119ede8db05a25b2ae82bd40872f70/?utm_source=claude_desktop",
                     "authors": "Fabian Leinen et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "Where does poker slip?": [
+        {
+            "area": "agile",
+            "claimId": "agile-19",
+            "claim": "Planning poker improved a team's estimation performance in most cases but increased estimation error in the extreme cases",
+            "grade": "moderate",
+            "boundary": "101 estimates from a single XP team; the degradation in extreme cases has not been replicated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "An empirical study of using planning poker for user story estimation",
+                    "url": "https://consensus.app/papers/details/efe6dece117e5568920213715acf6bb3/?utm_source=claude_desktop",
+                    "authors": "Nils Christian Haugen",
+                    "year": 2006
                 }
             ]
         }
@@ -40276,6 +41585,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/06ddd59e15b15bc28aaab11d748c5d1c/",
                     "authors": "Tariq et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "Where is flow lost?": [
+        {
+            "area": "agile",
+            "claimId": "agile-126",
+            "claim": "Flow efficiency improved by cutting the idle time a finished feature waits before production, which is where the deployment pipeline's waste sat",
+            "grade": "moderate",
+            "boundary": "Single descriptive case from version control and production logs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 149,
+                    "title": "Continuous, Lean, and Wasteless: Minimizing Lead Time from Development Done to Production Use",
+                    "url": "https://consensus.app/papers/details/16d7d2f4d98d510d816501d0299fa927/?utm_source=claude_desktop",
+                    "authors": "Timo Lehtonen et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -41303,6 +42631,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which claim survived the test?": [
+        {
+            "area": "agile",
+            "claimId": "agile-74",
+            "claim": "In an experiment with 102 professional developers, relative estimates in story points were less accurate and took longer to produce than absolute estimates in hours, and relative effort was far from developer-independent",
+            "grade": "moderate",
+            "boundary": "Two experiments, five programming tasks in the second; extensive prior story-point experience did not change the result",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 111,
+                    "title": "Relative estimates of software development effort: Are they more accurate or less time-consuming to produce than absolute estimates, and to what extent are they person-independent?",
+                    "url": "https://consensus.app/papers/details/e0b5dbfce82f54b69f5e76b72d81eb3c/?utm_source=claude_desktop",
+                    "authors": "M. Jørgensen et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "Which class of misconfiguration is that?": [
         {
             "area": "observability",
@@ -42035,6 +43382,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which four have confidence?": [
+        {
+            "area": "agile",
+            "claimId": "agile-33",
+            "claim": "The Kanban benefits carrying the most empirical confidence are work visibility, control of project activities, flow of work and time-to-market; organisational culture is the dominant challenge",
+            "grade": "strong",
+            "boundary": "These are the four benefits with the strongest aggregation confidence, not the only ones claimed. agile-35 records that negative results are largely absent, so the confidence attaching to any Kanban benefit is inflated by publication practice",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "On the benefits and challenges of using kanban in software engineering: a structured synthesis study",
+                    "url": "https://consensus.app/papers/details/ef10901e768255c9883448de6d62d1a9/?utm_source=claude_desktop",
+                    "authors": "Paulo Santos et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "Which four were they?": [
         {
             "area": "code_quality",
@@ -42050,6 +43416,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/2c25e0b2725c5270bd8a7b4254902fe7/?utm_source=claude_desktop",
                     "authors": "Xin Xia et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "Which goes first, generally?": [
+        {
+            "area": "agile",
+            "claimId": "agile-24",
+            "claim": "The Sprint Retrospective is the agile practice most likely to be implemented improperly or sacrificed when teams are under delivery pressure",
+            "grade": "moderate",
+            "boundary": "Reported as an established pattern rather than measured directly in that study; the mechanism is corroborated by the inconsistent follow-through in [78]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Game-based Sprint retrospectives: multiple action research",
+                    "url": "https://consensus.app/papers/details/6d1865aa62c0569d944bf709e3ad97d4/?utm_source=claude_desktop",
+                    "authors": "Adam Przybyłek et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -42088,6 +43473,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/5fc32d7b94345d42ad1dd59a2536afbc/?utm_source=claude_desktop",
                     "authors": "Pooja Rani et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which half is measured?": [
+        {
+            "area": "agile",
+            "claimId": "agile-32",
+            "claim": "Work-in-progress also correlates with productivity, which is inconsistent with the claim that lowering WIP above a threshold improves productivity; no published study establishes an optimal WIP limit",
+            "grade": "moderate",
+            "boundary": "No longer single-source: [66] independently measured a positive WIP-throughput correlation of 0.4 across teams",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 36,
+                    "title": "An empirical study of WIP in kanban teams",
+                    "url": "https://consensus.app/papers/details/f77f0f84dfe15608aad8413e6d2d03fb/?utm_source=claude_desktop",
+                    "authors": "Dag I.K. Sjøberg",
+                    "year": 2018
                 }
             ]
         }
@@ -43873,6 +45277,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which predicted most?": [
+        {
+            "area": "agile",
+            "claimId": "agile-03",
+            "claim": "Customer factors and agile process factors predict process efficiency, product quality and stakeholder satisfaction more strongly than other factor groups",
+            "grade": "moderate",
+            "boundary": "The factor rankings do not replicate: [92] failed to confirm an earlier success model, disconfirming individual factors and questioning the scheme as a whole. [91] argues any factor's effect is contingent on project characteristics rather than fixed",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Factors Affecting Agile Software Project Success",
+                    "url": "https://consensus.app/papers/details/d507dd099b6f5dd6b83679b97cc145da/?utm_source=claude_desktop",
+                    "authors": "Burcu Binboga et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which processes matter?": [
         {
             "area": "agile",
@@ -44977,6 +46400,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which two led?": [
+        {
+            "area": "agile",
+            "claimId": "agile-65",
+            "claim": "Agile outperforms traditional project management on two of five success dimensions — impact on the team, and preparing for the future — rather than across the board",
+            "grade": "moderate",
+            "boundary": "227 project professionals classified by cluster analysis into agile, hybrid and traditional profiles [90]; the dimensions where agile did not lead are not reported as reversed, only as undifferentiated",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 90,
+                    "title": "How project management approach impact project success? From traditional to agile",
+                    "url": "https://consensus.app/papers/details/2f455417240051df9aa5d09e129abbeb/?utm_source=claude_desktop",
+                    "authors": "D. Ćirić Lalić et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which two properties?": [
         {
             "area": "code_quality",
@@ -44992,6 +46434,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ab77b4486d155c40b4f2cb88bffd5374/?utm_source=claude_desktop",
                     "authors": "D. Fucci et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Which two resist it?": [
+        {
+            "area": "agile",
+            "claimId": "agile-08",
+            "claim": "Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence among customers, and the neglect of non-functional requirements such as security and scalability",
+            "grade": "moderate",
+            "boundary": "Sixteen US organisations, 2007. The customer-availability half is corroborated by later work on client collaboration [99]; the non-functional-requirements half is not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 10,
+                    "title": "Agile requirements engineering practices and challenges: an empirical study",
+                    "url": "https://consensus.app/papers/details/e359202561075b9eb2992d25dbfa6ed5/?utm_source=claude_desktop",
+                    "authors": "B. Ramesh et al.",
+                    "year": 2007
                 }
             ]
         }
@@ -46464,6 +47925,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/10f26fc6e8cb5cf79d4fec412549dc09/?utm_source=claude_desktop",
                     "authors": "Terese Besker et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Why is there no number?": [
+        {
+            "area": "agile",
+            "claimId": "agile-36",
+            "claim": "Setting effective work-in-progress limits is among the hardest parts of adopting Kanban, and is a named challenge when scaling it across sites",
+            "grade": "strong",
+            "boundary": "[71] shows why the limit is hard to set: flow depends on the relationship between replenishment rate, capacity and the limit rather than the limit alone, so a single correct number does not exist to be found",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Scaling Kanban for Software Development in a Multisite Organization: Challenges and Potential Solutions",
+                    "url": "https://consensus.app/papers/details/cb6a0cdc236c5e819713095e2932a635/?utm_source=claude_desktop",
+                    "authors": "Nirnaya Tripathi et al.",
+                    "year": 2015
                 }
             ]
         }

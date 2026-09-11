@@ -371,6 +371,244 @@ const agileCoachQuestions = [
         explanation: 'Eighty-eight Scrum professionals reported no demonstrable benefit on cost control, schedule management or ' +
             'scope handling from adopting Scrum, and modest gains in quality control, benefits realisation and ' +
             'stakeholder connection. The gains were real and not the across-the-board step change anticipated.'
+    },
+    {
+        setup: 'A team abandons planning poker for affinity estimation and worries it is trading accuracy for speed.',
+        question: 'What is traded?',
+        a: 'Estimate accuracy',
+        b: 'Estimate consistency',
+        c: 'Nothing measured',
+        e: 'Team buy-in',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Planning poker, the bucket system and affinity estimation did not differ significantly in accuracy, and ' +
+            'the latter two took about half the time, on student teams over three weeks. The efficiency half is the ' +
+            'robust half; the accuracy equivalence rests on a small sample.'
+    },
+    {
+        setup: 'A quarter of the requirements in the estimation pack are struck through as already delivered.',
+        question: 'How large is the bias?',
+        a: 'None',
+        b: 'About a quarter',
+        c: 'About half',
+        e: 'About a tenth',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'Across six experiments with 461 subjects, obsolete requirements triggered overestimation systematically ' +
+            'around twice the percentage of obsolete requirements included, with a wide credible interval and a ' +
+            'smaller effect in the field than with students. A quarter struck through is roughly half again on the ' +
+            'estimate.'
+    },
+    {
+        setup: 'A developer asks for the study proving user stories improve delivered quality.',
+        question: 'What exists?',
+        a: 'A controlled trial',
+        b: 'A meta-analysis',
+        c: 'Practitioner agreement',
+        e: 'Nothing whatever',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'In a survey of 182 practitioners and 21 interviews, respondents agreed that user stories, a template and ' +
+            'guidelines such as INVEST improve productivity and deliverable quality. The authors note no scientific ' +
+            'evidence of actual effectiveness existed at the time. What exists is agreement, and it is worth knowing ' +
+            'which.'
+    },
+    {
+        setup: 'Your teams report and respond in retrospectives and never reconstruct how they work.',
+        question: 'What level are they at?',
+        a: 'The deepest',
+        b: 'The middle',
+        c: 'The shallowest',
+        e: 'Beyond the model',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'A framework of retrospective reflection has three levels: reporting and responding, relating and ' +
+            'reasoning, and reconstructing. Teams may not reach the deeper levels simply by holding the meeting, which ' +
+            'is what the case study of four teams found and what a satisfied dissenting team confirmed by stopping at ' +
+            'single-loop learning.'
+    },
+    {
+        setup: 'You are two years into a successful improvement programme and asked how many such programmes last.',
+        question: 'How many hold at two years?',
+        a: 'Nearly all of them',
+        b: 'About half of them',
+        c: 'About one in three',
+        e: 'Almost none of them',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'A longitudinal study of 204 improvement projects found about half backslide within a year and after two ' +
+            'years one in three projects is still backsliding, so roughly two thirds hold. The root cause named is ' +
+            'leaders withdrawing support rather than a missing culture.'
+    },
+    {
+        setup: 'A programme with ten teams relies on team retrospectives to catch problems between the teams.',
+        question: 'What do they catch?',
+        a: 'Cross-team issues',
+        b: 'Vendor issues',
+        c: 'Team-level issues',
+        e: 'Architecture issues',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'In one large-scale programme, most of the 109 issues and 36 action items in retrospective reports ' +
+            'concerned team-level learning and improvement. The seams between teams need a mechanism of their own, ' +
+            'because a team looks inward when it reflects.'
+    },
+    {
+        setup: 'A coach cites Little\'s law to argue that halving WIP halves lead time.',
+        question: 'What supports the claim?',
+        a: 'Only the law',
+        b: 'Nothing empirical at all',
+        c: 'Law, case and data',
+        e: 'Only one case',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Lower work-in-progress correlating with shorter lead time is supported from four directions: Little\'s ' +
+            'law, an industrial case, simulation, and the measured correlation across 8,000 work items. The ' +
+            'productivity half of the promise is a different claim with weaker standing.'
+    },
+    {
+        setup: 'A team wants the one correct WIP limit and asks why no study gives it.',
+        question: 'Why is there no number?',
+        a: 'Nobody measured',
+        b: 'It is secret',
+        c: 'Flow has three inputs',
+        e: 'It is always two',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Setting effective WIP limits is among the hardest parts of adopting Kanban, and simulation shows why: ' +
+            'flow depends on the relationship between replenishment rate, capacity and the limit rather than the limit ' +
+            'alone, so a single correct number does not exist to be found.'
+    },
+    {
+        setup: 'A lean pilot claims big gains and you ask what a well-observed case actually measured.',
+        question: 'What did the BBC team gain?',
+        a: 'Nothing observable whatsoever',
+        b: 'Only morale and mood',
+        c: 'Lead time and quality',
+        e: 'Only raw delivery speed',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Over twelve months, a nine-person team\'s lead time improved 37 percent, delivery consistency rose 47 ' +
+            'percent and customer-reported defects fell 24 percent, under direct observation and statistical process ' +
+            'control. It is one team, and it is the clearest measured lean result in software.'
+    },
+    {
+        setup: 'A transformation lead lists tooling, headcount and a launch event as the plan.',
+        question: 'What does the research list?',
+        a: 'Tooling and events',
+        b: 'Headcount and budget',
+        c: 'Support, tailoring, coaching',
+        e: 'Speed and mandates',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'The most salient success factors for large-scale agile transformation are management support, choosing ' +
+            'and customising the agile model, training and coaching, and mindset. They are drawn mostly from ' +
+            'experience reports, and they concern the transition rather than the steady state.'
+    },
+    {
+        setup: 'A sceptic says SAFe adopters report nothing but productivity gains.',
+        question: 'What do they report?',
+        a: 'Productivity and throughput',
+        b: 'Cost and savings',
+        c: 'Visibility and collaboration',
+        e: 'Hiring and retention',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'The benefits most consistently reported from SAFe adoption are transparency and visibility, and improved ' +
+            'collaboration and dependency management between teams. Large productivity gains in every team is the ' +
+            'folklore; the perceived benefit may track the act of transforming rather than the framework.'
+    },
+    {
+        setup: 'A ten-team programme changed its scaling method and wants to know what changed in coordination.',
+        question: 'What happened to mechanisms?',
+        a: 'They doubled',
+        b: 'Nothing changed',
+        c: 'They halved',
+        e: 'They vanished',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Moving a ten-team programme from a first-generation to a second-generation large-scale agile method cut ' +
+            'its coordination mechanisms from 27 to 14 in one longitudinal case. The count changed; the study does not ' +
+            'measure whether coordination got better.'
+    },
+    {
+        setup: 'A team has every role filled, low turnover and full allocation, and still asks what else Scrum needs.',
+        question: 'What else is on the list?',
+        a: 'A faster board',
+        b: 'Longer sprints',
+        c: 'Values and maturity',
+        e: 'A bigger team',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Success at Scrum depends on team maturity, on team composition, on Scrum values, on all three roles, and ' +
+            'on the organisation. Composition and roles are the visible half; the values and the maturity are the half ' +
+            'a staffing plan cannot supply.'
+    },
+    {
+        setup: 'An architect says Conway\'s Law is settled physics and applies to software without exception.',
+        question: 'Is the law settled for software?',
+        a: 'Settled for software',
+        b: 'Disproven everywhere',
+        c: 'Not necessarily software',
+        e: 'Only for hardware',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'The mirroring of organisational structure onto system architecture applies to physical systems but does ' +
+            'not necessarily apply to software systems, and a task-level reframing has been proposed but not tested at ' +
+            'scale. The closest measurement in agile teams does find an association, so the honest answer is a maybe ' +
+            'with a direction.'
+    },
+    {
+        setup: 'Executives back agile, and nobody has been trained or given time to adapt.',
+        question: 'What is broken in the chain?',
+        a: 'The support',
+        b: 'The teams',
+        c: 'The mediators',
+        e: 'The tooling',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Delivery'],
+        explanation: 'Management support drives sustained agile usage, mediated serially by agile training, agile mindset and ' +
+            'team resilience, and all four are necessary. Support without training never reaches the mindset, and ' +
+            'usage does not sustain.'
+    },
+    {
+        setup: 'A large traditional company adopts twelve agile practices and sees little change.',
+        question: 'What limits the effect?',
+        a: 'Too few practices',
+        b: 'Wrong practices',
+        c: 'Size and culture',
+        e: 'Wrong framework',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Adopting more agile practices in combination correlates with better outcomes than adopting few, within ' +
+            'the range studied, and large organisation size and a traditional culture are detrimental however many ' +
+            'practices are adopted. The count was fine; the container was not.'
+    },
+    {
+        setup: 'Your agile requirements practice is good, and two risks keep biting anyway.',
+        question: 'Which two resist it?',
+        a: 'Scope and budget',
+        b: 'Tooling and staffing',
+        c: 'Customer and non-functionals',
+        e: 'Testing and release',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Requirements'],
+        explanation: 'Two risks remain intractable to agile requirements practices: customer inability and lack of concurrence ' +
+            'among customers, and the neglect of non-functional requirements. The customer half is corroborated by ' +
+            'later work on client collaboration; the non-functional half is not.'
+    },
+    {
+        setup: 'A company assumes non-agile teams will see the benefits differently from agile ones.',
+        question: 'What did Microsoft find?',
+        a: 'Total disagreement',
+        b: 'Agile teams saw none',
+        c: 'Broad agreement',
+        e: 'Nobody answered',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Over six years and 1,969 practitioners, agile and non-agile practitioners agreed on the relative benefits ' +
+            'and problem areas of agile techniques, with non-agile practitioners less enamoured of the benefits and ' +
+            'more worried about the problems. The disagreement was of degree.'
     }
 ];
 

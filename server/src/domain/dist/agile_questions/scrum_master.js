@@ -375,6 +375,241 @@ const scrumMasterQuestions = [
         tags: ['Outcomes & Method Effect', 'Team Dynamics'],
         explanation: 'Distributed Scrum has no impact, positive or negative, on overall project success. Distribution brings ' +
             'its own coordination costs, and the method neither cures nor causes them.'
+    },
+    {
+        setup: 'Your team switched from hours to story points because points are supposed to be quicker and more accurate.',
+        question: 'Which claim survived the test?',
+        a: 'Both claims held',
+        b: 'Only accuracy held',
+        c: 'Neither claim held',
+        e: 'Only speed held',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'When 102 professionals estimated the same tasks, those using story points were less accurate and took ' +
+            'longer than those using hours, even among developers with extensive story-point experience. The reasons ' +
+            'to keep points, if any, are not accuracy or speed.'
+    },
+    {
+        setup: 'Your Product Owner forecasts the release date by dividing remaining points by velocity.',
+        question: 'How reliable is the input?',
+        a: 'Highly reliable',
+        b: 'Reliable enough',
+        c: 'Weakly related',
+        e: 'Perfectly linear',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Human-estimated story points correlated strongly with development time in only 7 percent of 37 ' +
+            'open-source projects and weakly in 35 percent, and estimators misestimated in 78 percent of cases. A ' +
+            'forecast built on points inherits that relationship, whatever the arithmetic on top of it.'
+    },
+    {
+        setup: 'Your stories got vaguer over the last month, and the bug count looks fine so far.',
+        question: 'When does the bill arrive?',
+        a: 'It never does',
+        b: 'Immediately',
+        c: 'Weeks later',
+        e: 'Next year',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'In six open-source projects, a fall in user story quality was followed by more bugs within one to ' +
+            'thirteen weeks, more rework, and more delayed issues, with the lag depending on project length. The bug ' +
+            'count lags the story quality, so a fine week now does not clear the month.'
+    },
+    {
+        setup: 'Under a hard deadline, your team dropped the retrospective first and the planning meeting last.',
+        question: 'Which goes first, generally?',
+        a: 'Planning',
+        b: 'The review',
+        c: 'The retrospective',
+        e: 'The stand-up',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'The sprint retrospective is the agile practice most likely to be implemented improperly or sacrificed ' +
+            'when a team is under delivery pressure. It has no output the deadline needs, so it is the easiest to ' +
+            'drop, and the pattern of dropping it is reported across studies.'
+    },
+    {
+        setup: 'A facilitator adds prompts asking each person to justify and critique what they propose.',
+        question: 'What does the scaffolding change?',
+        a: 'Nothing measurable',
+        b: 'Length of meeting',
+        c: 'Depth of reflection',
+        e: 'Rate of attendance',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Structured formats, including scaffolding that prompts justification and critique, raised the measured ' +
+            'depth of reflection in a controlled comparison, and games raised participation in six industry teams. The ' +
+            'prompt does what attendance alone does not.'
+    },
+    {
+        setup: 'You read a term of student retrospective notes and count how many explain why.',
+        question: 'What share justified?',
+        a: 'About half of them',
+        b: 'Nearly all of them',
+        c: 'About one in eight',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Only 13 percent of statements in student retrospectives provided justification for a strategy to be ' +
+            'stopped, continued or started, across 963 statements from 32 teams. It is an undergraduate sample, and it ' +
+            'is the only count of its kind.'
+    },
+    {
+        setup: 'You search for a study where Kanban made a team worse and find none.',
+        question: 'What does that absence mean?',
+        a: 'Kanban never fails',
+        b: 'Bad searching',
+        c: 'A publication gap',
+        e: 'Proof of value',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Negative results about Kanban are essentially absent from the published technical literature. The ' +
+            'synthesis authors flag it as a gap, and it inflates the confidence attaching to every reported benefit, ' +
+            'because the failures were not written up.'
+    },
+    {
+        setup: 'A developer says waste in software means the same seven things it means on a factory floor.',
+        question: 'How many software wastes?',
+        a: 'The same seven',
+        b: 'Only three',
+        c: 'Nine of its own',
+        e: 'No waste at all',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Two years of participant observation found nine software wastes with their own causes: the wrong feature, ' +
+            'a mismanaged backlog, rework, needless complexity, extraneous cognitive load, psychological distress, ' +
+            'waiting and multitasking, knowledge loss, and ineffective communication. They rhyme with the ' +
+            'manufacturing list and are not it.'
+    },
+    {
+        setup: 'Your pipeline takes minutes, and finished features still wait days for someone to press deploy.',
+        question: 'Where is flow lost?',
+        a: 'In the pipeline',
+        b: 'In the tests',
+        c: 'In the idle wait',
+        e: 'In the review',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'A case built from version control and production logs found flow efficiency improved by cutting the idle ' +
+            'time a finished feature waits before production. The automation was fast; the waste was the queue in ' +
+            'front of the button.'
+    },
+    {
+        setup: 'Two divisions run SAFe and LeSS and argue about whose teams are more effective.',
+        question: 'What did 4,013 teams show?',
+        a: 'SAFe wins clearly',
+        b: 'LeSS wins clearly',
+        c: 'Negligible difference',
+        e: 'Custom wins clearly',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Across 15,078 team members in 4,013 teams, the choice of scaling approach, whether SAFe, LeSS, Scrum of ' +
+            'Scrums, a custom method or none, did not markedly influence agile team effectiveness. Differences were ' +
+            'detectable and too small to matter in practice.'
+    },
+    {
+        setup: 'Your programme insists agile and plan-driven work cannot coexist, and the plan keeps creeping back.',
+        question: 'What did the long case show?',
+        a: 'They are exclusive',
+        b: 'Plans always win',
+        c: 'They enable each other',
+        e: 'Agile always wins',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In a longitudinal large-scale case, agile and plan-driven practices were mutually enabling rather than ' +
+            'exclusive, self-managing and hierarchical teams coexisted, and the method did not scale by simply adding ' +
+            'teams. The creeping plan was coordination the agile practices needed.'
+    },
+    {
+        setup: 'A firm of many teams asks which mechanisms actually coordinate them, beyond the framework diagram.',
+        question: 'What did 1.5 years find?',
+        a: 'One mechanism',
+        b: 'Only meetings',
+        c: 'Twenty-seven mechanisms',
+        e: 'Only tooling',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'Over 1.5 years in one firm, inter-team coordination ran on 27 mechanisms in three kinds: coordination ' +
+            'meetings, coordination roles, and tools and artefacts, each combining technical, organisational, physical ' +
+            'and social characteristics. The framework names a few of them; the organisation runs on all of them.'
+    },
+    {
+        setup: 'A model of Scrum team effectiveness was tested on about five thousand developers.',
+        question: 'How many factors?',
+        a: 'One',
+        b: 'Three',
+        c: 'Five',
+        e: 'Twelve',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous ' +
+            'improvement, team autonomy and management support, validated on about 5,000 developers in 2,000 teams. ' +
+            'Autonomy and management support are independently corroborated elsewhere.'
+    },
+    {
+        setup: 'Your team spends its energy on safety and has never written down what it expects of members.',
+        question: 'What is the stronger lever?',
+        a: 'More safety',
+        b: 'More autonomy',
+        c: 'Clear norms',
+        e: 'Smaller size',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Team norm clarity predicted developers\' self-assessed team performance and job satisfaction more strongly ' +
+            'than psychological safety did, in one well-designed study of 217 developers in 38 teams. It is one study, ' +
+            'not replicated, and it points at the cheaper lever.'
+    },
+    {
+        setup: 'Developers on your team fix quality problems they notice without being asked.',
+        question: 'What makes them step in?',
+        a: 'A bonus scheme',
+        b: 'A strict lead',
+        c: 'Psychological safety',
+        e: 'A slow sprint',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety in agile teams promotes software quality by making developers more willing to admit ' +
+            'mistakes and to take initiative on quality issues, in a mixed-methods study of 20 interviews and 423 ' +
+            'survey responses. The initiative is what safety looks like from outside.'
+    },
+    {
+        setup: 'A colleague says the big agile study only measured whether people felt good about it.',
+        question: 'What did the 1,002 measure?',
+        a: 'Feelings and morale',
+        b: 'Cost and budget',
+        c: 'Efficiency and satisfaction',
+        e: 'Speed and dates',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 1,002 projects, agile use had a positive effect on both efficiency and overall stakeholder ' +
+            'satisfaction against organisational goals. The meta-analysis that bounds it finds the people effects ' +
+            'small and the performance effects medium to large, so feelings are the smaller half.'
+    },
+    {
+        setup: 'Your project has a diverse, autonomous team and a client who joins the reviews.',
+        question: 'What do those three predict?',
+        a: 'Nothing measured',
+        b: 'Higher cost',
+        c: 'Project agility',
+        e: 'Longer schedules',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Across 292 agile projects, team autonomy, team diversity and client collaboration related positively to ' +
+            'project agility, which in turn related to on-time and on-budget completion and to sponsor, client and ' +
+            'team success ratings. The team\'s adaptive performance carried part of the effect.'
+    },
+    {
+        setup: 'A sponsor asks on which success dimensions agile beat traditional management in the comparison study.',
+        question: 'Which two led?',
+        a: 'Cost and time',
+        b: 'Scope and quality',
+        c: 'Team and future',
+        e: 'Risk and safety',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Among 227 project professionals, agile outperformed traditional project management on impact on the team ' +
+            'and preparing for the future, and was undifferentiated, not reversed, on the other three dimensions. ' +
+            'Across the board is not what the comparison found.'
     }
 ];
 exports.default = scrumMasterQuestions;

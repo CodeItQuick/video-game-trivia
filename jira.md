@@ -12868,8 +12868,26 @@ the same 112 and did not record this.
 ---
 
 ### QUIZ-261 · Grow the agile bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-259
+
+**Shipped:** 2026-09-11. **72 questions appended, three a cell, taking the bank
+from 112 to 184.** Floor ratcheted to 30. Domain 399 and server 319 passing.
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 8 | 8 | 8 | 7 | 31 |
+| Retrospectives & Improvement | 8 | 8 | 8 | 7 | 31 |
+| Flow & Work-in-Progress | 8 | 8 | 8 | 7 | 31 |
+| Scaling & Transformation | 7 | 7 | 7 | 9 | 30 |
+| Teams, Autonomy & Safety | 8 | 7 | 7 | 8 | 30 |
+| Outcomes & Method Effect | 7 | 8 | 8 | 8 | 31 |
+
+**Zero empty cells, floor 30, tier spread 1.00x.** This round spent the fifteen
+claims no question covered, so **every keyable claim in the ledger now keys at
+least one question** and none is past its ceiling. Citations: 72 entries added,
+0 changed, 0 removed. Ten first-draft stems collided and were made specific;
+nineteen answers needed levelling.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13220,7 +13238,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-258 | Map the agile ledger to the bank | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-259 | Grow the agile bank, round 1 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-260 | Offer agile topics in the picker | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | No        |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | No        |

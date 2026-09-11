@@ -374,6 +374,244 @@ const teamMemberQuestions = [
         explanation: 'Adopting more agile practices in combination correlates with better project outcomes than adopting few. ' +
             'The effect holds within the range studied and depends on project size and culture, and a large ' +
             'traditional organisation can adopt many practices and still not benefit.'
+    },
+    {
+        setup: 'Your team\'s planning poker is usually close, except on the two enormous stories, where it is badly wrong.',
+        question: 'Where does poker slip?',
+        a: 'On tiny stories',
+        b: 'On every story',
+        c: 'On extreme stories',
+        e: 'On bug fixes',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker improved a team\'s estimation performance in most cases and increased estimation error in ' +
+            'the extreme cases, across 101 estimates from one XP team. The method works in the middle of the range and ' +
+            'the outliers are where the discussion anchors on the wrong reference.'
+    },
+    {
+        setup: 'Someone says a feature is trivial before the team has read it, then the details turn out to be hard.',
+        question: 'What sticks?',
+        a: 'The later details',
+        b: 'Neither impression',
+        c: 'The first impression',
+        e: 'The written spec',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'A biased first impression of effort is stronger than later information pointing the other way, across ' +
+            'four experiments, and telling the estimator to forget the first information made its effect stronger. The ' +
+            'word trivial, said first, is still in the estimate after the details arrive.'
+    },
+    {
+        setup: 'Your most technical developer gives the lowest estimate and the tightest range, every time.',
+        question: 'What does the tight range mean?',
+        a: 'Higher accuracy',
+        b: 'Nothing at all',
+        c: 'More optimism',
+        e: 'Fewer surprises',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Team Dynamics'],
+        explanation: 'Estimators with high technical competence are more optimistic than less technical ones, and narrow ' +
+            'prediction intervals or fine-grained estimates do not indicate higher accuracy. The bottom-up habit of ' +
+            'technical people leaves tasks out, and the narrow range is confidence, not precision.'
+    },
+    {
+        setup: 'Your team has a dashboard of cycle times and defect counts, and the retrospective never mentions it.',
+        question: 'How typical is that?',
+        a: 'Unusual',
+        b: 'A data problem',
+        c: 'The norm',
+        e: 'A tooling gap',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Teams routinely collect project data and seldom use it systematically in retrospectives, relying instead ' +
+            'on memory and anecdote. Four studies agree, and none has yet measured whether the data-informed ' +
+            'retrospective does better; the pattern is that the data is gathered and not opened.'
+    },
+    {
+        setup: 'A retrospective action has a name against it and a sponsor checking on it each sprint.',
+        question: 'What do owner and sponsor buy?',
+        a: 'Nothing extra',
+        b: 'More actions',
+        c: 'Measurable change',
+        e: 'Longer retros',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Retrospectives measurably improve process when action items are given owners, tracked independently and ' +
+            'sponsored by management. The one study that showed the effect also used a dedicated facilitator, which is ' +
+            'the scaffolding the action needs to survive the week.'
+    },
+    {
+        setup: 'The loudest voice in the retrospective is sure the build is slow, and nobody has timed it.',
+        question: 'What does the room reflect?',
+        a: 'The build',
+        b: 'The evidence',
+        c: 'One opinion',
+        e: 'The backlog',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Retrospective discussions can reflect participants\' opinions rather than reality when unsupported by ' +
+            'evidence. Over three years in one organisation, the estimation-accuracy complaint recurred and did not ' +
+            'match the true situation, because nobody brought the numbers to the room that was deciding about them.'
+    },
+    {
+        setup: 'A coach promises that a WIP limit of two per person will raise throughput as well as cut lead time.',
+        question: 'Which half is measured?',
+        a: 'Both of them',
+        b: 'Neither of them',
+        c: 'Lead time only',
+        e: 'Throughput only',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Across 8,000 work items, lower WIP correlated with shorter lead time, and WIP also correlated with ' +
+            'productivity, which is the opposite of the throughput promise. A second study measured a positive ' +
+            'WIP-throughput correlation of 0.4 across teams. The lead-time half is supported and the throughput half ' +
+            'is not.'
+    },
+    {
+        setup: 'A teammate says Kanban is proven because so many companies report using it.',
+        question: 'What kind of proof is that?',
+        a: 'Experimental',
+        b: 'Statistical',
+        c: 'Descriptive',
+        e: 'Comparative',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Kanban research is largely descriptive, which makes the true value of Kanban in software engineering ' +
+            'difficult to determine. Reports of use are not measurements of effect, and the systematic mapping that ' +
+            'found this compared 23 papers with 23 experience reports and found the same shape in both.'
+    },
+    {
+        setup: 'Kanban practitioners in a community survey were asked what got in the way of using it.',
+        question: 'What led the list?',
+        a: 'The board software',
+        b: 'Too many limits',
+        c: 'Culture and support',
+        e: 'Slow delivery',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Among 146 experienced Kanban practitioners, the challenges reported were organisational support and ' +
+            'culture, implementation difficulty, lack of training and misunderstanding of key concepts. The same ' +
+            'respondents rated Kanban easy to learn, so the difficulty is the organisation around the board.'
+    },
+    {
+        setup: 'Your company scaled agile on purpose, and a colleague warns it will crush everyone with pressure.',
+        question: 'What did two projects show?',
+        a: 'Much more stress',
+        b: 'Less visibility',
+        c: 'No stress increase',
+        e: 'Worse coordination',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'Intentional large-scale agile adoption correlated with knowledge sharing, project visibility and ' +
+            'coordination effectiveness, and showed no correlation with increased pressure and stress, in two projects ' +
+            'at one company. The stress half needs replication most, since a meta-analysis finds a small strain effect ' +
+            'rather than none.'
+    },
+    {
+        setup: 'You look for research on large-scale transformations and mostly find company write-ups.',
+        question: 'How much is like that?',
+        a: 'About a tenth',
+        b: 'About half',
+        c: 'Almost ninety percent',
+        e: 'Almost none',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Almost 90 percent of the published large-scale agile transformation literature consists of experience ' +
+            'reports rather than academic studies, and a separate review found 47 of 52 SAFe adoption cases came from ' +
+            'grey literature. The success factors in the field are mostly what participants said about their own ' +
+            'transformations.'
+    },
+    {
+        setup: 'A recruiter says every scaled company runs the same framework, so learning it is a safe bet.',
+        question: 'What is the safe bet?',
+        a: 'LeSS',
+        b: 'Nexus',
+        c: 'SAFe',
+        e: 'Spotify model',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'SAFe is the most widely adopted agile scaling framework among organisations that adopted a named one at ' +
+            'all. Many use custom approaches or no framework, and the comparison evidence finds the choice makes ' +
+            'little difference to team effectiveness, so the bet is safe for the interview and not for the outcome.'
+    },
+    {
+        setup: 'A manager wants proof that Scrum makes teams more productive before approving it.',
+        question: 'How solid is the evidence?',
+        a: 'Overwhelming and settled',
+        b: 'Entirely absent',
+        c: 'Thin and positive',
+        e: 'Clearly negative',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Measurement'],
+        explanation: 'The relationship between Scrum use and productivity may be positive, on a limited evidence base of 28 ' +
+            'studies. The thinness is corroborated by the Kanban and scaling literatures, which are also mostly ' +
+            'description. The honest answer is a small, positive, unfinished picture.'
+    },
+    {
+        setup: 'Two sites each own half a system, and the failures cluster where their halves meet.',
+        question: 'Where does mirroring break?',
+        a: 'In design',
+        b: 'In testing',
+        c: 'At integration',
+        e: 'In planning',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Communication structure and software architecture are aligned in geographically distributed development, ' +
+            'and integration is where that alignment breaks down first. The effect is strongest where distance is ' +
+            'greatest; low-distance distributed teams are reported to overcome it.'
+    },
+    {
+        setup: 'A one-year-old agile team has an organisational shape a study finds in over a third of teams like it.',
+        question: 'What else marks that shape?',
+        a: 'Fewest defects',
+        b: 'Slowest delivery',
+        c: 'Most defects',
+        e: 'Highest morale',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Among thirty agile teams, one organisational structure pattern recurred in over 37 percent of cases, was ' +
+            'characteristic of communities under twelve months old, and carried the highest number of defects. The ' +
+            'pattern disappears in established teams, so it is a claim about young ones.'
+    },
+    {
+        setup: 'Nearly six hundred practitioners were asked which factors predict an agile project going well.',
+        question: 'Which predicted most?',
+        a: 'Tooling and licences',
+        b: 'Team size',
+        c: 'Customer and process',
+        e: 'Office location',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Customer factors and agile process factors predicted process efficiency, product quality and stakeholder ' +
+            'satisfaction more strongly than other factor groups, among 596 agile practitioners. The rankings do not ' +
+            'replicate well across studies, so treat the order as one survey\'s, not a law.'
+    },
+    {
+        setup: 'Two teams both run Scrum by the book, and only one of them can turn on a dime.',
+        question: 'What explains the gap?',
+        a: 'The method chosen',
+        b: 'The tooling',
+        c: 'The practices chosen',
+        e: 'The team size',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'No development method or practice guarantees or prevents agility, and the selection of practices affects ' +
+            'the degree of agility more strongly than the choice of method, across 556 data points. Two teams under ' +
+            'one method name can differ more than two teams under different names.'
+    },
+    {
+        setup: 'Your organisation adopted Scrum to improve quality and the defect count has not moved.',
+        question: 'What tends to be missing?',
+        a: 'More testers',
+        b: 'Longer sprints',
+        c: 'The social conditions',
+        e: 'A stricter board',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Scrum helps teams reach quality through collaboration, psychological safety, accountability and ' +
+            'transparency, plus iterative development and inspection, and it fails to when the implementation is ' +
+            'inconsistent, culture constrains it, the team is in tension, or end-users are inaccessible. The ' +
+            'ceremonies were adopted; the conditions were not.'
     }
 ];
 
