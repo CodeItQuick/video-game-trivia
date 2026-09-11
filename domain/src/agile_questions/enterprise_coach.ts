@@ -1079,6 +1079,240 @@ const enterpriseCoachQuestions = [
         explanation: 'Across 477 cross-industry projects, hybrid approaches were similar in effectiveness to fully agile ones, ' +
             'both raising stakeholder success over traditional approaches at the same budget, time, scope and quality. ' +
             'Half the projects were hybrid, which the authors read as a leading approach rather than a compromise.'
+    },
+    {
+        setup: 'A programme staffs planning poker sessions with experts and expects the method to do the rest.',
+        question: 'What does the method add?',
+        a: 'Nothing at all',
+        b: 'A dose of optimism',
+        c: 'A better combination',
+        e: 'A burst of speed',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Expert groups using planning poker produced estimates closer to actual effort than the statistical ' +
+            'combination of their individual estimates, corroborated by four studies. The method combines what the ' +
+            'experts know better than averaging does; it does not supply the expertise.'
+    },
+    {
+        setup: 'A programme wants to know how well the extreme-case degradation in planning poker is established.',
+        question: 'How replicated is it?',
+        a: 'Very widely indeed',
+        b: 'Twice over now',
+        c: 'Not at all',
+        e: 'Firmly refuted since',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker improved estimation in most cases and increased error in the extreme cases, across 101 ' +
+            'estimates from a single XP team, and the degradation in extreme cases has not been replicated. It is one ' +
+            'team\'s finding with a plausible mechanism.'
+    },
+    {
+        setup: 'A programme claims the group estimation literature proves the ceremony beats the individual expert.',
+        question: 'Which comparison did it run?',
+        a: 'Poker versus expert',
+        b: 'Poker versus model',
+        c: 'Poker versus average',
+        e: 'Expert versus model',
+        mmr: 400,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Planning poker beats the mechanical average of the same individuals\' estimates and does not outperform ' +
+            'individual expert estimation of the same tasks. The two comparisons are different claims, and the ' +
+            'literature supports the first.'
+    },
+    {
+        setup: 'A programme counts 109 retrospective issues and finds few that cross team boundaries.',
+        question: 'What does the finding suggest?',
+        a: 'The teams are fine',
+        b: 'The retros have failed',
+        c: 'Add a cross-team mechanism',
+        e: 'Cancel the retros',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'In one large-scale programme, most retrospective issues related to team-level learning and improvement. ' +
+            'The authors discuss the result against current advice on improving learning outcomes at scale, which is ' +
+            'that the seams between teams need their own mechanism.'
+    },
+    {
+        setup: 'A programme proposes a slow, quarterly improvement cycle and asks whether developers will stay engaged.',
+        question: 'What did the five projects reward?',
+        a: 'Quarterly review cycles',
+        b: 'Annual review cycles',
+        c: 'Rapid visible change',
+        e: 'No cycles at all',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'Developers were willing to participate in an iterative improvement process because of the rapid and ' +
+            'visible changes in their working practices, across five consecutive case projects. A quarterly cycle ' +
+            'removes the property that kept them in the room.'
+    },
+    {
+        setup: 'A programme wants to benchmark Scrum team effectiveness and asks how the 29 measures were derived.',
+        question: 'How were they found?',
+        a: 'One online survey',
+        b: 'One single case',
+        c: 'Review, groups, panel',
+        e: 'One computer simulation',
+        mmr: 400,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'The 29 objective measures were identified through a design science methodology with a literature review, ' +
+            'focus groups, interviews and an expert panel, and all can be derived from work management systems. They ' +
+            'are a first insight into benchmarking, not yet validated against outcomes.'
+    },
+    {
+        setup: 'A programme asks whether the nine-waste taxonomy generalises across all software cultures.',
+        question: 'What do the authors say?',
+        a: 'It generalises',
+        b: 'It is universal',
+        c: 'It may not',
+        e: 'It is wrong',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'The taxonomy came from constructivist grounded theory at one consultancy over two years and five months. ' +
+            'Grounded theory does not support statistical generalisation, and organisations with different development ' +
+            'cultures may experience different waste types, which the authors state as a limitation.'
+    },
+    {
+        setup: 'A programme asks who benefits when the wait between finished and deployed is cut.',
+        question: 'Who gains?',
+        a: 'Only the users',
+        b: 'Only the developers',
+        c: 'Users and developers',
+        e: 'Only the management',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Cutting the idle time a finished feature waits before production benefited both end users and developers ' +
+            'in the case: users got access to new features and developers received timely feedback. The waste sat in ' +
+            'the wait, and both sides were paying for it.'
+    },
+    {
+        setup: 'A programme asks what the workflow-optimisation study minimised beyond queue length.',
+        question: 'What else was minimised?',
+        a: 'Story size',
+        b: 'Team size',
+        c: 'People\'s idleness',
+        e: 'Board columns',
+        mmr: 400,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'The simulation approach aimed at a sustainable workflow pace by reducing the number of work items in ' +
+            'queues as well as people\'s idleness, through the relationship among replenishment, capacity and WIP ' +
+            'limits. It is simulation, not field measurement.'
+    },
+    {
+        setup: 'A programme wants to know whether halving coordination mechanisms meant better coordination.',
+        question: 'What does the case claim?',
+        a: 'Better coordination overall',
+        b: 'Worse coordination overall',
+        c: 'Only a count',
+        e: 'No change at all',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'The longitudinal case identified 27 coordination mechanisms under a first-generation method and 14 under ' +
+            'a second-generation one, and developed five propositions on how the transition affects coordination. The ' +
+            'reduction is a count of mechanisms, not a measured outcome.'
+    },
+    {
+        setup: 'A board asks how much to trust the finding that scaling did not raise stress.',
+        question: 'How firm is it?',
+        a: 'Very firm',
+        b: 'Widely replicated',
+        c: 'Needs replication',
+        e: 'Firmly refuted',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Team Dynamics'],
+        explanation: 'The absence of a stress effect in intentional large-scale adoption comes from two projects at one ' +
+            'company, and a meta-analysis across 41 studies measures a small affective strain effect rather than none. ' +
+            'That half is the one most needing replication.'
+    },
+    {
+        setup: 'A board asks whether the transformation success factors matter after the transformation is done.',
+        question: 'What do they concern?',
+        a: 'The steady state',
+        b: 'Both equally',
+        c: 'The transition',
+        e: 'Neither',
+        mmr: 400,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'The salient success factors concern the transition rather than the steady state: since framework choice ' +
+            'contributes negligibly to team effectiveness, what management support, tailoring, coaching and mindset ' +
+            'buy is a completed transition. They are drawn mostly from experience reports.'
+    },
+    {
+        setup: 'A board asks how much stronger norm clarity was than safety as a predictor.',
+        question: 'By how much?',
+        a: 'A few percent only',
+        b: 'Not at all',
+        c: 'Thirty and seventy percent',
+        e: 'Ten times over',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In one study of 217 developers in 38 teams across five organisations, team norm clarity was a 30 percent ' +
+            'stronger predictor of self-assessed team performance and a 71 percent stronger predictor of job ' +
+            'satisfaction than psychological safety. Not replicated, and not small.'
+    },
+    {
+        setup: 'A board asks how the safety-to-quality finding was gathered.',
+        question: 'What was the design?',
+        a: 'A single interview',
+        b: 'A single experiment',
+        c: 'Interviews and a survey',
+        e: 'A computer simulation',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety promoting software quality in agile teams comes from one large mixed-methods study: ' +
+            '20 interviews plus a survey of 423. The mechanism found is developers more willing to admit mistakes and ' +
+            'to take initiative on quality issues.'
+    },
+    {
+        setup: 'A board asks whether the psychological safety finding rests on one study.',
+        question: 'What backs it?',
+        a: 'A single field study alone',
+        b: 'A single online survey alone',
+        c: 'A study and a meta-analysis',
+        e: 'Anecdote and practitioner opinion',
+        mmr: 400,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Psychological safety predicting team learning behaviour and performance rests on the foundational field ' +
+            'study and a later meta-analytic review and extension. It was moved into this ledger from DevOps under ADR ' +
+            '0003, because agile grades the subject.'
+    },
+    {
+        setup: 'A board asks what complicates research on agile practices\' effects.',
+        question: 'What did the reviews flag?',
+        a: 'Too few practices',
+        b: 'Too much data',
+        c: 'Too many terms',
+        e: 'Too few teams',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'The two literature reviews found an abundance of terms used for agile practices complicates the review of ' +
+            'existing studies and the establishment of a common research agenda, alongside the finding that most ' +
+            'practices have both positive and negative reported effects.'
+    },
+    {
+        setup: 'A board asks what share of organisations run purely traditional or purely agile projects.',
+        question: 'What share?',
+        a: 'Most of them',
+        b: 'About half',
+        c: 'Under fifteen percent',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Across 556 data points, only a small number of participants operate their projects in a purely ' +
+            'traditional or purely agile manner, under 15 percent, and most disciplines show a trend toward more ' +
+            'agility. Agility cannot be defined solely at the process level.'
+    },
+    {
+        setup: 'A board asks how old the finding on intractable agile requirements risks is and what has changed.',
+        question: 'What was corroborated later?',
+        a: 'Both halves',
+        b: 'Neither half',
+        c: 'The customer half',
+        e: 'The non-functional half',
+        mmr: 400,
+        tags: ['Outcomes & Method Effect', 'Requirements'],
+        explanation: 'The two intractable risks come from sixteen US organisations in 2007. The customer-availability half is ' +
+            'corroborated by later work on client collaboration; the neglect of non-functional requirements is not ' +
+            'corroborated since.'
     }
 ];
 

@@ -1082,6 +1082,240 @@ const agileCoachQuestions = [
         explanation: 'Over six years and 1,969 practitioners at Microsoft, no individual agile practice exhibited strong growth ' +
             'trends, and adoption overall grew more slowly than expected. Some teams with similar practices declared ' +
             'themselves agile and others did not.'
+    },
+    {
+        setup: 'A coach is told experienced point-estimators do not suffer the accuracy penalty found in novices.',
+        question: 'What did experience change?',
+        a: 'Removal',
+        b: 'Reversal',
+        c: 'Nothing',
+        e: 'Doubling',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Relative estimates in story points were less accurate and slower to produce than absolute estimates in ' +
+            'hours, even when only considering developers with extensive prior experience in story-point estimation ' +
+            'for both tasks. Experience did not buy the penalty back.'
+    },
+    {
+        setup: 'A coach is asked whether making an anchor vaguer would weaken its pull.',
+        question: 'What did the experiments find?',
+        a: 'Vaguer is weaker',
+        b: 'Vaguer is stronger',
+        c: 'No difference',
+        e: 'Vaguer is neutral',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Three experiments with 381 professionals found no decrease in the anchoring effect with decreasing anchor ' +
+            'precision or source credibility. Vaguer numbers from less credible people anchored just as hard, so all ' +
+            'potentially anchoring information should be kept away from estimation.'
+    },
+    {
+        setup: 'A coach wants to know whether obsolete requirements bias practitioners as much as students.',
+        question: 'What did the field show?',
+        a: 'A larger effect',
+        b: 'The same effect',
+        c: 'A smaller effect',
+        e: 'No effect',
+        mmr: 350,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'Across six experiments, obsolete requirements triggered overestimation in every one, and the effect was ' +
+            'smaller in the field setting than with students as subjects. It was still systematic, around twice the ' +
+            'share of obsolete requirements included, with a wide credible interval.'
+    },
+    {
+        setup: 'A coach is told owners on actions are enough and no facilitator or sponsor is needed.',
+        question: 'What did the one study need?',
+        a: 'Owners and nothing',
+        b: 'Nothing at all',
+        c: 'A facilitator too',
+        e: 'A tracking tool',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Retrospectives measurably improve process when actions have owners, are tracked independently and are ' +
+            'sponsored by management, and the one study demonstrating the effect also required a dedicated ' +
+            'facilitator. Without that scaffolding, follow-through is inconsistent.'
+    },
+    {
+        setup: 'A coach is asked to name the failure modes that make improvement programmes backslide.',
+        question: 'Which is one of the four?',
+        a: 'Too much training',
+        b: 'Too few tools',
+        c: 'Chasing short-term metrics',
+        e: 'Too much autonomy',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'The longitudinal study of 204 improvement projects identified four failure modes: initiative fatigue as ' +
+            'leaders withdraw support, tool overzeal that switches approaches, chasing short-term metrics misaligned ' +
+            'with purpose, and dogmatic implementations that shut out meaningful engagement.'
+    },
+    {
+        setup: 'A coach compares agile and plan-driven teams on reflexivity and interdependence.',
+        question: 'Which scored higher on both?',
+        a: 'Plan-driven',
+        b: 'Neither',
+        c: 'Agile',
+        e: 'Both equal',
+        mmr: 350,
+        tags: ['Retrospectives & Improvement', 'Team Dynamics'],
+        explanation: 'Agile teams demonstrated higher outcome interdependence and team reflexivity, and thereby higher ' +
+            'effectiveness but lower efficiency, compared to teams adopting plan-driven methods, across 332 members of ' +
+            '34 projects. The two factors interact, and agile teams carry more of each.'
+    },
+    {
+        setup: 'A coach is asked what determines whether practitioners keep using Kanban.',
+        question: 'What keeps Kanban in use?',
+        a: 'Board features and colours',
+        b: 'Sprint length and cadence',
+        c: 'Support and social influence',
+        e: 'Ticket volume and size',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Among 146 experienced Kanban practitioners, organisational support and social influence were considered ' +
+            'important determinants for Kanban use, alongside perceiving it as easy to learn and useful. The ' +
+            'challenges named were culture, implementation, training and misunderstood concepts.'
+    },
+    {
+        setup: 'A coach is asked what most hybrid Scrum-Kanban teams keep from each side.',
+        question: 'What do nearly all keep?',
+        a: 'Sprints from Scrum',
+        b: 'Nothing from Kanban',
+        c: 'Flow from Kanban',
+        e: 'Nothing from Scrum',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A review of 38 studies found almost all teams combining Scrum and Kanban use flow instead of a sprint, ' +
+            'and nearly all transitions run from Scrum toward Kanban or a hybrid, for reasons rooted in problems with ' +
+            'Scrum. The sprint is the part that goes.'
+    },
+    {
+        setup: 'A coach cites lean results and is asked what the two supporting comparisons fail to control.',
+        question: 'What is uncontrolled?',
+        a: 'Size of the team',
+        b: 'Choice of language',
+        c: 'Selection into lean',
+        e: 'Choice of tooling',
+        mmr: 350,
+        tags: ['Flow & Work-in-Progress', 'Delivery'],
+        explanation: 'Lean practices outperformed non-lean ones in two single-organisation comparisons, an Indian services firm ' +
+            'and a BBC division, and neither controls for selection into the lean programme. The projects that went ' +
+            'lean may have differed before they did.'
+    },
+    {
+        setup: 'A coach is asked which planning activities have to line up between programme and team levels.',
+        question: 'Which four?',
+        a: 'Hiring, budget, tooling, review',
+        b: 'Testing, release, support, sales',
+        c: 'Specification, prioritisation, estimation, allocation',
+        e: 'Design, coding, testing, deployment',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'In a unit of thirteen teams, a lack of dependency awareness emerged from misaligned specification, ' +
+            'prioritisation, estimation and allocation between the agile team level and the traditional inter-team ' +
+            'level, and that lack prevented effective coordination. Those four are the seam.'
+    },
+    {
+        setup: 'A coach is asked whether dependencies between stories are rare enough to ignore.',
+        question: 'What did five years of data say?',
+        a: 'Rare and harmless',
+        b: 'Common and harmless',
+        c: 'Rare and costly',
+        e: 'Common and costly',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Across more than 70 teams over five years, dependencies among user stories affected around ten percent of ' +
+            'stories and had considerable implications: impact on releases and increased coordination complexity for ' +
+            'members of different teams. Rare is not the same as ignorable.'
+    },
+    {
+        setup: 'A coach is asked who initiates changes in a programme\'s coordination meetings.',
+        question: 'Who did, in the two programmes?',
+        a: 'Only managers',
+        b: 'Only teams',
+        c: 'Both directions',
+        e: 'Only coaches',
+        mmr: 350,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'In two large programmes, transitions between scheduled and unscheduled coordination meetings were ' +
+            'initiated both bottom-up and top-down. Programme management needs to be sensitive to coordination needs ' +
+            'as they change, rather than own the format.'
+    },
+    {
+        setup: 'A coach is asked how autonomy reaches project performance, if it does.',
+        question: 'What is the chain?',
+        a: 'Autonomy to speed',
+        b: 'Autonomy to cost',
+        c: 'Empowerment to innovation',
+        e: 'Autonomy to tenure',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Team autonomy and agile communication contribute to psychological empowerment, which produces innovative ' +
+            'team behaviour, which in turn affects project performance. Autonomy is corroborated as a factor by two ' +
+            'other studies in the ledger.'
+    },
+    {
+        setup: 'A coach is asked whether the four links in sustained agile usage are each optional.',
+        question: 'How many are necessary?',
+        a: 'Only one',
+        b: 'Only two',
+        c: 'All four',
+        e: 'None at all',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Delivery'],
+        explanation: 'Management support drives sustained agile usage, mediated serially by agile training, agile mindset and ' +
+            'team resilience, and all four are necessary for sustained adoption. Management support is independently ' +
+            'corroborated by three other studies in the ledger.'
+    },
+    {
+        setup: 'A coach is asked which two team outcomes psychological safety improves in software teams.',
+        question: 'Which two?',
+        a: 'Pay and tenure',
+        b: 'Speed and cost',
+        c: 'Reflexivity and performance',
+        e: 'Size and scope',
+        mmr: 350,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'In software teams, psychological safety has a positive effect on both team reflexivity and team ' +
+            'performance, and autonomy increases safety. The safety-to-performance link is strong and general; the ' +
+            'autonomy antecedent is contested.'
+    },
+    {
+        setup: 'A coach is asked how project success was measured in the 292-project agility study.',
+        question: 'What was in the measure?',
+        a: 'Velocity, points, sprints, tickets',
+        b: 'Satisfaction, morale, mood, trust',
+        c: 'Time, budget, specs, ratings',
+        e: 'Cost, revenue, margin, profit',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Project success was measured by on-time completion, on-budget completion, specifications\' attainment, and ' +
+            'success ratings by the sponsor, client and team members. Project agility related positively to that ' +
+            'measure, partly through the team\'s adaptive performance.'
+    },
+    {
+        setup: 'A coach is asked what the hybrid study recommends organisations develop first.',
+        question: 'Which practice comes first?',
+        a: 'Agile practice',
+        b: 'Modern tooling',
+        c: 'Traditional practice',
+        e: 'Formal certification',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'The study of project managers found a traditional-leaning hybrid with high teamwork quality scored ' +
+            'highest, and recommends organisations have good traditional project management practices before planning ' +
+            'to implement agile ones, so each approach compensates for the other\'s risks.'
+    },
+    {
+        setup: 'A coach is asked whether the practice-count finding holds for very large organisations.',
+        question: 'Does size change it?',
+        a: 'It strengthens',
+        b: 'It holds steady',
+        c: 'Size blunts it',
+        e: 'It fully reverses',
+        mmr: 350,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Adopting more practices in combination correlates with better outcomes within the range studied, and ' +
+            'large organisation size and a traditional culture are detrimental however many practices are adopted. The ' +
+            'finding holds inside the container it was measured in.'
     }
 ];
 exports.default = agileCoachQuestions;

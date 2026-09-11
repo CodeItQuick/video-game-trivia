@@ -1079,6 +1079,240 @@ const scrumMasterQuestions = [
         explanation: 'Distributed Scrum has no impact, positive or negative, on overall project success, in a case ' +
             'meta-analysis, and no contradicting synthesis was returned. Distribution costs coordination, and the ' +
             'method neither cures nor causes it.'
+    },
+    {
+        setup: 'Your team plans sprints by ticket age and a bank study suggests a different criterion set.',
+        question: 'What did teams there use?',
+        a: 'Age of the ticket',
+        b: 'Size of the story',
+        c: 'Urgency and goal fit',
+        e: 'A random draw',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Requirements'],
+        explanation: 'A survey at a bank found urgency, sprint-goal alignment and business value to be the top criteria teams ' +
+            'used to pick stories into a sprint, shaped by resource availability and client type. A model tuned to ' +
+            'those criteria across 4,841 sprints produced plans with more value and less delay risk.'
+    },
+    {
+        setup: 'Your team wonders why group estimates run less optimistic than the individual ones.',
+        question: 'What did the groups find?',
+        a: 'Fewer activities',
+        b: 'The same activities',
+        c: 'More activities',
+        e: 'No activities',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Groups discussing their estimates produced less optimistic and more accurate numbers than the mechanical ' +
+            'average of their members, and the explanation offered is that the group identified a greater number of ' +
+            'the activities the project required. The optimism was the tasks nobody had counted.'
+    },
+    {
+        setup: 'A stakeholder asks whether your team\'s point estimates are at least consistent across the project.',
+        question: 'What did the large study find?',
+        a: 'Consistent',
+        b: 'Mostly consistent',
+        c: 'Often inconsistent',
+        e: 'Not measured',
+        mmr: 300,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Across 37,440 stories in 37 open-source projects, the estimation made was often not consistent throughout ' +
+            'the project, and the human estimator misestimated in 78 percent of cases. Points drift within a project ' +
+            'as well as failing to track time across it.'
+    },
+    {
+        setup: 'Your retrospective is dull, dominated by complaints, and two people do all the talking.',
+        question: 'What did six teams try?',
+        a: 'Shorter retros',
+        b: 'No retros',
+        c: 'Retrospective games',
+        e: 'Anonymous forms',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Six Scrum teams with exactly those problems ran six retrospective games in an action research project, ' +
+            'and the games mitigated lack of structure, dullness, too many complaints and unequal participation. ' +
+            'Structured formats raise participation and the measured depth of reflection.'
+    },
+    {
+        setup: 'You want your team\'s retrospective actions to carry reasons and ask how rare that is.',
+        question: 'How rare was it?',
+        a: 'Common',
+        b: 'Universal',
+        c: 'Rare',
+        e: 'Unmeasured',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Only 13 percent of statements in student retrospectives provided justification for a strategy to be ' +
+            'stopped, continued or started, across 963 statements. It is an undergraduate sample and the only count of ' +
+            'its kind; reasons are the exception, not the rule.'
+    },
+    {
+        setup: 'A teammate proposes bringing the sprint\'s numbers into the retrospective and is told nobody does that.',
+        question: 'Is nobody right?',
+        a: 'No, most do',
+        b: 'No, half do',
+        c: 'Broadly, yes',
+        e: 'Nobody measured',
+        mmr: 300,
+        tags: ['Retrospectives & Improvement', 'Measurement'],
+        explanation: 'Teams routinely collect project data and seldom use it systematically in retrospectives, relying on ' +
+            'memory and anecdote, consistently across four studies. Nobody is close to right, and no study has yet ' +
+            'measured what happens when a team does.'
+    },
+    {
+        setup: 'A stakeholder wants the Kanban benefit quantified with an effect size.',
+        question: 'Can the literature give one?',
+        a: 'Easily',
+        b: 'Mostly',
+        c: 'Barely',
+        e: 'Precisely',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Kanban research is largely descriptive, which makes the true value of Kanban difficult to determine. ' +
+            'Later quantitative work exists but remains sparse, so the effect size the stakeholder wants mostly does ' +
+            'not exist to be quoted.'
+    },
+    {
+        setup: 'Your team reads every Kanban case study and concludes it cannot go wrong.',
+        question: 'What does the record omit?',
+        a: 'Successes',
+        b: 'Methods',
+        c: 'Failures',
+        e: 'Authors',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Negative results about Kanban are essentially absent from the published technical literature, and the ' +
+            'synthesis authors flag it. A record with no failures in it is a record where the failures were not ' +
+            'written up, which is not the same as none.'
+    },
+    {
+        setup: 'Your team is told the right WIP limit is always one per person.',
+        question: 'Is there a right limit?',
+        a: 'Always one',
+        b: 'Always two',
+        c: 'No rule exists',
+        e: 'Always the team size',
+        mmr: 300,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Setting effective WIP limits is among the hardest parts of adopting Kanban, no published case indicates ' +
+            'what an optimal limit should be, and simulation shows flow depends on the relationship between ' +
+            'replenishment, capacity and the limit. One per person is a starting point, not a finding.'
+    },
+    {
+        setup: 'A programme spends months choosing between two scaling frameworks to maximise effectiveness.',
+        question: 'What does the choice buy?',
+        a: 'Plenty',
+        b: 'Some',
+        c: 'Little',
+        e: 'Harm',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Measurement'],
+        explanation: 'Across 15,078 team members in 4,013 teams, the choice of scaling approach did not markedly influence team ' +
+            'effectiveness; differences were detectable and too small for practical significance. Months on the choice ' +
+            'buy little that the data can see.'
+    },
+    {
+        setup: 'A programme believes it can scale by copying its best team ten times.',
+        question: 'What does the case say?',
+        a: 'It scales',
+        b: 'It scales slowly',
+        c: 'It does not',
+        e: 'It scales twice',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'A longitudinal large-scale case problematised the assumption that agile scales through simple linear ' +
+            'composition, finding instead that agile and plan-driven practices were mutually enabling and necessary ' +
+            'for coordination at scale. Ten copies of a team is not a programme.'
+    },
+    {
+        setup: 'Your programme coordinates through Slack, a shared backlog and a platform team, and calls that ad hoc.',
+        question: 'What are those?',
+        a: 'Ad hoc habits',
+        b: 'Failures',
+        c: 'Coordination mechanisms',
+        e: 'Overheads',
+        mmr: 300,
+        tags: ['Scaling & Transformation', 'Facilitation'],
+        explanation: 'A 1.5-year case identified 27 inter-team coordination mechanisms in three kinds: meetings, roles such as ' +
+            'program architects and the platform team, and tools and artefacts such as Slack, JIRA and shared ' +
+            'backlogs. What the programme calls ad hoc is the taxonomy.'
+    },
+    {
+        setup: 'Two of your teams sit far apart and their interfaces break at every merge.',
+        question: 'What predicts the break?',
+        a: 'Style',
+        b: 'Size',
+        c: 'Distance',
+        e: 'Cadence',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Communication structure and software architecture are aligned in geographically distributed development, ' +
+            'and integration is where the alignment breaks down first, strongest where distance is greatest. Two ' +
+            'far-apart teams breaking at the merge is the shape the finding describes.'
+    },
+    {
+        setup: 'A teammate wants to reorganise the team by task rather than by module, citing Conway.',
+        question: 'How tested is that?',
+        a: 'Tested at scale',
+        b: 'Refuted at scale',
+        c: 'Proposed, not tested',
+        e: 'Settled at scale',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'A task-level rather than organisation-level reframing of mirroring has been proposed rather than tested ' +
+            'at scale, and the closest measurement in agile teams finds an organisation-architecture association. The ' +
+            'idea is live, and it is not a finding yet.'
+    },
+    {
+        setup: 'A teammate says Conway\'s Law applies equally to open-source and to employed teams.',
+        question: 'How do their contributions differ?',
+        a: 'Nothing',
+        b: 'The languages',
+        c: 'Contribution patterns',
+        e: 'The tooling',
+        mmr: 300,
+        tags: ['Teams, Autonomy & Safety', 'Architecture'],
+        explanation: 'Open-source projects largely do not obey Conway\'s Law, and their contribution patterns differ ' +
+            'structurally from employed teams with assigned module ownership, so the finding may not transfer either ' +
+            'way. Equal application is the one thing the evidence does not support.'
+    },
+    {
+        setup: 'Your Scrum team has no access to end-users and its quality has stalled.',
+        question: 'Is that a known condition?',
+        a: 'No',
+        b: 'Rarely',
+        c: 'Yes',
+        e: 'Sometimes',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Team Dynamics'],
+        explanation: 'Scrum helps teams reach quality through social and process advantages, and those effects fail to ' +
+            'materialise under inconsistent implementation, cultural constraints, team tensions and inaccessibility of ' +
+            'end-users, with project complexity making each worse. Inaccessible users is one of the four named.'
+    },
+    {
+        setup: 'A manager expected Scrum to deliver a step change and got modest gains.',
+        question: 'Is that the typical report?',
+        a: 'No, gains are large',
+        b: 'No, gains are absent',
+        c: 'Yes, modest gains',
+        e: 'No, it got worse',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Eighty-eight Scrum professionals reported modest gains in quality control, benefits realisation and ' +
+            'stakeholder connection, no demonstrable benefit on cost, schedule or scope, and not the across-the-board ' +
+            'step improvement anticipated. Modest is the report.'
+    },
+    {
+        setup: 'Your team invests heavily in process simplicity and expects it to move project success.',
+        question: 'What did simplicity show?',
+        a: 'Strong effect',
+        b: 'Medium effect',
+        c: 'Not significant',
+        e: 'Negative effect',
+        mmr: 300,
+        tags: ['Outcomes & Method Effect', 'Agile Principles'],
+        explanation: 'Among 298 practitioners, adopting agile principles related to project success, with regular delivery, ' +
+            'technical excellence, team proactivity and customer collaboration showing the highest impact, and process ' +
+            'simplicity found not significant. Simplicity is the one principle the survey could not connect.'
     }
 ];
 exports.default = scrumMasterQuestions;

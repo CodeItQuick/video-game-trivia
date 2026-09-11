@@ -1083,6 +1083,239 @@ const teamMemberQuestions = [
         explanation: 'Scrum is the most frequently adopted agile method in industry, ahead of Extreme Programming and Kanban. ' +
             'It is a prevalence claim measured by surveying practitioners who already use agile, and it says nothing ' +
             'about fit or outcome.'
+    },
+    {
+        setup: 'A teammate says a spreadsheet model must beat gut feel because it has no feelings.',
+        question: 'Which beat which?',
+        a: 'The model won',
+        b: 'They tied',
+        c: 'The expert won',
+        e: 'Nobody measured',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Measurement'],
+        explanation: 'Expert judgement was more accurate than formal estimation models in ten of sixteen studies, most often ' +
+            'when the model was not calibrated to the organisation or the expert held context the model lacked. Having ' +
+            'no feelings does not make a model right about a place it was not built for.'
+    },
+    {
+        setup: 'A new joiner asks what size unit most agile teams estimate in.',
+        question: 'What is dominant?',
+        a: 'Hours',
+        b: 'Function points',
+        c: 'Story points',
+        e: 'Lines of code',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Fundamentals'],
+        explanation: 'Story points are the dominant size metric in agile estimation, used alongside expert-based methods such ' +
+            'as planning poker, analogy and expert judgement. That is a prevalence finding; how well points track ' +
+            'effort is the separate question the ledger answers less kindly.'
+    },
+    {
+        setup: 'Your team sorts stories into T-shirt sizes instead of playing poker and worries it is cheating.',
+        question: 'What does the study say?',
+        a: 'Less accurate, slower',
+        b: 'More accurate, slower',
+        c: 'As accurate, faster',
+        e: 'Not comparable, ever',
+        mmr: 250,
+        tags: ['Estimation & Planning', 'Facilitation'],
+        explanation: 'Planning poker, the bucket system and affinity estimation did not differ significantly in accuracy, and ' +
+            'the latter two took about half the time. The sample was student teams over three weeks, so the accuracy ' +
+            'equivalence is the less certain half.'
+    },
+    {
+        setup: 'Your retrospectives produce a list of what happened and nothing about why.',
+        question: 'What level is that?',
+        a: 'Reconstructing',
+        b: 'Reasoning',
+        c: 'Reporting',
+        e: 'Reframing',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Reflection in retrospectives runs through three levels: reporting and responding, relating and reasoning, ' +
+            'and reconstructing. Holding the meeting does not by itself take a team past the first, which is where a ' +
+            'list of what happened sits.'
+    },
+    {
+        setup: 'A topic recurs every retrospective for a year and the team cannot act on it.',
+        question: 'What is it?',
+        a: 'A team problem',
+        b: 'A facilitation problem',
+        c: 'An uncontrollable one',
+        e: 'A tooling problem',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Facilitation'],
+        explanation: 'Over three years of retrospectives, some topics recurred indefinitely because the team could not resolve ' +
+            'them for lack of controllability or complexity, and the discussion was waste at the team level. A topic ' +
+            'the team cannot act on belongs somewhere else.'
+    },
+    {
+        setup: 'A junior developer asks which agile practice teams most often do badly or drop.',
+        question: 'Which one?',
+        a: 'The stand-up',
+        b: 'Sprint planning',
+        c: 'The retrospective',
+        e: 'The review',
+        mmr: 250,
+        tags: ['Retrospectives & Improvement', 'Delivery'],
+        explanation: 'The sprint retrospective is the agile practice most likely to be implemented improperly or sacrificed ' +
+            'when teams are under delivery pressure. It has no output the deadline needs, and its follow-through is ' +
+            'inconsistent even when it runs.'
+    },
+    {
+        setup: 'Your lead time doubled after the team started five new items alongside the old ones.',
+        question: 'What does the data say happened?',
+        a: 'Coincidence',
+        b: 'Bad luck',
+        c: 'WIP rose',
+        e: 'Quality fell',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'Across more than 8,000 work items, lower work-in-progress correlated with shorter lead time, and Little\'s ' +
+            'law, an industrial case and simulation agree. Starting five items alongside the old ones raised WIP, and ' +
+            'lead time followed it up.'
+    },
+    {
+        setup: 'A teammate says the research settled that low WIP is best for everything.',
+        question: 'What is unsettled?',
+        a: 'Lead time',
+        b: 'Visibility',
+        c: 'Productivity',
+        e: 'Morale',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Measurement'],
+        explanation: 'Lower WIP correlates with shorter lead time, and WIP also correlates with productivity across 8,000 items ' +
+            'and in a second study across teams. No published study has established an optimal limit, so the ' +
+            'productivity side is the unsettled one.'
+    },
+    {
+        setup: 'Your team adopted Kanban and expects the biggest change to be cheaper tooling.',
+        question: 'What is best supported?',
+        a: 'Tooling and cost',
+        b: 'Teams and headcount',
+        c: 'Visibility and flow',
+        e: 'Meetings and cadence',
+        mmr: 250,
+        tags: ['Flow & Work-in-Progress', 'Kanban'],
+        explanation: 'A synthesis of twenty studies found the Kanban benefits with the most empirical confidence to be work ' +
+            'visibility, control of project activities, flow of work and time-to-market. Organisational culture was ' +
+            'the leading challenge. Tooling cost was not on the list.'
+    },
+    {
+        setup: 'Your company\'s leadership is lukewarm and the transformation is being led from the teams up.',
+        question: 'Which success factor is thin?',
+        a: 'Coaching and training',
+        b: 'Company culture',
+        c: 'Management support',
+        e: 'Prior experience',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Management support is a key scaling success factor alongside company culture, prior agile and lean ' +
+            'experience and value unification, with resistance to change and aggressive roll-out the named failure ' +
+            'factors. A transformation the leadership does not back is missing one of the four.'
+    },
+    {
+        setup: 'A colleague says SAFe works for the companies that stuck with it, so it works.',
+        question: 'Who is missing from the data?',
+        a: 'The small firms',
+        b: 'The large banks',
+        c: 'Those who quit',
+        e: 'The new startups',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'The evidence that SAFe is effective with substantial investment comes from organisations that completed ' +
+            'an adoption; those that abandoned one are represented in none of the three sources. The companies that ' +
+            'stuck with it are the only ones that were asked.'
+    },
+    {
+        setup: 'Your company adopted SAFe and still runs half its old process, and asks whether that will last.',
+        question: 'Is the mix transitional?',
+        a: 'It is temporary',
+        b: 'It is permanent',
+        c: 'Not established',
+        e: 'It is forbidden',
+        mmr: 250,
+        tags: ['Scaling & Transformation', 'Delivery'],
+        explanation: 'Most organisations adopting SAFe continue to run a mix of old and new methods and take up only a subset ' +
+            'of the practices, in Finnish and Irish samples. Whether the mix is a transitional state or a stable end ' +
+            'state is not established.'
+    },
+    {
+        setup: 'Your team wants to improve and asks which of five factors the big Scrum study started with.',
+        question: 'Which is a factor?',
+        a: 'Sprint length',
+        b: 'Board tooling',
+        c: 'Stakeholder concern',
+        e: 'Team size',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Scrum team effectiveness depends on five factors: responsiveness, stakeholder concern, continuous ' +
+            'improvement, team autonomy and management support, validated on about 5,000 developers and 2,000 teams. ' +
+            'Sprint length, tooling and size are not among them.'
+    },
+    {
+        setup: 'Half your Scrum team is allocated to another project on alternate weeks.',
+        question: 'What does that violate?',
+        a: 'Nothing',
+        b: 'Sprint length',
+        c: 'Full allocation',
+        e: 'The board',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Facilitation'],
+        explanation: 'Success at Scrum depends on team composition, meaning full allocation, low turnover, the required skills ' +
+            'and self-management, alongside maturity, values, roles and the organisation. Alternate-week allocation ' +
+            'fails the composition test on its first item.'
+    },
+    {
+        setup: 'A manager wants more output and proposes rotating people between teams every quarter.',
+        question: 'What does turnover do?',
+        a: 'Raises productivity',
+        b: 'Nothing',
+        c: 'Lowers productivity',
+        e: 'Raises quality',
+        mmr: 250,
+        tags: ['Teams, Autonomy & Safety', 'Team Dynamics'],
+        explanation: 'Member turnover is negative for agile team productivity, team management is the most influential factor, ' +
+            'and team design remains a major one. Quarterly rotation is turnover on a schedule.'
+    },
+    {
+        setup: 'A teammate says the success-factor rankings for agile projects are the same in every study.',
+        question: 'Do they replicate?',
+        a: 'Perfectly',
+        b: 'Mostly',
+        c: 'Poorly',
+        e: 'Never tested',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Customer and agile process factors predicted success most strongly in one survey of 596 practitioners, ' +
+            'and the factor rankings do not replicate: a later study failed to confirm an earlier success model, and ' +
+            'another argues any factor\'s effect depends on the project. The ranking is one survey\'s.'
+    },
+    {
+        setup: 'A stakeholder expects a new agile practice to make responses both quicker and better.',
+        question: 'How many organisations tested that?',
+        a: 'Dozens',
+        b: 'Hundreds',
+        c: 'One',
+        e: 'None',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Delivery'],
+        explanation: 'Agile practices improved either response effectiveness or response efficiency but not both, in one ' +
+            'organisation\'s field study, and no replication came back across three research passes. It is one ' +
+            'measurement, and it is the only one of the trade-off.'
+    },
+    {
+        setup: 'A teammate says the quality of a project\'s vision has nothing to do with whether agile helps.',
+        question: 'What role did the vision play?',
+        a: 'No relation',
+        b: 'A strong moderator',
+        c: 'A marginal moderator',
+        e: 'A reversal',
+        mmr: 250,
+        tags: ['Outcomes & Method Effect', 'Measurement'],
+        explanation: 'Across 1,002 projects, agile use had a positive effect on efficiency and stakeholder satisfaction, and ' +
+            'the perceived quality of the vision and goals was a marginally significant moderator of that effect. The ' +
+            'vision matters a little, and the effect holds without it.'
     }
 ];
 exports.default = teamMemberQuestions;

@@ -39,7 +39,7 @@
 | E18 | Observability Bank Depth | Open the observability ledger, convert the bank to categories, then take it to 400. Complete 2026-09-08 |
 | E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
 | E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
-| E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Filed 2026-09-11 |
+| E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
 
 ---
 
@@ -12983,8 +12983,46 @@ the extra research pass the epic body authorises runs before QUIZ-264.
 ---
 
 ### QUIZ-264 · Grow the agile bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-263
+
+**Shipped:** 2026-09-11. **72 questions appended, taking the bank to 400.** Every
+tier holds exactly 100 and every line 66 or 67. Domain 399, server 319 and
+frontend 795 passing.
+
+| | team_member | scrum_master | agile_coach | enterprise_coach | total |
+|---|---|---|---|---|---|
+| Estimation & Planning | 17 | 17 | 17 | 16 | **67** |
+| Retrospectives & Improvement | 17 | 17 | 17 | 16 | **67** |
+| Flow & Work-in-Progress | 17 | 17 | 17 | 16 | **67** |
+| Scaling & Transformation | 16 | 16 | 16 | 18 | **66** |
+| Teams, Autonomy & Safety | 17 | 16 | 16 | 17 | **66** |
+| Outcomes & Method Effect | 16 | 17 | 17 | 17 | **67** |
+
+**0 empty cells of 24, floor 66, cap 68 held, tier spread 1.00x.** The ledger is
+clean at L4. Citations: 72 entries added, 0 changed, 0 removed, and the
+append-only record holds at **0 entries changed across all five rounds**.
+
+**400 keyed references over 111 keyable claims is 3.60 a claim**, against a
+ceiling of five. E20 shipped at 4.19 and E19 at 4.46. Six claims sit at exactly
+five, all in Retrospectives and Flow, the two lines with sixteen claims; none is
+past it. The pre-authorised ratio of 5.3 was never spent and no extra research
+pass ran after QUIZ-257.
+
+**Zero questions are uncited by design.** DevOps declared 48 and code quality
+three. Every one of the 400 keys a strong or moderate claim, because the twelve
+definitional questions were rewritten in QUIZ-258 before the rounds began
+rather than carried.
+
+**What the rounds cost.** Each round of 72 collided on six to twenty first-draft
+stems and needed 17 to 35 answers levelled. The stem check and the bounded
+levelling script are in the session scratchpad and not in the repo; the next
+epic will want them in `.claude/skills/`, which is a ticket for the backlog.
+
+**This ticket closes E21.** `bank-grid.mjs` reports 400 questions, six declared
+categories, 0 of 24 empty cells, every category between 66 and 68, and a tier
+spread of 1.00x. `validate-ledger.mjs` passes at L4 with no claim past its
+ceiling. `NOW.md` is updated in this diff.
 
 **Discovered by:** planning E21 on 2026-09-11
 
@@ -13278,4 +13316,4 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-261 | Grow the agile bank, round 2 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | No        |
+| QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | Yes       |
