@@ -212,10 +212,11 @@ describe('the banks that offer a topic picker', () => {
         .sort();
 
     /**
-     * Categorised on purpose and not yet pickable. Empty is the resting state,
-     * and it is empty again: `system-design` was listed between QUIZ-178 and
-     * QUIZ-187, and `observability` between QUIZ-192 and QUIZ-206. Both left
-     * when round 1 of their epic made the picker honest.
+     * Categorised on purpose and not yet pickable. Empty is the resting state:
+     * `system-design` was listed between QUIZ-178 and QUIZ-187, and
+     * `observability` between QUIZ-192 and QUIZ-206. Both left when round 1 of
+     * their epic made the picker honest, and `agile` between QUIZ-249 and
+     * QUIZ-260 for the same reason.
      */
     const UNDER_CONVERSION = [];
 

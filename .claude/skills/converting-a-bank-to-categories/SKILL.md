@@ -26,11 +26,16 @@ read, not a choice to make. **Assume a bank is unconverted until the script says
 otherwise**, and never take the tag counts from a hand read — the first draft of
 QUIZ-192 hand-counted three of them wrong.
 
-**The cycle has run twice.** Testing in QUIZ-159 and QUIZ-160, architecture in
-QUIZ-178 through QUIZ-187. E17 alone took six sittings. This skill is written
-before the third rather than after it, on the two diffs and the failures both
-runs recorded, because the third run is E18 and the goal is that it be executed
-rather than re-derived.
+**The cycle has run four times and E20 is the fifth.** Testing in QUIZ-159 and
+QUIZ-160, architecture in QUIZ-178 through QUIZ-187, observability in E18 and
+code quality in E19. E17 alone took six sittings. This skill was written before
+the third run rather than after it, so that the run would be executed rather than
+re-derived.
+
+**E20 is the run that found the hole in it.** Four runs converted a bank without
+ever asking what the bank next door already owned, because every bank before
+DevOps happened not to overlap one. Steps 1 and 2 both grew a section from that
+epic, and its three Common Mistakes are at the end of this file.
 
 ## When to Use
 
@@ -79,6 +84,10 @@ Check with `node .claude/skills/converting-a-bank-to-categories/scripts/bank-gri
   carries both tests. The rung test alone is not enough — logs, metrics and
   traces each pass it and are still the wrong lines, because they group by which
   tool emits the answer.
+- **No two banks own one subject.** No script checks this. Read every
+  neighbouring `*-categories.ts` before a line is drawn, and settle a contested
+  subject on which ledger already grades its claims. `CONTEXT.md` under **Bank**
+  and `docs/adr/0003-one-bank-owns-a-subject.md` carry the rule.
 - **The rung order comes from the questioner's `super(...)` call, never from the
   file names.** `staff.ts` is architecture's *third* rung. QUIZ-179's first draft
   read the file order and mislabelled the grid.
@@ -111,8 +120,51 @@ The ledger decides the order, and this is the choice that cost E18 a replan:
 |---|---|---|
 | A ledger at L2 or better | **Retag first**, then research | `claim-budget.mjs` reads a ledger *and* the first tags. With a ledger present, the retag makes the budget report meaningful, which is what aims the research. This is what E17 did. |
 | No ledger | **Ledger first**, then retag | `claim-budget.mjs` cannot run at all, so a retag would aim nothing and the epic would report a value it does not deliver. |
+| A ledger at L2 or better, with its claims concentrated in fewer than half the candidate lines | **Probe the empty lines first**, then retag | Added by E20 on 2026-09-10. The first row assumes the claims are spread across the candidates. DevOps held twelve keyable claims in three of five lines, so the budget report would have aimed nothing at the two that could sink the epic. |
 
-### 2. Draw the lines, and write down what you rejected
+**Count the claims per candidate line before you pick a row.** Do it by hand
+against the drawn lines, because `claim-budget.mjs` reads the tags and the tags
+do not carry the categories yet. A line at zero whose subject has never been
+queried is the shape ADR 0002 describes: a category that cannot reach a gate of
+sixteen however many passes are spent on it. Five is a one-way door, so the probe
+is cheaper than the redraw.
+
+The probe is one sitting, it stays at the ledger's current rung, and its only job
+is to report whether each empty line has a plausible route to sixteen keyable
+claims.
+
+### 2. Read the neighbouring banks before you draw a line
+
+```bash
+cat domain/src/*_questions/*-categories.ts
+```
+
+**Two banks may not both own a subject.** `CONTEXT.md` carries this under
+**Bank**, and `docs/adr/0003-one-bank-owns-a-subject.md` records why. The three
+tests for a category line all run inside one bank, so none of them sees a
+neighbour, and no script looks across banks.
+
+E20 drew "Reliability & Operations" for DevOps while observability already held
+SLOs & Error Budgets, Alerting & On-Call Load and Incident Response & Debugging
+at 400-question depth. The epic was written, filed and committed before a hand
+read caught it. Applying the rule then took three more subjects off DevOps and
+left thirteen of its forty questions on another bank's ground.
+
+**When two banks want one subject, it belongs to the bank whose ledger already
+grades its claims.** One grep settles most cases:
+
+```bash
+grep -oiE "^\| <neighbour>-[0-9]+ \| [^|]{0,90}" docs/research/practice/<neighbour>.md | grep -iE "<subject>"
+```
+
+An unconverted neighbour still counts. Agile has no categories file and its L4
+ledger still won the team-practice claims off DevOps.
+
+The rule returns a tie when both ledgers grade a subject. Draw that seam by hand
+and write it down: DevOps kept continuous integration as a delivery mechanism and
+software testing kept what a failing test inside a build means.
+
+### 3. Draw the lines, and write down what you rejected
 
 Both `CONTEXT.md` tests, in order. Name the entry-tier question and the top-tier
 question for each candidate. Then check that no line is named after a tool, a
@@ -125,7 +177,7 @@ more cannot be filled, since a sitting is ten questions and a player picks two.
 failed. `system-design-categories.ts` names two, which is why nobody has redrawn
 them. A rejected line with no recorded reason gets proposed again.
 
-### 3. Stop
+### 4. Stop
 
 Show the vocabulary, the grid, and the rejected lines. Do not retag yet.
 
@@ -134,7 +186,7 @@ arrives after the justification has been read. The vocabulary is the only part o
 a conversion that is expensive to change afterwards: every question carries it,
 and the ledger's research is aimed by it.
 
-### 4. Retag, in one ticket
+### 5. Retag, in one ticket
 
 Six files, taken from `git show --stat c128f72` and `2127a75`:
 
@@ -160,7 +212,7 @@ The first conversion also paid `server/src/app.js`, `server/src/player-questione
 and the `CONTEXT.md` vocabulary. Those are one-off and already paid; the second
 conversion touched none of them.
 
-### 5. Guard, in one ticket
+### 6. Guard, in one ticket
 
 `domain/tests/<area>-bank.test.ts`, modelled on `system-design-bank.test.ts`,
 which is 115 lines and holds six tests: two tags a question, a known category,
@@ -177,7 +229,7 @@ The tolerance is a named constant with the draw named as its reason:
 `poolToDrawFrom` picks a tier uniformly and then a question inside it, so
 exposure is per tier and not per question.
 
-### 6. Size the rounds, if a depth epic follows
+### 7. Size the rounds, if a depth epic follows
 
 E16 measured one sitting at about 70 questions over 24 cells, which is 2.9 a
 cell. That is the only measured evidence about how much authoring fits a sitting,
@@ -187,7 +239,7 @@ Slice by round and never by tier or by category. A per-tier slice leaves the
 balance guard red until the last ticket lands. A per-category slice writes a
 whole category onto its handful of claims in one sitting.
 
-### 7. Turn the picker on, in one ticket
+### 8. Turn the picker on, in one ticket
 
 Three files: `frontend/src/quizzes/<area>/<area>-quiz.definition.ts` gains
 `topicsPickable: true`, the area leaves `UNDER_CONVERSION`, and `jira.md` records
@@ -249,3 +301,23 @@ The four below came out of E18 and E19. QUIZ-225 paid the first three, which
   slides silently onto the wrong stem, so a question shows the Evidence panel of
   a different question. Nothing errors. Append to the end of each tier array, and
   diff the generated file between rounds. QUIZ-226 is the guard.
+
+The three below came out of E20, and all three were found by a grilling session
+held after the epic was written, filed and committed.
+
+- **Drawing a line without reading the neighbouring banks.** Every test this skill
+  and `CONTEXT.md` apply runs inside one bank, and no script looks across banks.
+  E20 drew "Reliability & Operations" for DevOps and observability already held
+  three lines on it at 400-question depth. Step 2 exists because nothing else
+  catches this. Applying the rule afterwards took three more subjects off DevOps
+  and left thirteen of forty questions on another bank's ground.
+- **Reading a bank's tags as the measure of what it covers.** DevOps looked like
+  it held seven reliability questions, because `bank-grid.mjs` reports first tags
+  and `Reliability` was mostly a second tag. Reading the stems gave thirteen
+  strays and a different distribution entirely. The script tells you the tags. It
+  does not tell you what the questions are about.
+- **Deleting a stray question instead of rewriting it.** A deletion moves every
+  question below it up one index, so it is the citation defect above arriving by
+  the other door — and on a bank with references in three files it fires on all
+  three at once. Rewrite in place. The bank keeps its count and every index
+  holds.

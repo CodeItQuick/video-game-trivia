@@ -9,7 +9,9 @@ const rookie_js_1 = __importDefault(require("../devops_questions/rookie.js"));
 const sre_js_1 = __importDefault(require("../devops_questions/sre.js"));
 const platform_js_1 = __importDefault(require("../devops_questions/platform.js"));
 const staff_js_1 = __importDefault(require("../devops_questions/staff.js"));
+const devops_categories_js_1 = require("../devops_questions/devops-categories.js");
 class DevOpsQuestioner extends tiered_questioner_js_1.TieredQuestioner {
+    categories = devops_categories_js_1.DEVOPS_CATEGORIES;
     constructor() {
         super(rookie_js_1.default, sre_js_1.default, platform_js_1.default, staff_js_1.default, {
             easy: 'The category is DevOps (Rookie)',

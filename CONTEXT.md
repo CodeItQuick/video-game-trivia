@@ -9,6 +9,19 @@ nothing here describes how a thing is built, only what the word means.
 
 **Bank** — the questions behind one quiz, divided into four tiers.
 
+**The bank boundary, added 2026-09-10.** Two banks may not both own a subject.
+The three tests for a category line all run inside one bank, so none of them can
+see a neighbour. Before a line is drawn, read the category file of every
+neighbouring bank.
+
+When two banks want one subject, it belongs to the bank whose ledger already
+grades its claims. That is measurable, and it is the only tie-break that is.
+
+E20 drew "Reliability & Operations" for DevOps, and observability already held
+SLOs & Error Budgets, Alerting & On-Call Load and Incident Response & Debugging
+at 400-question depth, against roughly 24 graded claims. DevOps held zero, so
+observability keeps the subject. See `docs/adr/0003-one-bank-owns-a-subject.md`.
+
 **Tier** — one of four difficulty steps in a bank: easy, medium, hard, extreme.
 Every question belongs to exactly one tier.
 
@@ -60,6 +73,12 @@ quality. The line is real and the name argued one side of it. "Working Practices
 
 This test matters most in a bank that exists to correct belief, which is every
 bank keyed to a ledger with folklore rows in it.
+
+**Five or six, added 2026-09-11.** The count is the number of subjects the
+ledger grades, and never a number chosen first. A merge is refused when it puts
+two subjects in one line, or when it puts a line three times the size of its
+thinnest neighbour. Agile drew six because its claims fall into six clusters,
+and DevOps drew five for the same reason.
 
 Whether the questions span today is a different matter and is not the test. A
 bank authored one tier at a time carries holes in the grid no redraw can close,
