@@ -2,136 +2,114 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const backendEngineerQuestions = [
     {
-        setup: 'You load 100 orders, then fetch each order\'s customer in a loop inside the template.',
-        question: 'How many queries run?',
-        a: 'One',
-        b: 'Two',
-        c: 'A hundred and one',
-        e: 'A hundred',
+        setup: 'Listing 100 orders, your ORM issues one query for the list and then one per order for the customer.',
+        question: 'What does batching those into one query buy?',
+        a: 'Nothing measurable',
+        b: 'A slight gain',
+        c: 'Several times faster',
+        e: 'Lower memory only',
         mmr: 200,
         tags: ['Queries & SQL', 'ORM'],
-        explanation: 'One query for the orders and one per order for its customer: the N+1 problem. It is invisible in ' +
-            'development against ten rows and ruinous against a hundred thousand. The fix is to ask for the customers ' +
-            'up front, with a join or a single batched lookup, which is what an eager-loading option does.'
+        explanation: 'This is the N+1 pattern, and it is prevalent in ORM applications because iterating over a collection is natural in an object-oriented language. Refactoring the N queries into one batched query improved performance by up to 7.67 times in eight real projects, and the gain grew as the database grew, reaching 38 times at larger sizes. Page load times improved with it.'
     },
     {
-        question: 'A composite index on (last_name, first_name) can efficiently serve which filter?',
-        a: 'first_name alone',
-        b: 'Neither column alone',
-        c: 'last_name alone',
-        e: 'first_name with last_name unspecified',
+        setup: 'An index advisor reviews a customer workload whose tables have accumulated indexes for years.',
+        question: 'How much index space could dropping unused ones reclaim?',
+        a: 'Under five percent',
+        b: 'About a fifth',
+        c: 'About sixty percent',
+        e: 'Nearly all',
         mmr: 200,
-        tags: ['Indexes & Query Plans', 'Composite Indexes'],
-        explanation: 'A composite index is sorted by the leading column first, so it seeks on a leftmost prefix: ' +
-            'last_name alone, or both together. Filtering on first_name alone has to scan, because the entries for one ' +
-            'first name are scattered through the index. This is why column order in a composite index is a design ' +
-            'decision and not a formality.'
+        tags: ['Indexes & Query Plans', 'Unused Indexes'],
+        explanation: 'Continuous automatic index management on real customer workloads found a fifteen percent performance gain and a sixty percent space reclamation potential from dropping indexes no query used. Indexes accumulate because adding one feels free and removing one feels risky, and every unused index still pays its maintenance cost on every write.'
     },
     {
-        setup: 'Two concurrent transactions each read a balance of 100 and write 100 minus 30.',
-        question: 'What has gone wrong?',
-        a: 'A deadlock',
-        b: 'A dirty read',
-        c: 'A lost update: one withdrawal vanishes',
-        e: 'A phantom read',
+        setup: 'Your e-commerce application leaves deadlocks for the database to detect and abort at runtime.',
+        question: 'What did removing them do to throughput?',
+        a: 'Nothing measurable',
+        b: 'A small gain',
+        c: 'Tens of times',
+        e: 'Slightly worse',
         mmr: 200,
-        tags: ['Transactions & Concurrency Control', 'Lost Update'],
-        explanation: 'Both read the same starting value and both write 70, so the second write overwrites the first and ' +
-            'one withdrawal disappears. A dirty read is reading uncommitted data, and a phantom is a row appearing ' +
-            'between two reads of a range. The fix is to make the read and the write one atomic step, with SELECT FOR ' +
-            'UPDATE or a conditional update.'
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'Detect-and-abort works, but every aborted transaction wastes the CPU it burned before the abort and then retries. A diagnosis tool found eighteen deadlocks in two open-source e-commerce applications, and eliminating them raised throughput by up to 39.5 times in one and 4.5 times in the other. The ORM hides the lock order, which is why the deadlocks were there to find.'
     },
     {
-        question: 'What does EXPLAIN show you?',
-        a: 'How long the query took to run',
-        b: 'Which indexes the table has',
-        c: 'The plan the optimiser chose to answer the query',
-        e: 'Whether the query is valid SQL',
+        setup: 'EXPLAIN shows a bad join order. A teammate says the optimiser\'s cost model must be wrong.',
+        question: 'What is usually the dominant cause?',
+        a: 'The cost model',
+        b: 'Plan enumeration',
+        c: 'Cardinality estimates',
+        e: 'Stale indexes',
         mmr: 200,
         tags: ['Indexes & Query Plans', 'EXPLAIN'],
-        explanation: 'EXPLAIN prints the plan: which access method per table, the join order, and the estimated row ' +
-            'counts the optimiser is betting on. EXPLAIN ANALYZE also runs it and shows actual timings, and the gap ' +
-            'between estimated and actual rows is usually where a slow query is hiding. Reading the plan is the ' +
-            'difference between tuning and guessing.'
+        explanation: 'The Join Order Benchmark disentangled the three components of a cost-based optimiser and found cardinality estimation errors the dominant cause of poor plans, with the cost model and the enumeration strategy mattering comparatively little. Tuning cost parameters treats the wrong component. Look at the estimated against actual row counts in the plan first.'
     },
     {
-        setup: 'A read-heavy report against a replica returns a row that was written two seconds ago on the primary.',
-        question: 'What guarantee did you lose?',
-        a: 'Durability',
-        b: 'Atomicity',
-        c: 'Read-your-writes consistency',
-        e: 'Referential integrity',
-        mmr: 200,
-        tags: ['Storage & Durability', 'Replication'],
-        explanation: 'Asynchronous replication means a replica lags, so a client that just wrote can read the state ' +
-            'before its own write. The write is still durable and still atomic on the primary; what is gone is the ' +
-            'promise that a reader sees its own effects. The usual answers are to route a session to the primary after ' +
-            'it writes, or to wait for the replica to catch up.'
-    },
-    {
-        question: 'What is the practical difference between a UNIQUE index and a UNIQUE constraint?',
-        a: 'The constraint is faster',
-        b: 'The index allows nulls and the constraint does not',
-        c: 'Very little: the constraint is usually implemented as the index',
-        e: 'The constraint works across tables',
-        mmr: 200,
-        tags: ['Schema Design & Constraints', 'Unique Constraints'],
-        explanation: 'In most engines declaring a unique constraint creates a unique index, and that index is how ' +
-            'uniqueness is enforced. The distinction that matters is intent and portability, not behaviour. Neither one ' +
-            'spans tables, and both usually permit multiple nulls, because null is unknown and two unknowns are not ' +
-            'known to be equal.'
-    },
-    {
-        setup: 'A migration adds a NOT NULL column with a default to a table of fifty million rows.',
-        question: 'What is the risk on an older engine?',
-        a: 'The default is ignored',
-        b: 'Existing rows keep a null',
-        c: 'A full table rewrite holding a lock long enough to be an outage',
-        e: 'The column is added but not indexed',
+        setup: 'You run ALTER TABLE on a large table during business hours. A teammate says it is just one line.',
+        question: 'How common were blocking schema changes over six years?',
+        a: 'Never seen',
+        b: 'Rare events',
+        c: 'Very common',
+        e: 'Only on upgrades',
         mmr: 200,
         tags: ['Schema Change & Migrations', 'Locking'],
-        explanation: 'Older engines write the default into every existing row, which rewrites the table under a lock ' +
-            'that blocks reads and writes. Recent Postgres and MySQL versions record the default in the catalogue and ' +
-            'make it near-instant. The safe general recipe is to add the column nullable, backfill in batches, then add ' +
-            'the constraint.'
+        explanation: 'Across 1,499 atomic schema changes over six years in one industrial system, blocking operations, the ones that hold a table lock until they finish, were very common. Not every one caused observable downtime, but a one-line ALTER TABLE on a large table is a request for a lock, and what it does to the application depends on how long the engine holds it.'
     },
     {
-        question: 'What does the isolation level READ COMMITTED promise?',
-        a: 'Two reads in one transaction see the same rows',
-        b: 'Transactions run one at a time',
-        c: 'You never read data another transaction has not committed',
-        e: 'No transaction ever blocks another',
+        setup: 'A UNIQUE constraint spans two columns, and one of them allows NULL.',
+        question: 'Which rows does it keep unique?',
+        a: 'All rows',
+        b: 'No rows',
+        c: 'Null-free rows',
+        e: 'Only nulls',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Unique Constraints'],
+        explanation: 'A UNIQUE constraint over nullable columns only guarantees uniqueness for rows with no NULL in those columns, so two rows that differ only by a NULL are both accepted. That makes it a possible key and not a certain one, and certain keys with nulls do occur in real databases. A primary key forbids NULL for this reason.'
+    },
+    {
+        setup: 'A column rename needs a full table lock, and the service deploys several times a day.',
+        question: 'What lets the change run without downtime?',
+        a: 'A faster ALTER',
+        b: 'A maintenance window',
+        c: 'Two live schemas',
+        e: 'A bigger server',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Zero Downtime'],
+        explanation: 'A tool that keeps the old and new schema versions live at once, migrating the data underneath while both are served, ran 95 industrial evolution scenarios with zero downtime at acceptable overhead. The application redeploys against the new version and the old one is dropped afterwards. A maintenance window is what continuous deployment exists to remove.'
+    },
+    {
+        setup: 'A teammate says PostgreSQL\'s SERIALIZABLE level is far too slow for production use.',
+        question: 'What did benchmarks measure against snapshot isolation?',
+        a: 'Half the speed',
+        b: 'Ten times slower',
+        c: 'Slightly slower',
+        e: 'Twice as fast',
         mmr: 200,
         tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
-        explanation: 'READ COMMITTED rules out dirty reads and nothing more. Two reads inside the same transaction can ' +
-            'still differ, because a commit can land between them — that is a non-repeatable read, and ruling it out is ' +
-            'what REPEATABLE READ is for. Serialisable is the level that behaves as if transactions ran one at a time.'
+        explanation: 'PostgreSQL\'s serializable level is built on serializable snapshot isolation. On several benchmarks it performed only slightly below snapshot isolation and significantly beat two-phase locking on read-intensive workloads. On a main-memory engine the overhead was very little. The belief that serializable is too slow to use comes from lock-based implementations, not from the one PostgreSQL ships.'
     },
     {
-        setup: 'You paginate with OFFSET 100000 LIMIT 20 and the last pages are far slower than the first.',
-        question: 'Why?',
-        a: 'The index is fragmented at the end',
-        b: 'The result set is cached only for early pages',
-        c: 'The database still produces and discards the skipped rows',
-        e: 'LIMIT disables the index',
+        setup: 'Your API pages with OFFSET. Page five thousand has become slow and sometimes skips rows.',
+        question: 'What keeps latency flat at deep pages?',
+        a: 'A bigger OFFSET',
+        b: 'A covering index',
+        c: 'Cursor pagination',
+        e: 'Client caching',
         mmr: 200,
         tags: ['Queries & SQL', 'Pagination'],
-        explanation: 'OFFSET is not a seek: the engine generates the first hundred thousand rows in order and throws ' +
-            'them away, so cost grows with the offset. Keyset pagination — remembering the last row seen and asking for ' +
-            'rows after it — turns each page into an index seek and is flat regardless of depth.'
+        explanation: 'OFFSET makes the engine produce and discard every skipped row, so cost grows with the page number, and concurrent inserts shift the rows between pages. Cursor pagination continues from the last key seen through an index, and measured latency stays independent of the page position. The one measurement returned is thin, but the mechanism is the engine\'s own.'
     },
     {
-        question: 'When is a denormalised, duplicated column the right call?',
-        a: 'Whenever a join appears in a query',
-        b: 'Never, normalisation is always correct',
-        c: 'When a measured read cost justifies owning the update problem',
-        e: 'Whenever the table exceeds a million rows',
+        setup: 'To speed reads, a teammate proposes flattening your normalised schema into one wide table.',
+        question: 'What did PostgreSQL measurements show reads doing?',
+        a: 'Speeding up',
+        b: 'Staying flat',
+        c: 'Slowing down',
+        e: 'Varying randomly',
         mmr: 200,
         tags: ['Schema Design & Constraints', 'Denormalisation'],
-        explanation: 'Denormalising buys read speed and sells you the job of keeping copies in step, which is a real ' +
-            'liability and not a free win. It is a reasonable trade once you have measured that the join is the ' +
-            'problem and you have somewhere to enforce the update. Doing it because a query contains a join, or ' +
-            'because a table is big, is guessing.'
-    }
+        explanation: 'On PostgreSQL 15 under TPC-H queries, full denormalisation degraded read performance by two to three times, because wider rows cut page density and multiplied block reads by six to eight times, and the wide table no longer fit the buffer pool. Composite indexes on the normalised schema matched or beat both. Denormalising is a trade against the update problem and, measured here, against read speed too.'
+    },
 ];
 exports.default = backendEngineerQuestions;

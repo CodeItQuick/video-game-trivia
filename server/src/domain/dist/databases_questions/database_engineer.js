@@ -2,137 +2,114 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const databaseEngineerQuestions = [
     {
-        setup: 'Two transactions update the same two rows in opposite order and both stop.',
-        question: 'What does the database do?',
-        a: 'Waits until one client times out',
-        b: 'Rolls back both',
-        c: 'Detects the cycle and aborts one as the victim',
-        e: 'Escalates to a table lock',
+        setup: 'Several transactions wait on one hot row lock, and the engine grants it first-in, first-out.',
+        question: 'What does contention-aware granting change?',
+        a: 'Nothing measurable',
+        b: 'Deadlock counts',
+        c: 'Overall latency',
+        e: 'Lock correctness',
         mmr: 300,
-        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
-        explanation: 'A deadlock detector looks for a cycle in the wait-for graph and kills one transaction so the ' +
-            'other proceeds; the victim gets a retryable error. That is why application code touching several rows ' +
-            'should acquire them in a consistent order and be prepared to retry. Waiting for a timeout is the ' +
-            'behaviour when detection is off, and it is much worse.'
+        tags: ['Transactions & Concurrency Control', 'Lock Scheduling'],
+        explanation: 'Which waiting transaction gets a contended lock first was long overlooked. Granting it to the transaction that unblocks the most others cut overall transaction latency by up to 300 times against the first-in-first-out default on TPC-C, and the simpler variant of that scheduler became the default in MySQL 8.0.3. Correctness is unchanged; only the order of the queue moves.'
     },
     {
-        question: 'What is a covering index?',
-        a: 'An index on every column of the table',
-        b: 'An index that also enforces uniqueness',
-        c: 'An index holding every column the query needs, so the table is never read',
-        e: 'An index maintained on a replica only',
+        setup: 'A new cardinality estimator scores much better accuracy than the old histogram method.',
+        question: 'What does that predict about plan quality?',
+        a: 'Better plans',
+        b: 'Fewer scans',
+        c: 'Almost nothing',
+        e: 'Faster planning',
         mmr: 300,
-        tags: ['Indexes & Query Plans', 'Covering Indexes'],
-        explanation: 'If every column the query selects and filters on is in the index, the engine answers from the ' +
-            'index alone and skips the lookup back into the heap or clustered table. Plans call it an index-only scan. ' +
-            'The cost is a wider index to maintain on every write, so it is worth it for a hot query and wasteful ' +
-            'sprayed everywhere.'
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Accuracy measured by q-error does not predict plan quality. Not every estimate matters equally: an estimator with worse average accuracy produced cheaper plans and faster runtimes when it was accurate on the sub-plans the optimiser actually chose between. Benchmarks now use end-to-end plan cost for this reason. Better numbers on the accuracy leaderboard say almost nothing about the plans.'
     },
     {
-        setup: 'A Postgres table sees constant updates and its size keeps growing while row count is flat.',
-        question: 'What is happening?',
-        a: 'The index is duplicating rows',
-        b: 'The WAL is being written into the table',
-        c: 'Dead tuples from MVCC are accumulating faster than vacuum reclaims them',
-        e: 'Statistics are stale',
+        setup: 'Table bloat keeps growing although autovacuum runs. One reporting transaction has been open for hours.',
+        question: 'What is pinning the dead rows?',
+        a: 'Autovacuum disabled',
+        b: 'Too many indexes',
+        c: 'The open transaction',
+        e: 'Disk fragmentation',
         mmr: 300,
         tags: ['Storage & Durability', 'MVCC Bloat'],
-        explanation: 'An update under MVCC writes a new row version and leaves the old one dead until vacuum reclaims ' +
-            'it. When updates outpace autovacuum, or a long-running transaction holds back the horizon, dead tuples ' +
-            'accumulate and the table bloats. Stale statistics cause bad plans, which is a different symptom.'
+        explanation: 'A multi-version engine keeps every row version some transaction might still need to see. One long-running transaction pins the oldest snapshot, so garbage collection cannot reclaim anything newer than it, and the latest MySQL and PostgreSQL were both measured as still vulnerable to this. On disk-resident engines a single long query can collapse transactional throughput the same way.'
     },
     {
-        question: 'Why does a query on an indexed column sometimes still choose a sequential scan?',
-        a: 'The index is corrupt',
-        b: 'Sequential scans are always faster on SSDs',
-        c: 'The planner estimates the filter matches enough rows that scanning is cheaper',
-        e: 'The column type does not support seeks',
+        setup: 'Single-table filters estimate well after sampling, but a three-way join estimate is off by orders of magnitude.',
+        question: 'What defeats every industrial estimator here?',
+        a: 'Table size',
+        b: 'Missing statistics',
+        c: 'Correlated predicates',
+        e: 'Index choice',
         mmr: 300,
         tags: ['Indexes & Query Plans', 'Optimiser'],
-        explanation: 'Index access costs a seek per matching row plus the heap lookups; past some selectivity a single ' +
-            'ordered pass over the table wins, and the planner picks it deliberately. That decision rests on row-count ' +
-            'estimates, so the usual cause of a wrong choice is stale or insufficient statistics rather than a broken ' +
-            'index.'
+        explanation: 'Sampling solves single-table selectivity, but every industrial estimator tested routinely produced large errors on predicates that correlate across a join, because the independence assumption between tables is what the estimate rests on. No technique in industrial systems handled join-crossing correlations accurately, which is why real data with correlations, not synthetic uniform data, is where plans go wrong.'
     },
     {
-        setup: 'You must move a hot table to a new schema with zero downtime.',
-        question: 'What shape does the change take?',
-        a: 'A single transaction doing the rename',
-        b: 'A maintenance window with writes paused',
-        c: 'Expand, migrate and backfill, cut over, then contract',
-        e: 'A trigger that rewrites queries',
+        setup: 'A backwards-incompatible schema migration must run while the transactional workload keeps going.',
+        question: 'What made throughput impact near-invisible in prototypes?',
+        a: 'Bulk rewriting',
+        b: 'Nightly batches',
+        c: 'Lazy migration',
+        e: 'Read-only mode',
         mmr: 300,
         tags: ['Schema Change & Migrations', 'Expand and Contract'],
-        explanation: 'The expand-and-contract pattern adds the new shape alongside the old, writes to both while ' +
-            'backfilling, moves reads across once they agree, and only then drops the old shape. Every step is ' +
-            'independently deployable and reversible. One big transactional rename is exactly the thing that turns a ' +
-            'migration into an outage.'
+        explanation: 'Switching to the new schema logically at once and migrating each row physically the first time a transaction touches it let a research engine complete non-trivial migrations under TPC-C with near-invisible impact on throughput and latency. A snapshot-isolation engine can treat the schema change as one more versioned modification. Bulk rewriting is the version that needs the window.'
     },
     {
-        question: 'What does SELECT ... FOR UPDATE do?',
-        a: 'Marks rows to be updated later',
-        b: 'Raises the transaction isolation level',
-        c: 'Takes a row lock so no other transaction can change those rows until you commit',
-        e: 'Returns only rows changed since the last commit',
+        setup: 'A transaction updates a hot counter row first, then does slow work, then commits.',
+        question: 'What raised throughput several times in benchmarks?',
+        a: 'A bigger pool',
+        b: 'Row versioning',
+        c: 'Reordering queries',
+        e: 'Shorter timeouts',
         mmr: 300,
         tags: ['Transactions & Concurrency Control', 'Row Locks'],
-        explanation: 'It is pessimistic locking: the rows the SELECT returns are locked for the rest of the ' +
-            'transaction, which closes the read-then-write race that loses updates. The costs are real — other writers ' +
-            'block, and a wide or unindexed predicate can lock far more than you meant. SKIP LOCKED is the variant that ' +
-            'makes queue-style consumption work.'
+        explanation: 'The hot row stays locked from the update until the commit, so every other transaction that needs it waits through the slow work. Issuing the contentious queries as late as possible in the transaction, which a compiler can do automatically, raised throughput by up to 6.53 times and cut latency by up to 85 percent on transaction benchmarks. The lock is held for less of the transaction\'s life.'
     },
     {
-        setup: 'A partitioned table is queried without any filter on the partition key.',
-        question: 'What is the consequence?',
-        a: 'The query fails',
-        b: 'Only the newest partition is read',
-        c: 'Every partition is scanned, so partitioning bought nothing here',
-        e: 'The planner picks a partition at random',
+        setup: 'You move the database to NVMe SSDs and throughput barely improves.',
+        question: 'What did a study of six engines find?',
+        a: 'Drivers at fault',
+        b: 'Disks oversold',
+        c: 'Engine assumptions',
+        e: 'Kernel limits',
         mmr: 300,
         tags: ['Storage & Durability', 'Partitioning'],
-        explanation: 'Partition pruning is what makes partitioning pay, and it needs the partition key in the ' +
-            'predicate. Without it the planner must consider every partition, so you get the maintenance benefits — ' +
-            'dropping old data cheaply — and none of the read benefit. Choosing the key is choosing which queries get ' +
-            'faster.'
+        explanation: 'All six popular engines tested delivered less than expected on NVMe storage. The root causes were the engines\' own assumptions about I/O size, I/O parallelism and I/O sequentiality, tuned for older devices and exposed through configuration. Seventeen mismatches were reported and fifteen confirmed. The device is faster; the engine has to be told how to use it.'
     },
     {
-        question: 'What guarantee does the write-ahead log provide?',
-        a: 'Faster reads',
-        b: 'Uniqueness across replicas',
-        c: 'A committed transaction survives a crash, because the log is durable before the commit returns',
-        e: 'Transactions never block each other',
+        setup: 'fsync returns an error once, then succeeds on retry. A teammate says the retry made the data durable.',
+        question: 'What did testing five engines show?',
+        a: 'Full recovery',
+        b: 'Retries suffice',
+        c: 'Data loss',
+        e: 'Only slowdowns',
         mmr: 300,
         tags: ['Storage & Durability', 'Write-Ahead Log'],
-        explanation: 'The log records the change before the data pages are written, so a crash is recoverable by ' +
-            'replaying it — that is the D in ACID. It also lets the engine batch page writes rather than flushing ' +
-            'randomly, and it is the stream replicas consume. It says nothing about locking or uniqueness.'
+        explanation: 'When fsync fails, Linux file systems mark the pages clean anyway, so the retry has nothing left to write and reports success. PostgreSQL, LMDB, LevelDB, SQLite and Redis were all tested and none handled it sufficiently: the outcomes included data loss and corruption. The write-ahead log guarantee holds only when fsync succeeds, and the engines have since changed how they treat a failure.'
     },
     {
-        setup: 'A report query is slow only in production, and the plan differs from staging on the same schema.',
-        question: 'What is the first thing to compare?',
-        a: 'The SQL text',
-        b: 'The database version',
-        c: 'The table statistics and the actual row counts in the plan',
-        e: 'The connection pool size',
+        setup: 'Two plans have similar estimated cost. One collapses if the estimate is wrong, the other degrades gently.',
+        question: 'Which choice gave measured speedups?',
+        a: 'The cheapest plan',
+        b: 'The first plan',
+        c: 'The robust plan',
+        e: 'Both alternately',
         mmr: 300,
         tags: ['Indexes & Query Plans', 'Statistics'],
-        explanation: 'The planner chooses from estimated cardinalities, and staging usually holds a fraction of the ' +
-            'data with a different distribution, so the same SQL earns a different plan. Comparing estimated against ' +
-            'actual rows in EXPLAIN ANALYZE finds the estimate that is wrong, which is normally stale statistics or a ' +
-            'correlation the planner cannot see.'
+        explanation: 'Choosing the plan whose cost stays low across a range of cardinality errors, rather than the plan with the lowest single estimate, gave up to a 3.49 times speedup on real and synthetic benchmarks. Since estimates are routinely wrong on correlated data, a plan that tolerates the error beats one that is optimal only if the estimate was right.'
     },
     {
-        question: 'Why is a UUID v4 primary key a poor clustered key on a large table?',
-        a: 'It cannot be indexed',
-        b: 'It is too long to compare',
-        c: 'Random ordering scatters inserts across the whole index, splitting pages and wrecking cache locality',
-        e: 'It cannot be a foreign key',
+        setup: 'You choose between a random UUID and an auto-increment integer as a clustered primary key.',
+        question: 'What did insert measurements favour?',
+        a: 'UUIDs',
+        b: 'Neither',
+        c: 'Auto-increment',
+        e: 'Composites',
         mmr: 300,
         tags: ['Schema Design & Constraints', 'UUID Keys'],
-        explanation: 'A monotonic key appends to one hot page; a random key inserts everywhere, so each insert dirties ' +
-            'a different page, pages split, and the working set stops fitting in cache. UUIDs remain a fine choice when ' +
-            'you need client-generated ids — the answers are a time-ordered variant such as v7, or keeping the UUID as ' +
-            'a unique column beside a sequential clustered key.'
-    }
+        explanation: 'Auto-increment keys inserted faster and stored smaller than UUIDs in the measurements returned, with the speed gap small on PostgreSQL and larger elsewhere. A monotonic key appends at the end of the B-tree; a random one scatters inserts across every page. The one setting where a random key wins is when the working set exceeds memory and the pages touched can be bounded, and both studies are thin.'
+    },
 ];
 exports.default = databaseEngineerQuestions;

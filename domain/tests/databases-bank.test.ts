@@ -62,8 +62,9 @@ describe('the databases bank', () => {
 describe('the floor under each databases category', () => {
     // Ratcheted by each step of E22 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-268 filed it at 3, which was
-    // the whole of Schema Change & Migrations after the retag.
-    const QUESTIONS_PER_CATEGORY = 3;
+    // the whole of Schema Change & Migrations after the retag. QUIZ-272 raised
+    // it to 5 by rewriting all forty questions in place.
+    const QUESTIONS_PER_CATEGORY = 5;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

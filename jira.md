@@ -13736,8 +13736,43 @@ the widened QUIZ-272.
 ---
 
 ### QUIZ-272 · Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length
-**Type:** Content | **Priority:** P1
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-268, QUIZ-270, QUIZ-275
+
+**Shipped:** 2026-09-13. **All forty questions rewritten in place**, none
+deleted, each keying one `strong` or `moderate` claim, with twelve folklore
+distractors placed. `databases` is in `ENABLED_AREAS`, the ledger reads L4,
+and `generate-citations.mjs` cites 40 of 40. The entry-level baseline is
+**40 added, 0 changed, 0 removed** against `HEAD`. Domain 405 and server 319
+passing.
+
+**Every question was a Replace.** Thirty-three carried a length flag and the
+other seven were definitional (what a LEFT JOIN returns, what a foreign key is
+for), which the keying skill triages as Replace on a bank with a ledger. The
+four questions on system design's ground and the idempotency question are
+gone: `backend_engineer.ts#5` now asks how common blocking schema changes are,
+and `principal_data_engineer.ts#1`, `#4`, `#6` and `#8` ask about ORM data
+access, CHECK constraints in production, raw-SQL anti-patterns and CI/CD for
+database changes.
+
+**The grid after:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 4 | 2 | **0** | 2 | 8 |
+| Indexes & Query Plans | 1 | 2 | 3 | 1 | 7 |
+| Schema Design & Constraints | 3 | 2 | 1 | 1 | 7 |
+| Transactions & Concurrency Control | 1 | 2 | 2 | 1 | 6 |
+| Schema Change & Migrations | **0** | 2 | 1 | 2 | 5 |
+| Storage & Durability | 1 | **0** | 3 | 3 | 7 |
+
+**Three empty cells of 24**, down from four. The floor is ratcheted from 3 to 5.
+
+**One stem collided on the first draft.** "What is the likely cause?" is in
+`system_design_questions/architect.ts`, and the rewrite script refused the
+batch until it was reworded. Two answers were flagged for length and levelled
+without touching the key. Friction 0 of 40. Every `c` was re-read against its
+stem as a separate pass.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -13784,8 +13819,14 @@ the 40 carry a length flag before any claim is mapped.
 ---
 
 ### QUIZ-269 · Thirty-three databases answers are guessable from their length
-**Type:** Bug | **Priority:** P2
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-272
+
+**Shipped:** 2026-09-13, inside QUIZ-272. `answer-length-stats.mjs` flags
+**0 of 40** across all four tier files and `question-friction.mjs` flags 0 of
+40. The rewrite landed thirty-eight clean; `application_developer.ts#7` and
+`database_engineer.ts#10` were levelled by lengthening or shortening the wrong
+answers, and no key was touched. Nothing was left for a separate diff.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14219,10 +14260,10 @@ gate.
 | QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
-| QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | No        |
+| QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
