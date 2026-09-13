@@ -13324,7 +13324,42 @@ since the script takes a file and not a directory.
 ---
 
 ### QUIZ-266 · Open a databases evidence ledger and take it to L2
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-13. `docs/research/practice/databases.md` at L2 over two
+passes: 87 rows, of which **71 are keyable** (3 `strong`, 68 `moderate`), one
+`contested` and 14 `folklore`. Twelve queries, 87 sources. `validate-ledger.mjs`
+passes at L2.
+
+**The count is six and the kill condition does not fire.** Keyable claims by
+line, counted by hand: Indexes & Query Plans 16, Schema Change & Migrations 13,
+Storage & Durability 13, Queries & SQL 11, Transactions & Concurrency Control
+9, Schema Design & Constraints 9. No two lines share a subject and the widest
+is under twice the thinnest, so nothing merges. Transactions holds nine claims
+that cite nothing in the system design ledger, from a different body of work
+(application-level integrity, deadlock diagnosis, MVCC under long
+transactions), and its unqueried subjects are on this side of the seam.
+
+**The rate is about 36 keyable claims a pass**, which is E18's opening rate
+and not E21's late one. The estimate for the gate of 96 is one aimed pass on
+the three thinnest lines and one more on the rest, which QUIZ-274 and QUIZ-275
+already are.
+
+**One folklore query returned nothing usable.** `developers beliefs database
+performance misconceptions contradicted by measurement` returned benchmarking
+methodology, not beliefs. The fourteen folklore rows came from re-reading the
+L1 sources for the belief each one corrects, and from the index and
+benchmarking queries. The observability ledger found the same: the disconnect
+query works in areas where practitioners publish their beliefs, and database
+practitioners publish benchmarks instead.
+
+**Normalisation is the one contested subject.** `-43`, `-44` and `-45` measure
+normalisation winning and `-46` measures denormalisation winning by 99 percent.
+`-46` is graded `contested` with the buffer-pool boundary named, and it keys
+nothing.
+
+`databases` and `observability` are added to the research skill's Scope. No
+question keys anything yet.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14010,7 +14045,7 @@ gate.
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | Yes       |
-| QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | No        |
+| QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | No        |
