@@ -13486,8 +13486,13 @@ tickets.
 ---
 
 ### QUIZ-268 · Hold the databases tiers level and ratchet a per-category floor
-**Type:** Test | **Priority:** P2
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-267
+
+**Shipped:** 2026-09-13. `domain/tests/databases-bank.test.ts`, six tests, all
+green on landing: two tags, a known category, the category first only, no
+unused category, `QUESTIONS_PER_CATEGORY = 3`, and tiers within a tenth.
+No-empty-cell is left for QUIZ-276, as filed. Domain 405 passing.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14100,7 +14105,7 @@ gate.
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | No        |
 | QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
