@@ -13976,8 +13976,25 @@ slot.
 ---
 
 ### QUIZ-279 · Grow the databases bank, round 3 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-278
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 184 to 256.** Every line holds 41 to 44, the floor is
+ratcheted to 41, and no claim is at the ceiling. Domain 406 and server 319
+passing. Entry comparison against `HEAD`: **72 added, 0 changed, 0 removed**.
+Friction 0 of 256.
+
+One stem collided on the first draft ("What explains the difference?", in
+system design). Twenty-three answers were flagged for length and levelled from
+index 47 up, three of them twice, since a first levelling that lengthens the
+distractors past a one-word key trips the gate the other way.
+
+**Indexes & Query Plans is the line to watch.** It holds fourteen keyable
+claims against a target of about 67 questions, which is 4.8 a claim against a
+ceiling of five. Rounds 4 and 5 must place its 24 remaining questions on the
+claims with two or fewer, and any claim that reaches five needs a declared
+facet or the round stops.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14321,6 +14338,6 @@ gate.
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | No        |

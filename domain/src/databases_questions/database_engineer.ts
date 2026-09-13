@@ -505,6 +505,204 @@ const databaseEngineerQuestions = [
         tags: ['Storage & Durability', 'Configuration'],
         explanation: 'Automated tuners reached about forty to forty-four percent over the default MySQL and PostgreSQL configurations on TPC-C and TPC-H, and thirty percent over the best prior tuner. Shipped defaults are set to run on small machines, not to use the one in front of you. The figures are benchmark figures, and the direction transfers to real workloads.'
     },
+    {
+        setup: 'Users report that paging through a long list occasionally shows the same row twice.',
+        question: 'Which pagination method causes that under concurrent inserts?',
+        a: 'Cursor',
+        b: 'Keyset',
+        c: 'Offset',
+        e: 'Streaming',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Pagination'],
+        explanation: 'Offset pagination counts rows from the start of the ordering, so an insert between two page requests shifts every later row by one and a boundary row appears twice or not at all. Cursor pagination continues from the last key seen, so it is stable under concurrent modification and keeps latency independent of page depth. The measurement returned is thin; the mechanism is exact.'
+    },
+    {
+        setup: 'A reviewer flags a query with five levels of nesting that a two-table join would express.',
+        question: 'What effect did such complexity have on the writers?',
+        a: 'Faster progress',
+        b: 'No effect',
+        c: 'Persistent errors',
+        e: 'Better plans',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Query Complexity'],
+        explanation: 'Analysing 8,000 attempts at six SQL exercises from the perspectives of correctness, execution order, edit distance and intricacy found writers hindered by their own complexity: unnecessary elements, over-used brackets and nesting, and incremental building on top of a persistent error. The elaborate query carried its mistake forward through every edit.'
+    },
+    {
+        setup: 'Your CI runs each new SQL query against a fixture and marks it correct when the expected rows come back.',
+        question: 'What did a judge with millions of submissions find?',
+        a: 'Fixtures suffice',
+        b: 'Fixtures are useless',
+        c: 'Fixtures miss errors',
+        e: 'Fixtures replace review',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Testing Queries'],
+        explanation: 'An online judge for SQL identified more than 110,000 queries, about two percent, that passed their test cases without solving the problem, including deceptive errors constructed to satisfy the tests. Insufficient error-detection capability in the test set is the cause, and richer test data is the remedy. The setting is education and the mechanism is a fixture\'s.'
+    },
+    {
+        setup: 'Your engine has no adaptive joins and no bitmap filtering, and its estimates are as bad as the next engine\'s.',
+        question: 'What does that imply for bad plans?',
+        a: 'They are rarer',
+        b: 'Nothing',
+        c: 'They cost more',
+        e: 'They are impossible',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Execution Techniques'],
+        explanation: 'On SQL Server, adaptive joins and bitmap filtering reduced the latency cost of a bad plan, so the sensitivity of plan quality to cardinality error depends on the engine\'s execution techniques. An engine without them pays the full price of the same estimation error. The estimates being equal, the execution engine decides how much a wrong plan hurts.'
+    },
+    {
+        setup: 'You are asked to implement plan selection for an engine whose users have unreliable statistics.',
+        question: 'What did adding a robustness metric to selection buy?',
+        a: 'Nothing at all',
+        b: 'Slower planning only',
+        c: 'Up to 3.49x',
+        e: 'Exact estimates instead',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Robust Plans'],
+        explanation: 'Three novel metrics for the robustness of a plan to cardinality estimation errors, combined with estimated cost in the selection strategy, gave a speedup of up to 3.49 times over conventional lowest-cost selection on real-world and synthetic benchmarks. Estimation errors were an evident and generally unaddressed problem in plan selection, and selecting against them is the fix.'
+    },
+    {
+        setup: 'A paper reports a learned index beating the B+-tree, and the numbers were all in memory.',
+        question: 'What did moving four learned indexes to disk show?',
+        a: 'Same wins',
+        b: 'Bigger wins',
+        c: 'B-tree competitive',
+        e: 'All unusable',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Learned Indexes'],
+        explanation: 'Implementing four state-of-the-art updatable learned indexes on disk and comparing them with the B+-tree under a wide range of settings, the B+-tree performed well across workload types and datasets, and a learned index outperformed it only on a specific workload. The shortcomings fell into five categories, and the first design principle for on-disk learned indexes is reducing tree height.'
+    },
+    {
+        setup: 'You compare six open-source projects\' handling of foreign keys over their whole histories.',
+        question: 'Which extreme did two projects reach?',
+        a: 'Keys everywhere',
+        b: 'Keys added yearly',
+        c: 'Keys removed entirely',
+        e: 'Keys frozen',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'The histories showed different cultures, from treating foreign keys as an indispensable part of the schema in full sync with table growth, to the unexpected extreme of treating them as an optional add-on that in two projects resulted in their full removal from the schema. Foreign keys were scarce overall and did not necessarily grow with the tables.'
+    },
+    {
+        setup: 'Your team plans a migration from a relational schema to a document store to escape schema management.',
+        question: 'What did ten document-store projects still carry?',
+        a: 'No schema',
+        b: 'A frozen schema',
+        c: 'An evolving schema',
+        e: 'A relational schema',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Implicit Schema'],
+        explanation: 'Given the source of ten real applications using object-NoSQL mappers, researchers extracted the implicit database schema from the code, captured its size, checked whether it was denormalised as recommended, and analysed its evolution through the whole project history. The schema was not escaped; it moved into the code and evolved there without migrations.'
+    },
+    {
+        setup: 'A teammate proposes a weekly OPTIMIZE TABLE job on a heavily updated InnoDB table and is asked to justify it.',
+        question: 'What did fragmentation cost before the rebuild?',
+        a: 'Tenth',
+        b: 'Quarter',
+        c: 'Two-to-threefold',
+        e: 'Nothing',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Fragmentation'],
+        explanation: 'On MySQL 8.0 with a 500,000-row table fragmented by massive deletes, updates and chaotic inserts, reads slowed two and a half to three and a half times and writes two to three times, and growth in free space inside the table correlated with a 58 percent drop in transactions per second. OPTIMIZE TABLE restored 95 to 98 percent of the original level. One measurement, one engine.'
+    },
+    {
+        setup: 'You are choosing PostgreSQL\'s isolation level for a read-heavy workload with occasional writes.',
+        question: 'What did SERIALIZABLE beat on such workloads?',
+        a: 'Snapshot isolation',
+        b: 'Read committed',
+        c: 'Two-phase locking',
+        e: 'Nothing',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'PostgreSQL\'s serializable level, built on serializable snapshot isolation, performed only slightly below snapshot isolation on several benchmarks and significantly outperformed the traditional two-phase locking approach on read-intensive workloads. A read-only optimisation was part of the implementation. The level to fear on read-heavy work is the lock-based one, not this one.'
+    },
+    {
+        setup: 'A transaction reads a hot row, holds its lock, and then calls a slow external service before committing.',
+        question: 'What did reordering the hot access buy in benchmarks?',
+        a: 'Nothing measurable at all',
+        b: 'Only fewer aborts',
+        c: 'Several times throughput',
+        e: 'Only correctness guarantees',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Row Locks'],
+        explanation: 'A query-aware compiler that reorders queries in transaction code so contentious ones are issued as late as possible raised transaction throughput by up to 6.53 times and cut latency by up to 85 percent on transaction benchmarks. The lock on the hot row is held for less of the transaction\'s life, so the transactions waiting on it wait less. The slow call moves before the lock.'
+    },
+    {
+        setup: 'You categorise 49 real deadlocks from web applications to design a detection tool.',
+        question: 'Which lock source did developers find hardest to see?',
+        a: 'Explicit app locks',
+        b: 'File locks',
+        c: 'Implicit engine locks',
+        e: 'Network locks',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'Deadlocks in database-backed web applications could involve different numbers of HTTP requests and be caused by locks explicitly requested in application code or implicitly requested by the database during query execution. The characterisation study categorised them by request count and resource type with a special focus on database locks, which are the ones the ORM hides from the code that triggers them.'
+    },
+    {
+        setup: 'You audit which tables changed in a decade of migrations across a large application.',
+        question: 'How were the changes distributed?',
+        a: 'Evenly',
+        b: 'Randomly',
+        c: 'Concentrated',
+        e: 'Chronologically',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across ten open-source database applications and 160,000 revisions, eighty percent of the schema changes happened in twenty to thirty percent of the tables, while nearly forty percent of the tables did not change at all. Schemas evolved frequently, with a variety of change types similarly distributed across applications, and certain change types had more impact on code than others.'
+    },
+    {
+        setup: 'You extract schema histories from four desktop applications that ship an embedded SQLite database.',
+        question: 'How did their evolution compare with server schemas?',
+        a: 'Identical patterns',
+        b: 'Faster patterns',
+        c: 'Different patterns',
+        e: 'No patterns',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Embedded Databases'],
+        explanation: 'Automatically extracting embedded schemas from regular C and C++ applications and computing how they change, over eighteen cumulative years across Firefox, Monotone, BiblioteQ and Vienna, revealed change patterns and frequency that differ from the enterprise-class schemas earlier studies had examined. Dynamic software updating of embedded schemas needs its own evidence.'
+    },
+    {
+        setup: 'You are choosing the granularity at which a schema-change impact tool reports affected code.',
+        question: 'Which granularity reduced errors in the controlled experiment?',
+        a: 'The whole package',
+        b: 'The whole class',
+        c: 'Method and field',
+        e: 'The whole module',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'A tool that displays the components of a database application as a graph and marks those potentially affected by a schema change was evaluated on a real application and in a controlled student experiment. Identifying impacts at the level of fields and methods reduced the time needed to conduct the change and the number of errors compared with class-level impacts, and subjects appreciated the visualisation.'
+    },
+    {
+        setup: 'Your engine treats a failed fsync as retryable and continues after the retry succeeds.',
+        question: 'Why does the retry not restore durability?',
+        a: 'Disk is full',
+        b: 'Lock is lost',
+        c: 'Pages marked clean',
+        e: 'Log is closed',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Durability'],
+        explanation: 'When fsync fails, ext4, XFS and Btrfs all mark the affected pages clean anyway, so the retry finds nothing dirty to write and reports success while the data never reached the disk. PostgreSQL, LMDB, LevelDB, SQLite and Redis all had insufficient strategies, with outcomes including data loss and corruption. Engines have since changed how they treat the first failure.'
+    },
+    {
+        setup: 'You are choosing a storage engine for hardware with built-in transparent compression.',
+        question: 'What happened to the LSM write-amplification advantage there?',
+        a: 'It grew',
+        b: 'It held',
+        c: 'It closed',
+        e: 'It reversed permanently',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'The consensus that LSM-trees have distinct advantages in storage space efficiency and write amplification over B-trees was revisited on a commercial drive with built-in transparent compression. Three simple B-tree design techniques cut its write amplification by over ten times, reaching similar or even smaller write amplification and physical storage than RocksDB. The advantage was a property of the hardware.'
+    },
+    {
+        setup: 'A staging server\'s thread pool and database connection pool are copied to production with double the CPU cores.',
+        question: 'What did the n-tier study find about such copies?',
+        a: 'Safe',
+        b: 'Optimal',
+        c: 'Misallocated',
+        e: 'Irrelevant',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Connections'],
+        explanation: 'Soft resource allocation such as thread pool size and database connection pool size had a significant impact on n-tier performance at high utilisation, and the same allocation that was good on one hardware configuration became an under- or over-allocation on a slightly different one, causing a significant performance drop. Dependencies between tiers made the effects non-trivial.'
+    },
 ];
 
 export default databaseEngineerQuestions;

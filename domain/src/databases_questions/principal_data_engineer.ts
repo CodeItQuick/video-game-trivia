@@ -505,6 +505,204 @@ const principalDataEngineerQuestions = [
         tags: ['Storage & Durability', 'Vacuum'],
         explanation: 'Frequent updates to the same rows create dead tuples and vacuum overhead, and leaving room in each page for heap-only-tuple updates, by lowering fillfactor, reduced both read and write latency for the high-update workload in the one tuning study returned. The measurement is thin and the mechanism is the engine\'s documented one: an in-page update avoids the row migration that creates the dead tuple.'
     },
+    {
+        setup: 'You are estimating the payoff of an N+1 hunt across a large ORM codebase before committing a quarter to it.',
+        question: 'How did the measured gain change with database size?',
+        a: 'It shrank',
+        b: 'It stayed flat',
+        c: 'It grew',
+        e: 'It vanished',
+        mmr: 400,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Automatically refactoring 44 N+1 query pairs across eight JavaScript projects improved performance by up to 7.67 times while preserving behaviour, and further experiments showed the relative improvement growing as the database size increased, up to 38.58 times, with front-end page load times improving too. The payoff is largest exactly where the data is largest.'
+    },
+    {
+        setup: 'You are writing the review checklist for a team that uses JDBC in one service and Hibernate in another.',
+        question: 'What did 423 bugs say about one shared checklist?',
+        a: 'It fits both',
+        b: 'It fits neither',
+        c: 'One each',
+        e: 'Checklists are pointless',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Database Access Bugs'],
+        explanation: 'Across 423 database-access bugs in seven Java applications, SQL query bugs dominated with JDBC at 54 percent and API bugs dominated with Hibernate at 39 percent, out of five root-cause categories and 25 unique root causes. The access layer decides which mistakes a team makes. A checklist written for one layer looks for the wrong things on the other.'
+    },
+    {
+        setup: 'You are choosing between two engines partly on how quickly your developers recover from their SQL errors.',
+        question: 'What did a data-driven error-message study conclude?',
+        a: 'All engines equal',
+        b: 'Messages irrelevant',
+        c: 'Design guidelines ignored',
+        e: 'Newer always better',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Error Messages'],
+        explanation: 'Coding 128 error messages from eight engines and analysing 4,796 queries from 311 participants found that general error-message qualities do not necessarily explain fixing success for SQL syntax errors, and that even some novel NewSQL engines fail to account for basic error-message design guidelines. Nine guidelines came out of 1,505 improvement suggestions. Newer did not mean better.'
+    },
+    {
+        setup: 'You are procuring an index advisor for an analytical estate and every vendor claims the optimal set.',
+        question: 'On what dimensions did eight algorithms actually differ?',
+        a: 'None whatsoever',
+        b: 'Price alone',
+        c: 'Quality and runtime',
+        e: 'Licence terms alone',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Index Selection'],
+        explanation: 'Eight index-selection algorithms based on different concepts were compared along solution quality, runtime, multi-column support, solution granularity and complexity on the Join Order, TPC-H and TPC-DS benchmarks. None dominated, and the comparison ended in recommendations for when to use which approach. Optimal is one point on a quality-runtime curve, not a property a vendor can ship.'
+    },
+    {
+        setup: 'You lead an engine team that adds a new operator every release and wants to know when to stop.',
+        question: 'What did the suboptimality model suggest exists?',
+        a: 'No limit',
+        b: 'A lower bound',
+        c: 'An upper bound',
+        e: 'A linear gain',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'Empirical suboptimality prevalence correlated positively with the number of operators an engine supports, across four engines and over a million executions, and a novel experiment on query and cardinality combinations presented evidence for a previously unknown upper bound on the number of operators an engine may support before performance suffers, which may already have been reached. Correlational, and a warning.'
+    },
+    {
+        setup: 'You set the policy for when an index may be added to a write-heavy table.',
+        question: 'What must the policy weigh against read benefit?',
+        a: 'Nothing at all',
+        b: 'Storage space only',
+        c: 'Maintenance on writes',
+        e: 'Planner time only',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Index Maintenance'],
+        explanation: 'An index costs five to fifteen percent extra storage and a maintenance update on every change to the table, and for high-write-ratio workloads that maintenance cost significantly affects the index\'s net benefit. Systems that only add indexes for read benefit fail to account for it, and an incremental system that estimates maintenance cost and removes indexes outperformed them on real workloads.'
+    },
+    {
+        setup: 'You approve a data-warehouse design that denormalises for report speed, on the standard consensus.',
+        question: 'What did three servers do to that consensus?',
+        a: 'Confirmed it',
+        b: 'Ignored it',
+        c: 'Contradicted it',
+        e: 'Strengthened it',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'Testing degrees of normalisation on a decision-support database across three popular relational servers raised serious concerns about the conventional consensus on performance gains from fewer joins: even for small databases, the penalties from the extra volume that lower normal forms add exceeded the gains from the reduced joins. The consensus was common knowledge, and it had hardly been measured.'
+    },
+    {
+        setup: 'You are asked whether schema constraints need a test suite when the engine already enforces them.',
+        question: 'What did the simplest test criterion catch?',
+        a: 'Everything seeded',
+        b: 'Most seeded faults',
+        c: 'About a tenth',
+        e: 'Nothing seeded',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Constraint Testing'],
+        explanation: 'Coverage criteria for schema integrity constraints, derived from logic coverage, killed as few as 12 percent of seeded constraint faults under the simplest criterion, which only exercises successful and unsuccessful INSERTs, and up to 96 percent under the most advanced, across 34 schemas on three engines whose SQL semantics differ. The engine enforces the constraint as written, faults included.'
+    },
+    {
+        setup: 'You audit a compliance rule that every customer has a unique tax identifier, enforced by a UNIQUE constraint on a nullable column.',
+        question: 'What does the constraint actually guarantee?',
+        a: 'Every row unique',
+        b: 'No nulls allowed',
+        c: 'Non-null rows unique',
+        e: 'Nothing at all',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Unique Constraints'],
+        explanation: 'In SQL, NULL columns may occur in unique constraints, which only guarantee uniqueness for tuples that have no null marker in any of the columns involved, so they serve a different function from primary keys. That is a possible key; a certain key extends the primary key to include NULL columns and is what the compliance rule needs. Certain keys with nulls occur in real databases.'
+    },
+    {
+        setup: 'You are estimating the cost of making a snapshot-isolation application provably serializable through code changes.',
+        question: 'What decided where in the measured range it fell?',
+        a: 'Table size',
+        b: 'Engine vendor',
+        c: 'Which conflicts',
+        e: 'Row width',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'Proposals that modify application programs, without changing their semantics, so they execute serializably on a snapshot-isolation engine ranged from a few percent drop in throughput to sixty percent under high contention, on one open-source and one commercial engine. The evaluation related the results to theory and gave guidelines on which conflicts to introduce to ensure correctness with little impact.'
+    },
+    {
+        setup: 'You set a design guideline for transaction size in a high-contention service.',
+        question: 'Why does the model say to minimise lock requests?',
+        a: 'Locks cost memory',
+        b: 'Locks cost disk',
+        c: 'Contention grows quadratically',
+        e: 'Locks expire',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Lock Contention'],
+        explanation: 'An analytic model of dynamic locking, validated by simulation for transactions of up to twenty locks, found data contention proportional to the square of the number of lock requests, so transactions should minimise their lock requests. Blocking due to conflicts imposes an upper bound on throughput, and raising the multiprogramming level to push through it raises restarts per completion.'
+    },
+    {
+        setup: 'You are deciding whether to buy a server with twice the cores for an OLTP engine that already stalls.',
+        question: 'What did the lock-manager studies suggest first?',
+        a: 'Buy the cores',
+        b: 'Add disks',
+        c: 'Fix the contention',
+        e: 'Add memory',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Lock Manager'],
+        explanation: 'On highly concurrent multicore hardware the centralised lock manager was the first contended component and a scalability bottleneck, especially for short transactions. Passing hot locks directly between transactions decoupled the number of requests for popular locks from the thread count, and data-oriented execution raised throughput up to 4.8 times. More cores feed the same contended structure.'
+    },
+    {
+        setup: 'You are drafting the rule for which schema changes may run in business hours.',
+        question: 'What did six years of one system\'s changes show?',
+        a: 'Blocking was rare',
+        b: 'Blocking never happened',
+        c: 'Blocking was common',
+        e: 'Blocking at night',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Locking'],
+        explanation: 'Analysing 1,499 atomic schema-changing operations over six years in one industrial system found blocking operations, those that lock tables until they finish, very common, though not all of them seemed to cause observable downtime. The team already used mitigating strategies. The rule has to classify each operation by whether the engine version makes it blocking.'
+    },
+    {
+        setup: 'You review a proposal for a schema-change tool and it drops foreign keys during the migration to avoid lock conflicts.',
+        question: 'What did the zero-downtime tool avoid doing?',
+        a: 'Locking any table',
+        b: 'Migrating any data',
+        c: 'Subverting foreign keys',
+        e: 'Supporting multi-table changesets',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Zero Downtime'],
+        explanation: 'The tool that keeps both schema versions live achieved zero-downtime migrations across 95 industrial scenarios, put no restrictions on the deployment method, supported changes across multiple tables through changesets, and did not subvert foreign key constraints during the evolution. Its workshop version named avoidable downtime and no foreign key support as the shortcomings of earlier tools.'
+    },
+    {
+        setup: 'A framework vendor claims their migration tool updates the application code automatically, so no review is needed.',
+        question: 'What did automation research find the manual task to be?',
+        a: 'Trivial',
+        b: 'Rare',
+        c: 'Error-prone',
+        e: 'Impossible',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Refactoring'],
+        explanation: 'Updating application code to be consistent with a changed data schema was found to be error-prone and time-consuming for developers, by prior study and by the authors\' own investigation, which is why a static analysis and transformation tool automated the refactoring and consistency checking for Rails and Django. Automation exists because the manual task fails, and it checks consistency rather than replacing review.'
+    },
+    {
+        setup: 'You are funding a durability testing effort and must choose where the injected faults go.',
+        question: 'Which injection region did the study target?',
+        a: 'Query parsing',
+        b: 'Network sockets',
+        c: 'File-system calls',
+        e: 'Client drivers',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Durability Bugs'],
+        explanation: 'Durability bugs typically triggered when faults occurred during file-system or kernel-level calls, across 43 studied bugs in four engines, so the tester used context-aware fault injection targeting those regions, functionality-guided triggering for untested paths, and checkpoint-based verification of the recovered data state. It found 48 previously unknown durability bugs in eight engines, eight with CVEs.'
+    },
+    {
+        setup: 'You are evaluating an LSM engine whose vendor advertises leveling compaction as the best choice for all workloads.',
+        question: 'What did the design-space analysis find about a fixed choice?',
+        a: 'Optimal',
+        b: 'Wrong',
+        c: 'Workload-dependent',
+        e: 'Irrelevant',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'Compaction fundamentally influences write amplification, write throughput, point and range lookups, space amplification and deletes, and most LSM engines use a fixed strategy hand-picked by an engineer. Four design primitives define any strategy, and experimentally analysing ten of them produced twelve observations and seven takeaways on how to navigate the space per workload. The advertised choice is one point in it.'
+    },
+    {
+        setup: 'Your hybrid workload runs long analytical queries beside OLTP on a multi-version engine, and throughput sags during reports.',
+        question: 'What did eager version pruning change?',
+        a: 'Nothing',
+        b: 'Only memory',
+        c: 'Throughput recovered',
+        e: 'Reports failed',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Garbage Collection'],
+        explanation: 'In hybrid workloads the reclamation of old versions often became the bottleneck: with long-running queries, state-of-the-art collectors were too coarse-grained and the version count grew and slowed the whole system. A collector that prunes obsolete versions eagerly, integrated into transaction processing, handled mixed workloads well and sped up pure OLTP workloads such as TPC-C over existing approaches.'
+    },
 ];
 
 export default principalDataEngineerQuestions;

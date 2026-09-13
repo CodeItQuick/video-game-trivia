@@ -505,6 +505,204 @@ const applicationDeveloperQuestions = [
         tags: ['Storage & Durability', 'Configuration'],
         explanation: 'Tuning just five knobs achieved 99 percent of the performance that tuning many knobs achieved, first on Cassandra under YCSB and then on PostgreSQL across workloads. Which five differs by workload, so the afternoon is best spent finding the five rather than sweeping the hundreds. Defaults, meanwhile, leave forty percent or more on the table.'
     },
+    {
+        setup: 'A code review finds a loop that loads each order\'s customer with a separate query, and asks how bad it is.',
+        question: 'How large were fixes for such issues?',
+        a: 'Whole rewrites',
+        b: 'Hundreds of lines',
+        c: 'Under five lines',
+        e: 'Schema changes',
+        mmr: 100,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'In twelve real ORM applications, 64 performance issues drawn from nine anti-patterns were fixed with fewer than five lines of code change in most cases, for a median speedup of two times and a maximum of 39. The fix is small because the ORM hid one line\'s cost, not because the problem was small. A review that names the anti-pattern names the fix.'
+    },
+    {
+        setup: 'Your query has a condition that can never be true, and the engine ran it and returned nothing.',
+        question: 'What did the planner most likely know?',
+        a: 'Nothing',
+        b: 'Only the syntax',
+        c: 'Its impossibility',
+        e: 'The fix',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Semantic Errors'],
+        explanation: 'Several popular engines detect semantic errors and complications, such as a contradictory condition, while planning a query, and often do not tell the user, because the planner\'s findings are not routed to the error channel. The query ran and answered a question nobody meant to ask. A demonstration across engines showed the information is already there to surface.'
+    },
+    {
+        setup: 'A junior developer\'s query joins two tables, filters, and sums a column, and every number is slightly wrong.',
+        question: 'Which error class is hardest to notice?',
+        a: 'Syntax',
+        b: 'Semantic',
+        c: 'Logical',
+        e: 'Runtime',
+        mmr: 100,
+        tags: ['Queries & SQL', 'SQL Errors'],
+        explanation: 'Syntax errors stop the query and semantic errors are caught by the engine or a reader. Logical errors run and answer the wrong question, and across three student cohorts they were the errors writers were unable to fix: missing expressions, extraneous or omitted grouping columns, wrong comparison operators, missing joins and missing ordering columns. Slightly wrong numbers are their signature.'
+    },
+    {
+        setup: 'A teammate says with estimates this bad, the planner might as well pick any join order.',
+        question: 'What did exhaustive search still deliver on JOB?',
+        a: 'Nothing',
+        b: 'Worse plans',
+        c: 'Better plans',
+        e: 'Perfect estimates',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Plan Enumeration'],
+        explanation: 'Even with the routinely wrong estimates the Join Order Benchmark exposed, exhaustive dynamic-programming enumeration improved query performance over heuristic enumeration. The estimates are a bad map, and searching the whole plan space with a bad map still beat a greedy walk with the same map. Giving up on the search compounds the estimation problem instead of avoiding it.'
+    },
+    {
+        setup: 'Your analytical engine holds everything in memory, runs on many cores and has no indexes.',
+        question: 'How much do cardinality estimates matter there?',
+        a: 'Decisively',
+        b: 'Greatly',
+        c: 'Little',
+        e: 'Negatively',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Comparing optimisers with and without cardinality estimates on the Join Order Benchmark, estimates had marginal impact in non-indexed settings and less significance again in highly parallel main-memory engines. Where indexes exist, a wrong estimate can pick the wrong physical operator even with the right join order. One arXiv study; it says where estimation buys least.'
+    },
+    {
+        setup: 'Your sampling-based estimator is accurate on every single-table filter you test, so a teammate trusts it for joins.',
+        question: 'Where do industrial estimators still fail?',
+        a: 'Single-table filters',
+        b: 'Sorting',
+        c: 'Correlated joins',
+        e: 'Counting rows',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Table sampling solves cardinality estimation for single-table queries, and every industrial estimator compared still produced large errors on predicates that correlate across a join, because the independence assumption between tables is what the join estimate rests on. Real data is riddled with such correlations, which is why the benchmark used a real dataset.'
+    },
+    {
+        setup: 'A teammate says every serious schema declares foreign keys, so a schema without them is a red flag.',
+        question: 'What do most real tables declare?',
+        a: 'Several',
+        b: 'One',
+        c: 'None',
+        e: 'Circular',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Across 221,171 real schemas mined from GitHub, 1.7 million tables carried about 700 thousand foreign key relationships, so most tables declare none. Six open-source schema histories show the same scarcity and two projects removed their keys entirely. A schema without foreign keys is the common case, and the application is carrying the check the engine could.'
+    },
+    {
+        setup: 'A teammate flattens three normalised tables into one wide table so the report needs no joins.',
+        question: 'What did block reads do on PostgreSQL?',
+        a: 'Fell',
+        b: 'Held',
+        c: 'Multiplied',
+        e: 'Vanished',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Denormalisation'],
+        explanation: 'On PostgreSQL 15 under TPC-H queries, full denormalisation multiplied block reads by six to eight times because wider rows cut the number of rows per page, and read performance degraded by two to three times. The flat table also exceeded the shared buffer pool and became consistently disk-bound. Composite indexes on the normalised schema matched or beat it.'
+    },
+    {
+        setup: 'A teammate says foreign keys make every SELECT slower and should be dropped on hot tables.',
+        question: 'What did raw SQL timings show?',
+        a: 'Much slower',
+        b: 'Much faster',
+        c: 'Within variance',
+        e: 'Slower inserts only',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'With one-to-one, one-to-many and many-to-many relationships tested with and without foreign key constraints, their presence or absence had a negligible influence on raw SQL query performance, within experimental variance. The study is a single thin one, and it measures the belief directly. The slow paths in the same study were the ORM\'s N+1 queries, not the constraints.'
+    },
+    {
+        setup: 'A teammate says multi-versioning always scales, so adding cores to the database server will keep raising throughput.',
+        question: 'What did the in-memory evaluation find at high thread counts?',
+        a: 'Linear scaling',
+        b: 'Disk limits',
+        c: 'Synchronisation overhead',
+        e: 'Memory exhaustion',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'MVCC'],
+        explanation: 'With a large number of threads running in parallel on an in-memory engine, the synchronisation overhead of multi-version concurrency control can outweigh the benefits of multi-versioning. Version storage, garbage collection and index management each became the bottleneck under different workloads. Cores are not free throughput once the engine\'s shared structures contend.'
+    },
+    {
+        setup: 'A teammate says full serializability on a multi-version engine must cost a lot over snapshot isolation.',
+        question: 'What did a main-memory design measure?',
+        a: 'Double the cost',
+        b: 'Tenfold cost',
+        c: 'Very little',
+        e: 'No serializability',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Serializability'],
+        explanation: 'A multi-version implementation for main-memory engines, storing versions as before-image deltas and validating serializability with an adaptation of precision locking, had very little overhead compared with serial execution even while maintaining full serializability. On disk, PostgreSQL\'s serializable level measured only slightly below snapshot isolation. The cost is an implementation property, not a law.'
+    },
+    {
+        setup: 'After a concurrent test, your database holds a state no serial order of the transactions could have produced.',
+        question: 'Where can that bug live?',
+        a: 'Only your code',
+        b: 'Only the driver',
+        c: 'The engine itself',
+        e: 'Only the network',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Engine Bugs'],
+        explanation: 'Faulty transaction processing in production engines produces incorrect database states: a study of 140 transaction bugs across six widely used engines, and a serial-schedule oracle that found 22 new violations in their latest versions. Comparing a concurrent schedule\'s final state with a serial one is exactly the test that exposes them. Your code is the first suspect, not the only one.'
+    },
+    {
+        setup: 'A teammate says a storage-engine upgrade is invisible to the application because the SQL does not change.',
+        question: 'What did collateral evolution measurement show?',
+        a: 'No effects',
+        b: 'Faster queries',
+        c: 'Failures possible',
+        e: 'Smaller files',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Collateral Evolution'],
+        explanation: 'Separating the evolution of an application from the evolution of its database, or of the storage format the engine uses, had collateral effects in the study: data loss, program failure and decreased performance. Three widely used engines\' file formats changed over time and applications coped badly. The SQL is only one of the interfaces the application depends on.'
+    },
+    {
+        setup: 'Your application has a hundred places that build SQL by string concatenation at runtime.',
+        question: 'What makes a schema change hard here?',
+        a: 'Slow queries',
+        b: 'Large tables',
+        c: 'Hidden references',
+        e: 'Long migrations',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Dynamic Queries'],
+        explanation: 'Queries built at runtime through string concatenation or an ORM cannot be checked against the schema statically, so adapting the program to a schema change means finding references the compiler never saw. Failing to adapt one produces an inconsistency that fails in production. A tool evaluated on three Java systems simulates the change and lists the affected source locations first.'
+    },
+    {
+        setup: 'You are asked to list the tooling a production schema change still lacks.',
+        question: 'Which gap did observing an architect surface first?',
+        a: 'Faster SQL',
+        b: 'Better naming',
+        c: 'Dependency visibility',
+        e: 'Cheaper storage',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Observing a database architect through one complex PostgreSQL evolution surfaced six problems, starting with the difficulty of analysing and visualising dependencies between the database\'s entities and of evaluating the impact of a modification. Replicating the change to other instances, testing the database, a stale IDE model and the absence of an integrated tool followed. None was about writing SQL.'
+    },
+    {
+        setup: 'Your team validated the engine\'s crash safety on one Linux file system and ships on several.',
+        question: 'What varies between file systems?',
+        a: 'Nothing relevant',
+        b: 'Only speed',
+        c: 'Persistence properties',
+        e: 'Only capacity',
+        mmr: 100,
+        tags: ['Storage & Durability', 'File Systems'],
+        explanation: 'Applications persist state through complex update protocols, and the correctness of those protocols depends on subtle persistence properties of the file system, such as whether writes are ordered and atomic, which varied widely across six popular Linux file systems. Eleven widely used systems carried sixty crash vulnerabilities between them. A protocol safe on one file system is not thereby safe on another.'
+    },
+    {
+        setup: 'A teammate says a torn write, half of a page written before a crash, is too rare to test for.',
+        question: 'What did injecting torn writes find?',
+        a: 'Nothing new at all',
+        b: 'Only minor slowdowns',
+        c: 'New data-loss bugs',
+        e: 'Only outright crashes',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Fault Injection'],
+        explanation: 'A fault-injection file system that simulates POSIX persistence properties and injects lost and torn writes reproduced five known data-loss bug reports, helped explain seven ambiguous ones, and found eight new bugs leading to data loss, corruption and unavailability across PostgreSQL, etcd, ZooKeeper, Redis, LevelDB and others. Rare on one machine is common across a fleet.'
+    },
+    {
+        setup: 'A teammate cites a benchmark paper as proof that one engine is faster than another for your workload.',
+        question: 'How were most such comparisons run?',
+        a: 'Like production',
+        b: 'Under audit',
+        c: 'Unlike real use',
+        e: 'On your data',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Benchmarks'],
+        explanation: 'A systematic review of engine performance comparisons found performance usually tested in a way that does not reflect real-world use, and tests typically reported in insufficient detail to replicate or to draw conclusions from. Reproducing eleven works under wider settings changed their conclusions. A benchmark result proves something about that benchmark\'s setting, and your workload is not in it.'
+    },
 ];
 
 export default applicationDeveloperQuestions;
