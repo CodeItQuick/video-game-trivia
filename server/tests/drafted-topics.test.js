@@ -218,7 +218,7 @@ describe('the banks that offer a topic picker', () => {
      * their epic made the picker honest, and `agile` between QUIZ-249 and
      * QUIZ-260 for the same reason.
      */
-    const UNDER_CONVERSION = ['databases'];
+    const UNDER_CONVERSION = [];
 
     it('are exactly the banks that declare categories, less any under conversion', () => {
         expect(pickableInTheInterface())

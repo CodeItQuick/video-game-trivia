@@ -15,4 +15,5 @@ export const databasesQuizDefinition: QuizDefinition = {
   answerCount: 4,
   gameOverComponent: databasesGameOver,
   statisticsComponent: databasesStatistics,
+  topicsPickable: true,
 };

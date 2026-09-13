@@ -13906,8 +13906,19 @@ run before the append.
 ---
 
 ### QUIZ-277 · Offer databases topics in the picker
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-276
+
+**Shipped:** 2026-09-13. `topicsPickable: true` in
+`frontend/src/quizzes/databases/databases-quiz.definition.ts`, `'databases'`
+removed from `UNDER_CONVERSION`, which is empty again, and the frontend bundle
+rebuilt in the same diff. Server 319 and frontend 795 passing; the
+pickable-equals-categorised guard is green with the list empty. No component
+work was needed, as expected since QUIZ-162.
+
+Both conditions from `bank-grid.mjs` held: zero empty cells, and every line at
+17 to 20 answerable questions. The accepted consequence stands: a line survives
+one sitting a player until QUIZ-278.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14295,7 +14306,7 @@ gate.
 | QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | No        |
