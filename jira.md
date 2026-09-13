@@ -13514,8 +13514,29 @@ The no-empty-cell guard is false and ships inside QUIZ-276.
 ---
 
 ### QUIZ-270 · Take the databases ledger to L3
-**Type:** Feature | **Priority:** P1
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
 **Depends on:** QUIZ-266
+
+**Shipped:** 2026-09-13 as pass 3. One query, four sources, **three new
+claims** and 74 boundaries. Maturity reads L3 and `validate-ledger.mjs` passes
+at that rung.
+
+**The one query was aimed at the in-memory concurrency results, and it paid.**
+`-20` to `-24` were measured on main-memory engines and the bank runs on
+PostgreSQL. `serializable snapshot isolation overhead PostgreSQL disk-based
+OLTP measured throughput` returned the disk-based counterpart: PostgreSQL's
+serializable level runs only slightly below snapshot isolation and beats
+two-phase locking on read-heavy work (`-88`), making an application
+serializable by hand costs a few percent to 60 percent depending on contention
+(`-89`), and one long query collapses throughput on disk-resident MVCC too
+(`-90`). The folklore row `-80`, that serializable is too slow to use, now
+cites both settings against it. Transactions & Concurrency Control holds
+twelve keyable claims.
+
+**Four claims are bounded to stay weak.** `-04`, `-32`, `-49` and `-72` each
+rest on a single low-citation study, and the boundary says so, so a question
+may key the direction and not the number. `-41` says it measures distributed
+stores. The crash-consistency rows name 2014 and 2020 engine versions.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14107,7 +14128,7 @@ gate.
 | QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | No        |
-| QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | No        |
+| QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
 | QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | No        |
 | QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | No        |
