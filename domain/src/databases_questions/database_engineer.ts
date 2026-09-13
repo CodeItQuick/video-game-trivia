@@ -109,6 +109,204 @@ const databaseEngineerQuestions = [
         tags: ['Schema Design & Constraints', 'UUID Keys'],
         explanation: 'Auto-increment keys inserted faster and stored smaller than UUIDs in the measurements returned, with the speed gap small on PostgreSQL and larger elsewhere. A monotonic key appends at the end of the B-tree; a random one scatters inserts across every page. The one setting where a random key wins is when the working set exceeds memory and the pages touched can be bounded, and both studies are thin.'
     },
+    {
+        setup: 'You port an ORM anti-pattern catalogue from Rails to an industrial PHP application on Laravel.',
+        question: 'What decided each anti-pattern\'s performance impact?',
+        a: 'The language alone',
+        b: 'Nothing measurable',
+        c: 'Workload and settings',
+        e: 'Code style',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Anti-Patterns'],
+        explanation: 'Refactoring an industrial Laravel application against seventeen anti-patterns from prior research found some of them framework- or language-specific and others general, and the performance impact of each instance depended heavily on the workload and the database settings. The same anti-pattern was a 93 percent response-time saving in one scenario and noise in another.'
+    },
+    {
+        setup: 'Your Java ORM runs with its default configuration on a TPC-C style workload.',
+        question: 'What did changing the configuration affect?',
+        a: 'Nothing that shows',
+        b: 'Only memory use',
+        c: 'Performance and energy',
+        e: 'Only result correctness',
+        mmr: 300,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Comparing configurations of state-of-the-art Java ORM frameworks on an ORM port of TPC-C showed the configuration changing execution time, memory and energy consumption together, and the default was not the efficient setting. The study\'s point is that an ORM has to be configured to use what the underlying database offers, rather than adopted as is.'
+    },
+    {
+        setup: 'You scan 150 data-intensive open-source projects for SQL code smells and for their fixes.',
+        question: 'What happened to most SQL smells?',
+        a: 'Fixed quickly',
+        b: 'Fixed at release',
+        c: 'Left unfixed',
+        e: 'Never introduced',
+        mmr: 300,
+        tags: ['Queries & SQL', 'SQL Code Smells'],
+        explanation: 'SQL code smells were prevalent across the 150 projects, co-occurred only weakly with traditional code smells, were associated with bugs more weakly than traditional smells, and were introduced early in a project and then left in the code without a fix. The weak bug association is a correlation, not evidence of harmlessness. Detecting them needs tooling separate from the usual smell detectors.'
+    },
+    {
+        setup: 'A schema-smell tool runs over 2,925 production systems, industrial and open source.',
+        question: 'Which schema smell was most frequent?',
+        a: 'Missing keys',
+        b: 'Adjacency lists',
+        c: 'Index abuse',
+        e: 'Clone tables',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Schema Smells'],
+        explanation: 'Across 357 industrial and 2,568 open-source systems, index abuse, meaning too many or the wrong indexes, occurred most frequently in database code, and using an ORM did not immunise an application from schema smells. Some smells, such as adjacency lists, were more common in industrial projects, and spotting one smell made others likely in the same project.'
+    },
+    {
+        setup: 'You compare the development tasks that involve SQL with the ones that do not, across 20 Apache projects.',
+        question: 'How did the SQL tasks differ?',
+        a: 'They finished faster',
+        b: 'No difference',
+        c: 'They took longer',
+        e: 'Fewer reviews',
+        mmr: 300,
+        tags: ['Queries & SQL', 'SQL Development'],
+        explanation: 'SQL development tasks had a significantly longer time to completion than tasks without SQL and required significantly more code changes, with the changes more spread out and needing more effort in review and documentation. The study also corroborated the prevalence of SQL anti-patterns. Combining SQL with application code is a distinct kind of work, and it is slower.'
+    },
+    {
+        setup: 'Your engine has no indexes on the queried tables and you consider investing in better cardinality estimates.',
+        question: 'What impact did estimates have without indexes?',
+        a: 'Decisive',
+        b: 'Large',
+        c: 'Marginal',
+        e: 'Negative',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Comparing an optimiser using cardinality estimates with one using none on the Join Order Benchmark, estimates had marginal impact in non-indexed settings. Once indexes were available, an inaccurate estimate could lead to the wrong physical operator even with an optimal join order, and the impact was smaller again in highly parallel main-memory engines. One arXiv study, and the direction is what to keep.'
+    },
+    {
+        setup: 'Your write-heavy table carries eleven indexes, and inserts have slowed as the indexes accumulated.',
+        question: 'What must an index tuner estimate here?',
+        a: 'Read gain only',
+        b: 'Storage only',
+        c: 'Maintenance cost',
+        e: 'Planner time',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Index Maintenance'],
+        explanation: 'An index costs five to fifteen percent additional storage and, on every change to the table, the work of updating it, and that maintenance cost is what an index management system has to estimate for high-write-ratio workloads. Systems that only add indexes for read benefit fail to consider that an existing index may be redundant or have a negative effect on the current workload.'
+    },
+    {
+        setup: 'You track six open-source schema histories to see whether foreign keys grow as tables are added.',
+        question: 'What did the histories show?',
+        a: 'Keys kept pace',
+        b: 'Keys outgrew tables',
+        c: 'Keys stayed scarce',
+        e: 'Keys were universal',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Foreign keys were fairly scarce in the projects studied and did not necessarily grow in sync with table growth. The histories showed different cultures, from treating foreign keys as indispensable and adding them with every table, to treating them as an optional add-on that in two projects was removed from the schema entirely. Mined from 221,171 GitHub schemas, most tables declare none.'
+    },
+    {
+        setup: 'You lower the normal form of a decision-support schema to cut the joins in its reports.',
+        question: 'What did three relational servers measure?',
+        a: 'Faster reports',
+        b: 'Unchanged reports',
+        c: 'Slower reports',
+        e: 'Smaller storage',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'On three popular relational servers, even for small decision-support databases, the penalty from the extra volume that redundancy adds in lower normal forms was larger than the performance gain from the reduced number of joins. The conventional consensus that fewer joins means faster reads did not hold when measured. Read-heavy is not a licence to denormalise.'
+    },
+    {
+        setup: 'After months of deletes, updates and out-of-order inserts, an InnoDB table has become slow to read and write.',
+        question: 'What did OPTIMIZE TABLE restore?',
+        a: 'About half',
+        b: 'Nothing',
+        c: 'Nearly all',
+        e: 'Only writes',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Fragmentation'],
+        explanation: 'On MySQL 8.0 with a 500,000-row table fragmented by heavy deletes, updates and chaotic inserts, reads slowed by two and a half to three and a half times and writes by two to three times, and free space inside the table correlated with a 58 percent drop in transactions per second. OPTIMIZE TABLE restored 95 to 98 percent of the original performance. One measurement on one engine.'
+    },
+    {
+        setup: 'A teammate says the schema\'s CHECK constraints need no tests because the database enforces them.',
+        question: 'What did mutation analysis of 34 schemas find?',
+        a: 'All faults caught',
+        b: 'No faults exist',
+        c: 'Most faults missed',
+        e: 'Tests are impossible',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Constraint Testing'],
+        explanation: 'Coverage criteria for testing a schema\'s integrity constraints, derived from logic coverage, killed from just 12 percent of seeded constraint faults under the simplest criterion to 96 percent under the most advanced, across 34 schemas on HyperSQL, PostgreSQL and SQLite. Despite industry advice, little work tests that constraints were specified correctly. The engine enforces what was written, including the mistakes.'
+    },
+    {
+        setup: 'Two papers report opposite winners between optimistic and multi-version concurrency control on the same benchmark.',
+        question: 'What explained much of the difference?',
+        a: 'The protocols',
+        b: 'The hardware',
+        c: 'Implementation choices',
+        e: 'The benchmark',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Control'],
+        explanation: 'An evaluation on main-memory multicore transactions showed that implementation choices unrelated to the concurrency control protocol, called basis factors, explain some of the reported performance differences between optimistic and multi-version control. Given sensible choices, optimistic control did not collapse on high-contention TPC-C, and two known optimisations gave both protocols gains near five times.'
+    },
+    {
+        setup: 'Your application runs on a snapshot-isolation engine, and you add artificial conflicts in code to make it serializable.',
+        question: 'What did that cost in throughput?',
+        a: 'Nothing at all',
+        b: 'Half of it',
+        c: 'Up to sixty',
+        e: 'About a tenth',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'Several proposals modify application programs, without changing their semantics, so they execute serializably on a snapshot-isolation engine. Measured on one open-source and one commercial engine, some had limited impact, a few percent of throughput, while others cut throughput by up to sixty percent in high-contention scenarios. Which conflicts you introduce, and where, decides which end of that range you pay.'
+    },
+    {
+        setup: 'Your OLTP engine runs short transactions on a many-core server and stops scaling with the core count.',
+        question: 'Which component became the first bottleneck?',
+        a: 'The buffer pool',
+        b: 'The log writer',
+        c: 'The lock manager',
+        e: 'The query parser',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Lock Manager'],
+        explanation: 'On multicore hardware the centralised lock manager was the first contended component in the engine, with the effect especially severe for short transactions that access few records. Passing hot locks directly between transactions, or assigning work to threads by the data it touches rather than by transaction, raised throughput by up to 4.8 times in prototypes. Engine internals, and the reason lock managers were redesigned.'
+    },
+    {
+        setup: 'A schema change waits for a long-running query to finish before it can take its lock.',
+        question: 'How long can data be inaccessible?',
+        a: 'A few milliseconds',
+        b: 'A few seconds',
+        c: 'Minutes to hours',
+        e: 'Never at all',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Locking'],
+        explanation: 'Schema changes in relational engines have traditionally required synchronisation with concurrent reads and writes, and in the presence of long-running queries that synchronisation can leave data inaccessible for minutes or even hours. Multi-versioning the schema metadata, so queries in flight keep using the earlier version until they commit, removed the synchronisation in one cloud engine without a performance overhead.'
+    },
+    {
+        setup: 'A migration built the schema with a complex sequence of DDL statements, and every statement succeeded.',
+        question: 'What did equivalent-schema testing expose in engines?',
+        a: 'Nothing',
+        b: 'Slow DDL only',
+        c: 'Wrong query results',
+        e: 'Only syntax errors',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Engine Bugs'],
+        explanation: 'Building the same schema two ways, once through a complex DDL sequence and once through simple CREATE statements, and then running the same queries on both, exposed 34 schema-related logic bugs across six widely used relational engines, 29 previously unknown. The bugs made queries return wrong results or statements leave wrong states. A migration that ran clean is not proof the engine holds the schema you think it does.'
+    },
+    {
+        setup: 'Every structural schema change forces your team to rewrite the queries that named the old tables.',
+        question: 'What cut those modifications in one project?',
+        a: 'Faster reviews',
+        b: 'More tests',
+        c: 'Schema-resolved queries',
+        e: 'Longer freezes',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Query Stability'],
+        explanation: 'Queries written without a FROM clause, with a framework resolving the attributes against the current schema and generating the joins at runtime, significantly reduced the modifications a structural schema change required in one popular open-source project with many such changes. Supervised and hybrid configurations succeeded more than 95 percent of the time with minor overhead.'
+    },
+    {
+        setup: 'Your hybrid workload mixes short updates with long analytical queries on a multi-version engine.',
+        question: 'What often became the performance bottleneck?',
+        a: 'Query parsing',
+        b: 'Index lookups',
+        c: 'Version reclamation',
+        e: 'Log writes',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Garbage Collection'],
+        explanation: 'In hybrid transactional and analytical workloads, the reclamation of old row versions often became the bottleneck: in the presence of long-running queries, state-of-the-art garbage collectors were too coarse-grained, the number of versions grew quickly and slowed the whole system, and background cleaning left it vulnerable to workload spikes. Pruning obsolete versions eagerly inside transaction processing fixed it.'
+    },
 ];
 
 export default databaseEngineerQuestions;

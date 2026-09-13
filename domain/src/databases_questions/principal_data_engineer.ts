@@ -109,6 +109,204 @@ const principalDataEngineerQuestions = [
         tags: ['Indexes & Query Plans', 'Caching'],
         explanation: 'On SQL Server, adaptive joins and bitmap filtering reduced the latency cost of a bad plan, so how sensitive plan quality is to cardinality error depends on what the execution engine can recover at runtime. The estimates are no better; the damage a wrong one does is smaller. An engine without those techniques pays the full price of the same error.'
     },
+    {
+        setup: 'You analyse 160,000 query snapshots from 2,300 SQL learners over nine years for semantic mistakes.',
+        question: 'Which kind of mistake was the majority?',
+        a: 'Additions',
+        b: 'Substitutions',
+        c: 'Omissions',
+        e: 'Mistypings',
+        mmr: 400,
+        tags: ['Queries & SQL', 'SQL Errors'],
+        explanation: 'The majority of semantic mistakes were omissions, and most of those happened in queries that required a JOIN, a subquery or a GROUP BY. The population is students, and the study concludes that choosing the right type of query for the problem has to be taught explicitly. A reviewer of production SQL can use the same map: what is missing matters more than what is wrong.'
+    },
+    {
+        setup: 'You review 8,000 SQL attempts and find deeply nested subqueries and brackets where a simple join would do.',
+        question: 'What did the analysis call this pattern?',
+        a: 'Good practice',
+        b: 'Engine limitation',
+        c: 'Self-inflicted complexity',
+        e: 'Teaching artefact',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Query Complexity'],
+        explanation: 'Analysing intermediate and final attempts at six exercises from four perspectives, correctness, execution order, edit distance and intricacy, found writers hindering their own problem solving by writing overly elaborate queries with unnecessary elements, overusing brackets and nesting, and building incrementally on top of persistent errors. The complexity was self-inflicted, and it is a reviewable habit.'
+    },
+    {
+        setup: 'A query with a semantic error runs to completion, and the engine says nothing about it.',
+        question: 'What did several engines turn out to detect?',
+        a: 'Nothing semantic whatsoever',
+        b: 'Only the syntax',
+        c: 'The error, silently',
+        e: 'The fix itself',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Semantic Errors'],
+        explanation: 'Several popular engines detect semantic errors and complications in a query while planning it, and yet often do not inform the user, because syntax errors and execution plans live in different parts of the system. Breaking that separation, so the planner\'s findings reach the writer, is decades-old technology used in a new place. A query that ran is not a query that was checked.'
+    },
+    {
+        setup: 'You are choosing where a year of optimiser research budget goes: estimation, cost modelling or plan search.',
+        question: 'Where did the evidence put the money?',
+        a: 'Cost modelling',
+        b: 'Plan search',
+        c: 'Cardinality estimation',
+        e: 'Equally split',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'The Join Order Benchmark disentangled the three classic components and found cardinality estimation errors widespread and often the dominant cause of poor plans, with cost models and enumeration mattering comparatively less. A decade on, a retrospective records that the result refocused the research community on estimation, and a million-execution study across four engines found the same suboptimality causes.'
+    },
+    {
+        setup: 'Your estimator samples tables and gets single-table selectivity right. A teammate declares estimation solved.',
+        question: 'What stays unsolved in industrial systems?',
+        a: 'Single-table filters',
+        b: 'Sort estimation',
+        c: 'Join-crossing correlations',
+        e: 'Aggregate counts',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Cardinality estimation with table samples solves the problem for single-table queries, and there are still no techniques in industrial systems that deal accurately with predicates that correlate across a join. Every industrial estimator compared produced large errors there. Real data is riddled with such correlations, which is why the benchmark used a real dataset instead of a synthetic uniform one.'
+    },
+    {
+        setup: 'Your team optimises a learned estimator for average accuracy, and query runtimes get worse.',
+        question: 'What did the estimation benchmark conclude?',
+        a: 'Accuracy is enough',
+        b: 'Runtime is noise',
+        c: 'Accuracy misleads',
+        e: 'Models overfit',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'The widely used accuracy metric cannot distinguish the importance of different sub-plan queries during optimisation, so it does not reflect the plan the optimiser actually produces. A model trained to optimise plan cost directly improved plan costs and runtimes despite having worse estimation accuracy, and generalised better to unseen query templates. Optimise for the plan, not the number.'
+    },
+    {
+        setup: 'You design a planner for a workload whose statistics are always slightly stale.',
+        question: 'Which selection rule gave measured speedups?',
+        a: 'Lowest estimated cost',
+        b: 'Fewest joins',
+        c: 'Highest robustness',
+        e: 'Most recent plan',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Robust Plans'],
+        explanation: 'Three metrics for how robust a plan\'s cost is to cardinality estimation errors, combined with estimated cost in the selection strategy, gave up to a 3.49 times speedup over conventional lowest-cost selection on real-world and synthetic benchmarks. Since estimation errors are an evident and unaddressed problem in plan selection, a plan that survives them beats one that was optimal only on paper.'
+    },
+    {
+        setup: 'A tool infers integrity constraints from application code and checks eight deployed schemas, one serving millions of users.',
+        question: 'How many missing constraints did it find?',
+        a: 'None at all',
+        b: 'About a dozen',
+        c: 'Over two hundred',
+        e: 'Many thousands',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Missing Constraints'],
+        explanation: 'By exploiting the observation that source-code patterns imply data integrity constraints, the tool identified 210 previously unknown missing constraints across eight widely deployed applications, with 75 of the 92 reported confirmed by developers, at 78 percent precision and 79 percent recall. The applications had missed constraints whose absence had already crashed order pages and corrupted inventory.'
+    },
+    {
+        setup: 'A teammate proposes normalising a warehouse schema all the way from second to fourth normal form for consistency.',
+        question: 'What did that last step buy in measurement?',
+        a: 'Throughput',
+        b: 'Disk',
+        c: 'Little',
+        e: 'Energy',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'On the IMDb dataset in PostgreSQL, the step from first to second normal form carried almost the whole gain: ten percent less disk, four times the throughput and 74 percent less energy per transaction. Going further to fourth normal form gained little in throughput or energy while increasing storage by about seven percent and query complexity throughout. One case, and a clear shape.'
+    },
+    {
+        setup: 'Your team is designing tests for schema constraints and wants each generated INSERT to be easy to judge.',
+        question: 'What made test outcomes hardest to predict?',
+        a: 'Long garbage strings',
+        b: 'Negative numeric values',
+        c: 'NULL with constraints',
+        e: 'Default column values',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'NULL'],
+        explanation: 'In a human study of automatically generated schema tests, default values for elements not under test helped participants find the important values, while negative numbers and garbage strings hindered them. The far-reaching finding was that humans found outcomes very difficult to predict when NULL was combined with foreign keys and CHECK constraints. Practitioners surveyed separately report the same trouble with nulls in production.'
+    },
+    {
+        setup: 'You choose an isolation level for a new main-memory engine and assume serializability must cost dearly over snapshots.',
+        question: 'What did a modern MVCC design measure?',
+        a: 'Double the cost',
+        b: 'Tenfold cost',
+        c: 'Very little cost',
+        e: 'No serializability',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Serializability'],
+        explanation: 'A multi-version implementation for main-memory engines, storing versions as before-image deltas and validating serializability with an adaptation of precision locking, showed very little overhead compared with serial execution even while maintaining full serializability. The authors conclude there is little need to prefer snapshot isolation over serializability any longer. On disk, PostgreSQL measured the same direction.'
+    },
+    {
+        setup: 'A single long analytical query runs against your disk-resident MVCC engine while OLTP traffic continues.',
+        question: 'What happened to transactional throughput in measurement?',
+        a: 'Unchanged',
+        b: 'Slightly reduced',
+        c: 'Collapsed',
+        e: 'Improved',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Long Transactions'],
+        explanation: 'MVCC-based snapshot isolation promises that reads proceed without interfering with writes, and yet in existing out-of-memory implementations a single long-running query was shown experimentally to collapse transactional throughput, because it pins versions and stalls garbage collection. A commit protocol with fine-grained reclamation, a graveyard index for deleted tuples and adaptive version storage restored robustness.'
+    },
+    {
+        setup: 'Your e-commerce platform runs transactions at the engine default and exposes its checkout through a public API.',
+        question: 'What did adversarial testing of twelve such applications verify?',
+        a: 'No exploitable anomalies',
+        b: 'Theoretical risks only',
+        c: 'Twenty-two live attacks',
+        e: 'Slow checkouts',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Attacks'],
+        explanation: 'Concurrency-related vulnerabilities in database-backed applications can be exploited programmatically through their APIs. Applied to twelve popular self-hosted e-commerce applications in four languages, deployed on over two million websites, the analysis identified and verified 22 critical attacks that corrupt inventory, over-spend gift cards and steal stock. One such attack in the wild bankrupted a Bitcoin exchange.'
+    },
+    {
+        setup: 'Your team fixes concurrency bugs in a database application by adding locks and retries in the application code.',
+        question: 'How did 93 such real fixes turn out?',
+        a: 'Simple and correct',
+        b: 'Wholly unnecessary',
+        c: 'Complicated, often wrong',
+        e: 'Provided by engines',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Bugs'],
+        explanation: 'A study of 93 real-world concurrency bugs in database applications running under weaker isolation found that developers prefer to prevent such bugs rather than live with them, and that database systems give insufficient support for doing so, so developers fix them with ad hoc solutions that are often complicated and not fully correct. Which level a workload needs is a separate question; this is about the fixes.'
+    },
+    {
+        setup: 'A teammate assumes schema evolution tracks code evolution: whenever the code churns, the schema churns.',
+        question: 'How many of 195 projects co-evolved in sync?',
+        a: 'Nearly all of them',
+        b: 'About half of them',
+        c: 'A small number',
+        e: 'None of them',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across 195 open-source projects with schema histories, all kinds of co-evolution behaviours appeared and only a small number of projects evolved schema and code in sync, even allowing a bounded lag. Most schemata advanced early relative to the code and to time, and after a five-year threshold they gravitated to lower rates of change. Schema change is front-loaded, not continuous.'
+    },
+    {
+        setup: 'You plan tooling for a public database whose schema has changed more than 170 times since it began.',
+        question: 'Why does schema evolution stay error-prone there?',
+        a: 'Too few changes',
+        b: 'Bad hardware',
+        c: 'Missing tools',
+        e: 'Small teams',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Tooling'],
+        explanation: 'Wikipedia\'s schema went through more than 170 versions, and schema evolution stayed an error-prone and time-consuming undertaking because the administrator lacked methods and tools to predict the effects of a change, rewrite queries and applications for the new schema, and migrate the data. A workbench built for that testbed later collected fifteen evolution histories holding almost 2,000 schema changes.'
+    },
+    {
+        setup: 'A distributed store\'s write-ahead log and hinted handoff exist to recover from node crashes.',
+        question: 'What did a study of 103 crash-recovery bugs find?',
+        a: 'Recovery is solid',
+        b: 'Client-side bugs',
+        c: 'Recovery itself fails',
+        e: 'Only network bugs',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Crash Recovery'],
+        explanation: 'The most comprehensive study of crash-recovery bugs, 103 of them from ZooKeeper, Hadoop MapReduce, Cassandra and HBase, found faults in the crash-recovery mechanisms and their implementations themselves, with severe consequences. The setting is distributed stores rather than a single engine, and the mechanism transfers: the code that runs after a crash is the least exercised code in the system.'
+    },
+    {
+        setup: 'An enterprise Oracle installation runs an enterprise-grade configuration set by experienced administrators.',
+        question: 'How much did learned tuning improve it?',
+        a: 'Nothing',
+        b: 'Five percent',
+        c: 'Forty-five percent',
+        e: 'Three hundred percent',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Three machine-learning tuning algorithms, run through one tuning service against an enterprise database application with a real workload trace, generated configurations that improved performance by 45 percent over the enterprise-grade configuration. The same evaluation found that earlier results on synthetic workloads had overstated the tuning opportunity, and it identified deployment and measurement issues previous research had overlooked.'
+    },
 ];
 
 export default principalDataEngineerQuestions;

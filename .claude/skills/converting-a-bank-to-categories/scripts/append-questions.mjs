@@ -4,8 +4,9 @@
 //
 //   node append-questions.mjs <bank-dir> <ledger.md> <batch.json> [--apply]
 //
-// batch.json is an array of { file, claim, role?, question }, where `file` is
-// the tier file name, `claim` the ledger id it keys, `role` defaults to `key`,
+// batch.json is an array of { file, claim, distractor?, question }, where `file`
+// is the tier file name, `claim` the ledger id it keys, `distractor` an optional
+// folklore id one wrong answer encodes,
 // and `question` is a RawQuestion object (setup?, question, a, b, c, e, mmr,
 // tags, explanation?). Every stem is checked against every bank under
 // domain/src before anything is written, and one collision refuses the whole
@@ -106,9 +107,10 @@ function main(argv) {
         src = `${src.slice(0, close)}${nl}${rendered}${src.slice(close)}`;
         for (const entry of entries) {
             index += 1;
-            const ref = `${basename(file)}#${index}:${entry.role ?? 'key'}`;
+            const ref = `${basename(file)}#${index}:key`;
             ledger = addReference(ledger, entry.claim, ref);
-            report.push(`${ref} -> ${entry.claim}`);
+            if (entry.distractor) ledger = addReference(ledger, entry.distractor, `${basename(file)}#${index}:distractor`);
+            report.push(`${ref} -> ${entry.claim}${entry.distractor ? ` (distractor ${entry.distractor})` : ''}`);
         }
         if (apply) writeFileSync(path, src);
     }

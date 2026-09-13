@@ -109,6 +109,204 @@ const backendEngineerQuestions = [
         tags: ['Schema Design & Constraints', 'Denormalisation'],
         explanation: 'On PostgreSQL 15 under TPC-H queries, full denormalisation degraded read performance by two to three times, because wider rows cut page density and multiplied block reads by six to eight times, and the wide table no longer fit the buffer pool. Composite indexes on the normalised schema matched or beat both. Denormalising is a trade against the update problem and, measured here, against read speed too.'
     },
+    {
+        setup: 'You fix 64 ORM performance issues in twelve real applications, most with fewer than five lines each.',
+        question: 'What median speedup did that produce?',
+        a: 'Five percent',
+        b: 'Twenty percent',
+        c: 'Two times',
+        e: 'Fifty times',
+        mmr: 200,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Nine ORM performance anti-patterns accounted for more than 200 issues across twelve real applications. Fixing 64 of them gave a median speedup of two times, with a maximum of 39 times, and most fixes changed fewer than five lines. The pattern is that ORM code hides the query it generates, so the fix is small once someone looks at the SQL.'
+    },
+    {
+        setup: 'A survey asks database practitioners how they feel about tuning the queries their ORM generates.',
+        question: 'What did most of them report?',
+        a: 'Confidence',
+        b: 'Neutrality',
+        c: 'Distrust',
+        e: 'Indifference',
+        mmr: 200,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Practitioners surveyed reported difficulty tuning ORM tools and distrust of their effectiveness, and an experimental comparison validated the concern: ORM-generated queries performed worse than hand-written SQL on a benchmark and hurt the scalability of the ORM-led approach. The distrust is earned, and the remedy is reading the generated SQL rather than abandoning the ORM.'
+    },
+    {
+        setup: 'You classify 423 database-access bugs from seven large Java applications by root cause.',
+        question: 'Which category dominated with plain JDBC?',
+        a: 'Configuration files',
+        b: 'Schema design',
+        c: 'SQL queries',
+        e: 'Result handling',
+        mmr: 200,
+        tags: ['Queries & SQL', 'Database Access Bugs'],
+        explanation: 'SQL query, schema and API bugs covered 84 percent of the 423 database-access bugs studied. With JDBC, SQL query bugs dominated at 54 percent; with Hibernate, API misuse dominated at 39 percent. The access layer decides which mistakes a team makes, so the review checklist for a JDBC codebase is not the one for a Hibernate codebase.'
+    },
+    {
+        setup: 'Your optimiser\'s estimates are known to be bad, so a teammate proposes a cheap greedy join enumerator.',
+        question: 'What did exhaustive enumeration still deliver?',
+        a: 'Nothing extra',
+        b: 'Slower queries',
+        c: 'Better performance',
+        e: 'Exact estimates',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Plan Enumeration'],
+        explanation: 'On the Join Order Benchmark, exhaustive dynamic-programming enumeration improved query performance over heuristic enumeration even though the cardinality estimates feeding it were routinely wrong. Enumeration and estimation are separate components, and a better search of the plan space helps despite a bad map of it. The heuristic saves planning time and pays for it at execution.'
+    },
+    {
+        setup: 'You compare eight index-selection algorithms on analytical benchmarks with thousands of candidate columns.',
+        question: 'Which algorithm dominated the others?',
+        a: 'The heuristic',
+        b: 'The optimal solver',
+        c: 'None of them',
+        e: 'The newest',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Index Selection'],
+        explanation: 'Eight index-selection algorithms, from metadata heuristics through multi-step algorithms to approaches that yield optimal results, were compared on the Join Order, TPC-H and TPC-DS benchmarks. They differed widely in solution quality and runtime, and none dominated across all three. The right choice depends on the workload and on how much time the selection may take.'
+    },
+    {
+        setup: 'Your engine keeps adding operators and features. A teammate says more options can only give the planner better plans.',
+        question: 'What correlated with more suboptimal plans?',
+        a: 'Fewer operators',
+        b: 'Larger tables',
+        c: 'More operators',
+        e: 'Older hardware',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'Across four engines, thousands of queries and over a million executions, the prevalence of empirically suboptimal plans, ones a faster plan existed for, correlated positively with the number of operators the engine supports. The relationship is correlational and modelled structurally rather than tested by adding operators, and it suggests an upper bound on operators a planner can handle well.'
+    },
+    {
+        setup: 'Your schema has a few hub tables with many foreign keys and many isolated tables with none.',
+        question: 'Which tables change most over time?',
+        a: 'The isolated ones',
+        b: 'Neither group',
+        c: 'The hub tables',
+        e: 'The newest ones',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Modelling schema histories as graphs, tables not involved in any foreign key tend to see few or no updates over their lives, and the tables with many foreign keys are born early and are the ones that undergo medium or high update activity. The relationship is correlational; the practical reading is that the constrained core of a schema is where change concentrates.'
+    },
+    {
+        setup: 'A teammate wants to drop the foreign keys because they believe each one slows every query.',
+        question: 'What did measuring raw SQL find?',
+        a: 'Large slowdown',
+        b: 'Large speedup',
+        c: 'No measurable difference',
+        e: 'Slower inserts only',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'With one-to-one, one-to-many and many-to-many relationships tested both with and without foreign key constraints, the presence or absence of the constraints had a negligible influence on raw SQL query performance, within experimental variance. The single study is thin, but it measures the belief directly and finds nothing. The performance problems in the same study came from the ORM\'s N+1 pattern.'
+    },
+    {
+        setup: 'Your team moves to a schema-free document store because there will be no schema to maintain.',
+        question: 'What did a study of ten such projects find?',
+        a: 'No schema',
+        b: 'A trivial schema',
+        c: 'An implicit schema',
+        e: 'A frozen schema',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Implicit Schema'],
+        explanation: 'Given the source code of ten real applications using object-NoSQL mappers, the researchers extracted the implicit database schema each carried, measured its size, checked whether it was denormalised as recommended, and traced its evolution through the project history. The schema exists in the code instead of the database, and it evolves there without the engine\'s help.'
+    },
+    {
+        setup: 'You scale an in-memory database to many cores and throughput stops rising well before the core count does.',
+        question: 'What did the MVCC evaluation identify?',
+        a: 'Disk limits',
+        b: 'Network limits',
+        c: 'Synchronisation overhead',
+        e: 'Memory limits',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'MVCC'],
+        explanation: 'Scaling multi-version concurrency control on a multi-core in-memory engine is not automatic: with many threads, the synchronisation overhead can outweigh the benefit of multi-versioning. An evaluation of the four key design decisions found version storage, garbage collection and index management each becoming the bottleneck under different workloads. The setting is main memory; disk engines hit other walls first.'
+    },
+    {
+        setup: 'Your workload has short transactions and low contention. A teammate insists multi-versioning is always the safer choice.',
+        question: 'Where did single-version locking measure well?',
+        a: 'Under hotspots',
+        b: 'With long transactions',
+        c: 'Exactly here',
+        e: 'Nowhere',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'Locking'],
+        explanation: 'Single-version locking performed well when transactions were short and contention was low, and degraded under hotspots and long-running transactions, where the multi-version schemes were much less sensitive. Multi-versioning carries higher overhead in exchange for that robustness. The measurement was on main-memory prototypes, and the qualitative trade-off is the one engines still make.'
+    },
+    {
+        setup: 'You search 4,222 open-source PHP applications for transactions and for changes to the isolation level.',
+        question: 'How many isolation adjustments appeared per transaction?',
+        a: 'About one each',
+        b: 'Several each',
+        c: 'One in seven',
+        e: 'None at all',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'The search found 2,789 transactions and only 418 indicators of an isolation adjustment, so most transactions run at whatever the engine\'s default is. The default configuration of common engines exposes transactions to anomalies that undo the protection developers expect from them. The count is a source-code indicator search, reported as a poster, and it measures practice rather than outcomes.'
+    },
+    {
+        setup: 'Before a schema change, you want to know every place in a 120,000-line application it will break.',
+        question: 'What did static impact analysis achieve?',
+        a: 'Many misses',
+        b: 'Hours of runtime',
+        c: 'No misses',
+        e: 'Only stored procedures',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Dataflow analysis that extracts every database interaction a program may make predicted the effects of schema changes across 62 versions of a commercial content management system, with up to 101 tables and 568 stored procedures, with no false negatives and a low level of false positives. It ran in under two minutes on a desktop, but only after program slicing, and only with context-sensitive analysis.'
+    },
+    {
+        setup: 'After a column is renamed, developers update the Rails code that referenced it by hand.',
+        question: 'What did a study of that task find?',
+        a: 'Quick',
+        b: 'Unneeded',
+        c: 'Error-prone',
+        e: 'Automatic',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Refactoring'],
+        explanation: 'Updating application code to match a changed data schema was found to be error-prone and time-consuming for developers, in a prior study and in the authors\' own investigation. A static analysis and transformation tool automated the schema-related refactoring and the consistency check for both Rails and Django applications. Consistent with earlier work on Java, the manual version is where the bugs come from.'
+    },
+    {
+        setup: 'Your engine\'s crash-recovery protocol was tested on ext4. You deploy it on a different file system.',
+        question: 'What did a study of six file systems find?',
+        a: 'Identical guarantees',
+        b: 'Stronger guarantees',
+        c: 'Varying guarantees',
+        e: 'No guarantees',
+        mmr: 200,
+        tags: ['Storage & Durability', 'File Systems'],
+        explanation: 'The correctness of an application\'s crash-consistency protocol depends on persistence properties, such as ordering and atomicity of writes, and those properties varied widely across six popular Linux file systems. Analysing eleven widely used systems against them found sixty crash vulnerabilities between them. A protocol that is safe on one file system can be unsafe on the next.'
+    },
+    {
+        setup: 'A power failure happens during a file-system call inside the engine\'s commit path.',
+        question: 'How did durability bugs from that mostly show up?',
+        a: 'As clear errors',
+        b: 'As slow commits',
+        c: 'As data loss',
+        e: 'As log growth',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Durability Bugs'],
+        explanation: 'A study of 43 durability bugs in four widely used engines found them manifesting as data loss, data inconsistency, log corruption and unavailability, and typically triggered when a fault landed during a file-system or kernel-level call. A tester built on those findings found 48 previously unknown durability bugs in eight engines, eight of them serious enough for CVE identifiers.'
+    },
+    {
+        setup: 'You inject lost writes and torn writes under PostgreSQL, etcd, Redis and LevelDB with a fault-injection file system.',
+        question: 'What did the injection reproduce?',
+        a: 'Nothing',
+        b: 'Only slowdowns',
+        c: 'Known bugs',
+        e: 'Only crashes',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Fault Injection'],
+        explanation: 'Simulating the persistence properties of POSIX file systems and injecting lost and torn writes reproduced five known data-loss bug reports that had needed manual and complex steps, helped explain seven ambiguous bugs users had reported, and found eight new bugs leading to data loss, corruption and unavailability across seven systems. The faults are ones real storage produces.'
+    },
+    {
+        setup: 'You copy the thread-pool and connection-pool sizes from a well-tuned staging server to slightly different production hardware.',
+        question: 'What happens to those sizes?',
+        a: 'They transfer',
+        b: 'They improve',
+        c: 'They misallocate',
+        e: 'They self-correct',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Connections'],
+        explanation: 'On an n-tier benchmark in the cloud, soft resource allocation such as thread and connection pool sizes had a significant effect at high utilisation, and the same allocation that was right on one hardware configuration became an under- or over-allocation on a slightly different one, with a significant performance drop. Pool sizes are tuned to a machine, not to an application.'
+    },
 ];
 
 export default backendEngineerQuestions;

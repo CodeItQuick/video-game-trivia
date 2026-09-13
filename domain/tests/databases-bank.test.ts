@@ -63,8 +63,9 @@ describe('the floor under each databases category', () => {
     // Ratcheted by each step of E22 to what that step achieved, so the depth
     // bought cannot be quietly spent later. QUIZ-268 filed it at 3, which was
     // the whole of Schema Change & Migrations after the retag. QUIZ-272 raised
-    // it to 5 by rewriting all forty questions in place.
-    const QUESTIONS_PER_CATEGORY = 5;
+    // it to 5 by rewriting all forty questions in place, and QUIZ-276 to 17
+    // with round 1.
+    const QUESTIONS_PER_CATEGORY = 17;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;
@@ -77,8 +78,24 @@ describe('the floor under each databases category', () => {
         expect(short).toEqual([]);
     });
 
-    // The no-empty-cell guard is false after the retag (four of 24 cells) and
-    // ships inside QUIZ-276, in the same diff as the questions that make it pass.
+    it('places every category in all four tiers', () => {
+        // A category missing a tier is a difficulty band wearing a subject's
+        // name. `poolToDrawFrom` skips an empty tier rather than failing, and a
+        // role-track sitting draws uniformly across the stocked ones, so
+        // drafting such a category quietly changes which rungs the player is
+        // rated on. CONTEXT.md forbids exactly that.
+        //
+        // QUIZ-268 deliberately left this out and QUIZ-276 adds it here, in the
+        // same diff as the questions that make it pass. Four of 24 cells were
+        // empty after the retag and three after QUIZ-272.
+        const missing = DATABASES_CATEGORIES.flatMap(category =>
+            Object.entries(tiersByName)
+                .filter(([, questions]) => countIn(questions, category) === 0)
+                .map(([tier]) => `${category} is missing from ${tier}`),
+        );
+
+        expect(missing).toEqual([]);
+    });
 });
 
 describe('the balance between the four databases tiers', () => {

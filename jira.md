@@ -13853,8 +13853,35 @@ introduced. It expects to touch few questions or none.
 ---
 
 ### QUIZ-276 · Grow the databases bank, round 1 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-265, QUIZ-269, QUIZ-272
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 17. Domain 406 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 5 | 5 | 5 | 5 | 20 |
+| Indexes & Query Plans | 4 | 5 | 5 | 5 | 19 |
+| Schema Design & Constraints | 5 | 5 | 5 | 4 | 19 |
+| Transactions & Concurrency Control | 4 | 5 | 5 | 5 | 19 |
+| Schema Change & Migrations | 5 | 4 | 4 | 4 | 17 |
+| Storage & Durability | 5 | 4 | 4 | 5 | 18 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past ten,
+so QUIZ-277 can run. 112 questions key 105 distinct claims, so no claim is
+near the ceiling; `claim-usage.mjs` reports zero spent in every line.
+
+**QUIZ-265's scripts ran the round.** The append refused the batch once, on
+"What did a study of six engines find?", which QUIZ-272 had already used in
+`database_engineer.ts`. Sixteen answers were flagged for length on the first
+draft, all keys of one or three words against two-word distractors, and the
+levelling script rewrote 48 wrong answers from index 11 up without touching a
+key. The entry-level comparison against `HEAD` reads **72 added, 0 changed, 0
+removed**. Friction 0 of 112.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14267,7 +14294,7 @@ gate.
 | QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | No        |

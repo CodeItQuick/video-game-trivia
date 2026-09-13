@@ -109,6 +109,204 @@ const applicationDeveloperQuestions = [
         tags: ['Schema Design & Constraints', 'Foreign Keys'],
         explanation: 'Across 221,171 schemas mined from SQL files on GitHub, 1.7 million tables carried about 700 thousand foreign key relationships, so most tables declare none. Schema histories of open-source projects show the same scarcity, and two projects removed their foreign keys entirely. A foreign key is what makes the database reject a reference to a row that does not exist, and most schemas leave that job to the application.'
     },
+    {
+        setup: 'PostgreSQL rejects your query with a terse syntax error and you cannot see what is wrong.',
+        question: 'What did redesigned error messages measurably change?',
+        a: 'Nothing at all',
+        b: 'Only tone',
+        c: 'Fixing speed',
+        e: 'Query correctness',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Error Messages'],
+        explanation: 'Against PostgreSQL\'s own messages, enhanced SQL error messages let writers fix errors faster and left them more confident they had found the fault. A separate study of 128 messages across eight engines found that the usual qualities of a good error message do not by themselves predict whether a SQL syntax error gets fixed, so the redesign has to be specific to SQL.'
+    },
+    {
+        setup: 'Your query planner\'s row estimate for a filter is off by a factor of ten.',
+        question: 'How much worse can the chosen plan be?',
+        a: 'Ten times worse',
+        b: 'Twice as bad',
+        c: 'Ten thousand times',
+        e: 'No worse at all',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Estimation Error'],
+        explanation: 'A proven bound says that if the size estimate is wrong by a factor q, the plan the optimiser picks can cost up to q to the fourth power more than the best plan. A factor of ten in the estimate is therefore a ceiling of ten thousand on the plan cost. Most plans do not hit the ceiling, but the bound explains why a modest misestimate can produce a catastrophic plan.'
+    },
+    {
+        setup: 'A vendor pitches a machine-learned cardinality estimator that is far more accurate than histograms.',
+        question: 'What happens under frequent data updates?',
+        a: 'Accuracy holds',
+        b: 'Speed improves',
+        c: 'Errors grow',
+        e: 'Memory shrinks',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Learned Estimation'],
+        explanation: 'Learned estimators are more accurate than histograms and sampling on static data, but a comparison of five learned methods against eight traditional ones found they cannot keep up with fast data updates and return large errors as the data drifts. Their errors also become unpredictable when correlation, skew or domain size changes, which is harder to live with than a histogram\'s known weaknesses.'
+    },
+    {
+        setup: 'A teammate wants to replace the B-tree index on disk with a learned index from a recent paper.',
+        question: 'What did comparisons on disk find?',
+        a: 'Learned always wins',
+        b: 'Learned always loses',
+        c: 'B-tree holds up',
+        e: 'Both are equal',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Learned Indexes'],
+        explanation: 'Four state-of-the-art updatable learned indexes were implemented on disk and compared with the B+-tree across workload types and datasets. The B+-tree performed well across the range, and a learned index beat it only on a specific workload, such as write-only or lookup-only. On disk the tree\'s page layout is what matters, and the learned structures had not solved that yet.'
+    },
+    {
+        setup: 'You read the schemas of ten large open-source database applications for referential integrity constraints and stored procedures.',
+        question: 'How often were they used?',
+        a: 'Always',
+        b: 'Often',
+        c: 'Rarely',
+        e: 'Sometimes',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Referential Integrity'],
+        explanation: 'Across ten popular open-source database applications and 160,000 revisions, referential integrity constraints and stored procedures were rarely used. The finding recurs in six schema histories, where foreign keys were scarce and did not grow with the tables. The application code is left to keep references valid, which it does until the day two requests race.'
+    },
+    {
+        setup: 'A teammate says classical normalisation theory tells you exactly how to design any SQL table.',
+        question: 'What does the theory assume that SQL breaks?',
+        a: 'Small tables',
+        b: 'Fixed types',
+        c: 'No nulls',
+        e: 'One user',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'Relational normalisation was worked out for idealised instances with no duplicate rows and no null markers. Real SQL data has both, and the classical framework does not extend to it: there are SQL schemas that cannot be brought into Boyce-Codd normal form at all. A normal form for SQL needs a different class of functional dependency, and one has been established.'
+    },
+    {
+        setup: 'A teammate says a mature engine\'s transactions are correct by definition, so a wrong final state must be your bug.',
+        question: 'What did 140 transaction bugs across six engines show?',
+        a: 'No engine bugs',
+        b: 'One rare bug',
+        c: 'Many engine bugs',
+        e: 'Only crashes',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Engine Bugs'],
+        explanation: 'A study of 140 transaction bugs across MySQL, PostgreSQL, SQLite, MariaDB, CockroachDB and TiDB found faulty transaction processing producing incorrect database states, not only crashes. A simple oracle that compares a concurrent schedule\'s final state with a serial one found 22 new violations in the latest versions of the same six engines. The engine is usually right, and it is not right by definition.'
+    },
+    {
+        setup: 'A teammate says keeping old row versions around must make every read slower than a single-version engine.',
+        question: 'What did the classic simulation study find?',
+        a: 'Reads slowed',
+        b: 'No difference',
+        c: 'Concurrency improved',
+        e: 'Writes blocked',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'MVCC'],
+        explanation: 'Multi-version algorithms improved achievable concurrency despite the extra disk accesses needed to read old versions, and the storage for those versions was not large under most circumstances. What decided whether the benefit survived was how efficiently versions were maintained: done badly, the cost of keeping old versions could outweigh the concurrency they bought. That result from 1986 is why every major engine of the last decade is multi-version.'
+    },
+    {
+        setup: 'A transaction touches twenty rows. A teammate proposes locking forty to be safe.',
+        question: 'How does data contention grow with lock requests?',
+        a: 'Not at all',
+        b: 'In direct proportion',
+        c: 'With the square',
+        e: 'Only logarithmically',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Lock Contention'],
+        explanation: 'An analytic model validated by simulation found data contention proportional to the square of the number of lock requests a transaction makes. Doubling the locks a transaction takes quadruples the contention it causes, so transactions minimise their lock requests. Blocking on conflicts also puts an upper bound on throughput that more hardware does not lift.'
+    },
+    {
+        setup: 'A teammate says once the schema is designed, it rarely changes for the life of the application.',
+        question: 'What did ten open-source applications show?',
+        a: 'Rare changes',
+        b: 'No changes',
+        c: 'Frequent changes',
+        e: 'Yearly changes',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across ten popular open-source database applications and 160,000 revisions, schemas evolved frequently through the application\'s life, with similar kinds of change across all ten. The changes were concentrated: eighty percent fell on twenty to thirty percent of the tables, while about forty percent of tables never changed. A migration is a routine event, not an exception.'
+    },
+    {
+        setup: 'Your team upgrades the database server version without touching the application that uses it.',
+        question: 'What can this separate evolution cause?',
+        a: 'Nothing visible',
+        b: 'Faster queries',
+        c: 'Data loss',
+        e: 'Smaller files',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Collateral Evolution'],
+        explanation: 'Evolving an application separately from its database, or from the storage format the engine uses, was measured to cause collateral effects: data loss, program failure and degraded performance. The study looked at schema changes in two applications and file-format changes across three engines, and found the two sides coping badly with each other\'s changes. A version upgrade is a change to one side.'
+    },
+    {
+        setup: 'Your application builds its SQL at runtime by concatenating strings and through an ORM.',
+        question: 'What does that do when the schema changes?',
+        a: 'Nothing much',
+        b: 'Speeds adaptation',
+        c: 'Hides breakage',
+        e: 'Blocks deployment',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Dynamic Queries'],
+        explanation: 'Queries built at runtime cannot be checked against the schema at compile time, so adapting the program to a schema change is harder and the inconsistencies that slip through cause failures in production. A tool that simulates a schema change and finds the affected code locations was evaluated on three real Java systems using JDBC, Hibernate and JPA for exactly this reason.'
+    },
+    {
+        setup: 'You watch an experienced architect carry out one complex evolution of a production PostgreSQL schema.',
+        question: 'Which task stayed unsolved by tooling?',
+        a: 'Writing the SQL',
+        b: 'Naming tables',
+        c: 'Impact analysis',
+        e: 'Adding indexes',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Recording an architect through one complex schema evolution surfaced six problems: analysing dependencies between database entities, evaluating the impact of a modification, replicating the evolution onto other instances, testing the database\'s functionality, a stale IDE model of the database, and no integrated tool for any of it. Writing the SQL was the easy part.'
+    },
+    {
+        setup: 'A teammate applies lessons from enterprise schema studies to the SQLite schema embedded in your desktop app.',
+        question: 'What did a study of embedded schemas find?',
+        a: 'Identical patterns',
+        b: 'No changes',
+        c: 'Different patterns',
+        e: 'Slower changes',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Embedded Databases'],
+        explanation: 'Extracting the embedded schemas of Firefox, Monotone, BiblioteQ and Vienna over eighteen cumulative years of history showed that change patterns and frequency in embedded databases differ from the enterprise-class schemas that earlier studies had examined. What holds for a large server schema is not automatically what holds for one shipped inside an application.'
+    },
+    {
+        setup: 'A teammate says a database is ACID, so a power cut cannot lose a committed write.',
+        question: 'What did power-fault testing of eight engines show?',
+        a: 'None failed',
+        b: 'One failed',
+        c: 'All failed',
+        e: 'Only writes slowed',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Power Faults'],
+        explanation: 'Eight widely used databases, from open-source key-value stores to commercial OLTP servers, were subjected to simulated power faults, and all eight exhibited erroneous behaviour that violated the ACID properties. For the commercial engines the testers could reproducibly induce data loss. The engines were a decade older than today\'s, but the lesson is that durability is an implementation, not a label.'
+    },
+    {
+        setup: 'Your team wants to reproduce a crash-consistency bug it has seen once in the file system under the database.',
+        question: 'How large a workload do most such bugs need?',
+        a: 'Thousands of operations',
+        b: 'A full day',
+        c: 'Three operations',
+        e: 'A restart only',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Crash Consistency'],
+        explanation: 'A study of crash-consistency bugs reported in Linux file systems over five years found that most reproduce with a workload of three or fewer file-system operations on a freshly created file system, and that all of them result from a crash after an fsync-related call. Small bounded workloads are therefore enough to find them, and tools built on that insight found ten new ones.'
+    },
+    {
+        setup: 'A teammate says a database is fast out of the box, so tuning the configuration is a waste of a week.',
+        question: 'How much did tuners gain over defaults?',
+        a: 'Under five percent',
+        b: 'About ten percent',
+        c: 'Around forty percent',
+        e: 'Ten times',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Automated tuners reached forty to forty-four percent over the default MySQL and PostgreSQL configurations on benchmark workloads, and thirty percent over the best prior tuner. Defaults are set for compatibility with small machines, not for the hardware they run on. The gains are benchmark figures, and the direction is the same on real workloads.'
+    },
+    {
+        setup: 'Your Java load-test harness reports tail latency for the database that seems too good.',
+        question: 'What did a benchmarking study find about that?',
+        a: 'Java is accurate',
+        b: 'Tails are irrelevant',
+        c: 'Java distorts tails',
+        e: 'Databases hide tails',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Benchmarks'],
+        explanation: 'Java-based benchmarking harnesses were shown to substantially distort tail-latency observations, and the usual focus on throughput hides the distortion because throughput is unaffected. A fraction of slow requests builds into delays users see, so a harness that cannot record the tail faithfully measures the wrong thing. The finding is a demonstration, not a survey, and the mechanism is the runtime\'s own pauses.'
+    },
 ];
 
 export default applicationDeveloperQuestions;
