@@ -13941,8 +13941,21 @@ stops offering it. It comes back when QUIZ-278 lands.
 ---
 
 ### QUIZ-278 · Grow the databases bank, round 2 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-276
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 112 to 184.** Every line holds 29 to 32, the floor is
+ratcheted to 29, and no claim is at the ceiling. Domain 406 and server 319
+passing. Entry comparison against `HEAD`: **72 added, 0 changed, 0 removed**.
+Friction 0 of 184.
+
+**Three stems collided on the first draft** ("What is the likely cause?",
+"What is the risk?", "What did the comparison show?"), all short
+interrogatives other banks already hold. Twenty-four answers were flagged for
+length and levelled from index 29 up. One reference was written inverted, a
+folklore row as the key and its correction as the distractor; the ledger
+validator caught it before the citations were generated, and it was swapped.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14307,7 +14320,7 @@ gate.
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | No        |

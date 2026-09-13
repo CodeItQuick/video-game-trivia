@@ -309,5 +309,203 @@ const principalDataEngineerQuestions = [
         tags: ['Storage & Durability', 'Configuration'],
         explanation: 'Three machine-learning tuning algorithms, run through one tuning service against an enterprise database application with a real workload trace, generated configurations that improved performance by 45 percent over the enterprise-grade configuration. The same evaluation found that earlier results on synthetic workloads had overstated the tuning opportunity, and it identified deployment and measurement issues previous research had overlooked.'
     },
+    {
+        setup: 'You are asked whether the company should mandate an ORM or hand-written SQL for all services.',
+        question: 'What did the benchmark comparison measure?',
+        a: 'ORM faster',
+        b: 'No difference',
+        c: 'Hand SQL faster',
+        e: 'ORM more correct',
+        mmr: 400,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'An experimental comparison of ORM-generated queries against hand-written SQL on a benchmark dataset found the ORM queries performing worse, to the detriment of scalability, and a practitioner survey found difficulty tuning ORM tools and distrust of them. The trade is productivity for performance. The mandate that survives measurement is reading the generated SQL, not banning the generator.'
+    },
+    {
+        setup: 'You run a smell detector over 150 data-intensive projects and compare SQL smells with ordinary code smells.',
+        question: 'How did the two kinds relate?',
+        a: 'Strongly co-occurring',
+        b: 'Identical',
+        c: 'Weakly co-occurring',
+        e: 'Mutually exclusive',
+        mmr: 400,
+        tags: ['Queries & SQL', 'SQL Code Smells'],
+        explanation: 'SQL code smells were prevalent, co-occurred only weakly with traditional code smells, were associated with bugs more weakly than traditional smells, and were introduced early and left unfixed. The practical consequence is that the usual smell tooling does not see them, so SQL smells need detecting and refactoring separately, with dedicated tools.'
+    },
+    {
+        setup: 'A teammate says adopting an ORM will keep the schema free of the smells hand-written SQL introduces.',
+        question: 'What did 2,925 systems show about ORM use?',
+        a: 'Immune',
+        b: 'Mostly immune',
+        c: 'Not immune',
+        e: 'Worse off',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Schema Smells'],
+        explanation: 'Across 357 industrial and 2,568 open-source systems, using an ORM framework did not immunise an application from database schema smells, and index abuse was the most frequent smell of all. Some smells, such as adjacency lists, were more common in industrial projects. The ORM moves the schema decisions into code without making them any better.'
+    },
+    {
+        setup: 'You run an in-memory analytical engine with high parallelism and no indexes, and consider a large estimation project.',
+        question: 'What did the comparison suggest about the payoff?',
+        a: 'Large',
+        b: 'Decisive',
+        c: 'Marginal',
+        e: 'Negative',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'Comparing optimisers with and without cardinality estimates on the Join Order Benchmark, estimates had marginal impact in non-indexed settings and less significance in highly parallel main-memory engines. Where indexes exist, inaccurate estimates can pick the wrong physical operator even with an optimal join order. One arXiv study; it says where the estimation budget buys the least.'
+    },
+    {
+        setup: 'You are sizing an index-management programme across an estate that has accumulated indexes for a decade.',
+        question: 'What potential did automatic indexing find in customer workloads?',
+        a: 'Nothing reclaimable',
+        b: 'A tenth reclaimable',
+        c: 'Sixty percent reclaimable',
+        e: 'All reclaimable',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Unused Indexes'],
+        explanation: 'Continuous automatic index management, creating beneficial indexes and dropping unused ones as the workload evolves, found a fifteen percent performance improvement and a sixty percent space reclamation potential on customer workloads. Regressions from new indexes were managed with plan management rather than by dropping the index. The potential is a measurement of what a decade of adding buys.'
+    },
+    {
+        setup: 'You design an index advisor for a workload with a high write ratio.',
+        question: 'What must it estimate that read-only advisors skip?',
+        a: 'Read benefit',
+        b: 'Storage only',
+        c: 'Maintenance cost',
+        e: 'Planner time',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Index Maintenance'],
+        explanation: 'Existing advisors focus on adding indexes that benefit reads, fail to consider that an existing index may be redundant or harmful, and cannot estimate index maintenance cost, which is affected by several utilisation factors and significantly affects index benefit for high-write-ratio workloads. An incremental system that estimates that cost and removes indexes outperformed them on real workloads.'
+    },
+    {
+        setup: 'A teammate proposes a project-wide policy that every relationship gets a foreign key, and asks what other projects do.',
+        question: 'What did six schema histories reveal?',
+        a: 'One culture',
+        b: 'Universal keys',
+        c: 'Different cultures',
+        e: 'No keys anywhere',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Six open-source schema histories showed different cultures for foreign keys, from treating them as indispensable and adding them in full sync with table growth, to treating them as an optional add-on that twice ended in their removal from the schema entirely. Foreign keys were scarce overall and did not grow with the tables. The policy is a choice of culture, and the evidence is that most projects chose against.'
+    },
+    {
+        setup: 'You are picking a key strategy for a table that will grow to a billion rows on disk.',
+        question: 'When did a random key measurably win?',
+        a: 'Always, everywhere',
+        b: 'Never, anywhere',
+        c: 'Beyond memory',
+        e: 'Small tables only',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'UUID Keys'],
+        explanation: 'Auto-increment keys insert faster and store smaller than random UUIDs in the measurements returned, with a small gap on PostgreSQL. Ordering a B+-tree table by a uniformly random attribute won on transactions per second only when the data did not fit in memory and the set of physical pages accessed could be limited. Two thin studies, and neither declares a universal winner.'
+    },
+    {
+        setup: 'Your data-quality programme is deciding how much theory on nulls to bring to practitioners.',
+        question: 'What did the practitioner survey say about that research?',
+        a: 'Useful',
+        b: 'Applied',
+        c: 'Misdirected',
+        e: 'Complete',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'NULL'],
+        explanation: 'A survey of everyday null usage among database users concluded that null values are ubiquitous and that SQL\'s features for them cause multiple problems of varying severity, and, second, that foundational research on nulls has been addressing problems of limited practical relevance. The theory-practice gap is the finding. Testers separately mispredict outcomes when NULL meets constraints.'
+    },
+    {
+        setup: 'You are choosing a concurrency control protocol from papers whose benchmark results contradict each other.',
+        question: 'What did the basis-factor study recommend?',
+        a: 'Trust the newest',
+        b: 'Trust the largest',
+        c: 'Check the implementation',
+        e: 'Trust the median',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Control'],
+        explanation: 'Implementation choices unrelated to the protocol, called basis factors, explained some of the reported performance differences between optimistic and multi-version control; with sensible choices optimistic control did not collapse under high-contention TPC-C, and two known optimisations gave both protocols near fivefold gains. Compare implementations before comparing protocols, and mixing them is inappropriate for deep analysis.'
+    },
+    {
+        setup: 'You are estimating how many services in a large PHP estate run their transactions at engine defaults.',
+        question: 'What ratio did 4,222 open-source applications show?',
+        a: 'Most of them adjusted',
+        b: 'About half adjusted',
+        c: 'One in seven',
+        e: 'Every one adjusted',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'Across 4,222 open-source PHP applications using SQL, 2,789 transactions were found against only 418 indicators of an isolation adjustment. Default engine settings expose transactions to anomalies that undo their intended protection, so the finding is that race conditions are an under-appreciated vulnerability class. A poster-stage study, counted from source code rather than measured at runtime.'
+    },
+    {
+        setup: 'You review 93 real fixes for concurrency bugs in database applications to set a coding standard.',
+        question: 'What did developers prefer, and what did they get?',
+        a: 'Tolerate, and tolerated',
+        b: 'Prevent, and prevented',
+        c: 'Prevent, ad hoc',
+        e: 'Tolerate, yet prevented',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Bugs'],
+        explanation: 'Developers preferred preventing the bugs from happening rather than living with weaker isolation and its consequences, and because engines gave insufficient support for prevention, they fixed the 93 bugs with ad hoc solutions that were often complicated and not fully correct. The standard the study implies is engine-level prevention where available and review of every hand-rolled fix.'
+    },
+    {
+        setup: 'You plan migration tooling investment for a product entering its sixth year.',
+        question: 'What happens to schema change rates after five years?',
+        a: 'They rise',
+        b: 'They stay',
+        c: 'They fall',
+        e: 'They oscillate',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across 195 open-source projects, schemata gravitated to lower rates of evolution after exceeding a five-year threshold of project life, and most showed an early advance of schema change relative to both code change and time. Only a small number of projects co-evolved schema and code in sync. The tooling earns most in the early years, and the late years need it for the rarer, riskier change.'
+    },
+    {
+        setup: 'Your services rewrite dozens of queries every time a table is split, and the rewrites keep missing one.',
+        question: 'What kept queries running across such changes?',
+        a: 'Periodic query freezes',
+        b: 'Wider denormalised tables',
+        c: 'Runtime schema resolution',
+        e: 'More code reviewers',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Query Stability'],
+        explanation: 'Queries written without a FROM clause, with a framework locating each attribute in the current schema and generating the joins at run time, significantly reduced the modifications a structural change required in one open-source project with a history of such changes, and supervised configurations exceeded 95 percent success with minor overhead. One prototype, and a direction worth knowing.'
+    },
+    {
+        setup: 'Your migration pipeline builds schemas through long DDL sequences and trusts the engine to hold them.',
+        question: 'What did equivalent-schema construction find in six engines?',
+        a: 'No bugs',
+        b: 'One bug',
+        c: 'Thirty-four bugs',
+        e: 'Only crashes',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Engine Bugs'],
+        explanation: 'Generating a complex DDL sequence and a simple equivalent one, then comparing the results of the same statements on both schemas, detected 34 schema-related logic bugs across six widely used relational engines, 29 previously unknown and nine fixed at publication. The bugs made queries return wrong results and statements produce wrong states. The migration ran clean, and the engine still held the wrong schema.'
+    },
+    {
+        setup: 'You are budgeting test effort between the happy path and the code that runs after a node crash.',
+        question: 'Where did a study of 103 bugs find the faults?',
+        a: 'Happy path',
+        b: 'Client libraries',
+        c: 'Recovery code',
+        e: 'Configuration',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Crash Recovery'],
+        explanation: 'The most comprehensive study of crash-recovery bugs, 103 across ZooKeeper, Hadoop MapReduce, Cassandra and HBase, found the faults in the crash-recovery mechanisms and their implementations, with severe consequences, and analysed root causes, triggering conditions and fixes. Distributed stores rather than one engine, and the same lesson: recovery is the least exercised code in the system.'
+    },
+    {
+        setup: 'You are tuning an LSM engine and the vendor ships one fixed compaction strategy for every workload.',
+        question: 'What did the design-space study show about that?',
+        a: 'One strategy suffices',
+        b: 'Compaction is irrelevant',
+        c: 'Strategy decides performance',
+        e: 'Leveling always wins',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'Compaction fundamentally influences an LSM engine\'s write amplification, write throughput, point and range lookup performance, space amplification and delete performance, and most engines use a fixed strategy hand-picked by an engineer. Four design primitives define any strategy, and an experimental analysis of ten strategies produced twelve observations on how to navigate the space for a given workload.'
+    },
+    {
+        setup: 'A high-update PostgreSQL table updates the same rows thousands of times a minute, and vacuum overhead is climbing.',
+        question: 'What did adjusting fillfactor buy?',
+        a: 'Nothing',
+        b: 'Slower writes',
+        c: 'Lower latency',
+        e: 'Larger tables only',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Vacuum'],
+        explanation: 'Frequent updates to the same rows create dead tuples and vacuum overhead, and leaving room in each page for heap-only-tuple updates, by lowering fillfactor, reduced both read and write latency for the high-update workload in the one tuning study returned. The measurement is thin and the mechanism is the engine\'s documented one: an in-page update avoids the row migration that creates the dead tuple.'
+    },
 ];
 exports.default = principalDataEngineerQuestions;

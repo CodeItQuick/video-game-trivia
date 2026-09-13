@@ -309,5 +309,203 @@ const applicationDeveloperQuestions = [
         tags: ['Storage & Durability', 'Benchmarks'],
         explanation: 'Java-based benchmarking harnesses were shown to substantially distort tail-latency observations, and the usual focus on throughput hides the distortion because throughput is unaffected. A fraction of slow requests builds into delays users see, so a harness that cannot record the tail faithfully measures the wrong thing. The finding is a demonstration, not a survey, and the mechanism is the runtime\'s own pauses.'
     },
+    {
+        setup: 'Your page shows twenty products, and the profiler shows twenty-one queries for it.',
+        question: 'Which anti-pattern is this?',
+        a: 'A missing index',
+        b: 'A slow join',
+        c: 'N plus one',
+        e: 'A full scan',
+        mmr: 100,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'One query fetches the list and one more runs for each item, which is the N+1 pattern the ORM makes natural. Batching the per-item queries into one improved performance by up to 7.67 times in eight real projects, and the gain grew with the database. The profiler count is the diagnostic: the number of queries scales with the rows, not with the page.'
+    },
+    {
+        setup: 'Your SQL query passes all three of its test cases. A teammate says that settles its correctness.',
+        question: 'What did a large SQL judge find?',
+        a: 'Tests are decisive',
+        b: 'Tests never help',
+        c: 'Passing can mislead',
+        e: 'Tests replace review',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Testing Queries'],
+        explanation: 'An online judge for SQL with millions of submissions found more than 110,000 queries, about two percent, that passed their test cases and did not solve the problem, including a class of deceptive errors written to satisfy the tests. The setting is education; the mechanism is general. A test set under-detects, so a passing query still wants a reader.'
+    },
+    {
+        setup: 'Your sprint estimates treat a ticket that adds SQL like any other ticket of the same size.',
+        question: 'How did SQL tasks compare in 20 projects?',
+        a: 'Faster to finish',
+        b: 'The same',
+        c: 'Slower to finish',
+        e: 'Rarely reviewed',
+        mmr: 100,
+        tags: ['Queries & SQL', 'SQL Development'],
+        explanation: 'Across 20 Apache projects, development tasks involving SQL took significantly longer to complete and needed significantly more code changes than tasks without SQL, with changes more spread out and more effort in review and documentation. Writing SQL is hard on its own, and combining it with application code is harder. The estimate should say so.'
+    },
+    {
+        setup: 'A teammate says an unused index costs nothing, because no query reads it.',
+        question: 'What does the unused index still pay?',
+        a: 'Nothing',
+        b: 'Planner time',
+        c: 'Write maintenance',
+        e: 'Read latency',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Unused Indexes'],
+        explanation: 'Every insert, update and delete to the table must update every index on it, whether or not a query ever reads that index. Automatic index management on customer workloads found a sixty percent space reclamation potential from unused indexes, and the same indexes were charging every write for nothing. An index earns its cost only through the reads it serves.'
+    },
+    {
+        setup: 'Your engine adds bitmap filtering and adaptive joins in an upgrade, and your row estimates stay as bad as before.',
+        question: 'What improves?',
+        a: 'The estimates',
+        b: 'Nothing',
+        c: 'Bad-plan cost',
+        e: 'Index selection',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Execution Techniques'],
+        explanation: 'On SQL Server, adaptive joins and bitmap filtering reduced the latency cost of a bad plan, so a wrong estimate does less damage even though it is no less wrong. How sensitive plan quality is to cardinality error therefore depends on the engine\'s execution techniques. The upgrade buys tolerance, not accuracy.'
+    },
+    {
+        setup: 'An index advisor tool promises the optimal set of indexes for any workload.',
+        question: 'What did comparing eight advisors show?',
+        a: 'One always wins',
+        b: 'All agree',
+        c: 'No single winner',
+        e: 'All are wrong',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Index Selection'],
+        explanation: 'Eight index-selection algorithms, from simple heuristics to solvers that yield optimal results, were compared on three analytical benchmarks along solution quality, runtime, multi-column support and granularity. None dominated. The approaches trade quality against the time the selection takes, so the right advisor depends on the workload and on how long you can wait.'
+    },
+    {
+        setup: 'A teammate adds a UNIQUE constraint on email to prevent duplicate accounts, and the column allows NULL.',
+        question: 'How many rows with no email can exist?',
+        a: 'Exactly zero',
+        b: 'Only one',
+        c: 'Any number',
+        e: 'At most two',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Unique Constraints'],
+        explanation: 'A UNIQUE constraint over nullable columns only guarantees uniqueness for rows with no NULL in those columns, so rows with no email are all accepted as distinct. That makes the constraint a possible key rather than a certain one. If every account must have a distinct email, the column also needs NOT NULL, or the uniqueness is not what the constraint name suggests.'
+    },
+    {
+        setup: 'A teammate says a reporting database should be denormalised, because reports only read.',
+        question: 'What did three servers measure for reports?',
+        a: 'Big speedup',
+        b: 'Small speedup',
+        c: 'A slowdown',
+        e: 'No difference',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'On three popular relational servers, even for small decision-support databases, the extra volume that redundancy adds in a lower normal form cost more than the reduced joins saved. Read-only is exactly where the argument for denormalising sounds strongest, and it did not hold when measured. The rows got wider, and wider rows mean more blocks to read.'
+    },
+    {
+        setup: 'A busy InnoDB table has had months of deletes and updates and now reads three times slower than it did.',
+        question: 'What has most likely happened to the table?',
+        a: 'Rows',
+        b: 'Indexes',
+        c: 'Fragmentation',
+        e: 'Disks',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Fragmentation'],
+        explanation: 'Heavy deletes, updates and out-of-order inserts fragment the pages of a B-tree table. On MySQL 8.0 a fragmented 500,000-row table read two and a half to three and a half times slower and wrote two to three times slower, and OPTIMIZE TABLE restored 95 to 98 percent of the original performance. One measurement on one engine, and the mechanism is the storage layout\'s own.'
+    },
+    {
+        setup: 'Your application\'s logs show a deadlock aborted and retried a few times an hour, and nobody has looked.',
+        question: 'What does each abort waste?',
+        a: 'Nothing',
+        b: 'A lock',
+        c: 'Completed work',
+        e: 'A connection',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'Detect-and-recover works, but the aborted transaction throws away the CPU it spent before the abort and then runs again. Removing eighteen deadlocks from two e-commerce applications raised throughput by up to 39.5 times, which is how much work the retries had been burning. A deadlock a few times an hour is a deadlock the code can be reordered to avoid.'
+    },
+    {
+        setup: 'A gift-card balance is read, checked and then decremented in application code, with no row lock.',
+        question: 'What can two concurrent redemptions do?',
+        a: 'Nothing unusual',
+        b: 'Deadlock',
+        c: 'Over-spend it',
+        e: 'Corrupt the log',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Race Conditions'],
+        explanation: 'Two requests read the same balance, both pass the check and both decrement, so the card pays out twice. Adversarial analysis of twelve deployed e-commerce applications verified 22 such attacks that over-spend gift cards, corrupt inventory and steal stock, and one in the wild bankrupted a Bitcoin exchange. The database transaction protects the write, not the check that came before it.'
+    },
+    {
+        setup: 'A teammate says the order in which an engine hands out a contended lock cannot matter, as long as it is fair.',
+        question: 'What did contention-aware ordering measure?',
+        a: 'No measurable effect',
+        b: 'Many more deadlocks',
+        c: 'Far lower latency',
+        e: 'Far fewer commits',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Lock Scheduling'],
+        explanation: 'Nearly every engine grants a contended lock first-in, first-out. Granting it instead to the transaction that unblocks the most others cut overall transaction latency by up to 300 times on TPC-C, and the simpler variant became MySQL\'s default in 8.0.3. Fairness was never the question; the scheduling was, and nobody had studied it.'
+    },
+    {
+        setup: 'You add a NOT NULL column to a large table with a default value, on an older engine version.',
+        question: 'What does the older engine risk here?',
+        a: 'A wrong default',
+        b: 'A lost column',
+        c: 'A long lock',
+        e: 'A slow read',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Locking'],
+        explanation: 'On older engines such a change rewrites the whole table while holding a lock, and blocking operations of this kind were very common across 1,499 schema changes over six years in one industrial system. Not every one caused visible downtime, but the lock is held for as long as the rewrite takes, and on a large table that can be an outage. Newer versions make some of these changes metadata-only.'
+    },
+    {
+        setup: 'Your team plans one big schema design session up front so migrations will not be needed later.',
+        question: 'Where did most later changes land?',
+        a: 'Everywhere, evenly spread',
+        b: 'Only the new tables',
+        c: 'A few tables',
+        e: 'Nowhere at all',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across ten open-source database applications, schemas kept evolving through the whole life of the application, and the changes concentrated: eighty percent of them fell on twenty to thirty percent of the tables, while about forty percent of tables never changed. Migrations will be needed, and most of them will hit the same hot tables again and again.'
+    },
+    {
+        setup: 'A teammate says database changes are too risky to deploy the way application code is deployed.',
+        question: 'What happened when three teams automated them?',
+        a: 'More failed deploys',
+        b: 'No change',
+        c: 'Fewer failed deploys',
+        e: 'Slower releases',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Continuous Deployment'],
+        explanation: 'In three industrial cases, introducing continuous integration and deployment for database applications reduced failed deployments, improved their stability and increased how often deployments happened, and developers reported lower cognitive load. The release window existed because deployments were manual and error-prone. Automating them removed the reason for the window.'
+    },
+    {
+        setup: 'A teammate says a write is safe as soon as fsync returns, whatever the file system underneath.',
+        question: 'What did testing engines against fsync failure show?',
+        a: 'Always safe',
+        b: 'Safe on ext4',
+        c: 'Data loss',
+        e: 'Only slower',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Durability'],
+        explanation: 'When fsync reports a failure, Linux file systems mark the pages clean anyway, so a retry has nothing to write and reports success. Five widely used engines were tested and none handled the failure sufficiently; the outcomes included data loss and corruption. The belief that a returned fsync means durable holds only when fsync succeeded, and the engines have since changed their handling.'
+    },
+    {
+        setup: 'Every OLTP instance in your fleet gets the same generous buffer pool because memory is cheap.',
+        question: 'What did per-instance tuning find?',
+        a: 'Pools too small',
+        b: 'Pools just right',
+        c: 'Pools too large',
+        e: 'Memory irrelevant',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Buffer Pool'],
+        explanation: 'Memory is usually the bottleneck resource of a cloud OLTP instance, and each instance tolerates a different cache miss ratio. Tuning the buffer pool per instance, with a predicted response-time bound as the safety check, cut memory by more than 17 percent across 10,000 production instances without breaching service levels. Hand-set sizes were mostly larger than the workload needed.'
+    },
+    {
+        setup: 'Your team has one afternoon to tune a new PostgreSQL server that exposes hundreds of settings.',
+        question: 'How many knobs carried most of the gain?',
+        a: 'All of them',
+        b: 'About fifty',
+        c: 'About five',
+        e: 'None',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Tuning just five knobs achieved 99 percent of the performance that tuning many knobs achieved, first on Cassandra under YCSB and then on PostgreSQL across workloads. Which five differs by workload, so the afternoon is best spent finding the five rather than sweeping the hundreds. Defaults, meanwhile, leave forty percent or more on the table.'
+    },
 ];
 exports.default = applicationDeveloperQuestions;

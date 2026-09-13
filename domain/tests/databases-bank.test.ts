@@ -64,8 +64,8 @@ describe('the floor under each databases category', () => {
     // bought cannot be quietly spent later. QUIZ-268 filed it at 3, which was
     // the whole of Schema Change & Migrations after the retag. QUIZ-272 raised
     // it to 5 by rewriting all forty questions in place, and QUIZ-276 to 17
-    // with round 1.
-    const QUESTIONS_PER_CATEGORY = 17;
+    // with round 1, QUIZ-278 to 29 with round 2.
+    const QUESTIONS_PER_CATEGORY = 29;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

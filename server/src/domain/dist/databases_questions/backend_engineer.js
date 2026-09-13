@@ -309,5 +309,203 @@ const backendEngineerQuestions = [
         tags: ['Storage & Durability', 'Connections'],
         explanation: 'On an n-tier benchmark in the cloud, soft resource allocation such as thread and connection pool sizes had a significant effect at high utilisation, and the same allocation that was right on one hardware configuration became an under- or over-allocation on a slightly different one, with a significant performance drop. Pool sizes are tuned to a machine, not to an application.'
     },
+    {
+        setup: 'You profile a slow page and find the time split between the engine and the ORM code around it.',
+        question: 'Where did fixing inefficiencies recover the most?',
+        a: 'Engine settings',
+        b: 'Server hardware',
+        c: 'Application code',
+        e: 'Network latency',
+        mmr: 200,
+        tags: ['Queries & SQL', 'Data Access Inefficiency'],
+        explanation: 'Across 27 Rails applications, fixing database-access inefficiencies in the application, from physical design to how queries were expressed in code, cut query time by up to 91 percent and page response time by up to 98 percent. Twelve more applications yielded a median 2x from fixes of under five lines. The engine was rarely where the time went.'
+    },
+    {
+        setup: 'A code review flags a query built by string formatting and the author points out that the framework escapes input.',
+        question: 'What is the defence that actually holds?',
+        a: 'Output escaping',
+        b: 'Input validation',
+        c: 'Parameter binding',
+        e: 'A firewall',
+        mmr: 200,
+        tags: ['Queries & SQL', 'SQL Injection'],
+        explanation: 'A prepared statement binds the input as data, so it can never be parsed as SQL, and that is the defence the injection literature agrees on. Escaping and validation are the layers that get bypassed. Developers still concatenate often enough that a runtime tool exists to rewrite string-built queries into prepared statements, because the recommended practice is not as pervasive as advised.'
+    },
+    {
+        setup: 'A report query returns far more rows than the table holds, and no error was raised.',
+        question: 'What is the most likely omission?',
+        a: 'A WHERE clause',
+        b: 'A GROUP BY',
+        c: 'A join condition',
+        e: 'An ORDER BY',
+        mmr: 200,
+        tags: ['Queries & SQL', 'Joins'],
+        explanation: 'A missing join clause produces a cross product: every row of one table paired with every row of the other, which is why the count exceeds the table. The query is valid SQL, so nothing warns. An experiment confirmed four cognitive causes of the omission, including working-memory load from the other clauses and reusing the single-table procedure where a join was needed.'
+    },
+    {
+        setup: 'Your planner times out searching join orders, and a teammate proposes a greedy heuristic to save the planning time.',
+        question: 'What did the greedy order cost at execution?',
+        a: 'Nothing at all',
+        b: 'Planning time',
+        c: 'Query performance',
+        e: 'Memory use',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Plan Enumeration'],
+        explanation: 'On the Join Order Benchmark, exhaustive dynamic-programming enumeration improved query performance over heuristic enumeration even though the estimates feeding it were wrong. Planning time saved by a greedy search is paid back at execution, usually many times over on complex joins. The fix for slow planning is bounding the search, not abandoning it.'
+    },
+    {
+        setup: 'Your statistics refresh nightly, so by evening every estimate is a little stale.',
+        question: 'Which plan-selection rule tolerates that?',
+        a: 'Cheapest estimate',
+        b: 'Fewest operators',
+        c: 'Most robust',
+        e: 'Most recent',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Robust Plans'],
+        explanation: 'Selecting plans by robustness to cardinality error, alongside estimated cost, gave up to a 3.49 times speedup on real and synthetic benchmarks. A plan chosen for its lowest estimated cost is optimal only if the estimate is right, and by evening it is not. A plan whose cost stays flat across a range of errors keeps working as the statistics drift.'
+    },
+    {
+        setup: 'You benchmark four engines on the same queries and find slower-than-necessary plans in all of them.',
+        question: 'What did a million executions correlate suboptimality with?',
+        a: 'Table size',
+        b: 'Query length',
+        c: 'Operator count',
+        e: 'Disk speed',
+        mmr: 200,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'Across four engines and over a million executions, the prevalence of empirically suboptimal plans, where a faster plan existed, correlated positively with the number of operators the engine supports, along with schema, data and query complexity. The model is correlational, and it points at common causes shared across engines rather than each engine\'s particular code.'
+    },
+    {
+        setup: 'You audit a mature PostgreSQL schema and find no CHECK constraints, few NOT NULL columns and some missing foreign keys.',
+        question: 'How typical is this?',
+        a: 'Rare',
+        b: 'Unheard',
+        c: 'Typical',
+        e: 'Prototypical',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Missing Constraints'],
+        explanation: 'Of four programs inspected through the PostgreSQL system catalog, three of them open source, only one had any CHECK constraint, and all four were missing uniqueness, foreign key and not-null constraints their data needed. Open-source schema histories and deployed web applications show the same. The engine can enforce these rules, and most schemas do not ask it to.'
+    },
+    {
+        setup: 'A production incident corrupts inventory counts, and the fix adds a constraint that would have rejected the bad write.',
+        question: 'When are such constraints usually added?',
+        a: 'Before launch',
+        b: 'During design',
+        c: 'After incidents',
+        e: 'Never',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Missing Constraints'],
+        explanation: 'Deployed e-commerce and communication applications were all found missing integrity constraints, and many of the constraints they did have were added later as afterthoughts, after issues such as a crashed order page or corrupted inventory. A tool that infers constraints from code found 210 missing across eight applications, most confirmed. The incident is the usual author of the constraint.'
+    },
+    {
+        setup: 'Your document-store collection has grown six shapes of the same record over two years of releases.',
+        question: 'What did a study call that accumulation?',
+        a: 'Freedom from schemas',
+        b: 'Ordinary data drift',
+        c: 'Implicit schema evolution',
+        e: 'A framework bug',
+        mmr: 200,
+        tags: ['Schema Design & Constraints', 'Implicit Schema'],
+        explanation: 'Applications built on schema-free stores still carry a schema, implicit in the code that reads and writes the records. A study of ten such projects extracted the implicit schema from the source, measured it and traced its evolution through the project history. Without a declared schema and migrations, old shapes stay in the data and the code has to read all of them.'
+    },
+    {
+        setup: 'A teammate says the ORM\'s uniqueness validation is enough and a database unique index is redundant.',
+        question: 'How do real applications mostly enforce integrity?',
+        a: 'Database constraints',
+        b: 'Transactions',
+        c: 'Application checks',
+        e: 'Stored procedures',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'Feral Concurrency Control'],
+        explanation: 'In open-source Rails applications, application-level invariants were the most popular means of ensuring integrity, over 37 times more used than transactions. Up to 87 percent of them by usage actually hold; the remainder can corrupt data under concurrent writes because the check and the write are separate steps. The unique index is what makes the second insert fail.'
+    },
+    {
+        setup: 'Two HTTP requests each start a transaction, and each waits on a row the other holds.',
+        question: 'Which lock caused this deadlock?',
+        a: 'Only explicit locks',
+        b: 'Only file locks',
+        c: 'Either kind',
+        e: 'No lock',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'Deadlocks in database-backed web applications span one or many HTTP requests and arise both from locks the application requests explicitly and from locks the engine takes implicitly during query execution, such as row locks on an update. A characterisation of 49 real deadlocks categorised them by request count and resource type, and the implicit database locks were the ones developers found hardest to see.'
+    },
+    {
+        setup: 'Your snapshot-isolation engine allows write skew, and a teammate proposes adding a dummy update to force a conflict.',
+        question: 'What can that technique cost?',
+        a: 'Nothing whatsoever',
+        b: 'Its own correctness',
+        c: 'Sixty percent throughput',
+        e: 'The snapshot itself',
+        mmr: 200,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'Modifying application programs so they run serializably on a snapshot-isolation engine was measured on an open-source and a commercial engine: some proposals cost a few percent of throughput, while others cut it by up to sixty percent under high contention. The correctness comes for free; the cost depends on which conflicts you introduce and how contended the rows are.'
+    },
+    {
+        setup: 'A teammate says zero-downtime schema change is a myth, because the engine needs the lock.',
+        question: 'How many industrial scenarios ran without downtime?',
+        a: 'None',
+        b: 'Few',
+        c: 'Ninety-five',
+        e: 'All',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Zero Downtime'],
+        explanation: 'A tool that keeps the old and new schema versions live at once and migrates the data underneath, without locking the tables, ran 19 synthetic and 95 industrial evolution scenarios with zero downtime at acceptable overhead, including changes across multiple tables and without subverting foreign keys. The lock is the engine\'s default path, not the only path.'
+    },
+    {
+        setup: 'Your rolling deploy leaves some servers on the old schema and some on the new for several minutes.',
+        question: 'What can common changes do in that window?',
+        a: 'Nothing',
+        b: 'Slow queries',
+        c: 'Corrupt data',
+        e: 'Block reads',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Rolling Deploys'],
+        explanation: 'In a distributed store where servers switch schema versions at their own pace, many common schema changes were shown to cause anomalies and corruption when two versions touched the same data at once. The safe protocol replaces each such change with a sequence of intermediate schemas that tolerate one version of lag. A rolling deploy is that window, and the change has to be designed for it.'
+    },
+    {
+        setup: 'Before a schema change, one tool lists affected classes and another lists affected fields and methods.',
+        question: 'Which granularity cut errors in an experiment?',
+        a: 'Individual whole classes',
+        b: 'Whole source packages',
+        c: 'Fields and methods',
+        e: 'Individual source files',
+        mmr: 200,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'A tool that displays the components a schema change potentially affects was evaluated on a real application and in a controlled experiment with students. Identifying impacts at the level of fields and methods reduced the time needed to make the change and the number of errors, compared with identifying impacts at the level of classes. A small old study, and the direction is the point.'
+    },
+    {
+        setup: 'Your engine passed every test your team wrote, and none of those tests cut the power mid-commit.',
+        question: 'What did power-fault testing show in eight engines?',
+        a: 'All held',
+        b: 'Most held',
+        c: 'All failed',
+        e: 'Only one failed',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Power Faults'],
+        explanation: 'A framework that records and replays workloads with controlled simulated power faults was run against eight widely used databases, from open-source key-value stores to commercial OLTP servers, and all eight exhibited erroneous behaviour. Root causes were diagnosed for the open-source engines, and data loss was reproducibly induced in the proprietary ones. The tests were a decade ago; the method still finds bugs.'
+    },
+    {
+        setup: 'A teammate says a log-structured engine always beats a B-tree on write amplification, whatever the hardware.',
+        question: 'What happened on drives with built-in compression?',
+        a: 'Gap widened',
+        b: 'Gap unchanged',
+        c: 'Gap closed',
+        e: 'B-tree unusable',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'On ordinary storage an LSM-tree has lower write amplification and space cost than a B-tree, which is the received rule. On a commercial drive with built-in transparent compression, three simple B-tree design changes cut its write amplification by over ten times and reached similar or smaller write amplification and space than RocksDB. The rule is a property of the hardware, not of the trees.'
+    },
+    {
+        setup: 'Your administrators say the Oracle configuration is already expert-tuned and machine tuning would be a stunt.',
+        question: 'How much did machine tuning improve it?',
+        a: 'Nothing',
+        b: 'About five percent',
+        c: 'Forty-five percent',
+        e: 'Ten times',
+        mmr: 200,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Three machine-learning tuning algorithms run through a tuning service on an enterprise Oracle installation with a real workload trace produced configurations 45 percent better than the enterprise-grade one. The same inquiry found earlier evaluations on synthetic workloads had overstated the room to tune, and it surfaced deployment and measurement issues the research had overlooked. Expert-tuned is not tuned.'
+    },
 ];
 exports.default = backendEngineerQuestions;

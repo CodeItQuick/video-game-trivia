@@ -307,6 +307,204 @@ const databaseEngineerQuestions = [
         tags: ['Storage & Durability', 'Garbage Collection'],
         explanation: 'In hybrid transactional and analytical workloads, the reclamation of old row versions often became the bottleneck: in the presence of long-running queries, state-of-the-art garbage collectors were too coarse-grained, the number of versions grew quickly and slowed the whole system, and background cleaning left it vulnerable to workload spikes. Pruning obsolete versions eagerly inside transaction processing fixed it.'
     },
+    {
+        setup: 'You port a Rails ORM anti-pattern to Laravel and expect the speedup the paper reported.',
+        question: 'What did the industrial port find?',
+        a: 'Identical gains',
+        b: 'No gains',
+        c: 'Context-dependent gains',
+        e: 'Only losses',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Anti-Patterns'],
+        explanation: 'Refactoring an industrial Laravel application against a catalogue of seventeen anti-patterns showed some patterns framework- or language-specific and others general, and the performance impact of each instance highly dependent on the workload and the database settings. The paper\'s number was for the paper\'s workload. Yours has to be measured, and developers preferred percentage improvement to the statistics.'
+    },
+    {
+        setup: 'You are choosing an engine for developers who write much ad hoc SQL and fix many errors.',
+        question: 'What did enhanced error messages measurably speed up?',
+        a: 'Query execution',
+        b: 'Query planning',
+        c: 'Error fixing',
+        e: 'Index building',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Error Messages'],
+        explanation: 'Compared with PostgreSQL\'s error messages, enhanced messages let query writers fix errors faster and improved their confidence in finding and recovering from them. A data-driven study of 128 messages from eight engines found general error-message qualities do not by themselves explain SQL fixing success, and that even some newer engines ignore basic design guidelines. The message is part of the tooling.'
+    },
+    {
+        setup: 'Your team switches its data layer from JDBC to Hibernate and keeps the same bug-review checklist.',
+        question: 'Which bug class rose with Hibernate?',
+        a: 'SQL syntax',
+        b: 'Schema',
+        c: 'API misuse',
+        e: 'Result parsing',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Database Access Bugs'],
+        explanation: 'Across 423 database-access bugs in seven Java applications, SQL query bugs dominated with JDBC at 54 percent and API misuse dominated with Hibernate at 39 percent. The access layer decides which mistakes a team makes. A checklist written for hand-written SQL looks for the wrong things once the framework writes the SQL and the developers call its API.'
+    },
+    {
+        setup: 'A teammate says a two-times estimation error can at worst double the plan\'s cost.',
+        question: 'What is the proven worst case?',
+        a: 'Two times',
+        b: 'Four times',
+        c: 'Sixteen times',
+        e: 'No bound',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Estimation Error'],
+        explanation: 'If the size estimates deviate from the truth by at most a factor q, the plan the optimiser constructs costs at most q to the fourth power more than the optimal plan. For a factor of two the bound is sixteen. The result also gives the condition under which a bounded error still yields the optimal plan, which is why bounding the q-error became a design goal for synopses.'
+    },
+    {
+        setup: 'You deploy a learned cardinality estimator, and after a month of inserts its estimates have degraded badly.',
+        question: 'What did the benchmark predict about this?',
+        a: 'Models self-correct quickly',
+        b: 'Errors shrink over time',
+        c: 'Models fall behind',
+        e: 'Nothing changes much',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Learned Estimation'],
+        explanation: 'Five learned estimators compared with eight traditional ones were more accurate in a static environment, but in a dynamic environment with frequent updates they could not keep up and returned large errors for different reasons, with no clear winner among them. Their behaviour was also harder to interpret and often unpredictable. Retraining is a cost the histogram never had.'
+    },
+    {
+        setup: 'You benchmark a learned index against the B+-tree on disk for a write-only workload and a lookup-only one.',
+        question: 'What did the two workloads show?',
+        a: 'B-tree wins both',
+        b: 'Learned wins both',
+        c: 'Different winners',
+        e: 'A tie',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Learned Indexes'],
+        explanation: 'On disk, the B+-tree performed well across workload types and datasets, and a learned index could outperform it only on a specific workload: one learned structure was best for write-only work and another far ahead for lookup-only. Nothing beat the tree across the board, and the study\'s design principles for on-disk learned indexes start with reducing tree height.'
+    },
+    {
+        setup: 'A teammate applies Boyce-Codd normal form to a table whose rows carry duplicates and nulls.',
+        question: 'What can happen to such a schema?',
+        a: 'Always reaches BCNF',
+        b: 'Loses no data',
+        c: 'Cannot reach BCNF',
+        e: 'Becomes read-only',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'Classical normalisation assumes idealised instances without duplicates or null markers, and real SQL data has both. With a class of functional dependency suited to SQL, there are schemata that cannot be converted into Boyce-Codd normal form at all, though an expressive subclass always reaches a value-redundancy-free form. The forty-year-old framework needed extending before it fit SQL.'
+    },
+    {
+        setup: 'You want to predict which tables in a new schema will churn most over the coming years.',
+        question: 'Which structural property predicted heavy updates?',
+        a: 'Row count',
+        b: 'Column count',
+        c: 'Foreign key degree',
+        e: 'Table name length',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Modelling schema histories as graphs of tables and foreign keys, the tables with high foreign-key degree were born early, overwhelmingly survived and typically underwent medium or high update activity, while tables with degree zero to two included almost every table eventually removed and most of the quiet survivors. Correlational, with no causal direction established.'
+    },
+    {
+        setup: 'You inherit a schema whose CHECK and multi-column PRIMARY KEY constraints have never been exercised by a test.',
+        question: 'Which test criterion caught the most seeded faults?',
+        a: 'Only successful inserts',
+        b: 'Only failed inserts',
+        c: 'Advanced logic coverage',
+        e: 'Randomly generated data',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Constraint Testing'],
+        explanation: 'Coverage criteria for schema integrity constraints, derived from logic coverage, ranged from testing successful and unsuccessful INSERTs up to criteria that exercise the formulation of multi-column keys and arbitrary CHECK constraints. Mutation scores ran from 12 percent with the simplest criterion to 96 percent with the most advanced, on 34 schemas across three engines with differing SQL semantics.'
+    },
+    {
+        setup: 'A critical checkout path uses an application mutex and a validation query instead of a database transaction.',
+        question: 'What fraction of such cases had correctness issues?',
+        a: 'Under a tenth',
+        b: 'About a quarter',
+        c: 'Over half',
+        e: 'All',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Ad Hoc Transactions'],
+        explanation: 'Studying 91 ad hoc transactions in eight popular web applications, 53 had correctness issues and developers confirmed 33 of them. Every application used them, up to sixteen each, and 71 played critical roles. Their coordination is more flexible than a database transaction and can exploit access patterns for performance, and that flexibility is where the errors live.'
+    },
+    {
+        setup: 'A colleague doubles the rows each transaction locks to simplify the code.',
+        question: 'What happens to lock contention?',
+        a: 'It doubles',
+        b: 'It halves',
+        c: 'It quadruples',
+        e: 'It stays',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Lock Contention'],
+        explanation: 'In a validated analytic model of dynamic locking, data contention is proportional to the square of the number of lock requests a transaction makes, so doubling the locks quadruples the contention. Blocking on conflicts imposes an upper bound on throughput, and the rule of thumb the model gives is to keep transactions\' lock requests to a minimum.'
+    },
+    {
+        setup: 'You profile a many-core OLTP engine and find threads queuing on one central structure before every record access.',
+        question: 'Which structure was the first to contend?',
+        a: 'The buffer pool',
+        b: 'The WAL',
+        c: 'The lock manager',
+        e: 'The catalog',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Lock Manager'],
+        explanation: 'On multicore hardware the centralised lock manager was the first contended component, especially severe for short transactions that touch few records. Passing hot locks directly from transaction to transaction decoupled the requests for popular locks from the thread count, and assigning work to threads by the data touched raised throughput up to 4.8 times. Both were prototypes on a research storage manager.'
+    },
+    {
+        setup: 'You need to know every stored procedure and code path a column rename will break, in a 100-table system.',
+        question: 'What analysis precision did that require?',
+        a: 'Flow-insensitive',
+        b: 'Syntax-only',
+        c: 'Context-sensitive',
+        e: 'Runtime tracing',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Predicting the effects of schema changes with dataflow analysis over 62 versions of a commercial content management system, up to 101 tables and 568 stored procedures, needed more context sensitivity than related work had used, and the extra precision raised the computational cost. Program slicing brought the analysis under two minutes with no false negatives and few false positives.'
+    },
+    {
+        setup: 'A teammate says versioning the schema metadata is overkill when a lock wait is only a few seconds.',
+        question: 'How long did synchronisation actually block data?',
+        a: 'Milliseconds at worst',
+        b: 'Seconds at worst',
+        c: 'Hours at worst',
+        e: 'Never at all',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Locking'],
+        explanation: 'Schema changes traditionally synchronise with concurrent reads and writes, and with long-running queries in flight that synchronisation left data inaccessible for minutes or even hours in a major cloud engine. Multi-versioning the schema metadata, so in-flight queries keep the earlier version until they commit, removed the synchronisation without a performance overhead. The few-seconds case is the lucky one.'
+    },
+    {
+        setup: 'Your team writes migrations by hand and tests them by running them against a copy.',
+        question: 'What did the tooling research call this process?',
+        a: 'Best',
+        b: 'Solved',
+        c: 'Error-prone',
+        e: 'Unnecessary',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Tooling'],
+        explanation: 'Schema evolution remained an error-prone and time-consuming undertaking because administrators lacked methods and tools to predict the effects of a change, rewrite queries and applications, and migrate the data. Wikipedia\'s 170-plus schema versions were the testbed, and a later system automated migration and query rewriting across fifteen evolution histories holding almost 2,000 changes.'
+    },
+    {
+        setup: 'You want a durability test that finds bugs the ordinary crash tests miss.',
+        question: 'Where were durability bugs mostly triggered?',
+        a: 'In the parser',
+        b: 'In the planner',
+        c: 'In file-system calls',
+        e: 'In the network',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Durability Bugs'],
+        explanation: 'Across 43 durability bugs in four engines, the bugs were typically triggered when a fault occurred during a file-system or kernel-level call, and they manifested as data loss, inconsistency, log corruption or unavailability. A tester built to inject faults at exactly those calls found 48 previously unknown durability bugs in eight engines, eight of which received CVE identifiers.'
+    },
+    {
+        setup: 'Your LSM-based store shows periodic stalls during which writes stop entirely.',
+        question: 'What causes these write stalls?',
+        a: 'Row lock contention',
+        b: 'Secondary index rebuilds',
+        c: 'Background I/O mismatch',
+        e: 'Slow query planning',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'LSM-trees ingest writes in memory quickly and depend on slow background flushes and merges to keep the tree in shape, and the mismatch between the two produces write stalls and large performance variance. An experimental study evaluated the stalls across LSM designs and explored merge scheduling choices that minimise them under an I/O bandwidth budget. The stall is structural, and scheduling is the lever.'
+    },
+    {
+        setup: 'You inherit MySQL and PostgreSQL servers running their shipped defaults on modern hardware.',
+        question: 'What did tuners gain over those defaults?',
+        a: 'Two percent',
+        b: 'Ten percent',
+        c: 'Forty percent',
+        e: 'Five hundred percent',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Automated tuners reached about forty to forty-four percent over the default MySQL and PostgreSQL configurations on TPC-C and TPC-H, and thirty percent over the best prior tuner. Shipped defaults are set to run on small machines, not to use the one in front of you. The figures are benchmark figures, and the direction transfers to real workloads.'
+    },
 ];
 
 export default databaseEngineerQuestions;
