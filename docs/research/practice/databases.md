@@ -2,8 +2,8 @@
 
 - **Area:** `databases`
 - **Banks:** `domain/src/databases_questions/{application_developer,backend_engineer,database_engineer,principal_data_engineer}.ts`
-- **Maturity:** L1
-- **Passes:** 1
+- **Maturity:** L2
+- **Passes:** 2
 - **Last researched:** 2026-09-13
 
 Opened by QUIZ-266, the first ticket of E22. All four tiers are in scope, on the
@@ -31,70 +31,116 @@ design ledger belongs to system design**, and none below does.
 
 **The six candidate lines the L1 pass was aimed at**, from E22: Queries & SQL,
 Indexes & Query Plans, Schema Design & Constraints, Transactions & Concurrency
-Control, Schema Change & Migrations, Storage & Durability. The ledger decides
-the count at L2, not the epic.
+Control, Schema Change & Migrations, Storage & Durability. The L2 pass graded
+every claim and counted the keyable ones per line: the count is six, and it is
+recorded under `## Open gaps`.
+
+**The supply is deeper than E22 assumed.** Two passes returned 73 graded
+claims, 71 of them keyable, at about 36 keyable claims a pass. Every candidate
+line holds between nine and sixteen keyable claims after two passes. The
+transactions probe passed at L1 and holds at L2: nothing in the line cites a
+system design source, and its literature (application-level integrity,
+deadlock diagnosis, MVCC and long transactions) is a different body from the
+isolation-anomaly checkers system design grades.
 
 ## Claims ledger
 
 | ID | Claim | Grade | Boundary | Sources | Questions |
 |---|---|---|---|---|---|
-| databases-01 | Cardinality estimation errors are the dominant cause of poor query plans; the cost model and the plan enumeration strategy matter far less | | — | [1][2][3] | — |
-| databases-02 | Every industrial cardinality estimator routinely produces large errors on join-crossing correlated predicates; table sampling solves the single-table case only | | — | [1][2] | — |
-| databases-03 | Exhaustive plan enumeration improves query performance even when the cardinality estimates feeding it are wrong | | — | [1][2] | — |
-| databases-04 | Without indexes, cardinality estimates have marginal impact on plan quality; with indexes, a wrong estimate picks the wrong physical operator even when the join order is right | | — | [7] | — |
-| databases-05 | If estimation error is bounded by a factor q, the chosen plan costs at most q to the fourth power more than the optimal plan | | — | [8] | — |
-| databases-06 | Estimation accuracy measured by q-error does not predict plan quality: an estimator with worse accuracy can produce cheaper plans and faster runtimes | | — | [4][9] | — |
-| databases-07 | Learned cardinality estimators are more accurate than histograms and sampling but cannot keep up with frequent data updates, and their errors become unpredictable when correlation, skew or domain size changes | | — | [6] | — |
-| databases-08 | Adaptive joins and bitmap filtering reduce the latency cost of a bad plan, so the sensitivity of plan quality to cardinality error depends on the engine's execution techniques | | — | [5] | — |
-| databases-09 | Choosing the plan that is robust to estimation error, rather than the plan with the lowest estimated cost, gives up to a 3.49x speedup on real and synthetic benchmarks | | — | [10] | — |
-| databases-10 | Nine ORM performance anti-patterns account for more than 200 performance issues across twelve real applications, and fixing 64 of them gave a median 2x speedup with fewer than five lines changed in most cases | | — | [11] | — |
-| databases-11 | The N+1 query pattern is prevalent in ORM applications, and batching the N queries into one improves performance by up to 7.67x, with the gain growing as the database grows | | — | [14] | — |
-| databases-12 | Fixing database-access inefficiencies in ORM applications reduces query time by up to 91 percent and page response time by up to 98 percent | | — | [12][15] | — |
-| databases-13 | The performance impact of an ORM anti-pattern depends on the workload and the database settings, and some anti-patterns are specific to one framework or language | | — | [13] | — |
-| databases-14 | The literature catalogues 24 known database-access performance anti-patterns, and applications using raw SQL interfaces exhibit ten more that ORM-focused studies missed | | — | [16] | — |
-| databases-15 | Database practitioners report difficulty tuning ORM tools and distrust of their effectiveness, and ORM-generated queries measure worse than hand-written SQL on a benchmark | | — | [17] | — |
-| databases-16 | Across 423 database-access bugs in seven Java applications, SQL query, schema and API bugs cover 84 percent; SQL query bugs dominate with JDBC and API bugs dominate with Hibernate | | — | [18] | — |
-| databases-17 | ORM configuration changes both performance and energy consumption on a TPC-C workload, so the default configuration is not the efficient one | | — | [19] | — |
-| databases-18 | Application-level (feral) invariants are 37 times more used than transactions in Rails applications; up to 87 percent of them by usage hold, and the rest can corrupt data under concurrent writes | | — | [20] | — |
-| databases-19 | Removing eighteen deadlocks found in two ORM-based e-commerce applications improved throughput by up to 39.5x | | — | [21] | — |
-| databases-20 | In a multi-core in-memory setting, MVCC synchronisation overhead can outweigh the benefit of multi-versioning, and version storage, garbage collection and index management each become the bottleneck under different workloads | | — | [22] | — |
-| databases-21 | Single-version locking performs well when transactions are short and contention is low, and degrades under hotspots and long-running transactions where multi-version schemes do not | | — | [23] | — |
-| databases-22 | Implementation choices unrelated to the concurrency control protocol explain much of the reported performance difference between optimistic and multi-version control | | — | [24] | — |
-| databases-23 | One long-running transaction stops multi-version garbage collection from reclaiming old versions, and the latest MySQL and PostgreSQL are still vulnerable to it | | — | [25][26] | — |
-| databases-24 | Serializable execution on a multi-version engine can cost very little over snapshot isolation | | — | [27] | — |
-| databases-25 | Faulty transaction processing in production engines produces incorrect database states: 140 bugs across six engines, and a serial-schedule oracle found 22 new violations in their latest versions | | — | [28][29] | — |
-| databases-26 | Multi-version algorithms improve concurrency despite the extra disk reads for old versions, and the cost of maintaining versions decides whether the benefit survives | | — | [30] | — |
-| databases-27 | Schemas evolve frequently through an application's life, schema changes induce significant code changes, and 80 percent of the changes fall on 20 to 30 percent of the tables while about 40 percent of tables never change | | — | [31] | — |
-| databases-28 | Only a small number of 195 open-source projects evolve their schema and their code in sync; schema change comes early in a project's life and slows sharply after five years | | — | [32][33] | — |
-| databases-29 | Referential integrity constraints and stored procedures are rarely used in the open-source database applications studied | | — | [31] | — |
-| databases-30 | Evolving an application separately from its database or its storage format causes data loss, program failure or degraded performance | | — | [34] | — |
-| databases-31 | Queries built at runtime through string concatenation or an ORM make adapting the program to a schema change harder, and the inconsistencies that result cause program failures | | — | [35] | — |
-| databases-32 | Blocking schema-change operations were very common across 1,499 changes over six years in one industrial system, and not all of them caused observable downtime | | — | [36] | — |
-| databases-33 | A database architect evolving a production schema faces impact analysis, replication of the change to other instances, and testing as unsolved problems | | — | [37] | — |
-| databases-34 | Schema change patterns and frequency in embedded databases differ from those in enterprise databases | | — | [38] | — |
-| databases-35 | No widely used storage engine handles a failed fsync sufficiently: PostgreSQL, LMDB, LevelDB, SQLite and Redis can all lose or corrupt data, because the file system marks the pages clean | | — | [39] | — |
-| databases-36 | All eight widely used databases tested exhibited ACID violations under simulated power faults, and data loss was reproducibly induced in the commercial ones | | — | [40] | — |
-| databases-37 | The correctness of an application's crash-consistency protocol depends on persistence properties that vary widely across six Linux file systems, and eleven widely used systems carried 60 crash vulnerabilities between them | | — | [41] | — |
-| databases-38 | Durability bugs in production engines manifest as data loss, inconsistency, log corruption and unavailability, and are triggered by faults during file-system or kernel calls; a targeted tester found 48 unknown ones, eight with CVEs | | — | [42] | — |
-| databases-39 | Injecting lost and torn writes reproduces known durability bugs and finds new ones in PostgreSQL, etcd, ZooKeeper, Redis and LevelDB | | — | [43] | — |
-| databases-40 | Most reported file-system crash-consistency bugs reproduce with three or fewer operations on a fresh file system, and all of them follow an fsync-related call | | — | [44] | — |
-| databases-41 | Crash recovery mechanisms such as write-ahead logging are themselves a source of bugs: 103 crash-recovery bugs across four distributed stores | | — | [45] | — |
-| databases-42 | Foreign keys are scarce in open-source schemas, do not grow in step with tables, and were removed entirely from two projects' schemas | | — | [46] | — |
-| databases-43 | In decision-support databases the extra volume from a lower normal form costs more than the reduced joins save, even for small databases, on three relational servers | | — | [47] | — |
-| databases-44 | Normalising a real dataset from 1NF to 2NF cut disk size by 10 percent, raised throughput fourfold and cut energy per transaction by 74 percent; further normalisation to 4NF gained little | | — | [48] | — |
-| databases-45 | Full denormalisation degraded PostgreSQL read performance by 1.95x to 2.91x on TPC-H queries, because wider rows cut page density and multiplied block reads, while composite indexes on the normalised schema matched or beat both | | — | [49] | — |
-| databases-46 | Moderate denormalisation of a 3NF manufacturing-execution schema cut response time by 99 percent and raised throughput 97 percent in a load test | | — | [50] | — |
-| databases-47 | Classical normalisation theory assumes no duplicates and no nulls, so it does not fit real SQL data, and some SQL schemas cannot be brought into Boyce-Codd normal form | | — | [51] | — |
-| databases-48 | Tables not involved in any foreign key tend to see few or no schema updates; the tables with many foreign keys are born early and are the ones heavily updated | | — | [52] | — |
-| databases-49 | Foreign key constraints have a negligible effect on raw SQL query performance, within experimental variance | | — | [55] | — |
-| databases-50 | Across 221,171 real schemas on GitHub, 1.7 million tables carry about 700 thousand foreign key relationships, so most tables declare none | | — | [54] | — |
-| databases-51 | Application developers building on schema-free NoSQL stores still carry an implicit schema, and its design and evolution can be extracted from their code | | — | [53] | — |
+| databases-01 | Cardinality estimation errors are the dominant cause of poor query plans; the cost model and the plan enumeration strategy matter far less | strong | — | [1][2][3][79] | — |
+| databases-02 | Every industrial cardinality estimator routinely produces large errors on join-crossing correlated predicates; table sampling solves the single-table case only | moderate | — | [1][2] | — |
+| databases-03 | Exhaustive plan enumeration improves query performance even when the cardinality estimates feeding it are wrong | moderate | — | [1][2] | — |
+| databases-04 | Without indexes, cardinality estimates have marginal impact on plan quality; with indexes, a wrong estimate picks the wrong physical operator even when the join order is right | moderate | — | [7] | — |
+| databases-05 | If estimation error is bounded by a factor q, the chosen plan costs at most q to the fourth power more than the optimal plan | moderate | — | [8] | — |
+| databases-06 | Estimation accuracy measured by q-error does not predict plan quality: an estimator with worse accuracy can produce cheaper plans and faster runtimes | moderate | — | [4][9] | — |
+| databases-07 | Learned cardinality estimators are more accurate than histograms and sampling but cannot keep up with frequent data updates, and their errors become unpredictable when correlation, skew or domain size changes | moderate | — | [6] | — |
+| databases-08 | Adaptive joins and bitmap filtering reduce the latency cost of a bad plan, so the sensitivity of plan quality to cardinality error depends on the engine's execution techniques | moderate | — | [5] | — |
+| databases-09 | Choosing the plan that is robust to estimation error, rather than the plan with the lowest estimated cost, gives up to a 3.49x speedup on real and synthetic benchmarks | moderate | — | [10] | — |
+| databases-10 | Nine ORM performance anti-patterns account for more than 200 performance issues across twelve real applications, and fixing 64 of them gave a median 2x speedup with fewer than five lines changed in most cases | moderate | — | [11] | — |
+| databases-11 | The N+1 query pattern is prevalent in ORM applications, and batching the N queries into one improves performance by up to 7.67x, with the gain growing as the database grows | moderate | — | [14] | — |
+| databases-12 | Fixing database-access inefficiencies in ORM applications reduces query time by up to 91 percent and page response time by up to 98 percent | strong | — | [11][12][15] | — |
+| databases-13 | The performance impact of an ORM anti-pattern depends on the workload and the database settings, and some anti-patterns are specific to one framework or language | moderate | — | [13] | — |
+| databases-14 | The literature catalogues 24 known database-access performance anti-patterns, and applications using raw SQL interfaces exhibit ten more that ORM-focused studies missed | moderate | — | [16] | — |
+| databases-15 | Database practitioners report difficulty tuning ORM tools and distrust of their effectiveness, and ORM-generated queries measure worse than hand-written SQL on a benchmark | moderate | — | [17][55] | — |
+| databases-16 | Across 423 database-access bugs in seven Java applications, SQL query, schema and API bugs cover 84 percent; SQL query bugs dominate with JDBC and API bugs dominate with Hibernate | moderate | — | [18] | — |
+| databases-17 | ORM configuration changes both performance and energy consumption on a TPC-C workload, so the default configuration is not the efficient one | moderate | — | [19] | — |
+| databases-18 | Application-level (feral) invariants are 37 times more used than transactions in Rails applications; up to 87 percent of them by usage hold, and the rest can corrupt data under concurrent writes | moderate | — | [20] | — |
+| databases-19 | Removing eighteen deadlocks found in two ORM-based e-commerce applications improved throughput by up to 39.5x | moderate | — | [21] | — |
+| databases-20 | In a multi-core in-memory setting, MVCC synchronisation overhead can outweigh the benefit of multi-versioning, and version storage, garbage collection and index management each become the bottleneck under different workloads | moderate | — | [22] | — |
+| databases-21 | Single-version locking performs well when transactions are short and contention is low, and degrades under hotspots and long-running transactions where multi-version schemes do not | moderate | — | [23] | — |
+| databases-22 | Implementation choices unrelated to the concurrency control protocol explain much of the reported performance difference between optimistic and multi-version control | moderate | — | [24] | — |
+| databases-23 | One long-running transaction stops multi-version garbage collection from reclaiming old versions, and the latest MySQL and PostgreSQL are still vulnerable to it | moderate | — | [25][26] | — |
+| databases-24 | Serializable execution on a multi-version engine can cost very little over snapshot isolation | moderate | — | [27] | — |
+| databases-25 | Faulty transaction processing in production engines produces incorrect database states: 140 bugs across six engines, and a serial-schedule oracle found 22 new violations in their latest versions | moderate | — | [28][29] | — |
+| databases-26 | Multi-version algorithms improve concurrency despite the extra disk reads for old versions, and the cost of maintaining versions decides whether the benefit survives | moderate | — | [30] | — |
+| databases-27 | Schemas evolve frequently through an application's life, schema changes induce significant code changes, and 80 percent of the changes fall on 20 to 30 percent of the tables while about 40 percent of tables never change | moderate | — | [31] | — |
+| databases-28 | Only a small number of 195 open-source projects evolve their schema and their code in sync; schema change comes early in a project's life and slows sharply after five years | moderate | — | [32][33] | — |
+| databases-29 | Referential integrity constraints and stored procedures are rarely used in the open-source database applications studied | moderate | — | [31] | — |
+| databases-30 | Evolving an application separately from its database or its storage format causes data loss, program failure or degraded performance | moderate | — | [34] | — |
+| databases-31 | Queries built at runtime through string concatenation or an ORM make adapting the program to a schema change harder, and the inconsistencies that result cause program failures | moderate | — | [35] | — |
+| databases-32 | Blocking schema-change operations were very common across 1,499 changes over six years in one industrial system, and not all of them caused observable downtime | moderate | — | [36] | — |
+| databases-33 | A database architect evolving a production schema faces impact analysis, replication of the change to other instances, and testing as unsolved problems | moderate | — | [37] | — |
+| databases-34 | Schema change patterns and frequency in embedded databases differ from those in enterprise databases | moderate | — | [38] | — |
+| databases-35 | No widely used storage engine handles a failed fsync sufficiently: PostgreSQL, LMDB, LevelDB, SQLite and Redis can all lose or corrupt data, because the file system marks the pages clean | moderate | — | [39] | — |
+| databases-36 | All eight widely used databases tested exhibited ACID violations under simulated power faults, and data loss was reproducibly induced in the commercial ones | moderate | — | [40] | — |
+| databases-37 | The correctness of an application's crash-consistency protocol depends on persistence properties that vary widely across six Linux file systems, and eleven widely used systems carried 60 crash vulnerabilities between them | moderate | — | [41] | — |
+| databases-38 | Durability bugs in production engines manifest as data loss, inconsistency, log corruption and unavailability, and are triggered by faults during file-system or kernel calls; a targeted tester found 48 unknown ones, eight with CVEs | moderate | — | [42] | — |
+| databases-39 | Injecting lost and torn writes reproduces known durability bugs and finds new ones in PostgreSQL, etcd, ZooKeeper, Redis and LevelDB | moderate | — | [43] | — |
+| databases-40 | Most reported file-system crash-consistency bugs reproduce with three or fewer operations on a fresh file system, and all of them follow an fsync-related call | moderate | — | [44] | — |
+| databases-41 | Crash recovery mechanisms such as write-ahead logging are themselves a source of bugs: 103 crash-recovery bugs across four distributed stores | moderate | — | [45] | — |
+| databases-42 | Foreign keys are scarce in open-source schemas, do not grow in step with tables, and were removed entirely from two projects' schemas | moderate | — | [46][54] | — |
+| databases-43 | In decision-support databases the extra volume from a lower normal form costs more than the reduced joins save, even for small databases, on three relational servers | moderate | — | [47] | — |
+| databases-44 | Normalising a real dataset from 1NF to 2NF cut disk size by 10 percent, raised throughput fourfold and cut energy per transaction by 74 percent; further normalisation to 4NF gained little | moderate | — | [48] | — |
+| databases-45 | Full denormalisation degraded PostgreSQL read performance by 1.95x to 2.91x on TPC-H queries, because wider rows cut page density and multiplied block reads, while composite indexes on the normalised schema matched or beat both | moderate | — | [49] | — |
+| databases-46 | Moderate denormalisation of a 3NF manufacturing-execution schema cut response time by 99 percent and raised throughput 97 percent in a load test | contested | Contradicted by [47], [48] and [49], each of which measured the redundancy penalty outrunning the join saving. The boundary is whether the wider rows still fit the buffer pool, and [50] does not report it | [50] | — |
+| databases-47 | Classical normalisation theory assumes no duplicates and no nulls, so it does not fit real SQL data, and some SQL schemas cannot be brought into Boyce-Codd normal form | moderate | — | [51] | — |
+| databases-48 | Tables not involved in any foreign key tend to see few or no schema updates; the tables with many foreign keys are born early and are the ones heavily updated | moderate | — | [52] | — |
+| databases-49 | Foreign key constraints have a negligible effect on raw SQL query performance, within experimental variance | moderate | — | [55] | — |
+| databases-50 | Across 221,171 real schemas on GitHub, 1.7 million tables carry about 700 thousand foreign key relationships, so most tables declare none | moderate | — | [54] | — |
+| databases-51 | Application developers building on schema-free NoSQL stores still carry an implicit schema, and its design and evolution can be extracted from their code | moderate | — | [53] | — |
+| databases-52 | SQL code smells are prevalent and persistent in data-intensive projects: across 150 projects they are introduced early, left unfixed, and associated with bugs more weakly than traditional smells | moderate | — | [56][59] | — |
+| databases-53 | Index abuse is the most frequent database schema smell across 2,925 production systems, and using an ORM does not immunise an application from schema smells | moderate | — | [57] | — |
+| databases-54 | SQL development tasks take significantly longer to complete and need significantly more code changes than tasks without SQL, across 20 Apache projects | moderate | — | [58] | — |
+| databases-55 | Continuous automatic index management on customer workloads found a 15 percent performance gain and a 60 percent space reclamation potential from dropping unused indexes | moderate | — | [60] | — |
+| databases-56 | Index selection algorithms differ widely in solution quality and runtime, and none dominates across the Join Order, TPC-H and TPC-DS benchmarks | moderate | — | [61] | — |
+| databases-57 | An index costs 5 to 15 percent additional storage and imposes maintenance work on every change to the indexed table, which is why index tuning has to estimate maintenance cost for write-heavy workloads | moderate | — | [62][63] | — |
+| databases-58 | On disk, the B+-tree performs well across workload types and datasets, and a learned index beats it only on a specific workload | moderate | — | [64] | — |
+| databases-59 | A schema change that needs a full table lock can be run with zero downtime by keeping both schema versions live and migrating the data underneath, at acceptable overhead, across 95 industrial evolution scenarios | moderate | — | [65] | — |
+| databases-60 | Many common schema changes cause anomalies and corruption in a distributed store unless they are replaced by a sequence of changes in which every server is at most one schema version behind | moderate | — | [66] | — |
+| databases-61 | Migrating data lazily on access lets a backwards-incompatible schema migration proceed with near-invisible impact on transaction throughput and latency | moderate | — | [67][87] | — |
+| databases-62 | Synchronising a schema change with concurrent queries can leave data inaccessible for minutes or hours under long-running queries, and versioning the metadata removes the synchronisation | moderate | — | [68] | — |
+| databases-63 | Schema evolution remains error-prone and time-consuming for lack of tooling: Wikipedia alone went through more than 170 schema versions, and 15 evolution histories hold almost 2,000 schema changes | moderate | — | [69][70] | — |
+| databases-64 | On ordinary storage an LSM-tree has lower write amplification and space cost than a B-tree, and the gap closes on hardware with built-in transparent compression | moderate | — | [71] | — |
+| databases-65 | The compaction strategy decides an LSM engine's write amplification, throughput, lookup cost and space, and most engines ship one hand-picked strategy | moderate | — | [72] | — |
+| databases-66 | LSM-based engines suffer write stalls and large performance variance from the mismatch between fast in-memory writes and slow background I/O | moderate | — | [73] | — |
+| databases-67 | Published engine benchmarks are usually run in ways that do not reflect real use and are reported in too little detail to replicate, and small changes to settings reverse their conclusions | strong | — | [75][76][77] | — |
+| databases-68 | All six popular engines tested delivered less than expected on NVMe storage, because their I/O size, parallelism and sequentiality assumptions were tuned for older devices | moderate | — | [78] | — |
+| databases-69 | The prevalence of empirically suboptimal plans correlates with the number of operators an engine supports, across four engines and over a million executions | moderate | — | [79][80] | — |
+| databases-70 | Java-based benchmark harnesses distort tail-latency observations, and the usual focus on throughput hides it | moderate | — | [81] | — |
+| databases-71 | Thread-pool and connection-pool sizes significantly affect an n-tier application's performance at high utilisation, and a size that is right on one hardware configuration is over- or under-allocated on a slightly different one | moderate | — | [82][83] | — |
+| databases-72 | A small connection pool beats a large one: five connections an instance gave the best latency in a three-instance service, and a pooler in front of PostgreSQL cut host CPU by 15 percent and memory by 25 to 50 percent | moderate | — | [84][85] | — |
+| databases-73 | Buffer-pool memory is the usual bottleneck of a cloud OLTP instance, and tuning it per instance cut memory 17 percent across 10,000 production instances without breaching response-time limits | moderate | — | [86] | — |
+| databases-74 | An index is free: it speeds up reads and costs nothing on writes | folklore | The belief behind index abuse, the most frequent schema smell in [57]. [62] and [63] measure the storage and maintenance cost, and [60] found a 60 percent space reclamation potential in unused indexes | — | — |
+| databases-75 | The optimiser picks a bad plan because its cost model is wrong | folklore | The intuition behind tuning cost parameters. [1], [2] and [3] disentangle the components and find cardinality estimation dominant and the cost model comparatively unimportant | — | — |
+| databases-76 | A more accurate cardinality estimator always produces a better plan | folklore | The assumption behind ranking estimators by q-error. [4] and [9] show an estimator with worse accuracy producing cheaper plans and faster runtimes | — | — |
+| databases-77 | Denormalising a schema always makes reads faster | folklore | The stated reason for most denormalisation. [47], [48] and [49] each measured the redundancy penalty outrunning the join saving; only [50] found the belief holding, and it did not report the buffer-pool boundary | — | — |
+| databases-78 | Foreign key constraints slow queries down, so drop them for performance | folklore | One of the reasons foreign keys are scarce in [46] and [54]. [55] measures the query-time difference as within experimental variance | — | — |
+| databases-79 | An ORM hides the database, so the developer need not know what queries it generates | folklore | The framework's selling point. [11], [14] and [15] find the queries it generates are the performance bugs, and [57] finds ORM use does not prevent schema smells | — | — |
+| databases-80 | Serializable isolation is too slow to use in production | folklore | The reason engines default to weaker levels. [27] measures serializable execution on a multi-version engine at very little cost over snapshot isolation | — | — |
+| databases-81 | A write that has returned from fsync is durable | folklore | The contract every engine relies on. [39] finds no engine handles a failed fsync sufficiently, and [40] induced data loss in all eight engines tested under power faults | — | — |
+| databases-82 | An application-level uniqueness or presence check is as safe as a database constraint | folklore | The practice [20] measures as 37 times more common than transactions; a measured share of those checks corrupts data under concurrent writes | — | — |
+| databases-83 | A schema change is a one-line ALTER TABLE that is safe to run at any time | folklore | [36] found blocking operations very common over six years of one system's changes, and [68] records synchronisation leaving data inaccessible for minutes or hours | — | — |
+| databases-84 | An LSM-tree is always the better engine for writes and a B-tree for reads | folklore | The received design rule. [71] closes the write-amplification gap on compressing hardware, and [73] and [66] record the write stalls the rule omits | — | — |
+| databases-85 | A published benchmark comparing engines tells you which engine is faster for your workload | folklore | [76] finds the comparisons run in ways that do not reflect real use, and [77] finds their conclusions reverse under different settings | — | — |
+| databases-86 | A bigger connection pool gives more throughput | folklore | [84] found five connections an instance best, and [82] found the right pool size changes with the hardware and can be an over-allocation | — | — |
+| databases-87 | A schema-free NoSQL store means the application has no schema to evolve | folklore | [51] extracts the implicit schema and its evolution history from ten applications' code | — | — |
 
 ## Research log
 
 | Pass | Date | Level reached | Queries | Added |
 |---|---|---|---|---|
 | 1 | 2026-09-13 | L1 | 6 | 51 claims, ungraded |
+| 2 | 2026-09-13 | L2 | 6 | 22 graded claims and 14 folklore rows; all 51 earlier claims graded |
 
 ### Queries already run
 
@@ -106,33 +152,67 @@ Verbatim, so a later pass can target what these did not reach.
 - `database crash consistency fsync failure durability bugs empirical study`
 - `multi-version concurrency control locking contention long-running transactions performance empirical evaluation`
 - `relational schema design normalization denormalization foreign key constraints empirical study`
+- `index maintenance overhead write throughput unused redundant indexes empirical`
+- `SQL code smells anti-patterns hand-written queries prevalence empirical study`
+- `online schema change zero-downtime database migration production practice`
+- `LSM-tree versus B-tree storage engine write amplification read performance empirical comparison`
+- `developers beliefs database performance misconceptions contradicted by measurement`
+- `database connection pool size throughput latency empirical evaluation`
 
 ## Open gaps
 
-**By candidate line, after one pass:**
+**The count is six.** Keyable claims by line after two passes, counted by hand
+against the ledger, since the bank's tags do not carry the categories yet:
 
-| Line | Claims | Route to sixteen |
-|---|---|---|
-| Indexes & Query Plans | 9 (`-01` to `-09`) | Deep. Index selection, covering indexes, statistics staleness and clustered-key choice are unqueried |
-| Queries & SQL | 8 (`-10` to `-17`) | Deep on ORM cost. SQL anti-patterns in hand-written SQL, pagination and injection are unqueried |
-| Transactions & Concurrency Control | 9 (`-18` to `-26`) | **The probe passes.** None of the nine cites a source in the system design ledger. Deadlock frequency, lock-wait timeouts and isolation-level defaults in practice are unqueried |
-| Schema Change & Migrations | 8 (`-27` to `-34`) | Adequate. Online schema change tools, zero-downtime migration practice and migration-script defects are unqueried |
-| Storage & Durability | 7 (`-35` to `-41`) | Deep on crash consistency. Storage engine choice (LSM against B-tree), vacuum and bloat, connection cost and workload isolation are unqueried |
-| Schema Design & Constraints | 10 (`-42` to `-51`) | Adequate and **contested**: `-43`, `-44` and `-45` find normalisation wins and `-46` finds denormalisation wins. L2 must grade the boundary |
+| Line | Keyable | Folklore | Claims |
+|---|---|---|---|
+| Indexes & Query Plans | 16 | 3 | `-01` to `-09`, `-55` to `-58`, `-69`; folklore `-74`, `-75`, `-76` |
+| Queries & SQL | 11 | 1 | `-10` to `-17`, `-52`, `-53`, `-54`; folklore `-79` |
+| Transactions & Concurrency Control | 9 | 2 | `-18` to `-26`; folklore `-80`, `-82` |
+| Schema Change & Migrations | 13 | 1 | `-27`, `-28`, `-30` to `-34`, `-59` to `-63`; folklore `-83` |
+| Storage & Durability | 13 | 4 | `-35` to `-41`, `-64` to `-68`, `-70` to `-73`; folklore `-81`, `-84`, `-85`, `-86` |
+| Schema Design & Constraints | 9 | 3 | `-29`, `-42` to `-45`, `-47` to `-51`; folklore `-77`, `-78`, `-87` |
+
+`-46` is contested and counts toward no line. The two thinnest lines are
+Transactions & Concurrency Control and Schema Design & Constraints at nine,
+then Queries & SQL at eleven. Nothing merges: no two lines share a subject, and
+the widest line is under twice the thinnest. **Storage & Durability holds
+benchmarking and capacity claims (`-67` to `-73`) beside crash consistency**,
+which is the widest single line. If a later pass takes it past twice its
+neighbours, the split is Storage & Durability from Capacity & Workload, and
+the epic records it then.
+
+**The transactions kill condition does not fire.** Nine keyable claims cite
+nothing in the system design ledger, and the unqueried subjects (deadlock
+frequency in production, lock-wait timeout practice, what a long transaction
+costs an OLTP workload) are on this side of the seam.
+
+**What the folklore pass found.** Querying the disconnect directly returned
+almost nothing: the belief-and-correction pairs came from the L1 sources
+re-read, and from the index and benchmarking queries. Fourteen rows against a
+target of twelve, at least one in every line, and Queries & SQL, Transactions
+and Migrations hold one or two each. QUIZ-273 must find a second row for
+Queries & SQL and Migrations, and the candidates are: that pagination by
+OFFSET is free, that a prepared statement makes injection impossible, and that
+an expand-and-contract migration is only for large tables.
 
 **What no claim can reach.** The definitional questions: what a LEFT JOIN
 returns, what NULL means, what GROUP BY does, what a foreign key is for, what
 SELECT FOR UPDATE does. These are correct entry-tier questions and stay uncited.
 
-**What the L2 pass must do.** Grade all 51. Query the folklore: that an index is
-free, that normalisation always slows reads, that SERIALIZABLE is too slow to
-use, that an ORM hides the database, that foreign keys cost performance, that
-fsync means durable. Query the unqueried subjects named above, one per line.
-Resolve the normalisation contradiction between `-43` to `-45` and `-46` with a
-boundary, not a grade.
+**What the L3 pass must do.** Bound every keyable claim with the engine, the
+version and the setting it was measured on. The in-memory concurrency results
+(`-20` to `-24`) do not transfer to disk-based engines without saying so. The
+crash-consistency results name file systems and engine versions that have
+since changed. `-41` measures distributed stores and must say so or move to
+system design. `-04`, `-32` and `-49` rest on single low-citation studies and
+need their weakness named.
 
-**`-41` is borrowed.** It measures distributed stores and not single-node
-engines. L3 must bound it or system design must take it.
+**What the aimed passes must find.** Transactions: deadlock frequency, lock
+waits and long transactions in production OLTP. Schema Design: constraint
+usage beyond foreign keys, surrogate against natural keys, and UUID keys on a
+clustered index. Queries & SQL: pagination, injection prevalence, prepared
+statements. Each line needs the second folklore row named above.
 
 ## Sources
 
@@ -191,3 +271,35 @@ engines. L3 must bound it or system design must take it.
 53. [An Empirical Study on the Design and Evolution of NoSQL Database Schemas](https://consensus.app/papers/details/9c090aa6e4705239805f119a038fb16f/?utm_source=claude_desktop) (Stefanie Scherzinger et al., 2020, 35 citations, ArXiv, DOI: 10.1007/978-3-030-62522-1_33)
 54. [SchemaPile: A Large Collection of Relational Database Schemas](https://consensus.app/papers/details/ca686c77641f55629fee63d7eeb8f7bf/?utm_source=claude_desktop) (Till Döhmen et al., 2024, 26 citations, Proceedings of the ACM on Management of Data, DOI: 10.1145/3654975)
 55. [INTELLIGENT ANALYSIS OF PERFORMANCE RESULTS BASED ON OBJECT-RELATIONAL MAPPING STRATEGIES AND FOREIGN KEY CONSTRAINTS IN SQL DATABASES](https://consensus.app/papers/details/b0df89a8b6b75f65b47bc7d1cedeaae4/?utm_source=claude_desktop) (Oleksandra Rybak et al., 2026, 0 citations, Electronics and Information Technologies, DOI: 10.30970/eli.33.8)
+56. [On the Prevalence, Impact, and Evolution of SQL Code Smells in Data-Intensive Systems](https://consensus.app/papers/details/8bf189b2b1d258669071a5de951379cf/?utm_source=claude_desktop) (B. Muse et al., 2020, 52 citations, 2020 IEEE/ACM 17th International Conference on Mining Software Repositories (MSR), DOI: 10.1145/3379597.3387467)
+57. [Smelly Relations: Measuring and Understanding Database Schema Quality](https://consensus.app/papers/details/c3aa95c40ec45f23a104f171db23a11f/?utm_source=claude_desktop) (Tushar Sharma et al., 2017, 33 citations, 2018 IEEE/ACM 40th International Conference on Software Engineering: Software Engineering in Practice Track (ICSE-SEIP), DOI: 10.1145/3183519.3183529)
+58. [Studying the characteristics of SQL-related development tasks: An empirical study](https://consensus.app/papers/details/45725edd5daf518cb99bd01576891b9f/?utm_source=claude_desktop) (D. A. D. Costa et al., 2023, 2 citations, Empirical Software Engineering, DOI: 10.1007/s10664-023-10295-x)
+59. [SQLCheck: Automated Detection and Diagnosis of SQL Anti-Patterns](https://consensus.app/papers/details/56c687cdb3245d60ac8060590b4f9b3c/?utm_source=claude_desktop) (Visweswara Sai Prashanth Dintyala et al., 2020, 27 citations, Proceedings of the 2020 ACM SIGMOD International Conference on Management of Data, DOI: 10.1145/3318464.3389754)
+60. [Automatic Indexing in Oracle](https://consensus.app/papers/details/4dd1e9ed80cd537fb354eeff2440a2e4/?utm_source=claude_desktop) (Sunil Chakkappen et al., 2025, 4 citations, Proc. VLDB Endow., DOI: 10.14778/3750601.3750616)
+61. [Magic mirror in my hand, which is the best in the land?](https://consensus.app/papers/details/9b89e5945e67561fa4d43e9137eee049/?utm_source=claude_desktop) (Jan Kossmann et al., 2020, 100 citations, Proceedings of the VLDB Endowment, DOI: 10.14778/3407790.3407832)
+62. [AutoIndex: An Incremental Index Management System for Dynamic Workloads](https://consensus.app/papers/details/3268b1b686de55abb6012cb1944e3ab7/?utm_source=claude_desktop) (Xuanhe Zhou et al., 2022, 42 citations, 2022 IEEE 38th International Conference on Data Engineering (ICDE), DOI: 10.1109/icde53745.2022.00210)
+63. [Two Birds, One Stone: A Fast, yet Lightweight, Indexing Scheme for Modern Database Systems](https://consensus.app/papers/details/b59b074239b158258a8cc5dbdcd6ea59/?utm_source=claude_desktop) (Jia Yu et al., 2016, 32 citations, Proc. VLDB Endow., DOI: 10.14778/3025111.3025120)
+64. [Updatable Learned Indexes Meet Disk-Resident DBMS - From Evaluations to Design Choices](https://consensus.app/papers/details/b56531121aec5c5d977dca60d1b5c96f/?utm_source=claude_desktop) (Hai Lan et al., 2023, 48 citations, Proceedings of the ACM on Management of Data, DOI: 10.1145/3589284)
+65. [Zero-Downtime SQL Database Schema Evolution for Continuous Deployment](https://consensus.app/papers/details/7507d48ed2b456b3b9a213c3a925a3e3/?utm_source=claude_desktop) (M. D. Jong et al., 2017, 23 citations, 2017 IEEE/ACM 39th International Conference on Software Engineering: Software Engineering in Practice Track (ICSE-SEIP), DOI: 10.1109/icse-seip.2017.5)
+66. [Online, Asynchronous Schema Change in F1](https://consensus.app/papers/details/50f8df5fb7965381ae918bc805c59b90/?utm_source=claude_desktop) (I. Rae et al., 2013, 45 citations, Proc. VLDB Endow., DOI: 10.14778/2536222.2536230)
+67. [BullFrog: Online Schema Evolution via Lazy Evaluation](https://consensus.app/papers/details/11d8d035edd65a3fabddcf76ec9fc284/?utm_source=claude_desktop) (Souvik Bhattacherjee et al., 2021, 15 citations, Proceedings of the 2021 International Conference on Management of Data, DOI: 10.1145/3448016.3452842)
+68. [MD-MVCC: Multi-version Concurrency Control for Schema Changes in Azure SQL Database](https://consensus.app/papers/details/f41a395e1f4c5694842ec84ecd26c813/?utm_source=claude_desktop) (Panagiotis Antonopoulos et al., 2025, 2 citations, Proc. VLDB Endow., DOI: 10.14778/3750601.3750605)
+69. [Automating the database schema evolution process](https://consensus.app/papers/details/9ee745b919db5de197c796c16849f6fc/?utm_source=claude_desktop) (C. Curino et al., 2013, 136 citations, The VLDB Journal, DOI: 10.1007/s00778-012-0302-x)
+70. [Graceful database schema evolution: the PRISM workbench](https://consensus.app/papers/details/6315b72fad615acc88849e95f73c716a/?utm_source=claude_desktop) (C. Curino et al., 2008, 226 citations, Proc. VLDB Endow., DOI: 10.14778/1453856.1453939)
+71. [Closing the B-tree vs. LSM-tree Write Amplification Gap on Modern Storage Hardware with Built-in Transparent Compression](https://consensus.app/papers/details/ccacf552425c59b8965bc2e3af27c28d/?utm_source=claude_desktop) (Yifan Qiao et al., 2021, 22 citations, ArXiv, DOI: 10.48550/arxiv.2107.13987)
+72. [Constructing and Analyzing the LSM Compaction Design Space](https://consensus.app/papers/details/fe01e75e48205586aa93ab490183b9c1/?utm_source=claude_desktop) (Subhadeep Sarkar et al., 2021, 83 citations, Proc. VLDB Endow., DOI: 10.14778/3476249.3476274)
+73. [On Performance Stability in LSM-based Storage Systems](https://consensus.app/papers/details/4bf9ebd4b5c15fca9e68bcd3d42051ff/?utm_source=claude_desktop) (Chen Luo et al., 2019, 56 citations, ArXiv, DOI: 10.14778/3372716.3372719)
+74. [Bf-Tree: A Modern Read-Write-Optimized Concurrent Larger-Than-Memory Range Index](https://consensus.app/papers/details/f689c4cd725d508e8f1d8cef658a9e2d/?utm_source=claude_desktop) (Xiangpeng Hao et al., 2024, 16 citations, Proc. VLDB Endow., DOI: 10.14778/3681954.3682012)
+75. [Fair Benchmarking Considered Difficult: Common Pitfalls In Database Performance Testing](https://consensus.app/papers/details/4f1b6f16566159a7b7eaa1580de7b117/?utm_source=claude_desktop) (Mark Raasveldt et al., 2018, 30 citations, Proceedings of the Workshop on Testing Database Systems, DOI: 10.1145/3209950.3209955)
+76. [Database management system performance comparisons: A systematic literature review](https://consensus.app/papers/details/e51f6332554759e38eb95104dc114ec5/?utm_source=claude_desktop) (Toni Taipalus, 2023, 52 citations, J. Syst. Softw., DOI: 10.1016/j.jss.2023.111872)
+77. [A Study of Database Performance Sensitivity to Experiment Settings](https://consensus.app/papers/details/0fbfc4d8a55e50a0aa402dea4438a052/?utm_source=claude_desktop) (Yang Wang et al., 2022, 15 citations, Proc. VLDB Endow., DOI: 10.14778/3523210.3523221)
+78. [When Database Meets New Storage Devices: Understanding and Exposing Performance Mismatches via Configurations](https://consensus.app/papers/details/4e6ffcf1a9c35b9f9f5626f331ce066f/?utm_source=claude_desktop) (Haochen He et al., 2023, 17 citations, Proc. VLDB Endow., DOI: 10.14778/3587136.3587145)
+79. [Identifying the Root Causes of DBMS Suboptimality](https://consensus.app/papers/details/d81d280aa8e05d9099a774fb815fc973/?utm_source=claude_desktop) (Sabah Currim et al., 2024, 2 citations, ACM Transactions on Database Systems, DOI: 10.1145/3636425)
+80. [Have query optimizers hit the wall?](https://consensus.app/papers/details/90931134987558ca8a3c7006970306f5/?utm_source=claude_desktop) (R. Snodgrass et al., 2021, 6 citations, The VLDB Journal, DOI: 10.1007/s00778-021-00689-y)
+81. [Tell-Tale Tail Latencies: Pitfalls and Perils in Database Benchmarking](https://consensus.app/papers/details/fcc74cc38d5152679065bdf98678380c/?utm_source=claude_desktop) (Michael Fruth et al., 2021, 5 citations, ArXiv, DOI: 10.1007/978-3-030-94437-7_8)
+82. [Optimizing N-Tier Application Scalability in the Cloud](https://consensus.app/papers/details/8edfb74b3d7f5c3e893b2822e2b796cf/?utm_source=claude_desktop) (Qingyang Wang et al., 2019, 10 citations, ACM Transactions on Modeling and Performance Evaluation of Computing Systems (TOMPECS), DOI: 10.1145/3326120)
+83. [Optimizing utilization of resource pools in web application servers](https://consensus.app/papers/details/cd56caefca555678beb36bf23d8a2479/?utm_source=claude_desktop) (Alexander Totok et al., 2010, 4 citations, Concurrency and Computation: Practice and Experience, DOI: 10.1002/cpe.1572)
+84. [Database Connection Pool in Microservice Architecture](https://consensus.app/papers/details/47e0d788e35e5f638b93caa594c725db/?utm_source=claude_desktop) (Nur Ayuni Nor Sobri et al., 2022, 1 citations, Journal of Electrical & Electronic Systems Research, DOI: 10.24191/jeesr.v20i1.004)
+85. [Evaluation of connection pool PgBouncer efficiency for optimizing relational database computing resources](https://consensus.app/papers/details/af1fc17522df57eb98bf01667b1edeb7/?utm_source=claude_desktop) (A. S. Boronnikov et al., 2024, 1 citations, Russian Technological Journal, DOI: 10.32362/2500-316x-2024-12-3-7-24)
+86. [iBTune: Individualized Buffer Tuning for Large-scale Cloud Databases](https://consensus.app/papers/details/81437a90fbef5cdd9a06b9982ee9592b/?utm_source=claude_desktop) (Jian Tan et al., 2019, 95 citations, Proc. VLDB Endow., DOI: 10.14778/3339490.3339503)
+87. [Online Schema Evolution is (almost) Free for Snapshot Databases](https://consensus.app/papers/details/35960972b32754d59da99762ae0f2a39/?utm_source=claude_desktop) (Tianxun Hu et al., 2022, 7 citations, ArXiv, DOI: 10.48550/arxiv.2210.03958)
