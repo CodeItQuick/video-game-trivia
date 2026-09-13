@@ -40,7 +40,7 @@
 | E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
 | E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
 | E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
-| E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Planned 2026-09-13 |
+| E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
 
 ---
 
@@ -13149,6 +13149,13 @@ scripts take a bank directory or a ledger path and need no change.
 **`databases` is not in the research skill's Scope.** Neither is observability,
 which E18 omitted. QUIZ-266 admits both.
 
+**E22 is complete, 2026-09-13.** The bank holds 400 questions across six
+categories, the ledger holds 130 rows at L4 with 111 keyable, and every form
+and structural gate is clean. Fifteen tickets shipped and QUIZ-271 was
+skipped as merged. The count the ledger decided was six, the transactions
+kill condition never fired, and Indexes & Query Plans finished with nine
+claims at the ceiling, which is where the next pass on this bank starts.
+
 **400 is fixed. The count is not, and the ledger decides it.** `CONTEXT.md`
 says the count is the number of subjects the ledger grades, and never a number
 chosen first. The six lines below are candidates that aim the L1 and L2
@@ -14048,8 +14055,42 @@ About 72 more, to a bank of about 328. Same shape as QUIZ-278.
 ---
 
 ### QUIZ-281 · Grow the databases bank, round 5 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-280
+
+**Shipped:** 2026-09-13. **70 questions appended, 18/17/17/18, taking the bank
+from 330 to exactly 400 at 100 a tier.** This closes E22. Domain 406 and
+server 319 passing. Entry comparison against `HEAD`: **70 added, 0 changed, 0
+removed**. Friction 0 of 400, length 0 of 400 after 23 were levelled from
+index 83 up.
+
+**The final grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 16 | 17 | 17 | 16 | 66 |
+| Indexes & Query Plans | 16 | 17 | 16 | 16 | 65 |
+| Schema Design & Constraints | 17 | 17 | 17 | 16 | 67 |
+| Transactions & Concurrency Control | 16 | 17 | 16 | 17 | 66 |
+| Schema Change & Migrations | 18 | 16 | 16 | 16 | 66 |
+| Storage & Durability | 17 | 16 | 18 | 19 | 70 |
+
+**Zero empty cells of 24, floor 65, tier spread 1.00x.**
+
+**What the next epic needs.** 400 questions key 111 keyable claims at **3.60
+a claim**, the same ratio E21 landed on, with **zero uncovered claims and zero
+uncited by design**, since the definitional questions the old bank asked were
+replaced rather than kept. 54 questions carry a folklore distractor from the
+ledger's eighteen rows. Ten claims sit at the ceiling of five, nine of them
+in Indexes & Query Plans, which held fourteen keyable claims against a line
+of 65 and finished at 4.6 a claim. That line has no headroom: another round
+there needs a research pass first, or declared facets.
+
+**Across the five rounds:** 360 questions appended, five stem collisions
+refused by the append script, 106 answers levelled by the bounded script,
+one inverted reference caught by the ledger validator, one floor typed ahead
+of the grid caught by the guard. Every round ran the four QUIZ-265 scripts in
+the order the skill names.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14355,4 +14396,4 @@ gate.
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |

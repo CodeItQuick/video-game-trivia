@@ -914,5 +914,192 @@ const databaseEngineerQuestions = [
         tags: ['Storage & Durability', 'Configuration'],
         explanation: 'Three machine-learning tuning algorithms run through a tuning service on an enterprise Oracle installation with a real workload trace produced configurations that improved performance by 45 percent over the enterprise-grade configuration, while also exposing deployment and measurement issues earlier research had overlooked. The expert configuration was the baseline the algorithms beat.'
     },
+    {
+        setup: 'A colleague argues that NULL research has solved the practical problems and the remaining issues are user error.',
+        question: 'What did the practitioner survey conclude about the research?',
+        a: 'Solved',
+        b: 'Adopted',
+        c: 'Misdirected',
+        e: 'Unnecessary',
+        mmr: 300,
+        tags: ['Queries & SQL', 'NULL'],
+        explanation: 'A survey of everyday null usage found nulls ubiquitous and SQL\'s handling of them causing multiple problems of varying severity, and concluded that foundational research on nulls has been addressing problems of limited practical relevance. The theory-practice gap is the finding, and the everyday problems are not user error but the language\'s own three-valued logic meeting real data.'
+    },
+    {
+        setup: 'A teammate says B-trees are obsolete for write-heavy work on modern hardware.',
+        question: 'How large was the median fix in twelve applications?',
+        a: 'A rewrite',
+        b: 'Hundreds of lines',
+        c: 'Under five lines',
+        e: 'A schema change',
+        mmr: 300,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Nine ORM performance anti-patterns generalised from more than 200 issues in twelve real applications were fixed with fewer than five lines of code change in most of 64 cases, for a median twofold speedup and up to 39 times, with developers confirming many of the issues. The hundreds of queries came from one line the ORM hid, and the fix is that line.'
+    },
+    {
+        setup: 'You are asked to justify an index-cleanup project with a number before the DBAs will drop anything.',
+        question: 'What space did automatic indexing find reclaimable?',
+        a: 'Five percent',
+        b: 'A fifth',
+        c: 'Sixty percent',
+        e: 'Nearly all',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Unused Indexes'],
+        explanation: 'Continuous automatic index management on customer workloads, creating beneficial indexes and dropping unused ones as the workload evolves, found a sixty percent space reclamation potential and a fifteen percent performance improvement, with regressions handled by plan management rather than by dropping the new index. The number the DBAs want is a potential, and it is that large.'
+    },
+    {
+        setup: 'You are asked whether the planner should ever pick a plan that is not the cheapest by estimate.',
+        question: 'When did a non-cheapest plan measure faster?',
+        a: 'Never',
+        b: 'On small tables',
+        c: 'When estimates err',
+        e: 'Only in memory',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Robust Plans'],
+        explanation: 'Combining three robustness metrics with estimated cost in plan selection gave up to a 3.49 times speedup over conventional lowest-cost selection on real-world and synthetic benchmarks, because the cheapest plan by estimate is optimal only if the estimate is right and estimation errors were an evident, unaddressed problem in plan selection. The plan that tolerates the error wins when the error comes.'
+    },
+    {
+        setup: 'A teammate cites a decision-support case where fewer joins meant faster queries and wants your warehouse flattened.',
+        question: 'What did three servers measure on such databases?',
+        a: 'Faster queries',
+        b: 'No change',
+        c: 'Slower queries',
+        e: 'Smaller storage',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'Testing degrees of normalisation on a decision-support database across three popular relational servers found the penalty from the extra volume that redundancy adds in lower normal forms larger than the gain from the reduced number of joins, even for small databases. The consensus the teammate cites was common knowledge, and it had hardly been measured until it was.'
+    },
+    {
+        setup: 'A migration to a document store is proposed on the grounds that schema-free storage removes schema evolution work.',
+        question: 'What did the study of ten such projects trace instead?',
+        a: 'No evolution',
+        b: 'Engine-managed evolution',
+        c: 'Code-side evolution',
+        e: 'Frozen models',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Implicit Schema'],
+        explanation: 'Given the source of ten real applications using object-NoSQL mappers, the implicit database schema was extracted from the code, its size captured, its denormalisation checked, and its evolution traced through the entire project history. The evolution work did not disappear; it moved into the code, where old record shapes persist and every reader has to handle all of them.'
+    },
+    {
+        setup: 'You are asked to size a schema-constraint test suite and want to know what the cheap criteria buy.',
+        question: 'What did the simplest criterion kill?',
+        a: 'Almost all seeded mutants',
+        b: 'About half of them',
+        c: 'About twelve percent',
+        e: 'None of them',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Constraint Testing'],
+        explanation: 'Coverage criteria for schema integrity constraints ranged from the simplest, which only exercises successful and unsuccessful INSERTs, killing as few as 12 percent of seeded constraint faults, to the most advanced, exercising multi-column keys and arbitrary CHECK constraints, killing 96 percent, across 34 schemas on three engines with differing semantics. The cheap suite tests the constraint was declared, not that it was right.'
+    },
+    {
+        setup: 'You reproduce a published concurrency-control comparison and get a different winner on the same benchmark.',
+        question: 'What did the basis-factor study say to check?',
+        a: 'The benchmark',
+        b: 'The hardware',
+        c: 'The implementations',
+        e: 'The paper\'s dates',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Control'],
+        explanation: 'Implementation choices unrelated to the concurrency control protocol, called basis factors, explained some of the reported performance differences between optimistic and multi-version control on main-memory multicore transactions. Given sensible choices, optimistic control did not collapse under high-contention TPC-C, and mixing implementations was called inappropriate for deep analysis. The winner was the implementation\'s.'
+    },
+    {
+        setup: 'A teammate rules out the engine as a cause of a wrong final state because the engine has millions of users.',
+        question: 'What did 140 real transaction bugs show?',
+        a: 'No wrong states',
+        b: 'Only crashes',
+        c: 'Wrong states happen',
+        e: 'Only slow commits',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Engine Bugs'],
+        explanation: 'A study of 140 transaction bugs from MySQL, PostgreSQL, SQLite, MariaDB, CockroachDB and TiDB found faulty transaction processing leading to incorrect database states as well as crashes, and a serial-schedule oracle later found 22 new violations in the latest versions of the same six engines. Millions of users exercise the common schedules; the bug lives in the rare one.'
+    },
+    {
+        setup: 'An engine upgrade changes the on-disk file format, and the application team is not told.',
+        question: 'What did the collateral-evolution study find can follow?',
+        a: 'Nothing',
+        b: 'Faster queries',
+        c: 'Program failure',
+        e: 'Smaller files',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Collateral Evolution'],
+        explanation: 'Separating the evolution of an application from the evolution of the database system used to store its data had collateral effects in the study: data loss, program failure and decreased performance. Three widely used engines\' file formats were studied over time alongside two applications\' schema changes, and how each side coped with the other\'s changes was where the problems appeared.'
+    },
+    {
+        setup: 'You must adapt an application to a renamed column, and half its SQL is assembled from strings at runtime.',
+        question: 'What did the tool study offer for that case?',
+        a: 'Nothing',
+        b: 'A faster grep',
+        c: 'Change simulation',
+        e: 'A new ORM',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Dynamic Queries'],
+        explanation: 'Runtime query building through string concatenation or an ORM significantly complicates adapting programs to schema changes, and the inconsistencies that slip through cause failures. A tool-supported approach lets developers analyse past co-evolution and simulate a schema change to determine the source locations it would affect, with recommendations for each, evaluated on three real Java systems using JDBC, Hibernate and JPA.'
+    },
+    {
+        setup: 'You are writing the test plan for a complex production schema change and want to know what usually goes untested.',
+        question: 'Which problem did the observed architect face?',
+        a: 'Writing the DDL',
+        b: 'Choosing table names',
+        c: 'Testing the database',
+        e: 'Sizing the disks',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Observing an architect through one complex PostgreSQL evolution surfaced six problems, and difficulty in testing the database\'s functionality was one of them, alongside dependency analysis, impact evaluation, replicating the change to other instances, a stale IDE model and no integrated tool. The DDL was written; whether the database still did what it should was the open question.'
+    },
+    {
+        setup: 'A teammate says your engine\'s ACID guarantee makes power-loss testing a waste of time.',
+        question: 'What did power-fault testing find in every engine tested?',
+        a: 'Nothing',
+        b: 'Only slowdowns',
+        c: 'ACID violations',
+        e: 'Only log growth',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Power Faults'],
+        explanation: 'Eight widely used databases, from open-source key-value stores to commercial OLTP servers, were subjected to simulated power faults with a record-and-replay framework and a ranking of where to inject, and all eight exhibited erroneous behaviour violating the ACID properties. Data loss was reproducibly induced in the commercial ones. The guarantee is a label until it is tested.'
+    },
+    {
+        setup: 'Your engine\'s update protocol assumes that a rename is atomic and that writes reach disk in order.',
+        question: 'What did the six-file-system study call such assumptions?',
+        a: 'Universally true',
+        b: 'Guaranteed everywhere',
+        c: 'File-system dependent',
+        e: 'Wholly irrelevant',
+        mmr: 300,
+        tags: ['Storage & Durability', 'File Systems'],
+        explanation: 'Applications use complex update protocols to persist state, and their correctness depends on subtle persistence properties of the file system, such as write ordering and atomicity, which varied widely across six popular Linux file systems. A tool that finds update-protocol code depending on such properties found sixty crash vulnerabilities across eleven widely used systems. The assumptions hold somewhere, not everywhere.'
+    },
+    {
+        setup: 'Your team fuzzes SQL statements for crashes and considers durability covered by the same fuzzer.',
+        question: 'What did the durability-bug study say about existing tools?',
+        a: 'They suffice',
+        b: 'They over-detect',
+        c: 'Miss durability bugs',
+        e: 'Find only crashes',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Durability Bugs'],
+        explanation: 'Existing testing methods were often inadequate for detecting durability bugs, particularly those causing data loss or inconsistency after an engine failure, because such bugs trigger on faults during file-system or kernel-level calls and show up only in the recovered data state. A tester built for that found 48 previously unknown durability bugs in eight engines, eight with CVEs.'
+    },
+    {
+        setup: 'Your engine\'s I/O settings assume small sequential writes, and the new NVMe array is being under-used.',
+        question: 'Which mismatches did the six-engine study find?',
+        a: 'CPU and memory',
+        b: 'Network and DNS',
+        c: 'Size, parallelism, sequentiality',
+        e: 'Locale and encoding',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Storage Devices'],
+        explanation: 'All six popular engines tested could suffer performance mismatches on NVMe SSDs, and the root causes were the engines\' unawareness of the new devices\' characteristics in I/O size, I/O parallelism and I/O sequentiality, exposed and analysed through controlled configuration tuning. Seventeen mismatches were reported and fifteen confirmed, and a fast detection framework followed.'
+    },
+    {
+        setup: 'Your Java benchmark harness shows a tidy latency histogram with almost no tail.',
+        question: 'What did the tail-latency study demonstrate?',
+        a: 'Tails are rare',
+        b: 'Java is precise',
+        c: 'Java hides tails',
+        e: 'Tails are irrelevant',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Benchmarks'],
+        explanation: 'Java-based benchmarking approaches were demonstrated to substantially distort tail-latency observations, and the discovery of such problems is inhibited by the common focus on throughput performance, which the distortion does not touch. Faithfully recording tails and pinpointing them to root causes requires a purposefully redesigned harness, because the runtime\'s own pauses land in the tail.'
+    },
 ];
 exports.default = databaseEngineerQuestions;

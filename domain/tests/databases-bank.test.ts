@@ -65,8 +65,9 @@ describe('the floor under each databases category', () => {
     // the whole of Schema Change & Migrations after the retag. QUIZ-272 raised
     // it to 5 by rewriting all forty questions in place, and QUIZ-276 to 17
     // with round 1, QUIZ-278 to 29 with round 2,
-    // QUIZ-279 to 41 with round 3, QUIZ-280 to 52 with round 4.
-    const QUESTIONS_PER_CATEGORY = 52;
+    // QUIZ-279 to 41 with round 3, QUIZ-280 to 52 with round 4,
+    // and QUIZ-281 to 65, where every category holds 65 to 69 of the 400.
+    const QUESTIONS_PER_CATEGORY = 65;
 
     const countIn = (questions: { tags: string[] }[], category: string): number =>
         questions.filter(question => categoryOf(question) === category).length;

@@ -903,5 +903,203 @@ const applicationDeveloperQuestions = [
         tags: ['Storage & Durability', 'Vacuum'],
         explanation: 'Frequent updates to the same rows create dead tuples and vacuum overhead. Lowering fillfactor to leave room in each page for heap-only-tuple updates reduced both read and write latency for the high-update workload in the one tuning study returned, because an in-page update avoids the row migration that creates the dead tuple. The measurement is thin; the mechanism is the engine\'s own.'
     },
+    {
+        setup: 'A teammate says dropping the ORM and writing SQL by hand will remove the performance anti-patterns for good.',
+        question: 'What did mining raw-SQL applications find?',
+        a: 'No anti-patterns',
+        b: 'The same ones',
+        c: 'Different ones',
+        e: 'Only ORM ones',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Anti-Patterns'],
+        explanation: 'The literature catalogued 24 database-access performance anti-patterns, almost all from ORM applications. Collecting performance bugs from web applications that access the database through language-provided SQL interfaces, which recent work had largely ignored, turned up ten new anti-patterns the catalogue did not cover. Hand-written SQL has its own ways to be slow.'
+    },
+    {
+        setup: 'A teammate says a SQL query that returns the expected rows on the sample data is correct.',
+        question: 'What did a large SQL judge measure?',
+        a: 'Always correct',
+        b: 'Usually wrong',
+        c: 'Sometimes wrong',
+        e: 'Never testable',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Testing Queries'],
+        explanation: 'An online judge for SQL with millions of submissions found more than 110,000 queries, about two percent, that passed their test cases without solving the problem, including deceptive errors written to satisfy the tests. The setting is education and the mechanism is a fixture\'s: sample data under-detects, so the expected rows on the sample are not proof.'
+    },
+    {
+        setup: 'EXPLAIN shows the planner expected 10 rows from a join that produced 100,000.',
+        question: 'Which component is most likely at fault?',
+        a: 'The cost model',
+        b: 'The plan search',
+        c: 'The cardinality estimate',
+        e: 'The index',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'The Join Order Benchmark disentangled the classic optimiser components and found cardinality estimation errors widespread and often the dominant cause of poor plans, with the cost model and enumeration mattering comparatively less. An expected-versus-actual row gap of four orders of magnitude is that error in the open, and the plan built on it was wrong before any cost was computed.'
+    },
+    {
+        setup: 'A teammate says the only way to make bad plans cheaper is to make the estimates better.',
+        question: 'What else did SQL Server measurements show helps?',
+        a: 'Nothing',
+        b: 'More memory',
+        c: 'Adaptive execution',
+        e: 'Bigger indexes',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Execution Techniques'],
+        explanation: 'On SQL Server, adaptive joins and bitmap filtering reduced the latency cost of a bad plan without changing the estimates at all, so how much a cardinality error costs depends on what the execution engine can recover at runtime. Better estimates are one lever; execution techniques that tolerate the error are another, and the study measured both.'
+    },
+    {
+        setup: 'A teammate says a planner with more operators to choose from will produce better plans.',
+        question: 'What did the million-execution study find?',
+        a: 'Much better plans',
+        b: 'No measurable effect',
+        c: 'More suboptimal plans',
+        e: 'Much faster planning',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'Across four engines, thousands of queries and over a million executions, the prevalence of empirically suboptimal plans correlated positively with the number of operators the engine supports, along with schema, data and query complexity. The model is correlational, and it suggests an upper bound on operators a planner can handle before performance suffers, possibly already reached.'
+    },
+    {
+        setup: 'A performance review recommends dropping foreign keys from the orders table to speed up reads.',
+        question: 'What did the measurement of that change find?',
+        a: 'Large speedup',
+        b: 'Small speedup',
+        c: 'No difference',
+        e: 'Slower reads',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'With one-to-one, one-to-many and many-to-many relationships tested with and without foreign key constraints, their presence or absence had a negligible influence on raw SQL query performance, within experimental variance. One thin study, and it measures exactly the recommendation. The slow paths it found were the ORM\'s N+1 queries, not the constraints the review wants to drop.'
+    },
+    {
+        setup: 'Your test for a CHECK constraint inserts a row with NULL in the checked column and the insert succeeds.',
+        question: 'What did a human study find about predicting that?',
+        a: 'Quite easy',
+        b: 'Entirely obvious',
+        c: 'Very hard',
+        e: 'Simply impossible',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'NULL'],
+        explanation: 'In a human study of generated schema tests, participants found the outcome of a test very difficult to predict when NULL was used with foreign keys and CHECK constraints, because a check that evaluates to unknown does not reject the row. Practitioners surveyed separately report the same trouble with nulls in production. The insert succeeding surprises most readers.'
+    },
+    {
+        setup: 'A teammate says most databases enforce their integrity rules with stored procedures.',
+        question: 'How often did ten open-source applications use them?',
+        a: 'Always',
+        b: 'Usually',
+        c: 'Rarely',
+        e: 'Sometimes',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Referential Integrity'],
+        explanation: 'Across ten popular open-source database applications and 160,000 revisions, stored procedures and referential integrity constraints were both rarely used. The integrity rules lived in application code instead, which six schema histories confirm for foreign keys. Rarely is not never, and the rule holds for open source rather than for every enterprise.'
+    },
+    {
+        setup: 'A teammate says a validation in the model class is a database constraint by another name.',
+        question: 'How much more used were such checks than transactions?',
+        a: 'Equally used',
+        b: 'Twice as used',
+        c: 'Thirty-seven times',
+        e: 'Less used',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Feral Concurrency Control'],
+        explanation: 'In open-source Rails applications, application-level invariants were the most popular means of ensuring integrity, over 37 times more used than transactions by usage count. Up to 87 percent of them actually hold; the remainder can corrupt data under concurrent writes because the check and the write are separate steps. A constraint by another name is not one.'
+    },
+    {
+        setup: 'A teammate refuses to use the serializable level because a textbook said it serialises everything.',
+        question: 'What did a modern multi-version design keep?',
+        a: 'Nothing',
+        b: 'Reads',
+        c: 'Concurrency',
+        e: 'Writes',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Serializability'],
+        explanation: 'A multi-version design for main-memory engines kept the high scan performance of single-version systems and the reads-never-block-writes property of snapshot isolation, while validating serializability cheaply through an adaptation of precision locking, at very little overhead over serial execution. Serializable is a guarantee about outcomes, not an instruction to run one transaction at a time.'
+    },
+    {
+        setup: 'A teammate says one slow read-only query cannot hurt writers on a multi-version engine, because readers never block writers.',
+        question: 'What did disk-resident measurement show?',
+        a: 'No effect',
+        b: 'Faster writes',
+        c: 'Throughput collapse',
+        e: 'Deadlocks',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Long Transactions'],
+        explanation: 'Readers never block writers under snapshot isolation, and yet in existing disk-resident implementations a single long-running query was shown to collapse transactional throughput, because it pins old versions and stalls their reclamation until every writer is paying for the versions it keeps alive. Fine-grained garbage collection restored robust performance in the study\'s engine.'
+    },
+    {
+        setup: 'Your migration ran a long sequence of ALTER statements without error, and a report now returns wrong totals.',
+        question: 'What did equivalent-schema testing show can cause this?',
+        a: 'Only your SQL',
+        b: 'Only stale statistics',
+        c: 'An engine bug',
+        e: 'Only bad data',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Engine Bugs'],
+        explanation: 'Building the same schema through a complex DDL sequence and through simple CREATE statements, then running the same queries on both, exposed 34 schema-related logic bugs across six widely used engines, 29 previously unknown. The bugs made queries return wrong results and statements leave wrong states after a DDL sequence had succeeded. Your SQL is the first suspect and not the only one.'
+    },
+    {
+        setup: 'Your impact tool reports that a column rename touches seventeen classes, and the developer has to open each one.',
+        question: 'What reporting level cut errors in the experiment?',
+        a: 'The whole class',
+        b: 'The whole package',
+        c: 'Method and field',
+        e: 'The whole repository',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'A tool that marks the components of an application potentially affected by a schema change was evaluated on a real system and in a controlled student experiment, and identifying impacts at the level of fields and methods reduced the time to conduct the change and the number of errors compared with class level. Seventeen classes is a search; the methods inside them are the answer.'
+    },
+    {
+        setup: 'After a table is renamed, a developer updates every Rails reference by hand over an afternoon.',
+        question: 'What did the refactoring study call that afternoon?',
+        a: 'Routine',
+        b: 'Fast',
+        c: 'Error-prone',
+        e: 'Unnecessary',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Refactoring'],
+        explanation: 'Updating application code to stay consistent with a changed data schema was found to be error-prone and time-consuming for developers, by prior study and by the authors\' own investigation, which is why a static analysis and transformation tool automated the refactoring and the consistency check for Rails and Django applications. The afternoon is where the missed reference hides.'
+    },
+    {
+        setup: 'A teammate says the tables that never change are the ones to optimise, since the rest keep moving.',
+        question: 'What share of tables never changed at all?',
+        a: 'None of them',
+        b: 'About a tenth',
+        c: 'About forty percent',
+        e: 'Nearly all of them',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across ten popular open-source database applications, eighty percent of schema changes fell on twenty to thirty percent of the tables, while nearly forty percent of the tables did not change at all through the whole history. Schemas evolved frequently, and the change was concentrated. Two fifths of the schema is stable ground and the rest is where the migrations live.'
+    },
+    {
+        setup: 'A teammate says keeping a transaction open while a user fills a long form is harmless if it only reads.',
+        question: 'What does the open transaction do to vacuum?',
+        a: 'Speeds it',
+        b: 'Nothing',
+        c: 'Blocks reclamation',
+        e: 'Restarts it',
+        mmr: 100,
+        tags: ['Storage & Durability', 'MVCC Bloat'],
+        explanation: 'One long-running transaction pins the oldest snapshot the engine must keep, so multi-version garbage collection cannot reclaim any version newer than that snapshot, and the latest MySQL and PostgreSQL were both measured as still vulnerable to it. On a disk-resident engine a single long query can collapse throughput the same way. A read-only transaction still holds the snapshot.'
+    },
+    {
+        setup: 'A teammate says crash bugs in the file system under the database need huge workloads to trigger.',
+        question: 'How many operations did most reported bugs need?',
+        a: 'Millions of operations',
+        b: 'Thousands of operations',
+        c: 'Three or fewer',
+        e: 'A whole day',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Crash Consistency'],
+        explanation: 'A study of crash-consistency bugs reported in Linux file systems over five years found most of them reproducible with workloads of three or fewer file-system operations on a newly created file system, with every one resulting from a crash after an fsync-related call. Tools built on that found 24 of 26 known bugs and ten new ones. Small bounded workloads are enough.'
+    },
+    {
+        setup: 'A teammate sizes the connection pool at one connection per expected concurrent user, several hundred.',
+        question: 'What did the pooling measurements favour?',
+        a: 'One per user',
+        b: 'An unlimited pool',
+        c: 'A small pool',
+        e: 'No pool whatsoever',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Connections'],
+        explanation: 'In a three-instance service, five connections per instance gave the best latency at 2,000 requests a second, and a pooler in front of PostgreSQL cut host CPU by fifteen percent and memory by a quarter to a half. Connections beyond what the server\'s cores can run in parallel queue inside the engine and add contention. Both studies are thin; the direction is what to keep.'
+    },
 ];
 exports.default = applicationDeveloperQuestions;
