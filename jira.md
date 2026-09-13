@@ -1490,7 +1490,28 @@ for — a quiz wired to the lobby with no bank behind it — is still worth catc
 ---
 
 ### QUIZ-265 · Land the authoring-round scripts in a skill
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-13, as E22's second step. Four scripts under
+`.claude/skills/converting-a-bank-to-categories/scripts/`, each taking a bank
+directory or a ledger path like their neighbours:
+
+| Script | Job | Refuses |
+|---|---|---|
+| `append-questions.mjs` | appends a batch to the tier arrays and writes each `<file>#<index>:key` into the ledger | a stem any of the seventeen bank directories already holds, or a batch that repeats one |
+| `level-answers.mjs` | rewrites named wrong answers of named questions | an index below `--from`, or any fix that names `c` |
+| `citation-entry-diff.mjs` | compares the generated citations file entry by entry against a git revision | exits 1 on any changed or removed entry |
+| `claim-usage.mjs` | per line, which claims have a free slot under the ceiling | nothing; it reports |
+
+The stem check reads every `*_questions/*.ts` under `domain/src`, so it runs
+across every bank and not only the one being grown. Three tests in
+`round-scripts.test.mjs` cover the two refusals and one append; run them with
+`node --test`. The skill's step 7 names all four in order.
+
+**What was not rebuilt:** the scratchpad versions themselves, which no session
+can reach. These are rewritten from the ticket's description and E21's round
+notes, and the append renders a question in the same shape the tier files
+already use.
 
 **Discovered by:** running E21's five rounds on 2026-09-11
 
@@ -14028,7 +14049,7 @@ gate.
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
-| QUIZ-265 | Land the authoring-round scripts in a skill | E2 Tech Debt | P2 | No        |
+| QUIZ-265 | Land the authoring-round scripts in a skill | E2 Tech Debt | P2 | Yes       |
 | QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
