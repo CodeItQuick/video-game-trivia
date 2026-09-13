@@ -3,7 +3,7 @@
 - **Area:** `databases`
 - **Banks:** `domain/src/databases_questions/{application_developer,backend_engineer,database_engineer,principal_data_engineer}.ts`
 - **Maturity:** L3
-- **Passes:** 3
+- **Passes:** 4
 - **Last researched:** 2026-09-13
 
 Opened by QUIZ-266, the first ticket of E22. All four tiers are in scope, on the
@@ -123,6 +123,12 @@ isolation-anomaly checkers system design grades.
 | databases-88 | PostgreSQL's serializable isolation, built on serializable snapshot isolation, performs only slightly below snapshot isolation and significantly beats two-phase locking on read-intensive workloads | moderate | PostgreSQL 9.1 on several benchmarks [88]; the algorithm's original implementation on a relational engine [89]. Read-intensive workloads show the largest advantage over two-phase locking | [88][89] | — |
 | databases-89 | Making an application serializable on a snapshot-isolation engine by adding conflicts costs from a few percent to 60 percent of throughput, depending on which conflicts are introduced and how much contention there is | moderate | One open-source and one commercial engine, 2008, with application-level modifications rather than an engine change. The 60 percent is under high contention | [90] | — |
 | databases-90 | On a disk-resident MVCC engine, a single long-running query can collapse transactional throughput under existing commit protocols | moderate | Out-of-memory (disk-resident) MVCC engines with existing commit protocols, measured before the paper's own techniques | [91] | — |
+| databases-91 | Prepared statements stop SQL injection by binding input as data, and developers still build queries by string concatenation often enough that runtime rewriting tools exist to convert them | moderate | Five commercial JSP applications under a benchmark of attacks [92]; one e-commerce login flow [93]. Both are demonstrations, not prevalence surveys | [92][93] | — |
+| databases-92 | SQL injection is a solved problem, because every framework uses prepared statements | folklore | Two decades after its first description it stays in the OWASP top ten and reports put most websites at risk [94], and [92] built a runtime rewriter because the prepared-statement practice is not as pervasive as advised | — | — |
+| databases-93 | Complex DDL sequences expose schema-related logic bugs in production engines: 34 across six relational engines, 29 previously unknown, where the same schema built two ways answered the same query differently | moderate | Six widely used relational engines under generated DDL sequences, with nine bugs fixed at publication [95] | [95] | — |
+| databases-94 | A migration that ran without an error left the schema the engine reports | folklore | [95] found 34 engine bugs where a DDL sequence produced a schema that answered queries wrongly, and [66] showed common schema changes corrupting a distributed store when servers ran two versions apart | — | — |
+| databases-95 | Tests for a schema's integrity constraints kill from 12 percent of seeded constraint faults under the simplest coverage criterion to 96 percent under the most advanced, and little work tests constraints at all despite industry advice | moderate | HyperSQL, PostgreSQL and SQLite over 34 schemas via mutation analysis; vendors interpret the SQL standard differently, so the criteria account for engine semantics [96][97] | [96][97] | — |
+| databases-96 | A declared constraint needs no test, because the engine enforces it | folklore | The engine enforces the constraint that was written. [96] shows written constraints carry faults that only the advanced coverage criteria find, and [97] found tests for 27 of 34 schemas killing fewer than all non-equivalent mutants | — | — |
 | databases-74 | An index is free: it speeds up reads and costs nothing on writes | folklore | The belief behind index abuse, the most frequent schema smell in [57]. [62] and [63] measure the storage and maintenance cost, and [60] found a 60 percent space reclamation potential in unused indexes | — | — |
 | databases-75 | The optimiser picks a bad plan because its cost model is wrong | folklore | The intuition behind tuning cost parameters. [1], [2] and [3] disentangle the components and find cardinality estimation dominant and the cost model comparatively unimportant | — | — |
 | databases-76 | A more accurate cardinality estimator always produces a better plan | folklore | The assumption behind ranking estimators by q-error. [4] and [9] show an estimator with worse accuracy producing cheaper plans and faster runtimes | — | — |
@@ -145,6 +151,7 @@ isolation-anomaly checkers system design grades.
 | 1 | 2026-09-13 | L1 | 6 | 51 claims, ungraded |
 | 2 | 2026-09-13 | L2 | 6 | 22 graded claims and 14 folklore rows; all 51 earlier claims graded |
 | 3 | 2026-09-13 | L3 | 1 | 3 claims and 74 boundaries |
+| 4 | 2026-09-13 | L3 | 2 | 3 claims and 3 folklore rows, aimed at the two lines with one folklore row |
 
 ### Queries already run
 
@@ -163,6 +170,8 @@ Verbatim, so a later pass can target what these did not reach.
 - `developers beliefs database performance misconceptions contradicted by measurement`
 - `database connection pool size throughput latency empirical evaluation`
 - `serializable snapshot isolation overhead PostgreSQL disk-based OLTP measured throughput`
+- `SQL injection prevalence parameterized queries prepared statements web applications empirical study`
+- `database migration scripts defects testing schema migration failures empirical`
 
 ## Open gaps
 
@@ -192,14 +201,15 @@ nothing in the system design ledger, and the unqueried subjects (deadlock
 frequency in production, lock-wait timeout practice, what a long transaction
 costs an OLTP workload) are on this side of the seam.
 
-**What the folklore pass found.** Querying the disconnect directly returned
+**What the folklore passes found.** Querying the disconnect directly returned
 almost nothing: the belief-and-correction pairs came from the L1 sources
-re-read, and from the index and benchmarking queries. Fourteen rows against a
-target of twelve, at least one in every line, and Queries & SQL, Transactions
-and Migrations hold one or two each. QUIZ-273 must find a second row for
-Queries & SQL and Migrations, and the candidates are: that pagination by
-OFFSET is free, that a prepared statement makes injection impossible, and that
-an expand-and-contract migration is only for large tables.
+re-read, and from the index and benchmarking queries. Pass 4 aimed two
+queries at the two lines with one row each. Injection returned mostly
+low-grade material but the pair is there (`-91`, `-92`); migration returned a
+strong seam in schema-related engine bugs and constraint testing (`-93` to
+`-96`). Seventeen folklore rows against a target of twelve, at least two in
+every line. That pagination by OFFSET is free stays a candidate for a later
+pass.
 
 **What no claim can reach.** The definitional questions: what a LEFT JOIN
 returns, what NULL means, what GROUP BY does, what a foreign key is for, what
@@ -315,3 +325,9 @@ statements. Each line needs the second folklore row named above.
 89. [Serializable isolation for snapshot databases](https://consensus.app/papers/details/992c6cb6360555b98667510cf98f61fa/?utm_source=claude_desktop) (Michael J. Cahill et al., 2009, 300 citations, ACM Trans. Database Syst., DOI: 10.1145/1620585.1620587)
 90. [The Cost of Serializability on Platforms That Use Snapshot Isolation](https://consensus.app/papers/details/418b5b8fe3ca57039347831be6aa5586/?utm_source=claude_desktop) (M. Alomari et al., 2008, 125 citations, 2008 IEEE 24th International Conference on Data Engineering, DOI: 10.1109/icde.2008.4497466)
 91. [Scalable and Robust Snapshot Isolation for High-Performance Storage Engines](https://consensus.app/papers/details/f05fbce12cfc5c409908a6bf57070c2e/?utm_source=claude_desktop) (Adnan Alhomssi et al., 2023, 14 citations, Proc. VLDB Endow., DOI: 10.14778/3583140.3583157)
+92. [SQLPIL: SQL injection prevention by input labeling](https://consensus.app/papers/details/79c62ca0befc58569092a36b712ae126/?utm_source=claude_desktop) (Wes Masri et al., 2015, 18 citations, Secur. Commun. Networks, DOI: 10.1002/sec.1199)
+93. [Securing web applications against SQL injection attacks - A Parameterised Query perspective)](https://consensus.app/papers/details/3edf831fafb25b60b594e0230711f5ec/?utm_source=claude_desktop) (J. Okesola et al., 2023, 9 citations, 2023 International Conference on Science, Engineering and Business for Sustainable Development Goals (SEB-SDG), DOI: 10.1109/seb-sdg57117.2023.10124613)
+94. [Detection of structure query language injection vulnerability in web driven database application](https://consensus.app/papers/details/69b9d0f84bef51b58ca6b08c19092125/?utm_source=claude_desktop) (Muhammad Saidu Aliero et al., 2020, 10 citations, Concurrency and Computation: Practice and Experience, DOI: 10.1002/cpe.5936)
+95. [Detecting Schema-Related Logic Bugs in Relational DBMSs via Equivalent Database Construction](https://consensus.app/papers/details/fd52e21f5f1f51c99376d9066879963c/?utm_source=claude_desktop) (Jiansen Song et al., 2025, 9 citations, Proc. VLDB Endow., DOI: 10.14778/3734839.3734861)
+96. [The Effectiveness of Test Coverage Criteria for Relational Database Schema Integrity Constraints](https://consensus.app/papers/details/ca49f1167da55242bc5a358681e9eb32/?utm_source=claude_desktop) (Phil McMinn et al., 2015, 43 citations, ACM Transactions on Software Engineering and Methodology (TOSEM), DOI: 10.1145/2818639)
+97. [Automatic Detection and Removal of Ineffective Mutants for the Mutation Analysis of Relational Database Schemas](https://consensus.app/papers/details/14092413b6685ca2ac9a8bead6521774/?utm_source=claude_desktop) (Phil McMinn et al., 2019, 19 citations, IEEE Transactions on Software Engineering, DOI: 10.1109/tse.2017.2786286)

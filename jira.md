@@ -13559,8 +13559,34 @@ databases, and a benchmark on one storage engine says nothing about another.
 ---
 
 ### QUIZ-273 · Harvest the folklore the databases distractors need
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-267
+
+**Shipped:** 2026-09-13 as pass 4. Two queries, six sources, **six rows: three
+folklore and three keyable.** The ledger goes from 14 folklore rows to 17, at
+least two in every line, and `validate-ledger.mjs` passes.
+
+| Line | Folklore rows | Keyable after |
+|---|---|---|
+| Indexes & Query Plans | `-74`, `-75`, `-76` | 16 |
+| Queries & SQL | `-79`, `-92` | 12 |
+| Transactions & Concurrency Control | `-80`, `-82` | 12 |
+| Schema Change & Migrations | `-83`, `-94` | 14 |
+| Storage & Durability | `-81`, `-84`, `-85`, `-86` | 13 |
+| Schema Design & Constraints | `-77`, `-78`, `-87`, `-96` | 10 |
+
+**The L2 pass had already bought fourteen**, so this ticket's job was the two
+lines with one row each. The migration query paid twice: schema-related
+engine bugs (34 across six engines, where a schema built two ways answers the
+same query differently) give both the folklore row `-94` and the keyable
+`-93`, and constraint-testing research gives `-95` and `-96` to Schema Design.
+The injection query returned mostly low-grade material; `-91` and `-92` rest
+on the two usable sources and their boundary says so.
+
+**The disconnect query does not work in this area.** As QUIZ-266 found,
+database practitioners publish benchmarks and not beliefs, so a folklore row
+comes from reading a measurement paper for the belief it corrects. Both
+passes ran that way.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14131,7 +14157,7 @@ gate.
 | QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | Yes       |
 | QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
 | QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | No        |
-| QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | No        |
