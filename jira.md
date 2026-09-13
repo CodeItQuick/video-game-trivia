@@ -13417,8 +13417,40 @@ the line is redrawn before QUIZ-267 ships.
 ---
 
 ### QUIZ-267 · Group the databases bank into six categories
-**Type:** Feature | **Priority:** P2
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-266
+
+**Shipped:** 2026-09-13. `databases-categories.ts` declares the six the ledger
+decided, the questioner exposes them, and all forty questions carry the
+category first and a free tag second. `'databases'` is in `UNDER_CONVERSION`.
+Domain 399 and server 319 passing. The citation dry run reports no references,
+which is the baseline: nothing is keyed until QUIZ-272.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 4 | 2 | **0** | **0** | 6 |
+| Indexes & Query Plans | 1 | 2 | 3 | 1 | 7 |
+| Schema Design & Constraints | 3 | 2 | 1 | **0** | 6 |
+| Transactions & Concurrency Control | 1 | 2 | 2 | 4 (3 provisional) | 9 |
+| Schema Change & Migrations | **0** | 1 | 1 | 1 | 3 |
+| Storage & Durability | 1 | 1 (provisional) | 3 | 4 (1 provisional) | 9 |
+
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
+line is below two, so the redraw trigger did not fire. The five provisional
+questions are `backend_engineer.ts#5` (Storage & Durability) and
+`principal_data_engineer.ts#1`, `#6`, `#8` (Transactions & Concurrency
+Control) and `#4` (Storage & Durability). Subtracting them, Transactions holds
+6 and Storage & Durability 7, and QUIZ-274 aims against those.
+
+**`claim-budget.mjs` reports nothing**, as QUIZ-253 recorded: it counts a
+claim toward a line only through the questions that key it, and none does
+yet. The per-line counts in QUIZ-266 are the aim until QUIZ-272 makes the
+script agree.
+
+Four lint errors in `mbti-questioner.ts` and `work-style-bank.test.ts`
+predate this change and are left alone.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14067,7 +14099,7 @@ gate.
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | Yes       |
-| QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | No        |

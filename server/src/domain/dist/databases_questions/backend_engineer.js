@@ -9,7 +9,7 @@ const backendEngineerQuestions = [
         c: 'A hundred and one',
         e: 'A hundred',
         mmr: 200,
-        tags: ['Query Performance', 'ORM'],
+        tags: ['Queries & SQL', 'ORM'],
         explanation: 'One query for the orders and one per order for its customer: the N+1 problem. It is invisible in ' +
             'development against ten rows and ruinous against a hundred thousand. The fix is to ask for the customers ' +
             'up front, with a join or a single batched lookup, which is what an eager-loading option does.'
@@ -21,7 +21,7 @@ const backendEngineerQuestions = [
         c: 'last_name alone',
         e: 'first_name with last_name unspecified',
         mmr: 200,
-        tags: ['Indexes', 'Query Performance'],
+        tags: ['Indexes & Query Plans', 'Composite Indexes'],
         explanation: 'A composite index is sorted by the leading column first, so it seeks on a leftmost prefix: ' +
             'last_name alone, or both together. Filtering on first_name alone has to scan, because the entries for one ' +
             'first name are scattered through the index. This is why column order in a composite index is a design ' +
@@ -35,7 +35,7 @@ const backendEngineerQuestions = [
         c: 'A lost update: one withdrawal vanishes',
         e: 'A phantom read',
         mmr: 200,
-        tags: ['Transactions', 'Concurrency'],
+        tags: ['Transactions & Concurrency Control', 'Lost Update'],
         explanation: 'Both read the same starting value and both write 70, so the second write overwrites the first and ' +
             'one withdrawal disappears. A dirty read is reading uncommitted data, and a phantom is a row appearing ' +
             'between two reads of a range. The fix is to make the read and the write one atomic step, with SELECT FOR ' +
@@ -48,7 +48,7 @@ const backendEngineerQuestions = [
         c: 'The plan the optimiser chose to answer the query',
         e: 'Whether the query is valid SQL',
         mmr: 200,
-        tags: ['Query Performance', 'Tooling'],
+        tags: ['Indexes & Query Plans', 'EXPLAIN'],
         explanation: 'EXPLAIN prints the plan: which access method per table, the join order, and the estimated row ' +
             'counts the optimiser is betting on. EXPLAIN ANALYZE also runs it and shows actual timings, and the gap ' +
             'between estimated and actual rows is usually where a slow query is hiding. Reading the plan is the ' +
@@ -62,7 +62,7 @@ const backendEngineerQuestions = [
         c: 'Read-your-writes consistency',
         e: 'Referential integrity',
         mmr: 200,
-        tags: ['Replication', 'Consistency'],
+        tags: ['Storage & Durability', 'Replication'],
         explanation: 'Asynchronous replication means a replica lags, so a client that just wrote can read the state ' +
             'before its own write. The write is still durable and still atomic on the primary; what is gone is the ' +
             'promise that a reader sees its own effects. The usual answers are to route a session to the primary after ' +
@@ -75,7 +75,7 @@ const backendEngineerQuestions = [
         c: 'Very little: the constraint is usually implemented as the index',
         e: 'The constraint works across tables',
         mmr: 200,
-        tags: ['Constraints', 'Indexes'],
+        tags: ['Schema Design & Constraints', 'Unique Constraints'],
         explanation: 'In most engines declaring a unique constraint creates a unique index, and that index is how ' +
             'uniqueness is enforced. The distinction that matters is intent and portability, not behaviour. Neither one ' +
             'spans tables, and both usually permit multiple nulls, because null is unknown and two unknowns are not ' +
@@ -89,7 +89,7 @@ const backendEngineerQuestions = [
         c: 'A full table rewrite holding a lock long enough to be an outage',
         e: 'The column is added but not indexed',
         mmr: 200,
-        tags: ['Migrations', 'Operations'],
+        tags: ['Schema Change & Migrations', 'Locking'],
         explanation: 'Older engines write the default into every existing row, which rewrites the table under a lock ' +
             'that blocks reads and writes. Recent Postgres and MySQL versions record the default in the catalogue and ' +
             'make it near-instant. The safe general recipe is to add the column nullable, backfill in batches, then add ' +
@@ -102,7 +102,7 @@ const backendEngineerQuestions = [
         c: 'You never read data another transaction has not committed',
         e: 'No transaction ever blocks another',
         mmr: 200,
-        tags: ['Transactions', 'Consistency'],
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
         explanation: 'READ COMMITTED rules out dirty reads and nothing more. Two reads inside the same transaction can ' +
             'still differ, because a commit can land between them — that is a non-repeatable read, and ruling it out is ' +
             'what REPEATABLE READ is for. Serialisable is the level that behaves as if transactions ran one at a time.'
@@ -115,7 +115,7 @@ const backendEngineerQuestions = [
         c: 'The database still produces and discards the skipped rows',
         e: 'LIMIT disables the index',
         mmr: 200,
-        tags: ['Query Performance', 'Pagination'],
+        tags: ['Queries & SQL', 'Pagination'],
         explanation: 'OFFSET is not a seek: the engine generates the first hundred thousand rows in order and throws ' +
             'them away, so cost grows with the offset. Keyset pagination — remembering the last row seen and asking for ' +
             'rows after it — turns each page into an index seek and is flat regardless of depth.'
@@ -127,7 +127,7 @@ const backendEngineerQuestions = [
         c: 'When a measured read cost justifies owning the update problem',
         e: 'Whenever the table exceeds a million rows',
         mmr: 200,
-        tags: ['Schema Design', 'Normalisation'],
+        tags: ['Schema Design & Constraints', 'Denormalisation'],
         explanation: 'Denormalising buys read speed and sells you the job of keeping copies in step, which is a real ' +
             'liability and not a free win. It is a reasonable trade once you have measured that the join is the ' +
             'problem and you have somewhere to enforce the update. Doing it because a query contains a join, or ' +
