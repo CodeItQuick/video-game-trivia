@@ -13608,8 +13608,43 @@ QUIZ-253 did, so each query returns both the belief and its correction.
 ---
 
 ### QUIZ-274 · Evidence for the three thinnest databases categories
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-267, QUIZ-270
+
+**Shipped:** 2026-09-13 as pass 5. Six queries, 31 sources, **23 keyable claims
+and one folklore row.** All three lines reach the gate and two pass the aim:
+
+| Line | Before | After |
+|---|---|---|
+| Schema Design & Constraints | 10 | **16** |
+| Queries & SQL | 12 | **20** |
+| Transactions & Concurrency Control | 12 | **21** |
+
+**Measured claims a pass: about four a query, twelve a pair**, at the
+re-slice threshold and not below it. The expected thinnest line was Schema
+Change & Migrations at 14, but the retag left it and Storage & Durability the
+last two under the gate, so QUIZ-275 takes those.
+
+**Transactions came from the application side, as the seam predicts.** Ad hoc
+transactions in eight web applications, 53 of 91 with correctness issues
+(`-113`); 22 verified concurrency attacks across twelve deployed e-commerce
+applications (`-114`); 93 real concurrency bugs fixed with ad hoc solutions
+(`-115`); 2,789 transactions and 418 isolation adjustments across 4,222 PHP
+applications (`-116`). None cites a system design source. The folklore row
+`-120`, that a transaction protects against races, is the belief every one of
+those measures against.
+
+**Queries & SQL came from the SQL-error literature.** Logical errors are the
+ones writers never fix, across three cohorts and 33,000 queries (`-104`), and
+join omission returns a wrong answer without an error for four confirmed
+cognitive reasons (`-105`). Every study is on students, and the boundary says
+so. The pagination claim `-103` rests on one zero-citation study.
+
+**Schema Design came from constraint practice.** Real PostgreSQL databases and
+deployed web applications miss the constraints their data needs (`-99`,
+`-100`, graded `strong` across four independent measurements), and NULL
+causes distinct problems that practitioners report and testers mispredict
+(`-101`, `-102`).
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14158,7 +14193,7 @@ gate.
 | QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
 | QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | No        |
 | QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | No        |
