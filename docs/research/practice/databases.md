@@ -3,7 +3,7 @@
 - **Area:** `databases`
 - **Banks:** `domain/src/databases_questions/{application_developer,backend_engineer,database_engineer,principal_data_engineer}.ts`
 - **Maturity:** L3
-- **Passes:** 5
+- **Passes:** 6
 - **Last researched:** 2026-09-13
 
 Opened by QUIZ-266, the first ticket of E22. All four tiers are in scope, on the
@@ -105,7 +105,7 @@ isolation-anomaly checkers system design grades.
 | databases-56 | Index selection algorithms differ widely in solution quality and runtime, and none dominates across the Join Order, TPC-H and TPC-DS benchmarks | moderate | Eight algorithms on JOB, TPC-H and TPC-DS, analytical workloads | [61] | — |
 | databases-57 | An index costs 5 to 15 percent additional storage and imposes maintenance work on every change to the indexed table, which is why index tuning has to estimate maintenance cost for write-heavy workloads | moderate | [63] states the storage overhead as background from prior work; [62] measures maintenance cost on openGauss for high-write ratios | [62][63] | — |
 | databases-58 | On disk, the B+-tree performs well across workload types and datasets, and a learned index beats it only on a specific workload | moderate | Four learned indexes against the B+-tree on disk, across workload types and datasets, 2023 | [64] | — |
-| databases-59 | A schema change that needs a full table lock can be run with zero downtime by keeping both schema versions live and migrating the data underneath, at acceptable overhead, across 95 industrial evolution scenarios | moderate | 19 synthetic and 95 industrial evolution scenarios on the QuantumDB prototype, 2017 | [65] | — |
+| databases-59 | A schema change that needs a full table lock can be run with zero downtime by keeping both schema versions live and migrating the data underneath, at acceptable overhead, across 95 industrial evolution scenarios | moderate | 19 synthetic and 95 industrial evolution scenarios on the QuantumDB prototype, 2017 [65]; the shortcomings of earlier tools, avoidable downtime and no foreign key support, are in the workshop version [140] | [65][140] | — |
 | databases-60 | Many common schema changes cause anomalies and corruption in a distributed store unless they are replaced by a sequence of changes in which every server is at most one schema version behind | moderate | F1, a globally distributed store with stateless servers and no global membership. The one-version-behind rule is that system's protocol | [66] | — |
 | databases-61 | Migrating data lazily on access lets a backwards-incompatible schema migration proceed with near-invisible impact on transaction throughput and latency | moderate | BullFrog as a PostgreSQL extension under TPC-C with migrations [67]; Tesseract on a 40-core server [87]. Research prototypes | [67][87] | — |
 | databases-62 | Synchronising a schema change with concurrent queries can leave data inaccessible for minutes or hours under long-running queries, and versioning the metadata removes the synchronisation | moderate | Azure SQL Database. The minutes-to-hours inaccessibility is the vendor's own account of the prior behaviour | [68] | — |
@@ -153,6 +153,16 @@ isolation-anomaly checkers system design grades.
 | databases-118 | Data contention grows with the square of the number of lock requests a transaction makes, so transactions minimise their lock requests, and blocking on conflicts puts an upper bound on throughput | moderate | A 1985 analytic model validated by simulation for transactions of up to twenty locks [126]. The rule of thumb survives; the constants do not | [126] | — |
 | databases-119 | On multicore hardware the centralised lock manager is the first contended component in an engine, and bypassing it for hot locks or assigning work by data rather than by thread raised throughput up to 4.8 times | moderate | Shore-MT prototypes on 2009 and 2010 multicore hardware [127][128]; engine internals, not application code | [127][128] | — |
 | databases-120 | Wrapping related operations in a transaction protects them from race conditions | folklore | The commonly accepted remedy. [124] finds engine defaults leave transactions exposed to anomalies and adjustments rare, and [122] exploits exactly that through public APIs in twelve deployed applications | — | — |
+| databases-121 | Static dataflow analysis can predict which application code a schema change affects with no false negatives and few false positives, in under two minutes over 62 versions of a commercial system with up to 101 tables and 568 stored procedures, but only with context-sensitive analysis | moderate | One commercial content management system, 70 to 127 thousand lines, 2008 [129] | [129] | — |
+| databases-122 | Identifying the impact of a schema change at the level of fields and methods rather than classes cut the time to make the change and the number of errors | moderate | A controlled student experiment plus the authors' judgement on one real application, 2001, four citations [130]. The direction, not the size | [130] | — |
+| databases-123 | Updating application code to match a changed schema is error-prone and time-consuming for developers, and static analysis can automate the refactoring and the consistency check for Rails and Django applications | moderate | A tool evaluated on Rails and Django applications [131]; the prior study it cites is [11]. Consistent with [35] on Java | [131] | — |
+| databases-124 | Introducing continuous integration and deployment for database applications reduced failed deployments, improved their stability and raised the number of deployments in three industrial cases, and developers reported lower cognitive load | moderate | Three industrial cases at one consultancy, reported twice by the same group [138][139]. Fixed release windows are what the finding questions | [138][139] | — |
+| databases-125 | Queries written without a FROM clause and resolved against the current schema at runtime cut the code modifications a structural schema change requires, with a success rate above 95 percent in supervised configurations | moderate | One popular open-source project with many structural schema changes, one research prototype [141] | [141] | — |
+| databases-126 | Tuning five knobs reaches 99 percent of the performance the best configuration of many knobs reaches, on Cassandra under YCSB and again on PostgreSQL | moderate | YCSB workload A on Cassandra, then other workloads and PostgreSQL [132]. Which five differs by workload | [132] | — |
+| databases-127 | Machine-learned configuration tuning improved an enterprise Oracle installation by 45 percent over its enterprise-grade configuration on a real workload trace, and earlier evaluations on synthetic workloads overstated the room to tune | moderate | One enterprise database application on Oracle through the OtterTune service, three algorithms [133] | [133] | — |
+| databases-128 | Engine defaults leave large performance unclaimed: automated tuners reached 40 to 44 percent over default MySQL and PostgreSQL configurations on benchmark workloads, and 30 percent over the best prior tuner | moderate | TPC-C and TPC-H on PostgreSQL and MySQL [134][135]. Benchmarks, and the gains are against defaults tuned for compatibility | [134][135] | — |
+| databases-129 | In hybrid transactional and analytical workloads the reclamation of old row versions often becomes the bottleneck: under long-running queries the version count grows and slows the whole system, and background cleaning leaves the engine vulnerable to spikes | moderate | An in-memory MVCC engine under HTAP and TPC-C [136]; the same mechanism on disk is [26] and [91] | [136] | — |
+| databases-130 | Frequent updates to the same rows in PostgreSQL create dead tuples and vacuum overhead, and leaving room in each page for heap-only-tuple updates reduces both read and write latency for high-update workloads | moderate | One tuning study of fillfactor and HOT updates on PostgreSQL, five citations, in a low-profile venue [137]. The mechanism is the engine's documented one; the measurement is thin | [137] | — |
 | databases-74 | An index is free: it speeds up reads and costs nothing on writes | folklore | The belief behind index abuse, the most frequent schema smell in [57]. [62] and [63] measure the storage and maintenance cost, and [60] found a 60 percent space reclamation potential in unused indexes | — | — |
 | databases-75 | The optimiser picks a bad plan because its cost model is wrong | folklore | The intuition behind tuning cost parameters. [1], [2] and [3] disentangle the components and find cardinality estimation dominant and the cost model comparatively unimportant | — | — |
 | databases-76 | A more accurate cardinality estimator always produces a better plan | folklore | The assumption behind ranking estimators by q-error. [4] and [9] show an estimator with worse accuracy producing cheaper plans and faster runtimes | — | — |
@@ -177,6 +187,7 @@ isolation-anomaly checkers system design grades.
 | 3 | 2026-09-13 | L3 | 1 | 3 claims and 74 boundaries |
 | 4 | 2026-09-13 | L3 | 2 | 3 claims and 3 folklore rows, aimed at the two lines with one folklore row |
 | 5 | 2026-09-13 | L3 | 6 | 23 claims and 1 folklore row, aimed at the three thinnest lines |
+| 6 | 2026-09-13 | L3 | 4 | 10 claims, aimed at Schema Change & Migrations and Storage & Durability |
 
 ### Queries already run
 
@@ -203,10 +214,14 @@ Verbatim, so a later pass can target what these did not reach.
 - `SQL query comprehension errors developers writing SQL mistakes empirical study`
 - `deadlocks lock contention production OLTP applications frequency root causes empirical study`
 - `transaction boundaries ORM applications misuse of transactions data integrity bugs web applications`
+- `database schema change impact analysis breaking changes application code co-change prediction`
+- `database configuration tuning knobs default settings performance gap empirical PostgreSQL MySQL`
+- `PostgreSQL vacuum bloat dead tuples autovacuum performance measured`
+- `continuous deployment database changes practice survey challenges practitioners`
 
 ## Open gaps
 
-**The count is six.** Keyable claims by line after five passes, counted by hand
+**The count is six.** Keyable claims by line after six passes, counted by hand
 against the ledger, since no question keys a claim until QUIZ-272:
 
 | Line | Keyable | Folklore | Claims |
@@ -214,13 +229,13 @@ against the ledger, since no question keys a claim until QUIZ-272:
 | Indexes & Query Plans | 16 | 3 | `-01` to `-09`, `-55` to `-58`, `-69`; folklore `-74`, `-75`, `-76` |
 | Queries & SQL | 20 | 2 | `-10` to `-17`, `-52` to `-54`, `-91`, `-103` to `-110`; folklore `-79`, `-92` |
 | Transactions & Concurrency Control | 21 | 3 | `-18` to `-26`, `-88` to `-90`, `-111` to `-119`; folklore `-80`, `-82`, `-120` |
-| Schema Change & Migrations | 14 | 2 | `-27`, `-28`, `-30` to `-34`, `-59` to `-63`, `-93`; folklore `-83`, `-94` |
-| Storage & Durability | 13 | 4 | `-35` to `-41`, `-64` to `-68`, `-70` to `-73`; folklore `-81`, `-84`, `-85`, `-86` |
+| Schema Change & Migrations | 19 | 2 | `-27`, `-28`, `-30` to `-34`, `-59` to `-63`, `-93`, `-121` to `-125`; folklore `-83`, `-94` |
+| Storage & Durability | 18 | 4 | `-35` to `-41`, `-64` to `-68`, `-70` to `-73`, `-126` to `-130`; folklore `-81`, `-84`, `-85`, `-86` |
 | Schema Design & Constraints | 16 | 4 | `-29`, `-42` to `-45`, `-47` to `-51`, `-95`, `-97` to `-102`; folklore `-77`, `-78`, `-87`, `-96` |
 
-`-46` is contested and counts toward no line. After pass 5 the two lines
-below the gate of sixteen are Schema Change & Migrations at 14 and Storage &
-Durability at 13, which QUIZ-275 takes to the gate. Nothing merges: no two
+`-46` is contested and counts toward no line. **After pass 6 every line is at
+or past the gate of sixteen**: 16, 20, 21, 19, 18 and 16, which is 110 keyable
+claims against a gate of 96 and an aim of 120. Nothing merges: no two
 lines share a subject, and the widest line is under twice the thinnest.
 
 **The transactions kill condition does not fire.** Nine keyable claims cite
@@ -389,3 +404,16 @@ statements. Each line needs the second folklore row named above.
 126. [Locking performance in centralized databases](https://consensus.app/papers/details/fd3f648aaa91550e9c59e0d26d141fdb/?utm_source=claude_desktop) (Y. Tay et al., 1985, 228 citations, ACM Transactions on Database Systems (TODS), DOI: 10.1145/4879.4880)
 127. [Improving OLTP Scalability using Speculative Lock Inheritance](https://consensus.app/papers/details/1bbb92e9b9985169b013162fb62f7e59/?utm_source=claude_desktop) (Ryan Johnson et al., 2009, 70 citations, Proc. VLDB Endow., DOI: 10.14778/1687627.1687682)
 128. [Data-oriented transaction execution](https://consensus.app/papers/details/8a16bf8cc66d5c509fc7bea9b16cd119/?utm_source=claude_desktop) (Ippokratis Pandis et al., 2010, 227 citations, Proceedings of the VLDB Endowment, DOI: 10.14778/1920841.1920959)
+129. [Impact analysis of database schema changes](https://consensus.app/papers/details/7b5abc98a7db5d60881c471851ec9c1b/?utm_source=claude_desktop) (Andy Maule et al., 2008, 103 citations, 2008 ACM/IEEE 30th International Conference on Software Engineering, DOI: 10.1145/1368088.1368150)
+130. [Identifying Impacts of Database Schema Changes on Applications](https://consensus.app/papers/details/ec198c974e69527884e88db0c7f4da50/?utm_source=claude_desktop) (Amela Karahasanovic, 2001, 4 citations)
+131. [Automated Code Refactoring upon Database-Schema Changes in Web Applications](https://consensus.app/papers/details/f4295dbb96d951a39c1763c39960df69/?utm_source=claude_desktop) (Sophie Xie et al., 2021, 4 citations, 2021 36th IEEE/ACM International Conference on Automated Software Engineering (ASE), DOI: 10.1109/ase51524.2021.9678934)
+132. [Too Many Knobs to Tune? Towards Faster Database Tuning by Pre-selecting Important Knobs](https://consensus.app/papers/details/744bbaee130a5320a1401ae47163882c/?utm_source=claude_desktop) (Konstantinos Kanellis et al., 2020, 75 citations)
+133. [An Inquiry into Machine Learning-based Automatic Configuration Tuning Services on Real-World Database Management Systems](https://consensus.app/papers/details/66e9f28fb339569aa93adfd0cae0568a/?utm_source=claude_desktop) (Dongsheng Yang et al., 2021, 125 citations, Proc. VLDB Endow., DOI: 10.14778/3450980.3450992)
+134. [GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization](https://consensus.app/papers/details/9112f77e13e55c0ab05375f437ae8c73/?utm_source=claude_desktop) (Jiale Lao et al., 2023, 96 citations, Proc. VLDB Endow., DOI: 10.14778/3659437.3659449)
+135. [DemoTuner: Automatic Performance Tuning for Database Management Systems Based on Demonstration Reinforcement Learning](https://consensus.app/papers/details/3252c50ba0c0540d854aeeb11b8c798e/?utm_source=claude_desktop) (Hui Dou et al., 2025, 0 citations, DOI: 10.48550/arxiv.2511.09998)
+136. [Scalable Garbage Collection for In-Memory MVCC Systems](https://consensus.app/papers/details/007c263c600e5adc94b3ce0092c4c829/?utm_source=claude_desktop) (Viktor Leis et al., 2019, 49 citations, Proc. VLDB Endow., DOI: 10.14778/3364324.3364328)
+137. [Reducing postgreSQL read and write latencies through optimized fillfactor and hot percentages for high-update applications](https://consensus.app/papers/details/19b0bcb9b33b5ad69820a1ddc06b1446/?utm_source=claude_desktop) (Murali Natti, 2023, 5 citations, International Journal of Science and Research Archive, DOI: 10.30574/ijsra.2023.9.2.0657)
+138. [On the importance of CI/CD practices for database applications](https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop) (Jasmin Fluri et al., 2024, 8 citations, Journal of Software: Evolution and Process, DOI: 10.1002/smr.2720)
+139. [Measuring the Benefits of CI/CD Practices for Database Application Development](https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop) (Jasmin Fluri et al., 2023, 7 citations, 2023 IEEE/ACM International Conference on Software and System Processes (ICSSP), DOI: 10.1109/icssp59042.2023.00015)
+140. [Continuous Deployment and Schema Evolution in SQL Databases](https://consensus.app/papers/details/92b7c8bc3e3e5819a78f5444e6ab09fb/?utm_source=claude_desktop) (M. D. Jong et al., 2015, 16 citations, 2015 IEEE/ACM 3rd International Workshop on Release Engineering, DOI: 10.1109/releng.2015.14)
+141. [LESSQL: Dealing with Database Schema Changes in Continuous Deployment](https://consensus.app/papers/details/bcc84f9ed6f552f19f5532365a43b583/?utm_source=claude_desktop) (Ariel Afonso et al., 2020, 5 citations, 2020 IEEE 27th International Conference on Software Analysis, Evolution and Reengineering (SANER), DOI: 10.1109/saner48275.2020.9054796)

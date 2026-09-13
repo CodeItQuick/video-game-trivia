@@ -13667,8 +13667,39 @@ rate.
 ---
 
 ### QUIZ-275 · Take the remaining databases categories to the gate
-**Type:** Research | **Priority:** P2
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-273, QUIZ-274
+
+**Shipped:** 2026-09-13 as pass 6. Four queries, thirteen sources, **ten keyable
+claims**, five each to Schema Change & Migrations and Storage & Durability.
+Every line is now at or past the gate, and the ledger holds **111 keyable
+claims and 18 folklore rows** across 141 sources at L3.
+
+| Line | Before E22 | After QUIZ-275 |
+|---|---|---|
+| Indexes & Query Plans | 0 | **16** |
+| Queries & SQL | 0 | **20** |
+| Transactions & Concurrency Control | 0 | **21** |
+| Schema Change & Migrations | 0 | **19** |
+| Storage & Durability | 0 | **18** |
+| Schema Design & Constraints | 0 | **16** |
+
+**Across QUIZ-266 to QUIZ-275: 24 queries, 129 rows** (111 keyable, 18
+folklore, one contested), **5.4 rows a query**. The opening passes ran at 36
+claims a pass and the aimed passes at ten to twelve, which is E18's and E21's
+shape. No re-slice was needed.
+
+**The finding worth a question in every tier:** `-126`. Tuning five knobs
+reaches 99 percent of what tuning many does, on Cassandra and again on
+PostgreSQL. Paired with `-128`, that defaults leave 40 percent on the table,
+the belief that a database is fast out of the box has its correction and its
+remedy in two rows.
+
+**Two lines came from the same seam.** Migrations gained the continuous
+deployment literature: CI/CD for database applications cut failed deployments
+in three industrial cases (`-124`), which questions fixed release windows.
+Storage gained the tuning literature and the vacuum mechanism (`-129`,
+`-130`), the second on a thin source and bounded as such.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14194,7 +14225,7 @@ gate.
 | QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | No        |
 | QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | No        |
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | No        |
