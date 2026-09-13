@@ -801,6 +801,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How did 93 real fixes of that kind turn out?": [
+        {
+            "area": "databases",
+            "claimId": "databases-115",
+            "claim": "Developers of database applications prefer to prevent concurrency bugs rather than live with them, and fix real ones with ad hoc solutions that are complicated and often not fully correct, because the engine gives them little support",
+            "grade": "moderate",
+            "boundary": "93 real-world concurrency bugs in database applications running under weaker isolation [123]. Application-side; which level a workload needs stays with system design",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 123,
+                    "title": "Developer's Responsibility or Database's Responsibility? Rethinking Concurrency Control in Databases",
+                    "url": "https://consensus.app/papers/details/4ba662dae0335724b01a8b765249eb9d/?utm_source=claude_desktop",
+                    "authors": "Chao-Wei Cheng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How did 93 such real fixes turn out?": [
         {
             "area": "databases",
@@ -889,6 +908,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/904e66f10b865e238a37d9b903a87ed7/?utm_source=claude_desktop",
                     "authors": "Zhiyong Wu et al.",
                     "year": 2025
+                }
+            ]
+        }
+    ],
+    "How did four audited applications compare?": [
+        {
+            "area": "databases",
+            "claimId": "databases-99",
+            "claim": "Real PostgreSQL databases miss the declarative constraints their data needs: of four applications inspected through the system catalog, only one had any CHECK constraint, and all four were missing uniqueness, foreign key and not-null constraints",
+            "grade": "moderate",
+            "boundary": "Four programs, three open source, on PostgreSQL, detected by catalog queries [101]. Consistent with [31] and [46] on foreign keys",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 101,
+                    "title": "The Usage of Declarative Integrity Constraints in the SQL Databases of Some Existing Software",
+                    "url": "https://consensus.app/papers/details/aca5a72237005baba225e790eab083ab/?utm_source=claude_desktop",
+                    "authors": "Erki Eessaar",
+                    "year": 2021
                 }
             ]
         }
@@ -1700,6 +1738,41 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How does PostgreSQL's implementation differ?": [
+        {
+            "area": "databases",
+            "claimId": "databases-88",
+            "claim": "PostgreSQL's serializable isolation, built on serializable snapshot isolation, performs only slightly below snapshot isolation and significantly beats two-phase locking on read-intensive workloads",
+            "grade": "moderate",
+            "boundary": "PostgreSQL 9.1 on several benchmarks [88]; the algorithm's original implementation on a relational engine [89]. Read-intensive workloads show the largest advantage over two-phase locking",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 88,
+                    "title": "Serializable Snapshot Isolation in PostgreSQL",
+                    "url": "https://consensus.app/papers/details/ddcc144157f2502f870bc20ec31f0fd0/?utm_source=claude_desktop",
+                    "authors": "Dan R. K. Ports et al.",
+                    "year": 2012
+                },
+                {
+                    "n": 89,
+                    "title": "Serializable isolation for snapshot databases",
+                    "url": "https://consensus.app/papers/details/992c6cb6360555b98667510cf98f61fa/?utm_source=claude_desktop",
+                    "authors": "Michael J. Cahill et al.",
+                    "year": 2009
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-80",
+            "claim": "Serializable isolation is too slow to use in production",
+            "grade": "folklore",
+            "boundary": "The reason engines default to weaker levels. [27] measures serializable execution on a main-memory engine at very little cost over snapshot isolation, and [88] measures PostgreSQL's on disk only slightly below it",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "How does sentiment compare to metrics?": [
         {
             "area": "system_design",
@@ -2488,6 +2561,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "How many adjustments per transaction did 4,222 applications show?": [
+        {
+            "area": "databases",
+            "claimId": "databases-116",
+            "claim": "Across 4,222 open-source PHP applications that use SQL, 2,789 transactions were found and only 418 signs of an isolation adjustment, so most transactions run at engine defaults that expose them to anomalies",
+            "grade": "moderate",
+            "boundary": "A preliminary study reported as a poster, one citation [124]. The count is an indicator search over source code, not a runtime measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 124,
+                    "title": "Poster: The Risk of Insufficient Isolation of Database Transactions in Web Applications",
+                    "url": "https://consensus.app/papers/details/ac7c990ef21d5b7095d8165d44a566ea/?utm_source=claude_desktop",
+                    "authors": "Simon Koch et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "How many alarmed them?": [
         {
             "area": "code_quality",
@@ -3059,6 +3151,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/31181a3b5d7054e78f7ce5e6c5f112a0/?utm_source=claude_desktop",
                     "authors": "Delano Oliveira et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How many lines did most fixes take in twelve applications?": [
+        {
+            "area": "databases",
+            "claimId": "databases-10",
+            "claim": "Nine ORM performance anti-patterns account for more than 200 performance issues across twelve real applications, and fixing 64 of them gave a median 2x speedup with fewer than five lines changed in most cases",
+            "grade": "moderate",
+            "boundary": "Twelve open-source Ruby on Rails applications and their bug trackers. Speedups measured on the authors' fixes of 64 issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How not to Structure Your Database-Backed Web Applications: A Study of Performance Bugs in the Wild",
+                    "url": "https://consensus.app/papers/details/60c8bb92c8b459bba18234b0785d0c51/?utm_source=claude_desktop",
+                    "authors": "Junwen Yang et al.",
+                    "year": 2018
                 }
             ]
         }
@@ -4559,6 +4670,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/13ebee47c5e85783bbf1b793ebda7609/?utm_source=claude_desktop",
                     "authors": "Vali Tawosi et al.",
                     "year": 2022
+                }
+            ]
+        }
+    ],
+    "How reliable were such inferences in the study?": [
+        {
+            "area": "databases",
+            "claimId": "databases-100",
+            "claim": "Web applications miss integrity constraints and add them as afterthoughts after production incidents such as a crashed order page or corrupted inventory; a tool inferring constraints from application code found 210 missing across eight deployed applications, with 75 of 92 reported ones confirmed",
+            "grade": "strong",
+            "boundary": "Eight widely deployed open-source e-commerce and communication applications plus one commercial company with millions of users [102]; the same absence measured independently in [101], [31] and [46]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 102,
+                    "title": "Protecting Data Integrity of Web Applications with Database Constraints Inferred from Application Code",
+                    "url": "https://consensus.app/papers/details/b35b612e48475530af02a63f5f97d4fb/?utm_source=claude_desktop",
+                    "authors": "Haochen Huang et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 101,
+                    "title": "The Usage of Declarative Integrity Constraints in the SQL Databases of Some Existing Software",
+                    "url": "https://consensus.app/papers/details/aca5a72237005baba225e790eab083ab/?utm_source=claude_desktop",
+                    "authors": "Erki Eessaar",
+                    "year": 2021
                 }
             ]
         }
@@ -8313,6 +8450,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What can that measurement hide?": [
+        {
+            "area": "databases",
+            "claimId": "databases-70",
+            "claim": "Java-based benchmark harnesses distort tail-latency observations, and the usual focus on throughput hides it",
+            "grade": "moderate",
+            "boundary": "Java-based benchmarking harnesses; a demonstration rather than a survey",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 81,
+                    "title": "Tell-Tale Tail Latencies: Pitfalls and Perils in Database Benchmarking",
+                    "url": "https://consensus.app/papers/details/fcc74cc38d5152679065bdf98678380c/?utm_source=claude_desktop",
+                    "authors": "Michael Fruth et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
     "What can that suite still miss?": [
         {
             "area": "software_testing",
@@ -9655,6 +9811,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What cost did index-only-add tools fail to estimate?": [
+        {
+            "area": "databases",
+            "claimId": "databases-57",
+            "claim": "An index costs 5 to 15 percent additional storage and imposes maintenance work on every change to the indexed table, which is why index tuning has to estimate maintenance cost for write-heavy workloads",
+            "grade": "moderate",
+            "boundary": "[63] states the storage overhead as background from prior work; [62] measures maintenance cost on openGauss for high-write ratios",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 62,
+                    "title": "AutoIndex: An Incremental Index Management System for Dynamic Workloads",
+                    "url": "https://consensus.app/papers/details/3268b1b686de55abb6012cb1944e3ab7/?utm_source=claude_desktop",
+                    "authors": "Xuanhe Zhou et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 63,
+                    "title": "Two Birds, One Stone: A Fast, yet Lightweight, Indexing Scheme for Modern Database Systems",
+                    "url": "https://consensus.app/papers/details/b59b074239b158258a8cc5dbdcd6ea59/?utm_source=claude_desktop",
+                    "authors": "Jia Yu et al.",
+                    "year": 2016
+                }
+            ]
+        }
+    ],
     "What could explain that gap?": [
         {
             "area": "devops",
@@ -9802,6 +9984,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "What decided each anti-pattern's performance impact?": [
+        {
+            "area": "databases",
+            "claimId": "databases-13",
+            "claim": "The performance impact of an ORM anti-pattern depends on the workload and the database settings, and some anti-patterns are specific to one framework or language",
+            "grade": "moderate",
+            "boundary": "One industrial Laravel (PHP) application and one open-source one; 17 anti-patterns from prior work re-tested",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 13,
+                    "title": "An Industrial Experience Report on Performance-Aware Refactoring on a Database-Centric Web Application",
+                    "url": "https://consensus.app/papers/details/daa3b5b9f61e5769ae61ce38c01bae41/?utm_source=claude_desktop",
+                    "authors": "Z. Jiang et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What decided the saving in the industrial study?": [
         {
             "area": "databases",
             "claimId": "databases-13",
@@ -10114,6 +10315,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did 103 crash-recovery bugs show about that code?": [
+        {
+            "area": "databases",
+            "claimId": "databases-41",
+            "claim": "Crash recovery mechanisms such as write-ahead logging are themselves a source of bugs: 103 crash-recovery bugs across four distributed stores",
+            "grade": "moderate",
+            "boundary": "ZooKeeper, Hadoop MapReduce, Cassandra and HBase: distributed stores. A single-node engine is a different setting, and the claim is kept for the mechanism and not the count",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 45,
+                    "title": "An empirical study on crash recovery bugs in large-scale distributed systems",
+                    "url": "https://consensus.app/papers/details/ea8fd288c1e7519d931cfaee59b4a272/?utm_source=claude_desktop",
+                    "authors": "Yu Gao et al.",
+                    "year": 2018
+                }
+            ]
+        }
+    ],
     "What did 140 transaction bugs across six engines show?": [
         {
             "area": "databases",
@@ -10159,6 +10379,51 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did 195 projects show after five years?": [
+        {
+            "area": "databases",
+            "claimId": "databases-28",
+            "claim": "Only a small number of 195 open-source projects evolve their schema and their code in sync; schema change comes early in a project's life and slows sharply after five years",
+            "grade": "moderate",
+            "boundary": "195 open-source projects with schema histories on GitHub; synchronicity defined with a bounded lag",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 32,
+                    "title": "Joint Source and Schema Evolution: Insights from a Study of 195 FOSS Projects",
+                    "url": "https://consensus.app/papers/details/5f7a477a9ad2510aa1a3cfb551e2d42e/?utm_source=claude_desktop",
+                    "authors": "Panos Vassiliadis et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 33,
+                    "title": "Profiles of Schema Evolution in Free Open Source Software Projects",
+                    "url": "https://consensus.app/papers/details/a49051a189f9517d95387d842eeab652/?utm_source=claude_desktop",
+                    "authors": "Panos Vassiliadis",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did 2,925 systems name as the top schema smell?": [
+        {
+            "area": "databases",
+            "claimId": "databases-53",
+            "claim": "Index abuse is the most frequent database schema smell across 2,925 production systems, and using an ORM does not immunise an application from schema smells",
+            "grade": "moderate",
+            "boundary": "357 industrial and 2,568 open-source systems, 629 million lines, via the DbDeo tool. Index abuse is the smell of too many or wrong indexes, detected statically",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 57,
+                    "title": "Smelly Relations: Measuring and Understanding Database Schema Quality",
+                    "url": "https://consensus.app/papers/details/c3aa95c40ec45f23a104f171db23a11f/?utm_source=claude_desktop",
+                    "authors": "Tushar Sharma et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did 2,925 systems show about ORM use?": [
         {
             "area": "databases",
@@ -10174,6 +10439,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c3aa95c40ec45f23a104f171db23a11f/?utm_source=claude_desktop",
                     "authors": "Tushar Sharma et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "What did 20 Apache projects show about SQL tasks?": [
+        {
+            "area": "databases",
+            "claimId": "databases-54",
+            "claim": "SQL development tasks take significantly longer to complete and need significantly more code changes than tasks without SQL, across 20 Apache projects",
+            "grade": "moderate",
+            "boundary": "20 Apache projects; time-to-completion and code churn per task",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 58,
+                    "title": "Studying the characteristics of SQL-related development tasks: An empirical study",
+                    "url": "https://consensus.app/papers/details/45725edd5daf518cb99bd01576891b9f/?utm_source=claude_desktop",
+                    "authors": "D. A. D. Costa et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -10276,6 +10560,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3f10830ef22752d2b5ed6314d848c5c0/?utm_source=claude_desktop",
                     "authors": "Toni Taipalus et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did a fault-injection file system add to that?": [
+        {
+            "area": "databases",
+            "claimId": "databases-39",
+            "claim": "Injecting lost and torn writes reproduces known durability bugs and finds new ones in PostgreSQL, etcd, ZooKeeper, Redis and LevelDB",
+            "grade": "moderate",
+            "boundary": "Seven systems under lost and torn write injection on a simulated POSIX file system",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 43,
+                    "title": "When Amnesia Strikes: Understanding and Reproducing Data Loss Bugs with Fault Injection",
+                    "url": "https://consensus.app/papers/details/0e99ed0d1a8353ebb52415d2bb1d4fb9/?utm_source=claude_desktop",
+                    "authors": "Maria Ramos et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -10400,6 +10703,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did a serial-schedule oracle find in six current engines?": [
+        {
+            "area": "databases",
+            "claimId": "databases-25",
+            "claim": "Faulty transaction processing in production engines produces incorrect database states: 140 bugs across six engines, and a serial-schedule oracle found 22 new violations in their latest versions",
+            "grade": "moderate",
+            "boundary": "MySQL, PostgreSQL, SQLite, MariaDB, CockroachDB and TiDB [28]; the same six under generated schedules [29]. About engine bugs, not about isolation levels",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 28,
+                    "title": "Understanding Transaction Bugs in Database Systems",
+                    "url": "https://consensus.app/papers/details/ab4e6f15819a5eacb90575009b51c1c9/?utm_source=claude_desktop",
+                    "authors": "Ziyu Cui et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 29,
+                    "title": "Simple Testing Can Expose Most Critical Transaction Bugs: Understanding and Detecting Write-Specific Serializability Violations in Database Systems",
+                    "url": "https://consensus.app/papers/details/63f8c2b6b0ea54a599b7ac011e4093c0/?utm_source=claude_desktop",
+                    "authors": "Ziyu Cui et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
     "What did a study call that accumulation?": [
         {
             "area": "databases",
@@ -10434,6 +10763,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/ea8fd288c1e7519d931cfaee59b4a272/?utm_source=claude_desktop",
                     "authors": "Yu Gao et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What did a study of 91 such cases find?": [
+        {
+            "area": "databases",
+            "claimId": "databases-113",
+            "claim": "Every one of eight popular web applications coordinates some database operations in application code rather than in database transactions, up to sixteen times each; 71 of 91 such ad hoc transactions are critical and 53 have correctness issues, 33 confirmed by developers",
+            "grade": "moderate",
+            "boundary": "Eight popular open-source web applications [120], with the journal version [121] the same study. One research group",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 120,
+                    "title": "Ad Hoc Transactions in Web Applications: The Good, the Bad, and the Ugly",
+                    "url": "https://consensus.app/papers/details/34c1a4e6db1959069a56fbf2f2e66304/?utm_source=claude_desktop",
+                    "authors": "Chuzhe Tang et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 121,
+                    "title": "Ad Hoc Transactions through the Looking Glass: An Empirical Study of Application-Level Transactions in Web Applications",
+                    "url": "https://consensus.app/papers/details/e25d30844f4e5372ba20c1bdfe0b0af7/?utm_source=claude_desktop",
+                    "authors": "Zhaoguo Wang et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -10729,6 +11084,96 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did auto-increment measure better on?": [
+        {
+            "area": "databases",
+            "claimId": "databases-97",
+            "claim": "Auto-increment keys insert faster and store smaller than UUID keys, the speed gap is small on PostgreSQL, and a random-ordered key wins only when the working set exceeds memory and the pages touched can be bounded",
+            "grade": "moderate",
+            "boundary": "Two zero-citation studies: a CSV bulk-load comparison on PostgreSQL and MongoDB [98] and a B+-tree write analysis of GUID against IDENTITY ordering [99]. The direction transfers; the numbers do not",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 98,
+                    "title": "Pengujian Perfoma UUID Sebagai Primary Key Pada Database PostgreSQL Dan MongoDB",
+                    "url": "https://consensus.app/papers/details/0d4f52d8dee1512782ade784d196b7f0/?utm_source=claude_desktop",
+                    "authors": "Muhamad Kamal Shamlan et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 99,
+                    "title": "Performance analysis of write operations in identity and UUID ordered tables",
+                    "url": "https://consensus.app/papers/details/70b12c92594255d0ac7d5d0708f788af/?utm_source=claude_desktop",
+                    "authors": "Maciej Penar",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did automated per-instance tuning save without breaching service levels?": [
+        {
+            "area": "databases",
+            "claimId": "databases-73",
+            "claim": "Buffer-pool memory is the usual bottleneck of a cloud OLTP instance, and tuning it per instance cut memory 17 percent across 10,000 production instances without breaching response-time limits",
+            "grade": "moderate",
+            "boundary": "Over 10,000 OLTP cloud instances at one provider; buffer pool is the memory bottleneck there",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 86,
+                    "title": "iBTune: Individualized Buffer Tuning for Large-scale Cloud Databases",
+                    "url": "https://consensus.app/papers/details/81437a90fbef5cdd9a06b9982ee9592b/?utm_source=claude_desktop",
+                    "authors": "Jian Tan et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did automatic index management find to reclaim?": [
+        {
+            "area": "databases",
+            "claimId": "databases-55",
+            "claim": "Continuous automatic index management on customer workloads found a 15 percent performance gain and a 60 percent space reclamation potential from dropping unused indexes",
+            "grade": "moderate",
+            "boundary": "Oracle 19c and Autonomous Database, on customer and public workloads. The 60 percent is potential, not realised",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 60,
+                    "title": "Automatic Indexing in Oracle",
+                    "url": "https://consensus.app/papers/details/4dd1e9ed80cd537fb354eeff2440a2e4/?utm_source=claude_desktop",
+                    "authors": "Sunil Chakkappen et al.",
+                    "year": 2025
+                }
+            ]
+        }
+    ],
+    "What did automating database deployment do in three cases?": [
+        {
+            "area": "databases",
+            "claimId": "databases-124",
+            "claim": "Introducing continuous integration and deployment for database applications reduced failed deployments, improved their stability and raised the number of deployments in three industrial cases, and developers reported lower cognitive load",
+            "grade": "moderate",
+            "boundary": "Three industrial cases at one consultancy, reported twice by the same group [138][139]. Fixed release windows are what the finding questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "On the importance of CI/CD practices for database applications",
+                    "url": "https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 139,
+                    "title": "Measuring the Benefits of CI/CD Practices for Database Application Development",
+                    "url": "https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did automating migration and query rewriting require?": [
         {
             "area": "databases",
@@ -10751,6 +11196,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/6315b72fad615acc88849e95f73c716a/?utm_source=claude_desktop",
                     "authors": "C. Curino et al.",
                     "year": 2008
+                }
+            ]
+        }
+    ],
+    "What did automation measure on that risk?": [
+        {
+            "area": "databases",
+            "claimId": "databases-124",
+            "claim": "Introducing continuous integration and deployment for database applications reduced failed deployments, improved their stability and raised the number of deployments in three industrial cases, and developers reported lower cognitive load",
+            "grade": "moderate",
+            "boundary": "Three industrial cases at one consultancy, reported twice by the same group [138][139]. Fixed release windows are what the finding questions",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 138,
+                    "title": "On the importance of CI/CD practices for database applications",
+                    "url": "https://consensus.app/papers/details/b9d9e0482c0a5dd2a34e48c54caa0338/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2024
+                },
+                {
+                    "n": 139,
+                    "title": "Measuring the Benefits of CI/CD Practices for Database Application Development",
+                    "url": "https://consensus.app/papers/details/1aad60920f2454f388c5440ad4fd3985/?utm_source=claude_desktop",
+                    "authors": "Jasmin Fluri et al.",
+                    "year": 2023
                 }
             ]
         }
@@ -11122,6 +11593,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did dataflow analysis achieve that grep cannot?": [
+        {
+            "area": "databases",
+            "claimId": "databases-121",
+            "claim": "Static dataflow analysis can predict which application code a schema change affects with no false negatives and few false positives, in under two minutes over 62 versions of a commercial system with up to 101 tables and 568 stored procedures, but only with context-sensitive analysis",
+            "grade": "moderate",
+            "boundary": "One commercial content management system, 70 to 127 thousand lines, 2008 [129]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 129,
+                    "title": "Impact analysis of database schema changes",
+                    "url": "https://consensus.app/papers/details/7b5abc98a7db5d60881c471851ec9c1b/?utm_source=claude_desktop",
+                    "authors": "Andy Maule et al.",
+                    "year": 2008
+                }
+            ]
+        }
+    ],
     "What did deploying it change?": [
         {
             "area": "software_testing",
@@ -11183,6 +11673,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "title": "Developer's Responsibility or Database's Responsibility? Rethinking Concurrency Control in Databases",
                     "url": "https://consensus.app/papers/details/4ba662dae0335724b01a8b765249eb9d/?utm_source=claude_desktop",
                     "authors": "Chao-Wei Cheng et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did diagnosing and removing such deadlocks buy?": [
+        {
+            "area": "databases",
+            "claimId": "databases-19",
+            "claim": "Removing eighteen deadlocks found in two ORM-based e-commerce applications improved throughput by up to 39.5x",
+            "grade": "moderate",
+            "boundary": "Two open-source Java e-commerce applications (Broadleaf, Shopizer); the 39.5x is the larger of the two",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 21,
+                    "title": "Database Deadlock Diagnosis for Large-Scale ORM-Based Web Applications",
+                    "url": "https://consensus.app/papers/details/f0fdc4c7562a5eaf9a2eb930fe625aec/?utm_source=claude_desktop",
+                    "authors": "Zhiyuan Dong et al.",
                     "year": 2023
                 }
             ]
@@ -11306,6 +11815,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "[95] found 34 engine bugs where a DDL sequence produced a schema that answered queries wrongly, and [66] showed common schema changes corrupting a distributed store when servers ran two versions apart",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did exhaustive enumeration deliver despite bad estimates?": [
+        {
+            "area": "databases",
+            "claimId": "databases-03",
+            "claim": "Exhaustive plan enumeration improves query performance even when the cardinality estimates feeding it are wrong",
+            "grade": "moderate",
+            "boundary": "Main-memory, JOB. Exhaustive dynamic programming against heuristics; the gain is despite, not because of, the estimates",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "How Good Are Query Optimizers, Really?",
+                    "url": "https://consensus.app/papers/details/f349387828b5568eac23a71f550b439e/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 2,
+                    "title": "Query optimization through the looking glass, and what we found running the Join Order Benchmark",
+                    "url": "https://consensus.app/papers/details/bc7c711b2aa35c39a94a532274d6a42b/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2017
+                }
+            ]
         }
     ],
     "What did exhaustive enumeration still deliver?": [
@@ -11432,6 +11967,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/91ac337264c353fc9783a2efa83ac34c/?utm_source=claude_desktop",
                     "authors": "Katarzyna Biesialska et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did fragmentation cost before OPTIMIZE TABLE?": [
+        {
+            "area": "databases",
+            "claimId": "databases-98",
+            "claim": "Fragmentation of an InnoDB table after heavy deletes, updates and out-of-order inserts slowed reads 2.5 to 3.5 times and writes 2 to 3 times, and OPTIMIZE TABLE restored 95 to 98 percent of the original performance",
+            "grade": "moderate",
+            "boundary": "MySQL 8.0 in Docker, one 500,000-row table, sysbench, zero citations. One measurement on one engine",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 100,
+                    "title": "Investigation of Data Fragmentation Impact on Read/Write Performance and Methods for Its Elimination in MySQL (InnoDB)",
+                    "url": "https://consensus.app/papers/details/7e59b55f1bd45109858c071ff611a563/?utm_source=claude_desktop",
+                    "authors": "Sergey Cherkasov et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -11791,6 +12345,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did leaving free space in each page buy?": [
+        {
+            "area": "databases",
+            "claimId": "databases-130",
+            "claim": "Frequent updates to the same rows in PostgreSQL create dead tuples and vacuum overhead, and leaving room in each page for heap-only-tuple updates reduces both read and write latency for high-update workloads",
+            "grade": "moderate",
+            "boundary": "One tuning study of fillfactor and HOT updates on PostgreSQL, five citations, in a low-profile venue [137]. The mechanism is the engine's documented one; the measurement is thin",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 137,
+                    "title": "Reducing postgreSQL read and write latencies through optimized fillfactor and hot percentages for high-update applications",
+                    "url": "https://consensus.app/papers/details/19b0bcb9b33b5ad69820a1ddc06b1446/?utm_source=claude_desktop",
+                    "authors": "Murali Natti",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did measured comprehension do?": [
         {
             "area": "code_quality",
@@ -11825,6 +12398,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/b6484dd4d63f55439d141287f289f678/?utm_source=claude_desktop",
                     "authors": "Michal R. Wróbel et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did measurement find LSM stores doing?": [
+        {
+            "area": "databases",
+            "claimId": "databases-66",
+            "claim": "LSM-based engines suffer write stalls and large performance variance from the mismatch between fast in-memory writes and slow background I/O",
+            "grade": "moderate",
+            "boundary": "Apache AsterixDB with a two-phase experimental method; various LSM designs and merge schedulers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 73,
+                    "title": "On Performance Stability in LSM-based Storage Systems",
+                    "url": "https://consensus.app/papers/details/4bf9ebd4b5c15fca9e68bcd3d42051ff/?utm_source=claude_desktop",
+                    "authors": "Chen Luo et al.",
+                    "year": 2019
                 }
             ]
         }
@@ -12252,6 +12844,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did on-disk comparisons show the B+-tree doing?": [
+        {
+            "area": "databases",
+            "claimId": "databases-58",
+            "claim": "On disk, the B+-tree performs well across workload types and datasets, and a learned index beats it only on a specific workload",
+            "grade": "moderate",
+            "boundary": "Four learned indexes against the B+-tree on disk, across workload types and datasets, 2023",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 64,
+                    "title": "Updatable Learned Indexes Meet Disk-Resident DBMS - From Evaluations to Design Choices",
+                    "url": "https://consensus.app/papers/details/b56531121aec5c5d977dca60d1b5c96f/?utm_source=claude_desktop",
+                    "authors": "Hai Lan et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did one firm find?": [
         {
             "area": "agile",
@@ -12385,6 +12996,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did PostgreSQL do with such wide rows under TPC-H?": [
+        {
+            "area": "databases",
+            "claimId": "databases-45",
+            "claim": "Full denormalisation degraded PostgreSQL read performance by 1.95x to 2.91x on TPC-H queries, because wider rows cut page density and multiplied block reads, while composite indexes on the normalised schema matched or beat both",
+            "grade": "moderate",
+            "boundary": "PostgreSQL 15 row store, six TPC-H queries, scale factors 0.1 to 5, default 4MB work_mem. The wider table exceeded the shared buffer pool",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 49,
+                    "title": "Read Fast, Write Carefully: Empirical Evidence on the Performance Trade-Offs of Denormalization in PostgreSQL under TPC-H Workloads",
+                    "url": "https://consensus.app/papers/details/8a699cf6241c5817a154f59a96051e9c/?utm_source=claude_desktop",
+                    "authors": "L. Mendonça et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "What did PostgreSQL measurements show reads doing?": [
         {
             "area": "databases",
@@ -12411,6 +13041,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "The stated reason for most denormalisation. [47], [48] and [49] each measured the redundancy penalty outrunning the join saving; only [50] found the belief holding, and it did not report the buffer-pool boundary",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did power-fault testing of commercial engines do?": [
+        {
+            "area": "databases",
+            "claimId": "databases-36",
+            "claim": "All eight widely used databases tested exhibited ACID violations under simulated power faults, and data loss was reproducibly induced in the commercial ones",
+            "grade": "moderate",
+            "boundary": "Eight databases in 2014 under simulated power faults, including open-source key-value stores and commercial OLTP servers. Versions are a decade old",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 40,
+                    "title": "Torturing Databases for Fun and Profit",
+                    "url": "https://consensus.app/papers/details/c63a9f86e872559e882b5ace99a5fb97/?utm_source=claude_desktop",
+                    "authors": "Mai Zheng et al.",
+                    "year": 2014
+                }
+            ]
         }
     ],
     "What did power-fault testing of eight engines show?": [
@@ -12508,6 +13157,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did ranking by q-error actually measure?": [
+        {
+            "area": "databases",
+            "claimId": "databases-05",
+            "claim": "If estimation error is bounded by a factor q, the chosen plan costs at most q to the fourth power more than the optimal plan",
+            "grade": "moderate",
+            "boundary": "A proven bound on plan cost, not a measurement of typical plans; the q-error must be bounded for it to apply",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 8,
+                    "title": "Preventing Bad Plans by Bounding the Impact of Cardinality Estimation Errors",
+                    "url": "https://consensus.app/papers/details/722b4f8d62515580bfe96188e8e4b2a9/?utm_source=claude_desktop",
+                    "authors": "G. Moerkotte et al.",
+                    "year": 2009
+                }
+            ]
+        }
+    ],
     "What did raw SQL timings show?": [
         {
             "area": "databases",
@@ -12568,6 +13236,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/f0fdc4c7562a5eaf9a2eb930fe625aec/?utm_source=claude_desktop",
                     "authors": "Zhiyuan Dong et al.",
                     "year": 2023
+                }
+            ]
+        }
+    ],
+    "What did reordering measure on such transactions?": [
+        {
+            "area": "databases",
+            "claimId": "databases-111",
+            "claim": "Issuing the contentious queries of a transaction as late as possible, by reordering the application code, raised transaction throughput by up to 6.53 times and cut latency by up to 85 percent",
+            "grade": "moderate",
+            "boundary": "A query-aware compiler on transaction benchmarks under lock-based concurrency control [118]. The gain depends on how much of the transaction is contentious",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 118,
+                    "title": "Leveraging Lock Contention to Improve OLTP Application Performance",
+                    "url": "https://consensus.app/papers/details/1d858798bd1953848736d0036eb3968b/?utm_source=claude_desktop",
+                    "authors": "Cong Yan et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -13017,6 +13704,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/62e104422b415987ac72fa9aa7a0b538/?utm_source=claude_desktop",
                     "authors": "E. Kula et al.",
                     "year": 2024
+                }
+            ]
+        }
+    ],
+    "What did ten applications' schemas show?": [
+        {
+            "area": "databases",
+            "claimId": "databases-29",
+            "claim": "Referential integrity constraints and stored procedures are rarely used in the open-source database applications studied",
+            "grade": "moderate",
+            "boundary": "The same ten open-source applications as [31]; [46] finds the same scarcity in six schema histories. Open source, not industry",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 31,
+                    "title": "An empirical analysis of the co-evolution of schema and code in database applications",
+                    "url": "https://consensus.app/papers/details/41e28df521265f198216524b399afc00/?utm_source=claude_desktop",
+                    "authors": "Dong Qiu et al.",
+                    "year": 2013
                 }
             ]
         }
@@ -13530,6 +14236,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did the algorithm comparison find about that trade?": [
+        {
+            "area": "databases",
+            "claimId": "databases-56",
+            "claim": "Index selection algorithms differ widely in solution quality and runtime, and none dominates across the Join Order, TPC-H and TPC-DS benchmarks",
+            "grade": "moderate",
+            "boundary": "Eight algorithms on JOB, TPC-H and TPC-DS, analytical workloads",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 61,
+                    "title": "Magic mirror in my hand, which is the best in the land?",
+                    "url": "https://consensus.app/papers/details/9b89e5945e67561fa4d43e9137eee049/?utm_source=claude_desktop",
+                    "authors": "Jan Kossmann et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What did the analysis call this pattern?": [
         {
             "area": "databases",
@@ -13620,6 +14345,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the basis-factor study find could explain that?": [
+        {
+            "area": "databases",
+            "claimId": "databases-22",
+            "claim": "Implementation choices unrelated to the concurrency control protocol explain much of the reported performance difference between optimistic and multi-version control",
+            "grade": "moderate",
+            "boundary": "Main-memory multicore, TPC-C at varying contention. About basis factors in implementations, not about disk engines",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 24,
+                    "title": "Opportunities for optimism in contended main-memory multicore transactions",
+                    "url": "https://consensus.app/papers/details/6cc5fb0dcc8259e2ad48901f5a70af32/?utm_source=claude_desktop",
+                    "authors": "Yihe Huang et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What did the basis-factor study recommend?": [
         {
             "area": "databases",
@@ -13654,6 +14398,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3b368f94256d5e2ba96470a4c8aba00e/?utm_source=claude_desktop",
                     "authors": "Peter J. Middleton et al.",
                     "year": 2012
+                }
+            ]
+        }
+    ],
+    "What did the benchmark comparison find?": [
+        {
+            "area": "databases",
+            "claimId": "databases-15",
+            "claim": "Database practitioners report difficulty tuning ORM tools and distrust of their effectiveness, and ORM-generated queries measure worse than hand-written SQL on a benchmark",
+            "grade": "moderate",
+            "boundary": "A practitioner survey and one benchmark comparison [17]; [55] is one experimental system on SQLAlchemy with zero citations",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 17,
+                    "title": "Investigating the Effects of Object-Relational Impedance Mismatch on the Efficiency of Object-Relational Mapping Frameworks",
+                    "url": "https://consensus.app/papers/details/160fd700adcb502f85da02361c7d547e/?utm_source=claude_desktop",
+                    "authors": "Derek Colley et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 55,
+                    "title": "INTELLIGENT ANALYSIS OF PERFORMANCE RESULTS BASED ON OBJECT-RELATIONAL MAPPING STRATEGIES AND FOREIGN KEY CONSTRAINTS IN SQL DATABASES",
+                    "url": "https://consensus.app/papers/details/b0df89a8b6b75f65b47bc7d1cedeaae4/?utm_source=claude_desktop",
+                    "authors": "Oleksandra Rybak et al.",
+                    "year": 2026
                 }
             ]
         }
@@ -13701,6 +14471,41 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "year": 2020
                 }
             ]
+        }
+    ],
+    "What did the benchmark say the leaderboard measures?": [
+        {
+            "area": "databases",
+            "claimId": "databases-06",
+            "claim": "Estimation accuracy measured by q-error does not predict plan quality: an estimator with worse accuracy can produce cheaper plans and faster runtimes",
+            "grade": "moderate",
+            "boundary": "STATS-CEB and CEB on PostgreSQL. q-error is the accuracy metric; P-Error [4] and Flow-Loss [9] are the alternatives that track plan quality",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 4,
+                    "title": "Cardinality Estimation in DBMS: A Comprehensive Benchmark Evaluation",
+                    "url": "https://consensus.app/papers/details/6a012ab24f075ef5825d9c06cf6c3467/?utm_source=claude_desktop",
+                    "authors": "Yuxing Han et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 9,
+                    "title": "Flow-Loss: Learning Cardinality Estimates That Matter",
+                    "url": "https://consensus.app/papers/details/88aec190383152c9b74c44fdf22c46e9/?utm_source=claude_desktop",
+                    "authors": "Parimarjan Negi et al.",
+                    "year": 2021
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-76",
+            "claim": "A more accurate cardinality estimator always produces a better plan",
+            "grade": "folklore",
+            "boundary": "The assumption behind ranking estimators by q-error. [4] and [9] show an estimator with worse accuracy producing cheaper plans and faster runtimes",
+            "role": "distractor",
+            "sources": []
         }
     ],
     "What did the build data favour?": [
@@ -13873,6 +14678,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the classic simulation conclude?": [
+        {
+            "area": "databases",
+            "claimId": "databases-26",
+            "claim": "Multi-version algorithms improve concurrency despite the extra disk reads for old versions, and the cost of maintaining versions decides whether the benefit survives",
+            "grade": "moderate",
+            "boundary": "A 1986 simulation study; the qualitative result is what survives, not the numbers",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 30,
+                    "title": "The performance of multiversion concurrency control algorithms",
+                    "url": "https://consensus.app/papers/details/f1fa9f353a145eb28bf5f4cfd18bcc01/?utm_source=claude_desktop",
+                    "authors": "M. Carey et al.",
+                    "year": 1986
+                }
+            ]
+        }
+    ],
     "What did the classic simulation study find?": [
         {
             "area": "databases",
@@ -13918,6 +14742,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did the compaction study identify as the lever?": [
+        {
+            "area": "databases",
+            "claimId": "databases-65",
+            "claim": "The compaction strategy decides an LSM engine's write amplification, throughput, lookup cost and space, and most engines ship one hand-picked strategy",
+            "grade": "moderate",
+            "boundary": "Ten compaction strategies analysed on an LSM engine; twelve observations about the design space",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 72,
+                    "title": "Constructing and Analyzing the LSM Compaction Design Space",
+                    "url": "https://consensus.app/papers/details/fe01e75e48205586aa93ab490183b9c1/?utm_source=claude_desktop",
+                    "authors": "Subhadeep Sarkar et al.",
+                    "year": 2021
+                }
+            ]
         }
     ],
     "What did the comparison find?": [
@@ -13999,6 +14842,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c779b4a3f0e4521b8e417840643d8386/?utm_source=claude_desktop",
                     "authors": "E. Oliveira et al.",
                     "year": 2020
+                }
+            ]
+        }
+    ],
+    "What did the complexity analysis call the pattern?": [
+        {
+            "area": "databases",
+            "claimId": "databases-107",
+            "claim": "SQL writers hinder themselves with self-inflicted complexity: unnecessary elements, over-used brackets and nesting, and incremental building on top of a persistent error",
+            "grade": "moderate",
+            "boundary": "8,000 intermediate and final student attempts at six exercises, analysed for correctness, execution order, edit distance and intricacy [113]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 113,
+                    "title": "So many brackets! An analysis of how SQL learners (mis)manage complexity during query formulation",
+                    "url": "https://consensus.app/papers/details/398c957f07b350e4a95bee6fd76b4508/?utm_source=claude_desktop",
+                    "authors": "D. Miedema et al.",
+                    "year": 2022
                 }
             ]
         }
@@ -14202,6 +15064,34 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the decision-support measurement conclude?": [
+        {
+            "area": "databases",
+            "claimId": "databases-43",
+            "claim": "In decision-support databases the extra volume from a lower normal form costs more than the reduced joins save, even for small databases, on three relational servers",
+            "grade": "moderate",
+            "boundary": "A decision-support (read-heavy) database on three relational servers; not a transactional workload",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 47,
+                    "title": "The effects of database normalization on decision support system performance",
+                    "url": "https://consensus.app/papers/details/8431d29fe5645ca99194b6e84022e6a9/?utm_source=claude_desktop",
+                    "authors": "Marin Fotache et al.",
+                    "year": 2026
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-77",
+            "claim": "Denormalising a schema always makes reads faster",
+            "grade": "folklore",
+            "boundary": "The stated reason for most denormalisation. [47], [48] and [49] each measured the redundancy penalty outrunning the join saving; only [50] found the belief holding, and it did not report the buffer-pool boundary",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What did the density analysis find?": [
         {
             "area": "devops",
@@ -14240,6 +15130,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the design-decision study say about that?": [
+        {
+            "area": "databases",
+            "claimId": "databases-20",
+            "claim": "In a multi-core in-memory setting, MVCC synchronisation overhead can outweigh the benefit of multi-versioning, and version storage, garbage collection and index management each become the bottleneck under different workloads",
+            "grade": "moderate",
+            "boundary": "An in-memory DBMS on a multi-core server, OLTP workloads. Does not transfer to disk-based engines without [91]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 22,
+                    "title": "An Empirical Evaluation of In-Memory Multi-Version Concurrency Control",
+                    "url": "https://consensus.app/papers/details/44620a00f82c56e39da262af3512a15d/?utm_source=claude_desktop",
+                    "authors": "Yingjun Wu et al.",
+                    "year": 2017
+                }
+            ]
+        }
+    ],
     "What did the design-space analysis find about a fixed choice?": [
         {
             "area": "databases",
@@ -14274,6 +15183,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fe01e75e48205586aa93ab490183b9c1/?utm_source=claude_desktop",
                     "authors": "Subhadeep Sarkar et al.",
                     "year": 2021
+                }
+            ]
+        }
+    ],
+    "What did the embedded-schema study warn about?": [
+        {
+            "area": "databases",
+            "claimId": "databases-34",
+            "claim": "Schema change patterns and frequency in embedded databases differ from those in enterprise databases",
+            "grade": "moderate",
+            "boundary": "Four open-source programs with embedded schemas (Firefox, Monotone, BiblioteQ, Vienna), 18 cumulative years",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 38,
+                    "title": "Schema evolution analysis for embedded databases",
+                    "url": "https://consensus.app/papers/details/f9313458860354a2b0d367465e23fc81/?utm_source=claude_desktop",
+                    "authors": "Shengfeng Wu et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -14773,6 +15701,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the knob study find about five knobs?": [
+        {
+            "area": "databases",
+            "claimId": "databases-126",
+            "claim": "Tuning five knobs reaches 99 percent of the performance the best configuration of many knobs reaches, on Cassandra under YCSB and again on PostgreSQL",
+            "grade": "moderate",
+            "boundary": "YCSB workload A on Cassandra, then other workloads and PostgreSQL [132]. Which five differs by workload",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 132,
+                    "title": "Too Many Knobs to Tune? Towards Faster Database Tuning by Pre-selecting Important Knobs",
+                    "url": "https://consensus.app/papers/details/744bbaee130a5320a1401ae47163882c/?utm_source=claude_desktop",
+                    "authors": "Konstantinos Kanellis et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What did the large study find?": [
         {
             "area": "agile",
@@ -14807,6 +15754,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c9fe02e67dd9531c867d34c0746d6318/?utm_source=claude_desktop",
                     "authors": "Pedro Serrador et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "What did the learned one lack under updates?": [
+        {
+            "area": "databases",
+            "claimId": "databases-07",
+            "claim": "Learned cardinality estimators are more accurate than histograms and sampling but cannot keep up with frequent data updates, and their errors become unpredictable when correlation, skew or domain size changes",
+            "grade": "moderate",
+            "boundary": "Five learned methods against eight traditional on four datasets, static then dynamic (frequent updates). As of 2020",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 6,
+                    "title": "Are We Ready For Learned Cardinality Estimation?",
+                    "url": "https://consensus.app/papers/details/ee1617b8c68351f9bdff7e3adb89846f/?utm_source=claude_desktop",
+                    "authors": "Xiaoying Wang et al.",
+                    "year": 2020
                 }
             ]
         }
@@ -15157,6 +16123,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the presence-absence comparison suggest?": [
+        {
+            "area": "databases",
+            "claimId": "databases-04",
+            "claim": "Without indexes, cardinality estimates have marginal impact on plan quality; with indexes, a wrong estimate picks the wrong physical operator even when the join order is right",
+            "grade": "moderate",
+            "boundary": "One study on JOB, arXiv with three citations. Non-indexed against indexed settings, and highly parallel main-memory engines where estimates matter less. Treat as one measurement",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 7,
+                    "title": "Analyzing Query Optimizer Performance in the Presence and Absence of Cardinality Estimates",
+                    "url": "https://consensus.app/papers/details/a5466fea328f53dfb1726810e76535b2/?utm_source=claude_desktop",
+                    "authors": "Asoke Datta et al.",
+                    "year": 2023
+                }
+            ]
+        }
+    ],
     "What did the profiles show?": [
         {
             "area": "agile",
@@ -15422,6 +16407,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What did the six-file-system study say about that policy?": [
+        {
+            "area": "databases",
+            "claimId": "databases-37",
+            "claim": "The correctness of an application's crash-consistency protocol depends on persistence properties that vary widely across six Linux file systems, and eleven widely used systems carried 60 crash vulnerabilities between them",
+            "grade": "moderate",
+            "boundary": "Six Linux file systems and eleven applications in 2014. About application update protocols, not engine internals alone",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 41,
+                    "title": "All File Systems Are Not Created Equal: On the Complexity of Crafting Crash-Consistent Applications",
+                    "url": "https://consensus.app/papers/details/cc865cc4398b5298b4a7eb0bdf411c6b/?utm_source=claude_desktop",
+                    "authors": "Thanumalayan Sankaranarayana Pillai et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "What did the size analysis find?": [
         {
             "area": "devops",
@@ -15503,6 +16507,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/43c86744ae1651fdb7aea02d081c14e4/?utm_source=claude_desktop",
                     "authors": "Mateen Ali Anjum",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did the SQL normal-form work establish?": [
+        {
+            "area": "databases",
+            "claimId": "databases-47",
+            "claim": "Classical normalisation theory assumes no duplicates and no nulls, so it does not fit real SQL data, and some SQL schemas cannot be brought into Boyce-Codd normal form",
+            "grade": "moderate",
+            "boundary": "A theoretical result about SQL semantics with duplicates and nulls, with experiments on real datasets",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 51,
+                    "title": "SQL Schema Design: Foundations, Normal Forms, and Normalization",
+                    "url": "https://consensus.app/papers/details/89d8ae4aa2075a11a53eb45b87d92926/?utm_source=claude_desktop",
+                    "authors": "Henning Köhler et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -15673,6 +16696,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "boundary": "",
             "role": "distractor",
             "sources": []
+        }
+    ],
+    "What did the study of collateral evolution measure?": [
+        {
+            "area": "databases",
+            "claimId": "databases-30",
+            "claim": "Evolving an application separately from its database or its storage format causes data loss, program failure or degraded performance",
+            "grade": "moderate",
+            "boundary": "Two open-source applications and three database file formats, 2009",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 34,
+                    "title": "Collateral evolution of applications and databases",
+                    "url": "https://consensus.app/papers/details/7585395fb9c25dcc89c95bc4beb135b6/?utm_source=claude_desktop",
+                    "authors": "Dien-Yen Lin et al.",
+                    "year": 2009
+                }
+            ]
         }
     ],
     "What did the study raise?": [
@@ -15888,6 +16930,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What did the TPC-C configuration study measure changing?": [
+        {
+            "area": "databases",
+            "claimId": "databases-17",
+            "claim": "ORM configuration changes both performance and energy consumption on a TPC-C workload, so the default configuration is not the efficient one",
+            "grade": "moderate",
+            "boundary": "Java ORM frameworks on an ORM port of TPC-C, measuring execution time, memory and energy",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 19,
+                    "title": "Understanding the Performance-Energy Tradeoffs of Object-Relational Mapping Frameworks",
+                    "url": "https://consensus.app/papers/details/3aaedb8b16ef59099846e2221c14aa11/?utm_source=claude_desktop",
+                    "authors": "Alexandre Bonvoisin et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "What did the trend analysis find?": [
         {
             "area": "devops",
@@ -15941,6 +17002,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/71d7799963cf568c9895010842cffd05/?utm_source=claude_desktop",
                     "authors": "Kai Florian Tschakert et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What did the tuning inquiry measure over expert configuration?": [
+        {
+            "area": "databases",
+            "claimId": "databases-127",
+            "claim": "Machine-learned configuration tuning improved an enterprise Oracle installation by 45 percent over its enterprise-grade configuration on a real workload trace, and earlier evaluations on synthetic workloads overstated the room to tune",
+            "grade": "moderate",
+            "boundary": "One enterprise database application on Oracle through the OtterTune service, three algorithms [133]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 133,
+                    "title": "An Inquiry into Machine Learning-based Automatic Configuration Tuning Services on Real-World Database Management Systems",
+                    "url": "https://consensus.app/papers/details/66e9f28fb339569aa93adfd0cae0568a/?utm_source=claude_desktop",
+                    "authors": "Dongsheng Yang et al.",
+                    "year": 2021
                 }
             ]
         }
@@ -16341,6 +17421,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/8431d29fe5645ca99194b6e84022e6a9/?utm_source=claude_desktop",
                     "authors": "Marin Fotache et al.",
                     "year": 2026
+                }
+            ]
+        }
+    ],
+    "What did tuners gain over defaults on benchmarks?": [
+        {
+            "area": "databases",
+            "claimId": "databases-128",
+            "claim": "Engine defaults leave large performance unclaimed: automated tuners reached 40 to 44 percent over default MySQL and PostgreSQL configurations on benchmark workloads, and 30 percent over the best prior tuner",
+            "grade": "moderate",
+            "boundary": "TPC-C and TPC-H on PostgreSQL and MySQL [134][135]. Benchmarks, and the gains are against defaults tuned for compatibility",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 134,
+                    "title": "GPTuner: A Manual-Reading Database Tuning System via GPT-Guided Bayesian Optimization",
+                    "url": "https://consensus.app/papers/details/9112f77e13e55c0ab05375f437ae8c73/?utm_source=claude_desktop",
+                    "authors": "Jiale Lao et al.",
+                    "year": 2023
+                },
+                {
+                    "n": 135,
+                    "title": "DemoTuner: Automatic Performance Tuning for Database Management Systems Based on Demonstration Reinforcement Learning",
+                    "url": "https://consensus.app/papers/details/3252c50ba0c0540d854aeeb11b8c798e/?utm_source=claude_desktop",
+                    "authors": "Hui Dou et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -17306,6 +18412,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "What do practitioners report about NULL in practice?": [
+        {
+            "area": "databases",
+            "claimId": "databases-101",
+            "claim": "SQL's treatment of NULL causes multiple distinct problems in everyday use according to a survey of database practitioners, and humans find the outcome of a test hard to predict when NULL meets a foreign key or a CHECK constraint",
+            "grade": "moderate",
+            "boundary": "A practitioner survey on null usage [103] and a human study of 96 generated schema tests [104]. The survey also finds foundational null research aimed at problems of limited practical relevance",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 103,
+                    "title": "Troubles with Nulls, Views from the Users",
+                    "url": "https://consensus.app/papers/details/d079f85c996c5d41bbb17cdf5cc8f659/?utm_source=claude_desktop",
+                    "authors": "Etienne Toussaint et al.",
+                    "year": 2022
+                },
+                {
+                    "n": 104,
+                    "title": "What Factors Make SQL Test Cases Understandable for Testers? A Human Study of Automated Test Data Generation Techniques",
+                    "url": "https://consensus.app/papers/details/aad88b43084d57359cc56ac0ecb20dd2/?utm_source=claude_desktop",
+                    "authors": "Abdullah Alsharif et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "What do practitioners report about such assumptions?": [
         {
             "area": "databases",
             "claimId": "databases-101",
@@ -22879,6 +24011,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What does that most likely mean?": [
+        {
+            "area": "databases",
+            "claimId": "databases-52",
+            "claim": "SQL code smells are prevalent and persistent in data-intensive projects: across 150 projects they are introduced early, left unfixed, and associated with bugs more weakly than traditional smells",
+            "grade": "moderate",
+            "boundary": "150 open-source data-intensive projects [56]; a large collection of open-source queries for prevalence [59]. Weak association with bugs is a finding about correlation, not harmlessness",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 56,
+                    "title": "On the Prevalence, Impact, and Evolution of SQL Code Smells in Data-Intensive Systems",
+                    "url": "https://consensus.app/papers/details/8bf189b2b1d258669071a5de951379cf/?utm_source=claude_desktop",
+                    "authors": "B. Muse et al.",
+                    "year": 2020
+                },
+                {
+                    "n": 59,
+                    "title": "SQLCheck: Automated Detection and Diagnosis of SQL Anti-Patterns",
+                    "url": "https://consensus.app/papers/details/56c687cdb3245d60ac8060590b4f9b3c/?utm_source=claude_desktop",
+                    "authors": "Visweswara Sai Prashanth Dintyala et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "What does that most likely reflect?": [
         {
             "area": "observability",
@@ -22894,6 +24052,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/7d5cd50fbc4d5c378e383a3285df33d6/",
                     "authors": "Rong et al.",
                     "year": 2018
+                }
+            ]
+        }
+    ],
+    "What does that multiplication assume?": [
+        {
+            "area": "databases",
+            "claimId": "databases-02",
+            "claim": "Every industrial cardinality estimator routinely produces large errors on join-crossing correlated predicates; table sampling solves the single-table case only",
+            "grade": "moderate",
+            "boundary": "Industrial estimators as of 2015 to 2017, on join-crossing correlated predicates. Sampling fixes single-table selectivity only [2]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "How Good Are Query Optimizers, Really?",
+                    "url": "https://consensus.app/papers/details/f349387828b5568eac23a71f550b439e/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 2,
+                    "title": "Query optimization through the looking glass, and what we found running the Join Order Benchmark",
+                    "url": "https://consensus.app/papers/details/bc7c711b2aa35c39a94a532274d6a42b/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2017
                 }
             ]
         }
@@ -31119,6 +32303,48 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What happened when eleven such works were re-run?": [
+        {
+            "area": "databases",
+            "claimId": "databases-67",
+            "claim": "Published engine benchmarks are usually run in ways that do not reflect real use and are reported in too little detail to replicate, and small changes to settings reverse their conclusions",
+            "grade": "strong",
+            "boundary": "A systematic review of DBMS performance comparisons [76]; a study of common benchmarking pitfalls with mock benchmarks [75]; eleven works reproduced under TPC-C and YCSB with settings varied [77]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 75,
+                    "title": "Fair Benchmarking Considered Difficult: Common Pitfalls In Database Performance Testing",
+                    "url": "https://consensus.app/papers/details/4f1b6f16566159a7b7eaa1580de7b117/?utm_source=claude_desktop",
+                    "authors": "Mark Raasveldt et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 76,
+                    "title": "Database management system performance comparisons: A systematic literature review",
+                    "url": "https://consensus.app/papers/details/e51f6332554759e38eb95104dc114ec5/?utm_source=claude_desktop",
+                    "authors": "Toni Taipalus",
+                    "year": 2023
+                },
+                {
+                    "n": 77,
+                    "title": "A Study of Database Performance Sensitivity to Experiment Settings",
+                    "url": "https://consensus.app/papers/details/0fbfc4d8a55e50a0aa402dea4438a052/?utm_source=claude_desktop",
+                    "authors": "Yang Wang et al.",
+                    "year": 2022
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-85",
+            "claim": "A published benchmark comparing engines tells you which engine is faster for your workload",
+            "grade": "folklore",
+            "boundary": "[76] finds the comparisons run in ways that do not reflect real use, and [77] finds their conclusions reverse under different settings",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What happened when those smells were refactored?": [
         {
             "area": "software_testing",
@@ -31380,6 +32606,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/fd3f648aaa91550e9c59e0d26d141fdb/?utm_source=claude_desktop",
                     "authors": "Y. Tay et al.",
                     "year": 1985
+                }
+            ]
+        }
+    ],
+    "What happens to other queries on that table meanwhile?": [
+        {
+            "area": "databases",
+            "claimId": "databases-62",
+            "claim": "Synchronising a schema change with concurrent queries can leave data inaccessible for minutes or hours under long-running queries, and versioning the metadata removes the synchronisation",
+            "grade": "moderate",
+            "boundary": "Azure SQL Database. The minutes-to-hours inaccessibility is the vendor's own account of the prior behaviour",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 68,
+                    "title": "MD-MVCC: Multi-version Concurrency Control for Schema Changes in Azure SQL Database",
+                    "url": "https://consensus.app/papers/details/f41a395e1f4c5694842ec84ecd26c813/?utm_source=claude_desktop",
+                    "authors": "Panagiotis Antonopoulos et al.",
+                    "year": 2025
                 }
             ]
         }
@@ -35580,6 +36825,41 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             "sources": []
         }
     ],
+    "What is the defence the literature agrees on?": [
+        {
+            "area": "databases",
+            "claimId": "databases-91",
+            "claim": "Prepared statements stop SQL injection by binding input as data, and developers still build queries by string concatenation often enough that runtime rewriting tools exist to convert them",
+            "grade": "moderate",
+            "boundary": "Five commercial JSP applications under a benchmark of attacks [92]; one e-commerce login flow [93]. Both are demonstrations, not prevalence surveys",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 92,
+                    "title": "SQLPIL: SQL injection prevention by input labeling",
+                    "url": "https://consensus.app/papers/details/79c62ca0befc58569092a36b712ae126/?utm_source=claude_desktop",
+                    "authors": "Wes Masri et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 93,
+                    "title": "Securing web applications against SQL injection attacks - A Parameterised Query perspective)",
+                    "url": "https://consensus.app/papers/details/3edf831fafb25b60b594e0230711f5ec/?utm_source=claude_desktop",
+                    "authors": "J. Okesola et al.",
+                    "year": 2023
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-92",
+            "claim": "SQL injection is a solved problem, because every framework uses prepared statements",
+            "grade": "folklore",
+            "boundary": "Two decades after its first description it stays in the OWASP top ten and reports put most websites at risk [94], and [92] built a runtime rewriter because the prepared-statement practice is not as pervasive as advised",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "What is the defensible answer?": [
         {
             "area": "devops",
@@ -39506,6 +40786,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "What lag did the F1 protocol allow?": [
+        {
+            "area": "databases",
+            "claimId": "databases-60",
+            "claim": "Many common schema changes cause anomalies and corruption in a distributed store unless they are replaced by a sequence of changes in which every server is at most one schema version behind",
+            "grade": "moderate",
+            "boundary": "F1, a globally distributed store with stateless servers and no global membership. The one-version-behind rule is that system's protocol",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 66,
+                    "title": "Online, Asynchronous Schema Change in F1",
+                    "url": "https://consensus.app/papers/details/50f8df5fb7965381ae918bc805c59b90/?utm_source=claude_desktop",
+                    "authors": "I. Rae et al.",
+                    "year": 2013
+                }
+            ]
+        }
+    ],
     "What layer is worth measuring next?": [
         {
             "area": "observability",
@@ -39924,6 +41223,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/aad88b43084d57359cc56ac0ecb20dd2/?utm_source=claude_desktop",
                     "authors": "Abdullah Alsharif et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What made the search hard in the tool study?": [
+        {
+            "area": "databases",
+            "claimId": "databases-31",
+            "claim": "Queries built at runtime through string concatenation or an ORM make adapting the program to a schema change harder, and the inconsistencies that result cause program failures",
+            "grade": "moderate",
+            "boundary": "Three real Java systems using JDBC, Hibernate and JPA",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 35,
+                    "title": "Detecting and Preventing Program Inconsistencies under Database Schema Evolution",
+                    "url": "https://consensus.app/papers/details/96c8e6fc024f580c9241b42c7123c94b/?utm_source=claude_desktop",
+                    "authors": "L. Meurice et al.",
+                    "year": 2016
                 }
             ]
         }
@@ -42704,6 +44022,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/3dcb63365096511cb93e8745229afde6/?utm_source=claude_desktop",
                     "authors": "A. Rahman et al.",
                     "year": 2019
+                }
+            ]
+        }
+    ],
+    "What ratio did 221,171 schemas show?": [
+        {
+            "area": "databases",
+            "claimId": "databases-50",
+            "claim": "Across 221,171 real schemas on GitHub, 1.7 million tables carry about 700 thousand foreign key relationships, so most tables declare none",
+            "grade": "moderate",
+            "boundary": "221,171 schemas from SQL files on GitHub. A count of declared relationships, not of intended ones",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 54,
+                    "title": "SchemaPile: A Large Collection of Relational Database Schemas",
+                    "url": "https://consensus.app/papers/details/ca686c77641f55629fee63d7eeb8f7bf/?utm_source=claude_desktop",
+                    "authors": "Till Döhmen et al.",
+                    "year": 2024
                 }
             ]
         }
@@ -49152,6 +50489,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Where did 27 Rails applications lose most time?": [
+        {
+            "area": "databases",
+            "claimId": "databases-12",
+            "claim": "Fixing database-access inefficiencies in ORM applications reduces query time by up to 91 percent and page response time by up to 98 percent",
+            "grade": "strong",
+            "boundary": "27 Rails applications [12], two open-source and one industrial system on Hibernate [15], twelve Rails applications [11]. The percentages are best cases on fixed issues",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 11,
+                    "title": "How not to Structure Your Database-Backed Web Applications: A Study of Performance Bugs in the Wild",
+                    "url": "https://consensus.app/papers/details/60c8bb92c8b459bba18234b0785d0c51/?utm_source=claude_desktop",
+                    "authors": "Junwen Yang et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 12,
+                    "title": "Understanding Database Performance Inefficiencies in Real-world Web Applications",
+                    "url": "https://consensus.app/papers/details/e7902119412f5e1694c97f43805f8f32/?utm_source=claude_desktop",
+                    "authors": "Cong Yan et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 15,
+                    "title": "Detecting performance anti-patterns for applications developed using object-relational mapping",
+                    "url": "https://consensus.app/papers/details/134f6bdef7d15e2f9940c470a84e8319/?utm_source=claude_desktop",
+                    "authors": "T. Chen et al.",
+                    "year": 2014
+                }
+            ]
+        }
+    ],
     "Where did a study of 103 bugs find the faults?": [
         {
             "area": "databases",
@@ -49325,6 +50695,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/9992e03904d95e9882e13efc63d5f7af/?utm_source=claude_desktop",
                     "authors": "Narayan Ramasubbu et al.",
                     "year": 2016
+                }
+            ]
+        }
+    ],
+    "Where did the measurable gain stop?": [
+        {
+            "area": "databases",
+            "claimId": "databases-44",
+            "claim": "Normalising a real dataset from 1NF to 2NF cut disk size by 10 percent, raised throughput fourfold and cut energy per transaction by 74 percent; further normalisation to 4NF gained little",
+            "grade": "moderate",
+            "boundary": "The IMDb dataset on PostgreSQL, one case, arXiv. The 1NF to 2NF step carries the whole gain",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 48,
+                    "title": "On the effects of logical database design on database size, query complexity, query performance, and energy consumption",
+                    "url": "https://consensus.app/papers/details/38dcabb987115f01ba5793f02b023dc1/?utm_source=claude_desktop",
+                    "authors": "Toni Taipalus",
+                    "year": 2025
                 }
             ]
         }
@@ -51012,6 +52401,32 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which approach ran single-step incompatible migrations without downtime?": [
+        {
+            "area": "databases",
+            "claimId": "databases-61",
+            "claim": "Migrating data lazily on access lets a backwards-incompatible schema migration proceed with near-invisible impact on transaction throughput and latency",
+            "grade": "moderate",
+            "boundary": "BullFrog as a PostgreSQL extension under TPC-C with migrations [67]; Tesseract on a 40-core server [87]. Research prototypes",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 67,
+                    "title": "BullFrog: Online Schema Evolution via Lazy Evaluation",
+                    "url": "https://consensus.app/papers/details/11d8d035edd65a3fabddcf76ec9fc284/?utm_source=claude_desktop",
+                    "authors": "Souvik Bhattacherjee et al.",
+                    "year": 2021
+                },
+                {
+                    "n": 87,
+                    "title": "Online Schema Evolution is (almost) Free for Snapshot Databases",
+                    "url": "https://consensus.app/papers/details/35960972b32754d59da99762ae0f2a39/?utm_source=claude_desktop",
+                    "authors": "Tianxun Hu et al.",
+                    "year": 2022
+                }
+            ]
+        }
+    ],
     "Which are most widespread?": [
         {
             "area": "code_quality",
@@ -51664,6 +53079,55 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which component did the benchmark find mattered most?": [
+        {
+            "area": "databases",
+            "claimId": "databases-01",
+            "claim": "Cardinality estimation errors are the dominant cause of poor query plans; the cost model and the plan enumeration strategy matter far less",
+            "grade": "strong",
+            "boundary": "The Join Order Benchmark on real IMDb data with correlated predicates, across PostgreSQL and commercial engines [1][2]; [79] adds four engines and a million executions. Main-memory first, with disk I/O modelling mattering more on disk [2]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 1,
+                    "title": "How Good Are Query Optimizers, Really?",
+                    "url": "https://consensus.app/papers/details/f349387828b5568eac23a71f550b439e/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2015
+                },
+                {
+                    "n": 2,
+                    "title": "Query optimization through the looking glass, and what we found running the Join Order Benchmark",
+                    "url": "https://consensus.app/papers/details/bc7c711b2aa35c39a94a532274d6a42b/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2017
+                },
+                {
+                    "n": 3,
+                    "title": "Still Asking: How Good Are Query Optimizers, Really?",
+                    "url": "https://consensus.app/papers/details/33053ce54ee1538aa9398e56ceac3227/?utm_source=claude_desktop",
+                    "authors": "Viktor Leis et al.",
+                    "year": 2025
+                },
+                {
+                    "n": 79,
+                    "title": "Identifying the Root Causes of DBMS Suboptimality",
+                    "url": "https://consensus.app/papers/details/d81d280aa8e05d9099a774fb815fc973/?utm_source=claude_desktop",
+                    "authors": "Sabah Currim et al.",
+                    "year": 2024
+                }
+            ]
+        },
+        {
+            "area": "databases",
+            "claimId": "databases-75",
+            "claim": "The optimiser picks a bad plan because its cost model is wrong",
+            "grade": "folklore",
+            "boundary": "The intuition behind tuning cost parameters. [1], [2] and [3] disentangle the components and find cardinality estimation dominant and the cost model comparatively unimportant",
+            "role": "distractor",
+            "sources": []
+        }
+    ],
     "Which components cost most?": [
         {
             "area": "system_design",
@@ -51750,6 +53214,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/cfa12be51f745bb0b3e121cec271ad0d/?utm_source=claude_desktop",
                     "authors": "K. Hwang et al.",
                     "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which confirmed cause is most likely here?": [
+        {
+            "area": "databases",
+            "claimId": "databases-105",
+            "claim": "Omitting a join clause returns an answer that is wrong without any error, and four cognitive causes were confirmed experimentally: working-memory load from intervening clauses, no cue in the problem statement, reuse of the single-table procedure, and never learning the procedure",
+            "grade": "moderate",
+            "boundary": "A 1995 experiment with a GOMS model of query writing [112]; still the clearest account of why the error recurs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 112,
+                    "title": "User errors in database query composition",
+                    "url": "https://consensus.app/papers/details/62fafde4b2225d359e4bc5d75c752035/?utm_source=claude_desktop",
+                    "authors": "J. Smelcer",
+                    "year": 1995
                 }
             ]
         }
@@ -52082,6 +53565,39 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "Which error class is hardest to notice?": [
+        {
+            "area": "databases",
+            "claimId": "databases-104",
+            "claim": "Logical errors, meaning missing joins, missing expressions, wrong comparison operators and omitted grouping or ordering columns, are the SQL errors writers fail to fix, while syntax and semantic errors are usually corrected",
+            "grade": "strong",
+            "boundary": "Students: 33,000 queries [108], 744 students [110] and 987 students across four cohorts [109], all in introductory database courses. Whether professionals show the same persistence is not measured",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 108,
+                    "title": "Errors and Complications in SQL Query Formulation",
+                    "url": "https://consensus.app/papers/details/987241a965a05f54abf9371335015466/?utm_source=claude_desktop",
+                    "authors": "Toni Taipalus et al.",
+                    "year": 2018
+                },
+                {
+                    "n": 109,
+                    "title": "Explaining Causes Behind SQL Query Formulation Errors",
+                    "url": "https://consensus.app/papers/details/80908003946f5a6986620924b81fcaad/?utm_source=claude_desktop",
+                    "authors": "Toni Taipalus",
+                    "year": 2020
+                },
+                {
+                    "n": 110,
+                    "title": "What to Expect and What to Focus on in SQL Query Teaching",
+                    "url": "https://consensus.app/papers/details/964ae010e5bf57e5856de6c5e8059820/?utm_source=claude_desktop",
+                    "authors": "Toni Taipalus et al.",
+                    "year": 2019
+                }
+            ]
+        }
+    ],
+    "Which errors did learners never manage to fix?": [
         {
             "area": "databases",
             "claimId": "databases-104",
@@ -53379,6 +54895,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
         }
     ],
     "Which lock source did developers find hardest to see?": [
+        {
+            "area": "databases",
+            "claimId": "databases-112",
+            "claim": "Deadlocks in database-backed web applications span one or many HTTP requests and arise from locks the application requests explicitly and from locks the engine takes implicitly during query execution",
+            "grade": "moderate",
+            "boundary": "49 deadlocks collected from real-world web applications across programming paradigms [119]; a characterisation, not a frequency",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 119,
+                    "title": "A Characteristic Study of Deadlocks in Database-Backed Web Applications",
+                    "url": "https://consensus.app/papers/details/57e7a4997bad53dfbf0f8b78f348d894/?utm_source=claude_desktop",
+                    "authors": "Zhengyi Qiu et al.",
+                    "year": 2021
+                }
+            ]
+        }
+    ],
+    "Which lock sources did the characterisation say to cover?": [
         {
             "area": "databases",
             "claimId": "databases-112",
@@ -54884,6 +56419,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which property did cursor pagination measure that offset lacked?": [
+        {
+            "area": "databases",
+            "claimId": "databases-103",
+            "claim": "Offset pagination degrades as the page number grows and becomes unstable under concurrent modification, while cursor pagination over an index keeps latency independent of the page position",
+            "grade": "moderate",
+            "boundary": "One zero-citation experiment on PostgreSQL and MongoDB through an NPM package [107]. The direction is the well-known one; the study is the only measurement returned",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 107,
+                    "title": "A Generalized Method for Cursor-Based Pagination in Heterogeneous Database Systems",
+                    "url": "https://consensus.app/papers/details/77b89f8ea85c5667beaa7c20409fd3eb/?utm_source=claude_desktop",
+                    "authors": "A. Stepanenko et al.",
+                    "year": 2026
+                }
+            ]
+        }
+    ],
     "Which property do they chase?": [
         {
             "area": "code_quality",
@@ -55062,7 +56616,45 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which root-cause category was most common?": [
+        {
+            "area": "databases",
+            "claimId": "databases-16",
+            "claim": "Across 423 database-access bugs in seven Java applications, SQL query, schema and API bugs cover 84 percent; SQL query bugs dominate with JDBC and API bugs dominate with Hibernate",
+            "grade": "moderate",
+            "boundary": "Seven large Java open-source applications on MySQL or PostgreSQL, 423 manually classified bugs",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 18,
+                    "title": "An Empirical Study on the Characteristics of Database Access Bugs in Java Applications",
+                    "url": "https://consensus.app/papers/details/cdbb915bbbdc525f8fe71330b1d84fe6/?utm_source=claude_desktop",
+                    "authors": "Wei Liu et al.",
+                    "year": 2024
+                }
+            ]
+        }
+    ],
     "Which rows does it keep unique?": [
+        {
+            "area": "databases",
+            "claimId": "databases-102",
+            "claim": "A UNIQUE constraint over nullable columns guarantees uniqueness only for rows with no null in those columns, so it is a possible key and not a certain one, and certain keys with nulls do occur in real databases",
+            "grade": "moderate",
+            "boundary": "A semantic result about the SQL standard with experiments on real-world tables [105]",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 105,
+                    "title": "Possible and Certain SQL Key",
+                    "url": "https://consensus.app/papers/details/7a23a9a0e5695f0985e5b25dda86f880/?utm_source=claude_desktop",
+                    "authors": "Henning Köhler et al.",
+                    "year": 2015
+                }
+            ]
+        }
+    ],
+    "Which rows does the guarantee skip?": [
         {
             "area": "databases",
             "claimId": "databases-102",
@@ -55162,6 +56754,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/c3aa95c40ec45f23a104f171db23a11f/?utm_source=claude_desktop",
                     "authors": "Tushar Sharma et al.",
                     "year": 2017
+                }
+            ]
+        }
+    ],
+    "Which scheme was less sensitive to long transactions?": [
+        {
+            "area": "databases",
+            "claimId": "databases-21",
+            "claim": "Single-version locking performs well when transactions are short and contention is low, and degrades under hotspots and long-running transactions where multi-version schemes do not",
+            "grade": "moderate",
+            "boundary": "Main-memory engines under a prototype, 2011. The single-version case is the one most disk-based engines no longer ship",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 23,
+                    "title": "High-Performance Concurrency Control Mechanisms for Main-Memory Databases",
+                    "url": "https://consensus.app/papers/details/1f3d1ae8ae935a1981c55520b056318d/?utm_source=claude_desktop",
+                    "authors": "P. Larson et al.",
+                    "year": 2011
                 }
             ]
         }
@@ -56017,6 +57628,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
             ]
         }
     ],
+    "Which tables changed most in the histories?": [
+        {
+            "area": "databases",
+            "claimId": "databases-48",
+            "claim": "Tables not involved in any foreign key tend to see few or no schema updates; the tables with many foreign keys are born early and are the ones heavily updated",
+            "grade": "moderate",
+            "boundary": "Open-source schema histories modelled as graphs; correlational, with no causal direction established",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 52,
+                    "title": "A Study on the Effect of a Table's Involvement in Foreign Keys to its Schema Evolution",
+                    "url": "https://consensus.app/papers/details/4204be922a485c7b8b86d5511b4916cc/?utm_source=claude_desktop",
+                    "authors": "K. Dimolikas et al.",
+                    "year": 2020
+                }
+            ]
+        }
+    ],
     "Which task is larger?": [
         {
             "area": "system_design",
@@ -56448,6 +58078,25 @@ export const citationsByStem: Readonly<Record<string, PracticeCitation[]>> = {
                     "url": "https://consensus.app/papers/details/828beeccf3de5b188d55172baf477ca0/?utm_source=claude_desktop",
                     "authors": "Shuai Xie et al.",
                     "year": 2013
+                }
+            ]
+        }
+    ],
+    "Which unsolved problem did an observed architect hit next?": [
+        {
+            "area": "databases",
+            "claimId": "databases-33",
+            "claim": "A database architect evolving a production schema faces impact analysis, replication of the change to other instances, and testing as unsolved problems",
+            "grade": "moderate",
+            "boundary": "One database architect observed through one complex PostgreSQL evolution",
+            "role": "key",
+            "sources": [
+                {
+                    "n": 37,
+                    "title": "Relational Database Schema Evolution: An Industrial Case Study",
+                    "url": "https://consensus.app/papers/details/bd4733c3901154d48e87a8ffc8831b49/?utm_source=claude_desktop",
+                    "authors": "J. Delplanque et al.",
+                    "year": 2018
                 }
             ]
         }

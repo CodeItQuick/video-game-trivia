@@ -705,5 +705,203 @@ const applicationDeveloperQuestions = [
         tags: ['Storage & Durability', 'Benchmarks'],
         explanation: 'A systematic review of engine performance comparisons found performance usually tested in a way that does not reflect real-world use, and tests typically reported in insufficient detail to replicate or to draw conclusions from. Reproducing eleven works under wider settings changed their conclusions. A benchmark result proves something about that benchmark\'s setting, and your workload is not in it.'
     },
+    {
+        setup: 'A teammate says NULL just means empty, so a WHERE clause comparing a column to NULL with equals will match those rows.',
+        question: 'What do practitioners report about such assumptions?',
+        a: 'They hold',
+        b: 'They rarely fail',
+        c: 'They cause problems',
+        e: 'They speed queries',
+        mmr: 100,
+        tags: ['Queries & SQL', 'NULL'],
+        explanation: 'A survey of everyday null usage found nulls ubiquitous in real applications and SQL\'s handling of them causing multiple distinct problems, with severity depending on which features are used. Three-valued logic means equals-NULL is never true. Testers in a separate study mispredicted outcomes whenever NULL met a constraint, and equating NULL with empty is the mistake underneath both.'
+    },
+    {
+        setup: 'A slow page is blamed on the database server, and nobody has profiled the application\'s queries.',
+        question: 'Where did 27 Rails applications lose most time?',
+        a: 'The disk speed',
+        b: 'The network path',
+        c: 'Their data access',
+        e: 'The engine\'s bugs',
+        mmr: 100,
+        tags: ['Queries & SQL', 'Data Access Inefficiency'],
+        explanation: 'A study of 27 real-world Rails applications found inefficiencies from physical design to how queries were expressed in application code, and fixing them cut query time by up to 91 percent and page response time by up to 98 percent. Twelve more applications yielded a median twofold speedup from fixes of under five lines. Profile the application before blaming the server.'
+    },
+    {
+        setup: 'A teammate says escaping quotes in user input is all the injection protection a login form needs.',
+        question: 'What is the defence the literature agrees on?',
+        a: 'Quote escaping',
+        b: 'Input length limits',
+        c: 'Prepared statements',
+        e: 'Hiding errors',
+        mmr: 100,
+        tags: ['Queries & SQL', 'SQL Injection'],
+        explanation: 'A prepared statement binds the input as data so it can never be parsed as SQL, and it is the defence the injection literature agrees on; escaping is the layer that gets bypassed. Developers still build queries by concatenation often enough that a runtime tool exists to rewrite them into prepared statements, because the recommended practice is not as pervasive as advised.'
+    },
+    {
+        setup: 'A teammate spends a week tuning the optimiser\'s cost constants because a query picked a bad plan.',
+        question: 'Which component did the benchmark find mattered most?',
+        a: 'Cost constants',
+        b: 'Search strategy',
+        c: 'Row estimates',
+        e: 'Index statistics',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Optimiser'],
+        explanation: 'The Join Order Benchmark disentangled plan enumeration, cost modelling and cardinality estimation and found estimation errors widespread and often the dominant cause of poor plans, with the cost model mattering comparatively little. A decade later a retrospective records that the finding refocused research on estimation. The week on cost constants tuned the smallest lever.'
+    },
+    {
+        setup: 'A teammate says removing an index is always risky and adding one is always safe, so indexes only accumulate.',
+        question: 'What did automatic index management find to reclaim?',
+        a: 'Nothing',
+        b: 'A few percent',
+        c: 'Sixty percent',
+        e: 'Everything',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Unused Indexes'],
+        explanation: 'Continuous automatic index management on real customer workloads, which creates beneficial indexes and drops unused ones as the workload evolves, found a sixty percent space reclamation potential and a fifteen percent performance gain. Regressions from a new index were handled by plan management rather than by dropping it. Accumulation is what happens when removal feels risky.'
+    },
+    {
+        setup: 'A conference talk shows a learned index beating B-trees in memory, and a teammate wants it on your disk-based engine.',
+        question: 'What did on-disk comparisons show the B+-tree doing?',
+        a: 'Losing everywhere',
+        b: 'Winning everywhere',
+        c: 'Holding up well',
+        e: 'Failing to load',
+        mmr: 100,
+        tags: ['Indexes & Query Plans', 'Learned Indexes'],
+        explanation: 'Four state-of-the-art updatable learned indexes were implemented on disk and compared with the B+-tree across a wide range of settings. The B+-tree performed well across workload types and datasets, and a learned index outperformed it only on a specific workload. The memory results do not transfer because on disk the page layout, not the model, decides the cost.'
+    },
+    {
+        setup: 'A teammate says stored procedures and referential constraints are how most open-source projects keep data valid.',
+        question: 'What did ten applications\' schemas show?',
+        a: 'Heavy use',
+        b: 'Moderate use',
+        c: 'Rare use',
+        e: 'Universal use',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Referential Integrity'],
+        explanation: 'Across ten popular open-source database applications and 160,000 revisions, referential integrity constraints and stored procedures were rarely used. Six schema histories found foreign keys scarce and not growing with the tables. The validity rules live in the application code in most projects, which holds until two requests race for the same row.'
+    },
+    {
+        setup: 'You are asked which tables in a schema will need the most migrations over the next few years.',
+        question: 'Which tables changed most in the histories?',
+        a: 'Isolated tables',
+        b: 'Newest tables',
+        c: 'Foreign-key hubs',
+        e: 'Smallest tables',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Modelling schema histories as graphs, tables with many foreign keys were born early, overwhelmingly survived and were the ones with medium or high update activity, while tables involved in no foreign key tended to see few or zero updates and included almost every table eventually removed. The relationship is correlational. The constrained core is where the migrations will land.'
+    },
+    {
+        setup: 'A teammate picks random UUID primary keys for a small new table because they are safer to generate.',
+        question: 'What did auto-increment measure better on?',
+        a: 'Nothing at all',
+        b: 'Reads alone',
+        c: 'Inserts and storage',
+        e: 'Joins alone',
+        mmr: 100,
+        tags: ['Schema Design & Constraints', 'UUID Keys'],
+        explanation: 'Auto-increment keys inserted faster and stored smaller than UUIDs in the measurements returned, with a small speed gap on PostgreSQL and a larger one elsewhere. A monotonic key appends at the end of the B-tree while a random one scatters inserts across every page. Both studies are thin, and on a small table the difference is small; it grows with the table.'
+    },
+    {
+        setup: 'A teammate says a mutex in the application around a read-then-write is as good as a database transaction.',
+        question: 'What did a study of 91 such cases find?',
+        a: 'All correct',
+        b: 'Mostly correct',
+        c: 'Mostly flawed',
+        e: 'All rejected',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Ad Hoc Transactions'],
+        explanation: 'Every one of eight popular web applications coordinated some database operations in application code rather than in database transactions, up to sixteen times each. Of 91 such ad hoc transactions, 71 were critical and 53 had correctness issues, 33 confirmed by developers. The mutex protects one process; the database is shared by all of them.'
+    },
+    {
+        setup: 'Your team keeps fixing race conditions in the application by adding retries and locks in code.',
+        question: 'How did 93 real fixes of that kind turn out?',
+        a: 'Simple, correct',
+        b: 'Wholly unnecessary',
+        c: 'Often wrong',
+        e: 'Engine-provided fixes',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Concurrency Bugs'],
+        explanation: 'A study of 93 real-world concurrency bugs in database applications under weaker isolation found developers preferring to prevent the bugs, and the engine giving too little support to do so, so the fixes were ad hoc solutions that were often complicated and not fully correct. The pattern the team has is the pattern the study measured, and its fixes need review.'
+    },
+    {
+        setup: 'Your ORM hides the order in which two endpoints lock rows, and they occasionally deadlock each other.',
+        question: 'What did diagnosing and removing such deadlocks buy?',
+        a: 'Nothing at all',
+        b: 'Fewer log lines',
+        c: 'Large throughput gains',
+        e: 'Much slower commits',
+        mmr: 100,
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'A diagnosis tool that extracts an application\'s transactions through its ORM and models their locks found eighteen deadlocks in two e-commerce applications, and eliminating them raised throughput by up to 39.5 times in one and 4.5 in the other. Detect-and-abort was costing that much in wasted work and retries. The ORM\'s opacity is why nobody had seen the lock order.'
+    },
+    {
+        setup: 'A teammate says the schema will keep changing as fast as the code does, for as long as the product lives.',
+        question: 'What did 195 projects show after five years?',
+        a: 'Faster change',
+        b: 'The same pace',
+        c: 'Slower change',
+        e: 'No change ever',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Schema Evolution'],
+        explanation: 'Across 195 open-source projects with schema histories, schemata gravitated to lower rates of evolution after a five-year threshold of project life, and most advanced early relative to both code change and time. Only a small number of projects co-evolved schema and code in sync. The schema is front-loaded: most of its change comes early, and the late changes are the rarer, riskier ones.'
+    },
+    {
+        setup: 'A teammate renames a column and greps the codebase for the old name to find what breaks.',
+        question: 'What did dataflow analysis achieve that grep cannot?',
+        a: 'A faster search',
+        b: 'Far fewer results',
+        c: 'No false negatives',
+        e: 'Much prettier output',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Impact Analysis'],
+        explanation: 'Extracting every database interaction a program can make with dataflow analysis, then predicting the effect of a schema change, ran across 62 versions of a commercial system with up to 101 tables and 568 stored procedures with no false negatives and few false positives, in under two minutes after program slicing. Grep finds the literal name; it misses every query built at runtime.'
+    },
+    {
+        setup: 'Your database changes wait for a quarterly release window while application code ships daily.',
+        question: 'What did automating database deployment do in three cases?',
+        a: 'Raised failures',
+        b: 'Changed nothing',
+        c: 'Cut failures',
+        e: 'Slowed releases',
+        mmr: 100,
+        tags: ['Schema Change & Migrations', 'Continuous Deployment'],
+        explanation: 'In three industrial cases, introducing continuous integration and deployment for database applications reduced failed deployments, improved their stability and increased how often deployments happened, and developers reported lower cognitive load in interviews before and after. The finding questions release practices driven by business expectation, such as fixed windows.'
+    },
+    {
+        setup: 'A teammate says a log-structured store never blocks a write, because writes go straight to memory.',
+        question: 'What did measurement find LSM stores doing?',
+        a: 'Never stalling',
+        b: 'Stalling on reads',
+        c: 'Stalling on writes',
+        e: 'Losing writes',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Storage Engines'],
+        explanation: 'LSM-trees ingest writes into memory quickly and depend on slow background flushes and merges to keep the tree in shape, and the mismatch produces write stalls and large performance variance. A two-phase experimental method evaluated the stalls across LSM designs and explored merge scheduling to minimise them under an I/O budget. Writes go to memory until the background work falls behind.'
+    },
+    {
+        setup: 'Your load test reports a clean 99th percentile latency for the database, measured from a Java client.',
+        question: 'What can that measurement hide?',
+        a: 'Nothing at all',
+        b: 'The throughput figure',
+        c: 'The real tail',
+        e: 'The average latency',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Benchmarks'],
+        explanation: 'Java-based benchmarking harnesses were demonstrated to substantially distort tail-latency observations, and the usual focus on throughput hides the distortion because throughput is unaffected. The runtime\'s own pauses land in the tail of what it measures. A fraction of slow requests builds into delays users see, so the harness has to be able to record the tail faithfully.'
+    },
+    {
+        setup: 'A PostgreSQL table takes thousands of updates a minute to the same rows, and vacuum can no longer keep up.',
+        question: 'What did leaving free space in each page buy?',
+        a: 'Nothing',
+        b: 'Slower reads',
+        c: 'Lower latency',
+        e: 'Larger indexes',
+        mmr: 100,
+        tags: ['Storage & Durability', 'Vacuum'],
+        explanation: 'Frequent updates to the same rows create dead tuples and vacuum overhead. Lowering fillfactor to leave room in each page for heap-only-tuple updates reduced both read and write latency for the high-update workload in the one tuning study returned, because an in-page update avoids the row migration that creates the dead tuple. The measurement is thin; the mechanism is the engine\'s own.'
+    },
 ];
 exports.default = applicationDeveloperQuestions;

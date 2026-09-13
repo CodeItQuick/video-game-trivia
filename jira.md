@@ -14013,8 +14013,23 @@ About 72 more, to a bank of about 256. Same shape as QUIZ-278.
 ---
 
 ### QUIZ-280 · Grow the databases bank, round 4 of five
-**Type:** Content | **Priority:** P2
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
 **Depends on:** QUIZ-279
+
+**Shipped:** 2026-09-13. **74 questions appended, taking the bank from 256 to
+330**, at 82/83/83/82 a tier, which is within a tenth and leaves round 5 an
+even 18/17/17/18 to reach 100 each. Every line holds 52 to 59, the floor is
+ratcheted to 52. Domain 406 and server 319 passing. Entry comparison against
+`HEAD`: **74 added, 0 changed, 0 removed**. Friction 0 of 330 after one setup
+was trimmed by four words.
+
+**Indexes & Query Plans took eleven, not twelve.** It holds fourteen keyable
+claims and `databases-57` reached the ceiling of five this round, so round 5
+places its remaining eleven on the thirteen claims still open. Queries & SQL
+took the two spare, and the line totals stay within seven of each other.
+
+Twenty answers were flagged for length and levelled from index 65 up. The
+floor was first typed as 53 against a measured 52 and the guard caught it.
 
 **Discovered by:** planning E22 on 2026-09-13
 
@@ -14339,5 +14354,5 @@ gate.
 | QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
-| QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | No        |
+| QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
 | QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | No        |

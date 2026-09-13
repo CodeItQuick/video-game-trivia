@@ -703,6 +703,215 @@ const databaseEngineerQuestions = [
         tags: ['Storage & Durability', 'Connections'],
         explanation: 'Soft resource allocation such as thread pool size and database connection pool size had a significant impact on n-tier performance at high utilisation, and the same allocation that was good on one hardware configuration became an under- or over-allocation on a slightly different one, causing a significant performance drop. Dependencies between tiers made the effects non-trivial.'
     },
+    {
+        setup: 'You are triaging a database-access bug backlog for a JDBC service and want to know where to look first.',
+        question: 'Which root-cause category was most common?',
+        a: 'Configuration',
+        b: 'Result handling',
+        c: 'SQL queries',
+        e: 'Connection leaks',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Database Access Bugs'],
+        explanation: 'Across 423 database-access bugs in seven large Java applications, SQL query bugs were the most frequent category with JDBC at 54 percent, while API misuse dominated with Hibernate. SQL query, schema and API bugs together covered 84 percent across five categories and 25 root causes. The JDBC backlog is mostly SQL, and the review should start there.'
+    },
+    {
+        setup: 'Your ORM\'s second-level cache and batch settings are still at their shipped defaults on a busy transactional service.',
+        question: 'What did the TPC-C configuration study measure changing?',
+        a: 'Nothing that matters',
+        b: 'Only memory use',
+        c: 'Time and energy',
+        e: 'Only correctness guarantees',
+        mmr: 300,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Comparing configurations of state-of-the-art Java ORM frameworks on an ORM port of TPC-C found execution time, memory and energy consumption all changing with the configuration, and the shipped default not the efficient one. The frameworks must be carefully configured to use the resources the underlying database offers. The defaults are for running, not for running well.'
+    },
+    {
+        setup: 'You are planning capacity for a data-heavy feature and assume SQL tickets cost what code tickets cost.',
+        question: 'What did 20 Apache projects show about SQL tasks?',
+        a: 'Cheaper',
+        b: 'Equal',
+        c: 'Costlier',
+        e: 'Rarer',
+        mmr: 300,
+        tags: ['Queries & SQL', 'SQL Development'],
+        explanation: 'SQL development tasks had a significantly longer time to completion and needed significantly more code changes than tasks without SQL, with changes more spread out and more effort in reviews and documentation. The study also corroborated the prevalence of SQL anti-patterns. A ticket that combines SQL with application code is a distinct, slower kind of work.'
+    },
+    {
+        setup: 'A junior developer omits a join clause and the report shows a million rows where a thousand were expected.',
+        question: 'Which confirmed cause is most likely here?',
+        a: 'A typo',
+        b: 'Slow hardware',
+        c: 'Working-memory load',
+        e: 'An engine bug',
+        mmr: 300,
+        tags: ['Queries & SQL', 'Joins'],
+        explanation: 'An experiment confirmed four causes of join-clause omission: the load on working memory from writing intervening clauses, no explicit cue in the problem statement, inappropriately reusing the single-table procedure, and never having learned the correct one. The query is valid, so nothing warns. The cross product is the visible symptom; the missing clause got crowded out.'
+    },
+    {
+        setup: 'You are setting an acceptable error tolerance for your engine\'s cardinality synopses.',
+        question: 'What did ranking by q-error actually measure?',
+        a: 'Linearly',
+        b: 'Quadratically',
+        c: 'Quartically',
+        e: 'Never',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Estimation Error'],
+        explanation: 'If the q-error of the size estimates is bounded by q, the cost of the plan the optimiser produces is at most q to the fourth power worse than optimal, and if the q-error is below a derived bound the optimiser constructs the optimal plan. Minimising the maximum error, rather than the average, is the design target that follows for synopses.'
+    },
+    {
+        setup: 'Your team ranks candidate estimators on a leaderboard by q-error before integrating the winner.',
+        question: 'What did the benchmark say the leaderboard measures?',
+        a: 'The plan quality',
+        b: 'The query runtime',
+        c: 'The wrong thing',
+        e: 'The plan robustness',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Cardinality Estimation'],
+        explanation: 'The widely used q-error metric cannot distinguish the importance of different sub-plan queries during optimisation and so does not reflect the generated plan\'s quality; an end-to-end metric was proposed instead. A model trained to optimise plan cost gave better plans and runtimes with worse q-error and generalised better. The leaderboard ranks a proxy the optimiser does not use.'
+    },
+    {
+        setup: 'You must choose between a histogram estimator with known weaknesses and a learned one with better numbers.',
+        question: 'What did the learned one lack under updates?',
+        a: 'Accuracy',
+        b: 'Speed',
+        c: 'Predictability',
+        e: 'Memory',
+        mmr: 300,
+        tags: ['Indexes & Query Plans', 'Learned Estimation'],
+        explanation: 'Learned estimators were more accurate than histograms and sampling on static data but could not keep up with fast data updates, and their performance changed greatly with correlation, skew or domain size, with behaviours that were harder to interpret and often unpredictable. The histogram\'s weaknesses are known; the learned model\'s move. Two research directions followed: cost control and trustworthiness.'
+    },
+    {
+        setup: 'A data warehouse team normalises everything to fourth normal form on principle and reports slow loads.',
+        question: 'Where did the measurable gain stop?',
+        a: 'First normal form',
+        b: 'Fourth normal form',
+        c: 'Second normal form',
+        e: 'It never stopped',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'On the IMDb dataset in PostgreSQL, normalising from first to second normal form cut disk by ten percent, raised throughput fourfold and cut energy per transaction by 74 percent, and normalising further to fourth normal form gained little while increasing storage by about seven percent and query complexity throughout. One case, and the shape is clear: the first step pays and the last ones cost.'
+    },
+    {
+        setup: 'You are asked to estimate how many foreign keys a typical real-world schema declares, for a tooling roadmap.',
+        question: 'What ratio did 221,171 schemas show?',
+        a: 'Several per table',
+        b: 'One per table',
+        c: 'Under one each',
+        e: 'None anywhere',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Foreign Keys'],
+        explanation: 'Across 221,171 database schemas extracted from SQL files on GitHub, 1.7 million tables carried about 700 thousand foreign key relationships, so most tables declare none. The corpus also holds seven million integrity constraints of other kinds. Tooling that assumes declared relationships will find most of them undeclared and living in application code.'
+    },
+    {
+        setup: 'A tool infers 30 integrity constraints from your application code that the schema does not declare.',
+        question: 'How reliable were such inferences in the study?',
+        a: 'Mostly wrong',
+        b: 'Half right',
+        c: 'Mostly confirmed',
+        e: 'Unverified',
+        mmr: 300,
+        tags: ['Schema Design & Constraints', 'Missing Constraints'],
+        explanation: 'Inferring constraints from source-code patterns, the tool identified 210 previously unknown missing constraints across eight widely deployed applications, with 75 of the 92 reported confirmed by developers, at 78 percent precision and 79 percent recall. The applications had missed constraints whose absence had already crashed an order page and corrupted inventory. Most inferences were real.'
+    },
+    {
+        setup: 'You benchmark an in-memory MVCC engine and find version storage, not the protocol, at the top of the profile.',
+        question: 'What did the design-decision study say about that?',
+        a: 'It is unusual',
+        b: 'A bug',
+        c: 'It is expected',
+        e: 'It is fatal',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'MVCC'],
+        explanation: 'An extensive study of MVCC\'s four key design decisions on an in-memory engine, the concurrency control protocol, version storage, garbage collection and index management, found each becoming the fundamental bottleneck under different workloads, and synchronisation overhead outweighing multi-versioning at high thread counts. Version storage at the top of the profile is one of the four expected shapes.'
+    },
+    {
+        setup: 'Your team wants serializability on PostgreSQL but fears the two-phase locking cost it remembers from another engine.',
+        question: 'How does PostgreSQL\'s implementation differ?',
+        a: 'It uses locks',
+        b: 'It serialises all',
+        c: 'It uses snapshots',
+        e: 'It disables writes',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'PostgreSQL\'s serializable level is the first production implementation of serializable snapshot isolation, in an engine that never had a lock-based serializable level, with a new lock manager for the read-write dependency tracking, bounded memory, and a read-only optimisation. On benchmarks it ran only slightly below snapshot isolation and significantly beat two-phase locking on read-intensive work.'
+    },
+    {
+        setup: 'You inherit a PHP estate and want to know how often anyone set an isolation level on purpose.',
+        question: 'How many adjustments per transaction did 4,222 applications show?',
+        a: 'About one each',
+        b: 'About two each',
+        c: 'One in seven',
+        e: 'Zero across all',
+        mmr: 300,
+        tags: ['Transactions & Concurrency Control', 'Isolation Levels'],
+        explanation: 'Across 4,222 open-source PHP applications using SQL, 2,789 transactions and only 418 indicators of an isolation adjustment were found, so most transactions run at the engine\'s default, which exposes them to anomalies that undo their intended protection. A poster-stage study counted from source code, and its conclusion is that race conditions are an under-appreciated vulnerability class.'
+    },
+    {
+        setup: 'You need to find every query a column rename will break in a Java system using JDBC, Hibernate and JPA together.',
+        question: 'What made the search hard in the tool study?',
+        a: 'Very large tables',
+        b: 'Slow project builds',
+        c: 'Runtime query building',
+        e: 'Missing secondary indexes',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Dynamic Queries'],
+        explanation: 'Data-intensive applications access the database in increasingly dynamic ways, building queries at runtime through string concatenation or an ORM, and that dynamicity significantly complicates adapting programs to schema changes; failing to adapt produces inconsistencies and failures. A tool that simulates a change and lists the affected source locations was evaluated on three real systems using exactly those frameworks.'
+    },
+    {
+        setup: 'You port a migration-planning heuristic from a study of large server schemas to an application\'s embedded SQLite file.',
+        question: 'What did the embedded-schema study warn about?',
+        a: 'Nothing',
+        b: 'Slower migrations',
+        c: 'Different patterns',
+        e: 'No evolution',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Embedded Databases'],
+        explanation: 'Extracting embedded schemas automatically from Firefox, Monotone, BiblioteQ and Vienna and computing their changes over eighteen cumulative years revealed change patterns and frequency that differ from the enterprise-class databases earlier studies examined. Server-schema heuristics were built on data that embedded schemas do not resemble. Evidence from one setting was not evidence for the other.'
+    },
+    {
+        setup: 'Your database releases are manual, monthly and occasionally fail, and the team argues they are too risky to automate.',
+        question: 'What did automation measure on that risk?',
+        a: 'Higher',
+        b: 'Unchanged',
+        c: 'Lower',
+        e: 'Unmeasurable',
+        mmr: 300,
+        tags: ['Schema Change & Migrations', 'Continuous Deployment'],
+        explanation: 'A CI/CD pipeline designed for database applications was implemented in three industrial cases, and the measurements showed fewer failed deployments, more stable deployments and a higher number of them, with developers reporting lower cognitive load. Manual and error-prone integration was the source of the risk, and automating it lowered the risk rather than raising it.'
+    },
+    {
+        setup: 'A commercial engine\'s vendor states that committed data can never be lost on power failure.',
+        question: 'What did power-fault testing of commercial engines do?',
+        a: 'Confirmed it',
+        b: 'Could not test',
+        c: 'Induced data loss',
+        e: 'Found only slowdowns',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Power Faults'],
+        explanation: 'Eight widely used databases were tested under simulated power faults with a record-and-replay framework, and all eight exhibited erroneous behaviour violating the ACID properties. For the open-source engines the root causes were diagnosed with a tracer, and for the proprietary commercial engines the testers could reproducibly induce data loss. The statement was tested and did not hold, a decade ago.'
+    },
+    {
+        setup: 'A published comparison ranks three engines on throughput, and you want to reuse the ranking for a purchase.',
+        question: 'What happened when eleven such works were re-run?',
+        a: 'Rankings held',
+        b: 'Rankings improved',
+        c: 'Conclusions changed',
+        e: 'Nothing changed',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Benchmarks'],
+        explanation: 'Reproducing eleven works evaluated under TPC-C and YCSB across a wider range of benchmark parameters, system features and hardware settings changed their performance numbers and raised the long-standing question of whether their conclusions hold under different settings. A systematic review found comparisons run unlike real use and under-reported. The ranking is a property of its settings.'
+    },
+    {
+        setup: 'Your Oracle configuration was set by a senior administrator and a teammate says no algorithm will beat it.',
+        question: 'What did the tuning inquiry measure over expert configuration?',
+        a: 'A net loss',
+        b: 'Exact parity',
+        c: 'Forty-five percent',
+        e: 'A tenfold gain',
+        mmr: 300,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Three machine-learning tuning algorithms run through a tuning service on an enterprise Oracle installation with a real workload trace produced configurations that improved performance by 45 percent over the enterprise-grade configuration, while also exposing deployment and measurement issues earlier research had overlooked. The expert configuration was the baseline the algorithms beat.'
+    },
 ];
 
 export default databaseEngineerQuestions;

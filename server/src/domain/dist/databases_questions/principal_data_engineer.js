@@ -705,5 +705,203 @@ const principalDataEngineerQuestions = [
         tags: ['Storage & Durability', 'Garbage Collection'],
         explanation: 'In hybrid workloads the reclamation of old versions often became the bottleneck: with long-running queries, state-of-the-art collectors were too coarse-grained and the version count grew and slowed the whole system. A collector that prunes obsolete versions eagerly, integrated into transaction processing, handled mixed workloads well and sped up pure OLTP workloads such as TPC-C over existing approaches.'
     },
+    {
+        setup: 'You set a review policy for ORM code across many services and need the usual fix size.',
+        question: 'How many lines did most fixes take in twelve applications?',
+        a: 'Hundreds of lines',
+        b: 'Dozens of lines',
+        c: 'Under five',
+        e: 'Thousands of lines',
+        mmr: 400,
+        tags: ['Queries & SQL', 'ORM'],
+        explanation: 'Nine ORM performance anti-patterns generalised from more than 200 performance issues in twelve real applications, and 64 of them were fixed with fewer than five lines of code change in most cases, for a median twofold speedup and up to 39 times. Developers confirmed many of the issues. A policy that names the anti-patterns turns a hidden cost into a five-line review comment.'
+    },
+    {
+        setup: 'You are standardising pagination across an API platform whose largest lists run to millions of rows.',
+        question: 'Which property did cursor pagination measure that offset lacked?',
+        a: 'Simpler code',
+        b: 'Fewer indexes',
+        c: 'Position-independent latency',
+        e: 'Smaller responses',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Pagination'],
+        explanation: 'Offset pagination degrades as the page number grows and becomes unstable under concurrent modification, while a generalised cursor method with index alignment measured significant latency reduction and stable performance independent of dataset position, across PostgreSQL and MongoDB. One zero-citation study; the mechanism is exact. A platform standard that allows offset buys a slow deep page.'
+    },
+    {
+        setup: 'You are designing a SQL training programme and must choose which error class to spend the time on.',
+        question: 'Which errors did learners never manage to fix?',
+        a: 'Syntax',
+        b: 'Semantic',
+        c: 'Logical',
+        e: 'Runtime',
+        mmr: 400,
+        tags: ['Queries & SQL', 'SQL Errors'],
+        explanation: 'Across three cohorts totalling 987 students, syntax and semantic errors were usually fixed by the writers, while logical errors were the most common cause of query formulation failure: missing expressions, extraneous or omitted grouping columns, incorrect comparison operators, missing joins and missing ordering columns. The remedies named were natural-language patterns, query planning and ambiguous exercises.'
+    },
+    {
+        setup: 'You review a data team\'s SQL and find every query far more nested and bracketed than its problem needs.',
+        question: 'What did the complexity analysis call the pattern?',
+        a: 'Thoroughness',
+        b: 'Defensive style',
+        c: 'Self-inflicted complexity',
+        e: 'Engine preference',
+        mmr: 400,
+        tags: ['Queries & SQL', 'Query Complexity'],
+        explanation: 'Analysing 8,000 intermediate and final attempts at six SQL exercises from four perspectives, correctness, execution order, edit distance and intricacy, identified self-inflicted query complexity: writers hindered their own problem solving with unnecessary elements, over-used brackets and nesting, and incremental building on persistent errors. It is a reviewable habit, and it carries mistakes forward.'
+    },
+    {
+        setup: 'You are deciding whether your engine\'s optimiser should keep exhaustive join enumeration as query sizes grow.',
+        question: 'What did exhaustive enumeration deliver despite bad estimates?',
+        a: 'Slower queries',
+        b: 'Nothing',
+        c: 'Better performance',
+        e: 'Perfect plans',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Plan Enumeration'],
+        explanation: 'Comparing exhaustive dynamic programming with heuristic algorithms on the Join Order Benchmark, exhaustive enumeration improved performance despite the suboptimal cardinality estimates feeding it. Estimation and enumeration are separable components, and a complete search of the plan space helps even with a poor map of it. The cost of the search is planning time, which the execution gain repays.'
+    },
+    {
+        setup: 'You set the estate-wide policy for index approval on tables with heavy write traffic.',
+        question: 'What cost did index-only-add tools fail to estimate?',
+        a: 'Read benefit',
+        b: 'Disk price',
+        c: 'Maintenance cost',
+        e: 'Planner overhead',
+        mmr: 400,
+        tags: ['Indexes & Query Plans', 'Index Maintenance'],
+        explanation: 'Existing index tools focused on adding indexes that benefit reads, failed to consider that an existing index may be redundant or harmful to the current workload, and could not estimate index maintenance cost, which is affected by several utilisation factors and significantly affects benefit for high-write-ratio workloads. An index costs five to fifteen percent storage and work on every write, and the policy has to price the writes.'
+    },
+    {
+        setup: 'An architecture review proposes a single wide table per aggregate to eliminate joins across the platform.',
+        question: 'What did PostgreSQL do with such wide rows under TPC-H?',
+        a: 'Read faster',
+        b: 'Read the same',
+        c: 'Read slower',
+        e: 'Refused them',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Denormalisation'],
+        explanation: 'Under a PostgreSQL 15 row-store configuration across six TPC-H queries and five scale factors, aggressive full denormalisation degraded median read performance by 1.95 to 2.91 times, because wider rows reduced page density and increased block reads by 6.8 to 8.3 times, and the wide table permanently exceeded the shared buffer pool. Composite indexes on the normalised schema matched or beat it.'
+    },
+    {
+        setup: 'You commission a schema-design standard and a teammate proposes citing classical normalisation theory as the whole of it.',
+        question: 'What did the SQL normal-form work establish?',
+        a: 'Theory suffices',
+        b: 'Theory is obsolete',
+        c: 'New SQL dependencies',
+        e: 'Normalisation is harmful',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Normalisation'],
+        explanation: 'Relational normalisation only works for idealised instances without duplicates and null markers, both frequent in real SQL data, which had made it impossible to extend the forty-year-old framework to SQL. A new class of functional dependency with axiomatic and linear-time characterisations enabled a Boyce-Codd normal form for SQL, and experiments showed such dependencies occur frequently in real data.'
+    },
+    {
+        setup: 'You are setting a maintenance policy for high-churn InnoDB tables across a fleet and need the cost of doing nothing.',
+        question: 'What did fragmentation cost before OPTIMIZE TABLE?',
+        a: 'A few percent',
+        b: 'About a fifth',
+        c: 'Two to threefold',
+        e: 'Nothing measurable',
+        mmr: 400,
+        tags: ['Schema Design & Constraints', 'Fragmentation'],
+        explanation: 'On MySQL 8.0 with a 500,000-row table fragmented by massive deletes, updates and chaotic inserts, SELECT slowed two and a half to three and a half times and INSERT and UPDATE two to three times, and growth in free space inside the table correlated with a 58 percent drop in transactions per second; OPTIMIZE TABLE restored 95 to 98 percent. One measurement, one engine, and the shape of the cost.'
+    },
+    {
+        setup: 'You choose a concurrency scheme for a new engine whose target workloads include long reporting transactions beside short updates.',
+        question: 'Which scheme was less sensitive to long transactions?',
+        a: 'Locking',
+        b: 'Neither',
+        c: 'Multi-version',
+        e: 'Both',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Locking'],
+        explanation: 'On main-memory prototypes, single-version locking worked well when transactions were short and contention low but degraded under more demanding conditions, while the multi-version schemes had higher overhead and were much less sensitive to hotspots and to the presence of long-running transactions. Long reports beside short updates is the demanding condition.'
+    },
+    {
+        setup: 'You advise a team whose transactions touch a hot counter early and then run slow validation before commit.',
+        question: 'What did reordering measure on such transactions?',
+        a: 'Nothing',
+        b: 'More deadlocks',
+        c: 'Sixfold throughput',
+        e: 'Lost updates',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Row Locks'],
+        explanation: 'Observing that certain queries within a transaction are more contentious than others because they lock the same tuples as concurrent transactions, a query-aware compiler that issues contentious queries as late as possible raised transaction throughput by up to 6.53 times and reduced latency by up to 85 percent on transaction benchmarks. The hot lock is held for less of the transaction\'s life.'
+    },
+    {
+        setup: 'You are designing a deadlock detector for web applications and must decide what to model.',
+        question: 'Which lock sources did the characterisation say to cover?',
+        a: 'Explicit locks only',
+        b: 'Implicit locks only',
+        c: 'Explicit and implicit',
+        e: 'Neither lock source',
+        mmr: 400,
+        tags: ['Transactions & Concurrency Control', 'Deadlocks'],
+        explanation: 'Deadlocks in database-backed web applications could involve different numbers of HTTP requests and be caused by locks explicitly requested in application code or implicitly requested by the database during query execution. The characterisation of 49 real deadlocks categorised them by request count and resource type to guide the design of comprehensive tool support, and a detector that models only one source misses the other.'
+    },
+    {
+        setup: 'You review a distributed store\'s schema-change protocol and it lets servers run any number of versions apart.',
+        question: 'What lag did the F1 protocol allow?',
+        a: 'Any number',
+        b: 'Zero',
+        c: 'One version',
+        e: 'Two versions',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Compatibility'],
+        explanation: 'With shared data, stateless servers and no global membership, many common schema changes were shown to cause anomalies and database corruption. The protocol replaced corruption-causing changes with sequences of schema changes guaranteed safe so long as all servers were no more than one schema version behind at any time, and it was implemented in the store behind Google AdWords.'
+    },
+    {
+        setup: 'You are choosing a migration strategy for a store that cannot pause writes and cannot warn in advance.',
+        question: 'Which approach ran single-step incompatible migrations without downtime?',
+        a: 'Bulk rewrite',
+        b: 'Dual writes',
+        c: 'Lazy migration',
+        e: 'Table swap',
+        mmr: 400,
+        tags: ['Schema Change & Migrations', 'Expand and Contract'],
+        explanation: 'A relational engine supporting single-step schema migrations, even backwards-incompatible ones, without downtime or advance warning, initiates a logical switch to the new schema and migrates affected data lazily as incoming transactions access it, with concurrency control ensuring exactly-once migration. As a PostgreSQL extension under TPC-C it achieved near-invisible impact on throughput and latency.'
+    },
+    {
+        setup: 'Your platform team certifies the engine on one file system and lets product teams choose any other.',
+        question: 'What did the six-file-system study say about that policy?',
+        a: 'It is safe',
+        b: 'It is optimal',
+        c: 'It is unsafe',
+        e: 'It is irrelevant',
+        mmr: 400,
+        tags: ['Storage & Durability', 'File Systems'],
+        explanation: 'Application crash-consistency protocols were correct only under specific persistence properties, and those properties varied widely among six popular Linux file systems. Analysing eleven widely used systems found sixty crash vulnerabilities, many with severe consequences. Certification on one file system says nothing about the protocol\'s behaviour on the next, so the choice cannot be free.'
+    },
+    {
+        setup: 'Your durability test plan reproduces the crash bugs users have reported and stops there.',
+        question: 'What did a fault-injection file system add to that?',
+        a: 'Nothing',
+        b: 'Faster reproduction only',
+        c: 'New bugs',
+        e: 'Only documentation',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Fault Injection'],
+        explanation: 'A fault-injection tool simulating POSIX persistence properties and injecting lost and torn writes automated the reproduction of five known bug reports with complex manual steps, aided understanding of seven ambiguous user reports, and found eight new bugs leading to data loss, corruption and unavailability across seven systems. Reproducing reported bugs finds the ones users happened to notice.'
+    },
+    {
+        setup: 'You are asked whether a platform-wide configuration-tuning programme is worth funding for MySQL and PostgreSQL.',
+        question: 'What did tuners gain over defaults on benchmarks?',
+        a: 'Under five percent',
+        b: 'About fifteen percent',
+        c: 'About forty percent',
+        e: 'Several hundred percent',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Configuration'],
+        explanation: 'Automated tuners achieved performance gains of up to 44 percent for MySQL and 40 percent for PostgreSQL over default configurations across various workloads, and a manual-reading tuner reached 30 percent over the best prior alternative in sixteen times less time. Defaults are set for compatibility; the gains are benchmark gains and the direction transfers to real workloads.'
+    },
+    {
+        setup: 'You run a fleet of ten thousand cloud OLTP instances and each has a manually configured buffer pool.',
+        question: 'What did automated per-instance tuning save without breaching service levels?',
+        a: 'Nothing at all',
+        b: 'About two percent',
+        c: 'Over seventeen percent',
+        e: 'Over half of it',
+        mmr: 400,
+        tags: ['Storage & Durability', 'Buffer Pool'],
+        explanation: 'Deployed for more than 10,000 OLTP cloud database instances, per-instance buffer tuning used similar workloads to find each instance\'s tolerable miss ratio and a pairwise model to predict the response-time upper bound before adjusting, and safely reduced the memory footprint by more than 17 percent compared with manual configuration. Memory was the bottleneck resource, and the hand-set sizes were mostly too large.'
+    },
 ];
 exports.default = principalDataEngineerQuestions;
