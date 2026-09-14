@@ -40,6 +40,7 @@
 | E19 | Code Quality Bank Depth | Convert the code quality bank to five categories, take its L2 ledger to L4, then take the bank to 400. Complete 2026-09-09 |
 | E20 | DevOps Bank Depth | Convert the DevOps bank to five categories, take its L2 ledger to L4, then take the bank to 400. Rewritten on 2026-09-10 after a grilling session found a category the observability bank already owned. Complete 2026-09-10 |
 | E21 | Agile Bank Depth | Convert the agile bank to six categories, take its L4 ledger to the gate, then take the bank to 400. Complete 2026-09-11 |
+| E22 | Databases Bank Depth | Open a databases ledger, convert the bank to six categories, then take it to 400. Complete 2026-09-13 |
 
 ---
 
@@ -1489,7 +1490,28 @@ for — a quiz wired to the lobby with no bank behind it — is still worth catc
 ---
 
 ### QUIZ-265 · Land the authoring-round scripts in a skill
-**Type:** Tech Debt | **Priority:** P2
+**Type:** Tech Debt | **Priority:** P2 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-13, as E22's second step. Four scripts under
+`.claude/skills/converting-a-bank-to-categories/scripts/`, each taking a bank
+directory or a ledger path like their neighbours:
+
+| Script | Job | Refuses |
+|---|---|---|
+| `append-questions.mjs` | appends a batch to the tier arrays and writes each `<file>#<index>:key` into the ledger | a stem any of the seventeen bank directories already holds, or a batch that repeats one |
+| `level-answers.mjs` | rewrites named wrong answers of named questions | an index below `--from`, or any fix that names `c` |
+| `citation-entry-diff.mjs` | compares the generated citations file entry by entry against a git revision | exits 1 on any changed or removed entry |
+| `claim-usage.mjs` | per line, which claims have a free slot under the ceiling | nothing; it reports |
+
+The stem check reads every `*_questions/*.ts` under `domain/src`, so it runs
+across every bank and not only the one being grown. Three tests in
+`round-scripts.test.mjs` cover the two refusals and one append; run them with
+`node --test`. The skill's step 7 names all four in order.
+
+**What was not rebuilt:** the scratchpad versions themselves, which no session
+can reach. These are rewritten from the ticket's description and E21's round
+notes, and the append renders a question in the same shape the tier files
+already use.
 
 **Discovered by:** running E21's five rounds on 2026-09-11
 
@@ -13077,6 +13099,1019 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 
 ---
 
+## E22 — Databases Bank Depth
+
+E16 took Software Testing from 121 questions to 400. E17 through E21 ran the
+same arc on architecture, observability, code quality, DevOps and agile, and E21
+finished on 2026-09-11. This epic runs it a seventh time, on
+`domain/src/databases_questions/`.
+
+E22 follows `.claude/skills/converting-a-bank-to-categories/` for the order, the
+guard timing and the round size, and
+`.claude/skills/keying-a-bank-to-its-ledger/` for the research and the citation
+wiring. The bank has no ledger, so the order is E18's and not E21's: **ledger
+first, then retag**, because `claim-budget.mjs` reports nothing without both.
+
+Measured on 2026-09-13, before any change:
+
+| | Agile at E21 | Databases today |
+|---|---|---|
+| Questions | 40 | **40** |
+| Tiers | 10/10/10/10 | **10/10/10/10** |
+| Categories | thirteen free first tags, picker off | **eighteen free first tags, picker off, 43 empty cells of 72** |
+| Ledger maturity | L4, four passes | **none** |
+| Keyable claims | 60 | **0** |
+| Folklore claims | 1 | **0** |
+| Questions owned by another bank | 4 | **5** |
+| Citations enabled | yes | **no**, `databases` is not in `ENABLED_AREAS` |
+| Answers flagged for length | 6 of 40 | **33 of 40** |
+| Stems flagged for friction | 0 of 40 | **7 of 40** |
+
+The tier order is application_developer, backend_engineer, database_engineer,
+principal_data_engineer, which is the order `DatabasesQuestioner` passes to
+`TieredQuestioner` as easy, medium, hard and extreme. The file names are the
+rung names, so nothing of the kind QUIZ-179 needed applies here.
+
+**Databases goes before Security.** `NOW.md` named Security as the next
+conversion because its ledger sits at L2. Databases has no ledger at all, and
+it is the largest branch of the Backend Developer track. The user chose it on
+2026-09-13, and E22 is the epic before Security rather than instead of it.
+
+**This epic owes one piece of tooling, and it is already filed.** QUIZ-265
+lands the stem-collision check, the bounded levelling script, the entry-level
+citation diff and the claim-usage report in `.claude/skills/`. Every E21 round
+needed all four and they exist only in a session scratchpad. **QUIZ-265 is the
+second step of this epic, right after QUIZ-266**, so that the scripts exist
+long before round 1 needs them and are not rebuilt in a scratchpad a third
+time. It stays an E2 ticket. Grilled and decided on 2026-09-13. The other
+scripts take a bank directory or a ledger path and need no change.
+
+**`databases` is not in the research skill's Scope.** Neither is observability,
+which E18 omitted. QUIZ-266 admits both.
+
+**E22 is complete, 2026-09-13.** The bank holds 400 questions across six
+categories, the ledger holds 130 rows at L4 with 111 keyable, and every form
+and structural gate is clean. Fifteen tickets shipped and QUIZ-271 was
+skipped as merged. The count the ledger decided was six, the transactions
+kill condition never fired, and Indexes & Query Plans finished with nine
+claims at the ceiling, which is where the next pass on this bank starts.
+
+**400 is fixed. The count is not, and the ledger decides it.** `CONTEXT.md`
+says the count is the number of subjects the ledger grades, and never a number
+chosen first. The six lines below are candidates that aim the L1 and L2
+passes. QUIZ-266 reports the clusters the graded claims fall into, and
+QUIZ-267 declares that count, whether it is five, six, or a different six. A
+shortfall in one line is answered with another research pass, then with
+declared facets under `## Claim ceilings`, then with a merge. Never with a
+smaller bank. Grilled and decided on 2026-09-13.
+
+---
+
+### The boundary with the other banks
+
+ADR 0003 applies: when two banks want one subject, it belongs to the bank whose
+ledger already grades its claims. Every neighbouring `*-categories.ts` was read
+before the lines below were drawn, and the system design ledger was grepped for
+every database subject.
+
+| Subject | Goes to | On the count |
+|---|---|---|
+| Strong against eventual consistency and its throughput cost, consistency per operation, CAP | **system_design** | Consistency & Its Price holds `-14` to `-20` and `-43` at 400-question depth against 0 graded here |
+| Whether an engine delivers the isolation level it advertises, and which level a workload needs | **system_design** | `-78` to `-83`, from Elle, black-box anomaly checkers and read-committed robustness, all keyed |
+| Database decomposition in a microservice migration, shared databases as debt | **system_design** | `-07` and `-30` |
+| Query cost in a time-series store | **observability** | `-45` and `-53` under Cardinality & Cost |
+| SQL injection | **databases** | the security ledger grades nothing on it |
+| Schema migrations run against production | **databases** | the DevOps ledger grades nothing on it |
+| Locks, MVCC, deadlocks, and what an isolation level does to a workload inside one engine | **databases**, by a hand-drawn seam | see below |
+
+**The transactions seam is drawn by hand and it is the risk in this epic.**
+System design keeps whether an engine honours its advertised level and which
+level a workload needs, which is what `[73]` to `[77]` measure. Databases keeps
+the mechanism: what a lock, a snapshot and a deadlock detector do, what a
+long-running transaction costs, and what an application-level check does under
+concurrent writes. The literature on the second half exists outside those five
+sources, and QUIZ-266 must show that it does before the line is kept. **A claim
+that cites a source already in the system design ledger belongs to system
+design.**
+
+Four questions sit on system design's ground today: `backend_engineer.ts#5`
+(read-your-writes after a replica read), `principal_data_engineer.ts#1` (the
+dual write), `#4` (CAP) and `#8` (eventual consistency as a default). A fifth,
+`principal_data_engineer.ts#6` (an idempotency key), is on no bank's graded
+ground and is off this bank's subject: it asks about an API endpoint. All five
+are tagged provisionally into the nearest line by QUIZ-267, which marks them
+as provisional in its grid so QUIZ-274 subtracts them from its aim, and all
+five are rewritten in place by QUIZ-272. None is deleted.
+
+### The vocabulary
+
+Six lines, cut by what a database does for an application: it answers a query,
+finds the row, holds the shape, keeps the writes honest, changes shape without
+an outage, and survives a crash. Each line passes all three tests in
+`CONTEXT.md`.
+
+| Category | Entry rung | Top rung | Today, by hand |
+|---|---|---|---|
+| Queries & SQL | what does NULL mean? | the N+1 pattern is the measured cost of an ORM in production applications | **6** |
+| Indexes & Query Plans | what does an index save the database from doing? | cardinality misestimates, not the cost model, are what pick the bad plan | **7** |
+| Schema Design & Constraints | what does a primary key guarantee? | a constraint the schema does not carry is a check the application forgets | **6** |
+| Transactions & Concurrency Control | what is a transaction? | an application-level uniqueness check does not hold under concurrent writes | **6**, plus three strays |
+| Schema Change & Migrations | what does a migration do? | schema and code co-evolve, and the schema change is what breaks the application | **3** |
+| Storage & Durability | what does the write-ahead log guarantee? | most engines mishandle a failed fsync | **7**, plus two strays |
+
+**The top rungs are what the L1 pass goes looking for, and none is a graded
+claim until the ledger says so.** E21 could write its top rungs from an L4
+ledger. This table is written from none. A rung the ledger contradicts is
+replaced by what it found, and never kept.
+
+The counts are a hand read of the forty stems folded into the lines, and the
+retag ticket records the grid the script measures. Indexes and Query Performance
+fold into Indexes & Query Plans, with EXPLAIN, the sequential scan and the
+statistics check. SQL, Joins, Aggregation, the N+1 and the OFFSET page go to
+Queries & SQL. Connections, Durability, Storage, Partitioning,
+Sharding and the two workload-separation questions go to Storage &
+Durability.
+
+**Six, not five, because schema design and schema change are different
+subjects.** One asks what shape to give the data and the other asks how to
+change that shape under load without an outage. Merging them puts a
+normalisation question beside a lock-timeout question. Migrations holds three
+questions today, which is above the redraw trigger, and it is the fold
+candidate if the evidence is thin.
+
+**The expected merge, if the count is five.** Schema Change & Migrations folds
+into Schema Design & Constraints as **Schema Design & Evolution**, and the gate
+becomes 80 for five. QUIZ-266 may report a different merge, or a cluster none
+of the six names, if that is where the claims land. 400 does not move either
+way.
+
+**Distributed Data & Consistency was rejected.** System design owns every graded
+claim on it, and the DevOps lesson is that a line drawn on another bank's
+ground gets withdrawn after it ships.
+
+**Database Selection, NoSQL against Relational, and PostgreSQL were rejected.**
+The first two are product choice, which `system_design-19` already grades, and
+all three name a product or a tool rather than a subject.
+
+**Performance was rejected.** It is a difficulty band and not a subject: every
+line above has a performance question at its top rung.
+
+**Operations & Reliability was rejected.** E20 drew it, filed it and withdrew
+it, and observability holds the ground at 400-question depth.
+
+### The grid, before anything changes
+
+`bank-grid.mjs` reads the first tag and reports eighteen of them, 43 empty
+cells of 72 and a floor of 1. That grid measures the tags and not the lines.
+QUIZ-267 records the grid measured against the six lines after the retag, and
+it is that grid the guards and the rounds are sized against.
+
+### The claim budget
+
+400 over six categories is 67 each. `claim-budget.mjs` computes
+`ceil(target / 5)`, so `--target 80` gives 16 and `--target 96` gives 20. **The
+gate is 16**, the same as every earlier epic.
+
+| | Flag | Claims a category | Bank total | Job |
+|---|---|---|---|---|
+| The gate | `--target 80` | 16 | 96 | QUIZ-275 cannot pass below it |
+| The aim | `--target 96` | 20 | 120 | what a pass is trying to reach |
+
+The gate is **96 keyable claims from zero.** E18 opened observability at about
+32 keyable claims an opening pass and E16's late passes ran at about seven.
+E21's aimed passes ran at 4.8 claims a query, about ten a pass. Ninety-six is
+therefore two opening passes and four to six aimed ones, which is why the
+research is five tickets and not one.
+
+**Folklore buys no budget.** `folklore`, `contested` and `unsupported` rows may
+never key an answer. QUIZ-273 buys distractors and nothing else.
+
+**Every research ticket reports its measured claims-a-pass rate. Below twelve
+claims a pass, QUIZ-274 and QUIZ-275 are re-sliced into more tickets.** That
+re-slice is authorised here.
+
+**The exit fires on the gate and never on the aim.**
+
+### When a guard ships
+
+The tiers are level at 10/10/10/10, so the balance guard is true the day the
+retag lands. The per-category floor lands at whatever QUIZ-267 measures, and it
+is ratcheted by QUIZ-272 before any round runs. No-empty-cell is false and ships
+inside QUIZ-276.
+
+### Append, never insert — and never delete
+
+QUIZ-226 and QUIZ-247 are both still open. A ledger reference is a positional
+index, and moving a question above one slides every later reference in that
+file onto the wrong stem, with no error and no red test. This bank carries no
+references today, and it will carry forty by QUIZ-272.
+
+So every round appends to the end of each tier array, QUIZ-272 rewrites in
+place and deletes nothing, and every ticket after QUIZ-272 re-runs
+`node scripts/generate-citations.mjs --area databases --dry-run` and compares the
+generated file entry by entry against the previous run. Any change to an
+existing entry is a shift, and the ticket stops.
+
+### The form of the bank
+
+Thirty-three of forty keys are longer than their distractors, and in
+`database_engineer.ts` it is ten of ten. The keys are prose sentences of ten to
+sixteen words. This is not six fixes as it was in agile. QUIZ-272 rewrites every
+question that keys nothing or carries a length flag, and a rewrite lands
+short-form, so the length defect is paid inside the rewrite and QUIZ-269 is
+the closing check.
+
+### The rounds
+
+Five rounds of 72, over 24 cells, at three a cell. If QUIZ-267 declares five
+lines, the ladder is E20's: 72 over 20 cells at 3.6 a cell, and the round size
+does not change.
+
+| Round | Bank after | Per tier | Per cell |
+|---|---|---|---|
+| Round 1 | ~112 | ~28 | ~3 |
+| Round 2 | ~184 | ~46 | ~3 |
+| Round 3 | ~256 | ~64 | ~3 |
+| Round 4 | ~328 | ~82 | ~3 |
+| Round 5 | 400 | 100 | ~3 |
+
+Authoring is sliced by round, never by tier and never by category, for the
+reasons E20 records.
+
+**Every round hand-reads every option against its stem.** Nothing verifies that
+the key is the true answer, and nothing can.
+
+**Every round keeps every stem unique across all fourteen banks.** QUIZ-265's
+stem check runs before the append.
+
+**Check answer form with `answer-length-stats.mjs`**, one tier file at a time,
+since the script takes a file and not a directory.
+
+**The tickets below are in dependency order, not id order.**
+
+---
+
+### QUIZ-266 · Open a databases evidence ledger and take it to L2
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+
+**Shipped:** 2026-09-13. `docs/research/practice/databases.md` at L2 over two
+passes: 87 rows, of which **71 are keyable** (3 `strong`, 68 `moderate`), one
+`contested` and 14 `folklore`. Twelve queries, 87 sources. `validate-ledger.mjs`
+passes at L2.
+
+**The count is six and the kill condition does not fire.** Keyable claims by
+line, counted by hand: Indexes & Query Plans 16, Schema Change & Migrations 13,
+Storage & Durability 13, Queries & SQL 11, Transactions & Concurrency Control
+9, Schema Design & Constraints 9. No two lines share a subject and the widest
+is under twice the thinnest, so nothing merges. Transactions holds nine claims
+that cite nothing in the system design ledger, from a different body of work
+(application-level integrity, deadlock diagnosis, MVCC under long
+transactions), and its unqueried subjects are on this side of the seam.
+
+**The rate is about 36 keyable claims a pass**, which is E18's opening rate
+and not E21's late one. The estimate for the gate of 96 is one aimed pass on
+the three thinnest lines and one more on the rest, which QUIZ-274 and QUIZ-275
+already are.
+
+**One folklore query returned nothing usable.** `developers beliefs database
+performance misconceptions contradicted by measurement` returned benchmarking
+methodology, not beliefs. The fourteen folklore rows came from re-reading the
+L1 sources for the belief each one corrects, and from the index and
+benchmarking queries. The observability ledger found the same: the disconnect
+query works in areas where practitioners publish their beliefs, and database
+practitioners publish benchmarks instead.
+
+**Normalisation is the one contested subject.** `-43`, `-44` and `-45` measure
+normalisation winning and `-46` measures denormalisation winning by 99 percent.
+`-46` is graded `contested` with the buffer-pool boundary named, and it keys
+nothing.
+
+`databases` and `observability` are added to the research skill's Scope. No
+question keys anything yet.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+There is no `docs/research/practice/databases.md`. Nothing in the bank can key
+a claim, `claim-budget.mjs` cannot run, and the retag would aim nothing.
+QUIZ-194 is the template: two invocations of
+`evidence-based-practice-questions`, L1 then L2, one rung a run.
+
+The L1 pass is also the probe the transactions seam needs. Locks, MVCC and
+application-level concurrency control must show a route to sixteen keyable
+claims that cite nothing already in the system design ledger. If they do not,
+the line is redrawn before QUIZ-267 ships.
+
+**Acceptance Criteria:**
+- `docs/research/practice/databases.md` exists at L2, its `Banks:` line naming
+  all four tier files, and `validate-ledger.mjs` passes at that rung
+- L1 runs four queries across the six lines and records in `## Open gaps`
+  which parts of the bank no claim can reach
+- L2 grades every claim, and the ticket records a per-line count by hand
+  against the six lines, since the tags do not carry the categories yet
+- The ticket reports keyable claims a pass and estimates the total keyable
+  supply per line. **If the estimate is below 96 across six, the fold fires and
+  the ticket says so**
+- **The kill condition for Transactions & Concurrency Control.** The ticket
+  counts the keyable claims on locks, MVCC, deadlocks and application-level
+  concurrency control that cite no source in `[73]` to `[77]` of the system
+  design ledger. Below sixteen, with no route to sixteen the ticket can name,
+  the line is not drawn: its questions distribute into the other lines as
+  what the engine does to a write, and QUIZ-267 declares the count without it
+- `databases` and `observability` are added to the Scope section of
+  `.claude/skills/evidence-based-practice-questions/SKILL.md`
+- No question keys anything yet. The `Questions` column is empty by design
+
+---
+
+### QUIZ-267 · Group the databases bank into six categories
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-266
+
+**Shipped:** 2026-09-13. `databases-categories.ts` declares the six the ledger
+decided, the questioner exposes them, and all forty questions carry the
+category first and a free tag second. `'databases'` is in `UNDER_CONVERSION`.
+Domain 399 and server 319 passing. The citation dry run reports no references,
+which is the baseline: nothing is keyed until QUIZ-272.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 4 | 2 | **0** | **0** | 6 |
+| Indexes & Query Plans | 1 | 2 | 3 | 1 | 7 |
+| Schema Design & Constraints | 3 | 2 | 1 | **0** | 6 |
+| Transactions & Concurrency Control | 1 | 2 | 2 | 4 (3 provisional) | 9 |
+| Schema Change & Migrations | **0** | 1 | 1 | 1 | 3 |
+| Storage & Durability | 1 | 1 (provisional) | 3 | 4 (1 provisional) | 9 |
+
+**Four empty cells of 24, a per-category floor of 3, tier spread 1.00x.** No
+line is below two, so the redraw trigger did not fire. The five provisional
+questions are `backend_engineer.ts#5` (Storage & Durability) and
+`principal_data_engineer.ts#1`, `#6`, `#8` (Transactions & Concurrency
+Control) and `#4` (Storage & Durability). Subtracting them, Transactions holds
+6 and Storage & Durability 7, and QUIZ-274 aims against those.
+
+**`claim-budget.mjs` reports nothing**, as QUIZ-253 recorded: it counts a
+claim toward a line only through the questions that key it, and none does
+yet. The per-line counts in QUIZ-266 are the aim until QUIZ-272 makes the
+script agree.
+
+Four lint errors in `mbti-questioner.ts` and `work-style-bank.test.ts`
+predate this change and are left alone.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+Declare the vocabulary above in
+`domain/src/databases_questions/databases-categories.ts` and retag all forty
+questions to exactly two tags, the category first. Position is the contract:
+`claim-budget.mjs` and the topic picker both read `tags[0]`.
+
+The four questions on system design's ground and the one off-subject question
+are tagged provisionally into the nearest line and rewritten by QUIZ-272. A
+retag is mechanical and a rewrite needs L2 claims, so they are separate
+tickets.
+
+`topicsPickable` stays off. QUIZ-277 turns it on after round 1.
+
+**Acceptance Criteria:**
+- `databases-categories.ts` declares the six lines, or five if the fold fired,
+  with the rejected candidates recorded in its file comment
+- `DatabasesQuestioner` exposes `readonly categories`
+- Every question in the four tier files carries exactly two tags, the category
+  first
+- `'databases'` is added to `UNDER_CONVERSION` in
+  `server/tests/drafted-topics.test.js`
+- The dist build is rebuilt, and domain and server tests pass
+- The grid measured by `bank-grid.mjs` is recorded in this ticket, with the
+  empty-cell count and the per-category floor, and the five provisional
+  questions are marked in it
+- `claim-budget.mjs` is run against the new tags and its per-line report is
+  recorded, which is the aim for QUIZ-274 and QUIZ-275
+- **If any line holds fewer than two questions after the retag, the retag stops
+  and the vocabulary is redrawn before QUIZ-268 ships**
+
+---
+
+### QUIZ-268 · Hold the databases tiers level and ratchet a per-category floor
+**Type:** Test | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-267
+
+**Shipped:** 2026-09-13. `domain/tests/databases-bank.test.ts`, six tests, all
+green on landing: two tags, a known category, the category first only, no
+unused category, `QUESTIONS_PER_CATEGORY = 3`, and tiers within a tenth.
+No-empty-cell is left for QUIZ-276, as filed. Domain 405 passing.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+Ship only the guards that already pass: two tags a question, a known category,
+the category first, tiers within a tenth of each other, and a per-category floor
+of 2, or the measured floor if higher. `domain/tests/agile-bank.test.ts` is the
+template, with its `QUESTIONS_PER_CATEGORY` constant that every round ratchets.
+The no-empty-cell guard is false and ships inside QUIZ-276.
+
+**Acceptance Criteria:**
+- A domain test fails when any databases question carries a tag count other
+  than two, an unknown category, or the category second
+- A domain test fails when any tier drifts more than a tenth from the others
+- A domain test fails when any category falls below `QUESTIONS_PER_CATEGORY`,
+  which lands at 2 or at the measured floor if higher
+- A domain test fails when a declared category has no question behind it
+- Every guard is green on the day it lands
+
+---
+
+### QUIZ-270 · Take the databases ledger to L3
+**Type:** Feature | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-266
+
+**Shipped:** 2026-09-13 as pass 3. One query, four sources, **three new
+claims** and 74 boundaries. Maturity reads L3 and `validate-ledger.mjs` passes
+at that rung.
+
+**The one query was aimed at the in-memory concurrency results, and it paid.**
+`-20` to `-24` were measured on main-memory engines and the bank runs on
+PostgreSQL. `serializable snapshot isolation overhead PostgreSQL disk-based
+OLTP measured throughput` returned the disk-based counterpart: PostgreSQL's
+serializable level runs only slightly below snapshot isolation and beats
+two-phase locking on read-heavy work (`-88`), making an application
+serializable by hand costs a few percent to 60 percent depending on contention
+(`-89`), and one long query collapses throughput on disk-resident MVCC too
+(`-90`). The folklore row `-80`, that serializable is too slow to use, now
+cites both settings against it. Transactions & Concurrency Control holds
+twelve keyable claims.
+
+**Four claims are bounded to stay weak.** `-04`, `-32`, `-49` and `-72` each
+rest on a single low-citation study, and the boundary says so, so a question
+may key the direction and not the number. `-41` says it measures distributed
+stores. The crash-consistency rows name 2014 and 2020 engine versions.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+A claim with no boundary cannot be keyed by a calibration question, because the
+question cannot say where the finding holds. `validate-ledger.mjs` requires
+boundaries at L3, and 360 new questions cannot be written against claims that
+do not have them. QUIZ-195 is the template. Advance one rung and stop.
+
+The boundaries this area needs most are the engine and the version. A finding
+about PostgreSQL's vacuum or MySQL's clustered index is not a finding about
+databases, and a benchmark on one storage engine says nothing about another.
+
+**Acceptance Criteria:**
+- Every keyable claim carries a boundary, or a stated reason why it needs none
+- Every claim measured on one engine names the engine and the version
+- Maturity reads L3 and `validate-ledger.mjs` passes at that rung
+- Any claim whose direction is not established says so, so that no question
+  may imply causation from it
+
+---
+
+### QUIZ-273 · Harvest the folklore the databases distractors need
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-267
+
+**Shipped:** 2026-09-13 as pass 4. Two queries, six sources, **six rows: three
+folklore and three keyable.** The ledger goes from 14 folklore rows to 17, at
+least two in every line, and `validate-ledger.mjs` passes.
+
+| Line | Folklore rows | Keyable after |
+|---|---|---|
+| Indexes & Query Plans | `-74`, `-75`, `-76` | 16 |
+| Queries & SQL | `-79`, `-92` | 12 |
+| Transactions & Concurrency Control | `-80`, `-82` | 12 |
+| Schema Change & Migrations | `-83`, `-94` | 14 |
+| Storage & Durability | `-81`, `-84`, `-85`, `-86` | 13 |
+| Schema Design & Constraints | `-77`, `-78`, `-87`, `-96` | 10 |
+
+**The L2 pass had already bought fourteen**, so this ticket's job was the two
+lines with one row each. The migration query paid twice: schema-related
+engine bugs (34 across six engines, where a schema built two ways answers the
+same query differently) give both the folklore row `-94` and the keyable
+`-93`, and constraint-testing research gives `-95` and `-96` to Schema Design.
+The injection query returned mostly low-grade material; `-91` and `-92` rest
+on the two usable sources and their boundary says so.
+
+**The disconnect query does not work in this area.** As QUIZ-266 found,
+database practitioners publish benchmarks and not beliefs, so a folklore row
+comes from reading a measurement paper for the belief it corrects. Both
+passes ran that way.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+The ledger will open with few or no folklore rows, and the rubric asks for one
+folklore distractor a question. This area is rich in stated belief: that an
+index is free, that normalisation is always right, that SERIALIZABLE is too slow
+to use, that a NoSQL store scales where a relational one cannot, that an ORM
+hides the database, that a UUID key is harmless. Query the disconnect, as
+QUIZ-253 did, so each query returns both the belief and its correction.
+
+**Acceptance Criteria:**
+- At least twelve `folklore` rows, each with the source that measures against
+  it
+- At least two folklore rows in every line, or the ticket records why a line
+  cannot produce two
+- Every query is recorded verbatim under `### Queries already run`
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-274 · Evidence for the three thinnest databases categories
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-267, QUIZ-270
+
+**Shipped:** 2026-09-13 as pass 5. Six queries, 31 sources, **23 keyable claims
+and one folklore row.** All three lines reach the gate and two pass the aim:
+
+| Line | Before | After |
+|---|---|---|
+| Schema Design & Constraints | 10 | **16** |
+| Queries & SQL | 12 | **20** |
+| Transactions & Concurrency Control | 12 | **21** |
+
+**Measured claims a pass: about four a query, twelve a pair**, at the
+re-slice threshold and not below it. The expected thinnest line was Schema
+Change & Migrations at 14, but the retag left it and Storage & Durability the
+last two under the gate, so QUIZ-275 takes those.
+
+**Transactions came from the application side, as the seam predicts.** Ad hoc
+transactions in eight web applications, 53 of 91 with correctness issues
+(`-113`); 22 verified concurrency attacks across twelve deployed e-commerce
+applications (`-114`); 93 real concurrency bugs fixed with ad hoc solutions
+(`-115`); 2,789 transactions and 418 isolation adjustments across 4,222 PHP
+applications (`-116`). None cites a system design source. The folklore row
+`-120`, that a transaction protects against races, is the belief every one of
+those measures against.
+
+**Queries & SQL came from the SQL-error literature.** Logical errors are the
+ones writers never fix, across three cohorts and 33,000 queries (`-104`), and
+join omission returns a wrong answer without an error for four confirmed
+cognitive reasons (`-105`). Every study is on students, and the boundary says
+so. The pagination claim `-103` rests on one zero-citation study.
+
+**Schema Design came from constraint practice.** Real PostgreSQL databases and
+deployed web applications miss the constraints their data needs (`-99`,
+`-100`, graded `strong` across four independent measurements), and NULL
+causes distinct problems that practitioners report and testers mispredict
+(`-101`, `-102`).
+
+**Discovered by:** planning E22 on 2026-09-13
+
+`claim-budget.mjs --target 80`, run after the retag, names the three lines
+furthest from sixteen. Schema Change & Migrations is the expected first, since
+it holds three questions today. Aim the pass at those three and record the
+rate.
+
+**Acceptance Criteria:**
+- Each of the three lines reaches 16 keyable claims by
+  `claim-budget.mjs --target 80`, or the ticket records the measured rate and
+  re-slices
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
+- Every query is recorded verbatim under `### Queries already run`
+- The ticket reports measured claims a pass
+- `validate-ledger.mjs` passes
+
+---
+
+### QUIZ-275 · Take the remaining databases categories to the gate
+**Type:** Research | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-273, QUIZ-274
+
+**Shipped:** 2026-09-13 as pass 6. Four queries, thirteen sources, **ten keyable
+claims**, five each to Schema Change & Migrations and Storage & Durability.
+Every line is now at or past the gate, and the ledger holds **111 keyable
+claims and 18 folklore rows** across 141 sources at L3.
+
+| Line | Before E22 | After QUIZ-275 |
+|---|---|---|
+| Indexes & Query Plans | 0 | **16** |
+| Queries & SQL | 0 | **20** |
+| Transactions & Concurrency Control | 0 | **21** |
+| Schema Change & Migrations | 0 | **19** |
+| Storage & Durability | 0 | **18** |
+| Schema Design & Constraints | 0 | **16** |
+
+**Across QUIZ-266 to QUIZ-275: 24 queries, 129 rows** (111 keyable, 18
+folklore, one contested), **5.4 rows a query**. The opening passes ran at 36
+claims a pass and the aimed passes at ten to twelve, which is E18's and E21's
+shape. No re-slice was needed.
+
+**The finding worth a question in every tier:** `-126`. Tuning five knobs
+reaches 99 percent of what tuning many does, on Cassandra and again on
+PostgreSQL. Paired with `-128`, that defaults leave 40 percent on the table,
+the belief that a database is fast out of the box has its correction and its
+remedy in two rows.
+
+**Two lines came from the same seam.** Migrations gained the continuous
+deployment literature: CI/CD for database applications cut failed deployments
+in three industrial cases (`-124`), which questions fixed release windows.
+Storage gained the tuning literature and the vacuum mechanism (`-129`,
+`-130`), the second on a thin source and bounded as such.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+The other three lines, to sixteen each. This ticket closes the research and
+reports the whole ledger against the gate.
+
+**Acceptance Criteria:**
+- Every line reaches 16 keyable claims by `claim-budget.mjs --target 80`
+- A pass that reaches the gate keeps going while the same query set still
+  returns gradable sources, and stops at the aim of 20 or when the queries run
+  dry
+- Every query is recorded verbatim under `### Queries already run`
+- `validate-ledger.mjs` passes
+- The ticket records the total claims added across QUIZ-273 to QUIZ-275 and
+  the claims-a-pass rate, so the next epic can size its passes
+
+---
+
+### QUIZ-271 · Map the databases ledger to the bank at L4, and enable its citations
+**Type:** Content | **Priority:** P1 | **Status:** ⏭️ Skipped
+**Depends on:** QUIZ-267, QUIZ-270
+
+**Skipped 2026-09-13, before any work started.** E18 split the map from the
+rewrite because 26 of 40 observability questions already keyed a claim and 14
+were rewritten. Here the ratio is reversed: 33 of 40 carry a length flag and
+every flagged question is a rewrite, so a map ticket would record references
+that the next sitting replaces. The work is merged into QUIZ-272, which maps
+what survives, rewrites the rest, enables the area and records the first
+citation baseline.
+
+**Found by:** a grilling session on 2026-09-13, reading QUIZ-271 back against
+the widened QUIZ-272.
+
+---
+
+### QUIZ-272 · Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length
+**Type:** Content | **Priority:** P1 | **Status:** ✅ Done
+**Depends on:** QUIZ-268, QUIZ-270, QUIZ-275
+
+**Shipped:** 2026-09-13. **All forty questions rewritten in place**, none
+deleted, each keying one `strong` or `moderate` claim, with twelve folklore
+distractors placed. `databases` is in `ENABLED_AREAS`, the ledger reads L4,
+and `generate-citations.mjs` cites 40 of 40. The entry-level baseline is
+**40 added, 0 changed, 0 removed** against `HEAD`. Domain 405 and server 319
+passing.
+
+**Every question was a Replace.** Thirty-three carried a length flag and the
+other seven were definitional (what a LEFT JOIN returns, what a foreign key is
+for), which the keying skill triages as Replace on a bank with a ledger. The
+four questions on system design's ground and the idempotency question are
+gone: `backend_engineer.ts#5` now asks how common blocking schema changes are,
+and `principal_data_engineer.ts#1`, `#4`, `#6` and `#8` ask about ORM data
+access, CHECK constraints in production, raw-SQL anti-patterns and CI/CD for
+database changes.
+
+**The grid after:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 4 | 2 | **0** | 2 | 8 |
+| Indexes & Query Plans | 1 | 2 | 3 | 1 | 7 |
+| Schema Design & Constraints | 3 | 2 | 1 | 1 | 7 |
+| Transactions & Concurrency Control | 1 | 2 | 2 | 1 | 6 |
+| Schema Change & Migrations | **0** | 2 | 1 | 2 | 5 |
+| Storage & Durability | 1 | **0** | 3 | 3 | 7 |
+
+**Three empty cells of 24**, down from four. The floor is ratcheted from 3 to 5.
+
+**One stem collided on the first draft.** "What is the likely cause?" is in
+`system_design_questions/architect.ts`, and the rewrite script refused the
+batch until it was reworded. Two answers were flagged for length and levelled
+without touching the key. Friction 0 of 40. Every `c` was re-read against its
+stem as a separate pass.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+**The research runs first.** Grilled and decided on 2026-09-13: forty rewrites
+onto a two-pass ledger would spend the claims the rounds need and land with
+invented distractors, because QUIZ-273's folklore rows would not exist yet.
+The keying skill's rule against converting straight after L1 is the same
+argument one rung up. The retag already aims the research, so the rewrite
+aims nothing and can wait.
+
+First map: every question that already keys a `strong` or `moderate` claim
+and carries no length flag gets its `<file>#<index>:key` reference in the
+ledger's `Questions` column. QUIZ-196 is the template for that half. Then
+every question that keys nothing, and every question
+`answer-length-stats.mjs` flags, is rewritten in the same index onto an
+uncovered keyable claim in the same tier, short-form, with one folklore
+distractor where the ledger holds one. A prose key of fourteen words cannot be
+levelled by lengthening its distractors without leaving short form, so a
+length flag is a rewrite here and not a levelling. Grilled and decided on
+2026-09-13. The four questions on system design's
+ground and the off-subject idempotency question go first: `backend_engineer.ts#5`, `principal_data_engineer.ts#1`, `#4`,
+`#6` and `#8`. Each lands in the line that is thinnest in its tier at the time.
+None is deleted, so no reference moves.
+
+Expect nearly all of the forty. The bank is "What is X?" stems keyed to prose
+answers, which the keying skill triages as Replace and not Reword, and 33 of
+the 40 carry a length flag before any claim is mapped.
+
+**Acceptance Criteria:**
+- Every question in the bank keys a `strong` or `moderate` claim and cites it
+- `databases` is in `ENABLED_AREAS` in `scripts/generate-citations.mjs`
+- `validate-citation-wiring.mjs` and `validate-ledger.mjs` pass, and the
+  maturity reads L4
+- The five strays no longer ask about consistency across replicas, CAP, the
+  dual write or an idempotent endpoint
+- The ticket records the grid after, so QUIZ-276 sizes round 1 against it
+- The per-category floor is ratcheted to the new measured floor
+- `generate-citations.mjs --area databases --dry-run` output is recorded as
+  the baseline every later ticket compares against, entry by entry
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean across all
+  four tier files
+- Every `c` is re-read against its own stem as a separate pass
+
+---
+
+### QUIZ-269 · Thirty-three databases answers are guessable from their length
+**Type:** Bug | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-272
+
+**Shipped:** 2026-09-13, inside QUIZ-272. `answer-length-stats.mjs` flags
+**0 of 40** across all four tier files and `question-friction.mjs` flags 0 of
+40. The rewrite landed thirty-eight clean; `application_developer.ts#7` and
+`database_engineer.ts#10` were levelled by lengthening or shortening the wrong
+answers, and no key was touched. Nothing was left for a separate diff.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+`answer-length-stats.mjs` flags 33 of 40 keyed answers: 7 in
+`application_developer.ts`, 7 in `backend_engineer.ts`, 10 in
+`database_engineer.ts` and 9 in `principal_data_engineer.ts`. The keys are prose
+sentences and the distractors are not. `question-friction.mjs` flags 7 stems
+over ten words. This is QUIZ-246's defect in a fourth bank, at five times the
+size.
+
+QUIZ-272 rewrites every flagged question, so this ticket is the closing
+check: it re-runs both scripts after QUIZ-272 and levels any flag a rewrite
+introduced. It expects to touch few questions or none.
+
+**Acceptance Criteria:**
+- `answer-length-stats.mjs` flags zero questions in all four tier files
+- `question-friction.mjs` flags zero
+- Wrong answers are lengthened or shortened to match. **Never shorten the key
+  at the cost of accuracy**, and never pad it
+- Every fix is in place, so no citation reference moves
+- Re-run in every authoring round, and treat a new flag as a defect in that
+  round
+
+---
+
+### QUIZ-276 · Grow the databases bank, round 1 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-265, QUIZ-269, QUIZ-272
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, taking the bank from
+40 to 112.** The no-empty-cell guard ships in this diff and the floor is
+ratcheted to 17. Domain 406 and server 319 passing.
+
+**The grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 5 | 5 | 5 | 5 | 20 |
+| Indexes & Query Plans | 4 | 5 | 5 | 5 | 19 |
+| Schema Design & Constraints | 5 | 5 | 5 | 4 | 19 |
+| Transactions & Concurrency Control | 4 | 5 | 5 | 5 | 19 |
+| Schema Change & Migrations | 5 | 4 | 4 | 4 | 17 |
+| Storage & Durability | 5 | 4 | 4 | 5 | 18 |
+
+**Zero empty cells of 24, floor 17, tier spread 1.00x.** Every line is past ten,
+so QUIZ-277 can run. 112 questions key 105 distinct claims, so no claim is
+near the ceiling; `claim-usage.mjs` reports zero spent in every line.
+
+**QUIZ-265's scripts ran the round.** The append refused the batch once, on
+"What did a study of six engines find?", which QUIZ-272 had already used in
+`database_engineer.ts`. Sixteen answers were flagged for length on the first
+draft, all keys of one or three words against two-word distractors, and the
+levelling script rewrote 48 wrong answers from index 11 up without touching a
+key. The entry-level comparison against `HEAD` reads **72 added, 0 changed, 0
+removed**. Friction 0 of 112.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+About 72 questions, 18 a tier, to a bank of about 112. Round 1's job is the
+empty cells, and it must take every line past ten answerable questions so
+QUIZ-277 can run. QUIZ-259 is the template, and the four scripts QUIZ-265 lands
+run before the append.
+
+**Acceptance Criteria:**
+- The bank holds about 112 questions and the tiers stay within a tenth
+- No category-by-tier cell is empty, and **the no-empty-cell guard ships in
+  this same diff**
+- Every category holds more than ten questions
+- The per-category floor is ratcheted again
+- Every option is hand-read against its stem, and every stem is unique across
+  all fourteen banks
+- The citation dry run is compared entry by entry against the previous run,
+  and no existing entry changed
+- No claim carries more than five questions without a declared facet
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+
+---
+
+### QUIZ-277 · Offer databases topics in the picker
+**Type:** Feature | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-276
+
+**Shipped:** 2026-09-13. `topicsPickable: true` in
+`frontend/src/quizzes/databases/databases-quiz.definition.ts`, `'databases'`
+removed from `UNDER_CONVERSION`, which is empty again, and the frontend bundle
+rebuilt in the same diff. Server 319 and frontend 795 passing; the
+pickable-equals-categorised guard is green with the list empty. No component
+work was needed, as expected since QUIZ-162.
+
+Both conditions from `bank-grid.mjs` held: zero empty cells, and every line at
+17 to 20 answerable questions. The accepted consequence stands: a line survives
+one sitting a player until QUIZ-278.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+Turn `topicsPickable` on in
+`frontend/src/quizzes/databases/databases-quiz.definition.ts` and remove
+`'databases'` from `UNDER_CONVERSION`. QUIZ-260 is the template.
+
+**Accepted consequence.** A sitting is ten questions and each line holds about
+18 after round 1, so a line survives one sitting a player before the picker
+stops offering it. It comes back when QUIZ-278 lands.
+
+**Acceptance Criteria:**
+- The lobby offers the databases lines
+- A drafted sitting on any one line fills without repeating a question
+- `server/tests/drafted-topics.test.js` passes with `'databases'` removed from
+  `UNDER_CONVERSION`
+- The frontend bundle is rebuilt in the same diff, as `477b7f5` had to do for
+  agile
+
+---
+
+### QUIZ-278 · Grow the databases bank, round 2 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-276
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 112 to 184.** Every line holds 29 to 32, the floor is
+ratcheted to 29, and no claim is at the ceiling. Domain 406 and server 319
+passing. Entry comparison against `HEAD`: **72 added, 0 changed, 0 removed**.
+Friction 0 of 184.
+
+**Three stems collided on the first draft** ("What is the likely cause?",
+"What is the risk?", "What did the comparison show?"), all short
+interrogatives other banks already hold. Twenty-four answers were flagged for
+length and levelled from index 29 up. One reference was written inverted, a
+folklore row as the key and its correction as the distractor; the ledger
+validator caught it before the citations were generated, and it was swapped.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+About 72 more, 18 a tier, to a bank of about 184, three a cell. Aim each
+question at the cell that is thinnest in its tier and at a claim with a free
+slot.
+
+**Acceptance Criteria:**
+- The bank holds about 184 questions and the tiers stay within a tenth
+- The per-category floor is ratcheted
+- Every option is hand-read against its stem, and every stem is unique across
+  all fourteen banks
+- The citation dry run is compared entry by entry against the previous run,
+  and no existing entry changed
+- No claim carries more than five questions without a declared facet
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+
+---
+
+### QUIZ-279 · Grow the databases bank, round 3 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-278
+
+**Shipped:** 2026-09-13. **72 questions appended, 18 a tier, three a cell,
+taking the bank from 184 to 256.** Every line holds 41 to 44, the floor is
+ratcheted to 41, and no claim is at the ceiling. Domain 406 and server 319
+passing. Entry comparison against `HEAD`: **72 added, 0 changed, 0 removed**.
+Friction 0 of 256.
+
+One stem collided on the first draft ("What explains the difference?", in
+system design). Twenty-three answers were flagged for length and levelled from
+index 47 up, three of them twice, since a first levelling that lengthens the
+distractors past a one-word key trips the gate the other way.
+
+**Indexes & Query Plans is the line to watch.** It holds fourteen keyable
+claims against a target of about 67 questions, which is 4.8 a claim against a
+ceiling of five. Rounds 4 and 5 must place its 24 remaining questions on the
+claims with two or fewer, and any claim that reaches five needs a declared
+facet or the round stops.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+About 72 more, to a bank of about 256. Same shape as QUIZ-278.
+
+**Acceptance Criteria:**
+- The bank holds about 256 questions and the tiers stay within a tenth
+- The per-category floor is ratcheted
+- Every option is hand-read against its stem, and every stem is unique across
+  all fourteen banks
+- The citation dry run is compared entry by entry against the previous run,
+  and no existing entry changed
+- No claim carries more than five questions without a declared facet
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+
+---
+
+### QUIZ-280 · Grow the databases bank, round 4 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-279
+
+**Shipped:** 2026-09-13. **74 questions appended, taking the bank from 256 to
+330**, at 82/83/83/82 a tier, which is within a tenth and leaves round 5 an
+even 18/17/17/18 to reach 100 each. Every line holds 52 to 59, the floor is
+ratcheted to 52. Domain 406 and server 319 passing. Entry comparison against
+`HEAD`: **74 added, 0 changed, 0 removed**. Friction 0 of 330 after one setup
+was trimmed by four words.
+
+**Indexes & Query Plans took eleven, not twelve.** It holds fourteen keyable
+claims and `databases-57` reached the ceiling of five this round, so round 5
+places its remaining eleven on the thirteen claims still open. Queries & SQL
+took the two spare, and the line totals stay within seven of each other.
+
+Twenty answers were flagged for length and levelled from index 65 up. The
+floor was first typed as 53 against a measured 52 and the guard caught it.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+About 72 more, to a bank of about 328. Same shape as QUIZ-278.
+
+**Acceptance Criteria:**
+- The bank holds about 328 questions and the tiers stay within a tenth
+- The per-category floor is ratcheted
+- Every option is hand-read against its stem, and every stem is unique across
+  all fourteen banks
+- The citation dry run is compared entry by entry against the previous run,
+  and no existing entry changed
+- No claim carries more than five questions without a declared facet
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+
+---
+
+### QUIZ-281 · Grow the databases bank, round 5 of five
+**Type:** Content | **Priority:** P2 | **Status:** ✅ Done
+**Depends on:** QUIZ-280
+
+**Shipped:** 2026-09-13. **70 questions appended, 18/17/17/18, taking the bank
+from 330 to exactly 400 at 100 a tier.** This closes E22. Domain 406 and
+server 319 passing. Entry comparison against `HEAD`: **70 added, 0 changed, 0
+removed**. Friction 0 of 400, length 0 of 400 after 23 were levelled from
+index 83 up.
+
+**The final grid, measured by `bank-grid.mjs`:**
+
+| | application_developer | backend_engineer | database_engineer | principal_data_engineer | total |
+|---|---|---|---|---|---|
+| Queries & SQL | 16 | 17 | 17 | 16 | 66 |
+| Indexes & Query Plans | 16 | 17 | 16 | 16 | 65 |
+| Schema Design & Constraints | 17 | 17 | 17 | 16 | 67 |
+| Transactions & Concurrency Control | 16 | 17 | 16 | 17 | 66 |
+| Schema Change & Migrations | 18 | 16 | 16 | 16 | 66 |
+| Storage & Durability | 17 | 16 | 18 | 19 | 70 |
+
+**Zero empty cells of 24, floor 65, tier spread 1.00x.**
+
+**What the next epic needs.** 400 questions key 111 keyable claims at **3.60
+a claim**, the same ratio E21 landed on, with **zero uncovered claims and zero
+uncited by design**, since the definitional questions the old bank asked were
+replaced rather than kept. 54 questions carry a folklore distractor from the
+ledger's eighteen rows. Ten claims sit at the ceiling of five, nine of them
+in Indexes & Query Plans, which held fourteen keyable claims against a line
+of 65 and finished at 4.6 a claim. That line has no headroom: another round
+there needs a research pass first, or declared facets.
+
+**Across the five rounds:** 360 questions appended, five stem collisions
+refused by the append script, 106 answers levelled by the bounded script,
+one inverted reference caught by the ledger validator, one floor typed ahead
+of the grid caught by the guard. Every round ran the four QUIZ-265 scripts in
+the order the skill names.
+
+**Discovered by:** planning E22 on 2026-09-13
+
+The last 72, to exactly 400 at 100 a tier. This round closes the epic, so it
+also records what the next epic needs: the final grid, the claims-a-question
+ratio, the uncited-by-design count, and the per-line claim count against the
+gate.
+
+**Acceptance Criteria:**
+- The bank holds exactly 400 questions at 100 a tier
+- The per-category floor is ratcheted to its final value
+- Every option is hand-read against its stem, and every stem is unique across
+  all fourteen banks
+- The citation dry run is compared entry by entry against the previous run,
+  and no existing entry changed
+- No claim carries more than five questions without a declared facet
+- `answer-length-stats.mjs` and `question-friction.mjs` are clean
+- `NOW.md` and the E22 row in the epics table record the completion date
+
+---
+
 ## Summary Table
 
 | ID | Title | Epic | Priority | Complete? |
@@ -13329,7 +14364,7 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-246 | Four DevOps answers are guessable from their length | E20 DevOps Bank Depth | P2 | Yes       |
 | QUIZ-247 | A stem shared by two banks makes one of them show the other's evidence | E2 Tech Debt | P1 | No        |
 | QUIZ-248 | validate-quiz.mjs reports FAIL for every converted bank | E2 Tech Debt | P3 | No        |
-| QUIZ-265 | Land the authoring-round scripts in a skill | E2 Tech Debt | P2 | No        |
+| QUIZ-265 | Land the authoring-round scripts in a skill | E2 Tech Debt | P2 | Yes       |
 | QUIZ-249 | Group the agile bank into six categories | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-250 | Six agile answers are guessable from their length | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-251 | Hold the agile tiers level and ratchet a per-category floor | E21 Agile Bank Depth | P2 | Yes       |
@@ -13346,3 +14381,19 @@ questions, six declared categories, 0 of 24 empty cells, every category between
 | QUIZ-262 | Grow the agile bank, round 3 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-263 | Grow the agile bank, round 4 of five | E21 Agile Bank Depth | P2 | Yes       |
 | QUIZ-264 | Grow the agile bank, round 5 of five | E21 Agile Bank Depth | P2 | Yes       |
+| QUIZ-266 | Open a databases evidence ledger and take it to L2 | E22 Databases Bank Depth | P1 | Yes       |
+| QUIZ-267 | Group the databases bank into six categories | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-268 | Hold the databases tiers level and ratchet a per-category floor | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-269 | Thirty-three databases answers are guessable from their length | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-270 | Take the databases ledger to L3 | E22 Databases Bank Depth | P1 | Yes       |
+| QUIZ-271 | Map the databases ledger to the bank at L4, and enable its citations | E22 Databases Bank Depth | P1 | Skipped   |
+| QUIZ-272 | Map the databases ledger to the bank at L4, and rewrite in place every question that keys nothing or is guessable from length | E22 Databases Bank Depth | P1 | Yes       |
+| QUIZ-273 | Harvest the folklore the databases distractors need | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-274 | Evidence for the three thinnest databases categories | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-275 | Take the remaining databases categories to the gate | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-276 | Grow the databases bank, round 1 of five | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-277 | Offer databases topics in the picker | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-278 | Grow the databases bank, round 2 of five | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-279 | Grow the databases bank, round 3 of five | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-280 | Grow the databases bank, round 4 of five | E22 Databases Bank Depth | P2 | Yes       |
+| QUIZ-281 | Grow the databases bank, round 5 of five | E22 Databases Bank Depth | P2 | Yes       |

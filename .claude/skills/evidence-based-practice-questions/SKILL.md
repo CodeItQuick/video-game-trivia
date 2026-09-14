@@ -63,6 +63,11 @@ elsewhere), `dev_personality_questions` (MBTI).
 **Also in:** `frontend`, `dsa`, `prompting`, each admitted with a bound recorded
 below.
 
+**Also in, on the `system_design` reading:** `observability` (E18, 2026-09-08) and
+`databases` (E22, 2026-09-13). Both banks split into a definitional majority that
+stays uncited and a minority about what happens when an engine or a signal meets
+a real workload. Each ledger records its own boundary in its header.
+
 **`dsa` was moved out of "Out permanently" on 2026-08-30 by QUIZ-071**, on the
 `frontend` precedent: an area does not need a citable bank to deserve a ledger.
 Its old grounds still hold for most of the bank, and they bound what its ledger

@@ -239,6 +239,27 @@ Slice by round and never by tier or by category. A per-tier slice leaves the
 balance guard red until the last ticket lands. A per-category slice writes a
 whole category onto its handful of claims in one sitting.
 
+**Every round runs four scripts, in this order.** QUIZ-265 landed them on
+2026-09-13 after E21 rebuilt all four in a scratchpad five times.
+
+```bash
+S=.claude/skills/converting-a-bank-to-categories/scripts
+node $S/claim-usage.mjs docs/research/practice/<area>.md domain/src/<area>_questions   # aim: which claims have a free slot, per line
+node $S/append-questions.mjs domain/src/<area>_questions docs/research/practice/<area>.md round.json --apply   # refuses a stem any bank already uses
+node $S/level-answers.mjs domain/src/<area>_questions/<tier>.ts fixes.json --from <first index of this round> --apply
+npm run generate:citations && node $S/citation-entry-diff.mjs --area <area>   # 0 changed, 0 removed, or stop
+```
+
+`round.json` is an array of `{ file, claim, question }` and the append writes
+the `<file>#<index>:key` reference into the ledger itself, so the reference
+and the question cannot disagree. Run `answer-length-stats.mjs` on each tier
+file between the append and the levelling: E21 saw 17 to 35 flags a round on
+the first draft, all keys of three words against two-word distractors. The
+levelling script cannot touch `c` and refuses an index below `--from`, which
+is the round-2 question an unbounded run once rewrote. The entry diff replaces
+`git diff` on the generated file, which reports moves as removals because the
+file is sorted by stem.
+
 ### 8. Turn the picker on, in one ticket
 
 Three files: `frontend/src/quizzes/<area>/<area>-quiz.definition.ts` gains
